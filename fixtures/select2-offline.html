@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Select2 replay</title>
+<style>
+body { font: 16px system-ui; margin: 32px; }
+.select2-selection, .select2-search__field, [role=option] { display: block; min-height: 24px; }
+.select2-selection { display: inline-block; padding: 6px 12px; border: 1px solid #999; }
+#results { padding: 0; }
+</style></head>
+<body>
+<h1>Select2 replay</h1>
+<select class="js-example-basic-single select2-hidden-accessible" style="display:none">
+  <option>Alaska</option><option>California</option><option>New York</option>
+</select>
+<span class="select2"><span class="select2-selection" role="combobox" aria-label="State" aria-expanded="false">Alaska</span></span>
+<script>
+const select = document.querySelector('select');
+const opener = document.querySelector('[role=combobox]');
+opener.onmousedown = event => {
+  if (event.which !== 1) return;
+  opener.setAttribute('aria-expanded', 'true');
+  opener.setAttribute('aria-controls', 'results');
+  const popup = document.createElement('div');
+  popup.innerHTML = '<input class="select2-search__field" type="search"><ul id="results" role="listbox"></ul>';
+  document.body.append(popup);
+  const search = popup.querySelector('input');
+  const results = popup.querySelector('ul');
+  search.oninput = () => {
+    const rows = [...select.options].filter(option => option.text.startsWith(search.value)).map(option => {
+      const row = document.createElement('li');
+      row.role = 'option';
+      row.textContent = option.text;
+      row.onmouseup = () => {
+        select.value = option.value;
+        opener.textContent = option.text;
+        opener.setAttribute('aria-expanded', 'false');
+        popup.remove();
+      };
+      return row;
+    });
+    results.replaceChildren(...rows);
+  };
+};
+</script>
+</body></html>

@@ -1,0 +1,267 @@
+const screen = document.querySelector('#screen');
+const auth = document.querySelector('#auth');
+const tokenInput = document.querySelector('#token');
+const lock = document.querySelector('#lock');
+const message = document.querySelector('#message');
+const tokenKey = 'fc-dashboard-token';
+const statusNames = {
+  passed: 'Passed', partial: 'Partial proof', needs: 'Unanswered fields', gated: 'Gated',
+  error: 'Error', running: 'Running', open: 'Open', closed: 'Closed', interrupted: 'Interrupted',
+};
+const images = new Set();
+let generation = 0;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+const link = (text, href) => Object.assign(element('a', text), { href });
+const code = text => element('code', text);
+const empty = text => element('p', text, 'muted');
+const valueText = value => value == null ? '–' : typeof value === 'string' ? value : JSON.stringify(value);
+const ms = value => value == null ? '–' : Math.round(value).toLocaleString() + ' ms';
+const percent = value => value == null ? '–' : Math.round(value * 100) + '%';
+const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
+const hostHash = host => '#sites/' + encodeURIComponent(host);
+const runLink = run => link(run.id.slice(0, 8), '#runs/' + encodeURIComponent(run.id));
+const status = name => element('span', statusNames[name] ?? name, name === 'passed' ? 'status-pass' :
+  ['needs', 'gated', 'partial', 'error', 'interrupted'].includes(name) ? 'status-warn' : '');
+
+async function api(path, asBlob = false) {
+  const response = await fetch(path, { headers: { Authorization: 'Bearer ' + (sessionStorage.getItem(tokenKey) ?? '') } });
+  if (asBlob && response.ok) return response.blob();
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(Error(data.error.message), { status: response.status });
+  return data;
+}
+
+function table(headers, rows) {
+  const result = element('table');
+  const head = result.createTHead().insertRow();
+  for (const name of headers) {
+    const column = element('th', name);
+    column.scope = 'col';
+    head.append(column);
+  }
+  const body = result.createTBody();
+  for (const cells of rows) {
+    const row = body.insertRow();
+    for (const value of cells) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = valueText(value);
+    }
+  }
+  const wrap = element('div', undefined, 'table-wrap');
+  wrap.append(result);
+  return wrap;
+}
+
+function section(title, children, fallback) {
+  const result = element('section');
+  result.append(element('h2', title), ...(children.length ? children : [empty(fallback)]));
+  return result;
+}
+
+function details(title, content) {
+  const wrapper = element('details');
+  const heading = element('summary');
+  heading.append(title);
+  const body = element('div', undefined, 'detail');
+  body.append(...content);
+  wrapper.append(heading, body);
+  return wrapper;
+}
+
+function failureText(failure) {
+  return failure ? [failure.field, failure.kind, failure.reason].filter(Boolean).join(' · ') : '–';
+}
+
+function runsTable(runs) {
+  return table(['Run', 'Type', 'Status', 'Time', 'Started'], runs.map(run =>
+    [runLink(run), run.kind === 'fill' ? 'Dry fill' : 'Session', status(run.status),
+      ms(run.totalMs), new Date(run.startedAt).toLocaleString()]));
+}
+
+function sitesPage({ sites }) {
+  screen.append(element('h1', 'Sites'));
+  if (!sites.length) return screen.append(empty('No runs yet.'));
+  screen.append(table(['Host', 'Forms', 'Runs', 'Pass rate', 'Median', 'P90', 'Last failure'],
+    sites.map(site => [
+      link(site.host, hostHash(site.host)), site.forms.length, site.runCount, percent(site.passRate),
+      ms(site.medianMs), ms(site.p90Ms), failureText(site.lastFailure),
+    ])));
+}
+
+function plansTable(plans) {
+  const list = element('div');
+  for (const plan of plans) {
+    const label = element('span', undefined, 'step-head');
+    label.append(code(plan.hash), element('span', plan.sections.map(part => part.name + ' (' + part.bindings.length + ')').join(', ')));
+    list.append(details(label, [table(['Section', 'Hash', 'Bindings'], plan.sections.map(part =>
+      [part.name, code(part.hash), part.bindings]))]));
+  }
+  return list;
+}
+const recipesTable = recipes => table(['Widget', 'Opener', 'Options', 'Search'], recipes.map(recipe =>
+  [recipe.family, recipe.opener, recipe.options, recipe.search ? 'Yes' : '–']));
+
+function sitePage(site) {
+  const crumb = element('p', undefined, 'crumb');
+  crumb.append(link('Sites', '#sites'));
+  screen.append(crumb, element('h1', site.host));
+  const forms = site.forms.map(form => {
+    const label = element('span', undefined, 'step-head');
+    label.append(code(form.fingerprint), element('span', countLabel(form.runCount, 'fill')),
+      element('span', percent(form.passRate) + ' pass'), element('span', ms(form.medianMs) + ' median'),
+      element('span', ms(form.p90Ms) + ' p90'));
+    const sections = form.sections.map(part => details(
+      part.name + ' · ' + countLabel(part.fields.length, 'field'),
+      [table(['ID', 'Question', 'Kind', 'Required'], part.fields.map(field =>
+        [field.id, field.question, field.kind, field.required ? 'Yes' : '–']))]));
+    return details(label, [
+      ...(form.lastFailure ? [element('p', 'Last failure · ' + failureText(form.lastFailure))] : []),
+      element('h3', 'Sections'), ...(sections.length ? sections : [empty('No sections recorded.')]),
+      element('h3', 'Cached plans'), form.plans.length ? plansTable(form.plans) : empty('No cached plans.'),
+      element('h3', 'Widget recipes'), form.recipes.length ? recipesTable(form.recipes) : empty('No widget recipes.'),
+      element('h3', 'Recent runs'), runsTable(form.runs),
+    ]);
+  });
+  if (forms.length) forms[0].open = true;
+  screen.append(section('Form fingerprints', forms, 'No forms compiled.'),
+    section('Site plans', site.plans.length ? [plansTable(site.plans)] : [], 'No cached plans.'),
+    section('Site recipes', site.recipes.length ? [recipesTable(site.recipes)] : [], 'No widget recipes.'),
+    section('Recent runs', site.runs.length ? [runsTable(site.runs)] : [], 'No runs yet.'));
+}
+
+const phaseLabel = { open: 'Open and compile', view: 'View', bind: 'Bind', act: 'Act', prove: 'Prove' };
+function timingTable(timings) {
+  const samples = Object.entries(timings).filter(([, timing]) => timing?.start);
+  return table(['Timing', 'Elapsed', 'Start load', 'End load', 'Start / end I/O pressure'],
+    samples.map(([name, timing]) => [name, ms(timing.ms), timing.start.loadavg, timing.end.loadavg,
+      [timing.start, timing.end].map(point => (point.ioAvg10?.some ?? '–') + '%').join(' / ')]));
+}
+
+function screenshotStep(step) {
+  if (!step.screenshot) return empty(step.screenshotError ?? 'No screenshot captured.');
+  const button = element('button', 'Show screenshot');
+  button.type = 'button';
+  const box = element('div');
+  box.append(button);
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const blob = await api(step.screenshot.url, true);
+      if (!box.isConnected) return;
+      const url = URL.createObjectURL(blob);
+      images.add(url);
+      box.replaceChildren(Object.assign(element('img', undefined, 'capture'), {
+        src: url, alt: 'Browser viewport after step ' + step.sequence,
+      }));
+    } catch (error) {
+      button.disabled = false;
+      showMessage(error.message);
+    }
+  });
+  return box;
+}
+
+function timelineStep(step) {
+  const label = element('span', undefined, 'step-head');
+  const first = step.actions[0];
+  label.append(element('strong', step.sequence + '. ' + (phaseLabel[step.phase] ?? step.phase)),
+    element('span', ms(step.timing?.ms)));
+  if (first) label.append(element('span', (first.op ?? 'Field') + ' · ' + first.id),
+    first.error ? element('span', 'Failed', 'status-warn') :
+      element('span', first.verified ? 'Matched' : 'Unproven', first.verified ? 'status-pass' : 'status-warn'));
+  const blocks = [element('h3', 'View'), element('pre', step.view?.text || 'No compiled view.'),
+    element('h3', 'Diff'), step.diff ? element('pre', step.diff) : empty('No changes.')];
+  if (step.actions.length) blocks.push(element('h3', 'Actions'),
+    table(['Field', 'Operation', 'Asked', 'On page', 'Result'], step.actions.map(action =>
+      [action.id, action.op, action.asked ?? action.value, action.onPage, action.error ?? (action.verified ? 'Matched' : 'Unproven')])));
+  if (step.bindings?.length) blocks.push(element('h3', 'Bindings'),
+    table(['Question', 'Binding', 'Source'], step.bindings.map(binding => [binding.question, binding.binding, binding.source])));
+  if (step.timing) blocks.push(timingTable({ [step.phase]: step.timing, screenshot: step.screenshot?.timing }));
+  blocks.push(screenshotStep(step));
+  return details(label, blocks);
+}
+
+function runPage(run) {
+  const crumbs = element('p', undefined, 'crumb');
+  crumbs.append(link('Sites', '#sites'), ' / ', link(run.host, hostHash(run.host)));
+  screen.append(crumbs, element('h1', 'Run ' + run.id.slice(0, 8)));
+  const meta = element('p', undefined, 'meta');
+  meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
+  screen.append(meta);
+  const proof = run.proof ?? [];
+  screen.append(section('Field proof', proof.length ? [table(['Question', 'Kind', 'Asked', 'On page', 'Match'], proof.map(field => [
+    field.label || 'Field ' + field.id, field.kind, field.asked, field.onPage,
+    field.match ? element('span', 'Yes', 'status-pass') : field.reason,
+  ]))] : [], 'No field proof.'));
+  const needs = element('ul');
+  needs.append(...(run.needs ?? []).map(question => element('li', question)));
+  screen.append(section('Needs', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
+  screen.append(section('Step timeline', run.steps.map(timelineStep), 'No steps recorded.'));
+  const timings = { ...run.timings };
+  const modelErrors = [];
+  for (const [index, round] of (run.rounds ?? []).entries()) {
+    timings['model ' + (index + 1)] = round.timing;
+    if (round.startupTiming) timings['model startup ' + (index + 1)] = round.startupTiming;
+    if (round.error) modelErrors.push(element('p', 'Model call ' + (index + 1) + ' · ' + round.error));
+  }
+  screen.append(section('Timings and load', [timingTable(timings), ...modelErrors]));
+  if (run.safety) screen.append(section('Submission audit', [table(['Submits', 'Commit clicks', 'Blocked form submits', 'Released writes'],
+    [[run.safety.submits, run.safety.commitClicks, run.safety.blockedFormSubmits, run.safety.writesReleased]])]));
+  if (run.failure) screen.append(section('Failure', [element('p', failureText(run.failure))]));
+}
+
+function showMessage(text = '') {
+  message.textContent = text;
+  message.hidden = !text;
+}
+
+async function render() {
+  const request = ++generation;
+  for (const image of images) URL.revokeObjectURL(image);
+  images.clear();
+  screen.replaceChildren();
+  showMessage();
+  const hasToken = Boolean(sessionStorage.getItem(tokenKey));
+  auth.hidden = hasToken;
+  lock.hidden = !hasToken;
+  if (!hasToken) return;
+  showMessage('Loading…');
+  try {
+    const [page, id] = location.hash.slice(1).split('/');
+    const path = page === 'runs' && id ? '/v1/runs/' + id : page === 'sites' && id ? '/v1/sites/' + id : '/v1/sites';
+    const result = await api(path);
+    if (request !== generation) return;
+    showMessage();
+    if (page === 'runs' && id) runPage(result);
+    else if (page === 'sites' && id) sitePage(result);
+    else sitesPage(result);
+  } catch (error) {
+    if (request !== generation) return;
+    if (error.status === 401) {
+      sessionStorage.removeItem(tokenKey);
+      auth.hidden = false;
+      lock.hidden = true;
+    }
+    showMessage(error.message);
+  }
+}
+
+auth.addEventListener('submit', event => {
+  event.preventDefault();
+  sessionStorage.setItem(tokenKey, tokenInput.value.trim());
+  tokenInput.value = '';
+  render();
+});
+lock.addEventListener('click', () => {
+  sessionStorage.removeItem(tokenKey);
+  render();
+});
+window.addEventListener('hashchange', render);
+render();

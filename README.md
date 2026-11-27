@@ -23,3 +23,44 @@ The rule binder runs before the model. A model receives only unresolved fields a
 `observe.mjs` consumes public CDP commands on a session with a `send(method, args)` interface. Playwright opens those sessions. An extension port can send the same commands through `chrome.debugger` and supply its own target attachment. The observer counts candidate listener queries. Delegated and closed-source handlers may run without a listener on the eventual control.
 
 The runtime makes local DOM changes. A capture-phase guard blocks form and commit clicks, and the network fence closes before actions begin. Read-back records a selected file by name. For public applications, the fence blocks transfer to upload endpoints.
+
+## Local service
+
+Use Node 22.13 or newer with the Playwright Chromium headless shell installed.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm exec -- fc serve
+```
+
+Open `http://127.0.0.1:4747/` and enter the local bearer token from the file named at startup. The default state directory is `~/.local/state/form-compiler`. The service keeps its SQLite database, browser screenshots and token there. Set `FC_HOME` to use another directory and `FC_URL` to point the CLI at a server on a different port. The token file has mode 600.
+
+```sh
+npm exec -- fc view https://example.com/form
+npm exec -- fc fill https://example.com/form --data fixtures/profile.json
+npm exec -- fc runs --limit 10
+```
+
+The service starts the local Qwen runtime when a binder call is first needed. This uses the same `FC_LLAMA_HOME` layout described above. Use `fc serve --no-model` for rules and cached bindings or `fc serve --model-url http://127.0.0.1:8080` to use an existing Qwen-compatible llama.cpp server. File inputs accept the packaged synthetic resume and photo.
+
+The SDK uses ESM and a caller-supplied bearer token.
+
+```js
+import { createClient } from './sdk/index.mjs';
+
+const fc = createClient({ token });
+const run = await fc.fill(url, { email: 'fake@example.com' });
+const trace = await fc.runs.get(run.runId);
+const session = await fc.session(url);
+try {
+  const field = session.initialView.json.find(control => control.label === 'Email');
+  if (field) await session.act([{ op: 'fill', id: field.id, value: 'fake@example.com' }]);
+  const { view, diff } = await session.view();
+  console.log(view.text, diff);
+} finally {
+  await session.close();
+}
+```
+
+Session actions use `fill`, `choose`, `check`, `date` and `upload`. An upload also takes `key: 'resume'` or `key: 'photo'`. Session IDs also identify their traces. A session releases its browser context when closed or after five idle minutes. The service accepts dry fills and blocks submissions.

@@ -1,0 +1,67 @@
+import { swapReady } from '../src/timing.mjs';
+import { HttpError } from './errors.mjs';
+
+// Checked-out contexts are never reused. Warm targets have never loaded a URL.
+export async function browserPool(browser, maxSessions) {
+  const ready = [];
+  const warming = new Set();
+  let occupied = 0;
+  let stopped = false;
+
+  function warm() {
+    const pending = browser.createTarget().then(async target => {
+      if (stopped) await target.close();
+      else ready.push(target);
+    });
+    warming.add(pending);
+    pending.finally(() => warming.delete(pending)).catch(() => {});
+    return pending;
+  }
+
+  try {
+    await Promise.all(Array.from({ length: maxSessions }, warm));
+  } catch (error) {
+    stopped = true;
+    await browser.close();
+    throw error;
+  }
+
+  return {
+    async acquire(request) {
+      if (stopped) throw new HttpError(503, 'pool_closed', 'Browser pool is closed.');
+      if (occupied >= maxSessions) {
+        throw new HttpError(429, 'pool_limit', `maxSessions is ${maxSessions}. ${request.method} ${request.path} requested another browser session for ${request.url}.`,
+          { limit: 'maxSessions', value: maxSessions, request });
+      }
+      occupied++;
+      try {
+        await swapReady();
+        while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
+        const target = ready.pop() ?? await browser.createTarget();
+        let released = false;
+        return {
+          target,
+          async release() {
+            if (released) return;
+            released = true;
+            try {
+              await target.close();
+            } finally {
+              // Start replacing the target before making the slot available again.
+              if (!stopped) warm().catch(() => {});
+              occupied--;
+            }
+          },
+        };
+      } catch (error) {
+        occupied--;
+        throw error;
+      }
+    },
+    async close() {
+      stopped = true;
+      await browser.close();
+      await Promise.allSettled(warming);
+    },
+  };
+}

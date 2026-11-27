@@ -94,6 +94,96 @@ export function remember(cache, plan) {
   if (plan.sections.every(section => section.bindings?.every(Boolean))) cache.forms.set(plan.hash, plan);
 }
 
+// Run the binder and proof against a compiled session without owning its browser lifecycle.
+export async function fillCompiled({ entry, data, initial, controls, actor, refresh, receipt,
+  cache, mode, ask, onBindings, onStep }) {
+  let current = initial;
+  const update = async () => {
+    const snapshot = await refresh();
+    controls = snapshot.controls;
+    current = bindingFields(entry, controls, snapshot.nodes, data);
+  };
+  const processing = clock();
+  const groups = sections(entry.family, initial.fields, data);
+  const hash = formHash(entry.family, groups);
+  const whole = cache.forms.get(hash);
+  const { bindings, hits } = selectBindings(groups, whole, data, cache);
+  receipt.cache = { whole: Boolean(whole), hash, sections: hits, candidates: groups.length,
+    crossCompany: hits.some(hit => hit.company && hit.company !== entry.company) };
+  const unresolved = initial.fields.filter(c => !bindings.has(c.key));
+  if (unresolved.length && mode !== 'cache' && ask) {
+    const request = bindingRequest(unresolved, data, compatible);
+    receipt.bindingRequest = request;
+    await swapReady();
+    const response = await measured(() => ask(request.input, request.schema));
+    const rejections = [];
+    if (!response.error) {
+      for (const field of unresolved) {
+        const supplied = response.value.bindings[field.id];
+        const binding = validateBinding(field, supplied, data);
+        if (binding) bindings.set(field.key, { binding, source: 'model' });
+        else rejections.push({ id: field.id, supplied });
+      }
+      for (const id of Object.keys(response.value.bindings)) {
+        if (!unresolved.some(field => String(field.id) === id)) rejections.push({ id, reason: 'unknown field' });
+      }
+    }
+    receipt.rounds.push({ timing: response.timing, ...response.value, error: response.error, rejections });
+  }
+  receipt.bindings = initial.fields.map(field => ({ id: field.id, question: field.question, required: field.required,
+    expectedKey: expectedKey(field, data), ...bindings.get(field.key) }));
+  if (onBindings) await onBindings(processing());
+  const actionClock = clock();
+  const attempted = new Set();
+  for (let iteration = 0; iteration < 3; iteration++) {
+    const pending = current.fields.filter(field => !attempted.has(field.key)).flatMap(field => {
+      const binding = bindings.get(field.key) ?? (iteration && field.rule ? { binding: field.rule, source: 'rule' } : undefined);
+      if (!binding || typeof binding.binding !== 'string' || binding.binding === 'skip') return [];
+      bindings.set(field.key, binding);
+      return [[field, binding.binding]];
+    });
+    if (!pending.length && iteration) break;
+    for (const [field, key] of pending) {
+      const before = controls;
+      attempted.add(field.key);
+      const action = await measured(() => actor.execute(field, key, data[key], controls));
+      if (onStep) await update();
+      const step = { id: field.id, key, ...action.value, error: action.error, timing: action.timing,
+        diff: controls === before ? '' : diff(before, controls) };
+      receipt.steps.push(step);
+      if (onStep) await onStep(step, controls, field, data[key]);
+    }
+    await update();
+  }
+
+  const proof = await measured(() => {
+    const inventory = proofInventory(current.fields, current.expected, bindings, data);
+    const finalIds = new Set(inventory.map(field => field.id));
+    const missing = proofInventory(initial.fields, initial.expected, bindings, data)
+      .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
+    return prove(entry, [...inventory, ...missing], data);
+  });
+  if (proof.error) throw Error(proof.error);
+  const fields = receipt.fields = proof.value;
+  const unanswered = fields.filter(field => field.required && field.asked === undefined);
+  receipt.needs = unanswered.filter(field => /[\p{L}\p{N}]/u.test(field.label)).map(field => field.label);
+  receipt.unlabeledRequired = unanswered.filter(field => !/[\p{L}\p{N}]/u.test(field.label)).map(field => field.id);
+  const asked = fields.filter(field => field.asked !== undefined).length;
+  const proven = fields.filter(field => field.match).length;
+  receipt.result = { targets: fields.length, asked, proven, needs: receipt.needs.length,
+    suppliedComplete: asked > 0 && asked === proven };
+  receipt.timing.proof = proof.timing;
+  receipt.timing.actionAndProof = actionClock();
+  const process = processing();
+  receipt.timing.pageToProven = { ms: +(receipt.timing.observeInfer.ms + process.ms).toFixed(2),
+    start: receipt.timing.observeInfer.start, end: process.end };
+  receipt.timing.modelMs = receipt.rounds.reduce((sum, round) => sum + round.timing.ms, 0);
+  receipt.plan = { hash, sections: groups.map(group => ({
+    name: group.name, hash: group.hash, source: entry.id, company: entry.company,
+    bindings: group.fields.map(field => bindings.get(field.key)?.binding ?? null),
+  })) };
+}
+
 export async function run(browser, entry, data, { mode, ask, tokenizer, reserveLoad,
   cache = emptyCache(), recipes = new Map() }) {
   await swapReady();
@@ -145,83 +235,8 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
     else Object.assign(receipt, diagnostic.value);
     if (receipt.gate) return receipt;
 
-    const processing = clock();
-    const groups = sections(entry.family, initial.fields, data);
-    const hash = formHash(entry.family, groups);
-    const whole = cache.forms.get(hash);
-    const { bindings, hits } = selectBindings(groups, whole, data, cache);
-    receipt.cache = { whole: Boolean(whole), hash, sections: hits, candidates: groups.length,
-      crossCompany: hits.some(hit => hit.company && hit.company !== entry.company) };
-    const unresolved = initial.fields.filter(c => !bindings.has(c.key));
-    if (unresolved.length && mode !== 'cache') {
-      const request = bindingRequest(unresolved, data, compatible);
-      receipt.bindingRequest = request;
-      await swapReady();
-      const response = await measured(() => ask(request.input, request.schema));
-      const rejections = [];
-      if (!response.error) {
-        for (const field of unresolved) {
-          const supplied = response.value.bindings[field.id];
-          const binding = validateBinding(field, supplied, data);
-          if (binding) bindings.set(field.key, { binding, source: 'model' });
-          else rejections.push({ id: field.id, supplied });
-        }
-        for (const id of Object.keys(response.value.bindings)) {
-          if (!unresolved.some(field => String(field.id) === id)) rejections.push({ id, reason: 'unknown field' });
-        }
-      }
-      receipt.rounds.push({ timing: response.timing, ...response.value, error: response.error, rejections });
-    }
-    receipt.bindings = initial.fields.map(field => ({ id: field.id, question: field.question, required: field.required,
-      expectedKey: expectedKey(field, data), ...bindings.get(field.key) }));
-    const actionClock = clock();
-    const attempted = new Set();
-    let current = initial;
-    for (let iteration = 0; iteration < 3; iteration++) {
-      const pending = current.fields.filter(field => !attempted.has(field.key)).flatMap(field => {
-        const binding = bindings.get(field.key) ?? (iteration && field.rule ? { binding: field.rule, source: 'rule' } : undefined);
-        if (!binding || typeof binding.binding !== 'string' || binding.binding === 'skip') return [];
-        bindings.set(field.key, binding);
-        return [[field, binding.binding]];
-      });
-      if (!pending.length && iteration) break;
-      for (const [field, key] of pending) {
-        const before = controls;
-        attempted.add(field.key);
-        const action = await measured(() => actor.execute(field, key, data[key], controls));
-        receipt.steps.push({ id: field.id, key, ...action.value, error: action.error, timing: action.timing,
-          diff: controls === before ? '' : diff(before, controls) });
-      }
-      await refresh();
-      current = bindingFields(entry, controls, observed.nodes, data);
-    }
-
-    const proof = await measured(() => {
-      const inventory = proofInventory(current.fields, current.expected, bindings, data);
-      const finalIds = new Set(inventory.map(field => field.id));
-      const missing = proofInventory(initial.fields, initial.expected, bindings, data)
-        .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
-      return prove(entry, [...inventory, ...missing], data);
-    });
-    if (proof.error) throw Error(proof.error);
-    const fields = receipt.fields = proof.value;
-    const unanswered = fields.filter(field => field.required && field.asked === undefined);
-    receipt.needs = unanswered.filter(field => /[\p{L}\p{N}]/u.test(field.label)).map(field => field.label);
-    receipt.unlabeledRequired = unanswered.filter(field => !/[\p{L}\p{N}]/u.test(field.label)).map(field => field.id);
-    const asked = fields.filter(field => field.asked !== undefined).length;
-    const proven = fields.filter(field => field.match).length;
-    receipt.result = { targets: fields.length, asked, proven, needs: receipt.needs.length,
-      suppliedComplete: asked > 0 && asked === proven };
-    receipt.timing.proof = proof.timing;
-    receipt.timing.actionAndProof = actionClock();
-    const process = processing();
-    receipt.timing.pageToProven = { ms: +(receipt.timing.observeInfer.ms + process.ms).toFixed(2),
-      start: receipt.timing.observeInfer.start, end: process.end };
-    receipt.timing.modelMs = receipt.rounds.reduce((sum, round) => sum + round.timing.ms, 0);
-    receipt.plan = { hash, sections: groups.map(group => ({
-      name: group.name, hash: group.hash, source: entry.id, company: entry.company,
-      bindings: group.fields.map(field => bindings.get(field.key)?.binding ?? null),
-    })) };
+    await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, mode, ask,
+      refresh: async () => ({ controls: await refresh(), nodes: observed.nodes }) });
   } catch (err) {
     receipt.error = String(err);
   } finally {

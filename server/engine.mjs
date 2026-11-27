@@ -1,0 +1,199 @@
+import { randomUUID } from 'node:crypto';
+import { Actor } from '../src/act.mjs';
+import { bindingFields } from '../src/bind.mjs';
+import { emptyCache, fillCompiled } from '../src/browser.mjs';
+import { diff, emit } from '../src/emit.mjs';
+import { infer } from '../src/infer.mjs';
+import { fingerprint, sections } from '../src/locators.mjs';
+import { clock, measured } from '../src/timing.mjs';
+import { badRequest } from './errors.mjs';
+
+export function describeUrl(url) {
+  let parsed;
+  try { parsed = new URL(url); } catch { throw badRequest('Provide an HTTP or HTTPS URL.'); }
+  if (typeof url !== 'string' || !['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+    throw badRequest('Provide an HTTP or HTTPS URL without credentials.');
+  }
+  const host = parsed.hostname;
+  const family = /(^|\.)greenhouse\.io$/.test(host) ? 'greenhouse' :
+    /(^|\.)lever\.co$/.test(host) ? 'lever' : /(^|\.)ashbyhq\.com$/.test(host) ? 'ashby' : 'public';
+  const company = parsed.searchParams.get('for') ?? parsed.pathname.split('/')[1] ?? host;
+  return { id: family === 'public' ? host : family + '-' + company, family, company, host, url: parsed.href };
+}
+
+const inputs = new Set(['fill', 'choose', 'check', 'upload', 'date']);
+const scalar = value => typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value);
+const fixtureUploads = new Set(['anorha-test.pdf', 'anorha-test.png']);
+
+export function validateData(data, mode) {
+  if (mode !== 'dry') throw badRequest('Set mode to "dry".');
+  if (!data || typeof data !== 'object' || Array.isArray(data) || Object.values(data).some(value => !scalar(value) && value !== null)) {
+    throw badRequest('Provide data as an object with string, number, boolean or null values.');
+  }
+  for (const key of ['resume', 'photo']) {
+    if (data[key] != null && !fixtureUploads.has(data[key])) throw badRequest('Select a synthetic fixture for ' + key + '.');
+  }
+}
+
+export function validateIntents(intents) {
+  if (!Array.isArray(intents) || !intents.length || intents.length > 100 || intents.some(intent =>
+    !intent || !inputs.has(intent.op) || !Number.isSafeInteger(intent.id) || intent.id < 1 ||
+    (intent.op === 'check' ? typeof intent.value !== 'boolean' : !scalar(intent.value)) ||
+    (intent.op === 'upload' && (!fixtureUploads.has(intent.value) ||
+      !['resume', 'photo'].includes(intent.key))))) {
+    throw badRequest('Provide 1 to 100 typed intents with op, id and value. Uploads also need a resume or photo key.');
+  }
+}
+
+function jsonView(session) {
+  const { controls, shape, timings, gate } = session;
+  return {
+    fingerprint: shape.hash,
+    text: emit(controls),
+    json: controls.map(c => ({
+      id: c.id, kind: c.kind, label: c.label, section: c.group, visible: c.visible,
+      value: c.value, options: c.options, expanded: c.expanded, commit: c.commit,
+    })),
+    timings,
+    gate,
+  };
+}
+
+async function refresh(session, listeners = false) {
+  const observed = await session.target.snapshot(listeners);
+  session.observed = observed;
+  session.controls = infer(observed, session.registry, {
+    focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
+  });
+  return { nodes: observed.nodes, controls: session.controls };
+}
+
+function operation(field) {
+  if (field.kind === 'dropdown' || field.kind === 'choice') return 'choose';
+  if (field.kind === 'toggle') return 'check';
+  if (field.kind === 'file') return 'upload';
+  return field.node.attrs.type === 'date' || /flatpickr|hasDatepicker/.test(field.node.attrs.class ?? '') ? 'date' : 'fill';
+}
+
+async function gateFor(session) {
+  const frames = await session.target.inspectGate();
+  const fields = bindingFields(session.entry, session.controls, session.observed.nodes, {}).fields;
+  const text = String(frames[0]?.title ?? '') + ' ' + (frames[0]?.text ?? '');
+  const visible = fields.filter(field => field.visible);
+  if (frames.some(frame => frame.password) ||
+    /sign in to (?:apply|continue)|create an account to apply|candidate home/i.test(text) &&
+      !visible.some(field => field.kind === 'file' || /first name|last name|cover letter|phone/i.test(field.question))) {
+    return 'account gate';
+  }
+  if (visible.length) return null;
+  if (frames[0]?.challenge || /verify (?:that )?you are human|checking your browser|just a moment/i.test(text)) {
+    return 'human verification gate';
+  }
+  return session.navigation?.status >= 400 ? 'HTTP ' + session.navigation.status : 'form unavailable';
+}
+
+// An adapter supplies a fenced browser target. None of the HTTP handlers use Playwright directly.
+export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), ask, resolveEntry = describeUrl }) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire } = {}) {
+    const site = describeUrl(url);
+    const entry = { ...site, ...await resolveEntry(site.url) };
+    const lease = await pool.acquire({ ...request, url: site.url });
+    try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
+    const session = { runId, entry, target: lease.target, release: lease.release, registry: new Map(), timings: {},
+      controls: [], shape: { hash: null }, gate: null };
+    session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
+    const navigation = await measured(() => session.target.navigate(entry));
+    session.navigation = navigation.value;
+    session.timings.pageLoad = navigation.timing;
+    const compile = await measured(async () => {
+      await refresh(session, true);
+      const shape = fingerprint(entry.family, session.controls);
+      if (shape.fields) session.shape = shape;
+      session.gate = navigation.error ? 'navigation failed' : await gateFor(session);
+    });
+    session.timings.observeInfer = compile.timing;
+    session.error = navigation.error ?? compile.error;
+    if (session.error) session.gate ??= 'compile failed';
+    return session;
+  }
+
+  return {
+    open,
+    async view(session, { refreshPage = true } = {}) {
+      const start = clock();
+      if (refreshPage && !session.error) await refresh(session);
+      const view = jsonView(session);
+      if (refreshPage) view.timings = { ...view.timings, view: start() };
+      const changed = session.lastView ? diff(session.lastView, session.controls) : '';
+      session.lastView = session.controls;
+      return { view, diff: changed };
+    },
+    async act(session, intents, onStep) {
+      validateIntents(intents);
+      const start = clock();
+      if (!session.error) await refresh(session);
+      const before = session.controls;
+      const receipts = [];
+      for (const intent of intents) {
+        const prior = session.controls;
+        const action = await measured(async () => {
+          if (session.gate || await gateFor(session)) throw Error(session.gate ?? 'Form is gated');
+          const fields = bindingFields(session.entry, prior, session.observed.nodes, {}).fields;
+          const field = fields.find(field => field.id === intent.id || field.choices.some(choice => choice.id === intent.id));
+          if (!field || operation(field) !== intent.op) throw Error('Intent does not match an available field');
+          const key = intent.op === 'date' ? 'date' : intent.op === 'upload' ? intent.key : field.reference?.key ?? 'value';
+          return session.actor.execute(field, key, intent.value, prior);
+        });
+        if (!session.error) await refresh(session);
+        const receipt = { ...intent, ...action.value, error: action.error, timing: action.timing,
+          diff: diff(prior, session.controls) };
+        receipts.push(receipt);
+        await onStep?.({ phase: 'act', view: jsonView(session), actions: [receipt], diff: receipt.diff, timing: receipt.timing });
+      }
+      return { diff: diff(before, session.controls), receipts, timing: start() };
+    },
+    async fill(session, data, { mode = 'dry', onStep } = {}) {
+      validateData(data, mode);
+      const start = clock();
+      const result = { runId: session.runId, proof: [], needs: [], timings: { ...session.timings }, sections: [],
+        gate: session.gate, error: session.error, actions: [], rounds: [] };
+      if (session.gate || session.error) {
+        result.timings.fill = start();
+        return result;
+      }
+      const { entry, controls, observed, actor } = session;
+      const initial = bindingFields(entry, controls, observed.nodes, data);
+      result.sections = sections(entry.family, initial.fields, data).map(({ name, hash, fields }) => ({
+        name, hash, fields: fields.map(({ id, kind, question, required }) => ({ id, kind, question, required })),
+      }));
+      const receipt = { steps: [], rounds: [], needs: [], timing: result.timings };
+      const snapshot = () => jsonView(session);
+      try {
+        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask, mode,
+          refresh: () => refresh(session),
+          onBindings: onStep && (timing => onStep({ phase: 'bind', view: snapshot(), bindings: receipt.bindings,
+            cache: receipt.cache, actions: [], diff: '', timing })),
+          onStep: onStep && ((step, _controls, field, value) => {
+            const action = { op: operation(field), ...step, kind: field.kind, asked: value };
+            return onStep({ phase: 'act', view: snapshot(), actions: [action], diff: step.diff, timing: step.timing });
+          }),
+        });
+        await onStep?.({ phase: 'prove', view: snapshot(), actions: [], diff: '', timing: receipt.timing.proof });
+      } catch (error) {
+        result.error = String(error);
+      }
+      result.proof = receipt.fields ?? [];
+      result.needs = [...receipt.needs, ...(receipt.unlabeledRequired ?? []).map(id => id ? 'Field ' + id : 'Unlabeled required field')];
+      result.actions = receipt.steps;
+      result.rounds = receipt.rounds.map(({ timing, model, error, rejections, startupTiming }) => ({ timing, model, error, rejections, startupTiming }));
+      result.plan = receipt.plan;
+      result.cache = receipt.cache;
+      result.result = receipt.result;
+      result.timings.fill = start();
+      return result;
+    },
+    capture: session => session.target.screenshot(),
+    audit: session => session.target.audit(),
+    close: session => session.release(),
+  };
+}
