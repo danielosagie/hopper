@@ -3,6 +3,7 @@ import { clickFenceSource, clickOptions } from './click-policy.js';
 import { fixtureEndpoint, fixtureExpression } from './fixture-policy.js';
 import { installFileProof } from './file-policy.js';
 import { mutate } from './dispatch.js';
+import { allowBrowsing, clearAllowances, installProfileFence, sealDocument, setTabRules } from './network-policy.js';
 import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, validNonce, verify } from './pairing.js';
 
@@ -10,7 +11,6 @@ const slots = [
   { ownership: 'ownedTab', session: 'workingTab', ruleIds: [1, 2, 3] },
   { ownership: 'ownedFixtureTab', session: 'workingFixtureTab', ruleIds: [4, 5, 6] },
 ];
-const resourceTypes = Object.values(chrome.declarativeNetRequest.ResourceType);
 const pingIntervalMs = 15000;
 const pongTimeoutMs = 4000;
 const cdpMethods = new Set([
@@ -27,7 +27,9 @@ const tabById = id => [...working.values()].find(tab => tab.id === id);
 let socket;
 let retry;
 let pairing;
+let browsing = false;
 let commands = Promise.resolve();
+const groupPrefix = 'Form Compiler ';
 
 function queue(operation) {
   const next = commands.then(() => operation());
@@ -43,7 +45,7 @@ function remove(id) {
 
 async function closeTab(tab) {
   if (!tab || working.get(tab.slot) !== tab) return;
-  await (tab.removing ??= remove(tab.id));
+  await beginRemoval(tab);
   await tab.sealed?.catch(() => {});
   const { ownership, session, ruleIds } = slots[tab.slot];
   await Promise.all([
@@ -56,6 +58,11 @@ async function closeTab(tab) {
 
 const closeAll = () => Promise.all([...working.values()].map(closeTab));
 
+function beginRemoval(tab) {
+  tab.frozen = true;
+  return tab.removing ??= setTabRules(tab, slots[tab.slot].ruleIds).catch(() => {}).then(() => remove(tab.id));
+}
+
 async function ownedTabs({ ownership, session }) {
   const [{ [ownership]: owned }, { [session]: workingId }] = await Promise.all([
     chrome.storage.local.get(ownership), chrome.storage.session.get(session),
@@ -63,11 +70,9 @@ async function ownedTabs({ ownership, session }) {
   const ids = new Set();
   if (Number.isInteger(workingId)) ids.add(workingId);
   if (owned && validNonce(owned.marker)) {
-    const title = 'Form Compiler ' + owned.marker;
+    const title = groupPrefix + owned.marker;
     for (const group of await chrome.tabGroups.query({ title })) {
-      for (const tab of await chrome.tabs.query({ groupId: group.id })) {
-        if (tab.id === owned.id || !ids.size) ids.add(tab.id);
-      }
+      for (const tab of await chrome.tabs.query({ groupId: group.id })) ids.add(tab.id);
     }
     const tab = Number.isInteger(owned.id) ? await chrome.tabs.get(owned.id).catch(() => null) : null;
     if (tab?.windowId === owned.windowId &&
@@ -76,20 +81,28 @@ async function ownedTabs({ ownership, session }) {
   return [...ids];
 }
 
+async function removeOrphanGroup({ id, title }) {
+  if (!title?.startsWith(groupPrefix) || !validNonce(title.slice(groupPrefix.length))) return;
+  const tabs = await chrome.tabs.query({ groupId: id });
+  await Promise.all(tabs.filter(tab => !tabById(tab.id)).map(tab => remove(tab.id)));
+}
+
 const restored = (async () => {
-  const owned = await Promise.all(slots.map(ownedTabs));
-  const ruleIds = slots.flatMap(slot => slot.ruleIds);
-  const addRules = owned.flatMap((ids, slot) => ids.length ? [allNetworkRule(slots[slot].ruleIds[0], ids)] : []);
-  if (addRules.length) {
-    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules });
-    await Promise.all([...new Set(owned.flat())].map(remove));
-  }
+  const { pairing: settings } = await chrome.storage.local.get('pairing');
+  await installProfileFence(settings?.port);
+  await clearAllowances(slots);
+  const [owned, groups] = await Promise.all([Promise.all(slots.map(ownedTabs)), chrome.tabGroups.query({})]);
+  await Promise.all([
+    ...[...new Set(owned.flat())].map(remove),
+    ...groups.map(removeOrphanGroup),
+  ]);
   await Promise.all([
     chrome.storage.local.remove(slots.map(slot => slot.ownership)),
     chrome.storage.session.remove(slots.map(slot => slot.session)),
-    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds }),
   ]);
+  return settings;
 })();
+self.addEventListener('activate', event => event.waitUntil(restored));
 
 const policySource = '(' + installFileProof + ')();' + channelSource(true);
 const initSource = clickFenceSource() + policySource;
@@ -120,34 +133,35 @@ async function fence(target, fixtureKey, profile) {
   ]);
 }
 
-function allNetworkRule(id, tabIds) {
-  return { id, action: { type: 'block' }, condition: { tabIds, resourceTypes } };
-}
-
-function tabRules(tab, hydrating) {
-  const { ruleIds } = slots[tab.slot];
-  const [network, documents, allow] = ruleIds;
-  const condition = { tabIds: [tab.id] };
-  const block = (id, fields) => ({ id, action: { type: 'block' }, condition: { ...condition, ...fields } });
-  const rules = hydrating ? [
-    block(network, { resourceTypes: ['websocket', 'webtransport', 'csp_report'] }),
-    block(documents, { resourceTypes: ['main_frame', 'sub_frame'] }),
-    { id: allow, priority: 2, action: { type: 'allow' }, condition: { ...condition,
-      resourceTypes: ['main_frame', 'sub_frame'], regexFilter: '^https?://(' +
-        tab.hosts.map(host => host.replaceAll('.', '\\.')).join('|') + ')(:[0-9]+)?/' } },
-  ] : [allNetworkRule(network, [tab.id])];
-  return chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: rules });
+async function sealFrames(tab, sessionId) {
+  const target = sessionId ? { tabId: tab.id, sessionId } : { tabId: tab.id };
+  const send = (method, params) => debuggerCommand(target, method, params);
+  const { frameTree } = await send('Page.getFrameTree');
+  async function seal({ frame, childFrames = [] }) {
+    // Empty and local documents inherit the policy of the surrounding document.
+    if (/^https?:/.test(frame.url)) {
+      const { executionContextId } = await send('Page.createIsolatedWorld', { frameId: frame.id, worldName: 'fc-network-policy' });
+      const { result } = await send('Runtime.evaluate', {
+        expression: '(' + sealDocument + ')()', contextId: executionContextId, returnByValue: true,
+      });
+      if (result?.value !== true) throw Error('Could not seal the working document.');
+    }
+    await Promise.all(childFrames.map(seal));
+  }
+  await seal(frameTree);
 }
 
 function freezeTab(tab) {
   tab.frozen = true;
-  return tab.sealed ??= tabRules(tab, false).catch(error => {
+  return tab.sealed ??= setTabRules(tab, slots[tab.slot].ruleIds).then(() =>
+    Promise.all([...tab.targets].map(sessionId => sealFrames(tab, sessionId)))).catch(error => {
     void cutOff(tab).catch(() => {});
     throw error;
   });
 }
 
 async function openTab(settings, slot, profile) {
+  if (browsing) throw Object.assign(Error('Turn off browse mode before starting a run.'), { code: 'extension_browsing' });
   if (working.has(slot)) throw Error('A working tab is already open.');
   const { ownership, session } = slots[slot];
   const marker = nonce();
@@ -168,10 +182,10 @@ async function openTab(settings, slot, profile) {
     const installed = await Promise.allSettled([
       (async () => {
         const groupId = await chrome.tabs.group({ tabIds: [id] });
-        await chrome.tabGroups.update(groupId, { title: 'Form Compiler ' + marker });
+        await chrome.tabGroups.update(groupId, { title: groupPrefix + marker });
         await chrome.storage.local.set({ [ownership]: { id, windowId, groupId, marker } });
       })(),
-      tabRules(tab, false),
+      setTabRules(tab, slots[slot].ruleIds),
       chrome.debugger.attach(target, '1.3').then(() => fence(target, tab.fixtureKey, profile)),
     ]);
     const failure = installed.find(result => result.status === 'rejected');
@@ -234,7 +248,8 @@ async function command(tab, method, params = {}, sessionId) {
       return {};
     }
     tab.entry = url.href.split('#')[0];
-    await tabRules(tab, true);
+    await setTabRules(tab, slots[tab.slot].ruleIds, true);
+    if (tab.removing || tab.frozen) throw Error('The working tab is closing.');
     return debuggerCommand(target, method, { url: url.href });
   }
   if (!cdpMethods.has(method)) throw Error('Unsupported debugger command.');
@@ -302,11 +317,15 @@ function reconnect(settings, attempt) {
   if (at !== null) retry = setTimeout(() => connect(settings, attempt + 1).catch(() => {}), delay);
 }
 
-function connect(settings, attempt = 0) {
+function validatePairing(settings) {
   if (!settings || !Number.isInteger(settings.port) || settings.port < 1 || settings.port > 65535 ||
       !validNonce(settings.token) || !Array.isArray(settings.hosts) || !settings.hosts.length ||
       !settings.hosts.every(host => typeof host === 'string' && /^[a-z\d]+(?:[.\-][a-z\d]+)*$/i.test(host)) ||
       !validFixtureRoot(settings.fixtureRoot)) throw Error('Enter the port, pairing token, approved hosts and fixture folder.');
+}
+
+function connect(settings, attempt = 0) {
+  validatePairing(settings);
   const previous = socket;
   pairing = settings;
   clearTimeout(retry);
@@ -430,7 +449,7 @@ function connect(settings, attempt = 0) {
       else if (op === 'cdp') result = await command(tab, method, params, sessionId);
       else throw Error('Unsupported operation.');
       send({ id, result });
-    } catch (error) { send({ id, error: error.message }); }
+    } catch (error) { send({ id, error: error.message, errorCode: error.code }); }
   }
   peer.relay = message => { if (ready) send(message); };
   return handshake;
@@ -444,6 +463,7 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
     try {
       await fence(target);
       tab.targets.add(params.sessionId);
+      if (tab.frozen) await sealFrames(tab, params.sessionId);
     } catch {
       void cutOff(tab).catch(() => {});
       return;
@@ -454,18 +474,18 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
     for (const key of tab.paused.keys()) if (key.startsWith(params.sessionId + ':')) tab.paused.delete(key);
   }
   if (method.startsWith('Network.')) {
-    if (!tab.frozen) return;
     const key = targetKey(source) + ':' + params.requestId;
     if (method === 'Network.requestWillBeSent' && /^https?:/.test(params.request.url)) {
       const url = new URL(params.request.url);
       tab.network.set(key, { url: url.origin + url.pathname, method: params.request.method,
-        resource: params.type, teardown: Boolean(tab.teardown) });
+        resource: params.type, frozen: tab.frozen, teardown: Boolean(tab.teardown) });
     }
     if (['Network.loadingFinished', 'Network.loadingFailed'].includes(method)) {
       const request = tab.network.get(key);
       tab.network.delete(key);
-      if (request && params.errorText === 'net::ERR_BLOCKED_BY_CLIENT') {
-        socket?.relay({ slot: tab.slot, sessionId: source.sessionId, method: 'FC.networkBlocked', params: request });
+      const fence = params.blockedReason === 'csp' ? 'csp' : params.errorText === 'net::ERR_BLOCKED_BY_CLIENT' ? 'dnr' : undefined;
+      if (request && fence) {
+        socket?.relay({ slot: tab.slot, sessionId: source.sessionId, method: 'FC.networkBlocked', params: { ...request, source: fence } });
       }
     }
     return;
@@ -477,12 +497,9 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
   if (working.get(tab.slot) === tab) socket?.relay({ slot: tab.slot, sessionId: source.sessionId, method, params });
 });
 function cutOff(tab) {
-  const sealed = freezeTab(tab);
-  tab.removing ??= remove(tab.id);
-  return queue(async () => {
-    await sealed.catch(() => {});
-    await closeTab(tab);
-  });
+  if (tab.removing) return tab.removing;
+  beginRemoval(tab).catch(() => {});
+  return queue(() => closeTab(tab));
 }
 
 chrome.debugger.onDetach.addListener(source => {
@@ -496,31 +513,61 @@ chrome.tabs.onRemoved.addListener(id => {
     void queue(() => closeTab(tab)).catch(() => {});
   }
 });
+// Chrome can restore a tab group after the worker has already done its first scan.
+function recoverGroup(group) {
+  void restored.then(() => removeOrphanGroup(group)).catch(() => {});
+}
+chrome.tabGroups.onCreated.addListener(recoverGroup);
+chrome.tabGroups.onUpdated.addListener(recoverGroup);
 
 function validFixtureRoot(path) {
   return typeof path === 'string' && path.startsWith('/') && !path.endsWith('/') &&
     !path.includes('\\\\') && !path.includes('\0') && path.slice(1).split('/').every(part => part && part !== '..' && part !== '.');
 }
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (sender.url !== chrome.runtime.getURL('pair.html')) return;
-  restored.then(async () => {
-    await queue(closeAll);
+  const pairPage = sender.url === chrome.runtime.getURL('pair.html');
+  const popup = sender.url === chrome.runtime.getURL('popup.html');
+  if (!pairPage && !popup) return;
+  restored.then(() => queue(async () => {
+    if (popup) {
+      if (typeof message.browse === 'boolean') {
+        if (message.browse && working.size) throw Error('Close the working tab before turning on browse mode.');
+        await allowBrowsing(message.browse);
+        browsing = message.browse;
+      }
+      return { browsing };
+    }
+    const settings = message.pairing;
+    validatePairing(settings);
+    const previous = (await chrome.storage.local.get('pairing')).pairing;
+    await closeAll();
     await chrome.storage.session.remove(retryKey);
-    await connect(message.pairing);
-    await chrome.storage.local.set({ pairing: message.pairing });
-    reply({ paired: true });
-  }).catch(error => reply({ error: error.message }));
+    await installProfileFence(settings.port);
+    try {
+      await connect(settings);
+      await chrome.storage.local.set({ pairing: settings });
+    } catch (error) {
+      clearTimeout(retry);
+      await installProfileFence(previous?.port);
+      if (previous) void connect(previous).catch(() => {});
+      throw error;
+    }
+    return { paired: true };
+  })).then(reply, error => reply({ error: error.message }));
   return true;
 });
 // Register these events so Chrome starts ownership recovery on launch and updates.
 chrome.runtime.onStartup.addListener(() => {});
 chrome.runtime.onInstalled.addListener(() => {});
-restored.then(() => Promise.all([chrome.storage.local.get('pairing'), chrome.storage.session.get(retryKey)]))
+chrome.runtime.onExtensionLoaded?.addListener(() => {});
+// Older Chrome can leave the worker idle after re-enable until the next tab activation.
+chrome.tabs.onActivated.addListener(() => {});
+restored.then(settings => Promise.all([settings, chrome.storage.session.get(retryKey)]))
   .then(([settings, retryState]) => {
-    if (pairing || !settings.pairing) return;
+    if (pairing || !settings) return;
     const budget = retryState[retryKey];
-    if (budget?.port !== settings.pairing.port) return connect(settings.pairing);
+    if (budget?.port !== settings.port) return connect(settings);
     if (budget.at !== null) retry = setTimeout(() => {
-      if (!pairing) connect(settings.pairing, budget.attempt).catch(() => {});
+      if (!pairing) connect(settings, budget.attempt).catch(() => {});
     }, Math.max(0, budget.at - Date.now()));
   }).catch(() => {});

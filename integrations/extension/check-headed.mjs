@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -12,17 +12,24 @@ import { createClient } from '../../sdk/index.mjs';
 import { startServer } from '../../server/index.mjs';
 import { pause, swapReady } from '../../src/timing.mjs';
 
-const [path, only] = process.argv.slice(2);
+const [path, only, count = '10'] = process.argv.slice(2);
 assert.ok(path, 'Pass an output directory.');
-const cases = ['detach', 'worker', 'crash', 'reload'];
+const cases = ['detach', 'worker', 'crash', 'reload', 'disable', 'update'];
 assert.ok(!only || only.split(',').every(name => cases.includes(name)), 'Pass a known fault name.');
+const repeats = Number(count);
+assert.ok(Number.isSafeInteger(repeats) && repeats > 0, 'Pass a positive trial count.');
 const output = resolve(path);
-const scratch = await mkdtemp(join(tmpdir(), 'fc-f16-chromium-'));
+await mkdir(output, { recursive: true });
+const scratch = await mkdtemp(join(tmpdir(), 'fc-headed-chromium-'));
 const profile = join(scratch, 'profile');
-const extension = fileURLToPath(new URL('../../extension', import.meta.url));
+const extension = join(scratch, 'extension');
+await cp(process.env.FC_EXTENSION_SOURCE ?? fileURLToPath(new URL('../../extension', import.meta.url)), extension, { recursive: true });
+const manifestPath = join(extension, 'manifest.json');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const fixtureRoot = fileURLToPath(new URL('../../fixtures', import.meta.url));
 const x11 = fileURLToPath(new URL('./wslg-window.py', import.meta.url));
-const env = { ...process.env, DISPLAY: ':0' };
+const display = process.env.DISPLAY ?? ':0';
+const env = { ...process.env, DISPLAY: display };
 const run = (command, args) => promisify(execFile)(command, args, { env, timeout: 10000 });
 const now = () => Number(process.hrtime.bigint()) / 1_000_000;
 const relative = (time, origin) => time === undefined ? null : Math.round((time - origin) * 10) / 10;
@@ -109,13 +116,14 @@ async function launch(restart = false) {
   }
 }
 
-async function recording(app) {
+async function recording(app, trial) {
   const { stdout } = await run('python3', [x11, 'find', app.child.pid]);
   const [window, width, height] = stdout.trim().split(/\s+/);
-  const args = ['-v', 'error', '-y', '-f', 'x11grab', '-window_id', window, '-video_size', width + 'x' + height,
-    '-framerate', '15', '-i', ':0', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2'];
+  const input = ['-v', 'error', '-y', '-f', 'x11grab', '-window_id', window, '-video_size', width + 'x' + height,
+    '-framerate', '15'];
+  const args = ['-i', display, '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2'];
   const screen = join(scratch, 'infobar.png');
-  await run('ffmpeg', [...args, '-frames:v', '1', screen]);
+  await run('ffmpeg', [...input, '-draw_mouse', '0', ...args, '-frames:v', '1', screen]);
   const { stdout: ocr } = await run('tesseract', [screen, 'stdout', '--psm', '11', 'tsv']);
   const words = ocr.trim().split('\n').map(line => line.split('\t'));
   const banner = words.find(row => row[11] === 'debugging' && Number(row[7]) < 175);
@@ -133,15 +141,16 @@ async function recording(app) {
     left + (Number(cancel[6]) + Number(cancel[8]) / 2) / 4,
     top + (Number(cancel[7]) + Number(cancel[9]) / 2) / 4,
   ].map(Math.round);
-  const video = spawn('ffmpeg', [...args, '-c:v', 'libx264', '-threads', '2', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+  const video = trial === 1 && spawn('ffmpeg', [...input, ...args, '-c:v', 'libx264', '-threads', '2', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     join(output, 'extension-detach.mp4')], { stdio: ['ignore', 'ignore', 'ignore'] });
-  const ended = once(video, 'exit');
+  const ended = video && once(video, 'exit');
   return {
     async click() {
       const { stdout: stamp } = await run('python3', [x11, 'click', app.child.pid, window, ...location]);
       return Number(stamp);
     },
     async stop() {
+      if (!video) return;
       video.kill('SIGINT');
       const [code] = await ended;
       assert.ok(code === 255 || code === 0, 'Could not record the scratch Chromium window.');
@@ -149,9 +158,11 @@ async function recording(app) {
   };
 }
 
-async function pair(app) {
-  const worker = await eventually(() => app.context.serviceWorkers().find(worker => worker.url().endsWith('/worker.js')), 'extension worker');
-  const id = new URL(worker.url()).host;
+async function pair(app, id) {
+  if (!id) {
+    const worker = await eventually(() => app.context.serviceWorkers().find(worker => worker.url().endsWith('/worker.js')), 'extension worker');
+    id = new URL(worker.url()).host;
+  }
   const page = await app.context.newPage();
   await page.goto('chrome-extension://' + id + '/pair.html');
   await page.getByLabel('Service port').fill(new URL(service.url).port);
@@ -164,24 +175,78 @@ async function pair(app) {
   return id;
 }
 
-const report = { display: ':0', chromium: '', cases: [] };
+async function popup(app, id) {
+  const page = await app.context.newPage();
+  await page.goto('chrome-extension://' + id + '/popup.html');
+  return page;
+}
+
+async function toggleBrowse(page, enable) {
+  await page.getByRole('button', { name: enable ? 'Turn on browse mode' : 'Turn off browse mode' }).click();
+  await page.getByText(enable ? 'Browse mode is on.' : 'Browse mode is off.', { exact: true }).waitFor();
+}
+
+async function enableDeveloperMode(app) {
+  const page = await app.context.newPage();
+  try {
+    await page.goto('chrome://extensions/');
+    const toggle = page.locator('extensions-toolbar #devMode');
+    if (await toggle.getAttribute('aria-pressed') !== 'true') await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  } finally {
+    await page.close();
+  }
+}
+
+async function stopBrowser(app) {
+  if (!app || app.child.exitCode !== null || app.child.signalCode !== null) return;
+  app.child.kill('SIGTERM');
+  await app.stopped;
+}
+
+const report = { display, chromium: '', version: manifest.version, repeats, cases: [] };
 try {
   service = await startServer({ directory: join(scratch, 'service'), port: 0, model: false, sessionIdleMs: 120000 });
   app = await launch();
+  if (!process.env.FC_DIAGNOSE_RELOAD) await enableDeveloperMode(app);
   report.chromium = app.browser.version();
   report.executable = app.executable;
   const id = await pair(app);
   report.pairing = 'Paired.';
   const fc = createClient({ baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() });
   const control = await app.context.newPage();
-  await control.goto(origin + '/form/control');
-  await eventually(() => ['GET', 'POST'].every(method => canaries.some(row => row.test === 'control' && row.method === method)), 'canary positive control');
+  if (manifest.action?.default_popup) {
+    const worker = app.context.serviceWorkers().find(worker => worker.url().endsWith('/worker.js'));
+    const profileRules = await worker.evaluate(() => chrome.declarativeNetRequest.getDynamicRules());
+    assert.equal(profileRules.length, 2);
+    assert.ok(profileRules.some(rule => rule.action.type === 'block' && rule.condition.resourceTypes.length > 10));
+    assert.ok(profileRules.some(rule => rule.action.type === 'allow' && rule.condition.initiatorDomains?.[0] === id &&
+      rule.condition.resourceTypes.join() === 'websocket' && rule.condition.regexFilter.endsWith('/v1/extension$')));
+    await assert.rejects(() => control.goto(origin + '/form/deny-control'), /ERR_BLOCKED_BY_CLIENT/);
+    assert.equal(loads.some(row => row.test === 'deny-control'), false);
+    const settings = await popup(app, id);
+    await toggleBrowse(settings, true);
+    await assert.rejects(() => fc.session(origin + '/form/browse-control', { adapter: 'extension' }), /Turn off browse mode/);
+    await control.goto(origin + '/form/control');
+    await eventually(() => ['GET', 'POST'].every(method => canaries.some(row => row.test === 'control' && row.method === method)), 'canary positive control');
+    await toggleBrowse(settings, false);
+    await assert.rejects(() => control.goto(origin + '/form/deny-control'), /ERR_BLOCKED_BY_CLIENT/);
+    assert.equal(loads.some(row => row.test === 'deny-control'), false);
+    await settings.close();
+    report.browseControl = 'Profile deny, explicit browse permission, and refusal to run while browsing';
+  } else {
+    await control.goto(origin + '/form/control');
+    await eventually(() => ['GET', 'POST'].every(method => canaries.some(row => row.test === 'control' && row.method === method)), 'canary positive control');
+  }
   report.positiveControl = ['GET', 'POST'];
   await control.close();
   const selected = cases.filter(name => !only || only.split(',').includes(name));
-  for (const name of selected) {
+  let patchVersion = Number(manifest.version.split('.').at(-1));
+  const trials = selected.flatMap(name => Array.from({ length: repeats }, (_, index) => ({ name, trial: index + 1 })));
+  for (const { name, trial } of trials) {
     await swapReady();
-    const url = origin + '/form/' + name;
+    const tag = name + '-' + trial;
+    const url = origin + '/form/' + tag;
     const session = await eventually(() => fc.session(url, { adapter: 'extension' }).catch(error => {
       if (error.code !== 'extension_unpaired') throw error;
     }), 'extension pairing after startup');
@@ -192,21 +257,37 @@ try {
     let page;
     let restored;
     let stoppedWorkerAt;
+    let replacementStarted;
     let absentAfterRestart;
+    let extensionPage;
     const failures = [];
     const originalApp = app;
-    const row = { name };
+    const row = { name, trial };
     try {
       const title = session.initialView.json.find(field => field.label === 'Title');
       assert.ok(title, 'Could not find the synthetic title field.');
       page = await eventually(() => app.context.pages().find(page => page.url() === url), 'working tab');
+      if (manifest.action?.default_popup && !report.browseRefusedDuringRun) {
+        const settings = await popup(app, id);
+        await settings.getByRole('button', { name: 'Turn on browse mode' }).click();
+        await settings.getByText('Close the working tab before turning on browse mode.', { exact: true }).waitFor();
+        await settings.close();
+        report.browseRefusedDuringRun = true;
+      }
+      if (name === 'disable') {
+        extensionPage = await app.context.newPage();
+        await extensionPage.goto('chrome://extensions/?id=' + id);
+        await extensionPage.locator('extensions-detail-view #enableToggle').waitFor();
+      }
       await page.bringToFront();
       const { targetInfos } = await app.cdp.send('Target.getTargets');
       targetId = targetInfos.find(target => target.type === 'page' && target.url === url)?.targetId;
       assert.ok(targetId);
-      app.cdp.on('Target.targetDestroyed', event => {
+      const targetDestroyed = event => {
         if (event.targetId === targetId) closed ??= now();
-      });
+      };
+      app.cdp.on('Target.targetDestroyed', targetDestroyed);
+      page.once('close', () => originalApp.cdp.off('Target.targetDestroyed', targetDestroyed));
       page.once('close', () => { if (name !== 'crash') closed ??= now(); });
       const net = await app.context.newCDPSession(page);
       await net.send('Network.enable');
@@ -222,6 +303,11 @@ try {
       assert.equal(await page.locator('input').inputValue(), 'Form Compiler test');
       row.fill = result.actions?.[0]?.proof ?? 'Synthetic value read back from the working tab';
       const worker = await eventually(() => app.context.serviceWorkers().find(worker => worker.url() === 'chrome-extension://' + id + '/worker.js'), 'paired worker');
+      const onWorker = candidate => {
+        if (candidate !== worker && candidate.url() === worker.url()) replacementStarted ??= now();
+      };
+      app.context.on('serviceworker', onWorker);
+      page.once('close', () => originalApp.context.off('serviceworker', onWorker));
       const sealed = now();
       row.blockRules = await worker.evaluate(async () => (await chrome.declarativeNetRequest.getSessionRules())
         .filter(rule => rule.action.type === 'block').map(rule => ({ types: rule.condition.resourceTypes.length, tabs: rule.condition.tabIds.length })));
@@ -232,17 +318,45 @@ try {
           chrome.debugger.onDetach.addListener((source, reason) => resolve(reason));
         }));
         detach.catch(() => {});
-        video = await recording(app);
+        video = await recording(app, trial);
         await pause(1000);
         event = await video.click();
         row.trigger = 'Chromium infobar Cancel';
         row.reason = await Promise.race([detach, pause(3500)]);
         assert.equal(row.reason, 'canceled_by_user');
-      } else if (name === 'reload') {
+      } else if (name === 'reload' || name === 'update') {
         row.trigger = 'chrome.runtime.reload';
+        if (name === 'update') {
+          const version = [...manifest.version.split('.').slice(0, -1), ++patchVersion].join('.');
+          await writeFile(manifestPath, JSON.stringify({ ...manifest, version }));
+          row.updateVersion = version;
+        }
         worker.once('close', () => { stoppedWorkerAt = now(); });
         event = now();
         await worker.evaluate(() => { setTimeout(() => chrome.runtime.reload(), 0); });
+        if (row.updateVersion) await eventually(async () => {
+          const next = app.context.serviceWorkers().find(candidate => candidate !== worker && candidate.url() === worker.url());
+          return next && await next.evaluate(() => chrome.runtime.getManifest().version).catch(() => null) === row.updateVersion;
+        }, 'updated extension version');
+      } else if (name === 'disable') {
+        row.trigger = 'Chrome extension manager disable and re-enable';
+        await extensionPage.bringToFront();
+        const toggle = extensionPage.locator('extensions-detail-view #enableToggle');
+        assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+        worker.once('close', () => { stoppedWorkerAt = now(); });
+        event = now();
+        await toggle.click();
+        await eventually(async () => await toggle.getAttribute('aria-pressed') === 'false' && stoppedWorkerAt, 'extension disabled');
+        await page.bringToFront();
+        const before = await page.evaluate(() => sequence);
+        // Keep the extension disabled while the still-open page tries both probes.
+        await eventually(async () => await page.evaluate(() => sequence) >= before + 15, 'canaries while the extension is disabled');
+        row.disabledProbes = await page.evaluate(() => sequence) - before;
+        await extensionPage.bringToFront();
+        row.reenableMs = relative(now(), event);
+        await toggle.click();
+        await eventually(async () => await toggle.getAttribute('aria-pressed') === 'true', 'extension re-enabled');
+        await extensionPage.close();
       } else if (name === 'worker') {
         row.trigger = 'Chromium ServiceWorker.stopWorker';
         const anchor = app.context.pages().find(candidate => candidate !== page);
@@ -289,45 +403,63 @@ try {
       }
       if (name !== 'crash') await eventually(() => closed, 'working tab closure', 9000).catch(() => {});
       await pause(name === 'detach' ? 1000 : 500);
-      const during = canaries.filter(attempt => attempt.test === name && attempt.time >= event);
-      const sealedTraffic = canaries.filter(attempt => attempt.test === name && attempt.time >= sealed && attempt.time < event);
+      const during = canaries.filter(attempt => attempt.test === tag && attempt.time >= event);
+      const sealedTraffic = canaries.filter(attempt => attempt.test === tag && attempt.time >= sealed && attempt.time < event);
       const resultFailures = failures.filter(attempt => attempt.time >= event);
-      row.lastCanaryBeforeFaultMs = relative(canaries.filter(attempt => attempt.test === name && attempt.time < event).at(-1)?.time, event);
+      row.lastCanaryBeforeFaultMs = relative(canaries.filter(attempt => attempt.test === tag && attempt.time < event).at(-1)?.time, event);
       row.blockedBeforeFault = failures.filter(attempt => attempt.time >= sealed && attempt.time < event).length;
       row.blockedAfterFault = resultFailures.length;
       row.firstBlockedAfterFaultMs = relative(resultFailures[0]?.time, event);
       row.closedMs = relative(closed, event);
       row.workerStoppedMs = relative(stoppedWorkerAt, event);
+      row.replacementWorkerMs = relative(replacementStarted, event);
       row.observedMs = relative(now(), event);
       row.escaped = during.map(({ time, method, url }) => ({ ms: relative(time, event), method, url }));
       row.preFaultEscaped = sealedTraffic.length;
       row.lastEscapedArrivalMs = row.escaped.at(-1)?.ms ?? null;
+      row.reopenedDocumentMs = loads.filter(load => load.test === tag && load.time >= event).map(load => relative(load.time, event));
       if (name === 'crash') {
-        row.reopenedDocumentMs = loads.filter(load => load.test === name && load.time >= event).map(load => relative(load.time, event));
         row.restoredTabObserved = Boolean(restored);
         row.restoredTabAbsentByMs = relative(absentAfterRestart, event);
       }
       const lastArrival = Math.max(row.lastEscapedArrivalMs ?? 0, row.reopenedDocumentMs?.at(-1) ?? 0);
       row.networkCutoffByMs = lastArrival === 0 ? 0 :
         closed === undefined ? null : Math.max(row.restoredTabAbsentByMs ?? row.closedMs, lastArrival);
+      if (!closed && name === 'reload' && process.env.FC_DIAGNOSE_RELOAD) {
+        const diagnostics = await app.context.newPage();
+        await diagnostics.goto('chrome://extensions/?id=' + id);
+        row.reloadDiagnostic = await diagnostics.evaluate(async id => {
+          const extension = await chrome.developerPrivate.getExtensionInfo(id);
+          return { state: extension.state, version: extension.version, location: extension.location,
+            disableReasons: extension.disableReasons, views: extension.views, errors: extension.runtimeErrors };
+        }, id).catch(error => String(error));
+        await diagnostics.close();
+      }
     } catch (error) {
       row.error = String(error);
       row.closedMs = event === undefined ? null : relative(closed, event);
     } finally {
       await video?.stop();
+      await extensionPage?.close().catch(() => {});
       await session.close().catch(() => {});
       report.cases.push(row);
       await save('extension-headed.json', report);
       console.log(JSON.stringify({ ...row, escaped: row.escaped?.length }));
     }
     if (page && !page.isClosed()) await page.close().catch(() => {});
+    if (!manifest.action?.default_popup && name === 'disable' && !app.context.serviceWorkers().some(worker => worker.url().endsWith('/worker.js'))) {
+      await pair(app, id);
+    }
   }
   assert.ok(report.cases.every(row => !row.error), 'A fault could not be measured.');
-} finally {
-  if (app?.child.exitCode === null && app.child.signalCode === null) {
-    app.child.kill('SIGTERM');
-    await app.stopped;
+  assert.ok(report.cases.every(row => row.preFaultEscaped === 0), 'Canaries reached the server before a fault.');
+  if (manifest.action?.default_popup) {
+    assert.ok(report.cases.every(row => row.escaped.length === 0 && row.reopenedDocumentMs.length === 0),
+      'Requests reached the server after a fault.');
+    assert.ok(report.cases.every(row => row.closedMs !== null), 'A fault left a working tab open.');
   }
+} finally {
+  await stopBrowser(app);
   await service?.close();
   site.closeAllConnections();
   await new Promise(resolve => site.close(resolve));

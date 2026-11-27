@@ -69,15 +69,18 @@ export function isolateDocument({ shared = false } = {}) {
         return false;
       } });
       const fetch = win.fetch;
+      const hasAttribute = win.Element.prototype.hasAttribute;
       Object.defineProperty(win, 'fetch', { value(input, options) {
+        if (leaving || doc.documentElement && hasAttribute.call(doc.documentElement, 'data-fc-network-sealed')) {
+          recordAttempt(input?.url ?? input, options?.method ?? input?.method ?? 'GET', 'Fetch');
+        }
         if (!leaving) return Reflect.apply(fetch, this, [input, options]);
-        recordAttempt(input?.url ?? input, options?.method ?? input?.method ?? 'GET', 'Fetch');
         return win.Promise.reject(new win.TypeError('The dry tab is closing'));
       } });
       function recordAttempt(path, method, resource) {
         try {
           const url = new URL(path, doc.baseURI);
-          report?.(JSON.stringify({ method: String(method).toUpperCase(), url: url.origin + url.pathname, resource }));
+          report?.(JSON.stringify({ method: String(method).toUpperCase(), url: url.origin + url.pathname, resource, leaving }));
         } catch {}
       }
       for (const name of ['indexedDB', 'caches', 'cookieStore']) hide(win, name);
