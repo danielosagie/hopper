@@ -1,0 +1,1483 @@
+{
+  "ready": {
+    "ms": 2553.34,
+    "start": {
+      "loadavg": "3.28 4.49 3.22 3/728 573013",
+      "ioAvg10": {
+        "some": 0.04,
+        "full": 0.03
+      }
+    },
+    "end": {
+      "loadavg": "3.28 4.49 3.22 3/883 573175",
+      "ioAvg10": {
+        "some": 0.76,
+        "full": 0.57
+      }
+    }
+  },
+  "elapsed": {
+    "ms": 8508.77,
+    "start": {
+      "loadavg": "3.28 4.49 3.22 6/881 573173",
+      "ioAvg10": {
+        "some": 0.04,
+        "full": 0.03
+      }
+    },
+    "end": {
+      "loadavg": "3.39 4.48 3.23 3/887 573239",
+      "ioAvg10": {
+        "some": 0.34,
+        "full": 0.25
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "Extract listing",
+      "timing": {
+        "ms": 593.38,
+        "start": {
+          "loadavg": "3.28 4.49 3.22 3/883 573175",
+          "ioAvg10": {
+            "some": 0.76,
+            "full": 0.57
+          }
+        },
+        "end": {
+          "loadavg": "3.34 4.48 3.22 7/893 573195",
+          "ioAvg10": {
+            "some": 0.76,
+            "full": 0.57
+          }
+        }
+      },
+      "modelCalls": 1,
+      "link": "http://127.0.0.1:37473/#runs/ba63eb8e-7e6c-4a69-b495-088639142718",
+      "result": {
+        "data": {
+          "condition": "Used - Like New",
+          "price": 45,
+          "title": "Linen button-down shirt"
+        },
+        "proof": [
+          {
+            "path": "/condition",
+            "node": {
+              "backendNodeId": 23,
+              "frame": "F2DBCE3C2DEB6AF99DC45901FC657494",
+              "tag": "dd"
+            },
+            "text": "Used - Like New"
+          },
+          {
+            "path": "/price",
+            "node": {
+              "backendNodeId": 17,
+              "frame": "F2DBCE3C2DEB6AF99DC45901FC657494",
+              "tag": "div"
+            },
+            "text": "$45.00"
+          },
+          {
+            "path": "/title",
+            "node": {
+              "backendNodeId": 14,
+              "frame": "F2DBCE3C2DEB6AF99DC45901FC657494",
+              "tag": "h1"
+            },
+            "text": "Linen button-down shirt"
+          }
+        ],
+        "missing": [],
+        "valid": true,
+        "errors": [],
+        "cache": "miss",
+        "modelCalls": 1,
+        "model": {
+          "timing": {
+            "ms": 458.77,
+            "start": {
+              "loadavg": "3.28 4.49 3.22 3/883 573185",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 3/893 573195",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            }
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 216,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        "kind": {
+          "family": "fixture.invalid",
+          "path": "/item/:listing",
+          "structure": [
+            "listing",
+            false,
+            false,
+            true
+          ],
+          "name": "listing",
+          "id": "64ab3d167f91ee9a"
+        },
+        "url": "https://fixture.invalid/item/100",
+        "timings": {
+          "extract": {
+            "ms": 462.65,
+            "start": {
+              "loadavg": "3.28 4.49 3.22 3/885 573185",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 4/893 573195",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            }
+          },
+          "load": {
+            "ms": 14.8,
+            "start": {
+              "loadavg": "3.28 4.49 3.22 6/891 573183",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            },
+            "end": {
+              "loadavg": "3.28 4.49 3.22 5/891 573183",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            }
+          },
+          "compile": {
+            "ms": 10.85,
+            "start": {
+              "loadavg": "3.28 4.49 3.22 4/891 573183",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            },
+            "end": {
+              "loadavg": "3.28 4.49 3.22 2/893 573185",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            }
+          },
+          "total": {
+            "ms": 555.81,
+            "start": {
+              "loadavg": "3.28 4.49 3.22 4/883 573175",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 4/893 573195",
+              "ioAvg10": {
+                "some": 0.76,
+                "full": 0.57
+              }
+            }
+          }
+        },
+        "safety": {
+          "documents": [
+            {
+              "url": "https://fixture.invalid/item/100"
+            }
+          ],
+          "graphqlRequests": [],
+          "optionReads": [],
+          "blocked": {},
+          "released": {},
+          "teardownRequests": [],
+          "writesReleased": 0,
+          "frozenAttempts": 0,
+          "continuations": 0,
+          "blockedClicks": 0,
+          "clicks": [],
+          "commitClicks": 0,
+          "blockedFormSubmits": 0,
+          "submits": 0,
+          "verified": true
+        },
+        "runId": "ba63eb8e-7e6c-4a69-b495-088639142718",
+        "status": "passed"
+      }
+    },
+    {
+      "step": "Navigate to application",
+      "timing": {
+        "ms": 113.22,
+        "start": {
+          "loadavg": "3.34 4.48 3.22 4/895 573197",
+          "ioAvg10": {
+            "some": 0.62,
+            "full": 0.46
+          }
+        },
+        "end": {
+          "loadavg": "3.34 4.48 3.22 3/896 573208",
+          "ioAvg10": {
+            "some": 0.62,
+            "full": 0.46
+          }
+        }
+      },
+      "modelCalls": 0,
+      "link": "http://127.0.0.1:37473/#runs/a6e45b10-67b8-4fb2-8c57-eb88111e9fc0",
+      "result": {
+        "runId": "a6e45b10-67b8-4fb2-8c57-eb88111e9fc0",
+        "status": "passed",
+        "view": {
+          "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+          "kind": {
+            "family": "lever",
+            "path": "/:company/:id/apply",
+            "structure": [
+              "application"
+            ],
+            "name": "application",
+            "id": "886f723447ea5a04"
+          },
+          "heading": "Product Engineer",
+          "title": "Product Engineer",
+          "regions": [],
+          "text": "# Product Engineer\nlever application /:company/:id/apply\nHeading Contact details\nApplication form · 3 fields",
+          "items": [],
+          "lists": [],
+          "fieldCount": 3,
+          "form": [
+            {
+              "kind": "text",
+              "label": "First name",
+              "group": "Contact details",
+              "commit": false
+            },
+            {
+              "kind": "text",
+              "label": "Last name",
+              "group": "Contact details",
+              "commit": false
+            },
+            {
+              "kind": "text",
+              "label": "Email",
+              "group": "Contact details",
+              "commit": false
+            },
+            {
+              "kind": "button",
+              "label": "Continue",
+              "group": "Contact details",
+              "commit": true
+            }
+          ]
+        },
+        "path": [
+          {
+            "from": {
+              "family": "lever",
+              "path": "/:company",
+              "structure": [
+                "job board"
+              ],
+              "name": "job board",
+              "id": "4b830a06558d6bc5"
+            },
+            "fromUrl": "https://jobs.lever.co/f8-fixture",
+            "action": {
+              "id": 1,
+              "op": "link",
+              "label": "Product Engineer",
+              "node": {
+                "backendNodeId": 9,
+                "frame": "A1389B2D81A806EE610AD67148C9E2DE"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+            },
+            "source": "rule",
+            "to": {
+              "family": "lever",
+              "path": "/:company/:id",
+              "structure": [
+                "job posting"
+              ],
+              "name": "job posting",
+              "id": "1ecf5cccdba7e511"
+            },
+            "toUrl": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+          },
+          {
+            "from": {
+              "family": "lever",
+              "path": "/:company/:id",
+              "structure": [
+                "job posting"
+              ],
+              "name": "job posting",
+              "id": "1ecf5cccdba7e511"
+            },
+            "fromUrl": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "action": {
+              "id": 1,
+              "op": "link",
+              "label": "Apply for this job",
+              "node": {
+                "backendNodeId": 17,
+                "frame": "A1389B2D81A806EE610AD67148C9E2DE"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+            },
+            "source": "rule",
+            "to": {
+              "family": "lever",
+              "path": "/:company/:id/apply",
+              "structure": [
+                "application"
+              ],
+              "name": "application",
+              "id": "886f723447ea5a04"
+            },
+            "toUrl": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://jobs.lever.co/f8-fixture",
+            "load": {
+              "ms": 10.96,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 4/903 573205",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 6/903 573205",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "httpStatus": 200,
+            "compile": {
+              "ms": 8.42,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 6/903 573205",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 4/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "kind": {
+              "family": "lever",
+              "path": "/:company",
+              "structure": [
+                "job board"
+              ],
+              "name": "job board",
+              "id": "4b830a06558d6bc5"
+            },
+            "view": {
+              "url": "https://jobs.lever.co/f8-fixture",
+              "kind": {
+                "family": "lever",
+                "path": "/:company",
+                "structure": [
+                  "job board"
+                ],
+                "name": "job board",
+                "id": "4b830a06558d6bc5"
+              },
+              "heading": "Open jobs",
+              "title": "",
+              "regions": [
+                "main"
+              ],
+              "text": "# Open jobs\nlever job board /:company\n## main\n1 link Product Engineer",
+              "items": [
+                {
+                  "id": 1,
+                  "label": "Product Engineer",
+                  "op": "link",
+                  "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+                }
+              ],
+              "lists": []
+            },
+            "tokens": {
+              "tokenizer": "o200k_base",
+              "view": 18
+            }
+          },
+          {
+            "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "load": {
+              "ms": 12.04,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 2/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 6/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "httpStatus": 200,
+            "compile": {
+              "ms": 3.27,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 7/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 3/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "kind": {
+              "family": "lever",
+              "path": "/:company/:id",
+              "structure": [
+                "job posting"
+              ],
+              "name": "job posting",
+              "id": "1ecf5cccdba7e511"
+            },
+            "view": {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+              "kind": {
+                "family": "lever",
+                "path": "/:company/:id",
+                "structure": [
+                  "job posting"
+                ],
+                "name": "job posting",
+                "id": "1ecf5cccdba7e511"
+              },
+              "heading": "Product Engineer",
+              "title": "",
+              "regions": [
+                "page"
+              ],
+              "text": "# Product Engineer\nlever job posting /:company/:id\n## page\n1 link Apply for this job",
+              "items": [
+                {
+                  "id": 1,
+                  "label": "Apply for this job",
+                  "op": "link",
+                  "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+                }
+              ],
+              "lists": []
+            },
+            "tokens": {
+              "tokenizer": "o200k_base",
+              "view": 22
+            }
+          },
+          {
+            "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+            "load": {
+              "ms": 11.05,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 3/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 4/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "httpStatus": 200,
+            "compile": {
+              "ms": 11.44,
+              "start": {
+                "loadavg": "3.34 4.48 3.22 5/904 573206",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              },
+              "end": {
+                "loadavg": "3.34 4.48 3.22 3/906 573208",
+                "ioAvg10": {
+                  "some": 0.62,
+                  "full": 0.46
+                }
+              }
+            },
+            "kind": {
+              "family": "lever",
+              "path": "/:company/:id/apply",
+              "structure": [
+                "application"
+              ],
+              "name": "application",
+              "id": "886f723447ea5a04"
+            },
+            "view": {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+              "kind": {
+                "family": "lever",
+                "path": "/:company/:id/apply",
+                "structure": [
+                  "application"
+                ],
+                "name": "application",
+                "id": "886f723447ea5a04"
+              },
+              "heading": "Product Engineer",
+              "title": "Product Engineer",
+              "regions": [],
+              "text": "# Product Engineer\nlever application /:company/:id/apply\nHeading Contact details\nApplication form · 3 fields",
+              "items": [],
+              "lists": [],
+              "fieldCount": 3,
+              "form": [
+                {
+                  "kind": "text",
+                  "label": "First name",
+                  "group": "Contact details",
+                  "commit": false
+                },
+                {
+                  "kind": "text",
+                  "label": "Last name",
+                  "group": "Contact details",
+                  "commit": false
+                },
+                {
+                  "kind": "text",
+                  "label": "Email",
+                  "group": "Contact details",
+                  "commit": false
+                },
+                {
+                  "kind": "button",
+                  "label": "Continue",
+                  "group": "Contact details",
+                  "commit": true
+                }
+              ]
+            },
+            "tokens": {
+              "tokenizer": "o200k_base",
+              "view": 24
+            }
+          }
+        ],
+        "goal": "Open the first Engineer job at this company, fill the application with this profile, stop before submit.",
+        "reached": true,
+        "modelCalls": 0,
+        "map": {
+          "matched": 0,
+          "steps": 2
+        },
+        "timings": {
+          "total": {
+            "ms": 66.84,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/903 573205",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 3/906 573208",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            }
+          },
+          "network": {
+            "ms": 30.76,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/903 573205",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 3/906 573208",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            }
+          },
+          "processing": {
+            "ms": 36.08,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/903 573205",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 3/906 573208",
+              "ioAvg10": {
+                "some": 0.62,
+                "full": 0.46
+              }
+            }
+          }
+        },
+        "safety": {
+          "documents": [
+            {
+              "url": "https://jobs.lever.co/f8-fixture"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+            }
+          ],
+          "graphqlRequests": [],
+          "optionReads": [],
+          "blocked": {},
+          "released": {},
+          "teardownRequests": [],
+          "writesReleased": 0,
+          "frozenAttempts": 0,
+          "continuations": 0,
+          "blockedClicks": 0,
+          "clicks": [],
+          "commitClicks": 0,
+          "blockedFormSubmits": 0,
+          "submits": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "step": "Fill two-step form",
+      "timing": {
+        "ms": 290.67,
+        "start": {
+          "loadavg": "3.34 4.48 3.22 2/890 573211",
+          "ioAvg10": {
+            "some": 0.51,
+            "full": 0.38
+          }
+        },
+        "end": {
+          "loadavg": "3.34 4.48 3.22 3/891 573222",
+          "ioAvg10": {
+            "some": 0.51,
+            "full": 0.38
+          }
+        }
+      },
+      "modelCalls": 0,
+      "link": "http://127.0.0.1:37473/#runs/34d4d2f4-05d3-4bb0-aa62-ee9f72412bef",
+      "result": {
+        "runId": "34d4d2f4-05d3-4bb0-aa62-ee9f72412bef",
+        "status": "passed",
+        "url": "https://jobs.lever.co/f8-fixture",
+        "goal": "Open the first Engineer job at this company, fill the application with this profile, stop before submit.",
+        "stopAt": "submit",
+        "stop": {
+          "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+          "step": "questions",
+          "label": "Submit application",
+          "node": {
+            "backendNodeId": 77,
+            "frame": "FA731C47E8048A621E65AF992CCF4E7E"
+          },
+          "verified": true
+        },
+        "path": [
+          {
+            "op": "open",
+            "url": "https://jobs.lever.co/f8-fixture",
+            "proof": {
+              "heading": "Open jobs",
+              "httpStatus": 200,
+              "kind": {
+                "family": "lever",
+                "path": "/:company",
+                "structure": [
+                  "job board"
+                ],
+                "name": "job board",
+                "id": "4b830a06558d6bc5"
+              }
+            }
+          },
+          {
+            "op": "navigate",
+            "from": "https://jobs.lever.co/f8-fixture",
+            "to": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "source": "map",
+            "proof": {
+              "id": 1,
+              "op": "link",
+              "label": "Product Engineer",
+              "node": {
+                "backendNodeId": 9,
+                "frame": "FA731C47E8048A621E65AF992CCF4E7E"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+              "verified": true
+            }
+          },
+          {
+            "op": "navigate",
+            "from": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "to": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+            "source": "map",
+            "proof": {
+              "id": 1,
+              "op": "link",
+              "label": "Apply for this job",
+              "node": {
+                "backendNodeId": 17,
+                "frame": "FA731C47E8048A621E65AF992CCF4E7E"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+              "verified": true
+            }
+          },
+          {
+            "op": "fill",
+            "step": "contact",
+            "proof": [
+              {
+                "id": 1,
+                "key": "first",
+                "label": "First name",
+                "required": true,
+                "kind": "text",
+                "asked": "Taylor",
+                "onPage": "Taylor",
+                "match": true
+              },
+              {
+                "id": 2,
+                "key": "last",
+                "label": "Last name",
+                "required": true,
+                "kind": "text",
+                "asked": "Fixture",
+                "onPage": "Fixture",
+                "match": true
+              },
+              {
+                "id": 3,
+                "key": "email",
+                "label": "Email",
+                "required": true,
+                "kind": "text",
+                "asked": "test@example.com",
+                "onPage": "test@example.com",
+                "match": true
+              }
+            ]
+          },
+          {
+            "op": "continue",
+            "id": 53,
+            "from": "contact",
+            "to": "questions",
+            "label": "Continue",
+            "node": {
+              "backendNodeId": 53,
+              "frame": "FA731C47E8048A621E65AF992CCF4E7E"
+            },
+            "verified": true,
+            "proof": {
+              "guardClicks": 1,
+              "blockedClicks": 0,
+              "blockedFormSubmits": 0,
+              "networkAttempts": 0,
+              "writesReleased": 0,
+              "changed": true
+            }
+          },
+          {
+            "op": "fill",
+            "step": "questions",
+            "proof": [
+              {
+                "id": 1,
+                "key": "website",
+                "label": "Portfolio URL",
+                "required": true,
+                "kind": "text",
+                "asked": "https://example.com",
+                "onPage": "https://example.com",
+                "match": true
+              },
+              {
+                "id": 2,
+                "key": "sponsor",
+                "label": "Will you require sponsorship?",
+                "required": true,
+                "kind": "native dropdown",
+                "asked": "No",
+                "onPage": "No",
+                "match": true
+              }
+            ]
+          },
+          {
+            "op": "stop",
+            "proof": {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+              "step": "questions",
+              "label": "Submit application",
+              "node": {
+                "backendNodeId": 77,
+                "frame": "FA731C47E8048A621E65AF992CCF4E7E"
+              },
+              "verified": true
+            }
+          }
+        ],
+        "proof": [
+          {
+            "step": "contact",
+            "id": 1,
+            "key": "first",
+            "label": "First name",
+            "required": true,
+            "kind": "text",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "match": true
+          },
+          {
+            "step": "contact",
+            "id": 2,
+            "key": "last",
+            "label": "Last name",
+            "required": true,
+            "kind": "text",
+            "asked": "Fixture",
+            "onPage": "Fixture",
+            "match": true
+          },
+          {
+            "step": "contact",
+            "id": 3,
+            "key": "email",
+            "label": "Email",
+            "required": true,
+            "kind": "text",
+            "asked": "test@example.com",
+            "onPage": "test@example.com",
+            "match": true
+          },
+          {
+            "step": "questions",
+            "id": 1,
+            "key": "website",
+            "label": "Portfolio URL",
+            "required": true,
+            "kind": "text",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "match": true
+          },
+          {
+            "step": "questions",
+            "id": 2,
+            "key": "sponsor",
+            "label": "Will you require sponsorship?",
+            "required": true,
+            "kind": "native dropdown",
+            "asked": "No",
+            "onPage": "No",
+            "match": true
+          }
+        ],
+        "needs": [],
+        "timings": {
+          "total": {
+            "ms": 242.19,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/897 573219",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 2/900 573222",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            }
+          },
+          "navigate": {
+            "ms": 54.54,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/897 573219",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 4/900 573222",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            }
+          },
+          "network": {
+            "ms": 33.58,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 4/897 573219",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            },
+            "end": {
+              "loadavg": "3.34 4.48 3.22 4/900 573222",
+              "ioAvg10": {
+                "some": 0.51,
+                "full": 0.38
+              }
+            }
+          }
+        },
+        "safety": {
+          "documents": [
+            {
+              "url": "https://jobs.lever.co/f8-fixture"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+            }
+          ],
+          "graphqlRequests": [],
+          "optionReads": [],
+          "blocked": {},
+          "released": {},
+          "teardownRequests": [],
+          "writesReleased": 0,
+          "frozenAttempts": 0,
+          "continuations": 1,
+          "blockedClicks": 0,
+          "clicks": [
+            {
+              "targets": [
+                {
+                  "tag": "button",
+                  "id": null,
+                  "submit": false,
+                  "labels": [
+                    "Continue"
+                  ],
+                  "attrs": []
+                }
+              ],
+              "continuation": true
+            }
+          ],
+          "commitClicks": 0,
+          "blockedFormSubmits": 0,
+          "submits": 0,
+          "verified": true
+        },
+        "modelCalls": 0,
+        "cache": [
+          {
+            "step": "contact",
+            "whole": false,
+            "hash": "70f988603d07ecf6a8f07971",
+            "sections": [],
+            "candidates": 1,
+            "crossCompany": false
+          },
+          {
+            "step": "questions",
+            "whole": false,
+            "hash": "4f30000060707c83cb7b1f43",
+            "sections": [],
+            "candidates": 2,
+            "crossCompany": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "Replay from cache",
+      "timing": {
+        "ms": 258.08,
+        "start": {
+          "loadavg": "3.34 4.48 3.22 3/889 573224",
+          "ioAvg10": {
+            "some": 0.41,
+            "full": 0.31
+          }
+        },
+        "end": {
+          "loadavg": "3.39 4.48 3.23 4/889 573237",
+          "ioAvg10": {
+            "some": 0.41,
+            "full": 0.31
+          }
+        }
+      },
+      "modelCalls": 0,
+      "link": "http://127.0.0.1:37473/#runs/7f0f591c-323e-4eb3-b9e8-338a6e701f3b",
+      "result": {
+        "runId": "7f0f591c-323e-4eb3-b9e8-338a6e701f3b",
+        "status": "passed",
+        "url": "https://jobs.lever.co/f8-fixture",
+        "goal": "Open the first Engineer job at this company, fill the application with this profile, stop before submit.",
+        "stopAt": "submit",
+        "stop": {
+          "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+          "step": "questions",
+          "label": "Submit application",
+          "node": {
+            "backendNodeId": 77,
+            "frame": "42BF0627AF4DF7BEC5353296649DA08D"
+          },
+          "verified": true
+        },
+        "path": [
+          {
+            "op": "open",
+            "url": "https://jobs.lever.co/f8-fixture",
+            "proof": {
+              "heading": "Open jobs",
+              "httpStatus": 200,
+              "kind": {
+                "family": "lever",
+                "path": "/:company",
+                "structure": [
+                  "job board"
+                ],
+                "name": "job board",
+                "id": "4b830a06558d6bc5"
+              }
+            }
+          },
+          {
+            "op": "navigate",
+            "from": "https://jobs.lever.co/f8-fixture",
+            "to": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "source": "map",
+            "proof": {
+              "id": 1,
+              "op": "link",
+              "label": "Product Engineer",
+              "node": {
+                "backendNodeId": 9,
+                "frame": "42BF0627AF4DF7BEC5353296649DA08D"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+              "verified": true
+            }
+          },
+          {
+            "op": "navigate",
+            "from": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001",
+            "to": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+            "source": "map",
+            "proof": {
+              "id": 1,
+              "op": "link",
+              "label": "Apply for this job",
+              "node": {
+                "backendNodeId": 17,
+                "frame": "42BF0627AF4DF7BEC5353296649DA08D"
+              },
+              "href": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+              "verified": true
+            }
+          },
+          {
+            "op": "fill",
+            "step": "contact",
+            "proof": [
+              {
+                "id": 1,
+                "key": "first",
+                "label": "First name",
+                "required": true,
+                "kind": "text",
+                "asked": "Taylor",
+                "onPage": "Taylor",
+                "match": true
+              },
+              {
+                "id": 2,
+                "key": "last",
+                "label": "Last name",
+                "required": true,
+                "kind": "text",
+                "asked": "Fixture",
+                "onPage": "Fixture",
+                "match": true
+              },
+              {
+                "id": 3,
+                "key": "email",
+                "label": "Email",
+                "required": true,
+                "kind": "text",
+                "asked": "test@example.com",
+                "onPage": "test@example.com",
+                "match": true
+              }
+            ]
+          },
+          {
+            "op": "continue",
+            "id": 53,
+            "from": "contact",
+            "to": "questions",
+            "label": "Continue",
+            "node": {
+              "backendNodeId": 53,
+              "frame": "42BF0627AF4DF7BEC5353296649DA08D"
+            },
+            "verified": true,
+            "proof": {
+              "guardClicks": 1,
+              "blockedClicks": 0,
+              "blockedFormSubmits": 0,
+              "networkAttempts": 0,
+              "writesReleased": 0,
+              "changed": true
+            }
+          },
+          {
+            "op": "fill",
+            "step": "questions",
+            "proof": [
+              {
+                "id": 1,
+                "key": "website",
+                "label": "Portfolio URL",
+                "required": true,
+                "kind": "text",
+                "asked": "https://example.com",
+                "onPage": "https://example.com",
+                "match": true
+              },
+              {
+                "id": 2,
+                "key": "sponsor",
+                "label": "Will you require sponsorship?",
+                "required": true,
+                "kind": "native dropdown",
+                "asked": "No",
+                "onPage": "No",
+                "match": true
+              }
+            ]
+          },
+          {
+            "op": "stop",
+            "proof": {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply",
+              "step": "questions",
+              "label": "Submit application",
+              "node": {
+                "backendNodeId": 77,
+                "frame": "42BF0627AF4DF7BEC5353296649DA08D"
+              },
+              "verified": true
+            }
+          }
+        ],
+        "proof": [
+          {
+            "step": "contact",
+            "id": 1,
+            "key": "first",
+            "label": "First name",
+            "required": true,
+            "kind": "text",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "match": true
+          },
+          {
+            "step": "contact",
+            "id": 2,
+            "key": "last",
+            "label": "Last name",
+            "required": true,
+            "kind": "text",
+            "asked": "Fixture",
+            "onPage": "Fixture",
+            "match": true
+          },
+          {
+            "step": "contact",
+            "id": 3,
+            "key": "email",
+            "label": "Email",
+            "required": true,
+            "kind": "text",
+            "asked": "test@example.com",
+            "onPage": "test@example.com",
+            "match": true
+          },
+          {
+            "step": "questions",
+            "id": 1,
+            "key": "website",
+            "label": "Portfolio URL",
+            "required": true,
+            "kind": "text",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "match": true
+          },
+          {
+            "step": "questions",
+            "id": 2,
+            "key": "sponsor",
+            "label": "Will you require sponsorship?",
+            "required": true,
+            "kind": "native dropdown",
+            "asked": "No",
+            "onPage": "No",
+            "match": true
+          }
+        ],
+        "needs": [],
+        "timings": {
+          "total": {
+            "ms": 213.96,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 3/897 573232",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            },
+            "end": {
+              "loadavg": "3.39 4.48 3.23 4/900 573237",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            }
+          },
+          "navigate": {
+            "ms": 47.67,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 3/897 573232",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            },
+            "end": {
+              "loadavg": "3.39 4.48 3.23 3/900 573235",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            }
+          },
+          "network": {
+            "ms": 30.11,
+            "start": {
+              "loadavg": "3.34 4.48 3.22 3/897 573232",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            },
+            "end": {
+              "loadavg": "3.39 4.48 3.23 3/900 573235",
+              "ioAvg10": {
+                "some": 0.41,
+                "full": 0.31
+              }
+            }
+          }
+        },
+        "safety": {
+          "documents": [
+            {
+              "url": "https://jobs.lever.co/f8-fixture"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001"
+            },
+            {
+              "url": "https://jobs.lever.co/f8-fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply"
+            }
+          ],
+          "graphqlRequests": [],
+          "optionReads": [],
+          "blocked": {},
+          "released": {},
+          "teardownRequests": [],
+          "writesReleased": 0,
+          "frozenAttempts": 0,
+          "continuations": 1,
+          "blockedClicks": 0,
+          "clicks": [
+            {
+              "targets": [
+                {
+                  "tag": "button",
+                  "id": null,
+                  "submit": false,
+                  "labels": [
+                    "Continue"
+                  ],
+                  "attrs": []
+                }
+              ],
+              "continuation": true
+            }
+          ],
+          "commitClicks": 0,
+          "blockedFormSubmits": 0,
+          "submits": 0,
+          "verified": true
+        },
+        "modelCalls": 0,
+        "cache": [
+          {
+            "step": "contact",
+            "whole": true,
+            "hash": "70f988603d07ecf6a8f07971",
+            "sections": [
+              {
+                "name": "applicant",
+                "hash": "fcd993caa1fd408f725b442a",
+                "source": "lever-f8-fixture",
+                "company": "f8-fixture",
+                "fields": 3
+              }
+            ],
+            "candidates": 1,
+            "crossCompany": false
+          },
+          {
+            "step": "questions",
+            "whole": true,
+            "hash": "4f30000060707c83cb7b1f43",
+            "sections": [
+              {
+                "name": "links",
+                "hash": "4280bce0436e1b62423bf837",
+                "source": "lever-f8-fixture",
+                "company": "f8-fixture",
+                "fields": 1
+              },
+              {
+                "name": "screening",
+                "hash": "739f908e626332fd040de978",
+                "source": "lever-f8-fixture",
+                "company": "f8-fixture",
+                "fields": 1
+              }
+            ],
+            "candidates": 2,
+            "crossCompany": false
+          }
+        ]
+      }
+    }
+  ],
+  "outsideBrowserRequests": [],
+  "warmModel": {
+    "model": {
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "starts": 1,
+      "restarts": 0,
+      "startedAt": "2026-11-27T19:13:35.158Z",
+      "status": "ready",
+      "startup": {
+        "ms": 1746,
+        "start": {
+          "loadavg": "3.28 4.49 3.22 3/795 573083",
+          "ioAvg10": {
+            "some": 0.04,
+            "full": 0.03
+          }
+        },
+        "end": {
+          "loadavg": "3.28 4.49 3.22 3/883 573175",
+          "ioAvg10": {
+            "some": 0.76,
+            "full": 0.57
+          }
+        }
+      },
+      "readyAt": "2026-11-27T19:13:36.904Z"
+    }
+  }
+}

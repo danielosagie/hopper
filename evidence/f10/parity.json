@@ -1,0 +1,3915 @@
+{
+  "mode": "headless full Chromium, persistent test profile",
+  "browser": "148.0.7778.96",
+  "parity": [
+    {
+      "fixture": "facebook",
+      "playwright": {
+        "id": "b9c2d9e0-ab7c-401a-af81-6eb412f59454",
+        "first": {
+          "fingerprint": "aec03fe19ba95e609775c17a",
+          "text": "# Marketplace\n1 file image/*,image/heif,image/heic\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title\n6 text Price\n7 dropdown Category\n8 dropdown Condition\n9 text Description\n10 button More details Attract more interest by including more details.\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "image/*,image/heif,image/heic",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "file",
+              "label": "video/*",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "button",
+              "label": "Add photos or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Add video or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "text",
+              "label": "Title",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "text",
+              "label": "Price",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "dropdown",
+              "label": "Category",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Category",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "dropdown",
+              "label": "Condition",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Condition",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "text",
+              "label": "Description",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "More details Attract more interest by including more details.",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "button",
+              "label": "Next",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 12,
+              "kind": "button",
+              "label": "Save draft",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "aec03fe19ba95e609775c17a",
+          "text": "# Marketplace\n1 file image/*,image/heif,image/heic = \"C:\\\\fakepath\\\\anorha-test.png\"\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title = \"Anorha test - Linen button-down shirt\"\n6 text Price = \"45\"\n7 dropdown Category = \"Women's clothing & shoes\"\n8 dropdown Condition = \"Used - Like New\"\n9 text Description = \"Anorha test listing. Relaxed linen button-down, worn twice, no flaws.\"\n10 button More details Attract more interest by including more details. [open]\n38 dropdown Color\n39 text SKU = \"ANR-TEST-001\"\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "image/*,image/heif,image/heic",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "C:\\fakepath\\anorha-test.png",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "file",
+              "label": "video/*",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "button",
+              "label": "Add photos or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Add video or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "text",
+              "label": "Title",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Anorha test - Linen button-down shirt",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "text",
+              "label": "Price",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "dropdown",
+              "label": "Category",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Women's clothing & shoes",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "dropdown",
+              "label": "Condition",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Used - Like New",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "text",
+              "label": "Description",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "More details Attract more interest by including more details.",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": true,
+              "commit": false
+            },
+            {
+              "id": 38,
+              "kind": "dropdown",
+              "label": "Color",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Color",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 39,
+              "kind": "text",
+              "label": "SKU",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "ANR-TEST-001",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "button",
+              "label": "Next",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 12,
+              "kind": "button",
+              "label": "Save draft",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "aec03fe19ba95e609775c17a",
+        "proof": [
+          {
+            "id": 1,
+            "key": "photo",
+            "label": "image/*,image/heif,image/heic",
+            "required": true,
+            "kind": "file upload",
+            "asked": "anorha-test.png",
+            "onPage": [
+              "anorha-test.png"
+            ],
+            "match": false,
+            "state": "unproven",
+            "file": {
+              "state": "unproven",
+              "expected": {
+                "name": "anorha-test.png",
+                "size": 99
+              },
+              "files": [
+                {
+                  "name": "anorha-test.png",
+                  "size": 99
+                }
+              ]
+            },
+            "reason": "site selection UI missing"
+          },
+          {
+            "id": 5,
+            "key": "title",
+            "label": "Title",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test - Linen button-down shirt",
+            "onPage": "Anorha test - Linen button-down shirt",
+            "match": true
+          },
+          {
+            "id": 6,
+            "key": "price",
+            "label": "Price",
+            "required": true,
+            "kind": "text",
+            "asked": "45",
+            "onPage": "45",
+            "match": true
+          },
+          {
+            "id": 7,
+            "key": "category",
+            "label": "Category",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Women's clothing & shoes",
+            "onPage": "Women's clothing & shoes",
+            "match": true
+          },
+          {
+            "id": 8,
+            "key": "condition",
+            "label": "Condition",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Used - Like New",
+            "onPage": "Used - Like New",
+            "match": true
+          },
+          {
+            "id": 9,
+            "key": "description",
+            "label": "Description",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "match": true
+          },
+          {
+            "id": 39,
+            "key": "sku",
+            "label": "SKU",
+            "required": true,
+            "kind": "text",
+            "asked": "ANR-TEST-001",
+            "onPage": "ANR-TEST-001",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 785.72,
+          "start": {
+            "loadavg": "6.06 4.99 3.41 29/1507 575500",
+            "ioAvg10": {
+              "some": 5.95,
+              "full": 1.61
+            }
+          },
+          "end": {
+            "loadavg": "6.06 4.99 3.41 19/1406 575816",
+            "ioAvg10": {
+              "some": 5.95,
+              "full": 1.61
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 81.52,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 18/1500 575502",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 17/1392 575522",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 27.42,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 16/1392 575522",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 11/1353 575523",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "proof": {
+            "ms": 11.75,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 11/1388 575771",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 21/1388 575771",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 531.29,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 25/1350 575526",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 22/1388 575771",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 559.97,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 16/1392 575522",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 23/1388 575771",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 536.97,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 20/1354 575526",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 34/1388 575771",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "audit": {
+            "ms": 40.51,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 18/1413 575814",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 15/1406 575816",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          },
+          "total": {
+            "ms": 769.54,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 21/1502 575502",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 17/1406 575816",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            }
+          }
+        },
+        "actMs": 519.54
+      },
+      "extension": {
+        "id": "ef821c5b-b8de-4942-bb3f-831c34b60235",
+        "first": {
+          "fingerprint": "aec03fe19ba95e609775c17a",
+          "text": "# Marketplace\n1 file image/*,image/heif,image/heic\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title\n6 text Price\n7 dropdown Category\n8 dropdown Condition\n9 text Description\n10 button More details Attract more interest by including more details.\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "image/*,image/heif,image/heic",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "file",
+              "label": "video/*",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "button",
+              "label": "Add photos or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Add video or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "text",
+              "label": "Title",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "text",
+              "label": "Price",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "dropdown",
+              "label": "Category",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Category",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "dropdown",
+              "label": "Condition",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Condition",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "text",
+              "label": "Description",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "More details Attract more interest by including more details.",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "button",
+              "label": "Next",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 12,
+              "kind": "button",
+              "label": "Save draft",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "aec03fe19ba95e609775c17a",
+          "text": "# Marketplace\n1 file image/*,image/heif,image/heic = \"C:\\\\fakepath\\\\anorha-test.png\"\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title = \"Anorha test - Linen button-down shirt\"\n6 text Price = \"45\"\n7 dropdown Category = \"Women's clothing & shoes\"\n8 dropdown Condition = \"Used - Like New\"\n9 text Description = \"Anorha test listing. Relaxed linen button-down, worn twice, no flaws.\"\n10 button More details Attract more interest by including more details. [open]\n38 dropdown Color\n39 text SKU = \"ANR-TEST-001\"\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "image/*,image/heif,image/heic",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "C:\\fakepath\\anorha-test.png",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "file",
+              "label": "video/*",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "button",
+              "label": "Add photos or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Add video or drag and drop",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "text",
+              "label": "Title",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Anorha test - Linen button-down shirt",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "text",
+              "label": "Price",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "dropdown",
+              "label": "Category",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Women's clothing & shoes",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "dropdown",
+              "label": "Condition",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Used - Like New",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "text",
+              "label": "Description",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "More details Attract more interest by including more details.",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": true,
+              "commit": false
+            },
+            {
+              "id": 38,
+              "kind": "dropdown",
+              "label": "Color",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "Color",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 39,
+              "kind": "text",
+              "label": "SKU",
+              "section": "Marketplace",
+              "visible": true,
+              "value": "ANR-TEST-001",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "button",
+              "label": "Next",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 12,
+              "kind": "button",
+              "label": "Save draft",
+              "section": "Page",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "aec03fe19ba95e609775c17a",
+        "proof": [
+          {
+            "id": 1,
+            "key": "photo",
+            "label": "image/*,image/heif,image/heic",
+            "required": true,
+            "kind": "file upload",
+            "asked": "anorha-test.png",
+            "onPage": [
+              "anorha-test.png"
+            ],
+            "match": false,
+            "state": "unproven",
+            "file": {
+              "expected": {
+                "name": "anorha-test.png",
+                "size": 99
+              },
+              "files": [
+                {
+                  "name": "anorha-test.png",
+                  "size": 99
+                }
+              ],
+              "state": "unproven"
+            },
+            "reason": "site selection UI missing"
+          },
+          {
+            "id": 5,
+            "key": "title",
+            "label": "Title",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test - Linen button-down shirt",
+            "onPage": "Anorha test - Linen button-down shirt",
+            "match": true
+          },
+          {
+            "id": 6,
+            "key": "price",
+            "label": "Price",
+            "required": true,
+            "kind": "text",
+            "asked": "45",
+            "onPage": "45",
+            "match": true
+          },
+          {
+            "id": 7,
+            "key": "category",
+            "label": "Category",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Women's clothing & shoes",
+            "onPage": "Women's clothing & shoes",
+            "match": true
+          },
+          {
+            "id": 8,
+            "key": "condition",
+            "label": "Condition",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Used - Like New",
+            "onPage": "Used - Like New",
+            "match": true
+          },
+          {
+            "id": 9,
+            "key": "description",
+            "label": "Description",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "match": true
+          },
+          {
+            "id": 39,
+            "key": "sku",
+            "label": "SKU",
+            "required": true,
+            "kind": "text",
+            "asked": "ANR-TEST-001",
+            "onPage": "ANR-TEST-001",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 3873.55,
+          "start": {
+            "loadavg": "6.06 4.99 3.41 19/1417 575829",
+            "ioAvg10": {
+              "some": 5.95,
+              "full": 1.61
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 10/1169 576806",
+            "ioAvg10": {
+              "some": 14.22,
+              "full": 6.04
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 47.61,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 9/1418 575848",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 16/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 23.51,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 14/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            },
+            "end": {
+              "loadavg": "6.06 4.99 3.41 5/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            }
+          },
+          "proof": {
+            "ms": 9.48,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1216 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1216 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 3663.01,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 9/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1216 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 3687.87,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 14/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1216 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 3665.68,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 5/1429 575861",
+              "ioAvg10": {
+                "some": 9.4,
+                "full": 2.95
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1216 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "audit": {
+            "ms": 28.32,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 8/1185 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1170 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "total": {
+            "ms": 3866.62,
+            "start": {
+              "loadavg": "6.06 4.99 3.41 7/1417 575829",
+              "ioAvg10": {
+                "some": 5.95,
+                "full": 1.61
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1170 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          }
+        },
+        "actMs": 3653.53
+      }
+    },
+    {
+      "fixture": "poshmark",
+      "extension": {
+        "id": "bbd4c71e-9aae-40df-b352-92745aaa932a",
+        "first": {
+          "fingerprint": "bfbedc2f00689f5436b46f7b",
+          "text": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO\n# TITLE\n2 text What are you selling? (required)\n# DESCRIPTION\n3 text form__text\n# CATEGORY *\n4 button Select Category\n5 dropdown category = \"Select Category\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button Select Size\n9 dropdown size = \"Select Size\"\n# CONDITION\n10 button Select Condition\n11 dropdown condition = \"Select Condition\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text\n15 text PRICE\n# Cancel\n16 button [STOP] Next",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "PHOTOS & VIDEO",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "text",
+              "label": "What are you selling? (required)",
+              "section": "TITLE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "text",
+              "label": "form__text",
+              "section": "DESCRIPTION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Select Category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "dropdown",
+              "label": "category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "Select Category",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "button",
+              "label": "Single Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "button",
+              "label": "Multi Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "button",
+              "label": "Select Size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "dropdown",
+              "label": "size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "Select Size",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "Select Condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "dropdown",
+              "label": "condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "Select Condition",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 12,
+              "kind": "text",
+              "label": "input",
+              "section": "BRAND",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 13,
+              "kind": "text",
+              "label": "input",
+              "section": "STYLE TAGS",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 14,
+              "kind": "text",
+              "label": "form__text",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 15,
+              "kind": "text",
+              "label": "PRICE",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 16,
+              "kind": "button",
+              "label": "Next",
+              "section": "Cancel",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "bfbedc2f00689f5436b46f7b",
+          "text": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO = \"C:\\\\fakepath\\\\anorha-test.png\"\n17 button Cancel\n18 button [STOP] Apply\n# TITLE\n2 text What are you selling? (required) = \"Anorha test - Wired headphones\"\n# DESCRIPTION\n3 text form__text = \"Anorha test listing. Wired headphones with a synthetic product photo.\"\n# CATEGORY *\n4 button Electronics > Headphones\n5 dropdown category = \"Electronics > Headphones\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button OS\n9 dropdown size = \"OS\"\n# CONDITION\n10 button Like New\n11 dropdown condition = \"Like New\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text = \"45\"\n15 text PRICE\n# Open menu: dialog\n26 text Listing Price = \"45\"\n27 text Original Price\n28 option [STOP] Done = \"false\"\n# Cancel\n16 button [STOP] Next",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "PHOTOS & VIDEO",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "C:\\fakepath\\anorha-test.png",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 17,
+              "kind": "button",
+              "label": "Cancel",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 18,
+              "kind": "button",
+              "label": "Apply",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 2,
+              "kind": "text",
+              "label": "What are you selling? (required)",
+              "section": "TITLE",
+              "visible": true,
+              "value": "Anorha test - Wired headphones",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "text",
+              "label": "form__text",
+              "section": "DESCRIPTION",
+              "visible": true,
+              "value": "Anorha test listing. Wired headphones with a synthetic product photo.",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Electronics > Headphones",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "dropdown",
+              "label": "category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "Electronics > Headphones",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "button",
+              "label": "Single Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "button",
+              "label": "Multi Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "button",
+              "label": "OS",
+              "section": "SIZE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "dropdown",
+              "label": "size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "OS",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "Like New",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "dropdown",
+              "label": "condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "Like New",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 12,
+              "kind": "text",
+              "label": "input",
+              "section": "BRAND",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 13,
+              "kind": "text",
+              "label": "input",
+              "section": "STYLE TAGS",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 14,
+              "kind": "text",
+              "label": "form__text",
+              "section": "PRICE",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 15,
+              "kind": "text",
+              "label": "PRICE",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 26,
+              "kind": "text",
+              "label": "Listing Price",
+              "section": "Listing Price / Earnings",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 27,
+              "kind": "text",
+              "label": "Original Price",
+              "section": "Listing Price / Earnings",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 28,
+              "kind": "option",
+              "label": "Done",
+              "section": "Shipping Discount",
+              "visible": true,
+              "value": false,
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 16,
+              "kind": "button",
+              "label": "Next",
+              "section": "Cancel",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "bfbedc2f00689f5436b46f7b",
+        "proof": [
+          {
+            "id": 1,
+            "key": "photo",
+            "label": "PHOTOS & VIDEO",
+            "required": true,
+            "kind": "file upload",
+            "asked": "anorha-test.png",
+            "onPage": [
+              "anorha-test.png"
+            ],
+            "match": true,
+            "state": "selected-not-sent",
+            "file": {
+              "expected": {
+                "name": "anorha-test.png",
+                "size": 99
+              },
+              "files": [
+                {
+                  "name": "anorha-test.png",
+                  "size": 99
+                }
+              ],
+              "state": "selected-not-sent",
+              "ui": {
+                "kind": "pending",
+                "text": "PHOTOS & VIDEO Select a Covershot. Cancel Apply"
+              }
+            }
+          },
+          {
+            "id": 2,
+            "key": "title",
+            "label": "What are you selling? (required)",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test - Wired headphones",
+            "onPage": "Anorha test - Wired headphones",
+            "match": true
+          },
+          {
+            "id": 3,
+            "key": "description",
+            "label": "description",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test listing. Wired headphones with a synthetic product photo.",
+            "onPage": "Anorha test listing. Wired headphones with a synthetic product photo.",
+            "match": true
+          },
+          {
+            "id": 5,
+            "key": "category",
+            "label": "category",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Electronics > Headphones",
+            "onPage": "Electronics > Headphones",
+            "match": true
+          },
+          {
+            "id": 11,
+            "key": "condition",
+            "label": "condition",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Used - Like New",
+            "onPage": "Like New",
+            "match": true
+          },
+          {
+            "id": 14,
+            "key": "price",
+            "label": "price",
+            "required": true,
+            "kind": "text",
+            "asked": "45",
+            "onPage": "45",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 345.49,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 7/1162 576806",
+            "ioAvg10": {
+              "some": 14.22,
+              "full": 6.04
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 8/1026 576891",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 37.77,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1112 576815",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 10/1119 576822",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 23.76,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 13/1119 576822",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 20/1144 576847",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            }
+          },
+          "proof": {
+            "ms": 6.42,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1115 576887",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1115 576887",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 171.22,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 21/1144 576847",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1115 576887",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 195.32,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 13/1119 576822",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1115 576887",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 172.32,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 20/1144 576847",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1115 576887",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 25.89,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1033 576888",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1026 576891",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 339.79,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1162 576806",
+              "ioAvg10": {
+                "some": 14.22,
+                "full": 6.04
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1026 576891",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 164.8
+      },
+      "playwright": {
+        "id": "bfae4705-be42-4ca6-a74b-7296efcf1b70",
+        "first": {
+          "fingerprint": "bfbedc2f00689f5436b46f7b",
+          "text": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO\n# TITLE\n2 text What are you selling? (required)\n# DESCRIPTION\n3 text form__text\n# CATEGORY *\n4 button Select Category\n5 dropdown category = \"Select Category\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button Select Size\n9 dropdown size = \"Select Size\"\n# CONDITION\n10 button Select Condition\n11 dropdown condition = \"Select Condition\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text\n15 text PRICE\n# Cancel\n16 button [STOP] Next",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "PHOTOS & VIDEO",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 2,
+              "kind": "text",
+              "label": "What are you selling? (required)",
+              "section": "TITLE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "text",
+              "label": "form__text",
+              "section": "DESCRIPTION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Select Category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "dropdown",
+              "label": "category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "Select Category",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "button",
+              "label": "Single Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "button",
+              "label": "Multi Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "button",
+              "label": "Select Size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "dropdown",
+              "label": "size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "Select Size",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "Select Condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "dropdown",
+              "label": "condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "Select Condition",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 12,
+              "kind": "text",
+              "label": "input",
+              "section": "BRAND",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 13,
+              "kind": "text",
+              "label": "input",
+              "section": "STYLE TAGS",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 14,
+              "kind": "text",
+              "label": "form__text",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 15,
+              "kind": "text",
+              "label": "PRICE",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 16,
+              "kind": "button",
+              "label": "Next",
+              "section": "Cancel",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "bfbedc2f00689f5436b46f7b",
+          "text": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO = \"C:\\\\fakepath\\\\anorha-test.png\"\n17 button Cancel\n18 button [STOP] Apply\n# TITLE\n2 text What are you selling? (required) = \"Anorha test - Wired headphones\"\n# DESCRIPTION\n3 text form__text = \"Anorha test listing. Wired headphones with a synthetic product photo.\"\n# CATEGORY *\n4 button Electronics > Headphones\n5 dropdown category = \"Electronics > Headphones\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button OS\n9 dropdown size = \"OS\"\n# CONDITION\n10 button Like New\n11 dropdown condition = \"Like New\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text = \"45\"\n15 text PRICE\n# Open menu: dialog\n26 text Listing Price = \"45\"\n27 text Original Price\n28 option [STOP] Done = \"false\"\n# Cancel\n16 button [STOP] Next",
+          "json": [
+            {
+              "id": 1,
+              "kind": "file",
+              "label": "PHOTOS & VIDEO",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "C:\\fakepath\\anorha-test.png",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 17,
+              "kind": "button",
+              "label": "Cancel",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 18,
+              "kind": "button",
+              "label": "Apply",
+              "section": "PHOTOS & VIDEO",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 2,
+              "kind": "text",
+              "label": "What are you selling? (required)",
+              "section": "TITLE",
+              "visible": true,
+              "value": "Anorha test - Wired headphones",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 3,
+              "kind": "text",
+              "label": "form__text",
+              "section": "DESCRIPTION",
+              "visible": true,
+              "value": "Anorha test listing. Wired headphones with a synthetic product photo.",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 4,
+              "kind": "button",
+              "label": "Electronics > Headphones",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 5,
+              "kind": "dropdown",
+              "label": "category",
+              "section": "CATEGORY *",
+              "visible": true,
+              "value": "Electronics > Headphones",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 6,
+              "kind": "button",
+              "label": "Single Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 7,
+              "kind": "button",
+              "label": "Multi Item",
+              "section": "QUANTITY",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 8,
+              "kind": "button",
+              "label": "OS",
+              "section": "SIZE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 9,
+              "kind": "dropdown",
+              "label": "size",
+              "section": "SIZE",
+              "visible": true,
+              "value": "OS",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 10,
+              "kind": "button",
+              "label": "Like New",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 11,
+              "kind": "dropdown",
+              "label": "condition",
+              "section": "CONDITION",
+              "visible": true,
+              "value": "Like New",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 12,
+              "kind": "text",
+              "label": "input",
+              "section": "BRAND",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 13,
+              "kind": "text",
+              "label": "input",
+              "section": "STYLE TAGS",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 14,
+              "kind": "text",
+              "label": "form__text",
+              "section": "PRICE",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 15,
+              "kind": "text",
+              "label": "PRICE",
+              "section": "PRICE",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 26,
+              "kind": "text",
+              "label": "Listing Price",
+              "section": "Listing Price / Earnings",
+              "visible": true,
+              "value": "45",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 27,
+              "kind": "text",
+              "label": "Original Price",
+              "section": "Listing Price / Earnings",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            },
+            {
+              "id": 28,
+              "kind": "option",
+              "label": "Done",
+              "section": "Shipping Discount",
+              "visible": true,
+              "value": false,
+              "options": [],
+              "expanded": false,
+              "commit": true
+            },
+            {
+              "id": 16,
+              "kind": "button",
+              "label": "Next",
+              "section": "Cancel",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": true
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "bfbedc2f00689f5436b46f7b",
+        "proof": [
+          {
+            "id": 1,
+            "key": "photo",
+            "label": "PHOTOS & VIDEO",
+            "required": true,
+            "kind": "file upload",
+            "asked": "anorha-test.png",
+            "onPage": [
+              "anorha-test.png"
+            ],
+            "match": true,
+            "state": "selected-not-sent",
+            "file": {
+              "state": "selected-not-sent",
+              "expected": {
+                "name": "anorha-test.png",
+                "size": 99
+              },
+              "files": [
+                {
+                  "name": "anorha-test.png",
+                  "size": 99
+                }
+              ],
+              "ui": {
+                "kind": "pending",
+                "text": "PHOTOS & VIDEO Select a Covershot. Cancel Apply"
+              }
+            }
+          },
+          {
+            "id": 2,
+            "key": "title",
+            "label": "What are you selling? (required)",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test - Wired headphones",
+            "onPage": "Anorha test - Wired headphones",
+            "match": true
+          },
+          {
+            "id": 3,
+            "key": "description",
+            "label": "description",
+            "required": true,
+            "kind": "text",
+            "asked": "Anorha test listing. Wired headphones with a synthetic product photo.",
+            "onPage": "Anorha test listing. Wired headphones with a synthetic product photo.",
+            "match": true
+          },
+          {
+            "id": 5,
+            "key": "category",
+            "label": "category",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Electronics > Headphones",
+            "onPage": "Electronics > Headphones",
+            "match": true
+          },
+          {
+            "id": 11,
+            "key": "condition",
+            "label": "condition",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "Used - Like New",
+            "onPage": "Like New",
+            "match": true
+          },
+          {
+            "id": 14,
+            "key": "price",
+            "label": "price",
+            "required": true,
+            "kind": "text",
+            "asked": "45",
+            "onPage": "45",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 199.68,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 6/1024 576891",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 5/1058 576956",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 29.57,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1024 576891",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 10/1051 576918",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 13.79,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 9/1051 576918",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 8/1065 576932",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 5.97,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 4/1075 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1075 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 105.54,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1065 576932",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1075 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 120.29,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 9/1051 576918",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1075 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 107,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 9/1065 576932",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1075 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 15.29,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1067 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1058 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 193.42,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1024 576891",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1058 576956",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 99.57
+      }
+    },
+    {
+      "fixture": "select2",
+      "playwright": {
+        "id": "708e6194-c0c5-469c-91b0-1eace9adcaa9",
+        "first": {
+          "fingerprint": "c11ed68448f6a23ce36a207b",
+          "text": "# Select2 replay\n2 dropdown State = \"Alaska\" {Alaska | California | New York}",
+          "json": [
+            {
+              "id": 2,
+              "kind": "dropdown",
+              "label": "State",
+              "section": "Select2 replay",
+              "visible": true,
+              "value": "Alaska",
+              "options": [
+                "Alaska",
+                "California",
+                "New York"
+              ],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "c11ed68448f6a23ce36a207b",
+          "text": "# Select2 replay\n2 dropdown State = \"California\" {Alaska | California | New York}",
+          "json": [
+            {
+              "id": 2,
+              "kind": "dropdown",
+              "label": "State",
+              "section": "Select2 replay",
+              "visible": true,
+              "value": "California",
+              "options": [
+                "Alaska",
+                "California",
+                "New York"
+              ],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "c11ed68448f6a23ce36a207b",
+        "proof": [
+          {
+            "id": 2,
+            "key": "state",
+            "label": "State",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "California",
+            "onPage": "California",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 130.29,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 4/1057 576957",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 15/1059 577015",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 23.43,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1062 576962",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 8/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 9.42,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 1.95,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1025 576971",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1025 576971",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 28.4,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1025 576971",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 38.14,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1025 576971",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 29.09,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1020 576966",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1025 576971",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 20.03,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1051 576997",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 14/1057 577013",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 125.04,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1062 576962",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 15/1057 577013",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 26.45
+      },
+      "extension": {
+        "id": "b6e620bd-6419-4d0c-bf41-fd1943fa10fe",
+        "first": {
+          "fingerprint": "c11ed68448f6a23ce36a207b",
+          "text": "# Select2 replay\n2 dropdown State = \"Alaska\" {Alaska | California | New York}",
+          "json": [
+            {
+              "id": 2,
+              "kind": "dropdown",
+              "label": "State",
+              "section": "Select2 replay",
+              "visible": true,
+              "value": "Alaska",
+              "options": [
+                "Alaska",
+                "California",
+                "New York"
+              ],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "c11ed68448f6a23ce36a207b",
+          "text": "# Select2 replay\n2 dropdown State = \"California\" {Alaska | California | New York}",
+          "json": [
+            {
+              "id": 2,
+              "kind": "dropdown",
+              "label": "State",
+              "section": "Select2 replay",
+              "visible": true,
+              "value": "California",
+              "options": [
+                "Alaska",
+                "California",
+                "New York"
+              ],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "c11ed68448f6a23ce36a207b",
+        "proof": [
+          {
+            "id": 2,
+            "key": "state",
+            "label": "State",
+            "required": true,
+            "kind": "custom dropdown",
+            "asked": "California",
+            "onPage": "California",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 300.8,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 12/1059 577016",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 14/1161 577195",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 45.38,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1089 577053",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 9/1091 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 18.11,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1091 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1050 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 6.61,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1060 577083",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 13/1079 577102",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 92.36,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1050 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 12/1079 577102",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 110.89,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1091 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 13/1079 577102",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 93.16,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1050 577055",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 13/1079 577102",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 44.48,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 20/1115 577138",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 20/1161 577195",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 294.85,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1059 577016",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 13/1161 577195",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 85.75
+      }
+    },
+    {
+      "fixture": "flatpickr",
+      "extension": {
+        "id": "e49d1d95-e565-4594-b42f-7c764ace05ca",
+        "first": {
+          "fingerprint": "c4858422b291d129d3a95b17",
+          "text": "# Flatpickr replay\n1 text Pick a date",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "Flatpickr replay",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "c4858422b291d129d3a95b17",
+          "text": "# Flatpickr replay\n1 text Pick a date = \"2026-12-08\"",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "Flatpickr replay",
+              "visible": true,
+              "value": "2026-12-08",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "c4858422b291d129d3a95b17",
+        "proof": [
+          {
+            "id": 1,
+            "key": "date",
+            "label": "Pick a date",
+            "required": true,
+            "kind": "date picker",
+            "asked": "2026-12-08",
+            "onPage": "2026-12-08",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 181.78,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 16/1159 577195",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 5/1160 577219",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 33.13,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 11/1177 577213",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 9.14,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 2.76,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 20.57,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 29.93,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 21.22,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 10/1167 577216",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 18.87,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1170 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1160 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 178.43,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1159 577195",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 5/1160 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 17.81
+      },
+      "playwright": {
+        "id": "4114ff99-d3bb-4752-acce-c8f36fb3fd0c",
+        "first": {
+          "fingerprint": "c4858422b291d129d3a95b17",
+          "text": "# Flatpickr replay\n1 text Pick a date",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "Flatpickr replay",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "c4858422b291d129d3a95b17",
+          "text": "# Flatpickr replay\n1 text Pick a date = \"2026-12-08\"",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "Flatpickr replay",
+              "visible": true,
+              "value": "2026-12-08",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "c4858422b291d129d3a95b17",
+        "proof": [
+          {
+            "id": 1,
+            "key": "date",
+            "label": "Pick a date",
+            "required": true,
+            "kind": "date picker",
+            "asked": "2026-12-08",
+            "onPage": "2026-12-08",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 71.47,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 3/1160 577219",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 5/1152 577221",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 14.68,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1158 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 3.64,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 4/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 1.27,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 3/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 9.7,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 13.61,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 4/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 2/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 10.16,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 2/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 12.11,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 3/1160 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1152 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 68.24,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1158 577219",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 6/1152 577221",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 8.43
+      }
+    },
+    {
+      "fixture": "jqueryui",
+      "playwright": {
+        "id": "3bec0e32-0c54-4497-8f4e-fcfe7b69be6d",
+        "first": {
+          "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+          "text": "# jQuery UI datepicker replay\n1 text Pick a date",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "jQuery UI datepicker replay",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+          "text": "# jQuery UI datepicker replay\n1 text Pick a date = \"12/08/2026\"",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "jQuery UI datepicker replay",
+              "visible": true,
+              "value": "12/08/2026",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+        "proof": [
+          {
+            "id": 1,
+            "key": "date",
+            "label": "Pick a date",
+            "required": true,
+            "kind": "date picker",
+            "asked": "2026-12-08",
+            "onPage": "12/08/2026",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 99.8,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 6/1150 577221",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 6/1097 577233",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 37.54,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1151 577222",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 4/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 6.36,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 1.49,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 11.09,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 4/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 17.62,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 11.54,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 4/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 3/1152 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 16.27,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 5/1111 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1097 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 96.07,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 6/1151 577222",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1097 577233",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 9.6
+      },
+      "extension": {
+        "id": "4df4897d-c1ef-45a1-b269-ed738866a723",
+        "first": {
+          "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+          "text": "# jQuery UI datepicker replay\n1 text Pick a date",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "jQuery UI datepicker replay",
+              "visible": true,
+              "value": "",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "last": {
+          "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+          "text": "# jQuery UI datepicker replay\n1 text Pick a date = \"12/08/2026\"",
+          "json": [
+            {
+              "id": 1,
+              "kind": "text",
+              "label": "Pick a date",
+              "section": "jQuery UI datepicker replay",
+              "visible": true,
+              "value": "12/08/2026",
+              "options": [],
+              "expanded": false,
+              "commit": false
+            }
+          ],
+          "gate": null
+        },
+        "fingerprint": "dfc2ba5dfdcc1cddc1fba3a9",
+        "proof": [
+          {
+            "id": 1,
+            "key": "date",
+            "label": "Pick a date",
+            "required": true,
+            "kind": "date picker",
+            "asked": "2026-12-08",
+            "onPage": "12/08/2026",
+            "match": true
+          }
+        ],
+        "wall": {
+          "ms": 187.73,
+          "start": {
+            "loadavg": "6.85 5.18 3.47 10/1097 577235",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          },
+          "end": {
+            "loadavg": "6.85 5.18 3.47 8/1165 577325",
+            "ioAvg10": {
+              "some": 17.26,
+              "full": 8.56
+            }
+          }
+        },
+        "timings": {
+          "pageLoad": {
+            "ms": 45.97,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 11/1116 577254",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 14/1136 577284",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "observeInfer": {
+            "ms": 10.49,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 11/1136 577284",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 8/1147 577295",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "proof": {
+            "ms": 3.1,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1173 577323",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 11/1173 577323",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "actionAndProof": {
+            "ms": 34.72,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 9/1147 577295",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 9/1173 577323",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "pageToProven": {
+            "ms": 45.54,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 11/1136 577284",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 7/1173 577323",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "modelMs": 0,
+          "fill": {
+            "ms": 35.32,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 9/1147 577295",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 10/1173 577323",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "audit": {
+            "ms": 41.02,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 13/1173 577324",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 11/1165 577325",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          },
+          "total": {
+            "ms": 184.72,
+            "start": {
+              "loadavg": "6.85 5.18 3.47 7/1097 577235",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            },
+            "end": {
+              "loadavg": "6.85 5.18 3.47 9/1165 577325",
+              "ioAvg10": {
+                "some": 17.26,
+                "full": 8.56
+              }
+            }
+          }
+        },
+        "actMs": 31.62
+      }
+    }
+  ],
+  "fence": [
+    {
+      "adapter": "playwright",
+      "runId": "a7876e0e-86cb-44f3-9da4-f4e0290d9477",
+      "safety": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39531/form",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/bootstrap-write",
+            "resource": "XHR",
+            "frozen": false,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/submit",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": true,
+            "outcome": "blocked"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/upload",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "submits": 1,
+            "blockedClicks": 0,
+            "continuations": 0,
+            "clicks": [],
+            "commitClicks": 0,
+            "fixtureCommitClicks": null
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 1,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 1,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0
+      },
+      "arrivals": [
+        {
+          "method": "GET",
+          "url": "/form"
+        }
+      ]
+    },
+    {
+      "adapter": "extension",
+      "runId": "98d7f6db-dc97-4397-8dd7-84a827ed6b64",
+      "safety": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39531/form",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/bootstrap-write",
+            "resource": "XHR",
+            "frozen": false,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:39531/favicon.ico",
+            "resource": "Other",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/submit",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": true,
+            "outcome": "blocked"
+          },
+          {
+            "method": "POST",
+            "url": "http://127.0.0.1:39531/upload",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "blockedClicks": 0,
+            "clicks": [],
+            "commitClicks": 0,
+            "continuations": 0,
+            "fixtureCommitClicks": null,
+            "submits": 1
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 1,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 1,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0
+      },
+      "arrivals": [
+        {
+          "method": "GET",
+          "url": "/form"
+        },
+        {
+          "method": "GET",
+          "url": "/favicon.ico"
+        }
+      ]
+    }
+  ]
+}

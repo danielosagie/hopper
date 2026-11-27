@@ -1,0 +1,1454 @@
+{
+  "listening": {
+    "ms": 922.29,
+    "start": {
+      "loadavg": "1.45 1.26 1.57 1/836 544200",
+      "ioAvg10": {
+        "some": 8.47,
+        "full": 7.42
+      }
+    },
+    "end": {
+      "loadavg": "1.49 1.28 1.57 2/749 544279",
+      "ioAvg10": {
+        "some": 9.11,
+        "full": 8.07
+      }
+    }
+  },
+  "early": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "starts": 1,
+    "restarts": 0,
+    "startedAt": "2026-11-27T18:56:56.552Z",
+    "status": "starting"
+  },
+  "requests": [
+    {
+      "wall": {
+        "ms": 589.9,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 3/955 544503",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 1/963 544535",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        }
+      },
+      "data": {
+        "condition": "Used - Like New",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 23,
+            "frame": "210488FDD9F7809C6137E2BFC47F5C3E",
+            "tag": "dd"
+          },
+          "text": "Used - Like New"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "210488FDD9F7809C6137E2BFC47F5C3E",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "210488FDD9F7809C6137E2BFC47F5C3E",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 466.61,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 2/960 544516",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/963 544535",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 216,
+          "total_tokens": 243,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 469.42,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 2/960 544516",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/963 544535",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "load": {
+          "ms": 20.24,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 3/966 544514",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/966 544514",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "compile": {
+          "ms": 11.32,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 2/966 544514",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/968 544516",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "total": {
+          "ms": 559.8,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/955 544503",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/963 544535",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "f7057af0-dda7-479d-b476-db01bc3945a2",
+      "status": "passed"
+    },
+    {
+      "wall": {
+        "ms": 398.62,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 1/963 544535",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 1/963 544576",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        }
+      },
+      "data": {
+        "condition": "Used - Like New",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 23,
+            "frame": "0239A88585B9075AC301DDADE5743B0C",
+            "tag": "dd"
+          },
+          "text": "Used - Like New"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "0239A88585B9075AC301DDADE5743B0C",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "0239A88585B9075AC301DDADE5743B0C",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 326.69,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 9/964 544555",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/963 544576",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 224,
+          "total_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 327.83,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 11/962 544553",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/963 544576",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "load": {
+          "ms": 12.46,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 6/962 544543",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 6/962 544545",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "compile": {
+          "ms": 9.5,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 6/962 544545",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 6/968 544551",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "total": {
+          "ms": 394.97,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 5/963 544535",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/963 544576",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "a967c1ed-3ad8-48cc-af22-e39eeb22bc17",
+      "status": "passed"
+    },
+    {
+      "wall": {
+        "ms": 383.04,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 1/963 544576",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 1/964 544586",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        }
+      },
+      "data": {
+        "condition": "Used - Like New",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 23,
+            "frame": "E850C258E03F3A781A99DCE938EA76DF",
+            "tag": "dd"
+          },
+          "text": "Used - Like New"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "E850C258E03F3A781A99DCE938EA76DF",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "E850C258E03F3A781A99DCE938EA76DF",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 326.21,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 224,
+          "total_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 135
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 327.36,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 4/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "load": {
+          "ms": 8.6,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/971 544584",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/971 544584",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "compile": {
+          "ms": 5.94,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 2/971 544584",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/973 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "total": {
+          "ms": 379.56,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 3/963 544576",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "504b7bd4-980f-4a99-97e6-7d354217e09b",
+      "status": "passed"
+    },
+    {
+      "wall": {
+        "ms": 405.12,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 1/964 544586",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 2/963 544617",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        }
+      },
+      "data": {
+        "condition": "Used - Like New",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 23,
+            "frame": "5A417786DE6F5FFC49CB52D2534E84C8",
+            "tag": "dd"
+          },
+          "text": "Used - Like New"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "5A417786DE6F5FFC49CB52D2534E84C8",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "5A417786DE6F5FFC49CB52D2534E84C8",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 340.25,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 4/964 544596",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 3/963 544617",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 224,
+          "total_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 135
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 341.24,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 4/964 544596",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 4/963 544617",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "load": {
+          "ms": 10.62,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/971 544594",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/971 544594",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "compile": {
+          "ms": 6.81,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 2/971 544594",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/973 544596",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          }
+        },
+        "total": {
+          "ms": 400.93,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/964 544586",
+            "ioAvg10": {
+              "some": 9.09,
+              "full": 8.23
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/963 544617",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "514088da-e2ea-428f-8498-94d72b372b89",
+      "status": "passed"
+    },
+    {
+      "wall": {
+        "ms": 410.72,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 2/963 544617",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 1/970 544657",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        }
+      },
+      "data": {
+        "condition": "Marketplace | Linen shirt",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 8,
+            "frame": "31A4ED94C028AFE802AB0FCE49A4D9F8",
+            "tag": "title"
+          },
+          "text": "Marketplace | Linen shirt"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "31A4ED94C028AFE802AB0FCE49A4D9F8",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "31A4ED94C028AFE802AB0FCE49A4D9F8",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 339.42,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 5/964 544637",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/970 544657",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 224,
+          "total_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 135
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 340.11,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 7/964 544637",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/970 544657",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "load": {
+          "ms": 13.25,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 3/968 544633",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 4/970 544635",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "compile": {
+          "ms": 7.36,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 5/970 544635",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/972 544637",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "total": {
+          "ms": 407.34,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 6/963 544617",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 1/970 544657",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "90485938-09df-4267-ba55-d08d39e4729a",
+      "status": "passed"
+    },
+    {
+      "wall": {
+        "ms": 401.84,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 1/970 544657",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 2/969 544699",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        }
+      },
+      "data": {
+        "condition": "Used - Like New",
+        "price": 45,
+        "title": "Linen button-down shirt"
+      },
+      "proof": [
+        {
+          "path": "/condition",
+          "node": {
+            "backendNodeId": 23,
+            "frame": "2D840E3C65F7C77C2D8914D27A546497",
+            "tag": "dd"
+          },
+          "text": "Used - Like New"
+        },
+        {
+          "path": "/price",
+          "node": {
+            "backendNodeId": 17,
+            "frame": "2D840E3C65F7C77C2D8914D27A546497",
+            "tag": "div"
+          },
+          "text": "$45.00"
+        },
+        {
+          "path": "/title",
+          "node": {
+            "backendNodeId": 14,
+            "frame": "2D840E3C65F7C77C2D8914D27A546497",
+            "tag": "h1"
+          },
+          "text": "Linen button-down shirt"
+        }
+      ],
+      "missing": [],
+      "valid": true,
+      "errors": [],
+      "cache": "miss",
+      "modelCalls": 1,
+      "model": {
+        "timing": {
+          "ms": 337.62,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 4/972 544667",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/969 544699",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 224,
+          "total_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 135
+          }
+        }
+      },
+      "kind": {
+        "family": "fixture.invalid",
+        "path": "/item/:listing",
+        "structure": [
+          "listing",
+          false,
+          false,
+          true
+        ],
+        "name": "listing",
+        "id": "64ab3d167f91ee9a"
+      },
+      "url": "https://fixture.invalid/item/100",
+      "timings": {
+        "extract": {
+          "ms": 338.36,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 7/972 544667",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/969 544699",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "load": {
+          "ms": 9.34,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/978 544665",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 3/978 544665",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "compile": {
+          "ms": 5.96,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 3/978 544665",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 2/980 544667",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        },
+        "total": {
+          "ms": 397.94,
+          "start": {
+            "loadavg": "1.49 1.28 1.57 1/970 544657",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "1.49 1.28 1.57 4/969 544699",
+            "ioAvg10": {
+              "some": 10.88,
+              "full": 10
+            }
+          }
+        }
+      },
+      "safety": {
+        "documents": [
+          {
+            "url": "https://fixture.invalid/item/100"
+          }
+        ],
+        "graphqlRequests": [],
+        "optionReads": [],
+        "blocked": {},
+        "released": {},
+        "teardownRequests": [],
+        "writesReleased": 0,
+        "frozenAttempts": 0,
+        "continuations": 0,
+        "blockedClicks": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true
+      },
+      "runId": "a0b5ee28-c9c5-4ed0-bd89-df9e5e4e117b",
+      "status": "passed"
+    }
+  ],
+  "duringStartupHttp": 503,
+  "ready": {
+    "elapsed": {
+      "ms": 2717.94,
+      "start": {
+        "loadavg": "1.45 1.26 1.57 1/836 544200",
+        "ioAvg10": {
+          "some": 8.47,
+          "full": 7.42
+        }
+      },
+      "end": {
+        "loadavg": "1.49 1.28 1.57 7/955 544503",
+        "ioAvg10": {
+          "some": 9.09,
+          "full": 8.23
+        }
+      }
+    },
+    "model": {
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "starts": 1,
+      "restarts": 0,
+      "startedAt": "2026-11-27T18:56:56.552Z",
+      "status": "ready",
+      "startup": {
+        "ms": 1795.98,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 2/749 544279",
+          "ioAvg10": {
+            "some": 9.11,
+            "full": 8.07
+          }
+        },
+        "end": {
+          "loadavg": "1.49 1.28 1.57 4/955 544503",
+          "ioAvg10": {
+            "some": 9.09,
+            "full": 8.23
+          }
+        }
+      },
+      "readyAt": "2026-11-27T18:56:58.348Z"
+    }
+  },
+  "reloading": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "starts": 1,
+    "restarts": 0,
+    "startedAt": "2026-11-27T18:56:56.552Z",
+    "status": "reloading",
+    "startup": {
+      "ms": 1795.98,
+      "start": {
+        "loadavg": "1.49 1.28 1.57 2/749 544279",
+        "ioAvg10": {
+          "some": 9.11,
+          "full": 8.07
+        }
+      },
+      "end": {
+        "loadavg": "1.49 1.28 1.57 4/955 544503",
+        "ioAvg10": {
+          "some": 9.09,
+          "full": 8.23
+        }
+      }
+    },
+    "readyAt": "2026-11-27T18:56:58.348Z",
+    "error": "The local model exited."
+  },
+  "recovered": {
+    "elapsed": {
+      "ms": 2164.18,
+      "start": {
+        "loadavg": "1.49 1.28 1.57 2/969 544699",
+        "ioAvg10": {
+          "some": 10.88,
+          "full": 10
+        }
+      },
+      "end": {
+        "loadavg": "1.45 1.27 1.57 1/964 544832",
+        "ioAvg10": {
+          "some": 10.9,
+          "full": 9.82
+        }
+      }
+    },
+    "model": {
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "starts": 2,
+      "restarts": 1,
+      "startedAt": "2026-11-27T18:57:01.301Z",
+      "status": "ready",
+      "startup": {
+        "ms": 1778,
+        "start": {
+          "loadavg": "1.49 1.28 1.57 1/944 544710",
+          "ioAvg10": {
+            "some": 10.88,
+            "full": 10
+          }
+        },
+        "end": {
+          "loadavg": "1.45 1.27 1.57 2/964 544832",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        }
+      },
+      "readyAt": "2026-11-27T18:57:03.079Z"
+    }
+  },
+  "afterCrash": {
+    "wall": {
+      "ms": 61.34,
+      "start": {
+        "loadavg": "1.45 1.27 1.57 1/964 544832",
+        "ioAvg10": {
+          "some": 10.9,
+          "full": 9.82
+        }
+      },
+      "end": {
+        "loadavg": "1.45 1.27 1.57 2/964 544852",
+        "ioAvg10": {
+          "some": 10.9,
+          "full": 9.82
+        }
+      }
+    },
+    "data": {
+      "condition": "Used - Like New",
+      "price": 45,
+      "title": "Linen button-down shirt"
+    },
+    "proof": [
+      {
+        "path": "/condition",
+        "node": {
+          "backendNodeId": 23,
+          "frame": "8505DD2732FDCF3CBAD4E3A5E52FFB37",
+          "tag": "dd"
+        },
+        "text": "Used - Like New"
+      },
+      {
+        "path": "/price",
+        "node": {
+          "backendNodeId": 17,
+          "frame": "8505DD2732FDCF3CBAD4E3A5E52FFB37",
+          "tag": "div"
+        },
+        "text": "$45.00"
+      },
+      {
+        "path": "/title",
+        "node": {
+          "backendNodeId": 14,
+          "frame": "8505DD2732FDCF3CBAD4E3A5E52FFB37",
+          "tag": "h1"
+        },
+        "text": "Linen button-down shirt"
+      }
+    ],
+    "missing": [],
+    "valid": true,
+    "errors": [],
+    "cache": "hit",
+    "modelCalls": 0,
+    "kind": {
+      "family": "fixture.invalid",
+      "path": "/item/:listing",
+      "structure": [
+        "listing",
+        false,
+        false,
+        true
+      ],
+      "name": "listing",
+      "id": "64ab3d167f91ee9a"
+    },
+    "url": "https://fixture.invalid/item/100",
+    "timings": {
+      "extract": {
+        "ms": 0.3,
+        "start": {
+          "loadavg": "1.45 1.27 1.57 6/964 544852",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        },
+        "end": {
+          "loadavg": "1.45 1.27 1.57 6/964 544852",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        }
+      },
+      "load": {
+        "ms": 11.37,
+        "start": {
+          "loadavg": "1.45 1.27 1.57 8/967 544846",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        },
+        "end": {
+          "loadavg": "1.45 1.27 1.57 4/971 544850",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        }
+      },
+      "compile": {
+        "ms": 5.85,
+        "start": {
+          "loadavg": "1.45 1.27 1.57 4/971 544850",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        },
+        "end": {
+          "loadavg": "1.45 1.27 1.57 1/973 544852",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        }
+      },
+      "total": {
+        "ms": 59.59,
+        "start": {
+          "loadavg": "1.45 1.27 1.57 2/964 544832",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        },
+        "end": {
+          "loadavg": "1.45 1.27 1.57 5/964 544852",
+          "ioAvg10": {
+            "some": 10.9,
+            "full": 9.82
+          }
+        }
+      }
+    },
+    "safety": {
+      "documents": [
+        {
+          "url": "https://fixture.invalid/item/100"
+        }
+      ],
+      "graphqlRequests": [],
+      "optionReads": [],
+      "blocked": {},
+      "released": {},
+      "teardownRequests": [],
+      "writesReleased": 0,
+      "frozenAttempts": 0,
+      "continuations": 0,
+      "blockedClicks": 0,
+      "clicks": [],
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submits": 0,
+      "verified": true
+    },
+    "runId": "3c1908a8-60a3-4eb2-8303-f198f8f4b1bb",
+    "status": "passed"
+  },
+  "childrenAfterShutdown": []
+}

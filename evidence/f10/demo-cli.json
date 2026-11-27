@@ -1,0 +1,25 @@
+{
+  "timing": {
+    "ms": 5020.7,
+    "start": {
+      "loadavg": "3.72 4.69 3.24 5/745 572753",
+      "ioAvg10": {
+        "some": 0.21,
+        "full": 0.21
+      }
+    },
+    "end": {
+      "loadavg": "3.74 4.68 3.24 3/737 572915",
+      "ioAvg10": {
+        "some": 0.41,
+        "full": 0.26
+      }
+    }
+  },
+  "stdout": [
+    "Extract listing  610.61 ms  1 model call  http://127.0.0.1:39483/#runs/113ea64d-9d82-446f-940f-aadc3fc49508",
+    "Navigate to application  120.74 ms  0 model calls  http://127.0.0.1:39483/#runs/a2d5edb7-c4d4-4a0f-ad96-5efd663947a8",
+    "Fill two-step form  287.42 ms  0 model calls  http://127.0.0.1:39483/#runs/4b5138df-c4e9-46b3-bee9-f09822ac5a0c",
+    "Replay from cache  270.82 ms  0 model calls  http://127.0.0.1:39483/#runs/e5c9d081-756e-411d-b0ba-a242f794127a"
+  ]
+}

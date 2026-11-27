@@ -1,0 +1,605 @@
+{
+  "fixture": "poshmark",
+  "adapter": "playwright",
+  "method": "CDP command send and response timestamps through Playwright pw:protocol. Multiple commands can overlap. The fixture uses one locally fulfilled document and has no live network resources.",
+  "revisions": {
+    "f9": {
+      "wall": {
+        "ms": 253.54,
+        "start": {
+          "loadavg": "7.68 5.32 3.20 10/920 571212",
+          "ioAvg10": {
+            "some": 6.64,
+            "full": 6.25
+          }
+        },
+        "end": {
+          "loadavg": "7.68 5.32 3.20 3/913 571216",
+          "ioAvg10": {
+            "some": 6.64,
+            "full": 6.25
+          }
+        }
+      },
+      "timings": {
+        "pageLoad": {
+          "ms": 49.85,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 4/920 571212",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 7/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "observeInfer": {
+          "ms": 26.87,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 6/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 3/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "proof": {
+          "ms": 7.41,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 5/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "actionAndProof": {
+          "ms": 111.38,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "pageToProven": {
+          "ms": 138.94,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 6/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "modelMs": 0,
+        "fill": {
+          "ms": 114.49,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/923 571215",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "audit": {
+          "ms": 15.65,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/924 571216",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/915 571216",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        },
+        "total": {
+          "ms": 231.03,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 4/920 571212",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/915 571216",
+            "ioAvg10": {
+              "some": 6.64,
+              "full": 6.25
+            }
+          }
+        }
+      },
+      "commands": {
+        "isolatedWorld": {
+          "count": 9,
+          "roundTripMs": [
+            2.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "documentStart": {
+          "count": 1,
+          "roundTripMs": [
+            3.0
+          ]
+        },
+        "fetchEnable": {
+          "count": 1,
+          "roundTripMs": [
+            2.0
+          ]
+        },
+        "fetchFulfill": {
+          "count": 1,
+          "roundTripMs": [
+            1.0
+          ]
+        },
+        "fetchContinue": {
+          "count": 0,
+          "roundTripMs": []
+        },
+        "fetchFail": {
+          "count": 0,
+          "roundTripMs": []
+        },
+        "isolatedDispatch": {
+          "count": 9,
+          "roundTripMs": [
+            1.0,
+            1.0,
+            1.0,
+            3.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "nodeResolution": {
+          "count": 41,
+          "roundTripMs": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            1.0,
+            3.0,
+            3.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "listeners": {
+          "count": 17,
+          "roundTripMs": [
+            3.0,
+            3.0,
+            3.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        "screenshots": {
+          "count": 1,
+          "roundTripMs": [
+            19.0
+          ]
+        },
+        "snapshots": {
+          "count": 11,
+          "roundTripMs": [
+            2.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        "auditFrames": {
+          "count": 1,
+          "roundTripMs": [
+            1.0
+          ]
+        },
+        "blankNavigation": {
+          "count": 1,
+          "roundTripMs": [
+            2.0
+          ]
+        }
+      }
+    },
+    "f10": {
+      "wall": {
+        "ms": 238.69,
+        "start": {
+          "loadavg": "7.68 5.32 3.20 8/921 571454",
+          "ioAvg10": {
+            "some": 7.88,
+            "full": 7.32
+          }
+        },
+        "end": {
+          "loadavg": "7.68 5.32 3.20 4/914 571458",
+          "ioAvg10": {
+            "some": 7.88,
+            "full": 7.32
+          }
+        }
+      },
+      "timings": {
+        "pageLoad": {
+          "ms": 53.71,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 4/921 571454",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 5/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "observeInfer": {
+          "ms": 21.39,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 6/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "proof": {
+          "ms": 7.45,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 5/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 5/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "actionAndProof": {
+          "ms": 89.59,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 4/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "pageToProven": {
+          "ms": 111.97,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 6/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 5/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "modelMs": 0,
+        "fill": {
+          "ms": 93.48,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 3/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 3/924 571457",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "audit": {
+          "ms": 16.71,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 4/925 571458",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 5/916 571458",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        },
+        "total": {
+          "ms": 214.96,
+          "start": {
+            "loadavg": "7.68 5.32 3.20 2/921 571454",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          },
+          "end": {
+            "loadavg": "7.68 5.32 3.20 6/916 571458",
+            "ioAvg10": {
+              "some": 7.88,
+              "full": 7.32
+            }
+          }
+        }
+      },
+      "commands": {
+        "isolatedWorld": {
+          "count": 1,
+          "roundTripMs": [
+            2.0
+          ]
+        },
+        "documentStart": {
+          "count": 1,
+          "roundTripMs": [
+            2.0
+          ]
+        },
+        "fetchEnable": {
+          "count": 1,
+          "roundTripMs": [
+            2.0
+          ]
+        },
+        "fetchFulfill": {
+          "count": 1,
+          "roundTripMs": [
+            1.0
+          ]
+        },
+        "fetchContinue": {
+          "count": 0,
+          "roundTripMs": []
+        },
+        "fetchFail": {
+          "count": 0,
+          "roundTripMs": []
+        },
+        "isolatedDispatch": {
+          "count": 9,
+          "roundTripMs": [
+            2.0,
+            2.0,
+            0.0,
+            2.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "nodeResolution": {
+          "count": 27,
+          "roundTripMs": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "listeners": {
+          "count": 6,
+          "roundTripMs": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "screenshots": {
+          "count": 1,
+          "roundTripMs": [
+            24.0
+          ]
+        },
+        "snapshots": {
+          "count": 10,
+          "roundTripMs": [
+            2.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            3.0,
+            2.0,
+            3.0
+          ]
+        },
+        "auditFrames": {
+          "count": 1,
+          "roundTripMs": [
+            1.0
+          ]
+        },
+        "blankNavigation": {
+          "count": 1,
+          "roundTripMs": [
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

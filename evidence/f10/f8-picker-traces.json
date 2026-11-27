@@ -1,0 +1,276 @@
+[
+  {
+    "id": "9c49ba79-ffd4-4c00-941a-33ae2a05b78f",
+    "url": "https://jobs.lever.co/zoox",
+    "timings": {
+      "total": {
+        "ms": 4945.22,
+        "start": {
+          "loadavg": "6.53 3.87 3.57 1/781 483924",
+          "ioAvg10": {
+            "some": 16.74,
+            "full": 15.6
+          }
+        },
+        "end": {
+          "loadavg": "6.17 3.84 3.56 3/787 484005",
+          "ioAvg10": {
+            "some": 12.26,
+            "full": 11.49
+          }
+        }
+      },
+      "navigate": {
+        "ms": 2434.93,
+        "start": {
+          "loadavg": "6.53 3.87 3.57 1/781 483924",
+          "ioAvg10": {
+            "some": 16.74,
+            "full": 15.6
+          }
+        },
+        "end": {
+          "loadavg": "6.17 3.84 3.56 3/785 483954",
+          "ioAvg10": {
+            "some": 14.97,
+            "full": 14.04
+          }
+        }
+      },
+      "network": {
+        "ms": 1233.68,
+        "start": {
+          "loadavg": "6.53 3.87 3.57 1/781 483924",
+          "ioAvg10": {
+            "some": 16.74,
+            "full": 15.6
+          }
+        },
+        "end": {
+          "loadavg": "6.17 3.84 3.56 3/785 483954",
+          "ioAvg10": {
+            "some": 14.97,
+            "full": 14.04
+          }
+        }
+      }
+    },
+    "blocked": {
+      "resource type": 3,
+      "resource policy": 6,
+      "page frozen": 5,
+      "protected destination": 1
+    },
+    "pickers": [
+      {
+        "id": 17,
+        "key": "city",
+        "error": "Error: Lever option is missing or ambiguous",
+        "picker": {
+          "family": "Lever",
+          "openOptions": 0,
+          "searches": [
+            "San Francisco"
+          ],
+          "timeoutMs": 1350,
+          "reads": [],
+          "opener": "type to open",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 1403,
+          "popupText": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "02f242e3-5e8f-41de-a0b1-7e5a28b550fa",
+    "url": "https://job-boards.greenhouse.io/vercel",
+    "timings": {
+      "total": {
+        "ms": 8668.62,
+        "start": {
+          "loadavg": "7.09 3.88 3.57 5/809 483830",
+          "ioAvg10": {
+            "some": 31.18,
+            "full": 28.86
+          }
+        },
+        "end": {
+          "loadavg": "6.53 3.87 3.57 1/786 483916",
+          "ioAvg10": {
+            "some": 16.74,
+            "full": 15.6
+          }
+        }
+      },
+      "navigate": {
+        "ms": 1213.61,
+        "start": {
+          "loadavg": "7.09 3.88 3.57 5/809 483830",
+          "ioAvg10": {
+            "some": 31.18,
+            "full": 28.86
+          }
+        },
+        "end": {
+          "loadavg": "6.84 3.88 3.57 5/790 483860",
+          "ioAvg10": {
+            "some": 31.18,
+            "full": 28.86
+          }
+        }
+      },
+      "network": {
+        "ms": 343.64,
+        "start": {
+          "loadavg": "7.09 3.88 3.57 5/809 483830",
+          "ioAvg10": {
+            "some": 31.18,
+            "full": 28.86
+          }
+        },
+        "end": {
+          "loadavg": "6.84 3.88 3.57 5/790 483860",
+          "ioAvg10": {
+            "some": 31.18,
+            "full": 28.86
+          }
+        }
+      }
+    },
+    "blocked": {
+      "page frozen": 19
+    },
+    "pickers": [
+      {
+        "id": 8,
+        "key": "country",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "United S"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 866,
+          "popupText": []
+        }
+      },
+      {
+        "id": 12,
+        "key": "city",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "San Fran"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 861,
+          "popupText": []
+        }
+      },
+      {
+        "id": 20,
+        "key": "state",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "Californ"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 860,
+          "popupText": []
+        }
+      },
+      {
+        "id": 23,
+        "key": "sponsor",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "No"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 858,
+          "popupText": []
+        }
+      },
+      {
+        "id": 26,
+        "key": "authorized",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "Yes"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 863,
+          "popupText": []
+        }
+      },
+      {
+        "id": 29,
+        "key": "state",
+        "error": "Error: Greenhouse option is missing or ambiguous",
+        "picker": {
+          "family": "Greenhouse",
+          "openOptions": 0,
+          "searches": [
+            "Californ"
+          ],
+          "timeoutMs": 800,
+          "reads": [],
+          "opener": "keyOpen",
+          "openLabels": [],
+          "arrival": "unobserved",
+          "options": 0,
+          "labels": [],
+          "ms": 858,
+          "popupText": []
+        }
+      }
+    ]
+  }
+]
