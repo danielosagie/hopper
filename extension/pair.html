@@ -5,6 +5,8 @@
 <form>
   <p><label>Service port <input name="port" type="number" min="1" max="65535" value="4747" required></label></p>
   <p><label>Pairing token <input name="token" type="password" pattern="[a-f0-9]{64}" required></label></p>
+  <p><label>Approved hosts <input name="hosts" placeholder="jobs.example.com, fixture.invalid" required></label></p>
+  <p><label>Synthetic fixture folder <input name="fixtureRoot" placeholder="/absolute/path/to/fixtures" required></label></p>
   <button>Pair</button>
   <p role="status"></p>
 </form>

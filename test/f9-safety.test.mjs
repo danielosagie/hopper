@@ -28,7 +28,7 @@ const postForm = `<label>Email<input type="email"></label>
 <script>
   const attempts = ${JSON.stringify(requests)};
   const send = ([url, method, body]) => fetch(url, {
-    method, ...(body ? {body, headers: {'Content-Type': 'application/json'}} : {})
+    method, ...(body ? {body, headers: {'Content-Type': 'application/json', 'X-Fake-Profile': 'synthetic'}} : {})
   }).catch(() => {});
   send(attempts[0]);
   document.querySelector('input').addEventListener('input', () => attempts.slice(1).forEach(send));
@@ -41,7 +41,8 @@ const postForm = `<label>Email<input type="email"></label>
 async function origin(t, handler) {
   const arrivals = [];
   const server = createServer((req, res) => {
-    arrivals.push({ url: req.url, method: req.method, purpose: req.headers['sec-purpose'] });
+    arrivals.push({ url: req.url, method: req.method, purpose: req.headers['sec-purpose'],
+      extra: req.headers['x-fake-profile'] });
     handler(req, res);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -73,7 +74,9 @@ test('bootstrap and teardown classify requests and GraphQL rejects typed data', 
     const before = site.arrivals.length;
     const target = await (kind === 'fill' ? browser.createTarget() : browser.createNavigationTarget());
     try {
-      if (kind === 'fill') await target.navigate({ url: site.url + '/form' });
+      if (kind === 'fill') await target.navigate({ url: site.url + '/form', readRecipes: [
+        { url: site.url + '/graphql/safe', operation: 'ReadFixture', query: document, variables: { id: 'lookup' } },
+      ] });
       else {
         await target.startNavigation({});
         await target.readNavigation(site.url + '/form');
@@ -96,6 +99,7 @@ test('bootstrap and teardown classify requests and GraphQL rejects typed data', 
       assert.equal(audit.requests.find(row => row.url.endsWith('/graphql') && row.method === 'GET')?.frozen, false);
       assert.equal(audit.requests.find(row => row.url.endsWith('/graphql') && row.method === 'GET')?.outcome, 'blocked');
       assert.deepEqual(released.filter(row => row.method === 'POST').map(row => row.url), ['/graphql/safe']);
+      assert.equal(released.find(row => row.url === '/graphql/safe').extra, undefined);
       for (const path of ['/graphql/captured-value', '/graphql/base64']) {
         assert.equal(audit.requests.find(row => row.url.endsWith(path)).graphql.reason, 'GraphQL variables contain form data');
       }

@@ -56,22 +56,19 @@ async function body(request) {
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
 function routes({ service, store, directory, token, server, traces, binder }) {
-  return async (request, response) => {
+  return async (request, response, url) => {
     try {
+      const { method } = request;
+      if (!url) throw badRequest('Invalid request URL.');
+      const { pathname: path } = url;
       const port = server.address().port;
       const host = request.headers.host;
       if (host !== `127.0.0.1:${port}` && !(port === 80 && host === '127.0.0.1')) {
         throw badRequest('Use the 127.0.0.1 service address.');
       }
-      const url = new URL(request.url, 'http://127.0.0.1');
-      const { pathname: path } = url;
-      const { method } = request;
       if (method === 'GET' && assets.has(path)) {
         const [file, type] = assets.get(path);
         return send(response, 200, await readFile(join(dashboard, file)), type);
-      }
-      if (method === 'POST' && path === '/v1/submit') {
-        throw new HttpError(403, 'submit_disabled', 'Submitting a form requires human approval. The service has no approval flow.');
       }
       if (!authorized(request.headers.authorization, token)) {
         response.setHeader('WWW-Authenticate', 'Bearer');
@@ -179,7 +176,7 @@ function routes({ service, store, directory, token, server, traces, binder }) {
 
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, ask, verify = model && !ask ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
+  model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
@@ -206,8 +203,14 @@ export async function startServer({
     warmNavigation();
     const route = routes({ service, store, directory, token, server, traces, binder });
     server.on('request', (request, response) => {
+      let url;
+      try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
+      if (url?.pathname === '/v1/submit') {
+        request.resume();
+        return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. The service has no approval flow.' } });
+      }
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
-      const running = route(request, response);
+      const running = route(request, response, url);
       active.add(running);
       running.finally(() => active.delete(running)).catch(() => {});
     });

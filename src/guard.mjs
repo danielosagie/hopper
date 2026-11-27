@@ -1,6 +1,7 @@
+export { clickOptions, clickFenceSource } from '../extension/click-policy.js';
 import { graphqlRead } from './graphql-read.mjs';
-import { fencedHeaders, optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
-import { commitWords, commitAttrs, looksCommit, isCommitAttribute } from './infer.mjs';
+import { fencedHeaders, optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
+import { looksCommit, isCommitAttribute } from './infer.mjs';
 
 const submitPaths = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
 const safeRead = /^(GET|HEAD|OPTIONS)$/;
@@ -14,6 +15,8 @@ export async function fence(context, entry) {
   let frozen = false;
   let tearingDown = false;
   const writtenValues = new Set();
+  const optionQueries = new Set();
+  let written = false;
   const submitEndpoint = (url, method) => {
     const value = new URL(url);
     if (submitPaths.test(value.pathname)) return !safeRead.test(method) || !/\/application\/?$/.test(value.pathname);
@@ -23,7 +26,7 @@ export async function fence(context, entry) {
     const method = request.method();
     const url = request.url();
     const graphql = method === 'POST' ? graphqlRead({ url, pageUrl: entry.url, body: request.postData(),
-      headers: request.headers?.() ?? {}, resource: request.resourceType(), writtenValues }) : undefined;
+      headers: request.headers?.() ?? {}, resource: request.resourceType(), written, writtenValues, recipes: entry.readRecipes }) : undefined;
     const row = { method, url: cleanUrl(url), resource: request.resourceType(), frozen, teardown: tearingDown, graphql,
       possibleSubmit: !graphql?.read && (submitEndpoint(url, method) || safeRead.test(method) && protectedRead(url)), outcome: 'observed' };
     if (entry.family === 'ashby' && frozen && method === 'POST' && row.url === 'https://jobs.ashbyhq.com/api/non-user-graphql' &&
@@ -53,8 +56,10 @@ export async function fence(context, entry) {
       if (row) row.outcome = 'fixture';
       return route.fulfill({ headers: safeHeaders({ 'content-type': 'text/html' }, true), body: entry.html });
     }
-    const option = frozen && optionRead({ method: request.method(), url: request.url(), body: request.postData(),
-      resource: request.resourceType() }, entry.family);
+    const lookup = frozen && optionRead({ method: request.method(), url: request.url(), body: request.postData(),
+      resource: request.resourceType() }, optionRecipe(entry.url), optionQueries);
+    const option = Boolean(lookup?.allowed);
+    if (option) optionQueries.delete(lookup.query);
     if (!entry.html && row && !row.possibleSubmit && (option || row.graphql?.read)) {
       row.optionRead = option;
       if (entry.admitRead) {
@@ -80,7 +85,7 @@ export async function fence(context, entry) {
       row.outcome = 'blocked';
       return route.abort('blockedbyclient').catch(() => {});
     }
-    if (entry.html || frozen || !safeRead.test(request.method()) || row?.possibleSubmit) {
+    if (entry.html || frozen || written || !safeRead.test(request.method()) || row?.possibleSubmit) {
       if (row) row.outcome = 'blocked';
       return route.abort('blockedbyclient');
     }
@@ -93,7 +98,11 @@ export async function fence(context, entry) {
   });
   return {
     freeze() { frozen = true; },
-    recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
+    recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
+    recordOptionQuery(query) {
+      if (!validOptionQuery(query)) return;
+      optionQueries.add(query);
+    },
     teardown() { frozen = true; tearingDown = true; },
     reads() {
       return requests.filter(row => row.optionRead || row.optionLookup)
@@ -110,80 +119,9 @@ export async function fence(context, entry) {
   };
 }
 
-// Runs before site scripts. Rechecks the actual element path, including a shadow host.
-export const clickOptions = { labelPattern: commitWords.source, attrPattern: commitAttrs.source };
-export function installClickFence({ continuationKey, labelPattern, attrPattern }) {
-  const counts = { submits: 0, blockedClicks: 0, continuations: 0 };
-  const clicks = [];
-  const label = new RegExp(labelPattern, 'i');
-  const names = new RegExp(attrPattern, 'i');
-  const commitTarget = target => target.submit || target.labels.some(value => label.test(value)) || target.attrs.some(value => names.test(value));
-  Object.defineProperty(window, '__fcGuard', { get: () => ({
-    ...counts, clicks: copy(clicks),
-    commitClicks: clicks.filter(click => !click.continuation && click.targets.some(commitTarget)).length,
-  }) });
-  const next = /^(?:next|continue)$/i;
-  let continuation;
-  if (continuationKey) Object.defineProperty(window, '__fcContinue', { value(key, button, from, to) {
-    const attrs = ['id', 'name', 'aria-label', 'title', 'value', 'data-test', 'data-testid', 'data-et-name'];
-    if (key !== continuationKey || !from?.isConnected || !to?.isConnected || !from.hasAttribute('data-fc-step') ||
-        !to.hasAttribute('data-fc-step') || !to.hidden || !from.contains(button) || from === to ||
-        !button?.matches('button[type="button"][data-fc-continue]:enabled') || !button.getClientRects().length ||
-        button.getAttribute('data-fc-continue') !== to.id ||
-        !next.test(button.innerText.trim()) || attrs.some(name => {
-          const value = button.getAttribute(name) ?? '';
-          return !next.test(value) && (label.test(value) || names.test(value) || /\b(?:purchase|buy|order)\b/i.test(value));
-        }) ||
-        ['aria-label', 'title', 'value'].some(name => button.hasAttribute(name) && !next.test(button.getAttribute(name).trim())) ||
-        ['formaction', 'formmethod', 'formtarget', 'formenctype'].some(name => button.hasAttribute(name))) return false;
-    continuation = button;
-    const click = counts.continuations;
-    try { HTMLElement.prototype.click.call(button); }
-    finally { continuation = undefined; }
-    return counts.continuations === click + 1;
-  } });
-  const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
-  for (const method of ['submit', 'requestSubmit']) {
-    Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
-  }
-  document.addEventListener('submit', event => { counts.submits++; stop(event); }, true);
-  const copy = window.structuredClone.bind(window);
-  const path = Event.prototype.composedPath;
-  const matches = Element.prototype.matches;
-  const attribute = Element.prototype.getAttribute;
-  document.addEventListener('click', event => {
-    const elements = path.call(event);
-    const click = { targets: [], continuation: false };
-    clicks.push(click);
-    for (const el of elements) {
-      if (!(el instanceof Element) || !matches.call(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
-        el !== elements[0]) continue;
-      const target = { tag: el.localName, id: attribute.call(el, 'id'),
-        submit: matches.call(el, 'input[type=submit],input[type=image],button[type=submit]') ||
-          el.tagName === 'BUTTON' && el.type === 'submit' && Boolean(el.form),
-        labels: [attribute.call(el, 'aria-label'), attribute.call(el, 'value'), attribute.call(el, 'title'),
-          el.innerText?.trim()].filter(Boolean),
-        attrs: ['id', 'name', 'data-test', 'data-testid', 'data-et-name'].map(key => attribute.call(el, key)).filter(Boolean) };
-      click.targets.push(target);
-      if (el === continuation && el === event.target) {
-        click.continuation = true;
-        counts.continuations++;
-        continuation = undefined;
-        continue;
-      }
-      if (commitTarget(target)) {
-        click.continuation = false;
-        counts.blockedClicks++;
-        stop(event);
-        return;
-      }
-    }
-  }, true);
-}
-
 export function countCommitClicks(frame) {
   return (frame.clicks ?? []).filter(click => !click.continuation && click.targets.some(target =>
-    target.submit || target.labels.some(looksCommit) || target.attrs.some(isCommitAttribute))).length +
+    target.submit || target.ambiguous || target.labels.some(looksCommit) || target.attrs.some(isCommitAttribute))).length +
     (frame.fixtureCommitClicks ?? 0);
 }
 

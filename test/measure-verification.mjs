@@ -42,7 +42,7 @@ const server = createServer(async (req, res) => {
       state: 'fast', since: at,
     }));
     const section = { id: scope, name: 'screening', hash: scope, status: 'ready', fields: answers };
-    const job = mode === 'verify' ? { ...request, targets: fields.map(({ id, kind, question, required }, index) =>
+    const job = mode === 'verify' ? { ...request, promptVersion: 2, targets: fields.map(({ id, kind, question, required }, index) =>
       ({ section: scope, index, id, kind, question, required })) } : undefined;
     store.commitPlan({ scope: mode === 'verify' ? scope : 'control:' + scope, host: 'fixture.invalid',
       fingerprint: scope, sections: [section], job, runId: scope, at });

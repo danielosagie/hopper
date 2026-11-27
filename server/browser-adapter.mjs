@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import { cdpTarget } from './cdp-target.mjs';
-import { clickOptions, installClickFence } from '../src/guard.mjs';
+import { clickOptions, clickFenceSource } from '../src/guard.mjs';
 import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
 import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
@@ -70,9 +70,8 @@ export async function playwrightBrowser() {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(channelSource(false) +
-          `(${installClickFence}) (${JSON.stringify({ ...clickOptions, continuationKey })});` +
-          (continuations ? `(${installFileProof})();` : ''));
+        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey }) +
+          (continuations ? `(${installFileProof})();` : '') + channelSource(false));
         const page = await context.newPage();
         const root = await context.newCDPSession(page);
         await Promise.all([
@@ -240,6 +239,7 @@ export async function benchmarkTarget(browser, entry) {
       },
       optionReads: target.optionReads,
       recordValue: target.recordValue,
+      recordOptionQuery: target.recordOptionQuery,
       snapshot: target.snapshot,
       inspectGate: () => page.evaluate(() => ({
         title: document.title,

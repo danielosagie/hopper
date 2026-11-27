@@ -1,24 +1,17 @@
+import { auditExpression, gateExpression, hasControls, readyExpression } from '../extension/protocol-commands.js';
 import { installFileProof } from '../src/file-proof.mjs';
+import { graphqlRecipe } from '../src/page-recipes.mjs';
 import { graphqlRead } from '../src/graphql-read.mjs';
-import { clickOptions, countCommitClicks, installClickFence } from '../src/guard.mjs';
-import { attachment, channelSource, fencedHeaders, optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
+import { clickFenceSource, countCommitClicks } from '../src/guard.mjs';
+import { attachment, channelSource, fencedHeaders, optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
 import { observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
 const commitPath = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
-const guardSource = `(${installClickFence.toString()})(${JSON.stringify(clickOptions)}); (${installFileProof.toString()})();`;
+const guardSource = clickFenceSource() + " (" + installFileProof + ")();";
 
-const gateExpression = `(${(() => ({
-  guarded: typeof window.__fcGuard?.commitClicks === 'number',
-  title: document.title,
-  text: document.body?.innerText.trim().slice(0, 1200) ?? '',
-  challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form,iframe[src*="challenges.cloudflare.com"]')),
-  password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
-})).toString()})()`;
-const auditExpression = '({...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null})';
-const controls = 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
 
 function cleanUrl(raw) {
   const url = new URL(raw);
@@ -38,6 +31,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   let tearingDown = false;
   let finalFrames;
   const writtenValues = new Set();
+  const optionQueries = new Set();
+  let written = false;
   let frozen = false;
   let documentStatus;
   let documentFrame;
@@ -119,9 +114,14 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       ? request.postDataEntries.every(part => typeof part.bytes === 'string')
         ? Buffer.concat(request.postDataEntries.map(part => Buffer.from(part.bytes, 'base64'))).toString('utf8') : undefined
       : request.postData;
-    const graphql = method === 'POST' ? graphqlRead({ url: request.url, pageUrl: cdp === root && frameId === documentFrame ? documentUrl : undefined,
-      body, headers: request.headers, resource: resourceType, writtenValues }) : undefined;
-    const option = frozen && optionRead({ method, url: request.url, body, resource: resourceType }, entry?.family);
+    const pageUrl = cdp === root && frameId === documentFrame ? documentUrl : undefined;
+    const graphql = method === 'POST' ? graphqlRead({ url: request.url, pageUrl,
+      body, headers: request.headers, resource: resourceType, written, writtenValues,
+      recipes: entry?.readRecipes ?? graphqlRecipe(pageUrl) }) : undefined;
+    const lookup = !shared && frozen && cdp === root && frameId === documentFrame && !request.hasPostData &&
+      optionRead({ method, url: request.url, body, resource: resourceType }, optionRecipe(documentUrl), optionQueries);
+    const option = Boolean(lookup?.allowed);
+    if (option) optionQueries.delete(lookup.query);
     const submit = !graphql?.read && (possibleSubmit(url, method) || reads.has(method) && protectedRead(request.url));
     let allowed = !tearingDown && !speculative(request.headers) && entry && !entry.html && !submit &&
       (!frozen && reads.has(method) && !request.hasPostData || graphql?.read && !shared || option) &&
@@ -144,7 +144,7 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       }
     }
     if (tearingDown) row.teardown = true;
-    allowed = allowed && !tearingDown;
+    allowed = allowed && !tearingDown && (!written || option || graphql?.headers);
     row.outcome = fixture ? 'fixture' : allowed ? 'allowed' : 'blocked';
     if (fixture) {
       documentStatus = 200;
@@ -155,6 +155,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
     if (allowed) {
       inflight?.set(requestId, row);
       const result = await cdp.send('Fetch.continueRequest', { requestId, interceptResponse: true,
+        ...(option ? { url: lookup.safeUrl, headers: [{ name: 'Origin', value: new URL(documentUrl).origin }, { name: 'Cookie', value: '' }] } : {}),
+        ...(graphql?.headers ? { headers: Object.entries(graphql.headers).map(([name, value]) => ({ name, value })) } : {}),
         ...(graphql?.postData ? { postData: Buffer.from(graphql.postData).toString('base64') } : {}) });
       if (result?.blocked) row.outcome = 'blocked';
       return result;
@@ -174,6 +176,10 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       cdp.on('Page.loadEventFired', changed);
     }
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
+    if (shared) cdp.on('FC.networkBlocked', ({ method, url, resource, teardown }) => {
+      requests.push({ method, url, resource, teardown, frozen: true, outcome: 'blocked', source: 'dnr',
+        possibleSubmit: possibleSubmit(new URL(url), method) });
+    });
     if (shared) cdp.on('Runtime.bindingCalled', ({ name, payload }) => {
       if (name !== '__fcTeardownAttempt' || !tearingDown) return;
       try {
@@ -199,9 +205,9 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
         cdp.autoAttach(),
       ] : []),
       cdp.send('Page.enable'),
-      cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-        source: (shared ? '' : channelSource(false)) + guardSource, runImmediately: true,
-      }),
+      ...(!shared ? [cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: guardSource + channelSource(false), runImmediately: true,
+      })] : []),
       ...(!shared ? [cdp.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] })] : []),
       ...(!shared && cdp === root ? [cdp.send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
       cdp.send('Runtime.enable'),
@@ -251,7 +257,12 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   }
 
   return {
-    recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
+    recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
+    recordOptionQuery(query) {
+      if (shared || !optionRecipe(documentUrl) || !validOptionQuery(query)) return;
+      optionQueries.add(query);
+      return () => optionQueries.delete(query);
+    },
     async navigate(next) {
       if (entry) throw Error('Browser target already used');
       entry = next;
@@ -259,13 +270,11 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
         const { errorText } = await root.send('Page.navigate', { url: entry.url });
         const deadline = Date.now() + (entry.html ? 3000 : 5500);
         if (errorText) throw Error(errorText);
-        const ready = entry.html ? `document.readyState === 'complete'` :
-          `document.readyState === 'complete' || (document.readyState === 'interactive' && !!document.querySelector(${JSON.stringify(controls)}))`;
-        const location = `location.href !== 'about:blank' && (${ready})`;
+        const location = readyExpression(Boolean(entry.html));
         if (entry.html) await reached(location, deadline, 15);
         else while (!failure && !await evaluate(root, location).catch(() => false) && Date.now() < deadline) await pause(15);
         if (!entry.html) {
-          while (!failure && !await evaluate(root, `!!document.querySelector(${JSON.stringify(controls)})`).catch(() => false) &&
+          while (!failure && !await evaluate(root, hasControls).catch(() => false) &&
             Date.now() < deadline) await pause(75);
           await pause(250);
         }

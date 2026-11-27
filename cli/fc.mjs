@@ -6,7 +6,7 @@ import { createClient } from '../sdk/index.mjs';
 import { defaultDirectory, port } from '../server/config.mjs';
 
 const usage = `Usage
-  fc serve [--port 4747] [--max-sessions N] [--no-model | --model-url URL]
+  fc serve [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
   fc demo [--port 4747] [--keep-open]
   fc view <url>
   fc fill <url> --data file.json
@@ -20,14 +20,14 @@ async function main() {
   if (command === 'serve') {
     const { values } = parseArgs({ args, options: {
       port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },
-      'model-url': { type: 'string' },
+      'model-url': { type: 'string' }, 'no-cloud-verification': { type: 'boolean' },
     } });
     if (values['no-model'] && values['model-url']) throw Error('Choose either --no-model or --model-url.');
     const { startServer } = await import('../server/index.mjs');
     const server = await startServer({
       port: values.port === undefined ? port : Number(values.port),
       maxSessions: values['max-sessions'] === undefined ? undefined : Number(values['max-sessions']),
-      model: !values['no-model'], modelUrl: values['model-url'],
+      model: !values['no-model'], cloudVerification: !values['no-model'] && !values['no-cloud-verification'], modelUrl: values['model-url'],
     });
     const stop = () => server.close().catch(error => { console.error(error.message); process.exitCode = 1; });
     process.once('SIGTERM', stop);

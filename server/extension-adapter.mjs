@@ -15,8 +15,8 @@ function bridge(socket, codec) {
   });
   const send = (message, failed = () => socket.terminate()) =>
     codec.send(message, frame => socket.send(frame, error => { if (error) failed(error); }), failed);
-  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, sessionId }) => {
-    if (method === 'ping') send({ method: 'pong' });
+  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, sessionId, ping }) => {
+    if (method === 'ping') send({ method: 'pong', ping });
     else if (typeof method === 'string') events.emit(`${sessionId ?? ''}:${method}`, params);
     else pending.get(id)?.(error ? Error(error) : null, result);
   }, () => socket.close(1003)));

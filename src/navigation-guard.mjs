@@ -1,7 +1,8 @@
+import { graphqlRecipe } from './page-recipes.mjs';
 import { graphqlRead } from './graphql-read.mjs';
 import { isCommitAttribute, looksCommit } from './infer.mjs';
 import { onNode } from './prove.mjs';
-import { optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
+import { optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
 import { countCommitClicks, safeHeaders } from './guard.mjs';
 
 const mutations = /^(?:apply|buy|bid|add to (?:cart|bag|watchlist)|make (?:an? )?offer|cart|checkout|delete|remove|edit|save|sell|post|sign[ -]?up|my account|account|watch|purchase|message seller|subscribe)\b/i;
@@ -50,7 +51,8 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
   const optionQueries = new Set();
   const optionRequests = [];
   let documentUrl;
-  let family;
+  let locationRecipe;
+  let written = false;
   let documentVersion = 0;
   let fixtureEntry;
   const graphqlRequests = [];
@@ -83,32 +85,23 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
     const post = request.method() === 'POST';
     const graphql = post ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
       body: request.postData(),
-      headers: request.headers(), resource: request.resourceType(), writtenValues }) : undefined;
+      headers: request.headers(), resource: request.resourceType(), written, writtenValues,
+      recipes: fixtureEntry?.readRecipes ?? graphqlRecipe(documentUrl) }) : undefined;
     const graphRow = graphql && { url: new URL(request.url()).origin + new URL(request.url()).pathname, ...graphql, outcome: 'blocked' };
     if (graphRow) graphqlRequests.push(graphRow);
     const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
     const type = request.resourceType();
-    const optionLookup = !browsing && !fixtureEntry?.html && url &&
-      optionRead({ method: request.method(), url: url.href, body: request.postData(), resource: type }, family);
-    const query = optionLookup && url.searchParams.get('text');
-    const option = optionLookup && !request.isNavigationRequest() &&
-      request.frame() === page.mainFrame() && optionQueries.has(query) &&
-      new Set(url.searchParams.keys()).size === url.searchParams.size &&
-      [...url.searchParams].every(([key, value]) => key === 'text' && value === query ||
-        family === 'greenhouse' && (
-          key === 'layers' && /^(?:locality|localadmin|borough)(?:,(?:locality|localadmin|borough)){0,2}$/.test(value) ||
-          key === 'size' && /^\d{1,2}$/.test(value) ||
-          key === 'lang' && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(value) ||
-          key === 'api_key' && /^[a-z0-9_-]{8,80}$/i.test(value) &&
-            ![...writtenValues].some(typed => typed && value.toLowerCase().includes(typed))));
-    const optionRow = optionLookup && { method: 'GET', url: url.origin + url.pathname,
-      parameters: [...url.searchParams.keys()], outcome: 'blocked' };
+    const lookup = !browsing && !fixtureEntry?.html && url &&
+      optionRead({ method: request.method(), url: url.href, body: request.postData(), resource: type }, locationRecipe, optionQueries);
+    const option = lookup?.allowed && !request.isNavigationRequest() && request.frame() === page.mainFrame();
+    const optionRow = lookup && { method: 'GET', url: url.origin + url.pathname,
+      parameters: lookup.parameters, outcome: 'blocked' };
     if (optionRow) optionRequests.push(optionRow);
-    if (option) optionQueries.delete(query);
+    if (option) optionQueries.delete(lookup.query);
     const ashbyManifest = url?.hostname === 'cdn.ashbyprd.com' &&
       /^\/frontend_non_user\/[0-9a-f]{40}\/\.vite\/manifest\.json$/.test(url.pathname);
     if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) return abort(route, 'request method');
-    if (!url || !browsing && !option) return abort(route, url ? 'page frozen' : 'protected destination');
+    if (!url || !browsing && !option && !graphql?.headers) return abort(route, url ? 'page frozen' : 'protected destination');
     if (request.isNavigationRequest()) {
       if (!expected || request.url() !== expected || request.frame() !== page.mainFrame()) {
         return abort(route, 'unsolicited navigation');
@@ -133,7 +126,9 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
       if (tearingDown || (!browsing && !graphql?.read && !option) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
       if (graphRow) graphRow.outcome = 'allowed';
-      const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData });
+      const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData,
+        ...(option ? { url: lookup.safeUrl, headers: { origin: new URL(documentUrl).origin, cookie: '' } } : {}),
+        ...(graphql?.headers ? { headers: graphql.headers } : {}) });
       try {
         if (optionRow) optionRow.status = response.status();
         if (response.status() >= 300 && response.status() < 400) {
@@ -166,9 +161,9 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
   }
 
   return {
-    recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
+    recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
     recordOptionQuery(query) {
-      if (!/^[\p{L}][\p{L}\p{M} .,'’()-]{1,99}$/u.test(query)) return;
+      if (!locationRecipe || !validOptionQuery(query)) return;
       optionQueries.add(query);
       return () => optionQueries.delete(query);
     },
@@ -188,6 +183,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
       while (pending.size) await Promise.allSettled(pending);
     },
     async load(raw) {
+      if (written) throw Error('Navigation is closed after the first field write');
       let destination = raw;
       let networkMs = 0;
       try {
@@ -195,7 +191,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           const url = readUrl(destination);
           if (!url) throw Error('Protected navigation destination');
           documentUrl = url.href.split('#')[0];
-          family = /(^|\.)greenhouse\.io$/.test(url.hostname) ? 'greenhouse' : /(^|\.)lever\.co$/.test(url.hostname) ? 'lever' : undefined;
+          locationRecipe = optionRecipe(documentUrl);
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
           fixtureEntry = await resolve?.(documentUrl);

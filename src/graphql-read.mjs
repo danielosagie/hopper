@@ -1,4 +1,4 @@
-import { Kind, parse, visit } from 'graphql';
+import { Kind, parse, print, visit } from 'graphql';
 
 const graphqlName = /^[_A-Za-z][_0-9A-Za-z]*$/;
 const blockedEndpoint = /(?:^|\/)(?:upload[^/]*|submit[^/]*|publish|save|delete|write|create|login|sign[-_]?in)(?:\/|$)/i;
@@ -10,7 +10,7 @@ const base64 = /[A-Za-z0-9+/_-]{80,}={0,2}/;
 const envelopeKeys = new Set(['query', 'operationName', 'variables']);
 
 // The HTTP body is classified before any request goes to the network.
-export function graphqlRead({ url, pageUrl, body, headers, resource, writtenValues }) {
+export function graphqlRead({ url, pageUrl, body, headers, resource, written, recipes = [], writtenValues }) {
   const operations = new Set();
   const decision = reason => ({ operationNames: [...operations], read: reason === undefined, reason });
   try {
@@ -37,18 +37,6 @@ export function graphqlRead({ url, pageUrl, body, headers, resource, writtenValu
         for (const [key, value] of Object.entries(current)) {
           if (persistedField.test(key)) reason ??= 'persisted GraphQL document';
           if (value && typeof value === 'object') values.push(value);
-        }
-      }
-      if (writtenValues?.size && item?.variables) {
-        const variables = [item.variables];
-        while (variables.length) {
-          const variable = variables.pop();
-          if (variable && typeof variable === 'object') variables.push(...Object.values(variable));
-          else if (variable != null) {
-            const text = String(variable).toLowerCase();
-            if (typeof variable === 'string' && base64.test(variable) ||
-                [...writtenValues].some(value => value && text.includes(value))) reason ??= 'GraphQL variables contain form data';
-          }
         }
       }
       if (typeof item?.operationName === 'string' && graphqlName.test(item.operationName)) operations.add(item.operationName);
@@ -86,6 +74,34 @@ export function graphqlRead({ url, pageUrl, body, headers, resource, writtenValu
     if (/%[0-9a-f]{2}/i.test(path) || blockedEndpoint.test(path) ||
         [...destination.searchParams.keys(), ...Object.keys(headers)].some(key => override.test(key)) ||
         !['xhr', 'fetch'].includes(resource.toLowerCase())) return decision('protected GraphQL endpoint or request type');
+    if (written) {
+      const item = batch[0];
+      const recipe = !Array.isArray(value) && recipes.find(rule => rule.url === destination.href &&
+        operations.size === 1 && operations.has(rule.operation));
+      const actual = item.variables ?? {};
+      const expected = recipe?.variables ?? {};
+      if (recipe && Object.keys(actual).length === Object.keys(expected).length &&
+          Object.entries(expected).every(([key, constant]) => Object.hasOwn(actual, key) && actual[key] === constant) &&
+          print(parse(item.query, { noLocation: true })) === print(parse(recipe.query, { noLocation: true }))) {
+        const allowed = decision();
+        Object.defineProperties(allowed, {
+          postData: { value: JSON.stringify({ query: recipe.query, operationName: recipe.operation, variables: expected }) },
+          headers: { value: { 'content-type': 'application/json', cookie: '' } },
+        });
+        return allowed;
+      }
+      // Legacy audit detail only. The declaration check above decides admission.
+      const variables = batch.flatMap(item => Object.values(item.variables ?? {}));
+      while (variables.length) {
+        const variable = variables.pop();
+        if (variable && typeof variable === 'object') variables.push(...Object.values(variable));
+        else if (typeof variable === 'string' && (base64.test(variable) ||
+          [...(writtenValues ?? [])].some(value => value && variable.toLowerCase().includes(value)))) {
+          return decision('GraphQL variables contain form data');
+        }
+      }
+      return decision('GraphQL read is absent from the page recipe or differs from its declaration');
+    }
     const allowed = decision();
     // Forward the parsed envelope so a second JSON parser cannot select a different duplicate key.
     if (type === 'application/json') Object.defineProperty(allowed, 'postData', { value: JSON.stringify(value) });

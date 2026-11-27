@@ -11,6 +11,12 @@ export function planStore(db, { get, all, run, atomic }) {
       id TEXT PRIMARY KEY, scope TEXT NOT NULL, payload TEXT NOT NULL
     );
   `);
+  // Older queued prompts included applicant values. Drop them before any queue can replay them.
+  if (get("SELECT 1 FROM binding_checks WHERE json_extract(payload, '$.promptVersion') IS NOT 2 LIMIT 1")) {
+    db.exec(`PRAGMA secure_delete = ON;
+      DELETE FROM binding_checks WHERE json_extract(payload, '$.promptVersion') IS NOT 2;
+      PRAGMA wal_checkpoint(TRUNCATE);`);
+  }
   const unpack = row => row && JSON.parse(row.payload);
   const latest = scope => unpack(get('SELECT payload FROM plan_versions WHERE scope = ? ORDER BY revision DESC LIMIT 1', scope));
 
@@ -42,7 +48,7 @@ export function planStore(db, { get, all, run, atomic }) {
           version: (current?.version ?? 0) + Number(!current || changed || kind === 'observed'),
           sections, kind, repairs, runId, at });
       }
-      if (!job) return;
+      if (job?.promptVersion !== 2) return;
       const active = latest(scope);
       const pending = new Set(all('SELECT payload FROM binding_checks WHERE scope = ?', scope).flatMap(row =>
         unpack(row).targets.map(target => target.section + ':' + target.index)));

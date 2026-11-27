@@ -4,6 +4,7 @@ import { realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { WebSocket, WebSocketServer } from 'ws';
+import { guardedFill } from '../extension/dispatch.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, verify } from '../extension/pairing.js';
 import { extensionBrowser } from '../server/extension-adapter.mjs';
 import { pause } from '../src/timing.mjs';
@@ -32,11 +33,12 @@ test('pairing rejects a listener without the secret and authenticates each frame
   const wss = new WebSocketServer({ server });
   t.after(() => { for (const ws of wss.clients) ws.terminate(); wss.close(); });
   const received = [];
+  const fixtureRoot = await realpath(new URL('../fixtures', import.meta.url));
   wss.on('connection', (socket, request) => {
     received.push(request.headers['sec-websocket-protocol']);
     socket.on('message', frame => {
       received.push(frame.toString());
-      socket.send(JSON.stringify({ method: 'challenge', service: nonce(), proof: nonce(), fixtureRoot: '/fixtures' }));
+      socket.send(JSON.stringify({ method: 'challenge', service: nonce(), proof: nonce(), fixtureRoot }));
       socket.send(JSON.stringify({ id: 1, op: 'open' }));
     });
   });
@@ -90,18 +92,24 @@ test('service refuses a replayed extension proof on a new challenge', timeout, a
   await assert.rejects(() => adapter.createTarget(), { code: 'extension_unpaired' });
 });
 
-test('the worker owns interception and refuses a file path outside the paired fixtures', timeout, async t => {
+test('the worker owns interception and refuses a file path outside the paired fixtures', { timeout: 45000 }, async t => {
   const arrivals = [];
   const { server, port } = await listen(t, (req, res) => {
     arrivals.push(req.url);
+    if (req.url === '/redirect') {
+      res.writeHead(302, { Location: 'http://localhost:' + port + '/unapproved-redirect' });
+      return res.end();
+    }
     res.setHeader('Content-Type', 'text/html');
-    res.end(`<input type=file><script>fetch('/blocked-write', {method:'POST',body:'synthetic'}).catch(() => {});</script>`);
+    res.end(`<input id=field aria-label=Answer><input type=file><script>fetch('/blocked-write', {method:'POST',body:'synthetic'}).catch(() => {});
+      document.querySelector('#field').oninput = () => fetch('/during-first-input').catch(() => {});</script>`);
   });
   const pairing = nonce();
   const fixtureRoot = await realpath(new URL('../fixtures', import.meta.url));
   const wss = new WebSocketServer({ server });
   t.after(() => { for (const ws of wss.clients) ws.terminate(); wss.close(); });
   let send;
+  let pingAt;
   let id = 0;
   const pending = new Map();
   const call = (op, method, params) => new Promise((resolve, reject) => {
@@ -127,6 +135,8 @@ test('the worker owns interception and refuses a file path outside the paired fi
             pending.delete(message.id);
             if (message.error) command?.reject(Error(message.error));
             else command?.resolve(message.result);
+          } else if (message.method === 'ping') {
+            pingAt = performance.now();
           } else if (message.method === 'Fetch.requestPaused') {
             const { requestId, request } = message.params;
             const decision = call('cdp', 'Fetch.continueRequest', { requestId });
@@ -143,6 +153,9 @@ test('the worker owns interception and refuses a file path outside the paired fi
   t.after(extension.close);
   assert.equal(await extension.pair(port, pairing), 'Paired.');
   await call('open');
+  await assert.rejects(() => call('cdp', 'Page.navigate', { url: 'http://localhost:' + port + '/unapproved' }), /Navigation refused/);
+  await assert.rejects(() => call('cdp', 'Runtime.evaluate', { expression: 'location.href = "https://unapproved.invalid"' }), /Unsupported browser expression/);
+  await assert.rejects(() => call('cdp', 'Runtime.callFunctionOn', { functionDeclaration: 'function () { this.click(); }' }), /Unsupported browser function/);
   await call('cdp', 'Page.navigate', { url: 'http://127.0.0.1:' + port + '/form' });
   assert.deepEqual(await blockedWrite, { blocked: true });
   assert.equal(arrivals.includes('/blocked-write'), false);
@@ -150,14 +163,56 @@ test('the worker owns interception and refuses a file path outside the paired fi
   await assert.rejects(() => call('cdp', 'Fetch.disable'), /Unsupported debugger command/);
   const { ownedTab } = await extension.worker.evaluate(() => chrome.storage.local.get('ownedTab'));
   assert.ok(ownedTab.marker);
+  const { pairing: pinned } = await extension.worker.evaluate(() => chrome.storage.local.get('pairing'));
+  assert.equal(pinned.fixtureRoot, fixtureRoot);
+  assert.deepEqual(pinned.hosts, ['127.0.0.1', 'fixture.invalid']);
   const tab = extension.context.pages().find(page => page.url().endsWith('/form'));
-  await tab.close();
+  const cdp = await extension.context.newCDPSession(tab);
+  const { root } = await cdp.send('DOM.getDocument');
+  const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#field' });
+  const { node } = await cdp.send('DOM.describeNode', { nodeId });
+  const { object } = await call('cdp', 'DOM.resolveNode', { backendNodeId: node.backendNodeId });
+  const fill = await call('cdp', 'Runtime.callFunctionOn', { objectId: object.objectId, functionDeclaration: guardedFill,
+    arguments: ['fill', 'synthetic', []].map(value => ({ value })) });
+  assert.equal(fill.result.value, 'synthetic');
+  assert.equal(arrivals.includes('/during-first-input'), false);
+  const activeRules = await extension.worker.evaluate(() => chrome.declarativeNetRequest.getSessionRules());
+  assert.equal(activeRules.length, 1);
+  assert.equal(activeRules[0].condition.resourceTypes.includes('main_frame'), true);
+  assert.equal(activeRules[0].condition.resourceTypes.includes('xmlhttprequest'), true);
+  assert.equal(activeRules[0].condition.resourceTypes.includes('other'), true);
+  await extension.worker.evaluate(id => chrome.debugger.detach({ tabId: id }), ownedTab.id);
+  if (!tab.isClosed()) {
+    assert.equal(await tab.evaluate(() => fetch('/after-detach').then(() => 'network', () => 'blocked')), 'blocked');
+    assert.equal(arrivals.includes('/after-detach'), false);
+    await tab.close();
+  }
   const deadline = Date.now() + 2000;
   while ((await extension.worker.evaluate(() => chrome.storage.local.get('ownedTab'))).ownedTab && Date.now() < deadline) {
     await pause(20);
   }
   assert.deepEqual(await extension.worker.evaluate(() => chrome.storage.local.get('ownedTab')), {});
   assert.equal(extension.context.pages()[0].url(), 'about:blank');
+
+  await call('open');
+  await call('cdp', 'Page.navigate', { url: 'http://127.0.0.1:' + port + '/redirect' });
+  assert.equal(arrivals.includes('/redirect'), true);
+  assert.equal(arrivals.includes('/unapproved-redirect'), false);
+  await call('close');
+
+  await call('open');
+  await call('cdp', 'Page.navigate', { url: 'http://127.0.0.1:' + port + '/silent-peer' });
+  const pageDeadline = Date.now() + 2000;
+  let orphan;
+  while (!orphan && Date.now() < pageDeadline) {
+    orphan = extension.context.pages().find(page => page.url().endsWith('/silent-peer'));
+    if (!orphan) await pause(20);
+  }
+  assert.ok(orphan);
+  await orphan.waitForEvent('close', { timeout: 28000 });
+  const elapsed = Math.round(performance.now() - pingAt);
+  assert.ok(elapsed >= 3800 && elapsed < 6000, 'Missed pong closed the tab in ' + elapsed + ' ms');
+  t.diagnostic('The tab closed ' + elapsed + ' ms after the unanswered ping.');
 });
 
 test('startup closes a tab marked in local storage after session storage is empty', timeout, async t => {

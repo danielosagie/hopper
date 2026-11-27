@@ -1,0 +1,108 @@
+export const commitWords = /\b(?:submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
+export const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay)(?:$|[-_\s])/i;
+export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
+
+// Used in the first page listener and again with native DOM APIs in the isolated world.
+export function describeClick(el, matches = Element.prototype.matches, attribute = Element.prototype.getAttribute,
+    css = window.getComputedStyle.bind(window)) {
+  const attr = name => attribute.call(el, name);
+  const selector = 'button,input[type=button],input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]';
+  const submit = matches.call(el, 'input[type=submit],input[type=image],button[type=submit]') ||
+    el.tagName === 'BUTTON' && el.type === 'submit' && Boolean(el.form);
+  const clickable = matches.call(el, selector);
+  const root = el.getRootNode();
+  const labels = [attr('aria-label'), attr('value'), attr('title'), el.innerText?.trim(),
+    ...(attr('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map(id => root.getElementById(id)?.textContent?.trim()),
+    ...(clickable ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
+    ...(clickable ? ['::before', '::after'].map(pseudo => css(el, pseudo).content)
+      .filter(text => text && text !== 'none' && text !== 'normal').map(text => text.replace(/^["']|["']$/g, '')) : []),
+  ].filter(text => text?.trim() && /[\p{L}\p{N}]/u.test(text));
+
+  const iconOnly = clickable && !/[\p{L}\p{N}]/u.test(el.innerText ?? '') && Boolean(el.querySelector('svg,img'));
+  let ambiguous = false;
+  if (clickable && (!labels.length || iconOnly) && !matches.call(el, '[role=option],[role=combobox],[role=checkbox],[role=radio],[role=switch],input:not([type=button],[type=image],[type=submit])')) {
+    const form = el.form ?? el.closest('form') ?? el.parentElement?.previousElementSibling?.closest('form') ??
+      (el.previousElementSibling?.tagName === 'FORM' ? el.previousElementSibling : undefined);
+    if (form) {
+      const fields = form.querySelectorAll('input:not([type=hidden],[type=button],[type=submit],[type=image]),select,textarea,[contenteditable=true],[role=combobox]');
+      ambiguous = fields.length > 0 && !Array.from(fields).some(field =>
+        field.getClientRects().length && Boolean(el.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }
+  }
+  return { tag: el.localName, id: attr('id'), submit, ambiguous, labels,
+    attrs: ['id', 'name', 'data-test', 'data-testid', 'data-et-name'].map(attr).filter(Boolean) };
+}
+
+// Runs before site scripts. Rechecks the actual element path, including a shadow host.
+export const clickOptions = { labelPattern: commitWords.source, attrPattern: commitAttrs.source };
+export const clickFenceSource = options =>
+  '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick + ');';
+export function installClickFence({ continuationKey, labelPattern, attrPattern }, describe) {
+  const counts = { submits: 0, blockedClicks: 0, continuations: 0 };
+  const clicks = [];
+  const label = new RegExp(labelPattern, 'i');
+  const names = new RegExp(attrPattern, 'i');
+  const commitTarget = target => target.submit || target.ambiguous || target.labels.some(value => label.test(value)) || target.attrs.some(value => names.test(value));
+  Object.defineProperty(window, '__fcGuard', { get: () => ({
+    ...counts, clicks: copy(clicks),
+    commitClicks: clicks.filter(click => !click.continuation && click.targets.some(commitTarget)).length,
+  }) });
+  Object.defineProperty(window, '__fcBlockedClicks', { get: () => counts.blockedClicks });
+  const next = /^(?:next|continue)$/i;
+  let continuation;
+  if (continuationKey) Object.defineProperty(window, '__fcContinue', { value(key, button, from, to) {
+    const attrs = ['id', 'name', 'aria-label', 'title', 'value', 'data-test', 'data-testid', 'data-et-name'];
+    if (key !== continuationKey || !from?.isConnected || !to?.isConnected || !from.hasAttribute('data-fc-step') ||
+        !to.hasAttribute('data-fc-step') || !to.hidden || !from.contains(button) || from === to ||
+        !button?.matches('button[type="button"][data-fc-continue]:enabled') || !button.getClientRects().length ||
+        button.getAttribute('data-fc-continue') !== to.id ||
+        !next.test(button.innerText.trim()) || attrs.some(name => {
+          const value = button.getAttribute(name) ?? '';
+          return !next.test(value) && (label.test(value) || names.test(value) || /\b(?:purchase|buy|order)\b/i.test(value));
+        }) ||
+        ['aria-label', 'title', 'value'].some(name => button.hasAttribute(name) && !next.test(button.getAttribute(name).trim())) ||
+        ['formaction', 'formmethod', 'formtarget', 'formenctype'].some(name => button.hasAttribute(name))) return false;
+    continuation = button;
+    const click = counts.continuations;
+    try { HTMLElement.prototype.click.call(button); }
+    finally { continuation = undefined; }
+    return counts.continuations === click + 1;
+  } });
+  const preventDefault = Event.prototype.preventDefault;
+  const stopImmediate = Event.prototype.stopImmediatePropagation;
+  const stop = event => { preventDefault.call(event); stopImmediate.call(event); };
+  for (const method of ['submit', 'requestSubmit']) {
+    Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
+  }
+  window.addEventListener('submit', event => { counts.submits++; stop(event); }, true);
+  const copy = window.structuredClone.bind(window);
+  const path = Event.prototype.composedPath;
+  const matches = Element.prototype.matches;
+  const attribute = Element.prototype.getAttribute;
+  const css = window.getComputedStyle.bind(window);
+  window.addEventListener('click', event => {
+    const elements = path.call(event);
+    const click = { targets: [], continuation: false };
+    clicks.push(click);
+    for (const el of elements) {
+      if (!(el instanceof Element) || !matches.call(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
+        el !== elements[0]) continue;
+      let target;
+      try { target = describe(el, matches, attribute, css); }
+      catch { target = { ambiguous: true, labels: [], attrs: [] }; }
+      click.targets.push(target);
+      if (el === continuation && el === event.target) {
+        click.continuation = true;
+        counts.continuations++;
+        continuation = undefined;
+        continue;
+      }
+      if (commitTarget(target)) {
+        click.continuation = false;
+        counts.blockedClicks++;
+        stop(event);
+        return;
+      }
+    }
+  }, true);
+}

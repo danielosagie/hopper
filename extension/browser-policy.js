@@ -29,7 +29,8 @@ export function fencedHeaders(headers, document, shared = false) {
   return [
     ...headers.filter(({ name }) => !excludedHeaders.test(name) && !(shared && /^set-cookie2?$/i.test(name)))
       .map(header => /^content-security-policy$/i.test(header.name) ? {
-        ...header, value: header.value.replace(/(?:^|;)\s*report-(?:uri|to)\s+[^;,]*/gi, ''),
+        ...header, value: header.value.split(',').map(policy => policy.split(';')
+          .filter(directive => !/^\s*report-(?:uri|to)(?:\s|$)/i.test(directive)).join(';')).join(','),
       } : header),
     ...(document ? [{ name: 'Content-Security-Policy', value: guardedDocument }] : []),
     { name: 'X-DNS-Prefetch-Control', value: 'off' },
@@ -134,29 +135,76 @@ export function isolateDocument({ shared = false } = {}) {
     const inspectFrames = () => {
       for (let index = 0; index < win.length; index++) isolate(win[index]);
     };
-    const insertion = (proto, names) => {
+    const nativeHTML = Object.getOwnPropertyDescriptor(win.Element.prototype, 'innerHTML');
+    const create = doc.createElement.bind(doc);
+    const query = win.DocumentFragment.prototype.querySelectorAll;
+    function sanitizeHTML(value) {
+      const html = String(value);
+      if (!/<link[\s/>]/i.test(html)) return value;
+      const template = create('template');
+      nativeHTML.set.call(template, html);
+      let changed = false;
+      const search = [template.content];
+      while (search.length) {
+        for (const node of query.call(search.pop(), 'link[rel],template')) {
+          if (node.localName === 'template') search.push(node.content);
+          else {
+            const value = node.getAttribute('rel');
+            if (value !== withoutHints(value)) {
+              setAttribute.call(node, 'rel', withoutHints(value));
+              changed = true;
+            }
+          }
+        }
+      }
+      return changed ? nativeHTML.get.call(template) : value;
+    }
+    const afterInsert = result => {
+      if (win.length) inspectFrames();
+      return result;
+    };
+    const insertion = (proto, names, sanitize = args => args.forEach(prepare)) => {
       for (const name of names) {
         const method = proto[name];
         if (typeof method !== 'function') continue;
         Object.defineProperty(proto, name, { configurable: false, writable: false, value(...args) {
-          args.forEach(prepare);
-          const result = Reflect.apply(method, this, args);
-          if (win.length) inspectFrames();
-          return result;
+          sanitize(args);
+          return afterInsert(Reflect.apply(method, this, args));
         } });
       }
     };
+    const htmlAt = index => args => { if (args.length > index) args[index] = sanitizeHTML(args[index]); };
     insertion(win.Node.prototype, ['appendChild', 'insertBefore', 'replaceChild']);
-    insertion(win.Element.prototype, ['append', 'prepend', 'before', 'after', 'replaceWith', 'replaceChildren', 'insertAdjacentElement', 'insertAdjacentHTML']);
-    insertion(win.DocumentFragment.prototype, ['append', 'prepend', 'replaceChildren']);
-    insertion(win.Document.prototype, ['write', 'writeln', 'append', 'prepend', 'replaceChildren']);
-    for (const [proto, name] of [[win.Element.prototype, 'innerHTML'], [win.Element.prototype, 'outerHTML'], [win.ShadowRoot.prototype, 'innerHTML']]) {
-      const property = Object.getOwnPropertyDescriptor(proto, name);
-      Object.defineProperty(proto, name, { ...property, configurable: false, set(html) {
-        property.set.call(this, html);
-        if (win.length) inspectFrames();
-      } });
+    insertion(win.Element.prototype, ['append', 'prepend', 'before', 'after', 'replaceWith', 'replaceChildren', 'insertAdjacentElement']);
+    insertion(win.Element.prototype, ['insertAdjacentHTML'], htmlAt(1));
+    for (const proto of [win.Element.prototype, win.ShadowRoot.prototype]) {
+      insertion(proto, ['setHTMLUnsafe', 'setHTML'], htmlAt(0));
     }
+    insertion(win.CharacterData.prototype, ['after', 'before', 'replaceWith']);
+    insertion(win.Range.prototype, ['insertNode', 'surroundContents']);
+    insertion(win.DocumentFragment.prototype, ['append', 'prepend', 'replaceChildren']);
+    insertion(win.Document.prototype, ['append', 'prepend', 'replaceChildren']);
+    insertion(win.Document.prototype, ['write', 'writeln'], args => {
+      if (args.length) args.splice(0, args.length, sanitizeHTML(args.map(String).join('')));
+    });
+    insertion(win.Document.prototype, ['execCommand'], args => {
+      if (/^inserthtml$/i.test(args[0])) htmlAt(2)(args);
+    });
+    const setter = (proto, name, sanitize) => {
+      const property = Object.getOwnPropertyDescriptor(proto, name);
+      if (!property?.set) return;
+      Object.defineProperty(proto, name, { ...property, configurable: false, set(value) {
+        property.set.call(this, sanitize(value));
+        afterInsert();
+      } });
+    };
+    setter(win.Element.prototype, 'innerHTML', sanitizeHTML);
+    setter(win.Element.prototype, 'outerHTML', sanitizeHTML);
+    setter(win.ShadowRoot.prototype, 'innerHTML', sanitizeHTML);
+    for (const name of ['caption', 'tHead', 'tFoot']) setter(win.HTMLTableElement.prototype, name, node => {
+      prepare(node);
+      return node;
+    });
     const observer = new win.MutationObserver(records => {
       for (const record of records) {
         if (record.type === 'attributes') suppressHints(record.target);
@@ -171,13 +219,37 @@ export function isolateDocument({ shared = false } = {}) {
 
 export const channelSource = shared => '(' + isolateDocument.toString() + ')(' + JSON.stringify({ shared }) + ');';
 
-export function optionRead({ method, url, body, resource }, family) {
-  if (method !== 'GET' || body || !['fetch', 'xhr'].includes(resource.toLowerCase())) return false;
-  const { origin, pathname, searchParams } = new URL(url);
-  if (family === 'lever' && ['https://jobs.lever.co', 'https://jobs.eu.lever.co'].includes(origin)) {
-    return pathname === '/searchLocations' && searchParams.size === 1 &&
-      Boolean(searchParams.get('text')) && searchParams.get('text').length <= 100;
+const uuid = '[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}';
+const leverPosting = new RegExp('^/[^/]+/' + uuid + '/apply/?$', 'i');
+
+// Only the public application pages in these recipes can request a location lookup.
+export function optionRecipe(raw) {
+  if (!raw) return;
+  const page = new URL(raw);
+  if (['https://jobs.lever.co', 'https://jobs.eu.lever.co'].includes(page.origin) && leverPosting.test(page.pathname)) {
+    return { origin: page.origin, path: '/searchLocations', fixed: [{}] };
   }
-  return family === 'greenhouse' &&
-    origin === 'https://api-geocode-earth-proxy.greenhouse.io' && pathname === '/v1/autocomplete';
+  if (page.protocol === 'https:' && !page.port && /^(?:job-)?boards\.(?:eu\.)?greenhouse\.io$/.test(page.hostname) &&
+      (/^\/[^/]+\/jobs\/\d+\/?$/.test(page.pathname) ||
+        page.pathname === '/embed/job_app' && /^\d+$/.test(page.searchParams.get('token') ?? ''))) {
+    // Public frontend client identifier. All parameters except the query are literals.
+    const fixed = { api_key: 'ge-39f1178289d5d0c5', layers: 'locality' };
+    return { origin: 'https://api-geocode-earth-proxy.greenhouse.io', path: '/v1/autocomplete',
+      fixed: [fixed, { ...fixed, lang: 'en' }] };
+  }
+}
+
+export const validOptionQuery = query => typeof query === 'string' && /^[\p{L}][\p{L}\p{M} .,'’()-]{1,99}$/u.test(query);
+
+export function optionRead({ method, url, body, resource }, recipe, queries) {
+  if (!recipe || method !== 'GET' || body || !['fetch', 'xhr'].includes(resource.toLowerCase())) return;
+  const { origin, pathname, searchParams, username, password } = new URL(url);
+  if (username || password || origin !== recipe.origin || pathname !== recipe.path) return;
+  const query = searchParams.get('text');
+  const fixed = recipe.fixed.find(fields => searchParams.size === Object.keys(fields).length + 1 &&
+    searchParams.getAll('text').length === 1 &&
+    Object.entries(fields).every(([key, value]) => searchParams.getAll(key).length === 1 && searchParams.get(key) === value));
+  const allowed = Boolean(fixed && queries?.has(query));
+  const safeUrl = allowed ? origin + pathname + '?' + new URLSearchParams({ ...fixed, text: query }) : undefined;
+  return { allowed, query, safeUrl, parameters: [...searchParams.keys()] };
 }

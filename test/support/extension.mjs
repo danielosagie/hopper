@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,12 +19,15 @@ export async function launchExtension({ speculation = false } = {}) {
     });
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
     const id = new URL(worker.url()).hostname;
-    async function pair(port, token) {
+    async function pair(port, token, { hosts = '127.0.0.1, fixture.invalid', fixtureRoot } = {}) {
+      fixtureRoot ??= await realpath(new URL('../../fixtures', import.meta.url));
       const options = await context.newPage();
       try {
         await options.goto(`chrome-extension://${id}/pair.html`);
         await options.getByLabel('Service port').fill(String(port));
         await options.getByLabel('Pairing token').fill(token);
+        await options.getByLabel('Approved hosts').fill(hosts);
+        await options.getByLabel('Synthetic fixture folder').fill(fixtureRoot);
         await options.getByRole('button', { name: 'Pair' }).click();
         await options.waitForFunction(() => document.querySelector('[role=status]').textContent !== '');
         return options.getByRole('status').textContent();

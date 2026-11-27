@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { compatible, validateBinding } from './bind.mjs';
 import { locator } from './locators.mjs';
-import { bindingRequest } from './model.mjs';
+import { bindingRequest, profileLabelRedactor } from './model.mjs';
 
 export const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
@@ -30,6 +30,7 @@ export function sectionPlan(group, bindings, timestamp) {
 }
 
 export function verificationJob(groups, sections, data) {
+  const redact = profileLabelRedactor(data);
   const targets = [];
   const fields = [];
   for (const group of groups) {
@@ -38,10 +39,10 @@ export function verificationJob(groups, sections, data) {
     for (const [index, field] of group.fields.entries()) {
       if (section.fields[index]?.state !== 'fast') continue;
       fields.push(field);
-      targets.push({ section: section.id, index, id: field.id, kind: field.kind, question: field.question, required: field.required });
+      targets.push({ section: section.id, index, id: field.id, kind: field.kind, question: redact(field.question), required: field.required });
     }
   }
-  if (targets.length) return { ...bindingRequest(fields, data, compatible), targets };
+  if (targets.length) return { ...bindingRequest(fields, data, compatible), promptVersion: 2, targets };
 }
 
 export function verifiedSections(sections, job, result, at) {

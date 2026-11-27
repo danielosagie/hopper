@@ -9,7 +9,7 @@ test('the frozen fence releases only approved option GETs and refuses redirects'
     route: (_, handler) => { context.dispatch = handler; },
     routeWebSocket: () => {},
   };
-  const network = await fence(context, { family: 'lever' });
+  const network = await fence(context, { url: 'https://jobs.lever.co/fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply' });
   network.freeze();
   const lookup = 'https://jobs.lever.co/searchLocations?text=San+Fran';
   const rows = [
@@ -25,6 +25,7 @@ test('the frozen fence releases only approved option GETs and refuses redirects'
     const request = { method: () => method, url: () => url, postData: () => data, resourceType: () => resource };
     const response = { status: () => status, request: () => request };
     let attemptedRead = false;
+    network.recordOptionQuery('San Fran');
     requests.get('request')(request);
     await context.dispatch({
       request: () => request,

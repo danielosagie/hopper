@@ -1,10 +1,17 @@
-import { attachment, channelSource, fencedHeaders, optionRead, protectedRead, speculative } from './browser-policy.js';
+import { attachment, channelSource, fencedHeaders, protectedRead, speculative } from './browser-policy.js';
+import { clickFenceSource } from './click-policy.js';
+import { installFileProof } from './file-policy.js';
+import { mutate } from './dispatch.js';
+import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, validNonce, verify } from './pairing.js';
 
-const ruleIds = [1];
+const ruleIds = [1, 2, 3];
+const resourceTypes = Object.values(chrome.declarativeNetRequest.ResourceType);
+const pingIntervalMs = 15000;
+const pongTimeoutMs = 4000;
 const cdpMethods = new Set([
   'DOM.resolveNode', 'DOM.setFileInputFiles', 'DOMDebugger.getEventListeners', 'DOMSnapshot.captureSnapshot',
-  'Input.dispatchKeyEvent', 'Page.addScriptToEvaluateOnNewDocument', 'Page.captureScreenshot', 'Page.createIsolatedWorld',
+  'Input.dispatchKeyEvent', 'Page.captureScreenshot', 'Page.createIsolatedWorld',
   'Page.enable', 'Page.getLayoutMetrics', 'Runtime.callFunctionOn', 'Runtime.enable', 'Runtime.evaluate',
   'Runtime.releaseObject', 'Runtime.releaseObjectGroup', 'Runtime.runIfWaitingForDebugger',
 ]);
@@ -33,6 +40,7 @@ function remove(id) {
 async function closeTab(tab = working) {
   if (!tab) return;
   await (tab.removing ??= remove(tab.id));
+  await tab.sealed?.catch(() => {});
   if (working === tab) working = undefined;
   await Promise.all([
     chrome.storage.local.remove(ownershipKey),
@@ -57,34 +65,65 @@ const restored = (async () => {
     if (tab?.windowId === ownedTab.windowId &&
         (tab.groupId === ownedTab.groupId || ownedTab.groupId === undefined && tab.url === 'about:blank')) ids.add(tab.id);
   }
-  await Promise.all([...ids].map(remove));
+  if (ids.size) {
+    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds,
+      addRules: [allNetworkRule([...ids])] });
+    await Promise.all([...ids].map(remove));
+  }
   await chrome.storage.local.remove(ownershipKey);
   await chrome.storage.session.remove('workingTab');
   await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds });
 })();
 
+const initSource = clickFenceSource() + '(' + installFileProof + ')();' + channelSource(true);
 const debuggerCommand = (target, method, params) => chrome.debugger.sendCommand(target, method, params);
 const attachParams = { autoAttach: true, waitForDebuggerOnStart: true, flatten: true, filter: [{ type: 'iframe' }, { exclude: true }] };
 const targetKey = source => source.sessionId ?? '';
 
 async function fence(target) {
   await Promise.all([
+    debuggerCommand(target, 'Network.enable'),
     debuggerCommand(target, 'Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
     debuggerCommand(target, 'Network.setBypassServiceWorker', { bypass: true }),
     debuggerCommand(target, 'Network.setCacheDisabled', { cacheDisabled: true }),
     ...(!target.sessionId ? [debuggerCommand(target, 'Page.setPrerenderingAllowed', { isAllowed: false })] : []),
     debuggerCommand(target, 'Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
-      debuggerCommand(target, 'Page.addScriptToEvaluateOnNewDocument', { source: channelSource(true), runImmediately: true })),
+      debuggerCommand(target, 'Page.addScriptToEvaluateOnNewDocument', { source: initSource, runImmediately: true })),
     debuggerCommand(target, 'Target.setAutoAttach', attachParams),
   ]);
 }
 
-async function openTab() {
+function allNetworkRule(tabIds) {
+  return { id: 1, action: { type: 'block' }, condition: { tabIds, resourceTypes } };
+}
+
+function tabRules(tab, hydrating) {
+  const condition = { tabIds: [tab.id] };
+  const block = (id, fields) => ({ id, action: { type: 'block' }, condition: { ...condition, ...fields } });
+  const rules = hydrating ? [
+    block(1, { resourceTypes: ['websocket', 'webtransport', 'csp_report'] }),
+    block(2, { resourceTypes: ['main_frame', 'sub_frame'] }),
+    { id: 3, priority: 2, action: { type: 'allow' }, condition: { ...condition,
+      resourceTypes: ['main_frame', 'sub_frame'], regexFilter: '^https?://(' +
+        tab.hosts.map(host => host.replaceAll('.', '\\.')).join('|') + ')(:[0-9]+)?/' } },
+  ] : [allNetworkRule([tab.id])];
+  return chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: rules });
+}
+
+function freezeTab(tab) {
+  tab.frozen = true;
+  return tab.sealed ??= tabRules(tab, false).catch(error => {
+    void closeTab(tab).catch(() => {});
+    throw error;
+  });
+}
+
+async function openTab(settings) {
   if (working) throw Error('A working tab is already open.');
   const marker = nonce();
   await chrome.storage.local.set({ [ownershipKey]: { marker } });
   const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
-  working = { id: tab.id, paused: new Map(), frozen: false, targets: new Set(['']) };
+  working = { id: tab.id, paused: new Map(), network: new Map(), frozen: false, hosts: settings.hosts, fixtureRoot: settings.fixtureRoot, targets: new Set(['']) };
   try {
     await Promise.all([
       chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, marker } }),
@@ -97,11 +136,7 @@ async function openTab() {
         await chrome.tabGroups.update(groupId, { title: 'Form Compiler ' + marker });
         await chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, groupId, marker } });
       })(),
-      chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: [
-        { id: 1, action: { type: 'block' }, condition: {
-          tabIds: [tab.id], resourceTypes: ['websocket', 'webtransport', 'csp_report'],
-        } },
-      ] }),
+      tabRules(working, false),
       chrome.debugger.attach(target, '1.3').then(() => fence(target)),
     ]);
     const failure = installed.find(result => result.status === 'rejected');
@@ -121,13 +156,11 @@ async function requestCommand(tab, target, method, params) {
   const response = responseStatusCode !== undefined || responseErrorReason;
   const send = (name, values) => debuggerCommand(target, name, { requestId, ...values });
   const fail = () => send('Fetch.failRequest', { errorReason: 'BlockedByClient' });
-  const option = ['lever', 'greenhouse'].some(family => optionRead({
-    method: request.method, url: request.url, body: request.postData, resource: resourceType,
-  }, family));
   tab.paused.delete(key);
   if (method === 'Fetch.failRequest') return fail();
   if (tab.teardown || !reads.test(request.method) || request.hasPostData || protectedRead(request.url) ||
-      speculative(request.headers) || tab.frozen && !option) {
+      speculative(request.headers) || tab.frozen ||
+      resourceType === 'Document' && !tab.hosts.includes(new URL(request.url).hostname)) {
     await fail();
     return { blocked: true };
   }
@@ -148,19 +181,16 @@ async function requestCommand(tab, target, method, params) {
   return send('Fetch.continueRequest', response ? {} : { interceptResponse: true });
 }
 
-async function command(tab, method, params = {}, sessionId, fixtureRoot) {
+async function command(tab, method, params = {}, sessionId) {
   const target = sessionId ? { tabId: tab.id, sessionId } : { tabId: tab.id };
   if (!tab.targets.has(targetKey(target))) throw Error('Unknown debugger target.');
-  if (['Fetch.enable', 'Network.setBypassServiceWorker', 'Network.setCacheDisabled', 'Target.setAutoAttach'].includes(method)) {
-    // The worker owns these settings and has already installed them.
-    return {};
-  }
   if (['Fetch.continueRequest', 'Fetch.continueResponse', 'Fetch.failRequest', 'Fetch.fulfillRequest'].includes(method)) {
     return requestCommand(tab, target, method, params);
   }
   if (method === 'Page.navigate') {
     const url = new URL(params.url);
-    if (sessionId || (tab.teardown ? url.href !== 'about:blank' : tab.entry || protectedRead(url.href))) {
+    if (sessionId || (tab.teardown ? url.href !== 'about:blank' :
+        tab.frozen || tab.entry || protectedRead(url.href) || !tab.hosts.includes(url.hostname))) {
       throw Error('Navigation refused by the tab fence.');
     }
     if (tab.teardown) {
@@ -168,12 +198,39 @@ async function command(tab, method, params = {}, sessionId, fixtureRoot) {
       return {};
     }
     tab.entry = url.href.split('#')[0];
+    await tabRules(tab, true);
     return debuggerCommand(target, method, { url: url.href });
   }
   if (!cdpMethods.has(method)) throw Error('Unsupported debugger command.');
-  if (method === 'DOM.setFileInputFiles' && (!Array.isArray(params.files) || params.files.length > 1 ||
-      params.files.some(path => !['anorha-test.pdf', 'anorha-test.png'].some(name => path === fixtureRoot + '/' + name)))) {
-    throw Error('Select a synthetic fixture.');
+  if (method === 'Runtime.evaluate') {
+    if (!readExpressions.has(params.expression)) throw Error('Unsupported browser expression.');
+    return debuggerCommand(target, method, { expression: params.expression, contextId: params.contextId, returnByValue: true });
+  }
+  if (method === 'Runtime.callFunctionOn') {
+    const fn = params.functionDeclaration;
+    if (writeFunctions.has(fn)) {
+      if (fn === mutate.toString() && params.arguments?.[0]?.value !== 'date') throw Error('Unsupported main-world write.');
+      await freezeTab(tab);
+    } else if (!readFunctions.has(fn)) throw Error('Unsupported browser function.');
+    return debuggerCommand(target, method, { functionDeclaration: fn, objectId: params.objectId,
+      arguments: params.arguments?.map(arg => ({ value: arg.value })), returnByValue: true, awaitPromise: true });
+  }
+  if (method === 'DOM.setFileInputFiles') {
+    if (!Array.isArray(params.files) || params.files.length !== 1 ||
+        !['anorha-test.pdf', 'anorha-test.png'].some(name => params.files[0] === tab.fixtureRoot + '/' + name) ||
+        !Number.isSafeInteger(params.backendNodeId)) throw Error('Select a synthetic fixture.');
+    await freezeTab(tab);
+    return debuggerCommand(target, method, { files: params.files, backendNodeId: params.backendNodeId });
+  }
+  if (method === 'Input.dispatchKeyEvent') {
+    const keys = { ArrowDown: 40, Escape: 27 };
+    if (!Object.hasOwn(keys, params.key) || !['rawKeyDown', 'keyUp'].includes(params.type)) throw Error('Unsupported key.');
+    await freezeTab(tab);
+    const { type, key } = params;
+    return debuggerCommand(target, method, { type, key, code: key, windowsVirtualKeyCode: keys[key] });
+  }
+  if (method === 'Page.createIsolatedWorld') {
+    return debuggerCommand(target, method, { frameId: params.frameId, worldName: 'fc-dispatch' });
   }
   return debuggerCommand(target, method, params);
 }
@@ -187,7 +244,9 @@ function reconnect(settings, attempt) {
 
 function connect(settings, attempt = 0) {
   if (!settings || !Number.isInteger(settings.port) || settings.port < 1 || settings.port > 65535 ||
-      !validNonce(settings.token)) throw Error('Enter the service port and the pairing token.');
+      !validNonce(settings.token) || !Array.isArray(settings.hosts) || !settings.hosts.length ||
+      !settings.hosts.every(host => typeof host === 'string' && /^[a-z\d]+(?:[.\-][a-z\d]+)*$/i.test(host)) ||
+      !validFixtureRoot(settings.fixtureRoot)) throw Error('Enter the port, pairing token, approved hosts and fixture folder.');
   const previous = socket;
   pairing = settings;
   clearTimeout(retry);
@@ -201,7 +260,8 @@ function connect(settings, attempt = 0) {
   const send = message => codec.send(message, write, disconnect);
   let ready = false;
   let heartbeat;
-  let fixtureRoot;
+  let pongTimer;
+  let ping;
   let state = 'challenge';
   const client = nonce();
   const handshake = new Promise((resolve, reject) => {
@@ -220,7 +280,15 @@ function connect(settings, attempt = 0) {
           clearTimeout(timeout);
           ready = true;
           chrome.storage.session.remove(retryKey).catch(() => {});
-          heartbeat = setInterval(() => send({ method: 'ping' }), 15000);
+          heartbeat = setInterval(() => {
+            ping = nonce();
+            send({ method: 'ping', ping });
+            pongTimer = setTimeout(() => {
+              const tab = working;
+              if (tab) void cutOff(tab).catch(() => {});
+              disconnect();
+            }, pongTimeoutMs);
+          }, pingIntervalMs);
           resolve();
         }, disconnect);
         return;
@@ -228,11 +296,9 @@ function connect(settings, attempt = 0) {
       try {
         const message = JSON.parse(event.data);
         if (state === 'challenge' && message.method === 'challenge' && validNonce(message.service) &&
-            typeof message.fixtureRoot === 'string' && message.fixtureRoot.startsWith('/') && !message.fixtureRoot.endsWith('/') &&
-            !message.fixtureRoot.split('/').some(part => part === '..' || part === '.')) {
+            message.fixtureRoot === settings.fixtureRoot) {
           state = 'verifying';
-          fixtureRoot = message.fixtureRoot;
-          const args = [client, message.service, fixtureRoot];
+          const args = [client, message.service, settings.fixtureRoot];
           if (!await verify(settings.token, message.proof, 'service', ...args)) throw Error('Incorrect service proof.');
           const proof = await sign(settings.token, 'extension', ...args);
           state = 'verified';
@@ -244,27 +310,35 @@ function connect(settings, attempt = 0) {
   });
   peer.addEventListener('close', () => {
     clearInterval(heartbeat);
+    clearTimeout(pongTimer);
     if (socket !== peer) return;
     socket = undefined;
-    queue(closeTab).catch(() => {});
+    if (working) void cutOff(working).catch(() => {});
     reconnect(settings, ready ? 0 : attempt);
   });
-  async function handle({ id: commandId, op, method, params, sessionId }) {
+  async function handle({ id: commandId, op, method, params, sessionId, ping: pong }) {
     if (socket !== peer || !ready) return;
     let id;
     try {
       id = commandId;
+      if (method === 'pong' && ping && pong === ping) {
+        clearTimeout(pongTimer);
+        ping = undefined;
+      }
       if (method === 'pong' || id === undefined) return;
       let result;
       if (op === 'open') await queue(async () => {
         if (socket !== peer) throw Error('Extension disconnected');
-        await openTab();
+        await openTab(settings);
       });
       else if (op === 'close') await queue(closeTab);
       else if (!working) throw Error('Open a working tab first.');
-      else if (op === 'freeze') working.frozen = true;
-      else if (op === 'teardown') working.teardown = true;
-      else if (op === 'cdp') result = await command(working, method, params, sessionId, fixtureRoot);
+      else if (op === 'freeze') await freezeTab(working);
+      else if (op === 'teardown') {
+        working.teardown = true;
+        await freezeTab(working);
+      }
+      else if (op === 'cdp') result = await command(working, method, params, sessionId);
       else throw Error('Unsupported operation.');
       send({ id, result });
     } catch (error) { send({ id, error: error.message }); }
@@ -290,16 +364,53 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
     tab.targets.delete(params.sessionId);
     for (const key of tab.paused.keys()) if (key.startsWith(params.sessionId + ':')) tab.paused.delete(key);
   }
-  if (method === 'Fetch.requestPaused') tab.paused.set(targetKey(source) + ':' + params.requestId, params);
+  if (method.startsWith('Network.')) {
+    if (!tab.frozen) return;
+    const key = targetKey(source) + ':' + params.requestId;
+    if (method === 'Network.requestWillBeSent' && /^https?:/.test(params.request.url)) {
+      const url = new URL(params.request.url);
+      tab.network.set(key, { url: url.origin + url.pathname, method: params.request.method,
+        resource: params.type, teardown: Boolean(tab.teardown) });
+    }
+    if (['Network.loadingFinished', 'Network.loadingFailed'].includes(method)) {
+      const request = tab.network.get(key);
+      tab.network.delete(key);
+      if (request && params.errorText === 'net::ERR_BLOCKED_BY_CLIENT') {
+        socket?.relay({ sessionId: source.sessionId, method: 'FC.networkBlocked', params: request });
+      }
+    }
+    return;
+  }
+  if (method === 'Fetch.requestPaused') {
+    tab.paused.set(targetKey(source) + ':' + params.requestId, params);
+    tab.network.delete(targetKey(source) + ':' + params.networkId);
+  }
   if (tab === working) socket?.relay({ sessionId: source.sessionId, method, params });
 });
+function cutOff(tab) {
+  const sealed = freezeTab(tab);
+  tab.removing ??= remove(tab.id);
+  return queue(async () => {
+    await sealed.catch(() => {});
+    if (working === tab) await closeTab(tab);
+  });
+}
+
 chrome.debugger.onDetach.addListener(source => {
-  const tab = working;
-  if (tab?.id === source.tabId) {
-    tab.removing ??= remove(tab.id);
-    queue(() => working === tab ? closeTab(tab) : undefined).catch(() => {});
+  if (working?.id === source.tabId) void cutOff(working).catch(() => {});
+});
+chrome.tabs.onRemoved.addListener(id => {
+  if (working?.id === id) {
+    const tab = working;
+    tab.removing ??= Promise.resolve();
+    void queue(() => working === tab && closeTab(tab)).catch(() => {});
   }
 });
+
+function validFixtureRoot(path) {
+  return typeof path === 'string' && path.startsWith('/') && !path.endsWith('/') &&
+    !path.includes('\\\\') && !path.includes('\0') && path.slice(1).split('/').every(part => part && part !== '..' && part !== '.');
+}
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.url !== chrome.runtime.getURL('pair.html')) return;
   restored.then(async () => {

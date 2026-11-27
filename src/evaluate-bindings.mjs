@@ -22,7 +22,7 @@ async function evaluate(receipt, ask) {
   for (const [source, fields] of batches) {
     await swapReady();
     const request = bindingRequest(fields, profile, compatible);
-    const run = await measured(() => ask(request.input, request.schema));
+    const run = await measured(() => ask(request.input, request.schema, request));
     const results = fields.map(field => {
       const output = run.value?.bindings[field.id];
       const accepted = validateBinding(field, output, profile);

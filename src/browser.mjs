@@ -174,11 +174,11 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   async function bind(fields, section) {
     const unresolved = fields.filter(field => !bindings.has(field.key));
     if (!unresolved.length || mode === 'cache' || !ask) return;
-    const request = bindingRequest(unresolved, data, compatible);
+    const request = bindingRequest(unresolved, data, compatible, { cloud: !section });
     if (!section) receipt.bindingRequest = request;
     await swapReady();
     const response = await measured(async () => {
-      const result = await ask(request.input, request.schema);
+      const result = await ask(request.input, request.schema, request);
       if (!result?.bindings || typeof result.bindings !== 'object') throw Error('Model returned no binding map');
       return result;
     });
@@ -344,7 +344,7 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
       if (prior && group.fields.every((field, index) => same(bindings.get(field.key)?.binding, prior.fields[index].answer))) return prior;
       return sectionPlan(group, bindings, at);
     }).concat([...rebuilt.values()].filter(part => !named.has(part.name)));
-    receipt.managed = { at, sections: managedSections, repairs, job: verificationJob(activeGroups, managedSections, data) };
+    receipt.managed = { at, sections: managedSections, repairs, job: verificationJob(groups.filter(group => !repairedGroups.has(group.name)), managedSections, data) };
   }
   receipt.plan = { hash, sections: groups.map(group => ({
     name: group.name, hash: group.hash, source: entry.id, company: entry.company,

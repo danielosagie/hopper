@@ -1,3 +1,6 @@
+import { readControl } from '../extension/dispatch.js';
+import { readFiles } from '../extension/file-policy.js';
+export { readControl } from '../extension/dispatch.js';
 import { clean, parents } from './observe.mjs';
 
 const formats = {
@@ -94,33 +97,6 @@ export async function onNode(node, fn, args = [], { isolated = false } = {}) {
   }
 }
 
-export function readControl() {
-  const el = this;
-  if (!el.isConnected) return null;
-  if (el.type === 'file') return [...el.files].map(file => file.name);
-  if (el.matches('input#location-input.location-input')) {
-    return el.getRootNode().getElementById('selected-location')?.value ? el.value : null;
-  }
-  if (el.type === 'checkbox' || el.getAttribute('role') === 'checkbox' || el.getAttribute('role') === 'switch') {
-    return el.checked ?? el.getAttribute('aria-checked') === 'true';
-  }
-  if (el.tagName === 'SELECT') return [...el.selectedOptions].map(option => option.textContent.trim()).join(' | ');
-  if (el.type === 'radio' || el.getAttribute('role') === 'radio') {
-    if (!(el.checked ?? el.getAttribute('aria-checked') === 'true')) return null;
-    return [...(el.labels ?? [])].map(label => label.innerText).join(' ').trim() ||
-      el.getAttribute('aria-label') || (el.parentElement.innerText.length < 60 ? el.parentElement.innerText.trim() : '') ||
-      el.getAttribute('value') || el.innerText;
-  }
-  const select = el.closest('[class*="__control"]') ?? el.querySelector('[class*="__control"]');
-  if (select && (el.matches('[role=combobox]') || el.querySelector('[role=combobox]'))) {
-    return [...select.querySelectorAll('[class*="__single-value"],[class*="__multi-value__label"]')]
-      .map(value => value.innerText.trim()).join(' | ');
-  }
-  if (typeof el.value === 'string') return el.value;
-  if (el.isContentEditable) return el.innerText;
-  const child = [...el.children].map(node => node.innerText?.trim()).filter(Boolean);
-  return child.join(' ') || el.innerText?.trim() || el.getAttribute('aria-valuetext');
-}
 
 const patterns = [
   ['first', /^(?:first|given)\s*name\b/], ['last', /^(?:last|family|sur)\s*name\b/],
@@ -237,9 +213,7 @@ export async function prove(entry, expected, data) {
   return Promise.all(expected.map(async field => {
     const asked = field.key ? data[field.key] : undefined;
     if (field.kind === 'file upload' && asked !== undefined) {
-      const live = await Promise.all(field.nodes.map(node => onNode(node, function () {
-        return this.isConnected ? [...this.files].map(({ name, size }) => ({ name, size })) : [];
-      }).catch(() => null)));
+      const live = await Promise.all(field.nodes.map(node => onNode(node, readFiles).catch(() => null)));
       const file = field.file;
       const onPageFiles = live.flatMap(files => files ?? []);
       const changed = onPageFiles.length > 0 && (onPageFiles.length !== 1 ||

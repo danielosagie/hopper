@@ -1,12 +1,11 @@
+import { commitWords, commitAttrs } from '../extension/click-policy.js';
+export { commitWords, commitAttrs, challengeSelector } from '../extension/click-policy.js';
 import { clean, parents, textOf } from './observe.mjs';
 
 const interactive = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'combobox',
   'listbox', 'textbox', 'searchbox', 'spinbutton', 'option', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'tab']);
 const popupNames = /listbox|menu|popover|calendar|datepicker|dropdown[_-]?menu|select2-results|autocomplete-popup|(?:^|[\s_-])(?:flyout(?:__content)?|select__menu|dropdown__content|dropdown-results)(?:$|[\s_-])/i;
-export const commitWords = /\b(?:submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
-export const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay)(?:$|[-_\s])/i;
 export const looksCommit = name => commitWords.test(clean(name));
-export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
 const challengeNode = node => /(?:recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile)/i.test(node.documentURL) ||
   [...parents(node)].some(p => 'data-sitekey' in p.attrs ||
     /^(?:challenge-(?:stage|form)|cf-chl-|recaptcha)/i.test(p.attrs.id ?? '') ||

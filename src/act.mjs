@@ -1,3 +1,4 @@
+import { guardedFill, guardedMutation, mutate, readClickCount, validateMutation, waitForOptions } from '../extension/dispatch.js';
 import { basename, join } from 'node:path';
 import { realpath } from 'node:fs/promises';
 import { cityLocation, matches, onNode, readControl, variants } from './prove.mjs';
@@ -5,105 +6,8 @@ import { clean, parents, textOf } from './observe.mjs';
 import { selectDryFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
 
-import { challengeSelector, commitWords, commitAttrs } from './infer.mjs';
 const fixtures = new URL('../fixtures', import.meta.url);
 const word = value => clean(value).toLowerCase().replace(/[’]/g, "'");
-
-function validateDispatch(command, value, guard, challengeSelector) {
-  const el = this;
-  const attrs = ['id', 'name', 'data-test', 'data-testid', 'data-et-name'];
-  const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
-  const commitText = new RegExp(guard[0], 'i');
-  const commitAttribute = new RegExp(guard[1], 'i');
-  const forbidden = node => {
-    if (node.matches('input[type=submit],input[type=image]') ||
-      node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
-    if (node !== el && !control.test(node.tagName) && !node.matches('[role=button],[onclick],[tabindex]')) return false;
-    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
-    const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
-    return clickable && ([node.getAttribute('aria-label'), node.getAttribute('value'), node.innerText]
-      .some(label => commitText.test(label?.trim() ?? '')) ||
-      attrs.some(name => commitAttribute.test(node.getAttribute(name) ?? '')));
-  };
-  if (/recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile/i.test(location.href) || el.closest(challengeSelector)) {
-    throw Error('Verification control refused');
-  }
-  if (!el.isConnected || el.disabled || el.closest('[inert],[aria-disabled=true]')) throw Error('Control is unavailable');
-  for (let node = el; node; node = node.parentElement ?? node.getRootNode().host) {
-    if (forbidden(node)) throw Error('Commit or navigation refused at dispatch');
-  }
-  if (command === 'validateUpload') {
-    if (el.type !== 'file') throw Error('Target is not a file input');
-    const accepted = el.accept.toLowerCase().split(',').map(type => type.trim()).filter(Boolean);
-    const name = value.toLowerCase();
-    const mime = name.endsWith('.png') ? 'image/png' : name.endsWith('.pdf') ? 'application/pdf' : '';
-    if (accepted.length && !accepted.some(type => type.startsWith('.') ? name.endsWith(type) :
-      type === mime || type.endsWith('/*') && mime.startsWith(type.slice(0, -1)))) {
-      throw Error('File type is outside the input accept list');
-    }
-  }
-}
-
-function mutate(command, value, labels) {
-  const el = this;
-  const events = () => {
-    el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-  };
-  const before = window.__fcGuard?.blockedClicks;
-  if (command === 'date') {
-    if (el._flatpickr) el._flatpickr.setDate(value, true, 'Y-m-d');
-    else if (el.classList.contains('hasDatepicker') && window.jQuery?.fn.datepicker) {
-      const [year, month, day] = value.split('-').map(Number);
-      window.jQuery(el).datepicker('setDate', new Date(year, month - 1, day));
-      events();
-    } else if (el.type === 'date') {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, value);
-      events();
-    } else throw Error('Date control is unknown');
-  } else if (command === 'fill' || command === 'search') {
-    if (el.readOnly || el.type === 'file' || el.type === 'password' || command === 'search' && el.type !== 'search' && el.type !== 'text') throw Error('Field cannot accept text');
-    el.focus();
-    if (el.isContentEditable) el.textContent = value;
-    else {
-      const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      if (!el.matches('input,textarea')) throw Error('Unsupported text control');
-      Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
-    }
-    if (command === 'search') {
-      el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-      if (el.id === 'location-input' && el.classList.contains('location-input')) {
-        el.dispatchEvent(new KeyboardEvent('keydown', { key: value.at(-1), bubbles: true, composed: true }));
-      }
-    }
-    else events();
-  } else if (command === 'choose' && el.tagName === 'SELECT') {
-    const normalized = text => String(text ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const candidate = [...el.options].filter(option => !option.disabled &&
-      (labels.some(label => normalized(label) === normalized(option.textContent)) ||
-        labels.some(label => normalized(label) === normalized(option.value))));
-    if (candidate.length !== 1) throw Error('Native option is missing or ambiguous');
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, candidate[0].value);
-    events();
-  } else if (command === 'check') {
-    const selected = el.checked ?? (el.getAttribute('aria-checked') === 'true');
-    if (selected !== value) el.click();
-  } else if (command === 'keyOpen' || command === 'keyClose') {
-    if (!el.matches('[role=combobox]')) throw Error('Keyboard opener is not a combobox');
-    el.focus();
-    if (el.getRootNode().activeElement !== el) throw Error('Combobox focus could not be verified');
-    return window === window.top;
-  } else if (command === 'mouseOpen' || command === 'mouseChoose') {
-    const event = new MouseEvent(command === 'mouseOpen' ? 'mousedown' : 'mouseup',
-      { bubbles: true, cancelable: true, button: 0, buttons: command === 'mouseOpen' ? 1 : 0, view: window });
-    Object.defineProperty(event, 'which', { value: 1 });
-    el.dispatchEvent(event);
-  } else {
-    if (command === 'open' && el.matches('input')) el.focus();
-    el.click();
-  }
-  if (window.__fcGuard?.blockedClicks !== before) throw Error('Click refused by capture guard');
-}
 
 const cssClass = node => node?.attrs.class ?? '';
 const signature = control => [...parents(control.node)].slice(0, 4).map(cssClass).join(' ');
@@ -137,26 +41,19 @@ const dropdownFamily = (entry, control, controls) => {
 };
 
 const read = target => onNode(target, readControl);
-const guardedMutation = `function(command, value, labels, guard, challenge) {
-  (${validateDispatch.toString()}).call(this, command, value, guard, challenge);
-  return (${mutate.toString()}).call(this, command, value, labels);
-}`;
-const guardedFill = `async function(command, value, labels, guard, challenge) {
-  (${guardedMutation}).call(this, command, value, labels, guard, challenge);
-  await Promise.resolve();
-  return (${readControl.toString()}).call(this);
-}`;
-
 async function call(node, operation, value, labels = [], recordValue) {
   const args = [operation, value ?? null];
-  const guard = [[commitWords.source, commitAttrs.source], challengeSelector];
   if (operation === 'date' || operation === 'validateUpload') {
-    await onNode(node, validateDispatch, [...args, ...guard], { isolated: true });
+    await onNode(node, validateMutation, args, { isolated: true });
     if (operation === 'validateUpload') return;
     return onNode(node, mutate, [...args, labels]);
   }
   if (operation === 'search') recordValue?.(value);
-  return onNode(node, operation === 'fill' ? guardedFill : guardedMutation, [...args, labels, ...guard], { isolated: true });
+  const actsOnClick = ['choose', 'check', 'open'].includes(operation) && node.tag !== 'select';
+  const before = actsOnClick && await onNode(node, readClickCount);
+  const result = await onNode(node, operation === 'fill' ? guardedFill : guardedMutation, [...args, labels], { isolated: true });
+  if (actsOnClick && await onNode(node, readClickCount) !== before) throw Error('Click refused by capture guard');
+  return result;
 }
 
 async function openPicker(node, opener) {
@@ -166,30 +63,6 @@ async function openPicker(node, opener) {
   const input = { key, code: key, windowsVirtualKeyCode: opener === 'keyOpen' ? 40 : 27 };
   await node.session.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...input });
   await node.session.send('Input.dispatchKeyEvent', { type: 'keyUp', ...input });
-}
-
-function waitForOptions(milliseconds, hadOptions, priorText) {
-  const el = this;
-  const root = el.getRootNode();
-  const leverLocation = el.matches('input#location-input.location-input');
-  const selector = leverLocation ? '.dropdown-location' :
-    '[role=option],.select__option,.select2-results__option--selectable,[data-option-index],.ashby-application-form-input-autocomplete-popup-result';
-  const changed = () => {
-    const ids = [el.getAttribute('aria-controls'), el.getAttribute('aria-owns')].filter(Boolean).join(' ').split(/\s+/);
-    const popup = ids.map(id => root.getElementById(id)).find(Boolean) ?? root;
-    const options = [...popup.querySelectorAll(selector)].filter(node =>
-      node.getClientRects().length && node.checkVisibility({visibilityProperty: true}));
-    if (!options.length) return hadOptions && popup !== root && /\bNo options\b/i.test(popup.textContent);
-    return !hadOptions || options.map(node => node.innerText).join('|') !== priorText;
-  };
-  return new Promise(resolve => {
-    const observer = new MutationObserver(() => { if (changed()) finish(); });
-    const timer = setTimeout(finish, milliseconds);
-    function finish() { observer.disconnect(); clearTimeout(timer); resolve(); }
-    observer.observe(root, { childList: true, characterData: true, subtree: true, attributes: true,
-      attributeFilter: ['class', 'hidden', 'aria-controls', 'aria-expanded'] });
-    if (changed()) finish();
-  });
 }
 
 function score(option, key, value, family) {

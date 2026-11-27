@@ -9,7 +9,7 @@ import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
 const output = process.env.FC_F10_EVIDENCE ?? 'evidence/f10';
-const cases = [
+const cases = process.env.FC_LIVE_CASES ? JSON.parse(await readFile(process.env.FC_LIVE_CASES, 'utf8')) : [
   ['Vercel', 'greenhouse', 'https://job-boards.greenhouse.io/vercel/jobs/6270483004'],
   ['Wealthfront', 'lever', 'https://jobs.lever.co/wealthfront/eccc8bc6-81e4-4d43-af11-b246ba28c56e/apply'],
   ['Figma', 'greenhouse', 'https://job-boards.greenhouse.io/figma/jobs/6233040004'],
@@ -30,7 +30,7 @@ const practice = { TargetQA: { first: profile.first, last: profile.last, full: p
 await mkdir(output, { recursive: true });
 const add = (file, row) => appendFile(join(output, file + '.jsonl'), JSON.stringify(row) + '\n');
 const seen = new Set();
-for (const file of new Set(['evidence/load-budget.jsonl', ...['f2', 'f4', 'f5', 'f7', 'f8', 'f9', 'f10'].map(lane =>
+for (const file of new Set(['evidence/load-budget.jsonl', ...['f2', 'f4', 'f5', 'f7', 'f8', 'f9', 'f10', 'f11'].map(lane =>
   'evidence/' + lane + '/load-budget.jsonl'), join(output, 'load-budget.jsonl')])) {
   const contents = await readFile(file, 'utf8').catch(error => { if (error.code !== 'ENOENT') throw error; return ''; });
   for (const line of contents.trim().split('\n').filter(Boolean)) {
