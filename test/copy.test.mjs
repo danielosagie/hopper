@@ -8,9 +8,9 @@ test('compiler-authored copy avoids indirect action prompts', async () => {
     ['need(?:s)?', 'you\\b'], ['needs', 'your', 'answers?'], ['(?:needs|requires)', 'your', 'input'],
     ['action', '(?:required|needed)'], ['waiting', '(?:on|for)', 'you'],
   ].map(words => new RegExp(words.join(' '), 'i'));
-  const folders = ['src', 'server', 'sdk', 'cli', 'dashboard'];
+  const folders = ['src', 'server', 'sdk', 'cli', 'dashboard', 'extension'];
   const files = (await Promise.all(folders.map(async folder => (await readdir(folder))
-    .filter(path => /\.(?:mjs|html)$/.test(path)).map(path => folder + '/' + path)))).flat();
+    .filter(path => /\.(?:mjs|js|html)$/.test(path)).map(path => folder + '/' + path)))).flat();
   for (const path of [...files, 'README.md']) {
     const text = await readFile(path, 'utf8');
     for (const phrase of banned) assert.doesNotMatch(text, phrase, path);

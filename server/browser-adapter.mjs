@@ -1,10 +1,61 @@
-import { launch } from '../src/browser.mjs';
-import { observe } from '../src/observe.mjs';
-import { fence, installClickFence } from '../src/guard.mjs';
+import { EventEmitter } from 'node:events';
+import { chromium } from 'playwright';
+import { cdpTarget } from './cdp-target.mjs';
+import { installClickFence } from '../src/guard.mjs';
+import { fence } from './benchmark-fence.mjs';
+import { accessibility, observeSessions } from '../src/observe.mjs';
 import { pause } from '../src/timing.mjs';
 
-// A checkout owns one clean browser target. The compiler consumes snapshots with
-// per-node CDP send handles. The transport owns navigation, fencing and capture.
+export function launch() {
+  return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
+    args: ['--disable-background-networking', '--disable-features=Prerender2,SpeculationRulesPrefetch'] });
+}
+
+// Playwright exposes root CDP sessions. Nested CDP messages carry commands for child targets.
+function playwrightCdp(port) {
+  let sequence = 0;
+  const children = new Map();
+  const cdp = {
+    send: port.send.bind(port),
+    on: port.on.bind(port),
+    autoAttach: () => port.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true,
+      flatten: false, filter: [{ type: 'iframe' }, { exclude: true }] }),
+    children(attach, detach) {
+      port.on('Target.attachedToTarget', ({ sessionId, targetInfo }) => {
+        const child = new EventEmitter();
+        const pending = new Map();
+        child.send = (method, params) => new Promise((resolve, reject) => {
+          const id = ++sequence;
+          pending.set(id, { resolve, reject });
+          port.send('Target.sendMessageToTarget', { sessionId, message: JSON.stringify({ id, method, params }) })
+            .catch(error => { pending.delete(id); reject(error); });
+        });
+        const wrapped = playwrightCdp(child);
+        children.set(sessionId, { wrapped, pending, child });
+        attach(wrapped, targetInfo);
+      });
+      port.on('Target.receivedMessageFromTarget', ({ sessionId, message }) => {
+        const target = children.get(sessionId);
+        if (!target) return;
+        const { id, method, params, result, error } = JSON.parse(message);
+        if (method) target.child.emit(method, params);
+        const call = target.pending.get(id);
+        target.pending.delete(id);
+        if (error) call?.reject(Error(error.message));
+        else call?.resolve(result);
+      });
+      port.on('Target.detachedFromTarget', ({ sessionId }) => {
+        const target = children.get(sessionId);
+        if (!target) return;
+        children.delete(sessionId);
+        for (const call of target.pending.values()) call.reject(Error('Browser frame closed'));
+        detach(target.wrapped);
+      });
+    },
+  };
+  return cdp;
+}
+
 export async function playwrightBrowser() {
   const browser = await launch();
   return {
@@ -12,58 +63,74 @@ export async function playwrightBrowser() {
     async createTarget() {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
-        await context.addInitScript(installClickFence);
+        await context.routeWebSocket('**/*', socket => socket.close());
         const page = await context.newPage();
-        const sessions = new Map();
-        let network;
-        return {
-          async navigate(entry) {
-            network = await fence(context, entry);
-            try {
-              const response = await page.goto(entry.url, {
-                waitUntil: entry.html ? 'load' : 'domcontentloaded', timeout: 14000,
-              });
-              if (!entry.html) {
-                const control = page.locator('input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]');
-                await control.first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
-                await pause(250);
-              }
-              return { url: page.url(), status: response?.status() };
-            } finally {
-              network.freeze();
-            }
-          },
-          snapshot: listeners => observe(page, sessions, listeners),
-          screenshot: () => page.screenshot({ timeout: 4000 }),
-          async inspectGate() {
-            const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
-              title: document.title,
-              text: document.body?.innerText.trim().slice(0, 1200) ?? '',
-              challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form')),
-              password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
-            })).catch(() => ({}))));
-            return frames;
-          },
-          async audit() {
-            if (!network) return { verified: false };
-            const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
-              ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null,
-            })).catch(() => ({ unreadable: true }))));
-            const commitClicks = frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) +
-              (frame.fixtureCommitClicks ?? 0), 0);
-            const blockedFormSubmits = frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
-            const result = network.result();
-            const submits = commitClicks + result.submitEndpointRequests;
-            const verified = frames.every(frame => typeof frame.commitClicks === 'number') &&
-              submits === 0 && result.writesReleased === 0 && result.frozenRequestsReleased === 0;
-            return { ...result, frames, commitClicks, blockedFormSubmits, submits, verified };
-          },
-          close: () => context.close(),
-        };
+        return await cdpTarget(playwrightCdp(await context.newCDPSession(page)), {
+          close: () => context.close(), allowAshbyReads: true,
+        });
       } catch (error) {
         await context.close();
         throw error;
       }
     },
   };
+}
+
+async function observePlaywright(page, sessions, withListeners = true) {
+  const frames = page.frames();
+  for (const frame of frames) {
+    if (sessions.has(frame)) continue;
+    try { sessions.set(frame, await page.context().newCDPSession(frame)); }
+    catch (error) {
+      if (frame === page.mainFrame()) throw error;
+    }
+  }
+  const active = [...new Set(frames.map(frame => sessions.get(frame)).filter(Boolean))];
+  return observeSessions(active, withListeners, frames.length);
+}
+
+// The historical corpus runner also measures Playwright's accessibility snapshot.
+export async function benchmarkTarget(browser, entry) {
+  const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
+  try {
+    const network = await fence(context, entry);
+    await context.addInitScript(installClickFence);
+    const page = await context.newPage();
+    const sessions = new Map();
+    return {
+      async navigate() {
+        const url = entry.family === 'workday' ? entry.url.replace(/\/$/, '') + '/apply' : entry.url;
+        try {
+          const response = await page.goto(url, { waitUntil: entry.fixture ? 'load' : 'domcontentloaded', timeout: 14000 });
+          const selector = entry.family === 'workday' ? '[data-automation-id="signInForm"],[data-automation-id="jobPostingHeader"],input[type=password]' :
+            entry.id === 'custom-flatpickr' ? '.flatpickr-input' : entry.id === 'custom-select2' ? '.js-example-basic-single' :
+            entry.id === 'custom-jqueryui' ? '#datepicker' : 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
+          if (!entry.fixture) {
+            await page.locator(selector).first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
+            await pause(250);
+          }
+          return { url: page.url(), code: response?.status() };
+        } finally { network.freeze(); }
+      },
+      snapshot: listeners => observePlaywright(page, sessions, listeners),
+      inspectGate: () => page.evaluate(() => ({
+        title: document.title,
+        sample: document.body?.innerText.trim().slice(0, 1200) ?? '',
+        challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form,iframe[src*="challenges.cloudflare.com"]')),
+        password: [...document.querySelectorAll('input[type=password]')].some(el => el.getBoundingClientRect().height > 0),
+      })),
+      diagnostics: observed => Promise.all([page.content(),
+        page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]),
+      async audit() {
+        const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
+          ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null,
+        })).catch(() => ({ unreadable: true }))));
+        return { ...network.result(), frames };
+      },
+      close: () => context.close(),
+    };
+  } catch (error) {
+    await context.close();
+    throw error;
+  }
 }

@@ -94,10 +94,10 @@ async function gateFor(session) {
 
 // An adapter supplies a fenced browser target. None of the HTTP handlers use Playwright directly.
 export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), ask, resolveEntry = describeUrl }) {
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright' } = {}) {
     const site = describeUrl(url);
     const entry = { ...site, ...await resolveEntry(site.url) };
-    const lease = await pool.acquire({ ...request, url: site.url });
+    const lease = await pool.acquire({ ...request, url: site.url }, adapter);
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
     const session = { runId, entry, target: lease.target, release: lease.release, registry: new Map(), timings: {},
       controls: [], shape: { hash: null }, gate: null };
@@ -194,6 +194,6 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     },
     capture: session => session.target.screenshot(),
     audit: session => session.target.audit(),
-    close: session => session.release(),
+    close: (session, after) => session.release(after),
   };
 }
