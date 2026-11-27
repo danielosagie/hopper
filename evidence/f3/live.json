@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "65bdbbfc-bc7e-412b-82a8-6e8f064fb077",
+    "host": "job-boards.greenhouse.io",
+    "fingerprint": "d69fc2143541a8332eee6a6f",
+    "status": "partial",
+    "navigation": {
+      "url": "https://job-boards.greenhouse.io/embed/job_app?for=duolingo&token=8881612002",
+      "status": 200
+    },
+    "gate": null,
+    "failure": {
+      "runId": "65bdbbfc-bc7e-412b-82a8-6e8f064fb077",
+      "reason": "value differs",
+      "kind": "text",
+      "field": "Alternative Email"
+    },
+    "proof": [
+      {
+        "id": 9,
+        "key": "first",
+        "label": "First Name *",
+        "required": true,
+        "kind": "text",
+        "asked": "Anorha",
+        "onPage": "Anorha",
+        "match": true
+      },
+      {
+        "id": 10,
+        "key": "last",
+        "label": "Last Name *",
+        "required": true,
+        "kind": "text",
+        "asked": "Test",
+        "onPage": "Test",
+        "match": true
+      },
+      {
+        "id": 11,
+        "key": "email",
+        "label": "Email *",
+        "required": true,
+        "kind": "text",
+        "asked": "anorha.test@example.com",
+        "onPage": "anorha.test@example.com",
+        "match": true
+      },
+      {
+        "id": 12,
+        "key": "country",
+        "label": "Country *",
+        "required": true,
+        "kind": "custom dropdown",
+        "asked": "United States",
+        "onPage": "+1",
+        "match": true
+      },
+      {
+        "id": 16,
+        "key": "phone",
+        "label": "Phone *",
+        "required": true,
+        "kind": "text",
+        "asked": "4155550143",
+        "onPage": "(415) 555-0143",
+        "match": true
+      },
+      {
+        "id": 28,
+        "label": "School *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 31,
+        "label": "Degree *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 34,
+        "label": "Discipline *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 37,
+        "label": "End date month *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 40,
+        "label": "End date year *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 42,
+        "key": "first",
+        "label": "Preferred First Name *",
+        "required": true,
+        "kind": "text",
+        "asked": "Anorha",
+        "onPage": "Anorha",
+        "match": true
+      },
+      {
+        "id": 43,
+        "label": "How do you pronounce your name? (e.g., 'An-na' or 'Ah-na') *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 44,
+        "key": "email",
+        "label": "Alternative Email",
+        "required": false,
+        "kind": "text",
+        "asked": "anorha.test@example.com",
+        "onPage": "",
+        "match": false,
+        "reason": "value differs"
+      },
+      {
+        "id": 45,
+        "key": "linkedin",
+        "label": "LinkedIn Profile",
+        "required": false,
+        "kind": "text",
+        "asked": "https://www.linkedin.com/in/anorha-test-example",
+        "onPage": "https://www.linkedin.com/in/anorha-test-example",
+        "match": true
+      },
+      {
+        "id": 46,
+        "key": "website",
+        "label": "Website/Portfolio Link",
+        "required": false,
+        "kind": "text",
+        "asked": "https://example.com",
+        "onPage": "",
+        "match": false,
+        "reason": "value differs"
+      },
+      {
+        "id": 47,
+        "label": "What is your expected graduation timeline? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 50,
+        "label": "Do you plan to have a PhD by August 2027? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 53,
+        "label": "This role requires working from a Duolingo office four days per week. Are you willing to work from the office location of the job? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 55,
+        "label": "*",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 56,
+        "label": "Please select all office locations where you would be willing to work. (Note: some roles may be limited to specific offices) *",
+        "required": true,
+        "kind": "radio group",
+        "onPage": null,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 61,
+        "label": "Undergraduate GPA *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 62,
+        "label": "Do you use Duolingo? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 65,
+        "label": "Why are you interested in Duolingo? *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 66,
+        "label": "How will your personal experience make an impact at Duolingo? *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 67,
+        "label": "Do you have a Duolingo account? If yes, what is your username? *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 70,
+        "label": "How has AI changed the way you approach your work? *",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 71,
+        "label": "How would you describe your current level of experience using AI tools or technologies in your work? Select the option that best fits. *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 73,
+        "label": "*",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 74,
+        "key": "sponsor",
+        "label": "Will you now, or in the future, require sponsorship (i.e. H-1B visa, etc.) to legally work in the U.S.? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "asked": "No",
+        "onPage": "No",
+        "match": true
+      },
+      {
+        "id": 77,
+        "label": "If so, are you eligible or currently in a period of Optional Practical Training (OPT)? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 80,
+        "label": "After the OPT, are you eligible for a 24-month OPT extension or are currently in a 24-month OPT extension based upon a degree from a qualifying U.S. institution in Science, Technology, Engineering, or Mathematics after the Optional Practical Training (OPT)? *",
+        "required": true,
+        "kind": "custom dropdown",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 82,
+        "label": "",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 17,
+        "key": "city",
+        "label": "Location (City) *",
+        "required": true,
+        "kind": "custom dropdown",
+        "asked": "San Francisco",
+        "onPage": null,
+        "match": false,
+        "reason": "control missing"
+      },
+      {
+        "id": 21,
+        "key": "resume",
+        "label": "Attach",
+        "required": false,
+        "kind": "file upload",
+        "asked": "anorha-test.pdf",
+        "onPage": null,
+        "match": false,
+        "reason": "control missing"
+      },
+      {
+        "id": 76,
+        "label": "*",
+        "required": true,
+        "kind": "text",
+        "onPage": null,
+        "match": false,
+        "reason": "no supplied answer"
+      }
+    ],
+    "needs": [
+      "School *",
+      "Degree *",
+      "Discipline *",
+      "End date month *",
+      "End date year *",
+      "How do you pronounce your name? (e.g., 'An-na' or 'Ah-na') *",
+      "What is your expected graduation timeline? *",
+      "Do you plan to have a PhD by August 2027? *",
+      "This role requires working from a Duolingo office four days per week. Are you willing to work from the office location of the job? *",
+      "Please select all office locations where you would be willing to work. (Note: some roles may be limited to specific offices) *",
+      "Undergraduate GPA *",
+      "Do you use Duolingo? *",
+      "Why are you interested in Duolingo? *",
+      "How will your personal experience make an impact at Duolingo? *",
+      "Do you have a Duolingo account? If yes, what is your username? *",
+      "How has AI changed the way you approach your work? *",
+      "How would you describe your current level of experience using AI tools or technologies in your work? Select the option that best fits. *",
+      "If so, are you eligible or currently in a period of Optional Practical Training (OPT)? *",
+      "After the OPT, are you eligible for a 24-month OPT extension or are currently in a 24-month OPT extension based upon a degree from a qualifying U.S. institution in Science, Technology, Engineering, or Mathematics after the Optional Practical Training (OPT)? *",
+      "Field 55",
+      "Field 73",
+      "Field 82",
+      "Field 76"
+    ],
+    "rounds": [
+      {
+        "timing": {
+          "ms": 106316.05,
+          "start": {
+            "loadavg": "8.32 5.53 3.28 13/888 344439",
+            "ioAvg10": {
+              "some": 45.81,
+              "full": 41.13
+            }
+          },
+          "end": {
+            "loadavg": "8.96 6.43 3.84 10/918 345460",
+            "ioAvg10": {
+              "some": 9.54,
+              "full": 8.16
+            }
+          }
+        },
+        "error": "TimeoutError: The operation was aborted due to timeout",
+        "rejections": []
+      }
+    ],
+    "timings": {
+      "pageLoad": {
+        "ms": 2433.76,
+        "start": {
+          "loadavg": "8.43 5.51 3.26 1/847 344380",
+          "ioAvg10": {
+            "some": 40.9,
+            "full": 36.52
+          }
+        },
+        "end": {
+          "loadavg": "8.32 5.53 3.28 8/886 344431",
+          "ioAvg10": {
+            "some": 45.81,
+            "full": 41.13
+          }
+        }
+      },
+      "observeInfer": {
+        "ms": 420.78,
+        "start": {
+          "loadavg": "8.32 5.53 3.28 8/886 344431",
+          "ioAvg10": {
+            "some": 45.81,
+            "full": 41.13
+          }
+        },
+        "end": {
+          "loadavg": "8.32 5.53 3.28 2/887 344438",
+          "ioAvg10": {
+            "some": 45.81,
+            "full": 41.13
+          }
+        }
+      },
+      "proof": {
+        "ms": 30.8,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 6/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "actionAndProof": {
+        "ms": 2568.44,
+        "start": {
+          "loadavg": "8.96 6.43 3.84 9/918 345460",
+          "ioAvg10": {
+            "some": 9.54,
+            "full": 8.16
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 6/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "pageToProven": {
+        "ms": 109371.68,
+        "start": {
+          "loadavg": "8.32 5.53 3.28 8/886 344431",
+          "ioAvg10": {
+            "some": 45.81,
+            "full": 41.13
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 6/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "modelMs": 106316.05,
+      "fill": {
+        "ms": 109066.8,
+        "start": {
+          "loadavg": "8.32 5.53 3.28 6/888 344439",
+          "ioAvg10": {
+            "some": 45.81,
+            "full": 41.13
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 4/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "audit": {
+        "ms": 2.05,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 4/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 4/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "close": {
+        "ms": 5.47,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 4/919 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 12/904 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "total": {
+        "ms": 112647.94,
+        "start": {
+          "loadavg": "8.43 5.51 3.26 3/864 344380",
+          "ioAvg10": {
+            "some": 37.12,
+            "full": 33.98
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 7/904 345483",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      }
+    },
+    "http": {
+      "ms": 112907.22,
+      "start": {
+        "loadavg": "8.43 5.51 3.26 1/864 344380",
+        "ioAvg10": {
+          "some": 37.12,
+          "full": 33.98
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 3/902 345483",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      }
+    },
+    "audit": {
+      "verified": true,
+      "submits": 0,
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submitEndpointRequests": 0,
+      "writesReleased": 0,
+      "frozenRequestsReleased": 0
+    },
+    "dashboard": true
+  },
+  {
+    "id": "c1786d38-f708-4e44-b69f-3a5807851c39",
+    "host": "jobs.lever.co",
+    "fingerprint": "c47ef4f4ceec742fb1fa40fe",
+    "status": "partial",
+    "navigation": {
+      "url": "https://jobs.lever.co/zoox/5569d46e-0af8-4f07-93ea-b635c7403f7d/apply",
+      "status": 200
+    },
+    "gate": null,
+    "failure": {
+      "runId": "c1786d38-f708-4e44-b69f-3a5807851c39",
+      "reason": "value differs",
+      "kind": "text",
+      "field": "Current location"
+    },
+    "proof": [
+      {
+        "id": 2,
+        "key": "resume",
+        "label": "Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume.",
+        "required": false,
+        "kind": "file upload",
+        "asked": "anorha-test.pdf",
+        "onPage": [
+          "anorha-test.pdf"
+        ],
+        "match": true
+      },
+      {
+        "id": 3,
+        "key": "full",
+        "label": "Full name ✱",
+        "required": true,
+        "kind": "text",
+        "asked": "Anorha Test",
+        "onPage": "Anorha Test",
+        "match": true
+      },
+      {
+        "id": 15,
+        "key": "email",
+        "label": "Email ✱",
+        "required": true,
+        "kind": "text",
+        "asked": "anorha.test@example.com",
+        "onPage": "anorha.test@example.com",
+        "match": true
+      },
+      {
+        "id": 16,
+        "key": "phone",
+        "label": "Phone ✱",
+        "required": true,
+        "kind": "text",
+        "asked": "4155550143",
+        "onPage": "4155550143",
+        "match": true
+      },
+      {
+        "id": 17,
+        "key": "location",
+        "label": "Current location",
+        "required": false,
+        "kind": "text",
+        "asked": "San Francisco, California, United States",
+        "onPage": "",
+        "match": false,
+        "reason": "value differs"
+      },
+      {
+        "id": 18,
+        "key": "company",
+        "label": "Current company",
+        "required": false,
+        "kind": "text",
+        "asked": "Example Test Company",
+        "onPage": "Example Test Company",
+        "match": true
+      },
+      {
+        "id": 19,
+        "key": "linkedin",
+        "label": "LinkedIn URL",
+        "required": false,
+        "kind": "text",
+        "asked": "https://www.linkedin.com/in/anorha-test-example",
+        "onPage": "https://www.linkedin.com/in/anorha-test-example",
+        "match": true
+      },
+      {
+        "id": 20,
+        "key": "website",
+        "label": "Other website",
+        "required": false,
+        "kind": "text",
+        "asked": "https://example.com",
+        "onPage": "https://example.com",
+        "match": true
+      },
+      {
+        "id": 22,
+        "label": "✱",
+        "required": true,
+        "kind": "text",
+        "onPage": "",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 23,
+        "label": "✱",
+        "required": true,
+        "kind": "native dropdown",
+        "onPage": "Select...",
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 24,
+        "label": "Zoox Ads / Social Media",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 25,
+        "label": "LinkedIn",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 26,
+        "label": "Event, Media Interview, or other PR",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 27,
+        "label": "Recruiter Outreach",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 28,
+        "label": "Employee Referral",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 29,
+        "label": "CVPR Conference",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 30,
+        "label": "SHPE Conference",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      },
+      {
+        "id": 31,
+        "label": "Other",
+        "required": true,
+        "kind": "toggle",
+        "onPage": false,
+        "match": false,
+        "reason": "no supplied answer"
+      }
+    ],
+    "needs": [
+      "Zoox Ads / Social Media",
+      "LinkedIn",
+      "Event, Media Interview, or other PR",
+      "Recruiter Outreach",
+      "Employee Referral",
+      "CVPR Conference",
+      "SHPE Conference",
+      "Other",
+      "Field 22",
+      "Field 23"
+    ],
+    "rounds": [
+      {
+        "timing": {
+          "ms": 55002.53,
+          "start": {
+            "loadavg": "8.41 6.40 3.85 3/904 345517",
+            "ioAvg10": {
+              "some": 11.99,
+              "full": 10.74
+            }
+          },
+          "end": {
+            "loadavg": "12.22 7.79 4.48 7/1001 346325",
+            "ioAvg10": {
+              "some": 33.57,
+              "full": 25.83
+            }
+          }
+        },
+        "error": "TimeoutError: The operation was aborted due to timeout",
+        "rejections": []
+      }
+    ],
+    "timings": {
+      "pageLoad": {
+        "ms": 1075.91,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 5/904 345498",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 4/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "observeInfer": {
+        "ms": 403.51,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 4/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 2/893 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "proof": {
+        "ms": 12.09,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 3/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 4/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "actionAndProof": {
+        "ms": 4851.55,
+        "start": {
+          "loadavg": "12.22 7.79 4.48 4/1011 346335",
+          "ioAvg10": {
+            "some": 33.47,
+            "full": 26.04
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 4/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "pageToProven": {
+        "ms": 60817.43,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 4/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 4/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "modelMs": 55002.53,
+      "fill": {
+        "ms": 60748.3,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 3/904 345517",
+          "ioAvg10": {
+            "some": 11.99,
+            "full": 10.74
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 2/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "audit": {
+        "ms": 4.35,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 2/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 7/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "close": {
+        "ms": 7.95,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 6/946 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 2/931 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      },
+      "total": {
+        "ms": 63897.62,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 2/931 346435",
+          "ioAvg10": {
+            "some": 46,
+            "full": 39.11
+          }
+        }
+      }
+    },
+    "http": {
+      "ms": 64125.64,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 2/910 345492",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "11.72 7.76 4.49 1/929 346438",
+        "ioAvg10": {
+          "some": 46,
+          "full": 39.11
+        }
+      }
+    },
+    "audit": {
+      "verified": true,
+      "submits": 0,
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submitEndpointRequests": 0,
+      "writesReleased": 0,
+      "frozenRequestsReleased": 0
+    },
+    "dashboard": true
+  },
+  {
+    "id": "3bc77db4-a0ee-49ea-815c-ccf39518e43a",
+    "host": "jobs.ashbyhq.com",
+    "fingerprint": "4e58a8da5eee76e925b1a259",
+    "status": "partial",
+    "navigation": {
+      "url": "https://jobs.ashbyhq.com/hex/4159564c-f4a6-4034-93a6-928c579d96ce/application",
+      "status": 200
+    },
+    "gate": null,
+    "failure": {
+      "runId": "3bc77db4-a0ee-49ea-815c-ccf39518e43a",
+      "reason": "value differs",
+      "kind": "file upload",
+      "field": "Overview"
+    },
+    "proof": [
+      {
+        "id": 8,
+        "key": "resume",
+        "label": "Overview",
+        "required": false,
+        "kind": "file upload",
+        "asked": "anorha-test.pdf",
+        "onPage": [],
+        "match": false,
+        "reason": "value differs"
+      },
+      {
+        "id": 10,
+        "key": "full",
+        "label": "Name",
+        "required": true,
+        "kind": "text",
+        "asked": "Anorha Test",
+        "onPage": "Anorha Test",
+        "match": true
+      },
+      {
+        "id": 11,
+        "key": "email",
+        "label": "Email",
+        "required": true,
+        "kind": "text",
+        "asked": "anorha.test@example.com",
+        "onPage": "anorha.test@example.com",
+        "match": true
+      },
+      {
+        "id": 15,
+        "key": "phone",
+        "label": "Phone Number",
+        "required": true,
+        "kind": "text",
+        "asked": "4155550143",
+        "onPage": "4155550143",
+        "match": true
+      },
+      {
+        "id": 19,
+        "key": "linkedin",
+        "label": "LinkedIn Profile",
+        "required": true,
+        "kind": "text",
+        "asked": "https://www.linkedin.com/in/anorha-test-example",
+        "onPage": "https://www.linkedin.com/in/anorha-test-example",
+        "match": true
+      },
+      {
+        "id": 28,
+        "key": "source",
+        "label": "How did you hear about Hex? (eg LinkedIn, Friend, Product Hunt, etc.)",
+        "required": true,
+        "kind": "text",
+        "asked": "Company website",
+        "onPage": "Company website",
+        "match": true
+      }
+    ],
+    "needs": [],
+    "rounds": [
+      {
+        "timing": {
+          "ms": 7932.78,
+          "start": {
+            "loadavg": "11.82 7.85 4.53 2/997 346603",
+            "ioAvg10": {
+              "some": 51.63,
+              "full": 45.3
+            }
+          },
+          "end": {
+            "loadavg": "12.08 7.97 4.59 5/987 346841",
+            "ioAvg10": {
+              "some": 41.36,
+              "full": 33.81
+            }
+          }
+        },
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "rejections": [],
+        "startupTiming": {
+          "timing": {
+            "ms": 51308.98,
+            "start": {
+              "loadavg": "8.32 5.53 3.28 3/888 344439",
+              "ioAvg10": {
+                "some": 45.81,
+                "full": 41.13
+              }
+            },
+            "end": {
+              "loadavg": "6.79 5.56 3.41 3/921 344914",
+              "ioAvg10": {
+                "some": 57.36,
+                "full": 53.12
+              }
+            }
+          }
+        }
+      }
+    ],
+    "timings": {
+      "pageLoad": {
+        "ms": 1687.02,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 6/922 346454",
+          "ioAvg10": {
+            "some": 50.89,
+            "full": 44.7
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 10/979 346576",
+          "ioAvg10": {
+            "some": 51.63,
+            "full": 45.3
+          }
+        }
+      },
+      "observeInfer": {
+        "ms": 237.77,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 11/979 346576",
+          "ioAvg10": {
+            "some": 51.63,
+            "full": 45.3
+          }
+        },
+        "end": {
+          "loadavg": "11.72 7.76 4.49 2/987 346589",
+          "ioAvg10": {
+            "some": 51.63,
+            "full": 45.3
+          }
+        }
+      },
+      "proof": {
+        "ms": 25.9,
+        "start": {
+          "loadavg": "11.75 7.97 4.61 2/1022 346988",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 8/1022 346988",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "actionAndProof": {
+        "ms": 2656.71,
+        "start": {
+          "loadavg": "12.08 7.97 4.59 3/1000 346859",
+          "ioAvg10": {
+            "some": 40.2,
+            "full": 32.21
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 7/1022 346988",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "pageToProven": {
+        "ms": 11378.79,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 11/979 346576",
+          "ioAvg10": {
+            "some": 51.63,
+            "full": 45.3
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 7/1022 346988",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "modelMs": 7932.78,
+      "fill": {
+        "ms": 11622.79,
+        "start": {
+          "loadavg": "11.82 7.85 4.53 2/997 346603",
+          "ioAvg10": {
+            "some": 51.63,
+            "full": 45.3
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 1/997 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "audit": {
+        "ms": 2.3,
+        "start": {
+          "loadavg": "11.75 7.97 4.61 1/997 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 2/997 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "close": {
+        "ms": 3.6,
+        "start": {
+          "loadavg": "11.75 7.97 4.61 2/997 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 5/982 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      },
+      "total": {
+        "ms": 14895.13,
+        "start": {
+          "loadavg": "11.72 7.76 4.49 2/945 346454",
+          "ioAvg10": {
+            "some": 50.89,
+            "full": 44.7
+          }
+        },
+        "end": {
+          "loadavg": "11.75 7.97 4.61 4/982 346992",
+          "ioAvg10": {
+            "some": 46.14,
+            "full": 38.33
+          }
+        }
+      }
+    },
+    "http": {
+      "ms": 15361.06,
+      "start": {
+        "loadavg": "11.72 7.76 4.49 2/945 346454",
+        "ioAvg10": {
+          "some": 50.89,
+          "full": 44.7
+        }
+      },
+      "end": {
+        "loadavg": "11.75 7.97 4.61 1/972 346997",
+        "ioAvg10": {
+          "some": 46.14,
+          "full": 38.33
+        }
+      }
+    },
+    "audit": {
+      "verified": true,
+      "submits": 0,
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submitEndpointRequests": 0,
+      "writesReleased": 0,
+      "frozenRequestsReleased": 0
+    },
+    "dashboard": true
+  }
+]
