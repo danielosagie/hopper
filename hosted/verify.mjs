@@ -57,6 +57,21 @@ try {
   for (const key of ['commitClicks', 'submits', 'writesReleased']) assert.equal(receipt.safety[key], 0);
   await save('model-binding', { health, network: inspection.HostConfig.NetworkMode, mounts, timing,
     rounds: receipt.rounds, proof: bound.proof, safety: receipt.safety });
+  const replayClock = clock();
+  const replay = await remote.fill(modelFixture, { company: 'Updated Test Company' }, { adapter: 'hosted' });
+  const replayTiming = replayClock();
+  const replayRun = await remote.runs.get(replay.runId);
+  assert.equal(replayRun.rounds.length, 0);
+  assert.equal(replay.proof.find(field => field.key === 'company')?.onPage, 'Updated Test Company');
+  const goal = await remote.do(modelFixture, 'Fill this form and stop before submit.', { company: 'Updated Test Company' },
+    { adapter: 'hosted' });
+  assert.equal(goal.stop?.label, 'Submit', goal.error);
+  assert.equal(goal.proof.find(field => field.key === 'company')?.match, true);
+  for (const safety of [replayRun.safety, goal.safety]) {
+    assert.equal(safety.verified, true, JSON.stringify(safety));
+    for (const key of ['commitClicks', 'submits', 'writesReleased']) assert.equal(safety[key], 0);
+  }
+  await save('replay-goal', { replayTiming, replay: { ...replay, safety: replayRun.safety }, goal });
   const net = JSON.parse(await call('inspect', '--format', '{{json .NetworkSettings.Networks}}', origin));
   const address = Object.values(net)[0].IPAddress;
   const fresh = await call('exec', browser, 'node', 'hosted/probe.mjs', address);

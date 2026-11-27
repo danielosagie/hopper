@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,13 +7,18 @@ import { swapReady } from '../../src/timing.mjs';
 
 const extension = fileURLToPath(new URL('../../extension', import.meta.url));
 
-export async function launchExtension({ speculation = false } = {}) {
+export async function launchExtension({ speculation = false, headed = false, developerMode = false } = {}) {
   await swapReady();
   const profile = await mkdtemp(join(tmpdir(), 'fc-extension-'));
   let context;
   try {
+    if (developerMode) {
+      const defaults = join(profile, 'Default');
+      await mkdir(defaults);
+      await writeFile(join(defaults, 'Preferences'), JSON.stringify({ extensions: { ui: { developer_mode: true } } }));
+    }
     context = await chromium.launchPersistentContext(profile, {
-      channel: 'chromium', headless: true,
+      channel: 'chromium', headless: !headed,
       args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
         '--disable-background-networking', ...(speculation ? [] : ['--disable-features=Prerender2,SpeculationRulesPrefetch'])],
     });
