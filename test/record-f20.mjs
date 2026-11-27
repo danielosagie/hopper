@@ -2,31 +2,37 @@ import { createHash } from 'node:crypto';
 import { appendFile, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
+import { openStore } from '../server/store.mjs';
 import { startServer } from '../server/index.mjs';
 import { launch, playwrightBrowser } from '../server/browser-adapter.mjs';
 import { documentKey } from '../server/task-boards.mjs';
 import { createClient } from '../sdk/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
+import { campaignLoads } from './campaign-loads.mjs';
 import { pause, swapReady } from '../src/timing.mjs';
 
 if (process.env.DISPLAY !== ':0') throw Error('Use DISPLAY=:0 for the headed WSLg recording.');
 const scratch = process.env.FC_F20_SCRATCH ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
 const directory = resolve(process.env.FC_F20_EVIDENCE ?? 'evidence/f20');
 const followup = process.argv.includes('--followup');
+const prefilled = process.argv.includes('--prefilled');
+const continued = prefilled && process.argv.includes('--continue');
+const revisit = followup || continued;
+const campaign = prefilled ? await campaignLoads(join(directory, 'load-budget.jsonl')) : undefined;
 await mkdir(scratch, { recursive: true });
 const boardInput = join(directory, 'task.json');
 const record = resolve(scratch, 'video');
-const state = resolve(scratch, 'state');
+const state = process.env.FC_F20_STATE ?? resolve(scratch, 'state');
 const json = async name => JSON.parse(await readFile(join(directory, name), 'utf8'));
 const save = (name, data) => writeFile(join(directory, name), JSON.stringify(data, null, 2) + '\n');
 const append = (name, data) => appendFile(join(directory, name), JSON.stringify(data) + '\n');
-const event = (name, data = {}) => appendFile(join(scratch, followup ? 'video-followup.jsonl' : 'video.jsonl'), JSON.stringify({ name, at: Date.now(), ...data }) + '\n');
+const event = (name, data = {}) => appendFile(join(scratch, revisit ? 'video-followup.jsonl' : 'video.jsonl'), JSON.stringify({ name, at: Date.now(), ...data }) + '\n');
 await event('runner', { scratch });
 console.log('Scratch:', scratch);
 
 const ledgers = new Set();
 const used = new Map();
-for (const root of ['../fc/evidence', '../fc/hosted/evidence', '../fc-extsafe/evidence', '../fc-service/evidence']) {
+if (!campaign) for (const root of ['../fc/evidence', '../fc/hosted/evidence', '../fc-extsafe/evidence', '../fc-service/evidence']) {
   for (const file of (await readdir(root, { recursive: true })).filter(file => file.endsWith('load-budget.jsonl'))) {
     const raw = await readFile(join(root, file), 'utf8');
     const hash = createHash('sha256').update(raw).digest('hex');
@@ -59,6 +65,7 @@ const admitNavigation = async url => {
   await admitted(url);
 };
 async function reserveTaskDocument(url, id) {
+  if (campaign) return campaign.reserve(url, { id, fresh: true });
   const key = documentKey(url);
   const prior = used.get(key) ?? 0;
   if (prior >= 3) throw Error('Campaign load budget exhausted for ' + key);
@@ -98,35 +105,61 @@ function fakeAnswer(group) {
 
 try {
   await swapReady();
-  service = await startServer({ directory: state, port: 0, model: !followup, cloudVerification: false, admitNavigation, reserveTaskDocument,
+  if (continued) {
+    const first = await json('final.json');
+    if (first.error?.code !== 'task_wall_time_limit') throw Error('The recorded task did not reach its wall limit.');
+    const store = openStore(state, { migrate: false, recover: false });
+    try {
+      const task = store.tasks().find(row => row.id === first.id);
+      if (task?.status !== 'limited' || !task.applications?.length) throw Error('The saved task cannot continue.');
+      for (const unit of task.applications.filter(row => row.status === 'skipped')) {
+        unit.status = 'pending';
+        delete unit.error;
+      }
+      for (const board of task.boards) {
+        board.roleCount = board.roles?.length ?? board.roleCount;
+        delete board.roles;
+      }
+      for (const app of task.applications) delete app.role.requirements;
+      for (const role of task.roles) delete role.requirements;
+      task.status = 'applying';
+      delete task.error;
+      delete task.finishedAt;
+      task.limits.wallMs = 900000;
+      task.passes.push({ kind: 'recording continuation', startedAt: Date.now() });
+      store.saveTask(task);
+    } finally { store.close(); }
+  }
+  service = await startServer({ directory: state, port: 0, model: !revisit, cloudVerification: false, admitNavigation, reserveTaskDocument,
     browser: () => playwrightBrowser({ headed: true, args, recordVideo, preparePage }) });
   await service.modelReady;
   const token = (await readFile(service.tokenPath, 'utf8')).trim();
   const client = createClient({ baseUrl: service.url, token });
   const modelDeadline = Date.now() + 360000;
   let health = (await client.health()).model;
-  while (!followup && health.status !== 'ready' && Date.now() < modelDeadline) {
+  while (!revisit && health.status !== 'ready' && Date.now() < modelDeadline) {
     await pause(1000);
     health = (await client.health()).model;
   }
   console.log('Model:', health.status);
-  if (!followup && health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
+  if (!revisit && health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
   dashboard = await launch(args, true);
   const context = await dashboard.newContext({ viewport: { width, height }, recordVideo });
   const started = Date.now();
   const page = await context.newPage();
   await event('dashboard-open', { at: started, video: basename(await page.video().path()) });
-  const initialTask = followup ? await json('initial.json') : undefined;
-  await page.goto(service.url + '/#tasks' + (followup ? '/' + initialTask.id : ''));
+  const initialTask = revisit ? await json('initial.json') : undefined;
+  await page.goto(service.url + '/#tasks' + (revisit ? '/' + initialTask.id : ''));
   await page.getByLabel('Local bearer token').fill(token);
   await page.getByRole('button', { name: 'Open', exact: true }).click();
-  if (!followup) {
+  if (!revisit) {
     await page.getByLabel('Task JSON file').setInputFiles(boardInput);
     await pause(1000);
     await event('start-task');
     await page.getByRole('button', { name: 'Start task' }).click();
     await page.waitForURL(/#tasks\/[a-f0-9-]+$/);
   }
+  if (continued) await event('start-task');
   const id = page.url().split('/').at(-1);
   console.log('Task:', id);
   console.log('Dashboard:', service.url + '/#tasks/' + id);
@@ -143,9 +176,18 @@ try {
     }
   }
   const initial = await completed();
-  if (!followup) await save('initial.json', initial);
-  else await save('first-refill.json', initial);
+  if (!revisit) await save('initial.json', initial);
+  else if (followup) await save('first-refill.json', initial);
   await event('initial-complete', { progress: initial.progress });
+  if (prefilled) {
+    const why = page.locator('summary').filter({ hasText: 'Why this role' }).first();
+    if (await why.count()) await why.click();
+    await event('queue-review');
+    await pause(3800);
+    const openReasons = page.locator('details[open] > summary').filter({ hasText: 'Why this role' }).first();
+    if (await openReasons.count()) await openReasons.click();
+    await pause(2500);
+  }
   await pause(2300);
   const previous = followup ? await json('typed-answers.json') : {};
   const shared = (followup ? initialTask : initial).answersNeeded
@@ -153,13 +195,13 @@ try {
   const visible = new Map(initial.answersNeeded.map(group => [group.id, group]));
   const selectedGroups = followup ? shared.filter(group => fakeAnswer(group) !== undefined).slice(0, 5)
     .filter(group => !Object.hasOwn(previous, group.id) && visible.has(group.id)) : shared;
-  const chosen = selectedGroups.flatMap(group => {
+  const chosen = (prefilled ? [] : selectedGroups).flatMap(group => {
     const value = fakeAnswer(group);
     return value === undefined ? [] : [{ group, value }];
   }).slice(0, 5);
-  await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
+  if (!prefilled) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
     { question: group.question, options: group.options, value, occurrences: group.occurrences }])) });
-  console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
+  if (!prefilled) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
   if (chosen.length && initial.status === 'complete') {
     await event('type-answers');
     const more = page.locator('form.task-answers details');
@@ -184,7 +226,7 @@ try {
     ...[...initial.applications, ...final.applications].flatMap(app => [app.runId, ...app.attempts.map(attempt => attempt.runId)]),
     ...(final.refills ?? []).flatMap(app => app.attempts.map(attempt => attempt.runId)),
   ].filter(Boolean));
-  const runs = followup ? await json('runs.json') : [];
+  const runs = revisit ? await json('runs.json') : [];
   for (const run of runs) ids.delete(run.id);
   for (const runId of ids) {
     const run = await client.runs.get(runId).catch(() => undefined);

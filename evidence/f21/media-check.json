@@ -1,0 +1,36 @@
+{
+  "media": [
+    {
+      "file": "long-task.mp4",
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 900,
+      "duration": 200.458333,
+      "bytes": 5992792,
+      "decoded": true
+    },
+    {
+      "file": "highlight.mp4",
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 900,
+      "duration": 25.916667,
+      "bytes": 1063983,
+      "decoded": true
+    }
+  ],
+  "reservations": [
+    {
+      "ledger": "load-budget.jsonl",
+      "reservations": 80,
+      "documents": 80,
+      "maximumAcrossCampaign": 1
+    },
+    {
+      "ledger": "parity/load-budget.jsonl",
+      "reservations": 10,
+      "documents": 5,
+      "maximumAcrossCampaign": 2
+    }
+  ]
+}

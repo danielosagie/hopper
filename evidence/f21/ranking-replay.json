@@ -1,0 +1,726 @@
+{
+  "roles": 695,
+  "calls": 0,
+  "modelScores": "from F20",
+  "postingRequirements": 0,
+  "before": {
+    "count": 40,
+    "companies": {
+      "intenseye": 1,
+      "palantir": 32,
+      "ro": 6,
+      "valdera": 1
+    },
+    "topTen": {
+      "intenseye": 1,
+      "palantir": 9
+    },
+    "agreement": {
+      "correct": 26,
+      "ties": 4,
+      "pairs": 42
+    }
+  },
+  "after": {
+    "count": 19,
+    "companies": {
+      "intenseye": 1,
+      "palantir": 3,
+      "ro": 3,
+      "valdera": 2,
+      "spotify": 3,
+      "Discord": 3,
+      "Figma": 3,
+      "nanotemper": 1
+    },
+    "topTen": {
+      "intenseye": 1,
+      "palantir": 3,
+      "ro": 3,
+      "valdera": 1,
+      "spotify": 2
+    },
+    "agreement": {
+      "correct": 42,
+      "ties": 0,
+      "pairs": 42
+    }
+  },
+  "labels": [
+    {
+      "id": "https://jobs.lever.co/spotify/9899871a-4307-4367-9f74-039569d7a650/apply",
+      "company": "spotify",
+      "title": "Full Stack Engineer - Music",
+      "location": "NEW YORK, NY",
+      "label": "strong",
+      "reason": "Same location and generalist development at the candidate level.",
+      "before": 58,
+      "after": 70,
+      "kept": true
+    },
+    {
+      "id": "https://jobs.lever.co/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c/apply",
+      "company": "spotify",
+      "title": "Backend Engineer - Data Infrastructure",
+      "location": "NEW YORK, NY / TORONTO",
+      "label": "strong",
+      "reason": "The posting includes New York and backend software.",
+      "before": 58,
+      "after": 70,
+      "kept": true
+    },
+    {
+      "id": "https://jobs.lever.co/spotify/e04833c0-9cff-4b5e-b217-91a3bcb57051/apply",
+      "company": "spotify",
+      "title": "Senior Software Engineer",
+      "location": "TORONTO",
+      "label": "weak",
+      "reason": "Relevant title, but no requested location.",
+      "before": 72,
+      "after": 45,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/ro/70759f62-1d98-4312-a6ed-db0ad9ce308c/apply",
+      "company": "ro",
+      "title": "Senior Software Engineer, Backend",
+      "location": "NEW YORK, NY",
+      "label": "strong",
+      "reason": "Relevant backend work and city, with a plausible senior title for five years.",
+      "before": 88,
+      "after": 89,
+      "kept": true
+    },
+    {
+      "id": "https://jobs.lever.co/ro/54c9a32f-7c6f-4b02-a971-c2404b20c428/apply",
+      "company": "ro",
+      "title": "Senior Software Engineer, Frontend",
+      "location": "NEW YORK, NY",
+      "label": "strong",
+      "reason": "Relevant frontend work and city, with a plausible senior title for five years.",
+      "before": 88,
+      "after": 89,
+      "kept": true
+    },
+    {
+      "id": "https://jobs.lever.co/ro/05979daa-5a87-4495-8667-cf688c870840/apply",
+      "company": "ro",
+      "title": "Staff Software Engineer, Frontend",
+      "location": "NEW YORK, NY",
+      "label": "weak",
+      "reason": "Staff is above the demonstrated level.",
+      "before": 76,
+      "after": 50,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/ro/9953d556-c381-41ce-bb26-a3c80b696262/apply",
+      "company": "ro",
+      "title": "Principal Software Engineer",
+      "location": "NEW YORK, NY",
+      "label": "weak",
+      "reason": "Principal is above the demonstrated level.",
+      "before": 88,
+      "after": 62,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/intenseye/c20f0c7b-ba58-4c65-8826-3959874d315e/apply",
+      "company": "intenseye",
+      "title": "Senior Software Engineer",
+      "location": "NEW YORK, NEW YORK",
+      "label": "strong",
+      "reason": "Direct title and city match.",
+      "before": 88,
+      "after": 89,
+      "kept": true
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb/apply",
+      "company": "palantir",
+      "title": "Backend Software Engineer - Application Development",
+      "location": "NEW YORK, NY",
+      "label": "strong",
+      "reason": "Direct software role at the requested city.",
+      "before": 88,
+      "after": 84,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2/apply",
+      "company": "palantir",
+      "title": "Backend Software Engineer - Application Development",
+      "location": "LONDON, UNITED KINGDOM",
+      "label": "weak",
+      "reason": "Same backend work with an unrequested location.",
+      "before": 72,
+      "after": 40,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/94984771-0704-446c-88c6-91ce748f6d92/apply",
+      "company": "palantir",
+      "title": "Software Engineer, New Grad",
+      "location": "NEW YORK, NY",
+      "label": "weak",
+      "reason": "New graduate role is below the supplied experience.",
+      "before": 76,
+      "after": 50,
+      "kept": false
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/8f15d728-99cc-4003-9add-928bd72a7f30/apply",
+      "company": "palantir",
+      "title": "Forward Deployed Software Engineer - AUS Government",
+      "location": "CANBERRA, AUSTRALIA",
+      "label": "weak",
+      "reason": "Unrequested location. The profile does not state Australian government eligibility.",
+      "before": 60,
+      "after": 28,
+      "kept": false
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/discord/jobs/8917177002",
+      "company": "Discord",
+      "title": "Associate Commercial Counsel",
+      "location": "",
+      "label": "weak",
+      "reason": "The title calls for legal work.",
+      "before": 0,
+      "after": 0,
+      "kept": false
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/discord/jobs/8958889002",
+      "company": "Discord",
+      "title": "Senior Software Engineer, Enterprise Platform",
+      "location": "",
+      "label": "uncertain",
+      "reason": "Relevant title. Location and minimum experience need posting evidence.",
+      "before": 72,
+      "after": 65,
+      "kept": true
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/figma/jobs/5691911004",
+      "company": "Figma",
+      "title": "Software Engineer - Full Stack",
+      "location": "",
+      "label": "uncertain",
+      "reason": "Relevant title. Location and minimum experience need posting evidence.",
+      "before": 72,
+      "after": 60,
+      "kept": false
+    }
+  ],
+  "queue": [
+    {
+      "id": "https://jobs.lever.co/intenseye/c20f0c7b-ba58-4c65-8826-3959874d315e/apply",
+      "url": "https://jobs.lever.co/intenseye/c20f0c7b-ba58-4c65-8826-3959874d315e/apply",
+      "title": "Senior Software Engineer",
+      "company": "intenseye",
+      "location": "NEW YORK, NEW YORK",
+      "source": "https://jobs.lever.co/intenseye",
+      "evidence": {
+        "url": "https://jobs.lever.co/intenseye",
+        "link": "https://jobs.lever.co/intenseye/c20f0c7b-ba58-4c65-8826-3959874d315e",
+        "text": "Senior Software Engineer"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 1,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/7177acab-5c64-4005-9b28-93f33b3e172a/apply",
+      "url": "https://jobs.lever.co/palantir/7177acab-5c64-4005-9b28-93f33b3e172a/apply",
+      "title": "Senior Backend Software Engineer - Application Development",
+      "company": "palantir",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/palantir?by=location",
+      "evidence": {
+        "url": "https://jobs.lever.co/palantir?by=location",
+        "link": "https://jobs.lever.co/palantir/7177acab-5c64-4005-9b28-93f33b3e172a",
+        "text": "Senior Backend Software Engineer - Application Development"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 2,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/b5ad6660-8145-4be5-97e2-3799f2912f5b/apply",
+      "url": "https://jobs.lever.co/palantir/b5ad6660-8145-4be5-97e2-3799f2912f5b/apply",
+      "title": "Senior Backend Software Engineer - Infrastructure",
+      "company": "palantir",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/palantir?by=location",
+      "evidence": {
+        "url": "https://jobs.lever.co/palantir?by=location",
+        "link": "https://jobs.lever.co/palantir/b5ad6660-8145-4be5-97e2-3799f2912f5b",
+        "text": "Senior Backend Software Engineer - Infrastructure"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 3,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/palantir/d2a87a1d-63f4-4dcd-b0d0-f6be91fed4d3/apply",
+      "url": "https://jobs.lever.co/palantir/d2a87a1d-63f4-4dcd-b0d0-f6be91fed4d3/apply",
+      "title": "Senior Front End Software Engineer - Application Development",
+      "company": "palantir",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/palantir?by=location",
+      "evidence": {
+        "url": "https://jobs.lever.co/palantir?by=location",
+        "link": "https://jobs.lever.co/palantir/d2a87a1d-63f4-4dcd-b0d0-f6be91fed4d3",
+        "text": "Senior Front End Software Engineer - Application Development"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 4,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/ro/70759f62-1d98-4312-a6ed-db0ad9ce308c/apply",
+      "url": "https://jobs.lever.co/ro/70759f62-1d98-4312-a6ed-db0ad9ce308c/apply",
+      "title": "Senior Software Engineer, Backend",
+      "company": "ro",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/ro",
+      "evidence": {
+        "url": "https://jobs.lever.co/ro",
+        "link": "https://jobs.lever.co/ro/70759f62-1d98-4312-a6ed-db0ad9ce308c",
+        "text": "Senior Software Engineer, Backend"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 5,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/ro/bacb3f00-eda1-480b-97ff-69b3a1c9f520/apply",
+      "url": "https://jobs.lever.co/ro/bacb3f00-eda1-480b-97ff-69b3a1c9f520/apply",
+      "title": "Senior Software Engineer, Backend - Care Platform Operations",
+      "company": "ro",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/ro",
+      "evidence": {
+        "url": "https://jobs.lever.co/ro",
+        "link": "https://jobs.lever.co/ro/bacb3f00-eda1-480b-97ff-69b3a1c9f520",
+        "text": "Senior Software Engineer, Backend - Care Platform Operations"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 6,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/ro/54c9a32f-7c6f-4b02-a971-c2404b20c428/apply",
+      "url": "https://jobs.lever.co/ro/54c9a32f-7c6f-4b02-a971-c2404b20c428/apply",
+      "title": "Senior Software Engineer, Frontend",
+      "company": "ro",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/ro",
+      "evidence": {
+        "url": "https://jobs.lever.co/ro",
+        "link": "https://jobs.lever.co/ro/54c9a32f-7c6f-4b02-a971-c2404b20c428",
+        "text": "Senior Software Engineer, Frontend"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 7,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/valdera/b4e6ad35-dded-4e2f-8c15-aadfb30cf08d/apply",
+      "url": "https://jobs.lever.co/valdera/b4e6ad35-dded-4e2f-8c15-aadfb30cf08d/apply",
+      "title": "Senior Software Engineer (Full-Stack)",
+      "company": "valdera",
+      "location": "NEW YORK, NEW YORK",
+      "source": "https://jobs.lever.co/valdera",
+      "evidence": {
+        "url": "https://jobs.lever.co/valdera",
+        "link": "https://jobs.lever.co/valdera/b4e6ad35-dded-4e2f-8c15-aadfb30cf08d",
+        "text": "Senior Software Engineer (Full-Stack)"
+      },
+      "eligible": true,
+      "ruleScore": 77,
+      "ruleReason": "Requested title. Preferred location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 89,
+      "rank": 8,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Preferred location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c/apply",
+      "url": "https://jobs.lever.co/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c/apply",
+      "title": "Backend Engineer - Data Infrastructure",
+      "company": "spotify",
+      "location": "NEW YORK, NY / TORONTO",
+      "source": "https://jobs.lever.co/spotify",
+      "evidence": {
+        "url": "https://jobs.lever.co/spotify",
+        "link": "https://jobs.lever.co/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c",
+        "text": "Backend Engineer - Data Infrastructure"
+      },
+      "eligible": true,
+      "ruleScore": 64,
+      "ruleReason": "Related software engineering title. Preferred location. Posting requirements unavailable",
+      "modelScore": 6,
+      "score": 70,
+      "rank": 9,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Related software engineering title",
+        "Preferred location",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/spotify/9899871a-4307-4367-9f74-039569d7a650/apply",
+      "url": "https://jobs.lever.co/spotify/9899871a-4307-4367-9f74-039569d7a650/apply",
+      "title": "Full Stack Engineer - Music",
+      "company": "spotify",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/spotify",
+      "evidence": {
+        "url": "https://jobs.lever.co/spotify",
+        "link": "https://jobs.lever.co/spotify/9899871a-4307-4367-9f74-039569d7a650",
+        "text": "Full Stack Engineer - Music"
+      },
+      "eligible": true,
+      "ruleScore": 64,
+      "ruleReason": "Related software engineering title. Preferred location. Posting requirements unavailable",
+      "modelScore": 6,
+      "score": 70,
+      "rank": 10,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Related software engineering title",
+        "Preferred location",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/discord/jobs/8731320002",
+      "url": "https://job-boards.greenhouse.io/discord/jobs/8731320002#app",
+      "title": "Senior Software Engineer, Consumer Revenue",
+      "company": "Discord",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/discord",
+      "evidence": {
+        "url": "https://job-boards.greenhouse.io/discord",
+        "link": "https://job-boards.greenhouse.io/discord/jobs/8731320002",
+        "text": "Senior Software Engineer, Consumer Revenue"
+      },
+      "eligible": true,
+      "ruleScore": 53,
+      "ruleReason": "Requested title. Location unavailable. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 65,
+      "rank": 11,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/discord/jobs/8958889002",
+      "url": "https://job-boards.greenhouse.io/discord/jobs/8958889002#app",
+      "title": "Senior Software Engineer, Enterprise Platform",
+      "company": "Discord",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/discord",
+      "evidence": {
+        "url": "https://job-boards.greenhouse.io/discord",
+        "link": "https://job-boards.greenhouse.io/discord/jobs/8958889002",
+        "text": "Senior Software Engineer, Enterprise Platform"
+      },
+      "eligible": true,
+      "ruleScore": 53,
+      "ruleReason": "Requested title. Location unavailable. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 65,
+      "rank": 12,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/figma/jobs/5691886004",
+      "url": "https://job-boards.greenhouse.io/figma/jobs/5691886004#app",
+      "title": "Software Engineer - AI Platforms",
+      "company": "Figma",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/figma",
+      "evidence": {
+        "url": "https://www.figma.com/careers/",
+        "link": "https://boards.greenhouse.io/figma/jobs/5691886004?gh_jid=5691886004",
+        "text": "Software Engineer - AI Platforms"
+      },
+      "eligible": true,
+      "ruleScore": 48,
+      "ruleReason": "Requested title. Location unavailable. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 60,
+      "rank": 13,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/figma/jobs/5551730004",
+      "url": "https://job-boards.greenhouse.io/figma/jobs/5551730004#app",
+      "title": "Software Engineer - AI Product",
+      "company": "Figma",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/figma",
+      "evidence": {
+        "url": "https://www.figma.com/careers/",
+        "link": "https://boards.greenhouse.io/figma/jobs/5551730004?gh_jid=5551730004",
+        "text": "Software Engineer - AI Product"
+      },
+      "eligible": true,
+      "ruleScore": 48,
+      "ruleReason": "Requested title. Location unavailable. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 60,
+      "rank": 14,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/figma/jobs/6242561004",
+      "url": "https://job-boards.greenhouse.io/figma/jobs/6242561004#app",
+      "title": "Software Engineer - Application Platform",
+      "company": "Figma",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/figma",
+      "evidence": {
+        "url": "https://www.figma.com/careers/",
+        "link": "https://boards.greenhouse.io/figma/jobs/6242561004?gh_jid=6242561004",
+        "text": "Software Engineer - Application Platform"
+      },
+      "eligible": true,
+      "ruleScore": 48,
+      "ruleReason": "Requested title. Location unavailable. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 60,
+      "rank": 15,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/spotify/47d4eabf-8d5a-4dab-ac72-de7b5b56841c/apply",
+      "url": "https://jobs.lever.co/spotify/47d4eabf-8d5a-4dab-ac72-de7b5b56841c/apply",
+      "title": "Senior Staff Machine Learning Engineer - Content Platform",
+      "company": "spotify",
+      "location": "NEW YORK, NY",
+      "source": "https://jobs.lever.co/spotify",
+      "evidence": {
+        "url": "https://jobs.lever.co/spotify",
+        "link": "https://jobs.lever.co/spotify/47d4eabf-8d5a-4dab-ac72-de7b5b56841c",
+        "text": "Senior Staff Machine Learning Engineer - Content Platform"
+      },
+      "eligible": true,
+      "ruleScore": 42,
+      "ruleReason": "Related software engineering title. Preferred location. Staff level differs from profile experience. Posting requirements unavailable",
+      "modelScore": 12,
+      "score": 54,
+      "rank": 16,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Related software engineering title",
+        "Preferred location",
+        "Staff level differs from profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://nanotemper.jobs.personio.de/job/2745313/apply",
+      "url": "https://nanotemper.jobs.personio.de/job/2745313/apply",
+      "title": "Software Engineer (m/f/d) München Full-time Permanent employee",
+      "company": "nanotemper",
+      "location": "",
+      "source": "https://nanotemper.jobs.personio.de/",
+      "evidence": {
+        "url": "https://nanotemper.jobs.personio.de/",
+        "link": "https://nanotemper.jobs.personio.de/job/2745313",
+        "text": "Software Engineer (m/f/d) München Full-time Permanent employee"
+      },
+      "eligible": true,
+      "ruleScore": 48,
+      "ruleReason": "Requested title. Location unavailable. Posting requirements unavailable",
+      "modelScore": 0,
+      "score": 48,
+      "rank": 17,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Location unavailable",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://job-boards.greenhouse.io/discord/jobs/8299493002",
+      "url": "https://job-boards.greenhouse.io/discord/jobs/8299493002#app",
+      "title": "Senior Data Engineer, Ads",
+      "company": "Discord",
+      "location": "",
+      "source": "https://job-boards.greenhouse.io/discord",
+      "evidence": {
+        "url": "https://job-boards.greenhouse.io/discord",
+        "link": "https://job-boards.greenhouse.io/discord/jobs/8299493002",
+        "text": "Senior Data Engineer, Ads"
+      },
+      "eligible": true,
+      "ruleScore": 45,
+      "ruleReason": "Related software engineering title. Location unavailable. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 0,
+      "score": 45,
+      "rank": 18,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Related software engineering title",
+        "Location unavailable",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable"
+      ]
+    },
+    {
+      "id": "https://jobs.lever.co/valdera/9a2e6d63-6fff-4126-8114-21fb6e50cca0/apply",
+      "url": "https://jobs.lever.co/valdera/9a2e6d63-6fff-4126-8114-21fb6e50cca0/apply",
+      "title": "Senior Software Engineer (Full-Stack)",
+      "company": "valdera",
+      "location": "SAN FRANCISCO, CA",
+      "source": "https://jobs.lever.co/valdera",
+      "evidence": {
+        "url": "https://jobs.lever.co/valdera",
+        "link": "https://jobs.lever.co/valdera/9a2e6d63-6fff-4126-8114-21fb6e50cca0",
+        "text": "Senior Software Engineer (Full-Stack)"
+      },
+      "eligible": true,
+      "ruleScore": 33,
+      "ruleReason": "Requested title. Other listed location. Senior level fits profile experience. Posting requirements unavailable",
+      "modelScore": 0,
+      "score": 18,
+      "rank": 19,
+      "kept": true,
+      "reason": "Within application and company limits",
+      "fitReasons": [
+        "Requested title",
+        "Other listed location",
+        "Senior level fits profile experience",
+        "Posting requirements unavailable",
+        "Similar title already ranked at this company"
+      ]
+    }
+  ]
+}

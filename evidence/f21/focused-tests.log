@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: screening rules agree with the frozen labels for contact synonyms and distinct questions
+ok 1 - screening rules agree with the frozen labels for contact synonyms and distinct questions
+  ---
+  duration_ms: 18.066698
+  type: 'test'
+  ...
+# Subtest: a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+ok 2 - a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+  ---
+  duration_ms: 5593.322617
+  type: 'test'
+  ...
+# Chromium 148.0.7778.96 returned ERR_BLOCKED_BY_CLIENT before Fetch.requestPaused in both cases.
+# Subtest: rank caps company aliases and ranks similar titles below a distinct role
+ok 3 - rank caps company aliases and ranks similar titles below a distinct role
+  ---
+  duration_ms: 4.655698
+  type: 'test'
+  ...
+# Subtest: reuse matching options and keep role-specific facts scoped
+ok 4 - reuse matching options and keep role-specific facts scoped
+  ---
+  duration_ms: 3.358698
+  type: 'test'
+  ...
+# Subtest: offline locations keep exact recipe URLs and full city matches
+ok 5 - offline locations keep exact recipe URLs and full city matches
+  ---
+  duration_ms: 1.9239
+  type: 'test'
+  ...
+# Subtest: a sealed document can read a cached location with no browser request
+ok 6 - a sealed document can read a cached location with no browser request
+  ---
+  duration_ms: 857.208974
+  type: 'test'
+  ...
+# Subtest: a preferred name and future sponsorship use the corresponding profile facts
+ok 7 - a preferred name and future sponsorship use the corresponding profile facts
+  ---
+  duration_ms: 7.632497
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7169.990292

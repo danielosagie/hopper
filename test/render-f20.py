@@ -114,13 +114,20 @@ def sections(anchors, begin, end, first_form, speed):
     typed = anchors.get('refill-posted', split)
     refilled = anchors.get('refills-complete', end)
     proof = anchors.get('proof-view', end)
-    intervals = [(begin, split, 'Read job boards, rank roles and fill applications'),
+    if 'queue-review' in anchors:
+        label = 'Continue filling the saved queue' if anchors.get('continuation') else 'Read job boards, rank roles and fill applications'
+        return_intervals = [(begin, split, label),
+                            (split, proof, 'Review companies, ranking reasons and unanswered questions'),
+                            (proof, end, 'Compare answers with the page and check the audit')]
+    else:
+        label = 'Continue filling the saved queue' if anchors.get('continuation') else 'Read job boards, rank roles and fill applications'
+        return_intervals = [(begin, split, label),
                  (split, typed, 'Review the queue and enter shared answers'),
                  (typed, refilled, 'Refill from captured pages and check the answers'),
                  (refilled, proof, 'Review the updated approval queue'),
                  (proof, end, 'Compare answers with the page and check the audit')]
     over = speed > 1
-    for first, last, label in intervals:
+    for first, last, label in return_intervals:
         if last <= first:
             continue
         if over and first == begin and first_form > begin + 8500:
@@ -130,6 +137,9 @@ def sections(anchors, begin, end, first_form, speed):
             yield first_form, fill_last, 1, label
             if fill_last < last:
                 yield fill_last, last, speed, label
+        elif over and first == begin and last - first > 20000:
+            yield first, first + 16000, 1, label
+            yield first + 16000, last, speed, label
         elif over and first == typed and last - first > 18000:
             yield first, first + 12500, 1, label
             yield first + 12500, last, speed, label
@@ -201,6 +211,8 @@ def main():
     duration = end - begin
     if has_followup:
         extra, extra_anchors, extra_started, extra_dashboard, extra_begin, extra_end = session(args.scratch, True)
+        if 'queue-review' in extra_anchors:
+            extra_anchors['continuation'] = extra_begin
         end = min(end, anchors['proof-view'])
         duration = end - begin + extra_end - extra_begin
 
@@ -220,7 +232,8 @@ def main():
             second_dir = directory / 'followup'
             second_dir.mkdir()
             extra_clips = list(measured_panes(extra, extra_dashboard, runs, extra_begin, extra_end))
-            extra_intervals = list(sections(extra_anchors, extra_begin, extra_end, extra_begin, speed))
+            first_extra_form = next((first for first, _, row in extra_clips if row), extra_begin + 8800)
+            extra_intervals = list(sections(extra_anchors, extra_begin, extra_end, first_extra_form, speed))
             extra_pane = build_pane(extra_clips, second_dir)
             extra_cut = directory / 'followup.mp4'
             composite(extra_dashboard, extra_pane, extra_started, extra_begin, extra_intervals, extra_cut, second_dir)
@@ -236,6 +249,11 @@ def main():
             (output_time(intervals, anchors.get('refill-posted', anchors['initial-complete']) + 1500), 4),
             (proof_time + .3, 5),
         ]
+        if 'queue-review' in anchors:
+            queue_time = probe(main_cut) + output_time(extra_intervals, extra_anchors['queue-review']) if has_followup else output_time(intervals, anchors['queue-review'])
+            chapters = [(output_time(intervals, begin), 4),
+                        (output_time(intervals, first_visible - 1800), 7),
+                        (queue_time, 9), (proof_time + .3, 6)]
         highlights = []
         for index, (at, clip_duration) in enumerate(chapters):
             destination = directory / f'highlight-{index}.mp4'
@@ -243,7 +261,7 @@ def main():
             highlights.append(destination)
         join(highlights, args.evidence / 'highlight.mp4', directory)
     stills = [('filling', output_time(intervals, first_visible)),
-              ('approval-queue', output_time(intervals, anchors['initial-complete'] + 1100)),
+              ('approval-queue', queue_time + .8 if 'queue-review' in anchors else output_time(intervals, anchors['initial-complete'] + 1100)),
               ('proof-audit', proof_time + .8)]
     for name, at in stills:
         ffmpeg('-ss', f'{at:.3f}', '-i', output, '-frames:v', 1, args.evidence / (name + '.png'))
