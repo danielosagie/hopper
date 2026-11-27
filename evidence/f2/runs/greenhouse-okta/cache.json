@@ -1,0 +1,1576 @@
+{
+  "entry": "greenhouse-okta",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=okta&token=8377182",
+  "mode": "cache",
+  "at": "2026-11-27T14:48:26.959Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 8,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 24.2,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 9,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 11.55,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 10.53,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "country",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 86.28,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": "~ 8 text First Name * = \"Anorha\"\n~ 9 text Last Name * = \"Test\"\n~ 10 text Email * = \"anorha.test@example.com\"\n~ 11 dropdown Country = \"United States\""
+    },
+    {
+      "id": 14,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 14.31,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 2/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 15,
+      "key": "city",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 85.32,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/732 317395",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": "~ 11 dropdown Country\n~ 14 text Phone = \"4155550143\"\n~ 15 dropdown Location (City) = \"San Francisco\""
+    },
+    {
+      "id": 18,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 9.21,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 2/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 22,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 8.13,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 2/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 25,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 8.34,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 26,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 10.82,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 2/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 27,
+      "key": "authorized",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 71.94,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 2/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": "~ 15 dropdown Location (City)\n~ 25 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 26 text Website = \"https://example.com\"\n~ 27 dropdown Are you legally authorized to work in the country you reside? * = \"Yes\"\n- 17\n- 18\n- 19\n- 20\n- 21\n- 22\n- 23\n- 24"
+    },
+    {
+      "id": 29,
+      "key": "authorized",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 6.78,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 30,
+      "key": "sponsor",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 78.96,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 2/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": "~ 27 dropdown Are you legally authorized to work in the country you reside? *\n~ 30 dropdown Will you now or in the future require Visa Sponsorship? * = \"No\""
+    },
+    {
+      "id": 32,
+      "key": "sponsor",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.57,
+        "start": {
+          "loadavg": "1.44 2.42 2.68 3/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        },
+        "end": {
+          "loadavg": "1.44 2.42 2.68 1/730 317396",
+          "ioAvg10": {
+            "some": 0.49,
+            "full": 0.47
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 513.96,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 3/728 317391",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 2/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 108,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 92.79,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      }
+    },
+    "proof": {
+      "ms": 9.85,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 2/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 471.18,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 580.69,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 1/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 675.03,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 3/732 317395",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      }
+    },
+    "total": {
+      "ms": 1190.3,
+      "start": {
+        "loadavg": "1.44 2.42 2.68 2/728 317391",
+        "ioAvg10": {
+          "some": 0.49,
+          "full": 0.47
+        }
+      },
+      "end": {
+        "loadavg": "1.44 2.42 2.68 1/730 317396",
+        "ioAvg10": {
+          "some": 0.94,
+          "full": 0.93
+        }
+      }
+    }
+  },
+  "needs": [
+    "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+    "",
+    "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+    "*",
+    "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+    "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+  ],
+  "load": {
+    "entry": "greenhouse-okta",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=okta&token=8377182",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T14:48:26.960Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=okta&token=8377182",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 2,
+    "shadowRoots": 0,
+    "nodes": 2153,
+    "listenerQueries": 243,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Demo Engineering Developer\n2 button [STOP] Apply\n# Apply for this job\n8 text First Name *\n9 text Last Name *\n10 text Email *\n# Phone\n11 dropdown Country\n12 button Toggle flyout\n14 text Phone\n15 dropdown Location (City)\n16 button Locate me\n17 button Attach\n18 file Attach\n19 button Dropbox\n20 button Enter manually\n21 button Attach\n22 file Attach\n23 button Dropbox\n24 button Enter manually\n25 text LinkedIn Profile\n26 text Website\n27 dropdown Are you legally authorized to work in the country you reside? *\n28 button Toggle flyout\n29 text Are you legally authorized to work in the country you reside?\n30 dropdown Will you now or in the future require Visa Sponsorship? *\n31 button Toggle flyout\n32 text Will you now or in the future require Visa Sponsorship?\n33 dropdown To the best of your knowledge, do you have any family members / relatives or personal relati\n34 button Toggle flyout\n35 text (unlabeled)\n36 text If yes, please identify name of person / vendor and describe relationship / association:\n37 dropdown Do you have any outside business activity(ies) (advisory, consulting, or board roles, or sid\n38 button Toggle flyout\n39 text *\n40 text If yes, please describe:\n41 dropdown Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *\n42 button Toggle flyout\n43 text Have you been employed by Okta, Inc. or any of its subsidiaries in the past?\n# Open menu: dialog\n13 dropdown Search [open]\n# I acknowledge and agree to the processing of my personal data in accordance with Okta's priv\n44 toggle I acknowledge = \"false\"\n45 link here.\n46 link Personnel Notice\n47 link here\n# By checking this box, you consent to Okta using your data to evaluate your candidacy for thi\n48 toggle Yes = \"false\"\n49 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 408,
+    "html": 41909,
+    "aria": 3133,
+    "htmlBytes": 130116,
+    "viewBytes": 1759
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "kind": "custom dropdown",
+      "required": false,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City)",
+      "kind": "custom dropdown",
+      "required": false,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        25
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country you reside? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        27
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now or in the future require Visa Sponsorship? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "consent",
+      "label": "I acknowledge and agree to the processing of my personal data in accordance with Okta's privacy policy and personnel privacy policy (see below). *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, you consent to Okta using your data to evaluate your candidacy for this role and any other current or future roles that may be a fit for your profile. You may request the removal of your data at any time by contacting greenhouse@okta.com.",
+      "kind": "toggle",
+      "required": false,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "62032e26d6c8e6ecf2f8e664",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "ca15271b15fffac97c2f15d2",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "fields": 6
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "d15e6c967c2ceef97c6b0bab",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "fields": 15
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 8,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 9,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Country",
+      "required": false,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 14,
+      "question": "Phone",
+      "required": false,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 15,
+      "question": "Location (City)",
+      "required": false,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 22,
+      "question": "Attach",
+      "required": false,
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 26,
+      "question": "Website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "cache"
+    },
+    {
+      "id": 27,
+      "question": "Are you legally authorized to work in the country you reside? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Are you legally authorized to work in the country you reside?",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "Will you now or in the future require Visa Sponsorship? *",
+      "required": true,
+      "expectedKey": "sponsor",
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 32,
+      "question": "Will you now or in the future require Visa Sponsorship?",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 33,
+      "question": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 35,
+      "question": "",
+      "required": true,
+      "binding": {
+        "needs-answer": ""
+      },
+      "source": "cache"
+    },
+    {
+      "id": 36,
+      "question": "If yes, please identify name of person / vendor and describe relationship / association:",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 37,
+      "question": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 39,
+      "question": "*",
+      "required": true,
+      "binding": {
+        "needs-answer": "*"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 40,
+      "question": "If yes, please describe:",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 41,
+      "question": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 43,
+      "question": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 44,
+      "question": "I acknowledge",
+      "required": true,
+      "expectedKey": "consent",
+      "binding": {
+        "needs-answer": "I acknowledge"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 48,
+      "question": "Yes",
+      "required": false,
+      "expectedKey": "consent",
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 8,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "country",
+      "label": "Country",
+      "required": false,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 14,
+      "key": "phone",
+      "label": "Phone",
+      "required": false,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 15,
+      "key": "city",
+      "label": "Location (City)",
+      "required": false,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 25,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 26,
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 27,
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country you reside? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 29,
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country you reside?",
+      "required": true,
+      "kind": "text",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 30,
+      "key": "sponsor",
+      "label": "Will you now or in the future require Visa Sponsorship? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 32,
+      "key": "sponsor",
+      "label": "Will you now or in the future require Visa Sponsorship?",
+      "required": true,
+      "kind": "text",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 33,
+      "label": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 35,
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 37,
+      "label": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 39,
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 41,
+      "label": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 43,
+      "label": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 44,
+      "key": "consent",
+      "label": "I acknowledge",
+      "required": true,
+      "kind": "toggle",
+      "asked": true,
+      "onPage": false,
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 48,
+      "key": "consent",
+      "label": "Yes",
+      "required": false,
+      "kind": "toggle",
+      "asked": true,
+      "onPage": false,
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 18,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "id": 22,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    }
+  ],
+  "result": {
+    "targets": 22,
+    "asked": 16,
+    "proven": 6,
+    "needs": 6,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "62032e26d6c8e6ecf2f8e664",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "ca15271b15fffac97c2f15d2",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "d15e6c967c2ceef97c6b0bab",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "resume",
+          "authorized",
+          "authorized",
+          "sponsor",
+          "sponsor",
+          {
+            "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+          },
+          {
+            "needs-answer": ""
+          },
+          "skip",
+          {
+            "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+          },
+          {
+            "needs-answer": "*"
+          },
+          "skip",
+          {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+          },
+          {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+          },
+          {
+            "needs-answer": "I acknowledge"
+          },
+          "skip"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,909 @@
+{
+  "entry": "ashby-ramp",
+  "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application",
+  "mode": "cache",
+  "at": "2026-11-27T14:47:53.720Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 10,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 13.44,
+        "start": {
+          "loadavg": "2.00 2.61 2.75 3/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        },
+        "end": {
+          "loadavg": "2.00 2.61 2.75 3/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 87.93,
+        "start": {
+          "loadavg": "2.00 2.61 2.75 3/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        },
+        "end": {
+          "loadavg": "2.00 2.61 2.75 2/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 15,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 49.2,
+        "start": {
+          "loadavg": "2.00 2.61 2.75 3/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        },
+        "end": {
+          "loadavg": "2.00 2.61 2.75 2/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 19,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 10.98,
+        "start": {
+          "loadavg": "2.00 2.61 2.75 2/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        },
+        "end": {
+          "loadavg": "2.00 2.61 2.75 1/740 317174",
+          "ioAvg10": {
+            "some": 9.13,
+            "full": 8.75
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1606.06,
+      "start": {
+        "loadavg": "2.09 2.64 2.76 2/731 317162",
+        "ioAvg10": {
+          "some": 11.16,
+          "full": 10.68
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 2/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 47.49,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 2/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 2/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 71.63,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 3/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 5/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "proof": {
+      "ms": 7.22,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 5/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 1/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 183.14,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 3/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 1/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 232.43,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 2/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 1/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 304.98,
+      "start": {
+        "loadavg": "2.00 2.61 2.75 2/742 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 1/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    },
+    "total": {
+      "ms": 1912.2,
+      "start": {
+        "loadavg": "2.09 2.64 2.76 3/731 317162",
+        "ioAvg10": {
+          "some": 11.16,
+          "full": 10.68
+        }
+      },
+      "end": {
+        "loadavg": "2.00 2.61 2.75 1/740 317174",
+        "ioAvg10": {
+          "some": 9.13,
+          "full": 8.75
+        }
+      }
+    }
+  },
+  "needs": [
+    "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+    "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+  ],
+  "load": {
+    "entry": "ashby-ramp",
+    "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T14:47:53.720Z"
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 374,
+    "listenerQueries": 105,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 button Software Engineer, iOS Powered by Privacy Policy Security Vulnerability Disclosure\n2 link (unlabeled)\n3 link Back to Ramp’s Job Listings\n# Compensation\n4 link Overview\n5 link Application\n6 button Application\n7 button Autofill from resume Upload your resume here to autofill key application fields. Upload file\n8 file Overview\n# Autofill from resume\n9 button Upload file\n10 text Name\n11 text Email\n12 button Upload File or drag and drop here\n13 file Resume\n14 button Upload File\n15 text Phone\n16 button Upload File or drag and drop here\n17 file Cover Letter\n18 button Upload File\n19 text LinkedIn Profile\n20 text What do you rate your SwiftUI experience 1 to 10 (10 being expert)?\n21 text Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.\n22 text Have you contributed to a mobile app(s) and/or several features that reached a large number \n23 button Yes\n24 button No\n25 toggle 2d26c0d3-21cb-4c52-8437-5d7db1f05012 = \"false\"\n26 button Yes\n27 button No\n28 toggle f2cd7bef-9d40-4492-bd2e-a9cbfc082851 = \"false\"\n29 text We believe exceptional performance in one area is a good indication of performance in other \n30 button [STOP] Submit Application\n31 link Learn more about Ashby\n32 link Privacy Policy\n33 link Security\n34 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 331,
+    "html": 21709,
+    "aria": 964,
+    "htmlBytes": 68057,
+    "viewBytes": 1302
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        13
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        19
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        20
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        22
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "88fe197e268cfd72ed664898",
+    "sections": [
+      {
+        "name": "screening",
+        "hash": "fa341dad42dbecb3b52aec75",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "fields": 7
+      },
+      {
+        "name": "applicant",
+        "hash": "d8f25eaf08a7947797fa626d",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "fields": 3
+      },
+      {
+        "name": "links",
+        "hash": "0884e9c037acbe2244af60b9",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "fields": 1
+      }
+    ],
+    "candidates": 3,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 8,
+      "question": "Overview",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "Name",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Email",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 15,
+      "question": "Phone",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 19,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 20,
+      "question": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+      "required": true,
+      "binding": {
+        "needs-answer": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 21,
+      "question": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+      },
+      "source": "cache"
+    },
+    {
+      "id": 22,
+      "question": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": {
+        "needs-answer": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe."
+      },
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "2d26c0d3-21cb-4c52-8437-5d7db1f05012",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 28,
+      "question": "f2cd7bef-9d40-4492-bd2e-a9cbfc082851",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "We believe exceptional performance in one area is a good indication of performance in other areas. Do you have any examples of exceptional performance you want to highlight?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 8,
+      "key": "resume",
+      "label": "Overview",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [],
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 10,
+      "key": "full",
+      "label": "Name",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 15,
+      "key": "phone",
+      "label": "Phone",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 19,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 20,
+      "label": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 21,
+      "label": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 22,
+      "key": "phone",
+      "label": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    }
+  ],
+  "result": {
+    "targets": 8,
+    "asked": 6,
+    "proven": 4,
+    "needs": 2,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "88fe197e268cfd72ed664898",
+    "sections": [
+      {
+        "name": "screening",
+        "hash": "fa341dad42dbecb3b52aec75",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?"
+          },
+          {
+            "needs-answer": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+          },
+          {
+            "needs-answer": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe."
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      {
+        "name": "applicant",
+        "hash": "d8f25eaf08a7947797fa626d",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "email",
+          "full",
+          "phone"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "0884e9c037acbe2244af60b9",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "linkedin"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/7a158cac-9866-4881-95a8-bc946d3dca79/c68257b4-5a2d-4ecc-93a6-fe3c6766ce8b/55852d64-3584-498c-8afb-0679e5c9dede.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/7a158cac-9866-4881-95a8-bc946d3dca79/c68257b4-5a2d-4ecc-93a6-fe3c6766ce8b/16b650e7-85c4-477d-97b5-7395d094741e.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-4rrcgQ-z.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-DCIRevMW.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "bootstrap": "ApiJobPosting",
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/bframe",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 4,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

@@ -11,7 +11,7 @@ const selection = args.find(arg => arg.startsWith('--only='))?.split('=')[1]?.sp
 const evidenceDir = process.env.FC_EVIDENCE ?? 'evidence/f2';
 const ledgerFile = 'evidence/f2/load-budget.jsonl';
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
-const corpus = (await json('fixtures/corpus-f2.json')).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
+const corpus = (await json(process.env.FC_CORPUS ?? 'fixtures/corpus-f2.json')).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
 const profile = await json('fixtures/profile.json');
 const items = await json('fixtures/items.json');
 const poshmark = await json('fixtures/items-f2-poshmark.json');

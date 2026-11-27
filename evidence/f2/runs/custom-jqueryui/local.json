@@ -1,0 +1,339 @@
+{
+  "entry": "custom-jqueryui",
+  "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+  "mode": "local",
+  "at": "2026-11-27T14:45:59.592Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 1,
+      "key": "date",
+      "op": "date",
+      "onPage": "11/27/2026",
+      "verified": true,
+      "recipe": {
+        "family": "jQuery UI",
+        "opener": "setDate",
+        "options": "calendar value",
+        "search": false,
+        "reused": false
+      },
+      "timing": {
+        "ms": 9.66,
+        "start": {
+          "loadavg": "2.52 2.78 2.81 2/784 315632",
+          "ioAvg10": {
+            "some": 8.99,
+            "full": 8.38
+          }
+        },
+        "end": {
+          "loadavg": "2.52 2.78 2.81 2/784 315632",
+          "ioAvg10": {
+            "some": 8.99,
+            "full": 8.38
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 468.04,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 2/783 315629",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.14
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 4.75,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 8.14,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "proof": {
+      "ms": 1.6,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 13.1,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 18.01,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 26.72,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 5/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    },
+    "total": {
+      "ms": 495.93,
+      "start": {
+        "loadavg": "2.52 2.78 2.81 4/783 315629",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.14
+        }
+      },
+      "end": {
+        "loadavg": "2.52 2.78 2.81 2/784 315632",
+        "ioAvg10": {
+          "some": 8.99,
+          "full": 8.38
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "custom-jqueryui",
+    "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+    "mode": "local",
+    "number": 2,
+    "at": "2026-11-27T14:45:59.593Z"
+  },
+  "navigation": {
+    "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 31,
+    "listenerQueries": 2,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 text Date:",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 7,
+    "html": 213,
+    "aria": 13,
+    "htmlBytes": 782,
+    "viewBytes": 19
+  },
+  "coverage": [
+    {
+      "key": "date",
+      "label": "date",
+      "kind": "date picker",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "6bfaf3c591e197ac734bcb7d",
+    "sections": [],
+    "candidates": 1,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 1,
+      "question": "Date:",
+      "required": true,
+      "expectedKey": "date",
+      "binding": "date",
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 1,
+      "key": "date",
+      "label": "Date:",
+      "required": true,
+      "kind": "date picker",
+      "asked": "2026-11-27",
+      "onPage": "11/27/2026",
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 1,
+    "needs": 0,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "hash": "6bfaf3c591e197ac734bcb7d",
+    "sections": [
+      {
+        "name": "fixture",
+        "hash": "589b3889f4beb5cd23425cd5",
+        "source": "custom-jqueryui",
+        "company": "jQuery UI",
+        "bindings": [
+          "date"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/style.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/jquery-3.7.1.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/jquery-ui.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

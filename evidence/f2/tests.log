@@ -1,0 +1,86 @@
+
+> form-compiler@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: proves values, refuses the commit target, and blocks POST and GET from input handlers
+ok 1 - proves values, refuses the commit target, and blocks POST and GET from input handlers
+  ---
+  duration_ms: 603.740672
+  type: 'test'
+  ...
+# Subtest: detects a click-only div, a shadow input and an iframe control
+ok 2 - detects a click-only div, a shadow input and an iframe control
+  ---
+  duration_ms: 632.781553
+  type: 'test'
+  ...
+# Subtest: resolves a cached upload and text fill after generated IDs and values change
+ok 3 - resolves a cached upload and text fill after generated IDs and values change
+  ---
+  duration_ms: 473.621097
+  type: 'test'
+  ...
+# Subtest: replays duplicate fields at their structural position
+ok 4 - replays duplicate fields at their structural position
+  ---
+  duration_ms: 581.95195
+  type: 'test'
+  ...
+# Subtest: preserves the literal label of a picker beside a changed value
+ok 5 - preserves the literal label of a picker beside a changed value
+  ---
+  duration_ms: 535.378173
+  type: 'test'
+  ...
+# Subtest: ignores a verification widget beside a usable form and binds only the remaining question
+ok 6 - ignores a verification widget beside a usable form and binds only the remaining question
+  ---
+  duration_ms: 529.168075
+  type: 'test'
+  ...
+# Subtest: reuses applicant bindings across companies with different screening questions
+ok 7 - reuses applicant bindings across companies with different screening questions
+  ---
+  duration_ms: 583.144055
+  type: 'test'
+  ...
+# Subtest: Select2 opens on mouse down, searches its new list, and reads the backing select
+ok 8 - Select2 opens on mouse down, searches its new list, and reads the backing select
+  ---
+  duration_ms: 579.070557
+  type: 'test'
+  ...
+# Subtest: opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+ok 9 - opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+  ---
+  duration_ms: 520.445951
+  type: 'test'
+  ...
+# Subtest: stops at an account form even when the email input is observable
+ok 10 - stops at an account form even when the email input is observable
+  ---
+  duration_ms: 815.924405
+  type: 'test'
+  ...
+# Subtest: opens a react-select input with a verified ArrowDown and proves the selected label
+ok 11 - opens a react-select input with a verified ArrowDown and proves the selected label
+  ---
+  duration_ms: 474.28821
+  type: 'test'
+  ...
+# Subtest: compiler-authored copy avoids indirect action prompts
+ok 12 - compiler-authored copy avoids indirect action prompts
+  ---
+  duration_ms: 10.201108
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6766.660914

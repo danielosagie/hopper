@@ -1,0 +1,294 @@
+{
+  "entry": "greenhouse-airbnb",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=7532824",
+  "mode": "local",
+  "at": "2026-11-27T14:43:41.364Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 589.08,
+      "start": {
+        "loadavg": "1.63 2.48 2.71 3/796 313155",
+        "ioAvg10": {
+          "some": 18.78,
+          "full": 18.7
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.48 2.71 4/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 175.2,
+      "start": {
+        "loadavg": "1.63 2.48 2.71 4/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.48 2.71 3/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      }
+    },
+    "wallAfterReady": {
+      "ms": 176.57,
+      "start": {
+        "loadavg": "1.63 2.48 2.71 4/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.48 2.71 4/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      }
+    },
+    "total": {
+      "ms": 766.91,
+      "start": {
+        "loadavg": "1.63 2.48 2.71 3/796 313155",
+        "ioAvg10": {
+          "some": 18.78,
+          "full": 18.7
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.48 2.71 5/796 313186",
+        "ioAvg10": {
+          "some": 19.18,
+          "full": 18.94
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "greenhouse-airbnb",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=7532824",
+    "mode": "local",
+    "number": 1,
+    "at": "2026-11-27T14:43:41.365Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=7532824",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 1895,
+    "listenerQueries": 217,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "error": "TypeError: Cannot read properties of undefined (reading 'aria-labelledby')",
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/000/115/original/airbnb.jpg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

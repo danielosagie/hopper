@@ -1,0 +1,45 @@
+{
+  "value": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "bindings": {
+      "ready": "skip"
+    },
+    "output": "{\"ready\":\"skip\"}",
+    "usage": {
+      "completion_tokens": 6,
+      "prompt_tokens": 16,
+      "total_tokens": 22,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "serverTiming": {
+      "cache_n": 0,
+      "prompt_n": 16,
+      "prompt_ms": 109.942,
+      "prompt_per_token_ms": 6.871375,
+      "prompt_per_second": 145.53128012952286,
+      "predicted_n": 6,
+      "predicted_ms": 60.421,
+      "predicted_per_token_ms": 12.0842,
+      "predicted_per_second": 82.75268532463878
+    }
+  },
+  "timing": {
+    "ms": 177.6,
+    "start": {
+      "loadavg": "4.09 2.60 2.75 3/794 311617",
+      "ioAvg10": {
+        "some": 35.02,
+        "full": 34.05
+      }
+    },
+    "end": {
+      "loadavg": "4.09 2.60 2.75 4/794 311617",
+      "ioAvg10": {
+        "some": 29.58,
+        "full": 28.78
+      }
+    }
+  }
+}

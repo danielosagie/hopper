@@ -1,0 +1,365 @@
+{
+  "entry": "ashby-notion",
+  "url": "https://jobs.ashbyhq.com/notion/10437426-14c8-4c45-8075-67959ce80393/application",
+  "mode": "local",
+  "at": "2026-11-27T14:43:26.981Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 1606.82,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 2/782 312952",
+        "ioAvg10": {
+          "some": 47.71,
+          "full": 47.66
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 8/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 220.6,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 7/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 3/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      }
+    },
+    "wallAfterReady": {
+      "ms": 221.82,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 9/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 4/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      }
+    },
+    "total": {
+      "ms": 1829.9,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 4/782 312952",
+        "ioAvg10": {
+          "some": 47.71,
+          "full": 47.66
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 4/788 312963",
+        "ioAvg10": {
+          "some": 42.33,
+          "full": 42.28
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "ashby-notion",
+    "url": "https://jobs.ashbyhq.com/notion/10437426-14c8-4c45-8075-67959ce80393/application",
+    "mode": "local",
+    "number": 2,
+    "at": "2026-11-27T14:43:26.982Z"
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/notion/10437426-14c8-4c45-8075-67959ce80393/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 663,
+    "listenerQueries": 235,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "error": "TypeError: Cannot read properties of undefined (reading 'aria-labelledby')",
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/notion/10437426-14c8-4c45-8075-67959ce80393/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/4a71b03c-fa8a-4a82-b6cc-4c53aafefd2e.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/ccfe1af7-26ca-4359-b300-2fafaa9a4dc6.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-4rrcgQ-z.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-DCIRevMW.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/ccfe1af7-26ca-4359-b300-2fafaa9a4dc6.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "bootstrap": "ApiJobPosting",
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/bframe",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 3,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

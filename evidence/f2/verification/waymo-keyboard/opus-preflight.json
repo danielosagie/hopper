@@ -1,0 +1,60 @@
+{
+  "value": {
+    "model": "claude-opus-5-5",
+    "output": "OK",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 821,
+      "cache_read_input_tokens": 2415,
+      "output_tokens": 4,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 821,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 4,
+          "cache_read_input_tokens": 2415,
+          "cache_creation_input_tokens": 821,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 821
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "cliMs": 1831,
+    "modelMs": 1715,
+    "timeToFirstTokenMs": 1818
+  },
+  "timing": {
+    "ms": 2526.39,
+    "start": {
+      "loadavg": "1.32 2.24 2.59 3/769 322280",
+      "ioAvg10": {
+        "some": 1.5,
+        "full": 1.27
+      }
+    },
+    "end": {
+      "loadavg": "1.32 2.24 2.59 1/796 322360",
+      "ioAvg10": {
+        "some": 2.86,
+        "full": 2.67
+      }
+    }
+  }
+}

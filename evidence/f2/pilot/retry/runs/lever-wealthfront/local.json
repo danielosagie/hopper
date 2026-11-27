@@ -1,0 +1,559 @@
+{
+  "entry": "lever-wealthfront",
+  "url": "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe/apply",
+  "mode": "local",
+  "at": "2026-11-27T14:43:24.527Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 791.16,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 3/780 312925",
+        "ioAvg10": {
+          "some": 57.16,
+          "full": 57.09
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 5/797 312944",
+        "ioAvg10": {
+          "some": 57.16,
+          "full": 57.09
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 711.59,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 6/797 312944",
+        "ioAvg10": {
+          "some": 57.16,
+          "full": 57.09
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 5/797 312944",
+        "ioAvg10": {
+          "some": 47.71,
+          "full": 47.66
+        }
+      }
+    },
+    "wallAfterReady": {
+      "ms": 717.15,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 6/797 312944",
+        "ioAvg10": {
+          "some": 57.16,
+          "full": 57.09
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 5/797 312944",
+        "ioAvg10": {
+          "some": 47.71,
+          "full": 47.66
+        }
+      }
+    },
+    "total": {
+      "ms": 1509.91,
+      "start": {
+        "loadavg": "1.91 2.57 2.75 4/780 312925",
+        "ioAvg10": {
+          "some": 57.16,
+          "full": 57.09
+        }
+      },
+      "end": {
+        "loadavg": "1.91 2.57 2.75 5/797 312944",
+        "ioAvg10": {
+          "some": 47.71,
+          "full": 47.66
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "lever-wealthfront",
+    "url": "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe/apply",
+    "mode": "local",
+    "number": 2,
+    "at": "2026-11-27T14:43:24.528Z"
+  },
+  "navigation": {
+    "url": "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 8,
+    "playwrightFrames": 8,
+    "shadowRoots": 0,
+    "nodes": 6720,
+    "listenerQueries": 270,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "error": "TypeError: Cannot read properties of undefined (reading 'aria-labelledby')",
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/styles/select2.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/secure-api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/4a7153de-6443-4d3c-9050-d51a09f18feb-1644605736633.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/bug-snag.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/select2.full.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliUtil.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliV3.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://platform.linkedin.com/xdoor/scripts/in.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/parseResume.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/debounce.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/retrieveLocations.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.6088777056110393:1795785923:J6YFUfQ-sLovHDFsyDrFTS4JX4GGqBU-htqdBrA6ADo/a611e7ae6bbe0840",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-v3",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://2e81c93c82a3.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://6e122910486b.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://86dfdaa6e04f.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://0e8ec0cddbc5.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 1,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 1,
+    "verified": true
+  }
+}

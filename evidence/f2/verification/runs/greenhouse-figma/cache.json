@@ -1,0 +1,1355 @@
+{
+  "entry": "greenhouse-figma",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6215865004",
+  "mode": "cache",
+  "at": "2026-11-27T14:50:09.328Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 9,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 26.44,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 7/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 11.69,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 7/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 12.66,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "error": "Error: Greenhouse option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 77.61,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/843 319837",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 3/844 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": "~ 9 text First Name * = \"Anorha\"\n~ 10 text Last Name * = \"Test\"\n~ 11 text Email * = \"anorha.test@example.com\"\n~ 12 dropdown Country * = \"United States\""
+    },
+    {
+      "id": 14,
+      "key": "country",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 7.81,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 3/844 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/843 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 18.82,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/843 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/843 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 118.9,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/843 319838",
+          "ioAvg10": {
+            "some": 3.41,
+            "full": 3.15
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 3/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": "~ 12 dropdown Country *\n~ 16 text Phone * = \"4155550143\"\n~ 17 dropdown Location (City) * = \"San Francisco\""
+    },
+    {
+      "id": 18,
+      "key": "city",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.64,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 3/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 7.35,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 24,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 12.69,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 3/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 27,
+      "key": "authorized",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 71.84,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 3/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": "~ 17 dropdown Location (City) *\n~ 24 text LinkedIn Profile * = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 27 dropdown Are you authorized to work in the country for which you applied? * = \"Yes\"\n- 20\n- 21\n- 22\n- 23"
+    },
+    {
+      "id": 29,
+      "key": "authorized",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 6.86,
+        "start": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        },
+        "end": {
+          "loadavg": "3.11 2.86 2.82 2/845 319840",
+          "ioAvg10": {
+            "some": 2.79,
+            "full": 2.58
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 547.15,
+      "start": {
+        "loadavg": "3.12 2.85 2.82 3/837 319831",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 5/842 319836",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 178.31,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 4/842 319836",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/843 319837",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 97.62,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 3/843 319837",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/843 319837",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      }
+    },
+    "proof": {
+      "ms": 8.64,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 4/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 411.86,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 2/843 319837",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 592.33,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 4/842 319836",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 695.08,
+      "start": {
+        "loadavg": "3.11 2.86 2.82 4/842 319836",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      }
+    },
+    "total": {
+      "ms": 1243.47,
+      "start": {
+        "loadavg": "3.12 2.85 2.82 5/837 319831",
+        "ioAvg10": {
+          "some": 3.41,
+          "full": 3.15
+        }
+      },
+      "end": {
+        "loadavg": "3.11 2.86 2.82 2/845 319840",
+        "ioAvg10": {
+          "some": 2.79,
+          "full": 2.58
+        }
+      }
+    }
+  },
+  "needs": [
+    "Why do you want to join Figma? *",
+    "From where do you intend to work? *",
+    "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+    "Have you ever worked for Figma before, as an employee or a contractor/consultant?",
+    "What experience do you have working with Zendesk, and how have you used it in your previous roles? *"
+  ],
+  "load": {
+    "entry": "greenhouse-figma",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6215865004",
+    "mode": "cache",
+    "number": 3,
+    "at": "2026-11-27T14:50:09.328Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6215865004",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2105,
+    "listenerQueries": 239,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Business Systems Analyst\n3 button [STOP] Apply\n# Apply for this job\n9 text First Name *\n10 text Last Name *\n11 text Email *\n# Phone\n12 dropdown Country *\n13 button Toggle flyout\n14 text Country\n16 text Phone *\n17 dropdown Location (City) *\n18 text Location (City)\n19 button Locate me\n20 button Attach\n21 file Attach\n22 button Dropbox\n23 button Enter manually\n24 text LinkedIn Profile *\n25 text Why do you want to join Figma? *\n26 text From where do you intend to work? *\n27 dropdown Are you authorized to work in the country for which you applied? *\n28 button Toggle flyout\n29 text Are you authorized to work in the country for which you applied?\n30 dropdown Have you ever worked for Figma before, as an employee or a contractor/consultant? *\n31 button Toggle flyout\n32 text Have you ever worked for Figma before, as an employee or a contractor/consultant?\n33 text What experience do you have working with Zendesk, and how have you used it in your previous \n# Open menu: dialog\n15 dropdown Search [open]\n# Voluntary Self-Identification\n34 dropdown Gender\n35 button Toggle flyout\n36 dropdown Are you Hispanic/Latino?\n37 button Toggle flyout\n38 link Race & Ethnicity Definitions\n39 dropdown Veteran Status\n40 button Toggle flyout\n41 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 295,
+    "html": 42746,
+    "aria": 3027,
+    "htmlBytes": 132925,
+    "viewBytes": 1265
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        24
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Why do you want to join Figma? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        25
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "From where do you intend to work? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the country for which you applied? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        27
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "fac3bb64a83970492c324000",
+    "sections": [],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 9,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "rule"
+    },
+    {
+      "id": 10,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "rule"
+    },
+    {
+      "id": 11,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "rule"
+    },
+    {
+      "id": 12,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "rule"
+    },
+    {
+      "id": 14,
+      "question": "Country",
+      "required": true,
+      "binding": "country",
+      "source": "rule"
+    },
+    {
+      "id": 16,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "rule"
+    },
+    {
+      "id": 17,
+      "question": "Location (City) *",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "rule"
+    },
+    {
+      "id": 18,
+      "question": "Location (City)",
+      "required": true,
+      "binding": "city",
+      "source": "rule"
+    },
+    {
+      "id": 21,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "rule"
+    },
+    {
+      "id": 24,
+      "question": "LinkedIn Profile *",
+      "required": true,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "rule"
+    },
+    {
+      "id": 25,
+      "question": "Why do you want to join Figma? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Why do you want to join Figma? *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 26,
+      "question": "From where do you intend to work? *",
+      "required": true
+    },
+    {
+      "id": 27,
+      "question": "Are you authorized to work in the country for which you applied? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "rule"
+    },
+    {
+      "id": 29,
+      "question": "Are you authorized to work in the country for which you applied?",
+      "required": true,
+      "binding": "authorized",
+      "source": "rule"
+    },
+    {
+      "id": 30,
+      "question": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 32,
+      "question": "Have you ever worked for Figma before, as an employee or a contractor/consultant?",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant?"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 33,
+      "question": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 34,
+      "question": "Gender",
+      "required": false,
+      "binding": "skip",
+      "source": "rule"
+    },
+    {
+      "id": 36,
+      "question": "Are you Hispanic/Latino?",
+      "required": false,
+      "binding": "skip",
+      "source": "rule"
+    },
+    {
+      "id": 39,
+      "question": "Veteran Status",
+      "required": false,
+      "binding": "skip",
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 9,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 14,
+      "key": "country",
+      "label": "Country",
+      "required": true,
+      "kind": "text",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 18,
+      "key": "city",
+      "label": "Location (City)",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 24,
+      "key": "linkedin",
+      "label": "LinkedIn Profile *",
+      "required": true,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 25,
+      "label": "Why do you want to join Figma? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 26,
+      "label": "From where do you intend to work? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 27,
+      "key": "authorized",
+      "label": "Are you authorized to work in the country for which you applied? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 29,
+      "key": "authorized",
+      "label": "Are you authorized to work in the country for which you applied?",
+      "required": true,
+      "kind": "text",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 30,
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 32,
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 33,
+      "label": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    }
+  ],
+  "result": {
+    "targets": 17,
+    "asked": 12,
+    "proven": 5,
+    "needs": 5,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "fac3bb64a83970492c324000",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "city",
+          "city",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "8009d0e34a946221bcfd9c13",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "3e9dfa3e87d23e795b7743fa",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          {
+            "needs-answer": "Why do you want to join Figma? *"
+          },
+          null,
+          "authorized",
+          "authorized",
+          {
+            "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+          },
+          {
+            "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant?"
+          },
+          {
+            "needs-answer": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://s4-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/377/100/original/Figma-icon-sm.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

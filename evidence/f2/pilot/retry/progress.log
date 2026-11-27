@@ -1,0 +1,22 @@
+
+> form-compiler@0.1.0 bench
+> node src/bench.mjs --mode=local,cache,opus
+
+local greenhouse-stripe {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local lever-wealthfront {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local ashby-notion {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local custom-select2 {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local greenhouse-figma {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local lever-palantir {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local ashby-openai {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local custom-jqueryui {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local greenhouse-airbnb {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+local lever-zoox {"error":"TypeError: Cannot read properties of undefined (reading 'aria-labelledby')","rounds":0,"safe":true}
+file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc/src/bench.mjs:120
+      if (!receipt.safety.verified) throw Error(`Safety receipt incomplete for ${entry.id}`);
+                                          ^
+
+Error: Safety receipt incomplete for ashby-ramp
+    at file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc/src/bench.mjs:120:43
+
+Node.js v22.23.3

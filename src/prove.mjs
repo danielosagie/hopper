@@ -69,6 +69,11 @@ export function readControl() {
       el.getAttribute('aria-label') || (el.parentElement.innerText.length < 60 ? el.parentElement.innerText.trim() : '') ||
       el.getAttribute('value') || el.innerText;
   }
+  const select = el.closest('[class*="__control"]') ?? el.querySelector('[class*="__control"]');
+  if (select && (el.matches('[role=combobox]') || el.querySelector('[role=combobox]'))) {
+    return [...select.querySelectorAll('[class*="__single-value"],[class*="__multi-value__label"]')]
+      .map(value => value.innerText.trim()).join(' | ');
+  }
   if (typeof el.value === 'string') return el.value;
   if (el.isContentEditable) return el.innerText;
   const child = [...el.children].map(node => node.innerText?.trim()).filter(Boolean);
@@ -191,7 +196,8 @@ export async function prove(entry, expected, data) {
     const asked = field.key ? data[field.key] : undefined;
     const values = await Promise.all(field.nodes.map(node => onNode(node, readControl)
       .then(value => ({ value })).catch(error => ({ error: String(error) }))));
-    const onPage = field.group ? values.find(item => item.value != null)?.value :
+    const onPage = field.group ? values.map((item, i) => typeof item.value === 'boolean'
+      ? item.value ? field.choiceLabels?.[i] : null : item.value).find(value => value != null) :
       values.length <= 1 ? values[0]?.value : values.map(item => item.value);
     const match = matches(field.key, asked, onPage, entry.family);
     const reason = match ? undefined : asked === undefined ? 'no supplied answer' : !field.nodes.length ? 'control missing' :

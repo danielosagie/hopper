@@ -1,0 +1,293 @@
+{
+  "jquery": "3.7.1",
+  "select2": "4.0.13",
+  "entry": "custom-select2",
+  "url": "https://fixture.invalid/select2-library",
+  "mode": "local",
+  "at": "2026-11-27T14:49:47.498Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 2,
+      "key": "state",
+      "op": "choose",
+      "onPage": "California",
+      "verified": true,
+      "recipe": {
+        "family": "Select2",
+        "opener": "mouseOpen",
+        "options": "role=option",
+        "search": true,
+        "reused": false
+      },
+      "timing": {
+        "ms": 43.68,
+        "start": {
+          "loadavg": "3.28 2.86 2.82 2/881 319504",
+          "ioAvg10": {
+            "some": 8.64,
+            "full": 8.32
+          }
+        },
+        "end": {
+          "loadavg": "3.28 2.86 2.82 2/882 319505",
+          "ioAvg10": {
+            "some": 8.64,
+            "full": 8.32
+          }
+        }
+      },
+      "diff": "~ 2 dropdown Alaska [open] {Alaska | California | New York}\n+ 4 text Alaska = \"California\"\n+ 5 button California [open]\n+ 9 option California = \"false\""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 57.37,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 2/880 319495",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 3/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 21.15,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 3/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 45.93,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 2/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/881 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "proof": {
+      "ms": 2.44,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 3/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 55.68,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 2/881 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 77.6,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 3/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 131.25,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 3/883 319504",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    },
+    "total": {
+      "ms": 188.94,
+      "start": {
+        "loadavg": "3.28 2.86 2.82 2/880 319495",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      },
+      "end": {
+        "loadavg": "3.28 2.86 2.82 2/882 319505",
+        "ioAvg10": {
+          "some": 8.64,
+          "full": 8.32
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "number": 1,
+    "fixture": true
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/select2-library",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 30,
+    "listenerQueries": 7,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n2 dropdown Alaska {Alaska | California | New York}\n3 dropdown Alaska",
+  "coverage": [
+    {
+      "key": "state",
+      "label": "state",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "d83243f271b5fff46ed5e52b",
+    "sections": [],
+    "candidates": 1,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 2,
+      "question": "Alaska",
+      "required": true,
+      "expectedKey": "state",
+      "binding": "state",
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 2,
+      "key": "state",
+      "label": "California",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "California",
+      "onPage": "California",
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 1,
+    "needs": 0,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "hash": "d83243f271b5fff46ed5e52b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "196ca368c6826c084d08efca",
+        "source": "custom-select2",
+        "company": "Select2",
+        "bindings": [
+          "state"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/select2-library",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

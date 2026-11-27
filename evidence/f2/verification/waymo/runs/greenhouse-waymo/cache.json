@@ -1,0 +1,2062 @@
+{
+  "entry": "greenhouse-waymo",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=waymo&token=8257205",
+  "mode": "cache",
+  "at": "2026-11-27T14:50:52.431Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 3,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 37.63,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 5/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 4,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 19.12,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 5/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 14.89,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 2/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "country",
+      "error": "Error: Greenhouse option is missing or ambiguous. {\"opener\":[\"button\",null,null,\"icon-button icon-button--sm\",null],\"vicinity\":[[\"input\",\"combobox\",\"country\",\"select__input\",\"false\"],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null],[\"::after\",null,null,\"\",null],[\"input\",\"combobox\",\"country\",\"select__input\",\"false\"],[\"div\",null,null,\"select__value-container remix-css-hlgwow\",null],[\"div\",null,\"react-select-country-placeholder\",\"select__placeholder remix-css-1jqq78o-placeholder\",null],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null]],\"visible\":[]}",
+      "timing": {
+        "ms": 84.36,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": "~ 3 text First Name * = \"Anorha\"\n~ 4 text Last Name * = \"Test\"\n~ 5 text Email * = \"anorha.test@example.com\"\n~ 6 dropdown Country * = \"United States\"\n+ 74 dropdown Search [open]"
+    },
+    {
+      "id": 8,
+      "key": "country",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 10.21,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 9,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 21.62,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 2/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "city",
+      "error": "Error: react-select option is missing or ambiguous. {\"opener\":[\"div\",null,null,\"select__control remix-css-13cymwt-control\",null],\"vicinity\":[[\"input\",\"combobox\",\"candidate-location\",\"select__input\",\"false\"],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null],[\"::after\",null,null,\"\",null],[\"input\",\"combobox\",\"candidate-location\",\"select__input\",\"false\"],[\"div\",null,null,\"select__value-container remix-css-hlgwow\",null],[\"div\",null,\"react-select-candidate-location-placeholder\",\"select__placeholder remix-css-1jqq78o-placeholder\",null],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null]],\"visible\":[]}",
+      "timing": {
+        "ms": 120.78,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": "~ 6 dropdown Country *\n~ 9 text Phone * = \"4155550143\"\n~ 10 dropdown Location (City) * = \"San Francisco\""
+    },
+    {
+      "id": 11,
+      "key": "city",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 9.07,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 3/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 14,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "timing": {
+        "ms": 40.43,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 3/863 321025",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 39,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 14.53,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 40,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 14.67,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 41,
+      "key": "source",
+      "error": "Error: react-select option is missing or ambiguous. {\"opener\":[\"div\",null,null,\"select__control remix-css-13cymwt-control\",null],\"vicinity\":[[\"input\",\"combobox\",\"question_69650149\",\"select__input\",\"false\"],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null],[\"::after\",null,null,\"\",null],[\"input\",\"combobox\",\"question_69650149\",\"select__input\",\"false\"],[\"div\",null,null,\"select__value-container remix-css-hlgwow\",null],[\"div\",null,\"react-select-question_69650149-placeholder\",\"select__placeholder remix-css-1jqq78o-placeholder\",null],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null]],\"visible\":[]}",
+      "timing": {
+        "ms": 104.53,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 1/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": "~ 10 dropdown Location (City) *\n~ 14 file Attach = \"C:\\\\fakepath\\\\anorha-test.pdf\"\n~ 39 text Website = \"https://example.com\"\n~ 40 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 41 dropdown How did you hear about this opportunity? = \"Company website\""
+    },
+    {
+      "id": 46,
+      "key": "sponsor",
+      "error": "Error: react-select option is missing or ambiguous. {\"opener\":[\"div\",null,null,\"select__control remix-css-13cymwt-control\",null],\"vicinity\":[[\"input\",\"combobox\",\"question_69650151\",\"select__input\",\"false\"],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null],[\"::after\",null,null,\"\",null],[\"input\",\"combobox\",\"question_69650151\",\"select__input\",\"false\"],[\"div\",null,null,\"select__value-container remix-css-hlgwow\",null],[\"div\",null,\"react-select-question_69650151-placeholder\",\"select__placeholder remix-css-1jqq78o-placeholder\",null],[\"div\",null,null,\"select__input-container remix-css-19bb58m\",null]],\"visible\":[]}",
+      "timing": {
+        "ms": 103.55,
+        "start": {
+          "loadavg": "2.28 2.67 2.76 1/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        },
+        "end": {
+          "loadavg": "2.28 2.67 2.76 2/865 321027",
+          "ioAvg10": {
+            "some": 26.18,
+            "full": 25.58
+          }
+        }
+      },
+      "diff": "~ 41 dropdown How did you hear about this opportunity?\n~ 46 dropdown If yes, what kind? (If you do not require work authorization sponsorship please select Not A = \"No\""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 693.96,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 1/835 320990",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 4/859 321019",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 229.03,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 3/859 321019",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 2/862 321024",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 126.61,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 2/862 321024",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 3/863 321025",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "proof": {
+      "ms": 30.41,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 3/865 321027",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 7/868 321030",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 664.33,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 2/863 321025",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 3/868 321030",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 900.5,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 3/859 321019",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 3/868 321030",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1039.38,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 3/859 321019",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 3/868 321030",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    },
+    "total": {
+      "ms": 1735.4,
+      "start": {
+        "loadavg": "2.28 2.67 2.76 1/835 320990",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.67 2.76 3/868 321030",
+        "ioAvg10": {
+          "some": 26.18,
+          "full": 25.58
+        }
+      }
+    }
+  },
+  "needs": [
+    "School *",
+    "School",
+    "Degree *",
+    "Degree",
+    "Discipline *",
+    "Discipline",
+    "Start date month *",
+    "Start date month",
+    "Start date year *",
+    "End date month *",
+    "End date month",
+    "End date year *",
+    "Do you require work authorization? *",
+    "Do you require work authorization?",
+    "*",
+    "Would you require an export license under the circumstances described below? *",
+    "Would you require an export license under the circumstances described below?",
+    "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+    "",
+    "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+    "Please review and acknowledge our Candidate Privacy Policy linked below:",
+    "Please provide your full legal name as it appears on your government ID *",
+    "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+    "",
+    "Please indicate your gender *",
+    "Please indicate your gender",
+    "Please indicate your race / ethnic group (choose all that apply) *",
+    "Please indicate your race / ethnic group (choose all that apply)",
+    "Please indicate if you are a veteran or active member of the United States Armed Forces. *",
+    "Please indicate if you are a veteran or active member of the United States Armed Forces."
+  ],
+  "load": {
+    "entry": "greenhouse-waymo",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=waymo&token=8257205",
+    "mode": "cache",
+    "number": 1,
+    "at": "2026-11-27T14:50:52.432Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=waymo&token=8257205",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 807,
+    "listenerQueries": 417,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# 2027 Summer Intern, BS/MS/PhD, Software Engineer, Eval Data Infra\n2 button [STOP] Apply\n# Apply for this job\n3 text First Name *\n4 text Last Name *\n5 text Email *\n# Phone\n6 dropdown Country *\n7 button Toggle flyout\n8 text Country\n9 text Phone *\n10 dropdown Location (City) *\n11 text Location (City)\n12 button Locate me\n13 button Attach\n14 file Attach\n15 button Dropbox\n16 button Enter manually\n17 button Attach\n18 file Attach\n19 button Dropbox\n20 button Enter manually\n21 dropdown School *\n22 button Toggle flyout\n23 text School\n24 dropdown Degree *\n25 button Toggle flyout\n26 text Degree\n27 dropdown Discipline *\n28 button Toggle flyout\n29 text Discipline\n30 dropdown Start date month *\n31 button Toggle flyout\n32 text Start date month\n33 text Start date year *\n34 dropdown End date month *\n35 button Toggle flyout\n36 text End date month\n37 text End date year *\n38 button Add another\n39 text Website\n40 text LinkedIn Profile\n41 dropdown How did you hear about this opportunity?\n42 button Toggle flyout\n43 dropdown Do you require work authorization? *\n44 button Toggle flyout\n45 text Do you require work authorization?\n46 dropdown If yes, what kind? (If you do not require work authorization sponsorship please select Not A\n47 button Toggle flyout\n48 text *\n49 dropdown Would you require an export license under the circumstances described below? *\n50 button Toggle flyout\n51 text Would you require an export license under the circumstances described below?\n52 dropdown Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (includin\n53 button Toggle flyout\n54 text (unlabeled)\n55 text If yes, please provide your LDAP.\n56 dropdown Please review and acknowledge our Candidate Privacy Policy linked below: *\n57 button Toggle flyout\n58 text Please review and acknowledge our Candidate Privacy Policy linked below:\n59 link Waymo Applicant and Candidate Privacy Policy\n60 text Please provide your full legal name as it appears on your government ID *\n61 dropdown To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo proh\n62 button Toggle flyout\n63 text (unlabeled)\n# Candidate Demographic Survey\n64 dropdown Please indicate your gender *\n65 button Toggle flyout\n66 text Please indicate your gender\n67 dropdown Please indicate your race / ethnic group (choose all that apply) *\n68 button Toggle flyout\n69 text Please indicate your race / ethnic group (choose all that apply)\n70 dropdown Please indicate if you are a veteran or active member of the United States Armed Forces. *\n71 button Toggle flyout\n72 text Please indicate if you are a veteran or active member of the United States Armed Forces.\n73 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 585,
+    "html": 41225,
+    "aria": 2759,
+    "htmlBytes": 133403,
+    "viewBytes": 2695
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "School *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        23
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Degree *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        24
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Discipline *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        27
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Start date month *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Start date year *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "End date month *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "End date year *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this opportunity?",
+      "kind": "custom dropdown",
+      "required": false,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Do you require work authorization? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Would you require an export license under the circumstances described below? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        56
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        58
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please provide your full legal name as it appears on your government ID *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        60
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        61
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        63
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please indicate your gender *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        64
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        66
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please indicate your race / ethnic group (choose all that apply) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        67
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        69
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please indicate if you are a veteran or active member of the United States Armed Forces. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        70
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        72
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "28c181e3173a92cb186da016",
+    "sections": [],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 3,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "rule"
+    },
+    {
+      "id": 4,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "rule"
+    },
+    {
+      "id": 5,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "rule"
+    },
+    {
+      "id": 6,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "rule"
+    },
+    {
+      "id": 8,
+      "question": "Country",
+      "required": true,
+      "binding": "country",
+      "source": "rule"
+    },
+    {
+      "id": 9,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "rule"
+    },
+    {
+      "id": 10,
+      "question": "Location (City) *",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "rule"
+    },
+    {
+      "id": 11,
+      "question": "Location (City)",
+      "required": true,
+      "binding": "city",
+      "source": "rule"
+    },
+    {
+      "id": 14,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "rule"
+    },
+    {
+      "id": 18,
+      "question": "Attach",
+      "required": false
+    },
+    {
+      "id": 21,
+      "question": "School *",
+      "required": true,
+      "binding": {
+        "needs-answer": "School *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 23,
+      "question": "School",
+      "required": true,
+      "binding": {
+        "needs-answer": "School"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 24,
+      "question": "Degree *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Degree *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 26,
+      "question": "Degree",
+      "required": true,
+      "binding": {
+        "needs-answer": "Degree"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 27,
+      "question": "Discipline *",
+      "required": true
+    },
+    {
+      "id": 29,
+      "question": "Discipline",
+      "required": true
+    },
+    {
+      "id": 30,
+      "question": "Start date month *",
+      "required": true
+    },
+    {
+      "id": 32,
+      "question": "Start date month",
+      "required": true
+    },
+    {
+      "id": 33,
+      "question": "Start date year *",
+      "required": true
+    },
+    {
+      "id": 34,
+      "question": "End date month *",
+      "required": true
+    },
+    {
+      "id": 36,
+      "question": "End date month",
+      "required": true
+    },
+    {
+      "id": 37,
+      "question": "End date year *",
+      "required": true
+    },
+    {
+      "id": 39,
+      "question": "Website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "rule"
+    },
+    {
+      "id": 40,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "rule"
+    },
+    {
+      "id": 41,
+      "question": "How did you hear about this opportunity?",
+      "required": false,
+      "expectedKey": "source",
+      "binding": "source",
+      "source": "rule"
+    },
+    {
+      "id": 43,
+      "question": "Do you require work authorization? *",
+      "required": true
+    },
+    {
+      "id": 45,
+      "question": "Do you require work authorization?",
+      "required": true
+    },
+    {
+      "id": 46,
+      "question": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+      "required": true,
+      "expectedKey": "sponsor",
+      "binding": "sponsor",
+      "source": "rule"
+    },
+    {
+      "id": 48,
+      "question": "*",
+      "required": true
+    },
+    {
+      "id": 49,
+      "question": "Would you require an export license under the circumstances described below? *",
+      "required": true
+    },
+    {
+      "id": 51,
+      "question": "Would you require an export license under the circumstances described below?",
+      "required": true
+    },
+    {
+      "id": 52,
+      "question": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+      "required": true
+    },
+    {
+      "id": 54,
+      "question": "",
+      "required": true
+    },
+    {
+      "id": 55,
+      "question": "If yes, please provide your LDAP.",
+      "required": false
+    },
+    {
+      "id": 56,
+      "question": "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+      "required": true
+    },
+    {
+      "id": 58,
+      "question": "Please review and acknowledge our Candidate Privacy Policy linked below:",
+      "required": true
+    },
+    {
+      "id": 60,
+      "question": "Please provide your full legal name as it appears on your government ID *",
+      "required": true
+    },
+    {
+      "id": 61,
+      "question": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+      "required": true
+    },
+    {
+      "id": 63,
+      "question": "",
+      "required": true
+    },
+    {
+      "id": 64,
+      "question": "Please indicate your gender *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate your gender *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 66,
+      "question": "Please indicate your gender",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate your gender"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 67,
+      "question": "Please indicate your race / ethnic group (choose all that apply) *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 69,
+      "question": "Please indicate your race / ethnic group (choose all that apply)",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate your race / ethnic group (choose all that apply)"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 70,
+      "question": "Please indicate if you are a veteran or active member of the United States Armed Forces. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+      },
+      "source": "rule"
+    },
+    {
+      "id": 72,
+      "question": "Please indicate if you are a veteran or active member of the United States Armed Forces.",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces."
+      },
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 3,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 4,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 8,
+      "key": "country",
+      "label": "Country",
+      "required": true,
+      "kind": "text",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 9,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "city",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 11,
+      "key": "city",
+      "label": "Location (City)",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco",
+      "onPage": null,
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 14,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true
+    },
+    {
+      "id": 21,
+      "label": "School *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 23,
+      "label": "School",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 24,
+      "label": "Degree *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 26,
+      "label": "Degree",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 27,
+      "label": "Discipline *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 29,
+      "label": "Discipline",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 30,
+      "label": "Start date month *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 32,
+      "label": "Start date month",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 33,
+      "label": "Start date year *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 34,
+      "label": "End date month *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 36,
+      "label": "End date month",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 37,
+      "label": "End date year *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 39,
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 40,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 41,
+      "key": "source",
+      "label": "How did you hear about this opportunity?",
+      "required": false,
+      "kind": "custom dropdown",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 43,
+      "label": "Do you require work authorization? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 45,
+      "label": "Do you require work authorization?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 46,
+      "key": "sponsor",
+      "label": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 48,
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 49,
+      "label": "Would you require an export license under the circumstances described below? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 51,
+      "label": "Would you require an export license under the circumstances described below?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 52,
+      "label": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 54,
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 56,
+      "label": "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 58,
+      "label": "Please review and acknowledge our Candidate Privacy Policy linked below:",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 60,
+      "label": "Please provide your full legal name as it appears on your government ID *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 61,
+      "label": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 63,
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 64,
+      "label": "Please indicate your gender *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 66,
+      "label": "Please indicate your gender",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 67,
+      "label": "Please indicate your race / ethnic group (choose all that apply) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 69,
+      "label": "Please indicate your race / ethnic group (choose all that apply)",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 70,
+      "label": "Please indicate if you are a veteran or active member of the United States Armed Forces. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 72,
+      "label": "Please indicate if you are a veteran or active member of the United States Armed Forces.",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    }
+  ],
+  "result": {
+    "targets": 43,
+    "asked": 13,
+    "proven": 7,
+    "needs": 30,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "28c181e3173a92cb186da016",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "city",
+          "city",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "7b3075d403895ab0e5f92b8a",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          null,
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "School"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "Degree"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "source",
+          null,
+          null,
+          "sponsor",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "needs-answer": "Please indicate your gender *"
+          },
+          {
+            "needs-answer": "Please indicate your gender"
+          },
+          {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply)"
+          },
+          {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          },
+          {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces."
+          }
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-RegularItalic.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

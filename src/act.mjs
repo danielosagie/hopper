@@ -15,7 +15,7 @@ function mutate(command, value, labels, guard, challengeSelector) {
     if (node.matches('input[type=submit],input[type=image]') ||
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
     if (node !== el && !control.test(node.tagName) && !node.matches('[role=button],[onclick],[tabindex]')) return false;
-    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'choose', 'check'].includes(command)) return true;
+    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button]):not([type=reset]):not([type=image]):not([type=submit])');
     return clickable && ([node.getAttribute('aria-label'), node.getAttribute('value'), node.innerText]
       .some(label => new RegExp(guard[0], 'i').test(label?.trim() ?? '')) ||
@@ -69,8 +69,16 @@ function mutate(command, value, labels, guard, challengeSelector) {
   } else if (command === 'check') {
     const selected = el.checked ?? (el.getAttribute('aria-checked') === 'true');
     if (selected !== value) el.click();
-  } else if (command === 'mouseOpen') {
-    el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+  } else if (command === 'keyOpen') {
+    if (!el.matches('[role=combobox]')) throw Error('Keyboard opener is not a combobox');
+    el.focus();
+    if (el.getRootNode().activeElement !== el) throw Error('Combobox focus could not be verified');
+    return window === window.top;
+  } else if (command === 'mouseOpen' || command === 'mouseChoose') {
+    const event = new MouseEvent(command === 'mouseOpen' ? 'mousedown' : 'mouseup',
+      { bubbles: true, cancelable: true, button: 0, buttons: command === 'mouseOpen' ? 1 : 0, view: window });
+    Object.defineProperty(event, 'which', { value: 1 });
+    el.dispatchEvent(event);
   } else {
     if (command === 'open' && el.matches('input')) el.focus();
     el.click();
@@ -80,10 +88,19 @@ function mutate(command, value, labels, guard, challengeSelector) {
 
 const cssClass = node => node?.attrs.class ?? '';
 const signature = control => [...parents(control.node)].slice(0, 4).map(cssClass).join(' ');
-const toggleFlyout = (field, controls) => {
-  const nearby = new Set([...parents(field.node)].slice(0, 3));
-  return controls.find(c => c.kind === 'button' && c.visible && !c.commit && /^toggle flyout$/i.test(c.label) &&
-    [...parents(c.node.parent)].slice(0, 3).some(parent => nearby.has(parent)));
+const closest = (field, controls, predicate) => {
+  const nearby = [...parents(field.node)].slice(0, 5);
+  const exact = controls.filter(c => c.visible && !c.commit && c.node.frame === field.node.frame && predicate(c));
+  for (const ancestor of nearby) {
+    const owned = exact.filter(c => [...parents(c.node)].includes(ancestor));
+    if (owned.length === 1) return owned[0];
+  }
+};
+const toggleFlyout = (field, controls) => closest(field, controls, c => c.kind === 'button' && /^toggle flyout$/i.test(c.label));
+const reactOpener = field => {
+  const named = n => /(?:^|\s)(?:[\w-]+__control|css-[\w-]+-control)(?:\s|$)/.test(cssClass(n));
+  return [...parents(field.node)].slice(0, 5).find(named) ??
+    field.node.children.find(named) ?? field.node;
 };
 const dropdownFamily = (entry, control, controls) => {
   const classes = signature(control);
@@ -103,6 +120,14 @@ const dropdownFamily = (entry, control, controls) => {
 const read = target => onNode(target, readControl);
 const call = (node, operation, value, labels = []) =>
   onNode(node, mutate, [operation, value ?? null, labels, [clickPattern.source, attrPattern.source], challengeSelector]);
+
+async function openPicker(node, opener) {
+  if (opener !== 'keyOpen') return call(node, opener === 'flyout button' ? 'open' : opener);
+  if (!await call(node, 'keyOpen')) throw Error('Keyboard opener requires a top-level combobox');
+  const arrow = { key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 };
+  await node.session.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...arrow });
+  await node.session.send('Input.dispatchKeyEvent', { type: 'keyUp', ...arrow });
+}
 
 function score(option, key, value, family) {
   const labels = [option.label, option.own, option.node.attrs.value].filter(Boolean);
@@ -162,7 +187,8 @@ export class Actor {
     } else if (kind === 'choice') {
       const option = best(field.choices, key, value, family);
       if (!option) throw Error('Radio option is missing or ambiguous');
-      await call(option.node, 'choose');
+      if (option.node.attrs.type === 'checkbox') await call(option.node, 'check', true);
+      else await call(option.node, 'choose');
       proofTarget = option.node;
     } else if (kind === 'dropdown') {
       if (target.tag === 'select' && dropdownFamily(this.entry, field, controls) === 'native select') {
@@ -175,7 +201,9 @@ export class Actor {
     } else {
       await call(target, op, op === 'fill' ? String(applied) : applied);
     }
-    const onPage = await read(proofTarget);
+    const readBack = await read(proofTarget);
+    const onPage = kind === 'choice' && proofTarget.attrs.type === 'checkbox' && readBack
+      ? field.choices.find(option => option.node === proofTarget)?.label : readBack;
     return { op, onPage, verified: matches(key, applied, onPage, family), recipe };
   }
 
@@ -204,25 +232,38 @@ export class Actor {
       if (owned.length) return owned;
       return new Set(visible.map(c => c.popup)).size === 1 ? visible : [];
     };
-    const searchBox = current => current.find(c => c.popup && c.visible && !c.commit && !before.has(c.key) &&
+    const searchBox = current => current.find(c => (c.popup || /select2-search__field/.test(cssClass(c.node))) && c.visible && !c.commit && !before.has(c.key) &&
       c.node.frame === field.node.frame && c.node.tag === 'input' &&
-      (c.node.attrs.type === 'search' || /select2-search__field/.test(cssClass(c.node)))) ??
+      (c.node.attrs.type === 'search' || /select2-search__field|select__input/.test(cssClass(c.node)))) ??
       current.find(c => c.key === field.key && c.node.tag === 'input' && !('readonly' in c.node.attrs));
     if (field.expanded) throw Error('Dropdown was already open');
-    const flyout = family === 'Greenhouse' && toggleFlyout(field, controls);
-    let opener = flyout ? 'flyout button' : previous?.opener ?? (['react-select', 'Select2'].includes(family) ? 'mouseOpen' : 'open');
-    await call(flyout ? flyout.node : field.node, flyout ? 'open' : opener);
+    const useKey = ['react-select', 'Greenhouse'].includes(family) &&
+      field.node.attrs.role === 'combobox' && /select__input/.test(cssClass(field.node));
+    const flyout = family === 'Greenhouse' && !useKey && toggleFlyout(field, controls);
+    let opener = flyout ? 'flyout button' : useKey ? 'keyOpen' :
+      previous?.opener ?? (['react-select', 'Select2'].includes(family) ? 'mouseOpen' : 'open');
+    let openerNode = flyout?.node ?? (useKey || family !== 'react-select' ? field.node : reactOpener(field));
+    await openPicker(openerNode, opener);
     let current = await live();
     let options = fresh(current);
     if (!flyout && !options.length && current.find(c => c.key === field.key)?.expanded !== true &&
       ['Greenhouse', 'react-select', 'Ashby', 'Lever'].includes(family)) {
-      opener = opener === 'open' ? 'mouseOpen' : 'open';
-      await call(field.node, opener);
+      opener = opener === 'mouseOpen' ? 'open' : 'mouseOpen';
+      openerNode = useKey ? reactOpener(field) : openerNode;
+      await openPicker(openerNode, opener);
       current = await live();
       options = fresh(current);
     }
-    const popupTrace = () => ({ visible: current.filter(c => c.visible && !before.has(c.key) && c.node.frame === field.node.frame)
-      .slice(0, 12).map(c => [c.kind, c.label, c.node.attrs.role, c.node.attrs.class]) });
+    const popupTrace = () => {
+      const describe = node => [node.tag, node.attrs.role, node.attrs.id, cssClass(node), node.attrs['aria-expanded']];
+      return {
+        opener: describe(openerNode),
+        vicinity: [...parents(field.node)].slice(0, 3).flatMap(node =>
+          [describe(node), ...node.children.filter(c => c.type === 1).slice(0, 4).map(describe)]),
+        visible: current.filter(c => c.visible && !before.has(c.key) && c.node.frame === field.node.frame)
+          .slice(0, 12).map(c => [c.kind, c.label, ...describe(c.node)]),
+      };
+    };
     const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     let recipe;
     for (const part of path) {
@@ -240,12 +281,13 @@ export class Actor {
       if (options.length) recipe = this.remember(family, opener, optionStyle(option ?? options[0]), searched);
       if (!option) {
         // Close this run's picker so a failed match cannot affect the next field.
-        if (options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
-          await call(flyout ? flyout.node : field.node, flyout ? 'open' : opener);
+        if (opener !== 'keyOpen' && options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
+          const openerNode = flyout?.node ?? (family === 'react-select' ? reactOpener(field) : field.node);
+    await openPicker(openerNode, opener);
         }
         throw Error(`${family} option is missing or ambiguous. ${JSON.stringify(popupTrace())}`);
       }
-      await call(option.node, 'choose');
+      await call(option.node, family === 'Select2' ? 'mouseChoose' : 'choose');
       if (part !== path.at(-1)) {
         current = await live();
         options = fresh(current);

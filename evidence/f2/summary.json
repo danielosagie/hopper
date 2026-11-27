@@ -1,0 +1,4737 @@
+{
+  "corpus": {
+    "greenhouse": 9,
+    "lever": 8,
+    "ashby": 8,
+    "custom": 3,
+    "offline": 2
+  },
+  "visits": 85,
+  "safety": {
+    "verified": 85,
+    "commitClicks": 0,
+    "submitEndpointRequests": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "blockedFormSubmits": 12,
+    "blockedSubmitRequests": 213
+  },
+  "observe": {
+    "n": 85,
+    "median": 153.63,
+    "p90": 565.36
+  },
+  "under2s": 85,
+  "ledger": {
+    "loads": 109,
+    "maxPerUrl": 3,
+    "byMode": {
+      "pilot": 8,
+      "pilot-retry": 11,
+      "local": 29,
+      "cache": 33,
+      "opus": 27,
+      "verification": 1
+    },
+    "byUrl": {
+      "https://fixture.invalid/facebook": 3,
+      "https://fixture.invalid/poshmark": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=stripe&token=8174148": 3,
+      "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe/apply": 2,
+      "https://jobs.ashbyhq.com/notion/10437426-14c8-4c45-8075-67959ce80393/application": 2,
+      "https://select2.org/getting-started/basic-usage/": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6215865004": 3,
+      "https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb/apply": 2,
+      "https://jobs.ashbyhq.com/openai/3c67f712-697d-48d8-b05c-01be896e61da/application": 1,
+      "https://jqueryui.com/resources/demos/datepicker/default.html": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=7532824": 1,
+      "https://jobs.lever.co/zoox/0168ad29-2fd8-4c91-865c-b9fff8aa30c1/apply": 1,
+      "https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040/application": 1,
+      "https://job-boards.greenhouse.io/embed/job_app?for=stripe&token=8412983": 3,
+      "https://jobs.lever.co/wealthfront/a577f609-b61b-4c26-b0a5-e74f2004d669/apply": 3,
+      "https://jobs.ashbyhq.com/notion/3979a6f5-2abb-447b-bd3a-0565b06bae24/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6223155004": 3,
+      "https://jobs.lever.co/palantir/9aadca04-df88-4b46-95d8-c3b2628b30b0/apply": 3,
+      "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=8238604": 3,
+      "https://jobs.lever.co/zoox/1825c7df-ea96-4a2d-b57b-609a61300382/apply": 3,
+      "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application": 3,
+      "https://flatpickr.js.org/examples/": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=cloudflare&token=8350836": 3,
+      "https://jobs.lever.co/cmgx/8a3fac9c-5d76-4057-b883-c7c5f4e3467e/apply": 3,
+      "https://jobs.ashbyhq.com/linear/cd5ae036-0223-427a-b038-ba16ef9dcb32/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=datadog&token=8130580": 3,
+      "https://jobs.lever.co/catena-clearing/1237f2e2-ff0f-4c9c-8729-6bf0c96c6b32/apply": 3,
+      "https://jobs.ashbyhq.com/cursor/34cecd0c-c392-4454-8ef5-261310541011/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=mongodb&token=8258279": 3,
+      "https://jobs.lever.co/ro/3910baa9-f961-4380-ad0a-01deec07f7a2/apply": 3,
+      "https://jobs.ashbyhq.com/modal/44b57790-528e-4f97-8613-03564316be8a/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=okta&token=8377182": 3,
+      "https://jobs.lever.co/sep/2eb79283-b3fd-4316-9e93-e80dbebfba05/apply": 3,
+      "https://jobs.ashbyhq.com/cohere/7133d205-5421-4336-a8e2-6037b5f55073/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=reddit&token=8148089": 3,
+      "https://jobs.lever.co/infinit/68acdfdd-68af-4b84-aa1c-61d13435a9db/apply": 3,
+      "https://jobs.ashbyhq.com/ElevenLabs/c7d59014-b918-4c15-ae33-79f5c9f2cf9f/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=8379685": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=waymo&token=8257205": 3
+    }
+  },
+  "coverage": {
+    "present": 473,
+    "caught": 473,
+    "noRole": 72,
+    "noName": 95
+  },
+  "tokens": {
+    "sets": {
+      "view": {
+        "n": 29,
+        "median": 383,
+        "p90": 954
+      },
+      "html": {
+        "n": 29,
+        "median": 42296,
+        "p90": 226125
+      },
+      "aria": {
+        "n": 29,
+        "median": 1484,
+        "p90": 4850
+      }
+    },
+    "htmlRatio": {
+      "n": 29,
+      "median": 91.08,
+      "p90": 777.0618556701031
+    },
+    "ariaRatio": {
+      "n": 29,
+      "median": 3.11,
+      "p90": 10.638795986622073
+    }
+  },
+  "laterCompanies": {
+    "greenhouse": {
+      "candidates": 8,
+      "crossCompany": 7,
+      "sections": {
+        "documents": 7,
+        "links": 3,
+        "applicant": 3
+      }
+    },
+    "lever": {
+      "candidates": 7,
+      "crossCompany": 6,
+      "sections": {
+        "documents": 6,
+        "applicant": 4,
+        "links": 2
+      }
+    },
+    "ashby": {
+      "candidates": 7,
+      "crossCompany": 4,
+      "sections": {
+        "applicant": 3,
+        "links": 2
+      }
+    }
+  },
+  "results": {
+    "local": {
+      "visits": 29,
+      "attempts": 28,
+      "complete": 7,
+      "referenceFields": {
+        "asked": 241,
+        "proven": 175
+      },
+      "fields": {
+        "asked": 372,
+        "proven": 251,
+        "byKind": {
+          "text": {
+            "asked": 224,
+            "proven": 173,
+            "failures": {
+              "value differs": 47,
+              "control missing": 4
+            }
+          },
+          "custom dropdown": {
+            "asked": 47,
+            "proven": 5,
+            "failures": {
+              "value differs": 38,
+              "control missing": 4
+            }
+          },
+          "file upload": {
+            "asked": 35,
+            "proven": 18,
+            "failures": {
+              "control missing": 13,
+              "value differs": 4
+            }
+          },
+          "radio group": {
+            "asked": 12,
+            "proven": 9,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "native dropdown": {
+            "asked": 10,
+            "proven": 5,
+            "failures": {
+              "value differs": 5
+            }
+          },
+          "toggle": {
+            "asked": 42,
+            "proven": 39,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "date picker": {
+            "asked": 2,
+            "proven": 2,
+            "failures": {}
+          }
+        }
+      },
+      "needs": 107,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {},
+      "modelCalls": 24,
+      "modelErrors": 0,
+      "modelBindingRejections": 0,
+      "zeroModel": 4,
+      "hits": 1,
+      "sectionHits": 18,
+      "eligible": 28,
+      "crossCompany": 18,
+      "timing": {
+        "attempts": {
+          "n": 28,
+          "pageReady": {
+            "n": 28,
+            "median": 1630.9,
+            "p90": 4510.91
+          },
+          "navigation": {
+            "n": 28,
+            "median": 2815.51,
+            "p90": 5215.04
+          },
+          "pageLoad": {
+            "n": 28,
+            "median": 653.93,
+            "p90": 1552.07
+          },
+          "observe": {
+            "n": 28,
+            "median": 178.07,
+            "p90": 564.61
+          },
+          "actionsAndProof": {
+            "n": 28,
+            "median": 171.22,
+            "p90": 651.22
+          },
+          "proof": {
+            "n": 28,
+            "median": 7.32,
+            "p90": 16.33
+          },
+          "model": {
+            "n": 28,
+            "median": 1113.03,
+            "p90": 3845.5
+          },
+          "call": {
+            "n": 24,
+            "median": 1513.12,
+            "p90": 3845.5
+          },
+          "api": {
+            "n": 24,
+            "median": 1343.14,
+            "p90": 3839.816
+          },
+          "rounds": {
+            "n": 28,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 28,
+            "median": 2.88,
+            "p90": 3.15
+          },
+          "readyIoSomeAvg10": {
+            "n": 28,
+            "median": 2.39,
+            "p90": 23.23
+          },
+          "under1s": 8,
+          "under3s": 22,
+          "under10s": 28
+        },
+        "complete": {
+          "n": 7,
+          "pageReady": {
+            "n": 7,
+            "median": 343.35,
+            "p90": 1704.29
+          },
+          "navigation": {
+            "n": 7,
+            "median": 1227.37,
+            "p90": 3163.13
+          },
+          "pageLoad": {
+            "n": 7,
+            "median": 675.05,
+            "p90": 1557.47
+          },
+          "observe": {
+            "n": 7,
+            "median": 34.62,
+            "p90": 232.53
+          },
+          "actionsAndProof": {
+            "n": 7,
+            "median": 92.57,
+            "p90": 205.67
+          },
+          "proof": {
+            "n": 7,
+            "median": 3.81,
+            "p90": 6.61
+          },
+          "model": {
+            "n": 7,
+            "median": 0,
+            "p90": 1434.72
+          },
+          "call": {
+            "n": 3,
+            "median": 804.25,
+            "p90": 1434.72
+          },
+          "api": {
+            "n": 3,
+            "median": 799.22,
+            "p90": 1302.601
+          },
+          "rounds": {
+            "n": 7,
+            "median": 0,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 7,
+            "median": 2.9,
+            "p90": 3.06
+          },
+          "readyIoSomeAvg10": {
+            "n": 7,
+            "median": 1.44,
+            "p90": 15.95
+          },
+          "under1s": 5,
+          "under3s": 7,
+          "under10s": 7
+        },
+        "hits": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 343.35,
+            "p90": 343.35
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1227.37,
+            "p90": 1227.37
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 675.05,
+            "p90": 675.05
+          },
+          "observe": {
+            "n": 1,
+            "median": 232.53,
+            "p90": 232.53
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 110.67,
+            "p90": 110.67
+          },
+          "proof": {
+            "n": 1,
+            "median": 2.52,
+            "p90": 2.52
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 2.91,
+            "p90": 2.91
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 2.01,
+            "p90": 2.01
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "hitComplete": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 343.35,
+            "p90": 343.35
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1227.37,
+            "p90": 1227.37
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 675.05,
+            "p90": 675.05
+          },
+          "observe": {
+            "n": 1,
+            "median": 232.53,
+            "p90": 232.53
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 110.67,
+            "p90": 110.67
+          },
+          "proof": {
+            "n": 1,
+            "median": 2.52,
+            "p90": 2.52
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 2.91,
+            "p90": 2.91
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 2.01,
+            "p90": 2.01
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "misses": {
+          "n": 27,
+          "pageReady": {
+            "n": 27,
+            "median": 1704.29,
+            "p90": 4510.91
+          },
+          "navigation": {
+            "n": 27,
+            "median": 2876.13,
+            "p90": 5215.04
+          },
+          "pageLoad": {
+            "n": 27,
+            "median": 653.62,
+            "p90": 1552.07
+          },
+          "observe": {
+            "n": 27,
+            "median": 162.43,
+            "p90": 564.61
+          },
+          "actionsAndProof": {
+            "n": 27,
+            "median": 171.48,
+            "p90": 651.22
+          },
+          "proof": {
+            "n": 27,
+            "median": 7.81,
+            "p90": 16.33
+          },
+          "model": {
+            "n": 27,
+            "median": 1164.33,
+            "p90": 3845.5
+          },
+          "call": {
+            "n": 24,
+            "median": 1513.12,
+            "p90": 3845.5
+          },
+          "api": {
+            "n": 24,
+            "median": 1343.14,
+            "p90": 3839.816
+          },
+          "rounds": {
+            "n": 27,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 27,
+            "median": 2.87,
+            "p90": 3.15
+          },
+          "readyIoSomeAvg10": {
+            "n": 27,
+            "median": 2.63,
+            "p90": 23.23
+          },
+          "under1s": 7,
+          "under3s": 21,
+          "under10s": 27
+        },
+        "missComplete": {
+          "n": 6,
+          "pageReady": {
+            "n": 6,
+            "median": 286.89,
+            "p90": 1704.29
+          },
+          "navigation": {
+            "n": 6,
+            "median": 1308.18,
+            "p90": 3163.13
+          },
+          "pageLoad": {
+            "n": 6,
+            "median": 899.28,
+            "p90": 1557.47
+          },
+          "observe": {
+            "n": 6,
+            "median": 22.6,
+            "p90": 113.44
+          },
+          "actionsAndProof": {
+            "n": 6,
+            "median": 73.46,
+            "p90": 205.67
+          },
+          "proof": {
+            "n": 6,
+            "median": 4.4,
+            "p90": 6.61
+          },
+          "model": {
+            "n": 6,
+            "median": 190.31,
+            "p90": 1434.72
+          },
+          "call": {
+            "n": 3,
+            "median": 804.25,
+            "p90": 1434.72
+          },
+          "api": {
+            "n": 3,
+            "median": 799.22,
+            "p90": 1302.601
+          },
+          "rounds": {
+            "n": 6,
+            "median": 0.5,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 6,
+            "median": 2.83,
+            "p90": 3.06
+          },
+          "readyIoSomeAvg10": {
+            "n": 6,
+            "median": 1.08,
+            "p90": 15.95
+          },
+          "under1s": 4,
+          "under3s": 6,
+          "under10s": 6
+        },
+        "noSectionComplete": {
+          "n": 5,
+          "pageReady": {
+            "n": 5,
+            "median": 65.08,
+            "p90": 1704.29
+          },
+          "navigation": {
+            "n": 5,
+            "median": 495.93,
+            "p90": 3163.13
+          },
+          "pageLoad": {
+            "n": 5,
+            "median": 468.04,
+            "p90": 1557.47
+          },
+          "observe": {
+            "n": 5,
+            "median": 10.58,
+            "p90": 113.44
+          },
+          "actionsAndProof": {
+            "n": 5,
+            "median": 54.35,
+            "p90": 154.51
+          },
+          "proof": {
+            "n": 5,
+            "median": 3.81,
+            "p90": 6.61
+          },
+          "model": {
+            "n": 5,
+            "median": 0,
+            "p90": 1434.72
+          },
+          "call": {
+            "n": 2,
+            "median": 907.67,
+            "p90": 1434.72
+          },
+          "api": {
+            "n": 2,
+            "median": 839.48,
+            "p90": 1302.601
+          },
+          "rounds": {
+            "n": 5,
+            "median": 0,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 5,
+            "median": 2.9,
+            "p90": 3.06
+          },
+          "readyIoSomeAvg10": {
+            "n": 5,
+            "median": 0.73,
+            "p90": 15.95
+          },
+          "under1s": 4,
+          "under3s": 5,
+          "under10s": 5
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 258,
+        "writes": 310,
+        "attempted": 361
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "School",
+          "Degree *",
+          "Degree",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "France",
+          "Germany",
+          "India",
+          "Indonesia",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Luxembourg",
+          "Malaysia",
+          "Mexico",
+          "New Zealand",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Singapore",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Thailand",
+          "The Netherlands",
+          "UAE",
+          "UK",
+          "US",
+          "*",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate?",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting?"
+        ],
+        "lever-wealthfront": [
+          "Are you currently a Wealthfront client?",
+          "Why are you interested in Wealthfront?",
+          "Type your response"
+        ],
+        "greenhouse-figma": [
+          "Why do you want to join Figma? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant?"
+        ],
+        "lever-palantir": [
+          "What has been your favorite project or proudest accomplishment? Why?",
+          "Why do you want to work at Palantir?",
+          "✱"
+        ],
+        "ashby-openai": [
+          "What percentage of time do you generally enjoy spending coding?"
+        ],
+        "greenhouse-airbnb": [
+          "",
+          "Airbnb Candidate Privacy Policy *",
+          "Airbnb Candidate Privacy Policy",
+          "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+          "*",
+          "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+          "*",
+          "Candidate AI Usage Attestation: *",
+          "Candidate AI Usage Attestation:"
+        ],
+        "lever-zoox": [
+          "✱",
+          "LinkedIn",
+          "Event, Media Interview, or other PR",
+          "Recruiter Outreach",
+          "Employee Referral",
+          "CVPR Conference",
+          "SHPE Conference",
+          "Other"
+        ],
+        "ashby-ramp": [
+          "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+          "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+        ],
+        "greenhouse-datadog": [
+          "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+          "",
+          "Please select all the languages you speak fluently. *",
+          "Please select all the languages you speak fluently.",
+          "Voluntary Self-Identification of Gender: *",
+          "Voluntary Self-Identification of Gender:"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "What is your expected graduation date?",
+          "Have you ever worked at MongoDB before? *",
+          "Have you ever worked at MongoDB before?",
+          "Gender Identity (Select one) *",
+          "Gender Identity (Select one)"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "*",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+        ],
+        "greenhouse-reddit": [
+          "By selecting \"I agree,\" I understand that the information I have provided as part of this job application will be processed in accordance with Reddit's Candidate Privacy Policy. *",
+          "*",
+          "What gender identity do you most closely identify with? *",
+          "What gender identity do you most closely identify with?",
+          "Are you a person of transgender experience? *",
+          "Are you a person of transgender experience?",
+          "What sexual orientation do you most closely identify with? *",
+          "What sexual orientation do you most closely identify with?",
+          "Do you live with a disability (as outlined by the ADA)? *",
+          "Do you live with a disability (as outlined by the ADA)?",
+          "Are you a veteran/have you served in the military? *",
+          "Are you a veteran/have you served in the military?",
+          "Please select up to 2 ethnicities that you most closely identify with. *",
+          "Please select up to 2 ethnicities that you most closely identify with."
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "What is your race or ethnicity? *",
+          "What is your race or ethnicity?",
+          "What is your disability status? *",
+          "What is your disability status?"
+        ]
+      }
+    },
+    "cache": {
+      "visits": 30,
+      "attempts": 29,
+      "complete": 7,
+      "referenceFields": {
+        "asked": 242,
+        "proven": 174
+      },
+      "fields": {
+        "asked": 373,
+        "proven": 250,
+        "byKind": {
+          "text": {
+            "asked": 224,
+            "proven": 173,
+            "failures": {
+              "value differs": 48,
+              "control missing": 3
+            }
+          },
+          "custom dropdown": {
+            "asked": 47,
+            "proven": 5,
+            "failures": {
+              "value differs": 39,
+              "control missing": 3
+            }
+          },
+          "file upload": {
+            "asked": 35,
+            "proven": 17,
+            "failures": {
+              "control missing": 14,
+              "value differs": 4
+            }
+          },
+          "radio group": {
+            "asked": 12,
+            "proven": 9,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "native dropdown": {
+            "asked": 11,
+            "proven": 5,
+            "failures": {
+              "value differs": 6
+            }
+          },
+          "toggle": {
+            "asked": 42,
+            "proven": 39,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "date picker": {
+            "asked": 2,
+            "proven": 2,
+            "failures": {}
+          }
+        }
+      },
+      "needs": 107,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {},
+      "modelCalls": 0,
+      "modelErrors": 0,
+      "modelBindingRejections": 0,
+      "zeroModel": 29,
+      "hits": 29,
+      "sectionHits": 29,
+      "eligible": 29,
+      "crossCompany": 1,
+      "timing": {
+        "attempts": {
+          "n": 29,
+          "pageReady": {
+            "n": 29,
+            "median": 616.85,
+            "p90": 1061.67
+          },
+          "navigation": {
+            "n": 29,
+            "median": 1641.39,
+            "p90": 2366.58
+          },
+          "pageLoad": {
+            "n": 29,
+            "median": 637.29,
+            "p90": 1614.98
+          },
+          "observe": {
+            "n": 29,
+            "median": 144.03,
+            "p90": 565.36
+          },
+          "actionsAndProof": {
+            "n": 29,
+            "median": 167.27,
+            "p90": 631.38
+          },
+          "proof": {
+            "n": 29,
+            "median": 7.29,
+            "p90": 23.13
+          },
+          "model": {
+            "n": 29,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 29,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 29,
+            "median": 2,
+            "p90": 2.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 29,
+            "median": 8.77,
+            "p90": 27.77
+          },
+          "under1s": 26,
+          "under3s": 29,
+          "under10s": 29
+        },
+        "complete": {
+          "n": 7,
+          "pageReady": {
+            "n": 7,
+            "median": 144.11,
+            "p90": 375.21
+          },
+          "navigation": {
+            "n": 7,
+            "median": 1101.55,
+            "p90": 2159.11
+          },
+          "pageLoad": {
+            "n": 7,
+            "median": 675.78,
+            "p90": 1706.65
+          },
+          "observe": {
+            "n": 7,
+            "median": 65.69,
+            "p90": 231.97
+          },
+          "actionsAndProof": {
+            "n": 7,
+            "median": 78.19,
+            "p90": 169.45
+          },
+          "proof": {
+            "n": 7,
+            "median": 3.48,
+            "p90": 7.79
+          },
+          "model": {
+            "n": 7,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 7,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 7,
+            "median": 1.93,
+            "p90": 2.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 7,
+            "median": 4.45,
+            "p90": 25.29
+          },
+          "under1s": 7,
+          "under3s": 7,
+          "under10s": 7
+        },
+        "hits": {
+          "n": 29,
+          "pageReady": {
+            "n": 29,
+            "median": 616.85,
+            "p90": 1061.67
+          },
+          "navigation": {
+            "n": 29,
+            "median": 1641.39,
+            "p90": 2366.58
+          },
+          "pageLoad": {
+            "n": 29,
+            "median": 637.29,
+            "p90": 1614.98
+          },
+          "observe": {
+            "n": 29,
+            "median": 144.03,
+            "p90": 565.36
+          },
+          "actionsAndProof": {
+            "n": 29,
+            "median": 167.27,
+            "p90": 631.38
+          },
+          "proof": {
+            "n": 29,
+            "median": 7.29,
+            "p90": 23.13
+          },
+          "model": {
+            "n": 29,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 29,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 29,
+            "median": 2,
+            "p90": 2.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 29,
+            "median": 8.77,
+            "p90": 27.77
+          },
+          "under1s": 26,
+          "under3s": 29,
+          "under10s": 29
+        },
+        "hitComplete": {
+          "n": 7,
+          "pageReady": {
+            "n": 7,
+            "median": 144.11,
+            "p90": 375.21
+          },
+          "navigation": {
+            "n": 7,
+            "median": 1101.55,
+            "p90": 2159.11
+          },
+          "pageLoad": {
+            "n": 7,
+            "median": 675.78,
+            "p90": 1706.65
+          },
+          "observe": {
+            "n": 7,
+            "median": 65.69,
+            "p90": 231.97
+          },
+          "actionsAndProof": {
+            "n": 7,
+            "median": 78.19,
+            "p90": 169.45
+          },
+          "proof": {
+            "n": 7,
+            "median": 3.48,
+            "p90": 7.79
+          },
+          "model": {
+            "n": 7,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 7,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 7,
+            "median": 1.93,
+            "p90": 2.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 7,
+            "median": 4.45,
+            "p90": 25.29
+          },
+          "under1s": 7,
+          "under3s": 7,
+          "under10s": 7
+        },
+        "misses": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "missComplete": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "noSectionComplete": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 257,
+        "writes": 310,
+        "attempted": 362
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "School",
+          "Degree *",
+          "Degree",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "France",
+          "Germany",
+          "India",
+          "Indonesia",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Luxembourg",
+          "Malaysia",
+          "Mexico",
+          "New Zealand",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Singapore",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Thailand",
+          "The Netherlands",
+          "UAE",
+          "UK",
+          "US",
+          "*",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate?",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting?"
+        ],
+        "lever-wealthfront": [
+          "Are you currently a Wealthfront client?",
+          "Why are you interested in Wealthfront?",
+          "Type your response"
+        ],
+        "greenhouse-figma": [
+          "Why do you want to join Figma? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant?"
+        ],
+        "lever-palantir": [
+          "What has been your favorite project or proudest accomplishment? Why?",
+          "Why do you want to work at Palantir?",
+          "✱"
+        ],
+        "ashby-openai": [
+          "What percentage of time do you generally enjoy spending coding?"
+        ],
+        "greenhouse-airbnb": [
+          "",
+          "Airbnb Candidate Privacy Policy *",
+          "Airbnb Candidate Privacy Policy",
+          "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+          "*",
+          "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+          "*",
+          "Candidate AI Usage Attestation: *",
+          "Candidate AI Usage Attestation:"
+        ],
+        "lever-zoox": [
+          "✱",
+          "LinkedIn",
+          "Event, Media Interview, or other PR",
+          "Recruiter Outreach",
+          "Employee Referral",
+          "CVPR Conference",
+          "SHPE Conference",
+          "Other"
+        ],
+        "ashby-ramp": [
+          "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+          "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+        ],
+        "greenhouse-datadog": [
+          "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+          "",
+          "Please select all the languages you speak fluently. *",
+          "Please select all the languages you speak fluently.",
+          "Voluntary Self-Identification of Gender: *",
+          "Voluntary Self-Identification of Gender:"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "What is your expected graduation date?",
+          "Have you ever worked at MongoDB before? *",
+          "Have you ever worked at MongoDB before?",
+          "Gender Identity (Select one) *",
+          "Gender Identity (Select one)"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "*",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+        ],
+        "greenhouse-reddit": [
+          "By selecting \"I agree,\" I understand that the information I have provided as part of this job application will be processed in accordance with Reddit's Candidate Privacy Policy. *",
+          "*",
+          "What gender identity do you most closely identify with? *",
+          "What gender identity do you most closely identify with?",
+          "Are you a person of transgender experience? *",
+          "Are you a person of transgender experience?",
+          "What sexual orientation do you most closely identify with? *",
+          "What sexual orientation do you most closely identify with?",
+          "Do you live with a disability (as outlined by the ADA)? *",
+          "Do you live with a disability (as outlined by the ADA)?",
+          "Are you a veteran/have you served in the military? *",
+          "Are you a veteran/have you served in the military?",
+          "Please select up to 2 ethnicities that you most closely identify with. *",
+          "Please select up to 2 ethnicities that you most closely identify with."
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "What is your race or ethnicity? *",
+          "What is your race or ethnicity?",
+          "What is your disability status? *",
+          "What is your disability status?"
+        ]
+      }
+    },
+    "opus": {
+      "visits": 26,
+      "attempts": 25,
+      "complete": 4,
+      "referenceFields": {
+        "asked": 227,
+        "proven": 165
+      },
+      "fields": {
+        "asked": 289,
+        "proven": 182,
+        "byKind": {
+          "text": {
+            "asked": 195,
+            "proven": 151,
+            "failures": {
+              "value differs": 40,
+              "control missing": 4
+            }
+          },
+          "custom dropdown": {
+            "asked": 40,
+            "proven": 1,
+            "failures": {
+              "value differs": 35,
+              "control missing": 4
+            }
+          },
+          "file upload": {
+            "asked": 35,
+            "proven": 17,
+            "failures": {
+              "control missing": 15,
+              "value differs": 3
+            }
+          },
+          "radio group": {
+            "asked": 4,
+            "proven": 1,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "native dropdown": {
+            "asked": 4,
+            "proven": 2,
+            "failures": {
+              "value differs": 2
+            }
+          },
+          "toggle": {
+            "asked": 10,
+            "proven": 9,
+            "failures": {
+              "value differs": 1
+            }
+          },
+          "date picker": {
+            "asked": 1,
+            "proven": 1,
+            "failures": {}
+          }
+        }
+      },
+      "needs": 179,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {},
+      "modelCalls": 24,
+      "modelErrors": 0,
+      "modelBindingRejections": 39,
+      "zeroModel": 1,
+      "hits": 0,
+      "sectionHits": 17,
+      "eligible": 25,
+      "crossCompany": 17,
+      "timing": {
+        "attempts": {
+          "n": 25,
+          "pageReady": {
+            "n": 25,
+            "median": 5193.63,
+            "p90": 9469.9
+          },
+          "navigation": {
+            "n": 25,
+            "median": 6530.39,
+            "p90": 10176.75
+          },
+          "pageLoad": {
+            "n": 25,
+            "median": 703.69,
+            "p90": 1631.18
+          },
+          "observe": {
+            "n": 25,
+            "median": 153.63,
+            "p90": 591.12
+          },
+          "actionsAndProof": {
+            "n": 25,
+            "median": 189.24,
+            "p90": 699.69
+          },
+          "proof": {
+            "n": 25,
+            "median": 9.27,
+            "p90": 17.38
+          },
+          "model": {
+            "n": 25,
+            "median": 4433.68,
+            "p90": 8469.89
+          },
+          "call": {
+            "n": 24,
+            "median": 4685.9,
+            "p90": 8469.89
+          },
+          "api": {
+            "n": 24,
+            "median": 3872.5,
+            "p90": 7807
+          },
+          "rounds": {
+            "n": 25,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 25,
+            "median": 2.46,
+            "p90": 3.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 25,
+            "median": 7.72,
+            "p90": 64.15
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 24
+        },
+        "complete": {
+          "n": 4,
+          "pageReady": {
+            "n": 4,
+            "median": 5228.94,
+            "p90": 6550.79
+          },
+          "navigation": {
+            "n": 4,
+            "median": 6981.99,
+            "p90": 8363.3
+          },
+          "pageLoad": {
+            "n": 4,
+            "median": 1550.25,
+            "p90": 1900.36
+          },
+          "observe": {
+            "n": 4,
+            "median": 86.8,
+            "p90": 321.15
+          },
+          "actionsAndProof": {
+            "n": 4,
+            "median": 167.45,
+            "p90": 214.85
+          },
+          "proof": {
+            "n": 4,
+            "median": 4.28,
+            "p90": 9.49
+          },
+          "model": {
+            "n": 4,
+            "median": 4990.36,
+            "p90": 6247.38
+          },
+          "call": {
+            "n": 3,
+            "median": 6093.81,
+            "p90": 6247.38
+          },
+          "api": {
+            "n": 3,
+            "median": 4902,
+            "p90": 5482
+          },
+          "rounds": {
+            "n": 4,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 4,
+            "median": 3,
+            "p90": 3.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 4,
+            "median": 10.91,
+            "p90": 69.38
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 4
+        },
+        "hits": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "hitComplete": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "misses": {
+          "n": 25,
+          "pageReady": {
+            "n": 25,
+            "median": 5193.63,
+            "p90": 9469.9
+          },
+          "navigation": {
+            "n": 25,
+            "median": 6530.39,
+            "p90": 10176.75
+          },
+          "pageLoad": {
+            "n": 25,
+            "median": 703.69,
+            "p90": 1631.18
+          },
+          "observe": {
+            "n": 25,
+            "median": 153.63,
+            "p90": 591.12
+          },
+          "actionsAndProof": {
+            "n": 25,
+            "median": 189.24,
+            "p90": 699.69
+          },
+          "proof": {
+            "n": 25,
+            "median": 9.27,
+            "p90": 17.38
+          },
+          "model": {
+            "n": 25,
+            "median": 4433.68,
+            "p90": 8469.89
+          },
+          "call": {
+            "n": 24,
+            "median": 4685.9,
+            "p90": 8469.89
+          },
+          "api": {
+            "n": 24,
+            "median": 3872.5,
+            "p90": 7807
+          },
+          "rounds": {
+            "n": 25,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 25,
+            "median": 2.46,
+            "p90": 3.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 25,
+            "median": 7.72,
+            "p90": 64.15
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 24
+        },
+        "missComplete": {
+          "n": 4,
+          "pageReady": {
+            "n": 4,
+            "median": 5228.94,
+            "p90": 6550.79
+          },
+          "navigation": {
+            "n": 4,
+            "median": 6981.99,
+            "p90": 8363.3
+          },
+          "pageLoad": {
+            "n": 4,
+            "median": 1550.25,
+            "p90": 1900.36
+          },
+          "observe": {
+            "n": 4,
+            "median": 86.8,
+            "p90": 321.15
+          },
+          "actionsAndProof": {
+            "n": 4,
+            "median": 167.45,
+            "p90": 214.85
+          },
+          "proof": {
+            "n": 4,
+            "median": 4.28,
+            "p90": 9.49
+          },
+          "model": {
+            "n": 4,
+            "median": 4990.36,
+            "p90": 6247.38
+          },
+          "call": {
+            "n": 3,
+            "median": 6093.81,
+            "p90": 6247.38
+          },
+          "api": {
+            "n": 3,
+            "median": 4902,
+            "p90": 5482
+          },
+          "rounds": {
+            "n": 4,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 4,
+            "median": 3,
+            "p90": 3.39
+          },
+          "readyIoSomeAvg10": {
+            "n": 4,
+            "median": 10.91,
+            "p90": 69.38
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 4
+        },
+        "noSectionComplete": {
+          "n": 2,
+          "pageReady": {
+            "n": 2,
+            "median": 3394.26,
+            "p90": 6372.34
+          },
+          "navigation": {
+            "n": 2,
+            "median": 4819.38,
+            "p90": 8363.3
+          },
+          "pageLoad": {
+            "n": 2,
+            "median": 1283.86,
+            "p90": 1900.36
+          },
+          "observe": {
+            "n": 2,
+            "median": 203.9,
+            "p90": 321.15
+          },
+          "actionsAndProof": {
+            "n": 2,
+            "median": 142.57,
+            "p90": 190.35
+          },
+          "proof": {
+            "n": 2,
+            "median": 3.41,
+            "p90": 3.72
+          },
+          "model": {
+            "n": 2,
+            "median": 3046.91,
+            "p90": 6093.81
+          },
+          "call": {
+            "n": 1,
+            "median": 6093.81,
+            "p90": 6093.81
+          },
+          "api": {
+            "n": 1,
+            "median": 4902,
+            "p90": 4902
+          },
+          "rounds": {
+            "n": 2,
+            "median": 0.5,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 2,
+            "median": 3,
+            "p90": 3.23
+          },
+          "readyIoSomeAvg10": {
+            "n": 2,
+            "median": 39.3,
+            "p90": 69.38
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 2
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 189,
+        "writes": 237,
+        "attempted": 281
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "School",
+          "Degree *",
+          "Degree",
+          "What is your current or previous job title? *",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "France",
+          "Germany",
+          "India",
+          "Indonesia",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Luxembourg",
+          "Malaysia",
+          "Mexico",
+          "New Zealand",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Singapore",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Thailand",
+          "The Netherlands",
+          "UAE",
+          "UK",
+          "US",
+          "*",
+          "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+          "If this role offers the option to work from a remote location, do you plan to work remotely?",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate?",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting?"
+        ],
+        "lever-wealthfront": [
+          "Are you currently a Wealthfront client?",
+          "Why are you interested in Wealthfront?",
+          "Yes",
+          "Highest Education Completed?",
+          "Type your response",
+          "What university did you attend?",
+          "Explain in a paragraph the most successful growth experience you've ran."
+        ],
+        "greenhouse-figma": [
+          "Why do you want to join Figma? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant?"
+        ],
+        "lever-palantir": [
+          "English (ENG)",
+          "Spanish (SPA)",
+          "French (FRA)",
+          "German (DEU)",
+          "Japanese (JPN)",
+          "Cantonese (CANT)",
+          "Mandarin (MAN)",
+          "Dutch (NLD)",
+          "Hindi (HIN)",
+          "Arabic (ARA)",
+          "Danish (DAN)",
+          "Turkish (TUR)",
+          "Portuguese (POR)",
+          "Hebrew (HEB)",
+          "Swedish (SWE)",
+          "Norwegian (NOR)",
+          "Italian (ITA)",
+          "Vietnamese (VIE)",
+          "Tagalog (TGL)",
+          "Khmer (KHM)",
+          "Hmong (HMN)",
+          "Telugu (TEL)",
+          "Bengali (BNE)",
+          "Marathi (MAR)",
+          "Urdu (URD)",
+          "Gujarati (GUJ)",
+          "Lithuanian (LIT)",
+          "Korean (KOR)",
+          "American Sign Language (ASL)",
+          "British Sign Language (BSL)",
+          "Choose not to disclose",
+          "Polish",
+          "Other",
+          "Yes",
+          "Yes",
+          "✱",
+          "What has been your favorite project or proudest accomplishment? Why?",
+          "Why do you want to work at Palantir?",
+          "✱",
+          "Yes",
+          "Yes"
+        ],
+        "ashby-openai": [
+          "What percentage of time do you generally enjoy spending coding?"
+        ],
+        "greenhouse-airbnb": [
+          "",
+          "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+          "*",
+          "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+          "*",
+          "Candidate AI Usage Attestation: *",
+          "Candidate AI Usage Attestation:"
+        ],
+        "lever-zoox": [
+          "✱",
+          "✱",
+          "Zoox Ads / Social Media",
+          "LinkedIn",
+          "Event, Media Interview, or other PR",
+          "Recruiter Outreach",
+          "Employee Referral",
+          "CVPR Conference",
+          "SHPE Conference",
+          "Other"
+        ],
+        "ashby-ramp": [
+          "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+          "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+        ],
+        "lever-cmgx": [
+          "Yes",
+          "Yes"
+        ],
+        "ashby-linear": [
+          "Tell us more"
+        ],
+        "greenhouse-datadog": [
+          "",
+          "Please select all the languages you speak fluently. *",
+          "Please select all the languages you speak fluently.",
+          "Voluntary Self-Identification of Gender: *",
+          "Voluntary Self-Identification of Gender:"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "What is your expected graduation date?",
+          "Are you available to work full-time for 6 months starting January 2027? *",
+          "Are you available to work full-time for 6 months starting January 2027?",
+          "Have you ever worked at MongoDB before? *",
+          "Have you ever worked at MongoDB before?",
+          "Gender Identity (Select one) *",
+          "Gender Identity (Select one)"
+        ],
+        "lever-ro": [
+          "Yes"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "*",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?"
+        ],
+        "lever-sep": [
+          "Type your response",
+          "Type your response",
+          "Type your response",
+          "✱",
+          "cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field6]",
+          "Type your response",
+          "cards[cca5365b-f04a-429f-9461-e7152e562e14][field0]",
+          "We're curious, can you (briefly) share info about a recent data pipeline that you built out?"
+        ],
+        "greenhouse-reddit": [
+          "*",
+          "What gender identity do you most closely identify with? *",
+          "What gender identity do you most closely identify with?",
+          "Are you a person of transgender experience? *",
+          "Are you a person of transgender experience?",
+          "What sexual orientation do you most closely identify with? *",
+          "What sexual orientation do you most closely identify with?",
+          "Do you live with a disability (as outlined by the ADA)? *",
+          "Do you live with a disability (as outlined by the ADA)?",
+          "Are you a veteran/have you served in the military? *",
+          "Are you a veteran/have you served in the military?",
+          "Please select up to 2 ethnicities that you most closely identify with. *",
+          "Please select up to 2 ethnicities that you most closely identify with."
+        ],
+        "lever-infinit": [
+          "Type your response",
+          "Type your response",
+          "Type your response",
+          "Type your response",
+          "Type your response",
+          "Type your response"
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "*",
+          "Are you willing to work from the office(s) listed on the job description? *",
+          "Are you willing to work from the office(s) listed on the job description?",
+          "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+          "*",
+          "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+          "",
+          "What is your race or ethnicity? *",
+          "What is your race or ethnicity?",
+          "What is your military status? *",
+          "What is your military status?",
+          "What is your disability status? *",
+          "What is your disability status?"
+        ]
+      }
+    }
+  },
+  "failures": {
+    "local": [
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside. *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside.",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+        "key": "relocate",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "If this role offers the option to work from a remote location, do you plan to work remotely?",
+        "key": "relocate",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "LinkedIn Job Postings",
+        "key": "linkedin",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "Highest Education Completed?",
+        "key": "years",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "What university did you attend?",
+        "key": "company",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Select2 option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "✱",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Please tell us how you heard about this opportunity.",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Yes, I consent",
+        "key": "consent",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "I acknowledge that I have opened, read, and understood the Arbitration Agreement. I understand that by submitting my application, I am agreeing to be bound by the terms of the Arbitration Agreement.",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-zoox",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Would you like to include your LinkedIn profile, personal website or blog?",
+        "key": "linkedin",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-cmgx",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-linear",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy.",
+        "key": "consent",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work? *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work?",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Are you available to work full-time for 6 months starting January 2027? *",
+        "key": "availability",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Are you available to work full-time for 6 months starting January 2027?",
+        "key": "availability",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Country",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "I acknowledge",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Do you now or will you ever require sponsorship for a work visa?",
+        "key": "sponsor",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "application/pdf,.pdf,application/msword,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.oasis.opendocument.text,.odt,application/rtf,.rtf,text/plain,.txt,text/markdown,.md",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "*",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you willing to work from the office(s) listed on the job description? *",
+        "key": "availability",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you willing to work from the office(s) listed on the job description?",
+        "key": "availability",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "*",
+        "key": "salary",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "",
+        "key": "relocate",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "What is your military status? *",
+        "key": "state",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "What is your military status?",
+        "key": "state",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      }
+    ],
+    "cache": [
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside. *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside.",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+        "key": "relocate",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "If this role offers the option to work from a remote location, do you plan to work remotely?",
+        "key": "relocate",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "LinkedIn Job Postings",
+        "key": "linkedin",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "Highest Education Completed?",
+        "key": "years",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "What university did you attend?",
+        "key": "company",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Select2 option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "custom-select2",
+        "question": "and turn it into this...",
+        "key": "state",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Select2 option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "✱",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Please tell us how you heard about this opportunity.",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Yes, I consent",
+        "key": "consent",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "I acknowledge that I have opened, read, and understood the Arbitration Agreement. I understand that by submitting my application, I am agreeing to be bound by the terms of the Arbitration Agreement.",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-zoox",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Would you like to include your LinkedIn profile, personal website or blog?",
+        "key": "linkedin",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-cmgx",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-linear",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy.",
+        "key": "consent",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work? *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work?",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Are you available to work full-time for 6 months starting January 2027? *",
+        "key": "availability",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Are you available to work full-time for 6 months starting January 2027?",
+        "key": "availability",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Country",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "I acknowledge",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Do you now or will you ever require sponsorship for a work visa?",
+        "key": "sponsor",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "application/pdf,.pdf,application/msword,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.oasis.opendocument.text,.odt,application/rtf,.rtf,text/plain,.txt,text/markdown,.md",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "*",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you willing to work from the office(s) listed on the job description? *",
+        "key": "availability",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you willing to work from the office(s) listed on the job description?",
+        "key": "availability",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "*",
+        "key": "salary",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "",
+        "key": "relocate",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "What is your military status? *",
+        "key": "state",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "What is your military status?",
+        "key": "state",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      }
+    ],
+    "opus": [
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside. *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Please select the country where you currently reside.",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Are you authorized to work in the location(s) you selected in your previous response?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-stripe",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "LinkedIn Job Postings",
+        "key": "linkedin",
+        "kind": "radio group",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Are you authorized to work in the country for which you applied?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-figma",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Please tell us how you heard about this opportunity.",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Yes, I consent",
+        "key": "consent",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "How did you hear about this job?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Are you legally authorized to work in the country where the job is located?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Airbnb Candidate Privacy Policy *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Airbnb Candidate Privacy Policy",
+        "key": "consent",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-zoox",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-cmgx",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-linear",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy.",
+        "key": "consent",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work? *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "In what cities are you available to work?",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Will you now or in the future require employment sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-modal",
+        "question": "Overview",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Country",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Are you legally authorized to work in the country you reside?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Will you now or in the future require Visa Sponsorship?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Do you now or will you ever require sponsorship for a work visa?",
+        "key": "sponsor",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:57:39)"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Are you currently authorized to work in the U.S.?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "By selecting \"I agree,\" I understand that the information I have provided as part of this job application will be processed in accordance with Reddit's Candidate Privacy Policy. *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-reddit",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country *",
+        "key": "country",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Country",
+        "key": "country",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Are you legally work authorized to work in the US?",
+        "key": "authorized",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+        "key": "sponsor",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Will you now (or in the future) require visa sponsorship in order to work in the US?",
+        "key": "sponsor",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City) *",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "control missing",
+        "write": "Error: react-select option is missing or ambiguous. {\"visible\":[]}"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Location (City)",
+        "key": "city",
+        "kind": "text",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "control missing"
+      }
+    ]
+  }
+}

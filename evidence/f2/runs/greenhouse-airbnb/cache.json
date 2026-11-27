@@ -1,0 +1,1713 @@
+{
+  "entry": "greenhouse-airbnb",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=8238604",
+  "mode": "cache",
+  "at": "2026-11-27T14:47:48.851Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 3,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 34.3,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 4,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 13.59,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 15.48,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "country",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 88.37,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/724 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 2/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": "~ 3 text First Name * = \"Anorha\"\n~ 4 text Last Name * = \"Test\"\n~ 5 text Email * = \"anorha.test@example.com\"\n~ 6 dropdown Country * = \"United States\""
+    },
+    {
+      "id": 8,
+      "key": "country",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 8.59,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 3/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 16.45,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "city",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 74.63,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317120",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": "~ 6 dropdown Country *\n~ 10 text Phone * = \"4155550143\"\n~ 11 dropdown Location (City) * = \"San Francisco\""
+    },
+    {
+      "id": 12,
+      "key": "city",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 7.3,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 15,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 6.7,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 18,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 5.01,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 20,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 13.06,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 21,
+      "key": "source",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 75.16,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": "~ 11 dropdown Location (City) *\n~ 20 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 21 dropdown How did you hear about this job? * = \"Company website\"\n- 14\n- 15\n- 16\n- 17\n- 18\n- 19"
+    },
+    {
+      "id": 23,
+      "key": "source",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.36,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 31,
+      "key": "authorized",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 86.23,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 16.42,
+            "full": 15.71
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 13.63,
+            "full": 13.05
+          }
+        }
+      },
+      "diff": "~ 21 dropdown How did you hear about this job? *\n~ 31 dropdown Are you legally authorized to work in the country where the job is located? * = \"Yes\""
+    },
+    {
+      "id": 33,
+      "key": "authorized",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.8,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 2/723 317121",
+          "ioAvg10": {
+            "some": 13.63,
+            "full": 13.05
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 13.63,
+            "full": 13.05
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 34,
+      "key": "sponsor",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 74.03,
+        "start": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 13.63,
+            "full": 13.05
+          }
+        },
+        "end": {
+          "loadavg": "2.09 2.64 2.76 1/723 317121",
+          "ioAvg10": {
+            "some": 13.63,
+            "full": 13.05
+          }
+        }
+      },
+      "diff": "~ 31 dropdown Are you legally authorized to work in the country where the job is located? *\n~ 34 dropdown Will you now or in the future require company sponsorship to retain or extend your work auth = \"No\""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 522.91,
+      "start": {
+        "loadavg": "2.10 2.65 2.76 2/714 317086",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.65 2.76 2/718 317090",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 166.02,
+      "start": {
+        "loadavg": "2.10 2.65 2.76 2/718 317090",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/727 317100",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 89.64,
+      "start": {
+        "loadavg": "2.09 2.64 2.76 2/732 317105",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/724 317120",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      }
+    },
+    "proof": {
+      "ms": 11.88,
+      "start": {
+        "loadavg": "2.09 2.64 2.76 4/723 317121",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/723 317122",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 570.02,
+      "start": {
+        "loadavg": "2.09 2.64 2.76 2/724 317120",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/723 317122",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 737.49,
+      "start": {
+        "loadavg": "2.10 2.65 2.76 2/718 317090",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/723 317122",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 828.43,
+      "start": {
+        "loadavg": "2.10 2.65 2.76 2/718 317090",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/723 317122",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      }
+    },
+    "total": {
+      "ms": 1352.44,
+      "start": {
+        "loadavg": "2.10 2.65 2.76 3/714 317086",
+        "ioAvg10": {
+          "some": 16.42,
+          "full": 15.71
+        }
+      },
+      "end": {
+        "loadavg": "2.09 2.64 2.76 2/723 317122",
+        "ioAvg10": {
+          "some": 13.63,
+          "full": 13.05
+        }
+      }
+    }
+  },
+  "needs": [
+    "",
+    "Airbnb Candidate Privacy Policy *",
+    "Airbnb Candidate Privacy Policy",
+    "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+    "*",
+    "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+    "*",
+    "Candidate AI Usage Attestation: *",
+    "Candidate AI Usage Attestation:"
+  ],
+  "load": {
+    "entry": "greenhouse-airbnb",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=8238604",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T14:47:48.852Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=8238604",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2059,
+    "listenerQueries": 301,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Apply for this job\n3 text First Name *\n4 text Last Name *\n5 text Email *\n# Phone\n6 dropdown Country *\n7 button Toggle flyout\n8 text Country\n10 text Phone *\n11 dropdown Location (City) *\n12 text Location (City)\n13 button Locate me\n14 button Attach\n15 file Attach\n16 button Enter manually\n17 button Attach\n18 file Attach\n19 button Enter manually\n20 text LinkedIn Profile\n21 dropdown How did you hear about this job? *\n22 button Toggle flyout\n23 text How did you hear about this job?\n# Open menu: dialog\n9 dropdown Search [open]\n# U.S. Equal Opportunity Employment Information (Completion is voluntary)\n24 toggle I decline to answer the following questions. = \"false\"\n25 dropdown Gender:\n26 button Toggle flyout\n27 dropdown Race:\n28 button Toggle flyout\n29 dropdown Veteran Status:\n30 button Toggle flyout\n31 dropdown Are you legally authorized to work in the country where the job is located? *\n32 button Toggle flyout\n33 text Are you legally authorized to work in the country where the job is located?\n34 dropdown Will you now or in the future require company sponsorship to retain or extend your work auth\n35 button Toggle flyout\n36 text (unlabeled)\n37 dropdown Airbnb Candidate Privacy Policy *\n38 button Toggle flyout\n39 text Airbnb Candidate Privacy Policy\n40 link Airbnb Candidate Privacy Policy.\n41 dropdown Are you currently subject to any non-compete or non-solicitation agreement that would impact\n42 button Toggle flyout\n43 text *\n44 dropdown Are you currently or have you ever worked for Airbnb in any capacity? This could include, bu\n45 button Toggle flyout\n46 text *\n47 dropdown Candidate AI Usage Attestation: *\n48 button Toggle flyout\n49 text Candidate AI Usage Attestation:\n50 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 380,
+    "html": 37502,
+    "aria": 1813,
+    "htmlBytes": 119655,
+    "viewBytes": 1726
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        20
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this job? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        23
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country where the job is located? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        31
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Airbnb Candidate Privacy Policy *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Candidate AI Usage Attestation: *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "8124f14ef80718289c45e94b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "fields": 8
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "9560fccc3b13a91d6680ae66",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "fields": 19
+      },
+      {
+        "name": "links",
+        "hash": "0332b46bb2a1234ced67c06a",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "fields": 1
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 3,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 4,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "cache"
+    },
+    {
+      "id": 5,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 6,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 8,
+      "question": "Country",
+      "required": true,
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Location (City) *",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Location (City)",
+      "required": true,
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 15,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "Attach",
+      "required": false,
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 20,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 21,
+      "question": "How did you hear about this job? *",
+      "required": true,
+      "expectedKey": "source",
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 23,
+      "question": "How did you hear about this job?",
+      "required": true,
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 24,
+      "question": "I decline to answer the following questions.",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "Gender:",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 27,
+      "question": "Race:",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Veteran Status:",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 31,
+      "question": "Are you legally authorized to work in the country where the job is located? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 33,
+      "question": "Are you legally authorized to work in the country where the job is located?",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 34,
+      "question": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+      "required": true,
+      "expectedKey": "sponsor",
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 36,
+      "question": "",
+      "required": true,
+      "binding": {
+        "needs-answer": ""
+      },
+      "source": "cache"
+    },
+    {
+      "id": 37,
+      "question": "Airbnb Candidate Privacy Policy *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Airbnb Candidate Privacy Policy *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 39,
+      "question": "Airbnb Candidate Privacy Policy",
+      "required": true,
+      "binding": {
+        "needs-answer": "Airbnb Candidate Privacy Policy"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 41,
+      "question": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 43,
+      "question": "*",
+      "required": true,
+      "binding": {
+        "needs-answer": "*"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 44,
+      "question": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 46,
+      "question": "*",
+      "required": true,
+      "binding": {
+        "needs-answer": "*"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 47,
+      "question": "Candidate AI Usage Attestation: *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Candidate AI Usage Attestation: *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 49,
+      "question": "Candidate AI Usage Attestation:",
+      "required": true,
+      "binding": {
+        "needs-answer": "Candidate AI Usage Attestation:"
+      },
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 3,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 4,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 8,
+      "key": "country",
+      "label": "Country",
+      "required": true,
+      "kind": "text",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 10,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "city",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 12,
+      "key": "city",
+      "label": "Location (City)",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco",
+      "onPage": null,
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 20,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 21,
+      "key": "source",
+      "label": "How did you hear about this job? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 23,
+      "key": "source",
+      "label": "How did you hear about this job?",
+      "required": true,
+      "kind": "text",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 31,
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country where the job is located? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 33,
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country where the job is located?",
+      "required": true,
+      "kind": "text",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 34,
+      "key": "sponsor",
+      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "No",
+      "match": true
+    },
+    {
+      "id": 36,
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 37,
+      "label": "Airbnb Candidate Privacy Policy *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 39,
+      "label": "Airbnb Candidate Privacy Policy",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 41,
+      "label": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 43,
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 44,
+      "label": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 46,
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 47,
+      "label": "Candidate AI Usage Attestation: *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 49,
+      "label": "Candidate AI Usage Attestation:",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 15,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "id": 18,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    }
+  ],
+  "result": {
+    "targets": 25,
+    "asked": 16,
+    "proven": 6,
+    "needs": 9,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "8124f14ef80718289c45e94b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "city",
+          "city",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "9560fccc3b13a91d6680ae66",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "resume",
+          "source",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "authorized",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": ""
+          },
+          {
+            "needs-answer": "Airbnb Candidate Privacy Policy *"
+          },
+          {
+            "needs-answer": "Airbnb Candidate Privacy Policy"
+          },
+          {
+            "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+          },
+          {
+            "needs-answer": "*"
+          },
+          {
+            "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+          },
+          {
+            "needs-answer": "*"
+          },
+          {
+            "needs-answer": "Candidate AI Usage Attestation: *"
+          },
+          {
+            "needs-answer": "Candidate AI Usage Attestation:"
+          }
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "0332b46bb2a1234ced67c06a",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "linkedin"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/000/115/original/airbnb.jpg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-RegularItalic.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

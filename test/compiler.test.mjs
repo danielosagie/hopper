@@ -182,3 +182,128 @@ test('reuses applicant bindings across companies with different screening questi
     }
   } finally { await browser.close(); }
 });
+
+test('Select2 opens on mouse down, searches its new list, and reads the backing select', async () => {
+  const browser = await launch();
+  try {
+    const html = `<style>.select2-selection{display:block;min-height:20px}</style>
+      <select class="js-example-basic-single select2-hidden-accessible" style="display:none">
+        <option>Alaska</option><option>California</option>
+      </select>
+      <span class="select2"><span class="select2-selection" role="combobox" aria-expanded="false">Alaska</span></span>
+      <script>
+      const opener=document.querySelector('[role=combobox]');
+      opener.onmousedown=event=>{
+        if(event.which!==1)return;
+        opener.setAttribute('aria-expanded','true');
+        const popup=document.createElement('div');
+        popup.innerHTML='<input class="select2-search__field" type="search"><ul id="results" role="listbox"></ul>';
+        document.body.append(popup);
+        const search=popup.querySelector('input'), results=popup.querySelector('ul');
+        opener.setAttribute('aria-controls','results');
+        search.oninput=()=>{
+          const option=document.createElement('li');
+          option.role='option';option.textContent=search.value;
+          option.onmouseup=()=>{
+            document.querySelector('select').value=option.textContent;
+            opener.textContent=option.textContent;opener.setAttribute('aria-expanded','false');popup.remove();
+          };
+          results.replaceChildren(option);
+        };
+      };
+      </script>`;
+    const result = await run(browser, entry('custom-select2', html, 'custom'), { state: 'California' }, {
+      mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('State should bind by rule'),
+    });
+    assert.equal(result.steps[0]?.error, undefined);
+    assert.equal(result.result?.proven, 1, JSON.stringify({ error: result.error, gate: result.gate,
+      view: result.view, steps: result.steps, fields: result.fields }));
+    assert.equal(result.steps[0].recipe.search, true);
+    assert.equal(result.steps[0].recipe.family, 'Select2');
+    assert.equal(result.safety.verified, true);
+  } finally { await browser.close(); }
+});
+
+test('opens a Greenhouse flyout and groups a screening checkbox list into one exact question', async () => {
+  const browser = await launch();
+  try {
+    const question = 'Please select the countries where you have held a role. *';
+    const html = `<style>[role=combobox]{min-height:20px}</style><form><label>Email <input type="email" required></label>
+      <label id="authorization">Are you authorized to work in the country for which you applied? *</label>
+      <div><div><div role="combobox" aria-labelledby="authorization" aria-expanded="false"><span></span></div></div>
+        <div><button type=button>Toggle flyout</button></div></div>
+      <fieldset><legend>${question}</legend>
+        <label><input type=checkbox aria-required=true>Australia</label>
+        <label><input type=checkbox aria-required=true>Canada</label>
+      </fieldset><button type=submit>Submit</button></form>
+      <script>
+      const open=document.querySelector('button[type=button]'), field=document.querySelector('[role=combobox]');
+      open.onclick=()=>{
+        field.setAttribute('aria-expanded','true');
+        const list=document.createElement('div');list.role='listbox';
+        for(const text of ['Yes','No']){
+          const option=document.createElement('div');option.role='option';option.textContent=text;
+          option.onclick=()=>{field.querySelector('span').textContent=text;field.setAttribute('aria-expanded','false');list.remove()};
+          list.append(option);
+        }
+        document.body.append(list);
+      };
+      </script>`;
+    const result = await run(browser, entry('greenhouse-flyout', html, 'greenhouse'),
+      { email: 'test@example.com', authorized: 'Yes' }, {
+        mode: 'local', tokenizer, reserveLoad: load, ask: async (input, { required: [id] }) => {
+          assert.match(input, /Please select the countries where you have held a role/);
+          return { bindings: { [id]: 'needs-answer: ' + question } };
+        },
+      });
+    assert.equal(result.result?.proven, 2, JSON.stringify({ error: result.error, gate: result.gate,
+      view: result.view, steps: result.steps, fields: result.fields }));
+    assert.deepEqual(result.needs, [question]);
+    assert.equal(result.steps[1].recipe.family, 'Greenhouse');
+    assert.equal(result.safety.verified, true);
+  } finally { await browser.close(); }
+});
+
+test('stops at an account form even when the email input is observable', async () => {
+  const browser = await launch();
+  try {
+    const html = '<h1>Sign in to apply</h1><label>Email<input type=email></label><label>Password<input type=password></label>';
+    const result = await run(browser, entry('login-wall', html), { email: 'test@example.com' }, {
+      mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('An account wall must stop'),
+    });
+    assert.equal(result.gate, 'account gate');
+    assert.equal(result.steps.length, 0);
+    assert.equal(result.safety.verified, true);
+  } finally { await browser.close(); }
+});
+
+test('opens a react-select input with a verified ArrowDown and proves the selected label', async () => {
+  const browser = await launch();
+  try {
+    const html = `<form><label for="country">Country *</label><div class="select__control">
+      <input id="country" role="combobox" class="select__input" aria-expanded="false" required>
+      <span class="select__single-value"></span></div><button>Submit</button></form>
+      <script>
+      const input=document.querySelector('input');
+      input.addEventListener('keydown',event=>{
+        if(!event.isTrusted||event.key!=='ArrowDown')return;
+        input.setAttribute('aria-expanded','true');
+        input.setAttribute('aria-controls','countries');
+        const menu=document.createElement('div');menu.id='countries';menu.role='listbox';
+        const option=document.createElement('div');option.role='option';option.textContent='United States';
+        option.onclick=()=>{
+          document.querySelector('.select__single-value').textContent=option.textContent;
+          input.setAttribute('aria-expanded','false');menu.remove();
+        };
+        menu.append(option);document.body.append(menu);
+      });
+      </script>`;
+    const result = await run(browser, entry('react-select', html, 'greenhouse'), { country: 'United States' }, {
+      mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('Country should bind by rule'),
+    });
+    assert.equal(result.result?.proven, 1, JSON.stringify(result.steps));
+    assert.equal(result.steps[0].recipe.family, 'react-select');
+    assert.equal(result.steps[0].recipe.opener, 'keyOpen');
+    assert.equal(result.safety.verified, true);
+  } finally { await browser.close(); }
+});

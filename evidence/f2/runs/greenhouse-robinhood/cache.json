@@ -1,0 +1,2271 @@
+{
+  "entry": "greenhouse-robinhood",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=8379685",
+  "mode": "cache",
+  "at": "2026-11-27T14:48:42.562Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 9,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 36.08,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 14.38,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 14.98,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 106.63,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 3/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": "~ 9 text First Name * = \"Anorha\"\n~ 10 text Last Name * = \"Test\"\n~ 11 text Email * = \"anorha.test@example.com\"\n~ 12 dropdown Country * = \"United States\""
+    },
+    {
+      "id": 14,
+      "key": "country",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 6.46,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 16.67,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 115.56,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 3/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": "~ 12 dropdown Country *\n~ 16 text Phone * = \"4155550143\"\n~ 17 dropdown Location (City) * = \"San Francisco\""
+    },
+    {
+      "id": 18,
+      "key": "city",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 6.01,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 9.13,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 3/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 25,
+      "key": "resume",
+      "op": "upload",
+      "onPage": null,
+      "verified": false,
+      "timing": {
+        "ms": 7.59,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 3/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 18.77,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 29,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 13.49,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "op": "fill",
+      "onPage": "Company website",
+      "verified": true,
+      "timing": {
+        "ms": 13.57,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 35,
+      "key": "location",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.44,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 36,
+      "key": "authorized",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 97.9,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/802 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 4/801 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": "~ 17 dropdown Location (City) *\n~ 28 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 29 text Website = \"https://example.com\"\n~ 30 text How did you hear about this job? = \"Company website\"\n~ 36 dropdown Are you legally work authorized to work in the US? * = \"Yes\"\n- 20\n- 21\n- 22\n- 23\n- 24\n- 25\n- 26\n- 27"
+    },
+    {
+      "id": 38,
+      "key": "authorized",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 9.63,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 5/801 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 4/801 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 39,
+      "key": "sponsor",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 99.34,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 4/801 318428",
+          "ioAvg10": {
+            "some": 10.58,
+            "full": 9.76
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 4/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": "~ 36 dropdown Are you legally work authorized to work in the US? *\n~ 39 dropdown Will you now (or in the future) require visa sponsorship in order to work in the US? * = \"No\""
+    },
+    {
+      "id": 41,
+      "key": "sponsor",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 19.6,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 3/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 3/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 42,
+      "key": "availability",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 106.2,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 3/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": "~ 39 dropdown Will you now (or in the future) require visa sponsorship in order to work in the US? *\n~ 42 dropdown Are you willing to work from the office(s) listed on the job description? * = \"Two weeks\"\n- 17\n- 18\n- 19"
+    },
+    {
+      "id": 44,
+      "key": "availability",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 7.11,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 2/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 45,
+      "key": "authorized",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 97.64,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/801 318428",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": "~ 42 dropdown Are you willing to work from the office(s) listed on the job description? *\n~ 45 dropdown Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employee = \"Yes\""
+    },
+    {
+      "id": 47,
+      "key": "salary",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.22,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 49,
+      "key": "sponsor",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 90.06,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": "~ 45 dropdown Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employee\n~ 49 dropdown Robinhood adheres to applicable laws and regulations in relation to government officials giv = \"No\""
+    },
+    {
+      "id": 51,
+      "key": "relocate",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 6.73,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 2/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 57,
+      "key": "state",
+      "error": "Error: react-select option is missing or ambiguous. {\"visible\":[]}",
+      "timing": {
+        "ms": 93.29,
+        "start": {
+          "loadavg": "1.93 2.48 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "2.10 2.51 2.70 2/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": "~ 49 dropdown Robinhood adheres to applicable laws and regulations in relation to government officials giv\n~ 57 dropdown What is your military status? * = \"California\""
+    },
+    {
+      "id": 59,
+      "key": "state",
+      "op": "fill",
+      "onPage": "",
+      "verified": false,
+      "timing": {
+        "ms": 5.32,
+        "start": {
+          "loadavg": "2.10 2.51 2.70 2/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "2.10 2.51 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 65,
+      "key": "consent",
+      "op": "check",
+      "onPage": true,
+      "verified": true,
+      "timing": {
+        "ms": 10.59,
+        "start": {
+          "loadavg": "2.10 2.51 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        },
+        "end": {
+          "loadavg": "2.10 2.51 2.70 1/799 318440",
+          "ioAvg10": {
+            "some": 13.91,
+            "full": 12.89
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 657.62,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 8/786 318403",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.48 2.70 3/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 240.29,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 3/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.48 2.70 1/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 133.26,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 1/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.48 2.70 1/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      }
+    },
+    "proof": {
+      "ms": 11.95,
+      "start": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1081.46,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 1/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1322.75,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 3/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1458.12,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 3/802 318428",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      }
+    },
+    "total": {
+      "ms": 2117.24,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 7/786 318403",
+        "ioAvg10": {
+          "some": 10.58,
+          "full": 9.76
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.51 2.70 1/799 318440",
+        "ioAvg10": {
+          "some": 13.91,
+          "full": 12.89
+        }
+      }
+    }
+  },
+  "needs": [
+    "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+    "What is your race or ethnicity? *",
+    "What is your race or ethnicity?",
+    "What is your disability status? *",
+    "What is your disability status?"
+  ],
+  "load": {
+    "entry": "greenhouse-robinhood",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=8379685",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T14:48:42.563Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=8379685",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2302,
+    "listenerQueries": 361,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Accounts Receivable Operations Analyst\n3 button [STOP] Apply\n# Apply for this job\n9 text First Name *\n10 text Last Name *\n11 text Email *\n# Phone\n12 dropdown Country *\n13 button Toggle flyout\n14 text Country\n16 text Phone *\n17 dropdown Location (City) *\n18 text Location (City)\n19 button Locate me\n20 button Attach\n21 file Attach\n22 button Dropbox\n23 button Enter manually\n24 button Attach\n25 file Attach\n26 button Dropbox\n27 button Enter manually\n28 text LinkedIn Profile\n29 text Website\n30 text How did you hear about this job?\n31 dropdown Have you used Robinhood?\n32 button Toggle flyout\n33 dropdown Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing\n34 button Toggle flyout\n35 text *\n36 dropdown Are you legally work authorized to work in the US? *\n37 button Toggle flyout\n38 text Are you legally work authorized to work in the US?\n39 dropdown Will you now (or in the future) require visa sponsorship in order to work in the US? *\n40 button Toggle flyout\n41 text Will you now (or in the future) require visa sponsorship in order to work in the US?\n42 dropdown Are you willing to work from the office(s) listed on the job description? *\n43 button Toggle flyout\n44 text Are you willing to work from the office(s) listed on the job description?\n45 dropdown Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employee\n46 button Toggle flyout\n47 text *\n48 text If you answered \"Yes\" to the above question, please provide additional information here:\n49 dropdown Robinhood adheres to applicable laws and regulations in relation to government officials giv\n50 button Toggle flyout\n51 text (unlabeled)\n52 text If you answered \"Yes\" to the above question, please provide additional information here:\n# Open menu: dialog\n15 dropdown Search [open]\n# Equal Employment Opportunity Information\n53 link document\n54 dropdown What is your race or ethnicity? *\n55 button Toggle flyout\n56 text What is your race or ethnicity?\n57 dropdown What is your military status? *\n58 button Toggle flyout\n59 text What is your military status?\n60 dropdown What is your disability status? *\n61 button Toggle flyout\n62 text What is your disability status?\n63 dropdown Do you identify as part of the LGBTQ+ community?\n64 button Toggle flyout\n65 toggle By checking this box, I consent to Robinhood collecting, storing, and processing my response = \"false\"\n66 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 541,
+    "html": 47885,
+    "aria": 3749,
+    "htmlBytes": 148225,
+    "viewBytes": 2437
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this job?",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally work authorized to work in the US? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        38
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you willing to work from the office(s) listed on the job description? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        42
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What is your race or ethnicity? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        56
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What is your military status? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        57
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        59
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What is your disability status? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        60
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        62
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        65
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "b78286a76b2b1000cd8bf468",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 8
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "010f84e92024751d6ad34871",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 25
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 9,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 14,
+      "question": "Country",
+      "required": true,
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 17,
+      "question": "Location (City) *",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "Location (City)",
+      "required": true,
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 21,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "Attach",
+      "required": false,
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 28,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "How did you hear about this job?",
+      "required": false,
+      "expectedKey": "source",
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 31,
+      "question": "Have you used Robinhood?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 33,
+      "question": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 35,
+      "question": "*",
+      "required": true,
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 36,
+      "question": "Are you legally work authorized to work in the US? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 38,
+      "question": "Are you legally work authorized to work in the US?",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 39,
+      "question": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "required": true,
+      "expectedKey": "sponsor",
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 41,
+      "question": "Will you now (or in the future) require visa sponsorship in order to work in the US?",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 42,
+      "question": "Are you willing to work from the office(s) listed on the job description? *",
+      "required": true,
+      "binding": "availability",
+      "source": "cache"
+    },
+    {
+      "id": 44,
+      "question": "Are you willing to work from the office(s) listed on the job description?",
+      "required": true,
+      "binding": "availability",
+      "source": "cache"
+    },
+    {
+      "id": 45,
+      "question": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 47,
+      "question": "*",
+      "required": true,
+      "binding": "salary",
+      "source": "cache"
+    },
+    {
+      "id": 48,
+      "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "expectedKey": "cover",
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 49,
+      "question": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 51,
+      "question": "",
+      "required": true,
+      "binding": "relocate",
+      "source": "cache"
+    },
+    {
+      "id": 52,
+      "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "expectedKey": "cover",
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 54,
+      "question": "What is your race or ethnicity? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your race or ethnicity? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 56,
+      "question": "What is your race or ethnicity?",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your race or ethnicity?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 57,
+      "question": "What is your military status? *",
+      "required": true,
+      "binding": "state",
+      "source": "cache"
+    },
+    {
+      "id": 59,
+      "question": "What is your military status?",
+      "required": true,
+      "binding": "state",
+      "source": "cache"
+    },
+    {
+      "id": 60,
+      "question": "What is your disability status? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your disability status? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 62,
+      "question": "What is your disability status?",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your disability status?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 63,
+      "question": "Do you identify as part of the LGBTQ+ community?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 65,
+      "question": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "expectedKey": "consent",
+      "binding": "consent",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 9,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 14,
+      "key": "country",
+      "label": "Country",
+      "required": true,
+      "kind": "text",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 29,
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "label": "How did you hear about this job?",
+      "required": false,
+      "kind": "text",
+      "asked": "Company website",
+      "onPage": "Company website",
+      "match": true
+    },
+    {
+      "id": 33,
+      "label": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 35,
+      "key": "location",
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 36,
+      "key": "authorized",
+      "label": "Are you legally work authorized to work in the US? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 38,
+      "key": "authorized",
+      "label": "Are you legally work authorized to work in the US?",
+      "required": true,
+      "kind": "text",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 39,
+      "key": "sponsor",
+      "label": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 41,
+      "key": "sponsor",
+      "label": "Will you now (or in the future) require visa sponsorship in order to work in the US?",
+      "required": true,
+      "kind": "text",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 42,
+      "key": "availability",
+      "label": "Are you willing to work from the office(s) listed on the job description? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Two weeks",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 44,
+      "key": "availability",
+      "label": "Are you willing to work from the office(s) listed on the job description?",
+      "required": true,
+      "kind": "text",
+      "asked": "Two weeks",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 45,
+      "key": "authorized",
+      "label": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 47,
+      "key": "salary",
+      "label": "*",
+      "required": true,
+      "kind": "text",
+      "asked": "100000",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 48,
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 49,
+      "key": "sponsor",
+      "label": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 51,
+      "key": "relocate",
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 52,
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 54,
+      "label": "What is your race or ethnicity? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 56,
+      "label": "What is your race or ethnicity?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 57,
+      "key": "state",
+      "label": "What is your military status? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "California",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 59,
+      "key": "state",
+      "label": "What is your military status?",
+      "required": true,
+      "kind": "text",
+      "asked": "California",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 60,
+      "label": "What is your disability status? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 62,
+      "label": "What is your disability status?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 65,
+      "key": "consent",
+      "label": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "kind": "toggle",
+      "asked": true,
+      "onPage": true,
+      "match": true
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "id": 18,
+      "key": "city",
+      "label": "Location (City)",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "id": 25,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    }
+  ],
+  "result": {
+    "targets": 34,
+    "asked": 29,
+    "proven": 8,
+    "needs": 5,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "b78286a76b2b1000cd8bf468",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "efe5a06c35fb784239382072",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "city",
+          "city",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "010f84e92024751d6ad34871",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "resume",
+          "source",
+          "skip",
+          {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "location",
+          "authorized",
+          "authorized",
+          "sponsor",
+          "sponsor",
+          "availability",
+          "availability",
+          "authorized",
+          "salary",
+          "skip",
+          "sponsor",
+          "relocate",
+          "skip",
+          {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          {
+            "needs-answer": "What is your race or ethnicity?"
+          },
+          "state",
+          "state",
+          {
+            "needs-answer": "What is your disability status? *"
+          },
+          {
+            "needs-answer": "What is your disability status?"
+          },
+          "skip",
+          "consent"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/005/551/original/RH_lockup_black.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

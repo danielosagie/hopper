@@ -11,7 +11,7 @@ import { bindingRequest } from './model.mjs';
 import { bindingFields, compatible, validateBinding } from './bind.mjs';
 
 export function launch() {
-  return chromium.launch({ headless: true, executablePath: process.env.FC_CHROMIUM,
+  return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
     args: ['--disable-background-networking', '--disable-features=Prerender2,SpeculationRulesPrefetch'] });
 }
 
@@ -27,7 +27,6 @@ async function loadPage(page, entry) {
 }
 
 async function gate(page, status, fields) {
-  if (fields.some(c => c.visible && ['text', 'dropdown', 'file', 'choice', 'toggle'].includes(c.kind))) return null;
   const info = await page.evaluate(() => ({
     title: document.title,
     sample: document.body?.innerText.trim().slice(0, 1200) ?? '',
@@ -35,8 +34,13 @@ async function gate(page, status, fields) {
     password: [...document.querySelectorAll('input[type=password]')].some(el => el.getBoundingClientRect().height > 0),
   }));
   const text = info.title + ' ' + info.sample;
+  const controls = fields.filter(field => field.visible);
+  const account = info.password || /sign in to (?:apply|continue)|already have an account|candidate home|create an account to apply/i.test(text);
+  if (account && !controls.some(c => c.kind === 'file' || /first name|last name|cover letter|phone/i.test(c.question))) {
+    return 'account gate';
+  }
+  if (controls.length) return null;
   if (info.challenge || /verify (?:that )?you are human|checking your browser|just a moment|attention required.*cloudflare/i.test(text)) return 'human verification gate';
-  if (info.password || /sign in to (?:apply|continue)|already have an account|candidate home|create an account to apply/i.test(text)) return 'account gate';
   return status?.code >= 400 ? 'HTTP ' + status.code : 'form unavailable';
 }
 
@@ -57,6 +61,7 @@ function selectBindings(groups, whole, data, cache) {
 }
 
 const expectedKey = (field, data) => {
+  if (field.rule === 'skip' || field.rule?.['needs-answer']) return;
   const key = field.reference?.key;
   return key && compatible(field, key, data) ? key : undefined;
 };
@@ -72,7 +77,8 @@ function proofInventory(fields, expected, bindings, data) {
       { file: 'file upload', dropdown: node.tag === 'select' && !field.backing ? 'native dropdown' : 'custom dropdown',
         choice: 'radio group', toggle: 'toggle', text: 'contenteditable' in node.attrs ? 'rich text' : 'text' }[field.kind];
     return [{ id: field.id, key, label: field.question, required: field.required, kind,
-      nodes: field.choices.map(control => control.backing ?? control.node), group: field.kind === 'choice' }];
+      nodes: field.choices.map(control => control.backing ?? control.node), group: field.kind === 'choice',
+      choiceLabels: field.choices.map(control => control.label) }];
   }).concat(expected.filter(field => !covered.has(field) && field.nodes.length === 0));
 }
 
@@ -199,7 +205,9 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
     });
     if (proof.error) throw Error(proof.error);
     const fields = receipt.fields = proof.value;
-    receipt.needs = fields.filter(field => field.required && field.asked === undefined).map(field => field.label);
+    const unanswered = fields.filter(field => field.required && field.asked === undefined);
+    receipt.needs = unanswered.filter(field => /[\p{L}\p{N}]/u.test(field.label)).map(field => field.label);
+    receipt.unlabeledRequired = unanswered.filter(field => !/[\p{L}\p{N}]/u.test(field.label)).map(field => field.id);
     const asked = fields.filter(field => field.asked !== undefined).length;
     const proven = fields.filter(field => field.match).length;
     receipt.result = { targets: fields.length, asked, proven, needs: receipt.needs.length,

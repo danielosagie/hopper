@@ -18,7 +18,7 @@ const aliases = {
   linkedin: /^(?:your )?linked ?in(?: (?:profile|url|link|profile url))?$/,
   github: /^git ?hub(?: (?:profile|url|link))?$/,
   website: /^(?:(?:your|personal|other) )?(?:website|portfolio)(?: (?:url|link))?$/,
-  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$/,
+  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$|^who is your current or previous employer\?$/,
   cover: /^cover letter$|^additional (?:information|comments)$/,
   authorized: /\b(?:authori[sz](?:ed|ation)|eligib\w*|right) (?:legally )?to work\b|\blegal right to work\b/,
   sponsor: /\b(?:require|need|seek)\b.*\bsponsor(?:ship)?\b/,
@@ -43,7 +43,7 @@ const autoKeys = {
   'postal-code': 'postal', organization: 'company',
 };
 const accountField = /^search$|^search (?:jobs|site)|verification code|captcha|password|passcode|honeypot|\btrap\b/i;
-const unansweredQuestion = /^(?:why (?:do you|are you|would you)|what (?:experience do you|makes you|is your (?:current|previous|preferred) (?:job |position )?title)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
+const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)|explain (?:in a paragraph|how)|highest education|what (?:experience do you|makes you|is your (?:current or previous|current|previous|preferred) (?:job |position )?title|university did you)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
 const personalDisclosure = /\b(?:gender|ethnicity|veteran|disability|latino|transgender|sexual orientation|race)\b/i;
 const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
 
@@ -74,11 +74,17 @@ function rule(field, entry, data) {
   return key && compatible(field, key, data) ? key : undefined;
 }
 
-const questionBlock = node => [...parents(node.parent)].find(p =>
-  /(?:form-question|application-question|field-entry|fieldEntry|application-field|field-wrapper|^field$)/i.test(
+const questionBlock = node => [...parents(node.parent)].slice(0, 6).find(p =>
+  /(?:form-question|application-question|application-field|application-question-block|field-entry|fieldEntry|application-field|field-wrapper|^field$)/i.test(
     [p.attrs.class, p.attrs['data-testid']].filter(Boolean).join(' ')));
-const questionTitle = block => block?.children.find(child =>
-  child.tag === 'label' || /(?:label|title|question)[-_ ]?(?:text|heading|title)|field-label|application-label/i.test(child.attrs.class ?? ''));
+function questionTitle(block, node) {
+  const excludes = new Set(parents(node));
+  const children = block?.children.flatMap(child => [child, ...child.children]) ?? [];
+  return children.find(child => !excludes.has(child) &&
+    (child.tag === 'label' && child.attrs.for === node.attrs.id ||
+      /^(?:legend|h[1-6])$/.test(child.tag) ||
+      /(?:label|title|question)[-_ ]?(?:text|heading|title)|field-label|application-label/i.test(child.attrs.class ?? '')));
+}
 
 export function bindingFields(entry, controls, nodes, data) {
   const expected = inventory(entry, nodes);
@@ -102,17 +108,24 @@ export function bindingFields(entry, controls, nodes, data) {
         /select[-_](?:menu|option)|flyout|checkbox-list/i.test(p.attrs.class ?? ''))) continue;
     }
     const block = questionBlock(node);
-    const title = textOf(questionTitle(block));
-    const radio = (a.type === 'radio' || a.role === 'radio' ? a.name || reference?.group : undefined);
+    const title = textOf(questionTitle(block, node));
+    const checkboxQuestion = kind === 'toggle' && /^(?:please select|select all|which .*\?|what .*\?)/i.test(group) && group !== label;
+    const radio = a.type === 'radio' || a.role === 'radio' ? a.name || reference?.group : checkboxQuestion ? group : undefined;
     const radioKey = radio && node.frame + ':' + radio;
     const listQuestion = kind === 'toggle' && [...parents(node.parent)].find(p =>
       p.attrs.role === 'group' && p.attrs['aria-labelledby']);
     const listTitle = listQuestion?.attrs?.['aria-labelledby'];
     const groupLabel = listTitle && textOf(nodes.find(n => n.frame === node.frame && n.attrs.id === listTitle));
-    const question = radio ? title || reference?.label || label :
+    const question = radio ? title || (checkboxQuestion ? group : reference?.label) || label :
       label && !/^(?:type your response|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label;
     if (entry.family === 'greenhouse' && kind === 'toggle' && /^[a-z]{2,3}$/i.test(a.value ?? '') && title) continue;
-    if (kind === 'toggle' && groupLabel && groupLabel !== question) continue;
+    if (kind === 'toggle' && groupLabel && groupLabel !== question && !checkboxQuestion) continue;
+    if (entry.family === 'greenhouse' && kind === 'text' && !['tel', 'email'].includes(a.type)) {
+      const duplicate = controls.some(c => c.kind === 'dropdown' && c.node.frame === node.frame &&
+        c.id < control.id && control.id - c.id <= 2 && normalized(c.label) === normalized(label));
+      const related = [...parents(node.parent)].slice(0, 4).some(p => p.children.some(child => dropdowns.has(child)));
+      if (duplicate || related && !a.name) continue;
+    }
     const required = reference?.required || 'required' in a || a['aria-required'] === 'true' ||
       /[*✱∗]\s*$|\(required\)\s*$/i.test(title || question);
     const prior = byRadio.get(radioKey);
@@ -121,7 +134,8 @@ export function bindingFields(entry, controls, nodes, data) {
       prior.required ||= Boolean(required);
       continue;
     }
-    const field = { ...control, question: clean(question), required: Boolean(required), choices: [control],
+    const field = { ...control, kind: checkboxQuestion ? 'choice' : kind, question: clean(question),
+      required: Boolean(required), choices: [control],
       reference, fixtureKey: fixture ? reference?.key : undefined };
     field.rule = rule(field, entry, data);
     const hardSkip = personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||

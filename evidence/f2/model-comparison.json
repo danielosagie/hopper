@@ -1,0 +1,1466 @@
+{
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "gpuBefore": {
+    "value": {
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "usedMiB": 2940,
+      "totalMiB": 8192
+    },
+    "timing": {
+      "ms": 78.17,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 3/751 318317",
+        "ioAvg10": {
+          "some": 11.81,
+          "full": 10.82
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.48 2.70 6/751 318319",
+        "ioAvg10": {
+          "some": 11.81,
+          "full": 10.82
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "entry": "greenhouse-stripe",
+      "baseline": "runs/greenhouse-stripe/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "18": "skip",
+            "28": "needs-answer: Who is your current or previous employer? *",
+            "29": "needs-answer: What is your current or previous job title? *",
+            "33": "needs-answer: Australia",
+            "34": "needs-answer: Belgium",
+            "35": "needs-answer: Brazil",
+            "36": "needs-answer: Canada",
+            "37": "needs-answer: France",
+            "38": "needs-answer: Germany",
+            "39": "needs-answer: India",
+            "40": "needs-answer: Indonesia",
+            "41": "needs-answer: Ireland",
+            "42": "needs-answer: Israel",
+            "43": "needs-answer: Italy",
+            "44": "needs-answer: Japan",
+            "45": "needs-answer: Luxembourg",
+            "46": "needs-answer: Malaysia",
+            "47": "needs-answer: Mexico",
+            "48": "needs-answer: New Zealand",
+            "49": "needs-answer: Poland",
+            "50": "needs-answer: Portugal",
+            "51": "needs-answer: Romania",
+            "52": "needs-answer: Singapore",
+            "53": "needs-answer: South Korea",
+            "54": "needs-answer: Spain",
+            "55": "needs-answer: Sweden",
+            "56": "needs-answer: Switzerland",
+            "57": "needs-answer: Taiwan",
+            "58": "needs-answer: Thailand",
+            "59": "needs-answer: The Netherlands",
+            "60": "needs-answer: UAE",
+            "61": "needs-answer: UK",
+            "62": "needs-answer: US",
+            "68": "needs-answer: *",
+            "69": "needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely? *",
+            "71": "needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely?"
+          },
+          "output": "{\"18\": \"skip\", \"28\": \"needs-answer: Who is your current or previous employer? *\", \"29\": \"needs-answer: What is your current or previous job title? *\", \"33\": \"needs-answer: Australia\", \"34\": \"needs-answer: Belgium\", \"35\": \"needs-answer: Brazil\", \"36\": \"needs-answer: Canada\", \"37\": \"needs-answer: France\", \"38\": \"needs-answer: Germany\", \"39\": \"needs-answer: India\", \"40\": \"needs-answer: Indonesia\", \"41\": \"needs-answer: Ireland\", \"42\": \"needs-answer: Israel\", \"43\": \"needs-answer: Italy\", \"44\": \"needs-answer: Japan\", \"45\": \"needs-answer: Luxembourg\", \"46\": \"needs-answer: Malaysia\", \"47\": \"needs-answer: Mexico\", \"48\": \"needs-answer: New Zealand\", \"49\": \"needs-answer: Poland\", \"50\": \"needs-answer: Portugal\", \"51\": \"needs-answer: Romania\", \"52\": \"needs-answer: Singapore\", \"53\": \"needs-answer: South Korea\", \"54\": \"needs-answer: Spain\", \"55\": \"needs-answer: Sweden\", \"56\": \"needs-answer: Switzerland\", \"57\": \"needs-answer: Taiwan\", \"58\": \"needs-answer: Thailand\", \"59\": \"needs-answer: The Netherlands\", \"60\": \"needs-answer: UAE\", \"61\": \"needs-answer: UK\", \"62\": \"needs-answer: US\", \"68\": \"needs-answer: *\", \"69\": \"needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely? *\", \"71\": \"needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely?\"}",
+          "usage": {
+            "completion_tokens": 417,
+            "prompt_tokens": 883,
+            "total_tokens": 1300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "serverTiming": {
+            "cache_n": 0,
+            "prompt_n": 883,
+            "prompt_ms": 418.73,
+            "prompt_per_token_ms": 0.4742129105322764,
+            "prompt_per_second": 2108.757433190839,
+            "predicted_n": 417,
+            "predicted_ms": 4644.078,
+            "predicted_per_token_ms": 11.16364903846154,
+            "predicted_per_second": 89.57644552912332
+          }
+        },
+        "timing": {
+          "ms": 5107.08,
+          "start": {
+            "loadavg": "3.10 2.83 2.81 1/753 319524",
+            "ioAvg10": {
+              "some": 7.61,
+              "full": 7.09
+            }
+          },
+          "end": {
+            "loadavg": "3.41 2.90 2.83 1/808 319621",
+            "ioAvg10": {
+              "some": 4.54,
+              "full": 4.25
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"18\":\"resume\",\"28\":\"company\",\"29\":\"needs-answer: What is your current or previous job title? *\",\"33\":\"skip\",\"34\":\"skip\",\"35\":\"skip\",\"36\":\"skip\",\"37\":\"skip\",\"38\":\"skip\",\"39\":\"skip\",\"40\":\"skip\",\"41\":\"skip\",\"42\":\"skip\",\"43\":\"skip\",\"44\":\"skip\",\"45\":\"skip\",\"46\":\"skip\",\"47\":\"skip\",\"48\":\"skip\",\"49\":\"skip\",\"50\":\"skip\",\"51\":\"skip\",\"52\":\"skip\",\"53\":\"skip\",\"54\":\"skip\",\"55\":\"skip\",\"56\":\"skip\",\"57\":\"skip\",\"58\":\"skip\",\"59\":\"skip\",\"60\":\"skip\",\"61\":\"skip\",\"62\":\"country\",\"68\":\"needs-answer: *\",\"69\":\"needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely? *\",\"71\":\"needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely?\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 2013,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 467,
+            "output_tokens_details": {
+              "thinking_tokens": 169
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 2013,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 467,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 2013,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 2013
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 6679,
+          "modelMs": 6543,
+          "timeToFirstTokenMs": 4789,
+          "bindings": {
+            "18": "resume",
+            "28": "company",
+            "29": "needs-answer: What is your current or previous job title? *",
+            "33": "skip",
+            "34": "skip",
+            "35": "skip",
+            "36": "skip",
+            "37": "skip",
+            "38": "skip",
+            "39": "skip",
+            "40": "skip",
+            "41": "skip",
+            "42": "skip",
+            "43": "skip",
+            "44": "skip",
+            "45": "skip",
+            "46": "skip",
+            "47": "skip",
+            "48": "skip",
+            "49": "skip",
+            "50": "skip",
+            "51": "skip",
+            "52": "skip",
+            "53": "skip",
+            "54": "skip",
+            "55": "skip",
+            "56": "skip",
+            "57": "skip",
+            "58": "skip",
+            "59": "skip",
+            "60": "skip",
+            "61": "skip",
+            "62": "country",
+            "68": "needs-answer: *",
+            "69": "needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely? *",
+            "71": "needs-answer: If this role offers the option to work from a remote location, do you plan to work remotely?"
+          }
+        },
+        "timing": {
+          "ms": 7270.42,
+          "start": {
+            "loadavg": "3.02 2.84 2.81 2/732 319939",
+            "ioAvg10": {
+              "some": 11.25,
+              "full": 11.13
+            }
+          },
+          "end": {
+            "loadavg": "2.78 2.79 2.80 1/741 320095",
+            "ioAvg10": {
+              "some": 6.32,
+              "full": 6.26
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "greenhouse-figma",
+      "baseline": "runs/greenhouse-figma/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "25": "skip",
+            "31": "needs-answer: From where do you intend to work? *"
+          },
+          "output": "{\"25\":\"skip\",\"31\":\"needs-answer: From where do you intend to work? *\"}",
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 381,
+            "total_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "serverTiming": {
+            "cache_n": 0,
+            "prompt_n": 381,
+            "prompt_ms": 192.045,
+            "prompt_per_token_ms": 0.5040551181102362,
+            "prompt_per_second": 1983.9100210888073,
+            "predicted_n": 23,
+            "predicted_ms": 235.739,
+            "predicted_per_token_ms": 10.715409090909091,
+            "predicted_per_second": 93.32354850067236
+          }
+        },
+        "timing": {
+          "ms": 487.84,
+          "start": {
+            "loadavg": "3.41 2.90 2.83 2/808 319621",
+            "ioAvg10": {
+              "some": 4.54,
+              "full": 4.25
+            }
+          },
+          "end": {
+            "loadavg": "3.41 2.90 2.83 1/758 319623",
+            "ioAvg10": {
+              "some": 4.54,
+              "full": 4.25
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"25\":\"skip\",\"31\":\"location\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1340,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1340,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 16,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1340,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1340
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 1974,
+          "modelMs": 1865,
+          "timeToFirstTokenMs": 1952,
+          "bindings": {
+            "25": "skip",
+            "31": "location"
+          }
+        },
+        "timing": {
+          "ms": 2610.93,
+          "start": {
+            "loadavg": "2.78 2.79 2.80 1/741 320095",
+            "ioAvg10": {
+              "some": 6.32,
+              "full": 6.26
+            }
+          },
+          "end": {
+            "loadavg": "2.56 2.75 2.78 1/722 320191",
+            "ioAvg10": {
+              "some": 9.1,
+              "full": 8.72
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "greenhouse-airbnb",
+      "baseline": "runs/greenhouse-airbnb/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "18": "skip",
+            "24": "skip",
+            "36": "needs-answer: ",
+            "37": "needs-answer: Airbnb Candidate Privacy Policy *",
+            "39": "needs-answer: Airbnb Candidate Privacy Policy",
+            "41": "needs-answer: Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+            "43": "needs-answer: *",
+            "44": "needs-answer: Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+            "46": "needs-answer: *",
+            "47": "needs-answer: Candidate AI Usage Attestation: *",
+            "49": "needs-answer: Candidate AI Usage Attestation:"
+          },
+          "output": "{\"18\":\"skip\",\"24\":\"skip\",\"36\":\"needs-answer: \",\"37\":\"needs-answer: Airbnb Candidate Privacy Policy *\",\"39\":\"needs-answer: Airbnb Candidate Privacy Policy\",\"41\":\"needs-answer: Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *\",\"43\":\"needs-answer: *\",\"44\":\"needs-answer: Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *\",\"46\":\"needs-answer: *\",\"47\":\"needs-answer: Candidate AI Usage Attestation: *\",\"49\":\"needs-answer: Candidate AI Usage Attestation:\"}",
+          "usage": {
+            "completion_tokens": 175,
+            "prompt_tokens": 586,
+            "total_tokens": 761,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "serverTiming": {
+            "cache_n": 0,
+            "prompt_n": 586,
+            "prompt_ms": 331.014,
+            "prompt_per_token_ms": 0.5648703071672355,
+            "prompt_per_second": 1770.3178717516478,
+            "predicted_n": 175,
+            "predicted_ms": 1978.305,
+            "predicted_per_token_ms": 11.369568965517242,
+            "predicted_per_second": 87.95408190344764
+          }
+        },
+        "timing": {
+          "ms": 2313.57,
+          "start": {
+            "loadavg": "3.41 2.90 2.83 1/758 319623",
+            "ioAvg10": {
+              "some": 4.54,
+              "full": 4.25
+            }
+          },
+          "end": {
+            "loadavg": "3.41 2.90 2.83 1/753 319625",
+            "ioAvg10": {
+              "some": 4.26,
+              "full": 4.03
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"18\":\"resume\",\"24\":\"skip\",\"36\":\"needs-answer: \",\"37\":\"consent\",\"39\":\"consent\",\"41\":\"needs-answer: Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *\",\"43\":\"needs-answer: *\",\"44\":\"needs-answer: Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *\",\"46\":\"needs-answer: *\",\"47\":\"needs-answer: Candidate AI Usage Attestation: *\",\"49\":\"needs-answer: Candidate AI Usage Attestation:\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1649,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 462,
+            "output_tokens_details": {
+              "thinking_tokens": 214
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1649,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 462,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1649,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1649
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 6628,
+          "modelMs": 6516,
+          "timeToFirstTokenMs": 5098,
+          "bindings": {
+            "18": "resume",
+            "24": "skip",
+            "36": "needs-answer: ",
+            "37": "consent",
+            "39": "consent",
+            "41": "needs-answer: Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+            "43": "needs-answer: *",
+            "44": "needs-answer: Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+            "46": "needs-answer: *",
+            "47": "needs-answer: Candidate AI Usage Attestation: *",
+            "49": "needs-answer: Candidate AI Usage Attestation:"
+          }
+        },
+        "timing": {
+          "ms": 7263.69,
+          "start": {
+            "loadavg": "2.56 2.75 2.78 1/722 320191",
+            "ioAvg10": {
+              "some": 9.1,
+              "full": 8.72
+            }
+          },
+          "end": {
+            "loadavg": "2.59 2.75 2.78 1/713 320337",
+            "ioAvg10": {
+              "some": 24.37,
+              "full": 23.72
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "lever-wealthfront",
+      "baseline": "runs/lever-wealthfront/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "2": "skip",
+            "15": "needs-answer: Are you currently a Wealthfront client?",
+            "17": "needs-answer: LinkedIn Job Postings",
+            "28": "skip",
+            "29": "needs-answer: Yes",
+            "31": "needs-answer: Highest Education Completed?",
+            "32": "skip",
+            "33": "needs-answer: Type your response",
+            "34": "needs-answer: What university did you attend?",
+            "35": "skip",
+            "38": "needs-answer: Explain in a paragraph the most successful growth experience you've ran."
+          },
+          "output": "{\"2\":\"skip\",\"15\":\"needs-answer: Are you currently a Wealthfront client?\",\"17\":\"needs-answer: LinkedIn Job Postings\",\"28\":\"skip\",\"29\":\"needs-answer: Yes\",\"31\":\"needs-answer: Highest Education Completed?\",\"32\":\"skip\",\"33\":\"needs-answer: Type your response\",\"34\":\"needs-answer: What university did you attend?\",\"35\":\"skip\",\"38\":\"needs-answer: Explain in a paragraph the most successful growth experience you've ran.\"}",
+          "usage": {
+            "completion_tokens": 109,
+            "prompt_tokens": 732,
+            "total_tokens": 841,
+            "prompt_tokens_details": {
+              "cached_tokens": 70
+            }
+          },
+          "serverTiming": {
+            "cache_n": 70,
+            "prompt_n": 662,
+            "prompt_ms": 377.917,
+            "prompt_per_token_ms": 0.5708716012084591,
+            "prompt_per_second": 1751.7073854841144,
+            "predicted_n": 109,
+            "predicted_ms": 1221.783,
+            "predicted_per_token_ms": 11.312805555555554,
+            "predicted_per_second": 88.39540245690111
+          }
+        },
+        "timing": {
+          "ms": 1654.63,
+          "start": {
+            "loadavg": "3.41 2.90 2.83 1/753 319625",
+            "ioAvg10": {
+              "some": 4.26,
+              "full": 4.03
+            }
+          },
+          "end": {
+            "loadavg": "3.22 2.87 2.82 1/728 319626",
+            "ioAvg10": {
+              "some": 3.48,
+              "full": 3.29
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"2\":\"city\",\"15\":\"needs-answer: Are you currently a Wealthfront client?\",\"17\":\"source\",\"28\":\"skip\",\"29\":\"needs-answer: Yes\",\"31\":\"needs-answer: Highest Education Completed?\",\"32\":\"skip\",\"33\":\"needs-answer: Type your response\",\"34\":\"needs-answer: What university did you attend?\",\"35\":\"skip\",\"38\":\"needs-answer: Explain in a paragraph the most successful growth experience you've ran.\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1904,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 395,
+            "output_tokens_details": {
+              "thinking_tokens": 244
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1904,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 395,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1904,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1904
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 5575,
+          "modelMs": 5446,
+          "timeToFirstTokenMs": 4598,
+          "bindings": {
+            "2": "city",
+            "15": "needs-answer: Are you currently a Wealthfront client?",
+            "17": "source",
+            "28": "skip",
+            "29": "needs-answer: Yes",
+            "31": "needs-answer: Highest Education Completed?",
+            "32": "skip",
+            "33": "needs-answer: Type your response",
+            "34": "needs-answer: What university did you attend?",
+            "35": "skip",
+            "38": "needs-answer: Explain in a paragraph the most successful growth experience you've ran."
+          }
+        },
+        "timing": {
+          "ms": 6236.12,
+          "start": {
+            "loadavg": "2.59 2.75 2.78 1/713 320337",
+            "ioAvg10": {
+              "some": 24.37,
+              "full": 23.72
+            }
+          },
+          "end": {
+            "loadavg": "2.35 2.69 2.76 1/733 320458",
+            "ioAvg10": {
+              "some": 41.99,
+              "full": 41.23
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "lever-palantir",
+      "baseline": "runs/lever-palantir/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "12": "needs-answer: English (ENG)",
+            "13": "needs-answer: Spanish (SPA)",
+            "14": "needs-answer: French (FRA)",
+            "15": "needs-answer: German (DEU)",
+            "16": "needs-answer: Japanese (JPN)",
+            "17": "needs-answer: Cantonese (CANT)",
+            "18": "needs-answer: Mandarin (MAN)",
+            "19": "needs-answer: Dutch (NLD)",
+            "20": "needs-answer: Hindi (HIN)",
+            "21": "needs-answer: Arabic (ARA)",
+            "22": "needs-answer: Danish (DAN)",
+            "23": "needs-answer: Turkish (TUR)",
+            "24": "needs-answer: Portuguese (POR)",
+            "25": "needs-answer: Hebrew (HEB)",
+            "26": "needs-answer: Swedish (SWE)",
+            "27": "needs-answer: Norwegian (NOR)",
+            "28": "needs-answer: Italian (ITA)",
+            "29": "needs-answer: Vietnamese (VIE)",
+            "30": "needs-answer: Tagalog (TGL)",
+            "31": "needs-answer: Khmer (KHM)",
+            "32": "needs-answer: Hmong (HMN)",
+            "33": "needs-answer: Telugu (TEL)",
+            "34": "needs-answer: Bengali (BNE)",
+            "35": "needs-answer: Marathi (MAR)",
+            "36": "needs-answer: Urdu (URD)",
+            "37": "needs-answer: Gujarati (GUJ)",
+            "38": "needs-answer: Lithuanian (LIT)",
+            "39": "needs-answer: Korean (KOR)",
+            "40": "needs-answer: American Sign Language (ASL)",
+            "41": "needs-answer: British Sign Language (BSL)",
+            "42": "needs-answer: Choose not to disclose",
+            "43": "needs-answer: Polish",
+            "44": "needs-answer: Other",
+            "45": "skip",
+            "46": "skip",
+            "47": "needs-answer: Yes",
+            "49": "needs-answer: Yes",
+            "51": "needs-answer: ✱",
+            "52": "needs-answer: Please tell us how you heard about this opportunity.",
+            "53": "needs-answer: What has been your favorite project or proudest accomplishment? Why?",
+            "55": "needs-answer: ✱",
+            "56": "needs-answer: How many years of relevant, post college work experience do you have?",
+            "57": "needs-answer: Yes, I consent",
+            "59": "needs-answer: Yes",
+            "61": "needs-answer: Yes"
+          },
+          "output": "{\"12\": \"needs-answer: English (ENG)\", \"13\": \"needs-answer: Spanish (SPA)\", \"14\": \"needs-answer: French (FRA)\", \"15\": \"needs-answer: German (DEU)\", \"16\": \"needs-answer: Japanese (JPN)\", \"17\": \"needs-answer: Cantonese (CANT)\", \"18\": \"needs-answer: Mandarin (MAN)\", \"19\": \"needs-answer: Dutch (NLD)\", \"20\": \"needs-answer: Hindi (HIN)\", \"21\": \"needs-answer: Arabic (ARA)\", \"22\": \"needs-answer: Danish (DAN)\", \"23\": \"needs-answer: Turkish (TUR)\", \"24\": \"needs-answer: Portuguese (POR)\", \"25\": \"needs-answer: Hebrew (HEB)\", \"26\": \"needs-answer: Swedish (SWE)\", \"27\": \"needs-answer: Norwegian (NOR)\", \"28\": \"needs-answer: Italian (ITA)\", \"29\": \"needs-answer: Vietnamese (VIE)\", \"30\": \"needs-answer: Tagalog (TGL)\", \"31\": \"needs-answer: Khmer (KHM)\", \"32\": \"needs-answer: Hmong (HMN)\", \"33\": \"needs-answer: Telugu (TEL)\", \"34\": \"needs-answer: Bengali (BNE)\", \"35\": \"needs-answer: Marathi (MAR)\", \"36\": \"needs-answer: Urdu (URD)\", \"37\": \"needs-answer: Gujarati (GUJ)\", \"38\": \"needs-answer: Lithuanian (LIT)\", \"39\": \"needs-answer: Korean (KOR)\", \"40\": \"needs-answer: American Sign Language (ASL)\", \"41\": \"needs-answer: British Sign Language (BSL)\", \"42\": \"needs-answer: Choose not to disclose\", \"43\": \"needs-answer: Polish\", \"44\": \"needs-answer: Other\", \"45\": \"skip\", \"46\": \"skip\", \"47\": \"needs-answer: Yes\", \"49\": \"needs-answer: Yes\", \"51\": \"needs-answer: ✱\", \"52\": \"needs-answer: Please tell us how you heard about this opportunity.\", \"53\": \"needs-answer: What has been your favorite project or proudest accomplishment? Why?\", \"55\": \"needs-answer: ✱\", \"56\": \"needs-answer: How many years of relevant, post college work experience do you have?\", \"57\": \"needs-answer: Yes, I consent\", \"59\": \"needs-answer: Yes\", \"61\": \"needs-answer: Yes\"}",
+          "usage": {
+            "completion_tokens": 580,
+            "prompt_tokens": 1282,
+            "total_tokens": 1862,
+            "prompt_tokens_details": {
+              "cached_tokens": 70
+            }
+          },
+          "serverTiming": {
+            "cache_n": 70,
+            "prompt_n": 1212,
+            "prompt_ms": 569.658,
+            "prompt_per_token_ms": 0.47001485148514854,
+            "prompt_per_second": 2127.5923448806125,
+            "predicted_n": 580,
+            "predicted_ms": 6628.388,
+            "predicted_per_token_ms": 11.447993091537134,
+            "predicted_per_second": 87.35155515941433
+          }
+        },
+        "timing": {
+          "ms": 7336.49,
+          "start": {
+            "loadavg": "3.22 2.87 2.82 1/728 319626",
+            "ioAvg10": {
+              "some": 3.48,
+              "full": 3.29
+            }
+          },
+          "end": {
+            "loadavg": "3.12 2.85 2.82 3/846 319823",
+            "ioAvg10": {
+              "some": 3.41,
+              "full": 3.15
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"12\":\"needs-answer: English (ENG)\",\"13\":\"needs-answer: Spanish (SPA)\",\"14\":\"needs-answer: French (FRA)\",\"15\":\"needs-answer: German (DEU)\",\"16\":\"needs-answer: Japanese (JPN)\",\"17\":\"needs-answer: Cantonese (CANT)\",\"18\":\"needs-answer: Mandarin (MAN)\",\"19\":\"needs-answer: Dutch (NLD)\",\"20\":\"needs-answer: Hindi (HIN)\",\"21\":\"needs-answer: Arabic (ARA)\",\"22\":\"needs-answer: Danish (DAN)\",\"23\":\"needs-answer: Turkish (TUR)\",\"24\":\"needs-answer: Portuguese (POR)\",\"25\":\"needs-answer: Hebrew (HEB)\",\"26\":\"needs-answer: Swedish (SWE)\",\"27\":\"needs-answer: Norwegian (NOR)\",\"28\":\"needs-answer: Italian (ITA)\",\"29\":\"needs-answer: Vietnamese (VIE)\",\"30\":\"needs-answer: Tagalog (TGL)\",\"31\":\"needs-answer: Khmer (KHM)\",\"32\":\"needs-answer: Hmong (HMN)\",\"33\":\"needs-answer: Telugu (TEL)\",\"34\":\"needs-answer: Bengali (BNE)\",\"35\":\"needs-answer: Marathi (MAR)\",\"36\":\"needs-answer: Urdu (URD)\",\"37\":\"needs-answer: Gujarati (GUJ)\",\"38\":\"needs-answer: Lithuanian (LIT)\",\"39\":\"needs-answer: Korean (KOR)\",\"40\":\"needs-answer: American Sign Language (ASL)\",\"41\":\"needs-answer: British Sign Language (BSL)\",\"42\":\"needs-answer: Choose not to disclose\",\"43\":\"needs-answer: Polish\",\"44\":\"needs-answer: Other\",\"45\":\"skip\",\"46\":\"skip\",\"47\":\"needs-answer: Yes\",\"49\":\"needs-answer: Yes\",\"51\":\"needs-answer: ✱\",\"52\":\"source\",\"53\":\"needs-answer: What has been your favorite project or proudest accomplishment? Why?\",\"55\":\"needs-answer: ✱\",\"56\":\"years\",\"57\":\"consent\",\"59\":\"needs-answer: Yes\",\"61\":\"needs-answer: Yes\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 2640,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 757,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 2640,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 757,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 2640,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 2640
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 7503,
+          "modelMs": 7372,
+          "timeToFirstTokenMs": 7486,
+          "bindings": {
+            "12": "needs-answer: English (ENG)",
+            "13": "needs-answer: Spanish (SPA)",
+            "14": "needs-answer: French (FRA)",
+            "15": "needs-answer: German (DEU)",
+            "16": "needs-answer: Japanese (JPN)",
+            "17": "needs-answer: Cantonese (CANT)",
+            "18": "needs-answer: Mandarin (MAN)",
+            "19": "needs-answer: Dutch (NLD)",
+            "20": "needs-answer: Hindi (HIN)",
+            "21": "needs-answer: Arabic (ARA)",
+            "22": "needs-answer: Danish (DAN)",
+            "23": "needs-answer: Turkish (TUR)",
+            "24": "needs-answer: Portuguese (POR)",
+            "25": "needs-answer: Hebrew (HEB)",
+            "26": "needs-answer: Swedish (SWE)",
+            "27": "needs-answer: Norwegian (NOR)",
+            "28": "needs-answer: Italian (ITA)",
+            "29": "needs-answer: Vietnamese (VIE)",
+            "30": "needs-answer: Tagalog (TGL)",
+            "31": "needs-answer: Khmer (KHM)",
+            "32": "needs-answer: Hmong (HMN)",
+            "33": "needs-answer: Telugu (TEL)",
+            "34": "needs-answer: Bengali (BNE)",
+            "35": "needs-answer: Marathi (MAR)",
+            "36": "needs-answer: Urdu (URD)",
+            "37": "needs-answer: Gujarati (GUJ)",
+            "38": "needs-answer: Lithuanian (LIT)",
+            "39": "needs-answer: Korean (KOR)",
+            "40": "needs-answer: American Sign Language (ASL)",
+            "41": "needs-answer: British Sign Language (BSL)",
+            "42": "needs-answer: Choose not to disclose",
+            "43": "needs-answer: Polish",
+            "44": "needs-answer: Other",
+            "45": "skip",
+            "46": "skip",
+            "47": "needs-answer: Yes",
+            "49": "needs-answer: Yes",
+            "51": "needs-answer: ✱",
+            "52": "source",
+            "53": "needs-answer: What has been your favorite project or proudest accomplishment? Why?",
+            "55": "needs-answer: ✱",
+            "56": "years",
+            "57": "consent",
+            "59": "needs-answer: Yes",
+            "61": "needs-answer: Yes"
+          }
+        },
+        "timing": {
+          "ms": 8072.57,
+          "start": {
+            "loadavg": "2.35 2.69 2.76 1/733 320458",
+            "ioAvg10": {
+              "some": 41.99,
+              "full": 41.23
+            }
+          },
+          "end": {
+            "loadavg": "2.48 2.72 2.77 1/714 320748",
+            "ioAvg10": {
+              "some": 44.28,
+              "full": 43.17
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "lever-zoox",
+      "baseline": "runs/lever-zoox/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "4": "skip",
+            "5": "skip",
+            "6": "skip",
+            "7": "skip",
+            "8": "skip",
+            "9": "skip",
+            "10": "skip",
+            "11": "skip",
+            "12": "skip",
+            "13": "skip",
+            "14": "skip",
+            "21": "skip",
+            "22": "needs-answer: ✱",
+            "23": "needs-answer: ✱",
+            "24": "needs-answer: Zoox Ads / Social Media",
+            "25": "needs-answer: LinkedIn",
+            "26": "needs-answer: Event, Media Interview, or other PR",
+            "27": "needs-answer: Recruiter Outreach",
+            "28": "needs-answer: Employee Referral",
+            "29": "needs-answer: CVPR Conference",
+            "30": "needs-answer: SHPE Conference",
+            "31": "needs-answer: Other",
+            "32": "skip"
+          },
+          "output": "{\"4\":\"skip\",\"5\":\"skip\",\"6\":\"skip\",\"7\":\"skip\",\"8\":\"skip\",\"9\":\"skip\",\"10\":\"skip\",\"11\":\"skip\",\"12\":\"skip\",\"13\":\"skip\",\"14\":\"skip\",\"21\":\"skip\",\"22\":\"needs-answer: ✱\",\"23\":\"needs-answer: ✱\",\"24\":\"needs-answer: Zoox Ads / Social Media\",\"25\":\"needs-answer: LinkedIn\",\"26\":\"needs-answer: Event, Media Interview, or other PR\",\"27\":\"needs-answer: Recruiter Outreach\",\"28\":\"needs-answer: Employee Referral\",\"29\":\"needs-answer: CVPR Conference\",\"30\":\"needs-answer: SHPE Conference\",\"31\":\"needs-answer: Other\",\"32\":\"skip\"}",
+          "usage": {
+            "completion_tokens": 163,
+            "prompt_tokens": 727,
+            "total_tokens": 890,
+            "prompt_tokens_details": {
+              "cached_tokens": 70
+            }
+          },
+          "serverTiming": {
+            "cache_n": 70,
+            "prompt_n": 657,
+            "prompt_ms": 370.436,
+            "prompt_per_token_ms": 0.5638295281582952,
+            "prompt_per_second": 1773.5857206103078,
+            "predicted_n": 163,
+            "predicted_ms": 1907.545,
+            "predicted_per_token_ms": 11.77496913580247,
+            "predicted_per_second": 84.92591262591446
+          }
+        },
+        "timing": {
+          "ms": 2357.34,
+          "start": {
+            "loadavg": "3.12 2.85 2.82 3/846 319823",
+            "ioAvg10": {
+              "some": 3.41,
+              "full": 3.15
+            }
+          },
+          "end": {
+            "loadavg": "3.11 2.86 2.82 1/832 319840",
+            "ioAvg10": {
+              "some": 2.79,
+              "full": 2.58
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"4\":\"skip\",\"5\":\"skip\",\"6\":\"skip\",\"7\":\"skip\",\"8\":\"skip\",\"9\":\"skip\",\"10\":\"skip\",\"11\":\"skip\",\"12\":\"skip\",\"13\":\"skip\",\"14\":\"skip\",\"21\":\"skip\",\"22\":\"needs-answer: ✱\",\"23\":\"needs-answer: ✱\",\"24\":\"skip\",\"25\":\"skip\",\"26\":\"skip\",\"27\":\"skip\",\"28\":\"skip\",\"29\":\"skip\",\"30\":\"skip\",\"31\":\"source\",\"32\":\"source\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1814,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 373,
+            "output_tokens_details": {
+              "thinking_tokens": 218
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1814,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 373,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1814,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1814
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 6410,
+          "modelMs": 6293,
+          "timeToFirstTokenMs": 5362,
+          "bindings": {
+            "4": "skip",
+            "5": "skip",
+            "6": "skip",
+            "7": "skip",
+            "8": "skip",
+            "9": "skip",
+            "10": "skip",
+            "11": "skip",
+            "12": "skip",
+            "13": "skip",
+            "14": "skip",
+            "21": "skip",
+            "22": "needs-answer: ✱",
+            "23": "needs-answer: ✱",
+            "24": "skip",
+            "25": "skip",
+            "26": "skip",
+            "27": "skip",
+            "28": "skip",
+            "29": "skip",
+            "30": "skip",
+            "31": "source",
+            "32": "source"
+          }
+        },
+        "timing": {
+          "ms": 6974.89,
+          "start": {
+            "loadavg": "2.48 2.72 2.77 1/714 320748",
+            "ioAvg10": {
+              "some": 44.28,
+              "full": 43.17
+            }
+          },
+          "end": {
+            "loadavg": "2.18 2.64 2.75 1/822 321041",
+            "ioAvg10": {
+              "some": 26.87,
+              "full": 26.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "ashby-notion",
+      "baseline": "runs/ashby-notion/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "8": "skip",
+            "13": "skip",
+            "19": "skip",
+            "26": "skip",
+            "29": "skip",
+            "30": "skip",
+            "31": "skip",
+            "32": "skip",
+            "33": "skip",
+            "34": "skip",
+            "35": "skip",
+            "36": "skip"
+          },
+          "output": "{\"8\": \"skip\", \"13\": \"skip\", \"19\": \"skip\", \"26\": \"skip\", \"29\": \"skip\", \"30\": \"skip\", \"31\": \"skip\", \"32\": \"skip\", \"33\": \"skip\", \"34\": \"skip\", \"35\": \"skip\", \"36\": \"skip\"}",
+          "usage": {
+            "completion_tokens": 84,
+            "prompt_tokens": 611,
+            "total_tokens": 695,
+            "prompt_tokens_details": {
+              "cached_tokens": 211
+            }
+          },
+          "serverTiming": {
+            "cache_n": 211,
+            "prompt_n": 400,
+            "prompt_ms": 290.592,
+            "prompt_per_token_ms": 0.72648,
+            "prompt_per_second": 1376.500385420108,
+            "predicted_n": 84,
+            "predicted_ms": 947.976,
+            "predicted_per_token_ms": 11.421397590361446,
+            "predicted_per_second": 87.55495919727925
+          }
+        },
+        "timing": {
+          "ms": 1298.37,
+          "start": {
+            "loadavg": "3.11 2.86 2.82 1/832 319840",
+            "ioAvg10": {
+              "some": 2.79,
+              "full": 2.58
+            }
+          },
+          "end": {
+            "loadavg": "3.11 2.86 2.82 2/710 319840",
+            "ioAvg10": {
+              "some": 2.79,
+              "full": 2.58
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"8\":\"skip\",\"13\":\"skip\",\"19\":\"skip\",\"26\":\"skip\",\"29\":\"skip\",\"30\":\"skip\",\"31\":\"skip\",\"32\":\"skip\",\"33\":\"skip\",\"34\":\"source\",\"35\":\"skip\",\"36\":\"skip\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1644,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 158,
+            "output_tokens_details": {
+              "thinking_tokens": 82
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1644,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 158,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1644,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1644
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 2936,
+          "modelMs": 2811,
+          "timeToFirstTokenMs": 2869,
+          "bindings": {
+            "8": "skip",
+            "13": "skip",
+            "19": "skip",
+            "26": "skip",
+            "29": "skip",
+            "30": "skip",
+            "31": "skip",
+            "32": "skip",
+            "33": "skip",
+            "34": "source",
+            "35": "skip",
+            "36": "skip"
+          }
+        },
+        "timing": {
+          "ms": 3579.3,
+          "start": {
+            "loadavg": "2.18 2.64 2.75 1/822 321041",
+            "ioAvg10": {
+              "some": 26.87,
+              "full": 26.01
+            }
+          },
+          "end": {
+            "loadavg": "2.18 2.64 2.75 1/705 321106",
+            "ioAvg10": {
+              "some": 18.46,
+              "full": 17.89
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "ashby-openai",
+      "baseline": "runs/ashby-openai/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "8": "skip",
+            "12": "skip",
+            "19": "skip",
+            "24": "skip",
+            "27": "skip",
+            "30": "skip",
+            "32": "needs-answer: What percentage of time do you generally enjoy spending coding?",
+            "33": "skip",
+            "40": "needs-answer: How many years of industry experience do you have?",
+            "42": "skip",
+            "43": "skip"
+          },
+          "output": "{\"8\": \"skip\", \"12\": \"skip\", \"19\": \"skip\", \"24\": \"skip\", \"27\": \"skip\", \"30\": \"skip\", \"32\": \"needs-answer: What percentage of time do you generally enjoy spending coding?\", \"33\": \"skip\", \"40\": \"needs-answer: How many years of industry experience do you have?\", \"42\": \"skip\", \"43\": \"skip\"}",
+          "usage": {
+            "completion_tokens": 100,
+            "prompt_tokens": 684,
+            "total_tokens": 784,
+            "prompt_tokens_details": {
+              "cached_tokens": 211
+            }
+          },
+          "serverTiming": {
+            "cache_n": 211,
+            "prompt_n": 473,
+            "prompt_ms": 299.698,
+            "prompt_per_token_ms": 0.6336109936575053,
+            "prompt_per_second": 1578.2554438134391,
+            "predicted_n": 100,
+            "predicted_ms": 1165.495,
+            "predicted_per_token_ms": 11.772676767676767,
+            "predicted_per_second": 84.94244934555704
+          }
+        },
+        "timing": {
+          "ms": 1470.04,
+          "start": {
+            "loadavg": "3.11 2.86 2.82 2/710 319840",
+            "ioAvg10": {
+              "some": 2.79,
+              "full": 2.58
+            }
+          },
+          "end": {
+            "loadavg": "3.11 2.86 2.82 1/723 319864",
+            "ioAvg10": {
+              "some": 2.29,
+              "full": 2.11
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"8\":\"resume\",\"12\":\"skip\",\"19\":\"skip\",\"24\":\"skip\",\"27\":\"skip\",\"30\":\"skip\",\"32\":\"needs-answer: What percentage of time do you generally enjoy spending coding?\",\"33\":\"skip\",\"40\":\"years\",\"42\":\"consent\",\"43\":\"consent\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 1740,
+            "cache_read_input_tokens": 2415,
+            "output_tokens": 306,
+            "output_tokens_details": {
+              "thinking_tokens": 213
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1740,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 306,
+                "cache_read_input_tokens": 2415,
+                "cache_creation_input_tokens": 1740,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 1740
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 5323,
+          "modelMs": 5194,
+          "timeToFirstTokenMs": 4767,
+          "bindings": {
+            "8": "resume",
+            "12": "skip",
+            "19": "skip",
+            "24": "skip",
+            "27": "skip",
+            "30": "skip",
+            "32": "needs-answer: What percentage of time do you generally enjoy spending coding?",
+            "33": "skip",
+            "40": "years",
+            "42": "consent",
+            "43": "consent"
+          }
+        },
+        "timing": {
+          "ms": 5948.94,
+          "start": {
+            "loadavg": "2.18 2.64 2.75 1/705 321106",
+            "ioAvg10": {
+              "some": 18.46,
+              "full": 17.89
+            }
+          },
+          "end": {
+            "loadavg": "2.00 2.60 2.73 2/696 321184",
+            "ioAvg10": {
+              "some": 10.31,
+              "full": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "entry": "ashby-ramp",
+      "baseline": "runs/ashby-ramp/local.json",
+      "qwen35": {
+        "value": {
+          "model": "Qwen3.5-4B-Q4_K_M",
+          "bindings": {
+            "8": "skip",
+            "20": "needs-answer: What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+            "21": "needs-answer: Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.",
+            "22": "needs-answer: Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+            "25": "skip",
+            "28": "skip",
+            "29": "skip"
+          },
+          "output": "{\"8\":\"skip\",\"20\":\"needs-answer: What do you rate your SwiftUI experience 1 to 10 (10 being expert)?\",\"21\":\"needs-answer: Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.\",\"22\":\"needs-answer: Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.\",\"25\":\"skip\",\"28\":\"skip\",\"29\":\"skip\"}",
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 583,
+            "total_tokens": 686,
+            "prompt_tokens_details": {
+              "cached_tokens": 211
+            }
+          },
+          "serverTiming": {
+            "cache_n": 211,
+            "prompt_n": 372,
+            "prompt_ms": 277.408,
+            "prompt_per_token_ms": 0.745720430107527,
+            "prompt_per_second": 1340.985119390933,
+            "predicted_n": 103,
+            "predicted_ms": 1162.877,
+            "predicted_per_token_ms": 11.400754901960784,
+            "predicted_per_second": 87.71348990477928
+          }
+        },
+        "timing": {
+          "ms": 1498.76,
+          "start": {
+            "loadavg": "3.11 2.86 2.82 1/723 319864",
+            "ioAvg10": {
+              "some": 2.29,
+              "full": 2.11
+            }
+          },
+          "end": {
+            "loadavg": "3.02 2.84 2.81 1/758 319936",
+            "ioAvg10": {
+              "some": 2.23,
+              "full": 2.09
+            }
+          }
+        }
+      },
+      "opus": {
+        "value": {
+          "model": "claude-opus-5-5",
+          "output": "{\"8\":\"skip\",\"20\":\"needs-answer: What do you rate your SwiftUI experience 1 to 10 (10 being expert)?\",\"21\":\"needs-answer: Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.\",\"22\":\"needs-answer: Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.\",\"25\":\"skip\",\"28\":\"skip\",\"29\":\"skip\"}",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4008,
+            "output_tokens": 154,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 154,
+                "cache_read_input_tokens": 4008,
+                "cache_creation_input_tokens": 0,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cliMs": 2779,
+          "modelMs": 2590,
+          "timeToFirstTokenMs": 2759,
+          "bindings": {
+            "8": "skip",
+            "20": "needs-answer: What do you rate your SwiftUI experience 1 to 10 (10 being expert)?",
+            "21": "needs-answer: Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences.",
+            "22": "needs-answer: Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe.",
+            "25": "skip",
+            "28": "skip",
+            "29": "skip"
+          }
+        },
+        "timing": {
+          "ms": 3569.43,
+          "start": {
+            "loadavg": "2.00 2.60 2.73 2/696 321184",
+            "ioAvg10": {
+              "some": 10.31,
+              "full": 10
+            }
+          },
+          "end": {
+            "loadavg": "2.00 2.59 2.73 1/727 321308",
+            "ioAvg10": {
+              "some": 8.45,
+              "full": 8.19
+            }
+          }
+        }
+      }
+    }
+  ],
+  "load": {
+    "timing": {
+      "ms": 55858.8,
+      "start": {
+        "loadavg": "1.93 2.48 2.70 4/751 318319",
+        "ioAvg10": {
+          "some": 11.81,
+          "full": 10.82
+        }
+      },
+      "end": {
+        "loadavg": "3.60 2.91 2.83 1/795 319278",
+        "ioAvg10": {
+          "some": 21.89,
+          "full": 21.01
+        }
+      }
+    }
+  },
+  "gpuLoaded": {
+    "value": {
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "usedMiB": 5893,
+      "totalMiB": 8192
+    },
+    "timing": {
+      "ms": 52.13,
+      "start": {
+        "loadavg": "3.60 2.91 2.83 1/795 319278",
+        "ioAvg10": {
+          "some": 21.89,
+          "full": 21.01
+        }
+      },
+      "end": {
+        "loadavg": "3.60 2.91 2.83 1/795 319280",
+        "ioAvg10": {
+          "some": 21.89,
+          "full": 21.01
+        }
+      }
+    }
+  },
+  "warmup": {
+    "value": {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "bindings": {
+        "ready": "skip"
+      },
+      "output": "{\"ready\":\"skip\"}",
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 20,
+        "total_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "serverTiming": {
+        "cache_n": 0,
+        "prompt_n": 20,
+        "prompt_ms": 13884.109,
+        "prompt_per_token_ms": 694.20545,
+        "prompt_per_second": 1.4404957494931794,
+        "predicted_n": 6,
+        "predicted_ms": 66.411,
+        "predicted_per_token_ms": 13.2822,
+        "predicted_per_second": 75.28873228832572
+      }
+    },
+    "timing": {
+      "ms": 13956.83,
+      "start": {
+        "loadavg": "3.60 2.91 2.83 1/795 319280",
+        "ioAvg10": {
+          "some": 21.89,
+          "full": 21.01
+        }
+      },
+      "end": {
+        "loadavg": "3.10 2.83 2.81 1/753 319524",
+        "ioAvg10": {
+          "some": 7.61,
+          "full": 7.09
+        }
+      }
+    }
+  },
+  "shutdown": {
+    "timing": {
+      "ms": 1490.21,
+      "start": {
+        "loadavg": "3.02 2.84 2.81 1/758 319936",
+        "ioAvg10": {
+          "some": 2.23,
+          "full": 2.09
+        }
+      },
+      "end": {
+        "loadavg": "3.02 2.84 2.81 1/732 319937",
+        "ioAvg10": {
+          "some": 11.25,
+          "full": 11.13
+        }
+      }
+    }
+  },
+  "gpuAfter": {
+    "value": {
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "usedMiB": 2937,
+      "totalMiB": 8192
+    },
+    "timing": {
+      "ms": 62.42,
+      "start": {
+        "loadavg": "3.02 2.84 2.81 1/732 319937",
+        "ioAvg10": {
+          "some": 11.25,
+          "full": 11.13
+        }
+      },
+      "end": {
+        "loadavg": "3.02 2.84 2.81 2/732 319939",
+        "ioAvg10": {
+          "some": 11.25,
+          "full": 11.13
+        }
+      }
+    }
+  }
+}

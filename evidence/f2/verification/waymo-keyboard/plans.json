@@ -1,0 +1,213 @@
+{
+  "local": {
+    "sections": {},
+    "forms": {}
+  },
+  "opus": {
+    "sections": {
+      "061f28b3e560c475c9b00b4b": {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "af056fb81e4639a7821f86f9": {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "3c4d394460f16d29867df146": {
+        "name": "screening",
+        "hash": "3c4d394460f16d29867df146",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "resume",
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "Discipline *"
+          },
+          {
+            "needs-answer": "Start date month *"
+          },
+          {
+            "needs-answer": "Start date year *"
+          },
+          {
+            "needs-answer": "End date month *"
+          },
+          {
+            "needs-answer": "End date year *"
+          },
+          "source",
+          {
+            "needs-answer": "Do you require work authorization? *"
+          },
+          {
+            "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+          },
+          {
+            "needs-answer": "*"
+          },
+          {
+            "needs-answer": "Would you require an export license under the circumstances described below? *"
+          },
+          {
+            "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+          },
+          {
+            "needs-answer": ""
+          },
+          "skip",
+          "consent",
+          "full",
+          "consent",
+          {
+            "needs-answer": ""
+          },
+          {
+            "needs-answer": "Please indicate your gender *"
+          },
+          {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          }
+        ]
+      },
+      "827d09b3c9d6b6ff14907fa6": {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      }
+    },
+    "forms": {
+      "9e47b3af1d7f4852642ad75c": {
+        "hash": "9e47b3af1d7f4852642ad75c",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "3c4d394460f16d29867df146",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "resume",
+              {
+                "needs-answer": "School *"
+              },
+              {
+                "needs-answer": "Degree *"
+              },
+              {
+                "needs-answer": "Discipline *"
+              },
+              {
+                "needs-answer": "Start date month *"
+              },
+              {
+                "needs-answer": "Start date year *"
+              },
+              {
+                "needs-answer": "End date month *"
+              },
+              {
+                "needs-answer": "End date year *"
+              },
+              "source",
+              {
+                "needs-answer": "Do you require work authorization? *"
+              },
+              {
+                "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+              },
+              {
+                "needs-answer": "*"
+              },
+              {
+                "needs-answer": "Would you require an export license under the circumstances described below? *"
+              },
+              {
+                "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+              },
+              {
+                "needs-answer": ""
+              },
+              "skip",
+              "consent",
+              "full",
+              "consent",
+              {
+                "needs-answer": ""
+              },
+              {
+                "needs-answer": "Please indicate your gender *"
+              },
+              {
+                "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+              },
+              {
+                "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

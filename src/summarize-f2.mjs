@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { matches } from './prove.mjs';
 
 const dir = process.env.FC_EVIDENCE ?? 'evidence/f2';
 async function json(path) {
@@ -10,6 +11,10 @@ async function optional(path) {
 }
 
 const corpus = await json('fixtures/corpus-f2.json');
+const profile = await json('fixtures/profile.json');
+const items = await json('fixtures/items.json');
+const poshmark = await json('fixtures/items-f2-poshmark.json');
+const byEntry = new Map(corpus.map(entry => [entry.id, entry]));
 const modes = ['local', 'cache', 'opus'];
 const rows = await Promise.all(corpus.map(async entry => ({
   ...entry, runs: Object.fromEntries(await Promise.all(modes.map(async mode => {
@@ -26,7 +31,7 @@ const count = (values, key) => Object.fromEntries(Object.entries(grouped(values,
 const sum = (values, get) => values.reduce((total, value) => total + (get(value) ?? 0), 0);
 const present = run => run?.coverage?.filter(field => field.present) ?? [];
 
-export function stats(values) {
+function stats(values) {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
   const n = sorted.length;
   if (!n) return { n };
@@ -56,12 +61,25 @@ function latency(data) {
   };
 }
 
+function audit(run) {
+  const entry = byEntry.get(run.entry);
+  const item = (run.entry === 'offline-poshmark' ? poshmark : items)[run.mode === 'cache' ? 1 : 0];
+  const data = entry.family === 'offline' ? { ...item, photo: 'anorha-test.png' } :
+    entry.family === 'custom' ? run.entry === 'custom-select2' ? { state: run.mode === 'cache' ? 'New York' : 'California' } :
+      { date: run.at.slice(0, 10) } : profile;
+  return run.coverage.filter(field => Object.hasOwn(data, field.key)).map(field => {
+    const proof = run.fields.find(row => field.ids.includes(row.id) || entry.family === 'offline' && field.key === row.key);
+    return matches(field.key, data[field.key], proof?.onPage, entry.family);
+  });
+}
+
 const modeStats = Object.fromEntries(modes.map(mode => {
   const visits = runs.filter(run => run.mode === mode);
   const attempts = visits.filter(scored);
   const full = attempts.filter(complete);
   const hits = attempts.filter(run => run.cache.whole);
   const misses = attempts.filter(run => !run.cache.whole);
+  const audited = attempts.flatMap(audit);
   const fields = attempts.flatMap(run => run.fields);
   const fillable = fields.filter(field => field.asked !== undefined);
   const byKind = Object.fromEntries(Object.entries(grouped(fillable, field => field.kind)).map(([kind, fields]) => [
@@ -70,6 +88,7 @@ const modeStats = Object.fromEntries(modes.map(mode => {
   ]));
   return [mode, {
     visits: visits.length, attempts: attempts.length, complete: full.length,
+    referenceFields: { asked: audited.length, proven: audited.filter(Boolean).length },
     fields: { asked: fillable.length, proven: fillable.filter(field => field.match).length, byKind },
     needs: sum(visits, run => run.needs.length),
     gates: count(visits.filter(run => run.gate), run => run.gate),
@@ -148,7 +167,7 @@ if (!process.argv.includes('--tables')) {
     if (!run) return '-';
     if (!scored(run)) return `Load ${run.load?.number ?? '-'} · ${run.gate ?? 'driver error'}. ${link(run)}`;
     const { result, timing } = run;
-    return `Load ${run.load.number} · ${result.proven}/${result.asked} · ${result.needs} Q · ${sec(timing.observeInfer?.ms)} / ${sec(timing.modelMs)} / ${sec(timing.actionAndProof?.ms)} / ${sec(timing.pageToProven?.ms)} s · ${run.rounds.length}r${run.cache.whole ? ' · whole' : run.cache.sections.length ? ' · section' : ''}. ${link(run)}`;
+    return `Load ${run.load.number} · ${result.proven}/${result.asked} · ${result.needs} questions · ${sec(timing.observeInfer?.ms)} / ${sec(timing.modelMs)} / ${sec(timing.actionAndProof?.ms)} / ${sec(timing.pageToProven?.ms)} s · ${run.rounds.length}r${run.cache.whole ? ' · whole' : run.cache.sections.length ? ' · section' : ''}. ${link(run)}`;
   };
   console.log('| System | Company | Posting or fixture |\n| --- | --- | --- |');
   for (const row of rows) console.log(`| ${row.family} | ${row.company} | [${row.title.replaceAll('|', '\\|')}](${row.fixture ? 'fc/fixtures/' + row.fixture : row.url}) |`);
