@@ -21,5 +21,5 @@ COPY server ./server
 COPY src ./src
 COPY test/support/offline.mjs ./test/support/offline.mjs
 COPY hosted/browser-server.mjs hosted/fixture-server.mjs hosted/fixture.html hosted/fixture-probes.js \
-    hosted/network.mjs hosted/offline.mjs hosted/probe.mjs hosted/policy.py hosted/run-proxy.sh ./hosted/
+    hosted/browser-rpc.mjs hosted/network.mjs hosted/offline.mjs hosted/probe.mjs hosted/policy.py hosted/run-proxy.sh ./hosted/
 USER 1000:1000

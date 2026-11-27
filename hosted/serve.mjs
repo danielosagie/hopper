@@ -1,12 +1,13 @@
 import { execFile, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
-import { createConnection, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { defaultDirectory, maxSessions as defaultMaxSessions, port as defaultPort } from '../server/config.mjs';
+import { startServer as startHost } from '../server/index.mjs';
+import { connectBrowser } from './browser-rpc.mjs';
 import { pause, swapReady } from '../src/timing.mjs';
 
 const exec = promisify(execFile);
@@ -43,7 +44,7 @@ async function waitFor(runtime, file, container) {
 
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
-  modelUrl, fixtures = false,
+  model = true, modelUrl, fixtures = false,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -64,16 +65,8 @@ export async function startServer({
   const internet = project + '-internet';
   const containers = [];
   const networks = [];
-  const sockets = new Set();
-  const relay = createServer(client => {
-    const upstream = createConnection(join(runtime, 'api.sock'));
-    sockets.add(client);
-    client.on('error', () => upstream.destroy());
-    upstream.on('error', () => client.destroy());
-    client.on('close', () => { sockets.delete(client); upstream.destroy(); });
-    upstream.on('close', () => client.destroy());
-    client.pipe(upstream).pipe(client);
-  });
+  const browserRuntime = await mkdtemp(join(tmpdir(), 'fc-hosted-browser-'));
+  let server;
   const common = ['--init', '--user', `${process.getuid()}:${process.getgid()}`, '--cap-drop=ALL',
     '--security-opt=no-new-privileges', '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,mode=1777,size=536870912',
     '--mount', `type=bind,source=${runtime},target=/run/fc`];
@@ -83,27 +76,21 @@ export async function startServer({
   };
   let closing;
   const close = () => closing ??= (async () => {
-    relay.close();
-    for (const client of sockets) client.destroy();
     const failures = [];
     async function cleanup(operation) {
       try { await operation(); } catch (error) {
         if (!/No such container|not found/.test(error.stderr ?? '')) failures.push(error);
       }
     }
+    await cleanup(() => server?.close());
     if (containers.includes(browser)) await cleanup(() => docker('stop', '-t', '15', browser));
     await Promise.all(containers.map(name => cleanup(() => docker('rm', '-f', name))));
     await Promise.all(networks.map(name => cleanup(() => docker('network', 'rm', name))));
-    await rm(runtime, { recursive: true, force: true });
+    await Promise.all([runtime, browserRuntime].map(path => rm(path, { recursive: true, force: true })));
     if (failures.length) throw new AggregateError(failures, 'Hosted container cleanup failed.');
   })();
 
   try {
-    await new Promise((done, fail) => {
-      relay.once('error', fail);
-      relay.listen(port, '127.0.0.1', done);
-    });
-    port = relay.address().port;
     await docker('network', 'create', '--internal', '--opt', 'com.docker.network.bridge.gateway_mode_ipv4=isolated', internal);
     networks.push(internal);
     if (!fixtures) {
@@ -119,15 +106,18 @@ export async function startServer({
     ], ['sh', 'hosted/run-proxy.sh']);
     await waitFor(runtime, 'egress.sock', proxy);
     await launch(browser, [
-      '--network', 'none', '--shm-size', '256m', '-e', 'HOME=/tmp/fc-browser', '-e', 'FC_HOME=/state',
-      '-e', `FC_PORT=${port}`, '-e', `FC_MAX_SESSIONS=${maxSessions}`,
+      '--network', 'none', '--shm-size', '256m', '-e', 'HOME=/tmp/fc-browser',
+      '-e', `FC_MAX_SESSIONS=${maxSessions}`,
       ...(fixtures ? ['-e', 'FC_HOSTED_FIXTURES=1'] : []),
-      '--mount', `type=bind,source=${directory},target=/state`,
+      '--mount', `type=bind,source=${browserRuntime},target=/run/fc-browser`,
     ], ['node', 'hosted/browser-server.mjs']);
-    await waitFor(runtime, 'api.sock', browser);
-    const url = 'http://127.0.0.1:' + port;
-    return { url, tokenPath: join(directory, 'token'), approverTokenPath: join(directory, 'approver-token'),
-      modelReady: Promise.resolve(), close, containers: { browser, proxy, origin: fixtures ? origin : undefined } };
+    await waitFor(browserRuntime, 'browser.sock', browser);
+    server = await startHost({ directory, port, maxSessions, hosted: true, model,
+      cloudVerification: false, migrate: false, admitNavigation: null,
+      resolveEntry: fixtures ? (await import('./offline.mjs')).resolveEntry : undefined,
+      browser: () => connectBrowser(join(browserRuntime, 'browser.sock')),
+    });
+    return { ...server, close, containers: { browser, proxy, origin: fixtures ? origin : undefined } };
   } catch (error) {
     try { await close(); } catch (cleanup) { throw new AggregateError([error, cleanup], error.message); }
     throw error;

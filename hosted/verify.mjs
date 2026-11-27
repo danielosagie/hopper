@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { createClient } from '../sdk/index.mjs';
 import { startServer as headless } from '../server/index.mjs';
-import { swapReady } from '../src/timing.mjs';
-import { offline, resolveEntry } from './offline.mjs';
+import { clock, swapReady } from '../src/timing.mjs';
+import { modelFixture, offline, resolveEntry } from './offline.mjs';
 import { probes } from './probe.mjs';
 import { startServer as hosted } from './serve.mjs';
 
@@ -35,7 +35,28 @@ try {
     baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim(),
   });
   const [remote, direct] = await Promise.all([connect(isolated), connect(local)]);
+  await isolated.modelReady;
+  const healthResponse = await fetch(isolated.url + '/v1/health', {
+    headers: { Authorization: 'Bearer ' + (await readFile(isolated.tokenPath, 'utf8')).trim() },
+  });
+  assert.equal(healthResponse.status, 200);
+  const health = await healthResponse.json();
+  assert.equal(health.model.status, 'ready');
   const { browser, proxy, origin } = isolated.containers;
+  const inspection = JSON.parse(await call('inspect', browser))[0];
+  assert.equal(inspection.HostConfig.NetworkMode, 'none');
+  const mounts = inspection.Mounts.map(mount => mount.Destination).sort();
+  assert.deepEqual(mounts, ['/run/fc', '/run/fc-browser']);
+  const elapsed = clock();
+  const bound = await remote.fill(modelFixture, { company: 'Example Test Company' }, { adapter: 'hosted' });
+  const timing = elapsed();
+  const receipt = await remote.runs.get(bound.runId);
+  assert.equal(receipt.rounds.length, 1, JSON.stringify(receipt.rounds));
+  assert.equal(bound.proof.find(field => field.key === 'company')?.match, true, JSON.stringify(bound.proof));
+  assert.equal(receipt.safety.verified, true);
+  for (const key of ['commitClicks', 'submits', 'writesReleased']) assert.equal(receipt.safety[key], 0);
+  await save('model-binding', { health, network: inspection.HostConfig.NetworkMode, mounts, timing,
+    rounds: receipt.rounds, proof: bound.proof, safety: receipt.safety });
   const net = JSON.parse(await call('inspect', '--format', '{{json .NetworkSettings.Networks}}', origin));
   const address = Object.values(net)[0].IPAddress;
   const fresh = await call('exec', browser, 'node', 'hosted/probe.mjs', address);
@@ -50,8 +71,9 @@ try {
     const run = await remote.runs.get(result.runId);
     assert.equal(run.proof[0]?.match, true, JSON.stringify({ probe, run }));
     assert.equal(run.safety.verified, true);
-    assert.equal(run.safety.writesReleased, 0);
-    withBrowser.push({ probe, audit: run.safety.requests.filter(row => row.outcome === 'blocked'),
+    for (const key of ['commitClicks', 'submits', 'writesReleased']) assert.equal(run.safety[key], 0);
+    withBrowser.push({ probe, safety: { verified: run.safety.verified, writesReleased: run.safety.writesReleased,
+      submits: run.safety.submits, commitClicks: run.safety.commitClicks }, audit: run.safety.requests.filter(row => row.outcome === 'blocked'),
       egress: (await logs(proxy)).slice(start).filter(row => row.decision === 'deny') });
   }
   const upstream = await logs(origin);

@@ -62,13 +62,14 @@ function jsonView(session) {
 async function refresh(session, listeners = false) {
   const observed = await session.target.snapshot(listeners);
   session.observed = observed;
+  if (observed.registry) session.registry = new Map(observed.registry);
   session.controls = infer(observed, session.registry, {
     focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
   });
   return { nodes: observed.nodes, controls: session.controls };
 }
 
-function operation(field) {
+export function operation(field) {
   if (field.kind === 'dropdown' || field.kind === 'choice') return 'choose';
   if (field.kind === 'toggle') return 'check';
   if (field.kind === 'file') return 'upload';
@@ -97,7 +98,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
   async function prepare(entry, target, runId, navigation, timings = {}, navigationError) {
     const session = { runId, entry, target, navigation, registry: new Map(), timings,
       controls: [], shape: { hash: null }, gate: null };
-    session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
+    session.actor = target.createActor?.(recipes) ?? new Actor(entry, recipes, async () => (await refresh(session)).controls);
     session.actor.optionReads = target.optionReads;
     session.actor.nativePickerClicks = target.nativePickerClicks;
     session.actor.recordValue = target.recordValue;
