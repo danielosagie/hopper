@@ -190,15 +190,16 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       cdp.on('Page.loadEventFired', changed);
     }
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
-    if (shared) cdp.on('FC.networkBlocked', ({ method, url, resource, teardown }) => {
-      requests.push({ method, url, resource, teardown, frozen: true, outcome: 'blocked', source: 'dnr',
+    if (shared) cdp.on('FC.networkBlocked', ({ method, url, resource, teardown, frozen, source }) => {
+      requests.push({ method, url, resource, teardown, frozen: frozen ?? true, outcome: 'blocked', source: source ?? 'dnr',
         possibleSubmit: possibleSubmit(new URL(url), method) });
     });
     if (shared) cdp.on('Runtime.bindingCalled', ({ name, payload }) => {
-      if (name !== '__fcTeardownAttempt' || !tearingDown) return;
+      if (name !== '__fcTeardownAttempt' || !frozen && !tearingDown) return;
       try {
-        const { method, url, resource } = JSON.parse(payload);
-        requests.push({ method, url: cleanUrl(url), resource, frozen: true, teardown: true, outcome: 'blocked', source: 'pagehide' });
+        const { method, url, resource, leaving } = JSON.parse(payload);
+        requests.push({ method, url: cleanUrl(url), resource, frozen: true, teardown: tearingDown,
+          outcome: 'blocked', source: leaving ? 'pagehide' : 'document' });
       } catch {}
     });
     cdp.on('Runtime.executionContextCreated', ({ context }) => {

@@ -16,10 +16,14 @@ function bridge(socket, codec) {
   });
   const send = (message, failed = () => socket.terminate()) =>
     codec.send(message, frame => socket.send(frame, error => { if (error) failed(error); }), failed);
-  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, slot = 0, sessionId, ping }) => {
+  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, errorCode, method, params, slot = 0, sessionId, ping }) => {
     if (method === 'ping') send({ method: 'pong', ping });
     else if (typeof method === 'string') events.emit(`${slot}:${sessionId ?? ''}:${method}`, params);
-    else pending.get(id)?.(error ? Error(error) : null, result);
+    else {
+      const failure = errorCode === 'extension_browsing' ?
+        new HttpError(409, errorCode, 'Turn off browse mode before starting a run.') : error ? Error(error) : null;
+      pending.get(id)?.(failure, result);
+    }
   }, () => socket.close(1003)));
   function call(op, details = {}) {
     if (socket.readyState !== socket.OPEN) return Promise.reject(Error('Extension disconnected'));
