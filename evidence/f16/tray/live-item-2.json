@@ -1,0 +1,125 @@
+{
+  "status": 200,
+  "ok": true,
+  "proof": [
+    {
+      "field": "photoPaths",
+      "matches": true,
+      "onPage": 1
+    },
+    {
+      "field": "title",
+      "matches": true,
+      "onPage": "Anorha test - Leather chelsea boots"
+    },
+    {
+      "field": "price",
+      "matches": true,
+      "onPage": "$120"
+    },
+    {
+      "field": "description",
+      "matches": true,
+      "onPage": "Anorha test listing. Brown leather chelsea boots, light wear on soles."
+    },
+    {
+      "field": "category",
+      "matches": true,
+      "onPage": "Men's clothing & shoes"
+    },
+    {
+      "field": "condition",
+      "matches": true,
+      "onPage": "Used - Good"
+    },
+    {
+      "field": "sku",
+      "matches": true,
+      "onPage": "ANR-TEST-002"
+    }
+  ],
+  "steps": [
+    {
+      "role": "textbox",
+      "name": "Title",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "textbox",
+      "name": "Price",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "textbox",
+      "name": "Description",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "combobox",
+      "name": "Category",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "button",
+      "name": "Men's clothing & shoes Shipping available",
+      "status": "ok",
+      "pickerRule": "opened-picker-row"
+    },
+    {
+      "role": "combobox",
+      "name": "Condition",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "option",
+      "name": "Used - Good",
+      "status": "ok",
+      "pickerRule": "opened-picker-row"
+    },
+    {
+      "role": null,
+      "name": null,
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": null,
+      "name": null,
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "textbox",
+      "name": "SKU",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "textbox",
+      "name": "",
+      "status": "ok",
+      "pickerRule": null
+    },
+    {
+      "role": "button",
+      "name": "Next",
+      "status": "dry-run",
+      "pickerRule": null
+    }
+  ],
+  "budget": {
+    "submitted": false,
+    "payment": "none",
+    "commitReserved": false,
+    "helperMayHaveSubmitted": false
+  },
+  "listings": {
+    "added": 0,
+    "unread": "LEARN_SNAPSHOT_UNDECLARED"
+  }
+}
