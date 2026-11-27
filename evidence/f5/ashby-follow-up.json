@@ -1,0 +1,100 @@
+{
+  "landing": {
+    "url": "https://jobs.ashbyhq.com/openai",
+    "status": 200,
+    "networkMs": 803.7966230000001
+  },
+  "state": {
+    "title": "OpenAI Jobs",
+    "text": "",
+    "links": 0,
+    "scripts": [
+      {
+        "src": "",
+        "type": ""
+      }
+    ]
+  },
+  "errors": [
+    "TypeError: Failed to fetch"
+  ],
+  "requests": [
+    [
+      "document",
+      "/openai",
+      200
+    ],
+    [
+      "stylesheet",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/WhitneySSm.css",
+      200
+    ],
+    [
+      "font",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+      200
+    ],
+    [
+      "font",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+      200
+    ],
+    [
+      "font",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+      200
+    ]
+  ],
+  "failures": [
+    [
+      "image",
+      "/api/images/org-theme-logo/0c0ad039-c59c-4f86-b7ea-e7bebb8a8041/33531299-c352-4642-8992-b14bae985251/f565dee8-7e93-4d3e-9116-5967263cb552.png",
+      "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+    ],
+    [
+      "image",
+      "/api/images/org-theme-wordmark/0c0ad039-c59c-4f86-b7ea-e7bebb8a8041/33531299-c352-4642-8992-b14bae985251/a1c887f9-4a7d-48f1-a1e7-1bce957722b8.png",
+      "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+    ],
+    [
+      "other",
+      "/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/.vite/manifest.json",
+      "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+    ]
+  ],
+  "audit": {
+    "documents": [
+      {
+        "url": "https://jobs.ashbyhq.com/openai"
+      }
+    ],
+    "blocked": {
+      "resource type": 3
+    },
+    "released": {
+      "GET": 5
+    },
+    "writesReleased": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "submits": 0,
+    "verified": true
+  },
+  "timing": {
+    "ms": 3314.21,
+    "start": {
+      "loadavg": "10.90 8.17 7.29 3/989 416781",
+      "ioAvg10": {
+        "some": 69.97,
+        "full": 64.44
+      }
+    },
+    "end": {
+      "loadavg": "10.58 8.15 7.28 6/873 416819",
+      "ioAvg10": {
+        "some": 58.37,
+        "full": 53.59
+      }
+    }
+  }
+}

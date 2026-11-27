@@ -1,0 +1,1661 @@
+{
+  "edges": [
+    {
+      "family": "ashby",
+      "goal": "job application",
+      "from": {
+        "family": "ashby",
+        "path": "/:company",
+        "structure": [
+          "job board"
+        ],
+        "name": "job board",
+        "id": "33497b0f8f78e356"
+      },
+      "locator": {
+        "op": "link",
+        "route": "ashby/:company/:id",
+        "choice": "title"
+      },
+      "to": {
+        "family": "ashby",
+        "path": "/:company/:id",
+        "structure": [
+          "job posting"
+        ],
+        "name": "job posting",
+        "id": "ea896a4259b2973c"
+      },
+      "learnedAt": "https://jobs.ashbyhq.com/hex",
+      "observations": 8
+    },
+    {
+      "family": "ashby",
+      "goal": "job application",
+      "from": {
+        "family": "ashby",
+        "path": "/:company/:id",
+        "structure": [
+          "job posting"
+        ],
+        "name": "job posting",
+        "id": "ea896a4259b2973c"
+      },
+      "locator": {
+        "op": "link",
+        "route": "ashby/:company/:id/application",
+        "choice": "label",
+        "application": true
+      },
+      "to": {
+        "family": "ashby",
+        "path": "/:company/:id/application",
+        "structure": [
+          "application shell"
+        ],
+        "name": "application shell",
+        "id": "e27eb35f1dead4d0"
+      },
+      "learnedAt": "https://jobs.ashbyhq.com/Perplexity/a2c00e70-8d38-441a-8633-ff1dbfbc94ee",
+      "observations": 6
+    },
+    {
+      "family": "ashby",
+      "goal": "job application",
+      "from": {
+        "family": "ashby",
+        "path": "/:company/:id",
+        "structure": [
+          "job posting"
+        ],
+        "name": "job posting",
+        "id": "ea896a4259b2973c"
+      },
+      "locator": {
+        "op": "link",
+        "route": "ashby/:company/:id/application",
+        "choice": "label",
+        "application": true
+      },
+      "to": {
+        "family": "ashby",
+        "path": "/:company/:id/application",
+        "structure": [
+          "job board"
+        ],
+        "name": "job board",
+        "id": "eff17c68e14a695a"
+      },
+      "learnedAt": "https://jobs.ashbyhq.com/hex/977eca81-fdff-40f5-93df-8a0a1ffd56a8",
+      "observations": 2
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "search →"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/search",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "ba73943a16216986"
+      },
+      "learnedAt": "https://bikezap.in/search/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "skip to main content"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "learnedAt": "https://bikezap.in/search/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "tips & guides →"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/tips",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "734b18b7158bed16"
+      },
+      "learnedAt": "https://bikezap.in/search/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "📱 mobiles & electronics phones, laptops, audio, cameras browse electronics"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/electronics",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "2bc9e4ba14be3f62"
+      },
+      "learnedAt": "https://bikezap.in/search/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/tips",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "734b18b7158bed16"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "rentals →"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "d8b88fde4b677a81"
+      },
+      "learnedAt": "https://bikezap.in/tips/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/search",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "ba73943a16216986"
+      },
+      "locator": {
+        "op": "search",
+        "route": "/search",
+        "choice": "label",
+        "name": "q"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "learnedAt": "https://bikezap.in/search/",
+      "observations": 1
+    },
+    {
+      "family": "bikezap.in",
+      "goal": "open first listing",
+      "from": {
+        "family": "bikezap.in",
+        "path": "/",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "d8b88fde4b677a81"
+      },
+      "locator": {
+        "op": "search",
+        "route": "/search",
+        "choice": "label",
+        "name": "q"
+      },
+      "to": {
+        "family": "bikezap.in",
+        "path": "/search?q",
+        "structure": [
+          "search",
+          true,
+          false,
+          true
+        ],
+        "name": "search",
+        "id": "6945352ae86869ab"
+      },
+      "learnedAt": "https://bikezap.in/",
+      "observations": 2
+    },
+    {
+      "family": "careers.robinhood.com",
+      "goal": "job application",
+      "from": {
+        "family": "careers.robinhood.com",
+        "path": "/",
+        "structure": [
+          "page",
+          false,
+          false,
+          true
+        ],
+        "name": "page",
+        "id": "85769219596e9c46"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "browse openings"
+      },
+      "to": {
+        "family": "careers.robinhood.com",
+        "path": "/",
+        "structure": [
+          "page",
+          false,
+          false,
+          true
+        ],
+        "name": "page",
+        "id": "85769219596e9c46"
+      },
+      "learnedAt": "https://careers.robinhood.com/",
+      "observations": 2
+    },
+    {
+      "family": "careers.robinhood.com",
+      "goal": "job application",
+      "from": {
+        "family": "careers.robinhood.com",
+        "path": "/",
+        "structure": [
+          "page",
+          false,
+          false,
+          true
+        ],
+        "name": "page",
+        "id": "85769219596e9c46"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "careers"
+      },
+      "to": {
+        "family": "careers.robinhood.com",
+        "path": "/",
+        "structure": [
+          "page",
+          false,
+          false,
+          true
+        ],
+        "name": "page",
+        "id": "85769219596e9c46"
+      },
+      "learnedAt": "https://careers.robinhood.com/#page-block-892x45sqwp3",
+      "observations": 2
+    },
+    {
+      "family": "craigslist",
+      "goal": "for sale search",
+      "from": {
+        "family": "craigslist",
+        "path": "/area/newyork",
+        "structure": [
+          "page",
+          false,
+          true,
+          false
+        ],
+        "name": "page",
+        "id": "23baf94c9e4f47fd"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "for sale"
+      },
+      "to": {
+        "family": "craigslist",
+        "path": "/search/area/newyork",
+        "structure": [
+          "page",
+          false,
+          false,
+          false
+        ],
+        "name": "page",
+        "id": "ee0591b205d5e279"
+      },
+      "learnedAt": "https://www.craigslist.org/area/newyork",
+      "observations": 2
+    },
+    {
+      "family": "developer.mozilla.org",
+      "goal": "find page by title",
+      "from": {
+        "family": "developer.mozilla.org",
+        "path": "/en-US",
+        "structure": [
+          "page",
+          false,
+          false,
+          false
+        ],
+        "name": "page",
+        "id": "9c930845ce5fb219"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "web apis"
+      },
+      "to": {
+        "family": "developer.mozilla.org",
+        "path": "/en-US/docs/Web/API",
+        "structure": [
+          "page",
+          false,
+          false,
+          false
+        ],
+        "name": "page",
+        "id": "d37a5a304bdea752"
+      },
+      "learnedAt": "https://developer.mozilla.org/en-US/",
+      "observations": 3
+    },
+    {
+      "family": "developer.mozilla.org",
+      "goal": "find page by title",
+      "from": {
+        "family": "developer.mozilla.org",
+        "path": "/en-US/docs/Web/API",
+        "structure": [
+          "page",
+          false,
+          false,
+          false
+        ],
+        "name": "page",
+        "id": "d37a5a304bdea752"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "exact title"
+      },
+      "to": {
+        "family": "developer.mozilla.org",
+        "path": "/en-US/docs/Web/API/Fetch_API",
+        "structure": [
+          "page",
+          false,
+          false,
+          false
+        ],
+        "name": "page",
+        "id": "514e7be0fd9858c7"
+      },
+      "learnedAt": "https://developer.mozilla.org/en-US/docs/Web/API",
+      "observations": 3
+    },
+    {
+      "family": "greenhouse",
+      "goal": "job application",
+      "from": {
+        "family": "greenhouse",
+        "path": "/:company",
+        "structure": [
+          "job board"
+        ],
+        "name": "job board",
+        "id": "113617fefd3f9a70"
+      },
+      "locator": {
+        "op": "link",
+        "route": "greenhouse/:company/jobs/:id",
+        "choice": "title"
+      },
+      "to": {
+        "family": "greenhouse",
+        "path": "/:company/jobs/:id",
+        "structure": [
+          "application"
+        ],
+        "name": "application",
+        "id": "b19ed34109bf52ba"
+      },
+      "learnedAt": "https://job-boards.greenhouse.io/reddit",
+      "observations": 17
+    },
+    {
+      "family": "lever",
+      "goal": "job application",
+      "from": {
+        "family": "lever",
+        "path": "/:company/:id",
+        "structure": [
+          "job posting"
+        ],
+        "name": "job posting",
+        "id": "1ecf5cccdba7e511"
+      },
+      "locator": {
+        "op": "link",
+        "route": "lever/:company/:id/apply",
+        "choice": "label",
+        "application": true
+      },
+      "to": {
+        "family": "lever",
+        "path": "/:company/:id/apply",
+        "structure": [
+          "application"
+        ],
+        "name": "application",
+        "id": "886f723447ea5a04"
+      },
+      "learnedAt": "https://jobs.lever.co/wealthfront/f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+      "observations": 11
+    },
+    {
+      "family": "lever",
+      "goal": "job application",
+      "from": {
+        "family": "lever",
+        "path": "/:company",
+        "structure": [
+          "job board"
+        ],
+        "name": "job board",
+        "id": "4b830a06558d6bc5"
+      },
+      "locator": {
+        "op": "link",
+        "route": "lever/:company/:id",
+        "choice": "title"
+      },
+      "to": {
+        "family": "lever",
+        "path": "/:company/:id",
+        "structure": [
+          "job posting"
+        ],
+        "name": "job posting",
+        "id": "1ecf5cccdba7e511"
+      },
+      "learnedAt": "https://jobs.lever.co/wealthfront",
+      "observations": 11
+    },
+    {
+      "family": "stripe.com",
+      "goal": "job application",
+      "from": {
+        "family": "stripe.com",
+        "path": "/careers/search",
+        "structure": [
+          "results",
+          false,
+          false,
+          true
+        ],
+        "name": "results",
+        "id": "aeb95e15da775b0e"
+      },
+      "locator": {
+        "op": "link",
+        "choice": "label",
+        "label": "ai engineer"
+      },
+      "to": {
+        "family": "stripe.com",
+        "path": "/careers/listing/ai-engineer/:id",
+        "structure": [
+          "page",
+          false,
+          false,
+          true
+        ],
+        "name": "page",
+        "id": "1092bd4f29431618"
+      },
+      "learnedAt": "https://stripe.com/careers/search",
+      "observations": 2
+    },
+    {
+      "family": "www.ecrater.com",
+      "goal": "open first listing",
+      "from": {
+        "family": "www.ecrater.com",
+        "path": "/",
+        "structure": [
+          "results",
+          true,
+          false,
+          false
+        ],
+        "name": "results",
+        "id": "535aecd5d7a23576"
+      },
+      "locator": {
+        "op": "search",
+        "route": "/filter.php",
+        "choice": "label",
+        "name": "keywords"
+      },
+      "to": {
+        "family": "www.ecrater.com",
+        "path": "/filter.php?keywords",
+        "structure": [
+          "results",
+          true,
+          true,
+          false
+        ],
+        "name": "results",
+        "id": "c530d267afb3c29d"
+      },
+      "learnedAt": "https://www.ecrater.com/",
+      "observations": 2
+    }
+  ],
+  "runs": [
+    {
+      "id": "7e55f359-b76d-4409-addc-9f59c28b31a8",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T17:07:59.010Z",
+      "totalMs": 2429.76,
+      "url": "https://jobs.ashbyhq.com/claylabs",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "7e55f359-b76d-4409-addc-9f59c28b31a8",
+        "reason": "Application fields unavailable",
+        "kind": null
+      }
+    },
+    {
+      "id": "8ec138bf-6a51-4161-b83f-f2ddac4bbdc1",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T17:07:53.479Z",
+      "totalMs": 4317.34,
+      "url": "https://jobs.ashbyhq.com/claylabs",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "8ec138bf-6a51-4161-b83f-f2ddac4bbdc1",
+        "reason": "Application fields unavailable",
+        "kind": null
+      }
+    },
+    {
+      "id": "9b9d2e6d-8a03-4df6-826c-40a529fe56ff",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T17:06:47.981Z",
+      "totalMs": 130.96,
+      "url": "https://jobs.ashbyhq.com/retool",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "9b9d2e6d-8a03-4df6-826c-40a529fe56ff",
+        "reason": "HTTP 404",
+        "kind": null
+      }
+    },
+    {
+      "id": "d62a5b0b-ae64-4ac6-9fb5-85689d9cd111",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:06:45.032Z",
+      "totalMs": 2472.85,
+      "url": "https://jobs.ashbyhq.com/workos",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "d62a5b0b-ae64-4ac6-9fb5-85689d9cd111",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "0d3cd1e9-680a-463c-b5c9-2ea0d0cdb6af",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:06:41.538Z",
+      "totalMs": 3142.01,
+      "url": "https://jobs.ashbyhq.com/Perplexity",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "0d3cd1e9-680a-463c-b5c9-2ea0d0cdb6af",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "336e5c3c-7f39-42df-8b82-5156890ac756",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T17:06:40.870Z",
+      "totalMs": 150.94,
+      "url": "https://jobs.ashbyhq.com/retool",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "336e5c3c-7f39-42df-8b82-5156890ac756",
+        "reason": "HTTP 404",
+        "kind": null
+      }
+    },
+    {
+      "id": "f686d9dc-2229-4fe1-a1dc-ee3abbcbe82f",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:06:37.394Z",
+      "totalMs": 2820.43,
+      "url": "https://jobs.ashbyhq.com/workos",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "f686d9dc-2229-4fe1-a1dc-ee3abbcbe82f",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "b981b9b2-915d-474b-82bb-191c7f693038",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:06:30.798Z",
+      "totalMs": 4144.01,
+      "url": "https://jobs.ashbyhq.com/Perplexity",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "b981b9b2-915d-474b-82bb-191c7f693038",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "365bf723-e53a-4f42-9aee-68283b4b52c3",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:05:44.054Z",
+      "totalMs": 2734.01,
+      "url": "https://jobs.ashbyhq.com/hex",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "365bf723-e53a-4f42-9aee-68283b4b52c3",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "e2d6ab82-c367-4c2a-bf5f-5326af4a0381",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:05:38.655Z",
+      "totalMs": 4669.39,
+      "url": "https://jobs.ashbyhq.com/hex",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "e2d6ab82-c367-4c2a-bf5f-5326af4a0381",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "aeb82c36-9327-425a-9840-4f08d4fec2eb",
+      "host": "bikezap.in",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:04:55.307Z",
+      "totalMs": 341.72,
+      "url": "https://bikezap.in/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 1
+      },
+      "failure": {
+        "runId": "aeb82c36-9327-425a-9840-4f08d4fec2eb",
+        "reason": "Error: Error: Three-load limit for https://bikezap.in/search/?q=bike",
+        "kind": null
+      }
+    },
+    {
+      "id": "3bb773fe-6c61-4ac6-a97d-858244b7e7fb",
+      "host": "bikezap.in",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:03:50.667Z",
+      "totalMs": 63156.74,
+      "url": "https://bikezap.in/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 8,
+      "map": {
+        "matched": 0,
+        "steps": 9
+      },
+      "failure": {
+        "runId": "3bb773fe-6c61-4ac6-a97d-858244b7e7fb",
+        "reason": "Error: Error: Three-load limit for https://bikezap.in/search/?q=bike",
+        "kind": null
+      }
+    },
+    {
+      "id": "45618ebd-e61f-47f1-a48c-391a438c0e63",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:03:28.720Z",
+      "totalMs": 2116.49,
+      "url": "https://jobs.ashbyhq.com/zapier",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "45618ebd-e61f-47f1-a48c-391a438c0e63",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "548c0b92-5368-4e92-b315-3d8a181ce93a",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:03:24.433Z",
+      "totalMs": 2173.74,
+      "url": "https://jobs.ashbyhq.com/ElevenLabs",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "548c0b92-5368-4e92-b315-3d8a181ce93a",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "24007fbc-087c-4dcd-9dd3-59ebc605ca66",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:03:19.610Z",
+      "totalMs": 2233.64,
+      "url": "https://jobs.ashbyhq.com/cohere",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "24007fbc-087c-4dcd-9dd3-59ebc605ca66",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "ec2f4d9e-3691-4122-8216-27ed04f512a2",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:03:11.911Z",
+      "totalMs": 3462.78,
+      "url": "https://jobs.ashbyhq.com/modal",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "ec2f4d9e-3691-4122-8216-27ed04f512a2",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "b00a6e40-efc8-47dd-bff4-f6b401a21c75",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:21.127Z",
+      "totalMs": 2083.12,
+      "url": "https://jobs.ashbyhq.com/zapier",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "b00a6e40-efc8-47dd-bff4-f6b401a21c75",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "d0248894-d99e-4ee4-8c15-272861f5eed8",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:16.233Z",
+      "totalMs": 2118.53,
+      "url": "https://jobs.ashbyhq.com/ElevenLabs",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "d0248894-d99e-4ee4-8c15-272861f5eed8",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "2439b118-6c56-4e63-9d11-27bfde9c3bf5",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:12.358Z",
+      "totalMs": 2188.39,
+      "url": "https://jobs.ashbyhq.com/cohere",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "2439b118-6c56-4e63-9d11-27bfde9c3bf5",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "8e66a218-705c-43f8-922b-be3a5c1ecf41",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:09.067Z",
+      "totalMs": 2099.56,
+      "url": "https://jobs.ashbyhq.com/modal",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "8e66a218-705c-43f8-922b-be3a5c1ecf41",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "e59b29ab-e501-42c6-8c76-f8121c878361",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:05.468Z",
+      "totalMs": 2173.54,
+      "url": "https://jobs.ashbyhq.com/zapier",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "e59b29ab-e501-42c6-8c76-f8121c878361",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "cabbb6d9-bfa1-48eb-8c11-a660fd93021c",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:02:01.318Z",
+      "totalMs": 2279.52,
+      "url": "https://jobs.ashbyhq.com/ElevenLabs",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "cabbb6d9-bfa1-48eb-8c11-a660fd93021c",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "36777bb1-71b1-468d-85ef-b707929771d5",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:01:57.795Z",
+      "totalMs": 2352.57,
+      "url": "https://jobs.ashbyhq.com/cohere",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "36777bb1-71b1-468d-85ef-b707929771d5",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "10393eec-0c22-44b9-9efe-5b3ac699a875",
+      "host": "jobs.ashbyhq.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:01:49.830Z",
+      "totalMs": 3656.5,
+      "url": "https://jobs.ashbyhq.com/modal",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "10393eec-0c22-44b9-9efe-5b3ac699a875",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "ce8f0ecf-e793-4ba8-880c-f703eb15212b",
+      "host": "developer.mozilla.org",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T17:01:00.015Z",
+      "totalMs": 2472.16,
+      "url": "https://developer.mozilla.org/en-US/",
+      "goal": "Reach the Fetch API documentation page.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": null
+    },
+    {
+      "id": "9e26760c-f602-4f77-9a80-784e32c18d98",
+      "host": "jobs.lever.co",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T17:00:51.327Z",
+      "totalMs": 5913.76,
+      "url": "https://jobs.lever.co/sep",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": null
+    },
+    {
+      "id": "8c7c99fe-6def-4898-afc9-45b61df217ad",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T17:00:47.498Z",
+      "totalMs": 2104.04,
+      "url": "https://job-boards.greenhouse.io/reddit",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "d94ea6b9-675f-4277-b8d4-8b4c9ce903a3",
+      "host": "www.bonanza.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:00:40.840Z",
+      "totalMs": 2678.34,
+      "url": "https://www.bonanza.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 1
+      },
+      "failure": {
+        "runId": "d94ea6b9-675f-4277-b8d4-8b4c9ce903a3",
+        "reason": "Error: Error: robots.txt disallows this path at https://www.bonanza.com/items/search",
+        "kind": null
+      }
+    },
+    {
+      "id": "24213b66-9faa-4559-b9a4-2457ed96195f",
+      "host": "www.bonanza.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T17:00:21.141Z",
+      "totalMs": 12091.34,
+      "url": "https://www.bonanza.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 1
+      },
+      "failure": {
+        "runId": "24213b66-9faa-4559-b9a4-2457ed96195f",
+        "reason": "Error: Error: robots.txt disallows this path at https://www.bonanza.com/items/search",
+        "kind": null
+      }
+    },
+    {
+      "id": "159283ef-c682-418e-a577-c54a368ba57b",
+      "host": "www.ecrater.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T16:57:55.763Z",
+      "totalMs": 2342.86,
+      "url": "https://www.ecrater.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "159283ef-c682-418e-a577-c54a368ba57b",
+        "reason": "HTTP 403",
+        "kind": null
+      }
+    },
+    {
+      "id": "f45a0d88-a992-472d-bd38-8c4f8355236c",
+      "host": "jobs.lever.co",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:57:51.642Z",
+      "totalMs": 3463.37,
+      "url": "https://jobs.lever.co/sep",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": null
+    },
+    {
+      "id": "e3f03a36-701b-4ebe-afe2-dc88bb102701",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:57:49.973Z",
+      "totalMs": 1222.83,
+      "url": "https://job-boards.greenhouse.io/boxinc",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "dda84e7d-0c70-40e8-a549-5f849a3d0c28",
+      "host": "www.ecrater.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T16:57:46.588Z",
+      "totalMs": 2900.62,
+      "url": "https://www.ecrater.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 2
+      },
+      "failure": {
+        "runId": "dda84e7d-0c70-40e8-a549-5f849a3d0c28",
+        "reason": "HTTP 403",
+        "kind": null
+      }
+    },
+    {
+      "id": "36ffbe40-2876-498f-ad21-5c784bae0471",
+      "host": "jobs.lever.co",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:57:42.397Z",
+      "totalMs": 3430.66,
+      "url": "https://jobs.lever.co/sep",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": null
+    },
+    {
+      "id": "1732df54-ceb8-4539-8851-1a078c787495",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:57:39.156Z",
+      "totalMs": 2505.32,
+      "url": "https://job-boards.greenhouse.io/boxinc",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "1be56641-92fb-4886-9b19-c496cea2aa3d",
+      "host": "www.mercari.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T16:56:24.378Z",
+      "totalMs": 95.26,
+      "url": "https://www.mercari.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "1be56641-92fb-4886-9b19-c496cea2aa3d",
+        "reason": "HTTP 403",
+        "kind": null
+      }
+    },
+    {
+      "id": "fbfd0622-67ad-4bb7-94b9-7d07db85277f",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T16:56:23.349Z",
+      "totalMs": 424.19,
+      "url": "https://job-boards.greenhouse.io/webflow",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "fbfd0622-67ad-4bb7-94b9-7d07db85277f",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "74f10a75-b8c8-4fdd-b187-f9bf5c694dfe",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:21.075Z",
+      "totalMs": 1358.2,
+      "url": "https://job-boards.greenhouse.io/checkr",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "8b218359-ab02-453f-884c-ade3d7af02ef",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:18.703Z",
+      "totalMs": 1400.42,
+      "url": "https://job-boards.greenhouse.io/BitGo",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "59ddf0d4-40ad-4e9f-9631-ebabd7ee7193",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:15.461Z",
+      "totalMs": 1272.15,
+      "url": "https://job-boards.greenhouse.io/togetherai",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "219bafc4-2469-442b-a448-79c4b734d647",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:10.711Z",
+      "totalMs": 1269.12,
+      "url": "https://job-boards.greenhouse.io/vercel",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "7f7d7e51-cc10-4744-8e7b-eb7413f16715",
+      "host": "www.mercari.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "gated",
+      "startedAt": "2026-11-27T16:56:07.618Z",
+      "totalMs": 314.9,
+      "url": "https://www.mercari.com/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "7f7d7e51-cc10-4744-8e7b-eb7413f16715",
+        "reason": "HTTP 403",
+        "kind": null
+      }
+    },
+    {
+      "id": "c7b84652-2884-4720-955a-eb301c0ef524",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T16:56:06.010Z",
+      "totalMs": 642.06,
+      "url": "https://job-boards.greenhouse.io/webflow",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "c7b84652-2884-4720-955a-eb301c0ef524",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    },
+    {
+      "id": "a910321a-386a-4b93-87cd-34f2495a7ad1",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:03.328Z",
+      "totalMs": 1267.6,
+      "url": "https://job-boards.greenhouse.io/checkr",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "8322c701-c909-4cbf-9e97-3529118dda04",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:56:00.913Z",
+      "totalMs": 1199.91,
+      "url": "https://job-boards.greenhouse.io/BitGo",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "d654d481-955c-4e5c-aed2-99d31e4501fe",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:55:58.247Z",
+      "totalMs": 1232.52,
+      "url": "https://job-boards.greenhouse.io/togetherai",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "d208b33e-65bf-4360-b480-ae08bf6e7857",
+      "host": "job-boards.greenhouse.io",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:55:52.118Z",
+      "totalMs": 2978.39,
+      "url": "https://job-boards.greenhouse.io/vercel",
+      "goal": "Open the application for the first job whose title contains \"Engineer\".",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "9dc550cd-0420-49df-b18c-7d3a478f8358",
+      "host": "developer.mozilla.org",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "passed",
+      "startedAt": "2026-11-27T16:54:58.937Z",
+      "totalMs": 2145.86,
+      "url": "https://developer.mozilla.org/en-US/",
+      "goal": "Reach the Fetch API documentation page.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 2,
+        "steps": 2
+      },
+      "failure": null
+    },
+    {
+      "id": "8de84553-1567-4c50-beb8-b9070159e98f",
+      "host": "www.pinkbike.com",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T16:54:57.953Z",
+      "totalMs": 0.74,
+      "url": "https://www.pinkbike.com/buysell/",
+      "goal": "Search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 0,
+        "steps": 0
+      },
+      "failure": {
+        "runId": "8de84553-1567-4c50-beb8-b9070159e98f",
+        "reason": "Error: Error: robots.txt unavailable (403) at https://www.pinkbike.com/buysell/",
+        "kind": null
+      }
+    },
+    {
+      "id": "99bffa8b-efa3-4229-8c94-9a4120d39c37",
+      "host": "newyork.craigslist.org",
+      "fingerprint": null,
+      "kind": "navigate",
+      "status": "error",
+      "startedAt": "2026-11-27T16:54:55.682Z",
+      "totalMs": 1509.27,
+      "url": "https://newyork.craigslist.org/",
+      "goal": "Open the for-sale section, search for \"bike\" and open the first listing.",
+      "modelCalls": 0,
+      "map": {
+        "matched": 1,
+        "steps": 1
+      },
+      "failure": {
+        "runId": "99bffa8b-efa3-4229-8c94-9a4120d39c37",
+        "reason": "Error: No eligible navigation action",
+        "kind": null
+      }
+    }
+  ]
+}

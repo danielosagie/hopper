@@ -1,0 +1,81 @@
+{
+  "landing": {
+    "url": "https://jobs.ashbyhq.com/notion",
+    "status": 200,
+    "networkMs": 800.8201859999999
+  },
+  "state": {
+    "title": "Notion Jobs",
+    "text": "",
+    "links": 0,
+    "scripts": [
+      ""
+    ],
+    "postingRoot": false
+  },
+  "errors": [
+    "TypeError: Failed to fetch"
+  ],
+  "requests": [
+    [
+      "GET",
+      "/notion",
+      200
+    ],
+    [
+      "GET",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+      200
+    ],
+    [
+      "GET",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+      200
+    ],
+    [
+      "GET",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/WhitneySSm.css",
+      200
+    ],
+    [
+      "GET",
+      "/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+      200
+    ]
+  ],
+  "audit": {
+    "documents": [
+      {
+        "url": "https://jobs.ashbyhq.com/notion"
+      }
+    ],
+    "blocked": {
+      "resource type": 3
+    },
+    "released": {
+      "GET": 5
+    },
+    "writesReleased": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "submits": 0,
+    "verified": true
+  },
+  "timing": {
+    "ms": 3809.86,
+    "start": {
+      "loadavg": "5.84 7.16 6.92 3/862 412122",
+      "ioAvg10": {
+        "some": 60.46,
+        "full": 55.85
+      }
+    },
+    "end": {
+      "loadavg": "5.61 7.09 6.90 1/868 412130",
+      "ioAvg10": {
+        "some": 66.52,
+        "full": 63.13
+      }
+    }
+  }
+}
