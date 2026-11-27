@@ -32,11 +32,13 @@ function validateItem(item) {
   if (!item || typeof item !== 'object' || Array.isArray(item)) throw Error('Provide a listing item object.');
   for (const [key, value] of Object.entries(item)) {
     if (!/^[a-z][a-zA-Z0-9_]{0,79}$/.test(key)) throw Error('Invalid tray parameter name ' + key);
-    if (key === 'photoPaths' ? !Array.isArray(value) || !value.length ||
-        value.some(path => typeof path !== 'string' || !path.trim()) :
-      !(typeof value === 'string' && value.trim() || typeof value === 'number' && Number.isFinite(value) || typeof value === 'boolean')) {
-      throw Error('Invalid listing value for ' + key);
-    }
+    const namedListingField = listingKeys.includes(key);
+    const valid = key === 'photoPaths'
+      ? Array.isArray(value) && value.length > 0 && value.every(path => typeof path === 'string' && path.trim())
+      : typeof value === 'string' && value.trim() ||
+        (key === 'price' || !namedListingField) && Number.isFinite(value) ||
+        !namedListingField && typeof value === 'boolean';
+    if (!valid) throw Error('Invalid listing value for ' + key);
   }
   for (const key of ['title', 'price', 'description']) {
     if (!Object.hasOwn(item, key)) throw Error('The item is missing ' + key);

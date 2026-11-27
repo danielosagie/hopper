@@ -29,6 +29,7 @@ test('the URL emitter compiles a listing and never fills or publishes it', async
   try {
     const url = 'http://127.0.0.1:' + server.address().port + '/listing';
     const data = { title: 'Fake title', price: 12, description: 'Fake listing', condition: 'Used' };
+    await assert.rejects(emitTray(url, { ...data, title: true }, directory), /Invalid listing value for title/);
     const result = await emitTray(url, data, directory);
     assert.deepEqual(result.fields, ['title', 'price', 'description', 'condition']);
     const definition = JSON.parse(await readFile(join(directory, 'post.json'), 'utf8'));
