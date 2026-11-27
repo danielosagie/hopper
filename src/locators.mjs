@@ -12,13 +12,22 @@ function attrs(node) {
   });
 }
 
+function position(node) {
+  return [...parents(node)].filter(item => item.type === 1).map(item => {
+    const peers = item.parent?.children.filter(sibling => sibling.tag === item.tag) ?? [item];
+    return [item.tag, peers.indexOf(item)];
+  });
+}
+
 function identity(control) {
   const { node, kind } = control;
   return {
-    kind, tag: node.tag, attrs: attrs(node), label: normalize(control.stable),
+    kind, tag: node.tag, attrs: attrs(node), label: dynamic.test(control.stable) ? '' : normalize(control.stable),
     parents: [...parents(node.parent)].filter(p => p.type === 1 || p.shadow).slice(0, 4)
       .map(p => [p.shadow || p.tag, attrs(p).filter(([name]) => name.startsWith('data-'))]),
-    frame: node.docIndex > 0 ? node.docIndex : 0,
+    frame: node.frameSlot,
+    legacyFrame: node.docIndex,
+    position: position(node),
   };
 }
 
@@ -39,11 +48,18 @@ const serialized = selector => JSON.stringify(selector);
 export const locator = c => identity(c);
 
 export function resolve(locator, controls) {
-  const exact = controls.filter(c => serialized(identity(c)) === serialized(locator));
+  const legacy = !locator.position;
+  const comparable = control => {
+    const candidate = identity(control);
+    if (!legacy) return candidate;
+    const { legacyFrame, position, ...prior } = candidate;
+    return { ...prior, frame: legacyFrame };
+  };
+  const exact = controls.filter(c => serialized(comparable(c)) === serialized(locator));
   if (exact.length === 1) return exact[0];
   if (exact.length > 1) return;
   const matches = controls.filter(c => {
-    const candidate = identity(c);
+    const candidate = comparable(c);
     const attributes = new Map(candidate.attrs);
     const strong = locator.attrs.filter(([key]) => !['type', 'accept'].includes(key));
     return candidate.kind === locator.kind && candidate.tag === locator.tag && candidate.frame === locator.frame &&

@@ -44,6 +44,7 @@ test('detects a click-only div, a shadow input and an iframe control', async () 
     assert.match(receipt.view, /text Email/);
     assert.match(receipt.view, /text Phone/);
     assert.equal(receipt.capture.frames, 2);
+    assert.equal(receipt.coverage.find(field => field.key === 'phone')?.noRole, false);
     assert.equal(receipt.capture.shadowRoots, 1);
     assert.equal(receipt.safety.verified, true);
   } finally { await browser.close(); }
@@ -67,5 +68,59 @@ test('resolves a cached upload and text fill after generated IDs and values chan
     assert.equal(replay.rounds.length, 0);
     assert.equal(replay.result.proven, 2);
     assert.equal(replay.safety.verified, true);
+  } finally { await browser.close(); }
+});
+
+test('replays duplicate fields at their structural position', async () => {
+  const browser = await launch();
+  try {
+    const site = id => entry(id, '<label>Email<input name="email"></label><label>Email<input name="email"></label>');
+    const data = { email: 'test@example.com' };
+    const learned = await run(browser, site('duplicate-learn'), data, {
+      mode: 'opus', tokenizer, reserveLoad: load, ask: async () => ({ actions: [
+        { a: 'fill', id: 1, key: 'email' }, { a: 'fill', id: 2, key: 'email' },
+      ] }),
+    });
+    assert.equal(learned.result.proven, 2);
+    const replay = await run(browser, site('duplicate-replay'), data, {
+      mode: 'cache', tokenizer, reserveLoad: load, findPlan: () => learned.plan,
+    });
+    assert.deepEqual(replay.steps.map(step => step.action.id), [1, 2]);
+    assert.equal(replay.result.proven, 2);
+  } finally { await browser.close(); }
+});
+
+test('preserves the literal label of a picker beside a changed value', async () => {
+  const browser = await launch();
+  try {
+    const html = `<style>label{display:block;margin:3px}</style><label role="combobox" aria-expanded="false" id="_r_1">Category<span></span></label>
+      <label role="combobox" aria-expanded="false" id="_r_2">Condition<span></span></label>
+      <label>First name<input name="first_name"></label>
+      <script>
+      for(const label of document.querySelectorAll('[role=combobox]')) label.onclick=()=>{
+        const list=document.createElement('div');list.role='listbox';
+        for(const value of (label.id==='_r_1'?['A','B']:['Yes','No'])){
+          const option=document.createElement('div');option.role='option';option.textContent=value;
+          option.onclick=()=>{label.querySelector('span').textContent=' '+value;list.remove();};
+          list.append(option);
+        }
+        document.body.append(list);
+      };
+      </script>`;
+    const data = { first: 'Anorha', category: 'A', condition: 'Yes' };
+    const learned = await run(browser, entry('picker-learn', html), data, {
+      mode: 'opus', tokenizer, reserveLoad: load, ask: async () => ({ actions: [
+        { a: 'open', id: 1 }, { a: 'choose', id: 1, key: 'category' }, { a: 'open', id: 2 }, { a: 'choose', id: 2, key: 'condition' },
+        { a: 'fill', id: 3, key: 'first' },
+      ] }),
+    });
+    assert.ok(learned.steps.every(step => step.ok));
+    assert.deepEqual(learned.plan.steps.map(step => step.selector.label), ['category', 'category', 'condition', 'condition', 'first name']);
+    const replay = await run(browser, entry('picker-replay', html), { ...data, category: 'B', condition: 'No' }, {
+      mode: 'cache', tokenizer, reserveLoad: load, findPlan: () => learned.plan,
+    });
+    assert.ok(replay.steps.every(step => step.ok));
+    assert.match(replay.steps[1].diff, /= "B"/);
+    assert.match(replay.steps[3].diff, /= "No"/);
   } finally { await browser.close(); }
 });

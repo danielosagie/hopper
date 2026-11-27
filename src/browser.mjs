@@ -107,7 +107,7 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, findPlan
     const diagnostics = async () => {
       const diagnostic = await measured(async () => {
         const [html, aria, ax] = await Promise.all([page.content(),
-          page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(sessions)]);
+          page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]);
         return {
           tokens: { tokenizer: 'o200k_base', view: tokenizer.encode(modelView).length, html: tokenizer.encode(html).length,
             aria: aria === undefined ? null : tokenizer.encode(aria).length,
@@ -168,7 +168,9 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, findPlan
       for (let index = 0; index < 3; index++) {
         const progress = index ? JSON.stringify({ results: compact(finalFields),
           attempted: receipt.steps.map(s => [s.action?.a, s.action?.id, s.action?.key]) }) : '';
-        const result = await measured(() => ask(prompt(entry, data, view, index, progress)));
+        const allowed = { keys: Object.keys(data), ids: controls.filter(control => !control.commit && control.kind !== 'link')
+          .map(control => control.id) };
+        const result = await measured(() => ask(prompt(entry, data, view, index, progress), allowed));
         receipt.rounds.push({ index: index + 1, ...result.value, error: result.error, timing: result.timing });
         if (result.error || !result.value.actions.length) break;
         const changes = [];

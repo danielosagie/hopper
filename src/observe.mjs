@@ -11,7 +11,7 @@ function column(data, index, fallback) {
   return data.value ? data.value[entry] : true;
 }
 
-function decode(snapshot, session, seenFrames) {
+function decode(snapshot, session, seenFrames, sessionIndex) {
   const { strings } = snapshot;
   const str = index => strings[index] ?? '';
   return snapshot.documents.flatMap((doc, docIndex) => {
@@ -24,7 +24,7 @@ function decode(snapshot, session, seenFrames) {
       const attrs = Object.fromEntries(Array.from({ length: pairs.length / 2 },
         (_, i) => [str(pairs[i * 2]), str(pairs[i * 2 + 1])]));
       return {
-        index, frame, docIndex, session, attrs, tag: str(tag).toLowerCase(), type: nodes.nodeType[index],
+        index, frame, docIndex, frameSlot: sessionIndex + ':' + docIndex, session, attrs, tag: str(tag).toLowerCase(), type: nodes.nodeType[index],
         text: str(nodes.nodeValue[index]), backend: nodes.backendNodeId[index], parentIndex: nodes.parentIndex[index],
         shadow: str(column(nodes.shadowRootType, index, -1)), children: [],
         checked: column(nodes.inputChecked, index, false), selected: column(nodes.optionSelected, index, false),
@@ -91,7 +91,7 @@ export async function observe(page, sessions, withListeners = true) {
     computedStyles: styles, includePaintOrder: true, includeDOMRects: true,
   })));
   if (captured[0]?.status !== 'fulfilled') throw captured[0]?.reason ?? Error('No CDP session');
-  const nodes = captured.flatMap((result, i) => result.status === 'fulfilled' ? decode(result.value, active[i], frameSet) : []);
+  const nodes = captured.flatMap((result, i) => result.status === 'fulfilled' ? decode(result.value, active[i], frameSet, i) : []);
   const candidates = withListeners ? nodes.filter(listenerCandidate) : [];
   const priority = node => /^(body|form|button|input|textarea|select|label)$/.test(node.tag) ||
     node.style.cursor === 'pointer' || 'role' in node.attrs || 'tabindex' in node.attrs;
@@ -110,12 +110,16 @@ export async function observe(page, sessions, withListeners = true) {
   } };
 }
 
-export async function accessibility(sessions) {
+export async function accessibility(observed) {
+  const frames = new Map(observed.nodes.map(node => [node.frame, node.session]));
   const result = new Map();
-  for (const session of new Set(sessions.values())) {
-    const { nodes } = await session.send('Accessibility.getFullAXTree').catch(() => ({ nodes: [] }));
-    result.set(session, new Map(nodes.filter(node => !node.ignored).map(node => [node.backendDOMNodeId,
-      { role: node.role?.value ?? '', name: node.name?.value ?? '' }])));
-  }
+  await Promise.all([...frames].map(async ([frameId, session]) => {
+    const { nodes } = await session.send('Accessibility.getFullAXTree', { frameId }).catch(() => ({ nodes: [] }));
+    if (!result.has(session)) result.set(session, new Map());
+    const entries = result.get(session);
+    for (const node of nodes) if (!node.ignored) {
+      entries.set(node.backendDOMNodeId, { role: node.role?.value ?? '', name: node.name?.value ?? '' });
+    }
+  }));
   return result;
 }

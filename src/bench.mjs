@@ -1,4 +1,4 @@
-import { appendFile, mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import { appendFile, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { getEncoding } from 'js-tiktoken';
 import { launch, run } from './browser.mjs';
 import { local, opus, startLocal } from './model.mjs';
@@ -14,7 +14,7 @@ const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const corpus = (await json('fixtures/corpus.json')).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
 const profile = await json('fixtures/profile.json');
 const items = await json('fixtures/items.json');
-const ledger = await readFile(ledgerFile, 'utf8').then(body => body.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))).catch(err => {
+const readLedger = () => readFile(ledgerFile, 'utf8').then(body => body.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))).catch(err => {
   if (err.code === 'ENOENT') return [];
   throw err;
 });
@@ -73,13 +73,30 @@ try {
         entry.family === 'custom' ? entry.id === 'custom-select2' ? { state: 'California' } : { date: today } : profile;
       if (entry.fixture) entry.html = await readFile('fixtures/' + entry.fixture, 'utf8');
       const reserveLoad = async () => {
-        if (ledger.filter(row => row.entry === entry.id || row.url === entry.url).length >= 3) throw Error('Three-load budget exhausted');
-        const row = { entry: entry.id, url: entry.url, mode, at: new Date().toISOString() };
-        await appendFile(ledgerFile, JSON.stringify(row) + '\n');
-        ledger.push(row);
+        const lockPath = ledgerFile + '.lock';
+        let lock;
+        for (let retry = 0; retry < 100 && !lock; retry++) {
+          try { lock = await open(lockPath, 'wx'); }
+          catch (err) {
+            if (err.code !== 'EEXIST') throw err;
+            await pause(25);
+          }
+        }
+        if (!lock) throw Error('Load ledger is locked');
+        try {
+          const ledger = await readLedger();
+          const related = ledger.filter(row => row.entry === entry.id || row.url === entry.url);
+          if (related.length >= 3) throw Error('Three-load budget exhausted');
+          if (related.some(row => row.mode === mode)) throw Error('This pass already reserved a load');
+          const row = { entry: entry.id, url: entry.url, mode, at: new Date().toISOString() };
+          await appendFile(ledgerFile, JSON.stringify(row) + '\n');
+        } finally {
+          await lock.close();
+          await unlink(lockPath);
+        }
       };
       const receipt = await run(browser, entry, data, { mode, tokenizer: state, reserveLoad,
-        ask: mode === 'local' ? input => local(input, runtime.url) : opus,
+        ask: mode === 'local' ? (input, allowed) => local(input, runtime.url, allowed) : opus,
         findPlan: fp => findPlan(entry, fp) });
       await mkdir(`${evidenceDir}/runs/${entry.id}`, { recursive: true });
       await save(receiptFile(entry, mode), receipt);

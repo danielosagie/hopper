@@ -96,8 +96,10 @@ function describe(node, kind, tables) {
   const own = textOf(node);
   const mutable = kind === 'dropdown' && !/^(input|select)$/.test(node.tag);
   const attribute = clean(native || referenced || a['aria-label'] || a.title || a.alt);
+  const literalText = node.tag === 'label' ? node.children.filter(child => child.type === 3).map(child => child.text).join(' ') : '';
   const stable = clean(native || referenced || a['aria-label'] || a.title || a.alt ||
-    (mutable ? a['data-key'] || nearbyText : '') || a.placeholder || a.name || a['data-vv-name']);
+    (mutable ? a['data-key'] || node.parent?.attrs['data-key'] || literalText || nearbyText : '') ||
+    a.placeholder || a.name || a['data-vv-name']);
   const label = clean(attribute || (mutable ? stable || own : '') || (
     /^(button|choice|toggle|option|link)$/.test(kind) ? own : ''
   ) || a.placeholder || (node.tag === 'input' && /^(submit|button|image)$/.test(a.type) ? a.value : '') ||
