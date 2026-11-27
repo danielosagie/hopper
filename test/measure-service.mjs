@@ -1,0 +1,210 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { createClient } from '../sdk/index.mjs';
+import { playwrightBrowser } from '../server/browser-adapter.mjs';
+import { createEngine } from '../server/engine.mjs';
+import { startServer } from '../server/index.mjs';
+import { browserPool } from '../server/pool.mjs';
+import { clock, load, swapReady } from '../src/timing.mjs';
+import { offline, resolveOffline } from './support/offline.mjs';
+
+const args = process.argv.slice(2);
+const compare = args.includes('--compare-transport');
+const output = args.find(arg => !arg.startsWith('--')) ??
+  (compare ? 'evidence/f3/transport.json' : 'evidence/f3/benchmark.json');
+const poolSizes = [1, 2, 3, 4, 6, 8, 10, 12];
+const median = values => quantile(values, 0.5);
+
+function quantile(values, p) {
+  const sorted = values.toSorted((a, b) => a - b);
+  const index = (sorted.length - 1) * p;
+  const fraction = index - Math.floor(index);
+  return Math.round((sorted[Math.floor(index)] * (1 - fraction) + sorted[Math.ceil(index)] * fraction) * 100) / 100;
+}
+
+function browserPss() {
+  function children(pid) {
+    try {
+      return readFileSync(`/proc/${pid}/task/${pid}/children`, 'utf8').trim().split(/\s+/).filter(Boolean);
+    } catch { return []; }
+  }
+  const descendants = pid => [pid, ...children(pid).flatMap(descendants)];
+  return children(process.pid).flatMap(descendants).reduce((size, pid) => {
+    try {
+      const rollup = readFileSync(`/proc/${pid}/smaps_rollup`, 'utf8');
+      return size + Number(rollup.match(/^Pss:\s+(\d+)/m)?.[1] ?? 0);
+    } catch { return size; }
+  }, 0);
+}
+
+function warmMemory(targets) {
+  const mem = readFileSync('/proc/meminfo', 'utf8');
+  return { targets, pssKiB: browserPss(), load: load(), swapUsedKiB:
+    Number(mem.match(/^SwapTotal:\s+(\d+)/m)[1]) - Number(mem.match(/^SwapFree:\s+(\d+)/m)[1]) };
+}
+
+async function withServer(maxSessions, run) {
+  const directory = await mkdtemp(join(tmpdir(), 'fc-measure-'));
+  let server;
+  try {
+    server = await startServer({ directory, port: 0, maxSessions, model: false, resolveEntry: resolveOffline });
+    const token = (await readFile(server.tokenPath, 'utf8')).trim();
+    return await run(server.service, createClient({ baseUrl: server.url, token }));
+  } finally {
+    await server?.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+const fixtureChecks = ({ proof, needs }, item) => {
+  assert.equal(proof.filter(field => field.match).length, item.expected, item.url);
+  assert.deepEqual(needs, []);
+};
+
+async function trials(fc, size, groups, serviceTiming) {
+  const overall = clock();
+  const samples = [];
+  for (let batch = 0; batch < groups; batch++) {
+    await swapReady();
+    const start = clock();
+    const rows = await Promise.all(Array.from({ length: size }, async (_, index) => {
+      const item = offline[(batch * size + index) % offline.length];
+      const stop = clock();
+      const result = await fc.fill(item.url, item.data);
+      const client = stop();
+      fixtureChecks(result, item);
+      return { fixture: item.entry.fixture, client, timings: result.timings, service: serviceTiming?.get(result.runId) };
+    }));
+    samples.push({ batch: start(), rows });
+  }
+  const duration = overall();
+  const times = samples.flatMap(sample => sample.rows.map(row => row.client.ms));
+  return { size, fills: size * groups, duration, fillsPerMinute: Math.round(size * groups * 60000 / duration.ms),
+    medianMs: median(times), p90Ms: quantile(times, 0.9), samples };
+}
+
+async function pureEngine(capacity = 1) {
+  let pool;
+  try {
+    pool = await browserPool(await playwrightBrowser(), capacity);
+    const engine = createEngine({ pool, resolveEntry: resolveOffline });
+    async function sample(item) {
+      const start = clock();
+      const session = await engine.open(item.url);
+      let timings;
+      try {
+        const result = await engine.fill(session, item.data, { onStep() {} });
+        fixtureChecks(result, item);
+        assert.equal((await engine.audit(session)).submits, 0);
+        timings = result.timings;
+      } finally { await engine.close(session); }
+      return { fixture: item.entry.fixture, wall: start(), timings };
+    }
+    for (const item of offline) await sample(item);
+    const samples = [];
+    for (let batch = 0; batch < 12 / capacity; batch++) {
+      const rows = await Promise.all(Array.from({ length: capacity }, (_, index) =>
+        sample(offline[(batch * capacity + index) % offline.length])));
+      samples.push(...rows);
+    }
+    return { medianMs: median(samples.map(row => row.wall.ms)), samples };
+  } finally {
+    await pool?.close();
+  }
+}
+
+async function compareTransport(capacity) {
+  return withServer(capacity, async (service, fc) => {
+    for (const item of offline) fixtureChecks(await fc.fill(item.url, item.data), item);
+    const timings = new Map();
+    const original = service.fill;
+    service.fill = async (...args) => {
+      const stop = clock();
+      const result = await original(...args);
+      timings.set(result.runId, stop());
+      return result;
+    };
+    const result = await trials(fc, capacity, 12 / capacity, timings);
+    const outside = result.samples.flatMap(sample => sample.rows.map(row => row.client.ms - row.service.ms));
+    return { ...result, medianTransportMs: median(outside), p90TransportMs: quantile(outside, 0.9) };
+  });
+}
+
+await mkdir(dirname(output), { recursive: true });
+if (compare) {
+  const sequential = await compareTransport(1);
+  const concurrent = await compareTransport(3);
+  const engineConcurrent = await pureEngine(3);
+  await writeFile(output, JSON.stringify({ sequential, concurrent, engineConcurrent }, null, 2) + '\n');
+  console.log(JSON.stringify({ sequential: sequential.medianTransportMs, concurrent: concurrent.medianTransportMs,
+    engineConcurrent: engineConcurrent.medianMs, httpConcurrent: concurrent.medianMs }));
+  process.exit(0);
+}
+
+const metadata = { at: new Date().toISOString(), node: process.version, load: load() };
+const concurrency = [];
+for (const size of poolSizes) {
+  await swapReady();
+  const row = await withServer(size, async (_, fc) => {
+    for (const item of offline) fixtureChecks(await fc.fill(item.url, item.data), item);
+    return trials(fc, size, Math.max(3, Math.ceil(12 / size / offline.length) * offline.length));
+  });
+  concurrency.push(row);
+  console.log(JSON.stringify({ size, fills: row.fills, medianMs: row.medianMs, p90Ms: row.p90Ms,
+    fillsPerMinute: row.fillsPerMinute, load: row.duration.start }));
+  if (row.medianMs >= concurrency[0].medianMs * 2) break;
+}
+const doubled = concurrency.find(row => row.medianMs >= concurrency[0].medianMs * 2);
+const limit = concurrency.at(doubled ? -2 : -1).size;
+const throughput = await withServer(limit, async (_, fc) => {
+  for (const item of offline) fixtureChecks(await fc.fill(item.url, item.data), item);
+  return trials(fc, limit, Math.max(4, Math.ceil(32 / limit)));
+});
+const overhead = await withServer(1, async (service, fc) => {
+  for (const item of offline) fixtureChecks(await fc.fill(item.url, item.data), item);
+  const pairs = [];
+  for (const [index, item] of [...offline, ...offline, ...offline].entries()) {
+    const pair = { fixture: item.entry.fixture };
+    const call = {
+      direct: () => service.fill(item.url, item.data, 'dry'),
+      http: () => fc.fill(item.url, item.data),
+    };
+    for (const path of index % 2 ? ['http', 'direct'] : ['direct', 'http']) {
+      const start = clock();
+      const result = await call[path]();
+      pair[path] = { wall: start(), timings: result.timings };
+      fixtureChecks(result, item);
+    }
+    pairs.push(pair);
+  }
+  return {
+    medianDirectMs: median(pairs.map(pair => pair.direct.wall.ms)),
+    medianHttpMs: median(pairs.map(pair => pair.http.wall.ms)),
+    medianPairedWallDeltaMs: median(pairs.map(pair => pair.http.wall.ms - pair.direct.wall.ms)),
+    medianHttpOutsideServiceMs: median(pairs.map(pair => pair.http.wall.ms - pair.http.timings.total.ms)),
+    pairs,
+  };
+});
+const engine = await pureEngine();
+let browser;
+const memory = [];
+try {
+  browser = await playwrightBrowser();
+  await new Promise(resolve => setTimeout(resolve, 500));
+  memory.push(warmMemory(0));
+  for (let index = 1; index <= limit; index++) {
+    await swapReady();
+    await browser.createTarget();
+    await new Promise(resolve => setTimeout(resolve, 180));
+    memory.push(warmMemory(index));
+  }
+} finally { await browser?.close(); }
+const warmContextMiB = +((memory.at(-1).pssKiB - memory[0].pssKiB) / limit / 1024).toFixed(2);
+const report = { metadata, concurrency, firstDouble: doubled?.size ?? null, limit, throughput, overhead, engine, memory, warmContextMiB };
+await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ limit, throughput: throughput.fillsPerMinute, directMs: overhead.medianDirectMs,
+  httpMs: overhead.medianHttpMs, httpOutsideMs: overhead.medianHttpOutsideServiceMs,
+  pureEngineMs: engine.medianMs, warmContextMiB }));

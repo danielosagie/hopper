@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { createClient } from '../sdk/index.mjs';
+import { defaultDirectory, port } from '../server/config.mjs';
+
+const usage = `Usage
+  fc serve [--port 4747] [--max-sessions N] [--no-model | --model-url URL]
+  fc view <url>
+  fc fill <url> --data file.json
+  fc runs [--limit N]
+
+FC_HOME sets the state directory. FC_URL sets the client address.`;
+
+async function main() {
+  const [command, ...args] = process.argv.slice(2);
+  if (!command || command === '--help') return console.log(usage);
+  if (command === 'serve') {
+    const { values } = parseArgs({ args, options: {
+      port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },
+      'model-url': { type: 'string' },
+    } });
+    if (values['no-model'] && values['model-url']) throw Error('Choose either --no-model or --model-url.');
+    const { startServer } = await import('../server/index.mjs');
+    const server = await startServer({
+      port: values.port === undefined ? port : Number(values.port),
+      maxSessions: values['max-sessions'] === undefined ? undefined : Number(values['max-sessions']),
+      model: !values['no-model'], modelUrl: values['model-url'],
+    });
+    console.log('Form Compiler is listening at ' + server.url);
+    console.log('Token file ' + server.tokenPath);
+    const stop = () => server.close().catch(error => { console.error(error.message); process.exitCode = 1; });
+    process.once('SIGTERM', stop);
+    process.once('SIGINT', stop);
+    return;
+  }
+
+  const options = command === 'fill' ? { data: { type: 'string' } } :
+    command === 'runs' ? { limit: { type: 'string' } } : {};
+  const { positionals, values } = parseArgs({ args, allowPositionals: true, options });
+  if (!['view', 'fill', 'runs'].includes(command) || positionals.length !== (command === 'runs' ? 0 : 1) ||
+    command === 'fill' && !values.data) throw Error(usage);
+  const token = (await readFile(join(defaultDirectory(), 'token'), 'utf8')).trim();
+  const fc = createClient({ baseUrl: process.env.FC_URL, token });
+  if (command === 'view') {
+    const session = await fc.session(positionals[0]);
+    try {
+      console.log(session.initialView.text);
+      if (session.initialView.gate) console.error(session.initialView.gate);
+    } finally {
+      await session.close().catch(error => { if (error.status !== 404) throw error; });
+    }
+  } else {
+    const result = command === 'fill' ? await fc.fill(positionals[0], JSON.parse(await readFile(values.data, 'utf8'))) :
+      await fc.runs.list({ limit: values.limit });
+    console.log(JSON.stringify(result, null, 2));
+  }
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 1; });

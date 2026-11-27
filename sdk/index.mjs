@@ -1,0 +1,45 @@
+export class FormCompilerError extends Error {
+  constructor(status, error) {
+    super(error?.message ?? `Form Compiler HTTP ${status}`);
+    this.name = 'FormCompilerError';
+    this.status = status;
+    this.code = error?.code;
+    this.details = error;
+  }
+}
+
+export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: fetcher = globalThis.fetch } = {}) {
+  const base = baseUrl.replace(/\/$/, '');
+  async function request(path, method = 'GET', body) {
+    const headers = token ? { Authorization: 'Bearer ' + token } : {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const response = await fetcher(base + path, {
+      method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    if (response.status === 204) return;
+    const result = await response.json().catch(() => null);
+    if (!response.ok) throw new FormCompilerError(response.status, result?.error);
+    return result;
+  }
+  return {
+    fill: (url, data) => request('/v1/fill', 'POST', { url, data, mode: 'dry' }),
+    async session(url) {
+      const { sessionId, view } = await request('/v1/sessions', 'POST', { url });
+      const path = '/v1/sessions/' + encodeURIComponent(sessionId);
+      return {
+        id: sessionId, initialView: view,
+        view: () => request(path + '/view'),
+        act: intents => request(path + '/act', 'POST', { intents }),
+        close: () => request(path, 'DELETE'),
+      };
+    },
+    runs: {
+      get: id => request('/v1/runs/' + encodeURIComponent(id)),
+      list: ({ limit = 50 } = {}) => request('/v1/runs?limit=' + encodeURIComponent(limit)),
+    },
+    sites: {
+      list: () => request('/v1/sites'),
+      get: host => request('/v1/sites/' + encodeURIComponent(host)),
+    },
+  };
+}

@@ -1,0 +1,226 @@
+import { DatabaseSync } from 'node:sqlite';
+import { chmodSync, closeSync, mkdirSync, openSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const parse = value => JSON.parse(value);
+const pack = value => JSON.stringify(value);
+const read = path => parse(readFileSync(join(root, path), 'utf8'));
+
+function percentile(values, p) {
+  const index = (values.length - 1) * p;
+  const fraction = index - Math.floor(index);
+  return values.length ? +(values[Math.floor(index)] * (1 - fraction) + values[Math.ceil(index)] * fraction).toFixed(2) : null;
+}
+
+function health(runs) {
+  const fills = runs.filter(run => run.kind === 'fill' && run.status !== 'running');
+  const timed = fills.map(run => run.totalMs).filter(Number.isFinite).sort((a, b) => a - b);
+  return {
+    runCount: fills.length,
+    passRate: fills.length ? fills.filter(run => run.status === 'passed').length / fills.length : null,
+    medianMs: percentile(timed, 0.5),
+    p90Ms: percentile(timed, 0.9),
+    lastFailure: fills.find(run => run.failure)?.failure ?? null,
+  };
+}
+
+export function openStore(directory, { migrate = true } = {}) {
+  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  const filename = join(directory, 'runs.sqlite');
+  closeSync(openSync(filename, 'a', 0o600));
+  chmodSync(filename, 0o600);
+  const db = new DatabaseSync(filename);
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA busy_timeout = 5000;
+    CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY);
+    CREATE TABLE IF NOT EXISTS runs (
+      id TEXT PRIMARY KEY, host TEXT NOT NULL, fingerprint TEXT, kind TEXT NOT NULL, status TEXT NOT NULL,
+      startedAt TEXT NOT NULL, totalMs REAL, metadata TEXT NOT NULL, trace TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS runs_by_site ON runs (host, fingerprint, startedAt DESC);
+    CREATE INDEX IF NOT EXISTS runs_by_date ON runs (startedAt DESC);
+    CREATE TABLE IF NOT EXISTS steps (
+      run_id TEXT NOT NULL REFERENCES runs(id), sequence INTEGER NOT NULL, phase TEXT NOT NULL,
+      screenshot TEXT, payload TEXT NOT NULL, PRIMARY KEY (run_id, sequence)
+    );
+    CREATE TABLE IF NOT EXISTS plans (hash TEXT PRIMARY KEY, payload TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS section_bindings (hash TEXT PRIMARY KEY, payload TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS recipes (family TEXT PRIMARY KEY, payload TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS plan_sites (host TEXT, hash TEXT REFERENCES plans(hash), PRIMARY KEY (host, hash));
+    CREATE TABLE IF NOT EXISTS recipe_sites (host TEXT, family TEXT REFERENCES recipes(family), PRIMARY KEY (host, family));
+    CREATE TABLE IF NOT EXISTS forms (
+      host TEXT, fingerprint TEXT, sections TEXT NOT NULL, PRIMARY KEY (host, fingerprint)
+    );
+    CREATE TABLE IF NOT EXISTS form_plans (
+      host TEXT, fingerprint TEXT, hash TEXT REFERENCES plans(hash), PRIMARY KEY (host, fingerprint, hash)
+    );
+    CREATE TABLE IF NOT EXISTS form_recipes (
+      host TEXT, fingerprint TEXT, family TEXT REFERENCES recipes(family), PRIMARY KEY (host, fingerprint, family)
+    );
+  `);
+  const statement = sql => db.prepare(sql);
+  const run = (sql, ...args) => statement(sql).run(...args);
+  const all = (sql, ...args) => statement(sql).all(...args);
+  const get = (sql, ...args) => statement(sql).get(...args);
+  const atomic = operation => {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      operation();
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  };
+  const insertSection = section => run('INSERT OR IGNORE INTO section_bindings VALUES (?, ?)', section.hash, pack(section));
+  const insertPlan = (plan, hosts) => {
+    for (const section of plan.sections) if (section.bindings?.every(Boolean)) insertSection(section);
+    if (!plan.sections.every(section => section.bindings?.every(Boolean))) return;
+    run('INSERT OR IGNORE INTO plans VALUES (?, ?)', plan.hash, pack(plan));
+    for (const host of hosts) run('INSERT OR IGNORE INTO plan_sites VALUES (?, ?)', host, plan.hash);
+  };
+  const insertRecipe = (family, recipe) => run('INSERT OR IGNORE INTO recipes VALUES (?, ?)', family, pack(recipe));
+
+  if (migrate && !get('SELECT name FROM migrations WHERE name = ?', 'f2-caches')) {
+    atomic(() => {
+      const manifests = ['fixtures/corpus-f2.json', 'evidence/f2/pilot/corpus.json',
+        'evidence/f2/verification/waymo.json'].flatMap(path => {
+        const entries = read(path);
+        return Array.isArray(entries) ? entries : [];
+      });
+      const hosts = new Map(manifests.map(entry => [entry.id, new URL(entry.url).hostname]));
+      const f2 = 'evidence/f2';
+      for (const directory of [f2, f2 + '/verification', f2 + '/verification/waymo', f2 + '/verification/waymo-keyboard']) {
+        for (const name of readdirSync(join(root, directory))) {
+          if (name === 'plans.json') {
+            for (const batch of Object.values(read(join(directory, name)))) {
+              for (const section of Object.values(batch.sections)) insertSection(section);
+              for (const plan of Object.values(batch.forms)) {
+                const owners = new Set(plan.sections.map(section => hosts.get(section.source)).filter(Boolean));
+                insertPlan(plan, owners);
+              }
+            }
+          }
+          if (/^recipes-.*\.json$/.test(name)) {
+            for (const [family, recipe] of Object.entries(read(join(directory, name)))) insertRecipe(family, recipe);
+          }
+        }
+        const runs = join(root, directory, 'runs');
+        let entries;
+        try { entries = readdirSync(runs); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+        for (const entry of entries ?? []) {
+          for (const name of readdirSync(join(runs, entry))) {
+            if (!name.endsWith('.json')) continue;
+            const receipt = parse(readFileSync(join(runs, entry, name), 'utf8'));
+            if (!receipt.url) continue;
+            const host = new URL(receipt.url).hostname;
+            for (const family of new Set(receipt.steps?.map(step => step.recipe?.family).filter(Boolean))) {
+              if (get('SELECT family FROM recipes WHERE family = ?', family)) {
+                run('INSERT OR IGNORE INTO recipe_sites VALUES (?, ?)', host, family);
+              }
+            }
+          }
+        }
+      }
+      run('INSERT OR IGNORE INTO migrations VALUES (?)', 'f2-caches');
+    });
+  }
+
+  // Browser targets disappear with the process that opened them.
+  for (const row of all("SELECT id, metadata, trace FROM runs WHERE status IN ('running', 'open')")) {
+    const metadata = parse(row.metadata);
+    if (metadata.ownerPid) {
+      try { process.kill(metadata.ownerPid, 0); continue; }
+      catch (error) { if (error.code !== 'ESRCH') continue; }
+    }
+    const failure = { reason: 'Service stopped before closing the run.', kind: null, runId: row.id };
+    run('UPDATE runs SET status = ?, metadata = ?, trace = ? WHERE id = ?',
+      'interrupted', pack({ ...metadata, failure }),
+      pack({ ...parse(row.trace), error: failure.reason }), row.id);
+  }
+
+  const summary = ({ metadata, ...row }) => {
+    const { ownerPid, ...visible } = parse(metadata);
+    return { ...row, ...visible };
+  };
+  const plansFor = (table, where, ...params) => all(
+    `SELECT plans.payload FROM plans JOIN ${table} USING (hash) WHERE ${where} ORDER BY plans.hash`, ...params).map(row => parse(row.payload));
+  const recipesFor = (table, where, ...params) => all(
+    `SELECT recipes.payload FROM recipes JOIN ${table} USING (family) WHERE ${where} ORDER BY recipes.family`, ...params).map(row => parse(row.payload));
+  const summaries = (query = '', ...params) => all(
+    'SELECT id, host, fingerprint, kind, status, startedAt, totalMs, metadata FROM runs ' + query, ...params).map(summary);
+
+  function site(host, detail = false) {
+    const runs = summaries('WHERE host = ? ORDER BY startedAt DESC, rowid DESC', host);
+    const forms = all('SELECT fingerprint, sections FROM forms WHERE host = ? ORDER BY fingerprint', host).map(row => {
+      const recent = runs.filter(run => run.fingerprint === row.fingerprint);
+      const stats = { fingerprint: row.fingerprint, ...health(recent) };
+      if (!detail) return stats;
+      return { ...stats, sections: parse(row.sections),
+        plans: plansFor('form_plans', 'host = ? AND fingerprint = ?', host, row.fingerprint),
+        recipes: recipesFor('form_recipes', 'host = ? AND fingerprint = ?', host, row.fingerprint),
+        runs: recent.slice(0, 20) };
+    });
+    const stats = { host, ...health(runs), forms };
+    if (!detail) return stats;
+    return { ...stats, plans: plansFor('plan_sites', 'host = ?', host),
+      recipes: recipesFor('recipe_sites', 'host = ?', host), runs: runs.slice(0, 20) };
+  }
+
+  return {
+    cache: {
+      forms: new Map(all('SELECT hash, payload FROM plans').map(row => [row.hash, parse(row.payload)])),
+      sections: new Map(all('SELECT hash, payload FROM section_bindings').map(row => [row.hash, parse(row.payload)])),
+    },
+    recipes: new Map(all('SELECT family, payload FROM recipes').map(row => [row.family, parse(row.payload)])),
+    create({ id, host, kind, startedAt, url }) {
+      run('INSERT INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid: process.pid, url }), pack({ url }));
+    },
+    step(id, sequence, { screenshot, ...step }) {
+      run('INSERT INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
+    },
+    save(id, { host, fingerprint, status, totalMs, metadata, trace, plan, cacheHash, recipeFamilies, recipes }) {
+      atomic(() => {
+        run('UPDATE runs SET fingerprint = ?, status = ?, totalMs = ?, metadata = ?, trace = ? WHERE id = ?',
+          fingerprint, status, totalMs, pack({ ...metadata, ownerPid: process.pid }), pack(trace), id);
+        if (fingerprint) {
+          run('INSERT INTO forms VALUES (?, ?, ?) ON CONFLICT (host, fingerprint) DO UPDATE SET sections = excluded.sections WHERE excluded.sections <> ?',
+            host, fingerprint, pack(trace.sections ?? []), '[]');
+        }
+        if (plan) insertPlan(plan, [host]);
+        if (cacheHash && get('SELECT hash FROM plans WHERE hash = ?', cacheHash)) {
+          run('INSERT OR IGNORE INTO plan_sites VALUES (?, ?)', host, cacheHash);
+          if (fingerprint) run('INSERT OR IGNORE INTO form_plans VALUES (?, ?, ?)', host, fingerprint, cacheHash);
+        }
+        for (const family of recipeFamilies) {
+          if (!recipes.has(family)) continue;
+          insertRecipe(family, recipes.get(family));
+          run('INSERT OR IGNORE INTO recipe_sites VALUES (?, ?)', host, family);
+          if (fingerprint) run('INSERT OR IGNORE INTO form_recipes VALUES (?, ?, ?)', host, fingerprint, family);
+        }
+      });
+    },
+    get(id) {
+      const row = get('SELECT * FROM runs WHERE id = ?', id);
+      if (!row) return;
+      const { trace, ...rest } = row;
+      const steps = all('SELECT sequence, payload FROM steps WHERE run_id = ? ORDER BY sequence', id)
+        .map(step => ({ sequence: step.sequence, ...parse(step.payload) }));
+      return { ...summary(rest), ...parse(trace), steps };
+    },
+    screenshot(id, sequence) {
+      return get('SELECT screenshot FROM steps WHERE run_id = ? AND sequence = ?', id, sequence)?.screenshot;
+    },
+    list: (limit = 50) => summaries('ORDER BY startedAt DESC, rowid DESC LIMIT ?', limit),
+    sites() {
+      return all('SELECT DISTINCT host FROM runs ORDER BY host').map(({ host }) => site(host));
+    },
+    site(host) {
+      if (get('SELECT 1 FROM runs WHERE host = ? UNION SELECT 1 FROM plan_sites WHERE host = ?', host, host)) return site(host, true);
+    },
+    close: () => db.close(),
+  };
+}

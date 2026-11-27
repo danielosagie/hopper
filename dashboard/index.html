@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Compiler</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#sites">Form Compiler</a>
+    <nav aria-label="Main navigation"><a href="#sites">Sites</a></nav>
+    <button id="lock" type="button" hidden>Lock dashboard</button>
+  </header>
+  <main>
+    <form id="auth" hidden>
+      <h1>Open the dashboard</h1>
+      <label for="token">Local bearer token</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button type="submit">Open</button>
+      <p>Use the token file at the path shown by <code>fc serve</code>.</p>
+    </form>
+    <p id="message" role="status" hidden></p>
+    <div id="screen"></div>
+  </main>
+</body>
+</html>
