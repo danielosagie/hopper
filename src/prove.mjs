@@ -83,6 +83,7 @@ export async function onNode(node, fn, args = [], { isolated = false } = {}) {
   const { session, backend } = node;
   const executionContextId = isolated ? isolatedWorlds.get(session)?.get(node.frame) ??
     (await session.send('Page.createIsolatedWorld', { frameId: node.frame, worldName: dispatchWorld })).executionContextId : undefined;
+  if (session.callNode) return session.callNode(backend, executionContextId, fn.toString(), args);
   const { object } = await session.send('DOM.resolveNode', { backendNodeId: backend,
     ...(executionContextId === undefined ? {} : { executionContextId }) });
   try {

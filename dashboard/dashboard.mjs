@@ -253,7 +253,7 @@ function navigationRun(run) {
 }
 
 const phaseLabel = { open: 'Open and compile', view: 'View', bind: 'Bind', act: 'Act', prove: 'Prove', repair: 'Repair',
-  navigate: 'Navigate', continue: 'Continue', stop: 'Stop before submit', extract: 'Extract' };
+  navigate: 'Navigate', continue: 'Continue', stop: 'Stop before submit', extract: 'Extract', approval: 'Approval', commit: 'Commit' };
 function timingTable(timings) {
   const samples = Object.entries(timings).filter(([, timing]) => timing?.start);
   return table(['Timing', 'Elapsed', 'Start load', 'End load', 'Start / end I/O pressure'],
@@ -311,6 +311,28 @@ function timelineStep(step) {
   return details(label, blocks);
 }
 
+function approvalTrace(run) {
+  const { proposal } = run;
+  const captures = run.steps.find(step => step.screenshot?.url === proposal.screenshot);
+  const { control } = proposal;
+  const items = [table(['Proposal', 'Page', 'Control', 'Fingerprint', 'Field proof', 'Screenshot step'],
+    [[code(proposal.id), proposal.url, control.role + ' · ' + control.label,
+      code(proposal.fingerprint), code(proposal.proofHash), captures?.sequence]]),
+  details(element('span', 'Commit control location'), [element('pre', JSON.stringify({
+    locator: control.locator, structuralKey: control.structuralKey,
+  }, null, 2))])];
+  const rows = run.steps.flatMap(step => {
+    if (step.approval) return [['Approved', step.approval.issuedAt, 'Expires ' + step.approval.expiresAt, null]];
+    if (step.commit) {
+      const { status: result, at, error, network } = step.commit;
+      return [['Commit', at, error ?? result, network && [network.method, network.url, network.status ?? network.outcome].join(' ')]];
+    }
+    return [];
+  });
+  if (rows.length) items.push(table(['Event', 'Time', 'Result', 'Network'], rows));
+  return section('Commit proposal', items);
+}
+
 function runPage(run) {
   const crumbs = element('p', undefined, 'crumb');
   crumbs.append(['do', 'extract'].includes(run.kind) ? link('Runs', '#runs') : link('Sites', '#sites'),
@@ -343,6 +365,7 @@ function runPage(run) {
     needs.append(...(run.needs ?? []).map(question => element('li', typeof question === 'string' ? question : question.field)));
     screen.append(section('Unanswered fields', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
   }
+  if (run.proposal) screen.append(approvalTrace(run));
   screen.append(section('Step timeline', run.steps.map(timelineStep), 'No steps recorded.'));
   const timings = { ...run.timings };
   const modelErrors = [];

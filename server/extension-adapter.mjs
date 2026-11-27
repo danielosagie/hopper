@@ -4,6 +4,7 @@ import { realpathSync } from 'node:fs';
 import { frameCodec, nonce, protocol, sign, validNonce, verify } from '../extension/pairing.js';
 import { cdpTarget } from './cdp-target.mjs';
 import { HttpError } from './errors.mjs';
+import { browserProfile } from './browser-profile.mjs';
 
 function bridge(socket, codec) {
   let sequence = 0;
@@ -39,7 +40,7 @@ function bridge(socket, codec) {
     });
   }
 
-  function channel(sessionId) {
+  function channel(sessionId, profile) {
     const listeners = [];
     const children = new Map();
     const on = (method, listener) => {
@@ -49,12 +50,20 @@ function bridge(socket, codec) {
     };
     const cdp = {
       send: (method, params) => call('cdp', { method, params, sessionId }),
+      callNode: (backendNodeId, executionContextId, fn, args) => {
+        const operation = () => call('node', { sessionId, params: { backendNodeId, executionContextId, fn, args } });
+        return profile ? profile.measure(fn.includes('validateDispatch') ? 'Isolated dispatch check and action' : 'Node read or action', operation) : operation();
+      },
+      nodeListeners: backendNodeId => {
+        const operation = () => call('listeners', { sessionId, params: { backendNodeId } });
+        return profile ? profile.measure('Node listeners', operation) : operation();
+      },
       on,
       autoAttach: () => cdp.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true,
         flatten: true, filter: [{ type: 'iframe' }, { exclude: true }] }),
       children(attach, detach) {
         on('Target.attachedToTarget', ({ sessionId, targetInfo }) => {
-          const child = channel(sessionId);
+          const child = channel(sessionId, profile);
           children.set(sessionId, child);
           attach(child, targetInfo);
         });
@@ -126,20 +135,25 @@ export function extensionBrowser(server, token) {
     });
   });
   return {
-    async createTarget() {
+    async createTarget({ fixture } = {}) {
       const peer = connection;
       if (!peer) throw new HttpError(503, 'extension_unpaired', 'Pair the browser extension with this service.');
       if (occupied) throw new HttpError(429, 'extension_busy', 'The browser extension has one working tab.');
       occupied = true;
-      const root = peer.channel();
+      const profile = browserProfile();
+      const root = peer.channel(undefined, profile);
+      const call = (op, params) => profile ? profile.measure('Extension ' + op, () => peer.call(op, params)) : peer.call(op, params);
       let closing;
-      const close = () => closing ??= peer.call('close').finally(() => {
+      const close = () => closing ??= call('close').finally(() => {
         root.dispose();
         occupied = false;
       });
       try {
-        await peer.call('open');
-        return await cdpTarget(root, { close, freeze: () => peer.call('freeze'), teardown: () => peer.call('teardown'), shared: true });
+        const opened = await call('open', { ...(fixture && { fixture: true }), profile: Boolean(profile) });
+        if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
+        return await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
+          clear: () => call('clear'), shared: true,
+          fixtureAction: fixture && (params => call('fixture', { params })) });
       } catch (error) {
         await close().catch(() => {});
         throw error;

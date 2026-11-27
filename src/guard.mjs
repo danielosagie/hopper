@@ -120,7 +120,7 @@ export async function fence(context, entry) {
 }
 
 export function countCommitClicks(frame) {
-  return (frame.clicks ?? []).filter(click => !click.continuation && click.targets.some(target =>
+  return (frame.clicks ?? []).filter(click => !click.continuation && !click.approved && click.targets.some(target =>
     target.submit || target.ambiguous || target.labels.some(looksCommit) || target.attrs.some(isCommitAttribute))).length +
     (frame.fixtureCommitClicks ?? 0);
 }

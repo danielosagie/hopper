@@ -1,3 +1,5 @@
+import { installFixtureAction } from './fixture-policy.js';
+
 export const commitWords = /\b(?:submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
 export const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay)(?:$|[-_\s])/i;
 export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
@@ -36,8 +38,9 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
 // Runs before site scripts. Rechecks the actual element path, including a shadow host.
 export const clickOptions = { labelPattern: commitWords.source, attrPattern: commitAttrs.source };
 export const clickFenceSource = options =>
-  '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick + ');';
-export function installClickFence({ continuationKey, labelPattern, attrPattern }, describe) {
+  '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick +
+  (options?.fixtureKey ? ', ' + installFixtureAction : '') + ');';
+export function installClickFence({ continuationKey, fixtureKey, labelPattern, attrPattern }, describe, installFixture) {
   const counts = { submits: 0, blockedClicks: 0, continuations: 0 };
   const clicks = [];
   const label = new RegExp(labelPattern, 'i');
@@ -45,7 +48,7 @@ export function installClickFence({ continuationKey, labelPattern, attrPattern }
   const commitTarget = target => target.submit || target.ambiguous || target.labels.some(value => label.test(value)) || target.attrs.some(value => names.test(value));
   Object.defineProperty(window, '__fcGuard', { get: () => ({
     ...counts, clicks: copy(clicks),
-    commitClicks: clicks.filter(click => !click.continuation && click.targets.some(commitTarget)).length,
+    commitClicks: clicks.filter(click => !click.continuation && !click.approved && click.targets.some(commitTarget)).length,
   }) });
   Object.defineProperty(window, '__fcBlockedClicks', { get: () => counts.blockedClicks });
   const next = /^(?:next|continue)$/i;
@@ -71,10 +74,15 @@ export function installClickFence({ continuationKey, labelPattern, attrPattern }
   const preventDefault = Event.prototype.preventDefault;
   const stopImmediate = Event.prototype.stopImmediatePropagation;
   const stop = event => { preventDefault.call(event); stopImmediate.call(event); };
+  const fixture = fixtureKey && installFixture(fixtureKey, stop, counts);
   for (const method of ['submit', 'requestSubmit']) {
     Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
   }
-  window.addEventListener('submit', event => { counts.submits++; stop(event); }, true);
+  window.addEventListener('submit', event => {
+    if (fixture?.submit(event)) return;
+    counts.submits++;
+    stop(event);
+  }, true);
   const copy = window.structuredClone.bind(window);
   const path = Event.prototype.composedPath;
   const matches = Element.prototype.matches;
@@ -91,6 +99,11 @@ export function installClickFence({ continuationKey, labelPattern, attrPattern }
       try { target = describe(el, matches, attribute, css); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
       click.targets.push(target);
+      const admitted = fixture?.allowClick(el, event);
+      if (admitted) {
+        click[admitted] = true;
+        continue;
+      }
       if (el === continuation && el === event.target) {
         click.continuation = true;
         counts.continuations++;
@@ -99,6 +112,7 @@ export function installClickFence({ continuationKey, labelPattern, attrPattern }
       }
       if (commitTarget(target)) {
         click.continuation = false;
+        if (click.approved) click.approved = false;
         counts.blockedClicks++;
         stop(event);
         return;

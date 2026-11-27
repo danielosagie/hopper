@@ -113,10 +113,10 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     return session;
   }
 
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright' } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture } = {}) {
     const site = describeUrl(url);
-    const entry = { ...site, ...await resolveEntry(site.url) };
-    const lease = await pool.acquire({ ...request, url: site.url }, adapter);
+    const entry = fixture ? { ...site, approvalFixture: true } : { ...site, ...await resolveEntry(site.url) };
+    const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture });
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
     const navigation = await measured(() => lease.target.navigate(entry));
     const session = await prepare(entry, lease.target, runId, navigation.value, { pageLoad: navigation.timing }, navigation.error);

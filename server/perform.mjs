@@ -4,10 +4,13 @@ import { clock, measured } from '../src/timing.mjs';
 import { describeUrl } from './engine.mjs';
 import { extractionSchema } from './extraction.mjs';
 import { maxGoalModelCalls, navigate } from './navigation.mjs';
+import { describeControl, hash, pageValues } from './approvals.mjs';
+import { fingerprint } from '../src/locators.mjs';
 
 const maxFormSteps = 10;
 const terminalName = /\b(?:submit|publish|apply|send|finish|done|complete|confirm|post|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
 const readFields = ['title', 'price', 'condition'];
+export const fillsGoal = (plan, goal) => plan.key === 'job application' || /\b(?:fill|enter|complete)\b/i.test(goal);
 
 function declaredStep(compiled) {
   const candidates = compiled.nodes.filter(node => node.tag === 'button' && 'data-fc-continue' in node.attrs);
@@ -20,7 +23,7 @@ function declaredStep(compiled) {
   return { from, to, label: clean(textOf(node)), node: { backendNodeId: node.backend, frame: node.frame } };
 }
 
-function finalControl(controls) {
+export function finalControl(controls) {
   return controls.find(control => control.visible && control.commit &&
     (terminalName.test(control.label) || terminalName.test(control.own) ||
       (control.node.attrs.type === 'submit' &&
@@ -39,6 +42,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const total = clock();
   const path = [];
   const proof = [];
+  const values = [];
   const needs = [];
   const steps = [];
   const plans = [];
@@ -48,6 +52,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   let nav;
   let result;
   let stop;
+  let boundary;
   let gate;
   let error;
   let changedAt;
@@ -60,7 +65,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
     modelCalls++;
     return ask(prompt, requested);
   });
-  const fillGoal = plan.key === 'job application' || /\b(?:fill|enter|complete)\b/i.test(goal);
+  const fillGoal = fillsGoal(plan, goal);
   try {
     const directGoal = plan.general && (fillGoal || schema && !/\b(?:open|find|reach|navigate)\b/i.test(goal));
     nav = await navigate({ target, url: site.url, goal, plan, store, ask: boundAsk, diagnostics, replay,
@@ -97,6 +102,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         if (visited.has(step)) throw Error('The form repeated a declared step');
         visited.add(step);
         const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry) });
+        values.push(...pageValues(session.controls).map(field => ({ ...field, step })));
         const fields = fill.proof.filter(field => field.asked !== undefined || field.required);
         if (fill.cache) cache.push({ step, ...fill.cache });
         if (fill.plan && fill.result?.suppliedComplete) plans.push(fill.plan);
@@ -121,6 +127,8 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         }
         const control = finalControl(session.controls);
         if (control) {
+          boundary = { url, fingerprint: hash([compiled.view.text, fingerprint(entry.family, session.controls).hash]),
+            control: describeControl(control), fieldProof: { rows: proof, values } };
           stop = { url, step, label: control.label, node: { backendNodeId: control.node.backend, frame: control.node.frame },
             verified: true };
           path.push({ op: 'stop', proof: stop });
@@ -152,5 +160,5 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
   return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, result, timings,
-    safety, modelCalls, cache, gate, error }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
+    safety, modelCalls, cache, gate, error }, steps, boundary, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }

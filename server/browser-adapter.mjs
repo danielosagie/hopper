@@ -166,6 +166,7 @@ export async function playwrightBrowser() {
             password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
           })).catch(() => ({})))),
           snapshot: listeners => observePlaywright(page, sessions, listeners),
+          screenshot: () => page.screenshot({ type: 'jpeg', quality: 42, timeout: 2000 }),
           close: () => closing ??= (async () => {
             try { await navigation?.teardown(); }
             finally { await context.close(); }
@@ -176,13 +177,13 @@ export async function playwrightBrowser() {
         throw error;
       }
     },
-    async createTarget() {
+    async createTarget({ fixture } = {}) {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
         await context.routeWebSocket('**/*', socket => socket.close());
         const page = await context.newPage();
         return await cdpTarget(playwrightCdp(await context.newCDPSession(page)), {
-          close: () => context.close(),
+          close: () => context.close(), fixtureKey: fixture ? randomUUID() : undefined,
         });
       } catch (error) {
         await context.close();

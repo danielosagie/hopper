@@ -13,6 +13,14 @@ Form Compiler runs public forms with synthetic data and stops before submit. The
 
 Local run traces, screenshots and proof contain the values used to review a run. Protect the state directory and its backups. The migration removes old pending plaintext jobs from the active SQLite database. Old backups and historical synthetic evidence retain their original contents.
 
+## Approval fixtures
+
+The integration tests enable two fixture routes on the service's own 127.0.0.1 listener. The service matches the origin, port and full page path against its in-process registry. The worker independently matches the fixture URLs against the paired service port. The public commit flag is a code constant with no HTTP, CLI or environment override.
+
+The fixture tab stays frozen after dry proof. The approval token expires within 15 seconds. SQLite stores its hash and consumes it before any commit click. The service retains the browser for up to 60 seconds after it records the proposal. Restarting the service loses that browser session, and the token can no longer release a write.
+
+The document-start guard checks the retained control and re-reads every fixture form value before the click. It captures the matching native submit event, prevents the default action, and checks the values again before returning the payload. The tab stays fenced through teardown. After the audit, one direct HTTP POST can carry the proven values to the registered handler. The fixture handler checks a private per-service header. The relay has no redirect or retry path.
+
 ## A site designed to defeat the fence
 
 | Channel | Playwright | Extension | What would close the remaining risk |
@@ -33,12 +41,13 @@ The worker installs its own scripts, target attachments and Fetch settings befor
 | --- | --- |
 | Page.navigate | Open the first document on an approved host. The worker handles the internal move to about:blank during teardown. The hydration rule and the worker also check frame document destinations. |
 | Page.enable, Runtime.enable, Runtime.runIfWaitingForDebugger | Report page readiness, track frame contexts and resume a child after its own fence is installed. |
-| DOMSnapshot.captureSnapshot, DOM.resolveNode, DOMDebugger.getEventListeners | Describe form controls, resolve the observed nodes and distinguish native controls from controls with handlers. |
+| DOMSnapshot.captureSnapshot, DOM.resolveNode, DOMDebugger.getEventListeners | Describe form controls, resolve the observed nodes and distinguish native controls from controls with handlers. The worker batches node resolution with listener inspection or one allowlisted read or dispatch. |
 | Page.createIsolatedWorld | Use browser-native DOM operations when checking and dispatching a field action. The worker pins the world name. |
 | Runtime.evaluate | Run fixed read-only expressions for page readiness, the account and challenge gate, the current URL and the final audit. |
 | Runtime.callFunctionOn | Run fixed functions for field dispatch, read-back, picker state and file proof. The worker installs the tab block before any write-capable function. |
 | Input.dispatchKeyEvent | Open or close a picker with Arrow Down or Escape after the tab has been blocked. |
 | DOM.setFileInputFiles | Select one of two fixture paths under the pinned folder after the tab has been blocked. Pair with a fixture directory whose files you control. |
 | Runtime.releaseObject, Runtime.releaseObjectGroup | Release temporary handles used for snapshots and dispatch. |
-| Page.getLayoutMetrics, Page.captureScreenshot | Record the viewport as local proof. |
+| Page.getLayoutMetrics, Page.captureScreenshot | Record the viewport as local proof. The compiler captures the viewport in one command. |
 | Fetch.continueRequest, Fetch.continueResponse, Fetch.fulfillRequest, Fetch.failRequest | Resolve requests that the worker has actually paused. The worker reconstructs allowed commands, strips response headers and only accepts fixture bodies for the entry document. A tab-wide DNR block prevents requests from reaching CDP. |
+| Fixture action | Advance the first fixture step, capture a proposal or dispatch its approved control through the document-start guard. The worker checks the exact fixture page and its paired port before calling it with a per-tab secret. |

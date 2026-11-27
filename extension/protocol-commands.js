@@ -16,7 +16,7 @@ export const hasControls = '!!document.querySelector(' + JSON.stringify(controls
 export function readyExpression(fixture) {
   const ready = "document.readyState === 'complete'" +
     (fixture ? '' : " || (document.readyState === 'interactive' && " + hasControls + ')');
-  return "location.href !== 'about:blank' && (" + ready + ')';
+  return "location.href !== 'about:blank' && (" + ready + ') && location.href';
 }
 
 export const readExpressions = new Set([

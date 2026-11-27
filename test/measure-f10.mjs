@@ -3,6 +3,7 @@ import { appendFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createServer } from 'node:http';
 import { clock, swapReady } from '../src/timing.mjs';
 import { localBinder } from '../server/model.mjs';
 
@@ -22,6 +23,7 @@ const save = row => appendFile(join(output, 'timings-' + revision + '.jsonl'), J
 let service;
 let extension;
 let baselineModel;
+let origin;
 async function open(options) {
   const start = clock();
   service = await startServer({ directory: join(directory, options.model === false ? 'fixtures' : 'goals'), port: 0,
@@ -31,7 +33,7 @@ async function open(options) {
 }
 try {
   const measureFixtures = selection !== 'goals';
-  const measureGoals = selection !== 'fixtures';
+  const measureGoals = !['fixtures', 'fence'].includes(selection);
   if (measureFixtures) {
     const jquery = { url: 'https://fixture.invalid/jqueryui', data: { date: '2026-12-08' }, expected: 1 };
     jquery.entry = { url: jquery.url, id: 'custom-jqueryui', family: 'custom', fixture: 'jqueryui',
@@ -39,7 +41,7 @@ try {
     const { client } = await open({ model: false, resolveEntry: url => url === jquery.url ? jquery.entry : resolveOffline(url) });
     extension = await testExtension(service);
     const adapters = ['playwright', 'extension'];
-    const loops = selection === 'profile' ? 1 : 6;
+    const loops = selection === 'fence' ? 0 : selection === 'profile' ? 1 : 6;
     const entries = selection === 'profile' ? offline.filter(item => item.entry.fixture === 'poshmark') : [...offline, jquery];
     for (const adapter of adapters) {
       for (let round = 0; round < loops; round++) {
@@ -49,7 +51,7 @@ try {
           const result = await client.fill(item.url, item.data, { adapter });
           const wall = start();
           const trace = await client.runs.get(result.runId);
-          assert.equal(trace.safety.verified, true);
+          assert.equal(trace.safety.verified, true, JSON.stringify({ adapter, fixture: item.entry.fixture, error: trace.error, safety: trace.safety }));
           assert.equal(trace.safety.writesReleased, 0);
           assert.equal(trace.safety.commitClicks, 0);
           assert.equal(trace.safety.submits, 0);
@@ -57,8 +59,30 @@ try {
             timings: trace.timings, matched: result.proof.filter(field => field.match).length,
             expected: item.expected - Number(item.entry.fixture === 'facebook'),
             missing: result.proof.filter(field => field.asked !== undefined && !field.match).map(field => ({ label: field.label, reason: field.reason })),
-            cache: result.cache, modelCalls: trace.rounds?.length ?? 0,
+            cache: result.cache, modelCalls: trace.rounds?.length ?? 0, browserProfile: trace.browserProfile,
             screenshot: trace.steps.at(-1)?.screenshot?.timing, audit: trace.safety });
+        }
+      }
+    }
+    if (selection === 'fence') {
+      origin = createServer((_request, response) => {
+        response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+        response.end('<form><label>Email <input name="email" required></label><button type="submit">Submit</button></form>');
+      });
+      await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
+      const url = `http://127.0.0.1:${origin.address().port}/form`;
+      for (const adapter of adapters) {
+        for (let round = 0; round < 6; round++) {
+          const start = clock();
+          const result = await client.fill(url, { email: 'test@example.test' }, { adapter });
+          const wall = start();
+          const trace = await client.runs.get(result.runId);
+          assert.equal(result.proof[0]?.match, true);
+          assert.equal(trace.safety.verified, true);
+          assert.equal(trace.safety.writesReleased, 0);
+          assert.ok(trace.safety.requests.some(row => row.url === url && row.outcome === 'allowed'));
+          await save({ name: 'read-fence', revision, adapter, round, wall, timings: trace.timings,
+            browserProfile: trace.browserProfile, audit: trace.safety });
         }
       }
     }
@@ -138,5 +162,6 @@ try {
   await extension?.close();
   await service?.close();
   await baselineModel?.stop();
+  if (origin) await new Promise(resolve => origin.close(resolve));
   await rm(directory, { recursive: true, force: true });
 }

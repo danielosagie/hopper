@@ -45,6 +45,10 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
     );
     CREATE INDEX IF NOT EXISTS runs_by_site ON runs (host, fingerprint, startedAt DESC);
     CREATE INDEX IF NOT EXISTS runs_by_date ON runs (startedAt DESC);
+    CREATE TABLE IF NOT EXISTS commit_approvals (
+      proposal_id TEXT PRIMARY KEY REFERENCES runs(id), token_hash TEXT UNIQUE NOT NULL,
+      issued_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER
+    );
     CREATE TABLE IF NOT EXISTS steps (
       run_id TEXT NOT NULL REFERENCES runs(id), sequence INTEGER NOT NULL, phase TEXT NOT NULL,
       screenshot TEXT, payload TEXT NOT NULL, PRIMARY KEY (run_id, sequence)
@@ -93,6 +97,12 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
   };
   function insertStep(id, sequence, { screenshot, ...step }) {
     run('INSERT OR REPLACE INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
+  }
+  function appendStep(id, { screenshot, ...step }) {
+    const { sequence } = get(`INSERT INTO steps
+      SELECT ?, COALESCE(MAX(sequence), 0) + 1, ?, ?, ? FROM steps WHERE run_id = ?
+      RETURNING sequence`, id, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }), id);
+    return sequence;
   }
   const insertSection = section => run('INSERT OR IGNORE INTO section_bindings VALUES (?, ?)', section.hash, pack(section));
   const insertPlan = (plan, hosts) => {
@@ -194,6 +204,22 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
       run('INSERT OR IGNORE INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid, url }), pack({ url }));
     },
     step: insertStep,
+    approval(hash) {
+      return get('SELECT * FROM commit_approvals WHERE token_hash = ?', hash);
+    },
+    issueApproval(id, hash, issued, expires, step) {
+      let created;
+      atomic(() => {
+        created = run('INSERT OR IGNORE INTO commit_approvals VALUES (?, ?, ?, ?, NULL)', id, hash, issued, expires).changes;
+        if (created) appendStep(id, step);
+      });
+      return Boolean(created);
+    },
+    useApproval(hash, now) {
+      return Boolean(run('UPDATE commit_approvals SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?',
+        now, hash, now).changes);
+    },
+    appendStep,
     save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, plans = [], cacheHash,
       recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [], ownerPid = process.pid }) {
       const save = () => {

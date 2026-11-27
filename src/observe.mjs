@@ -69,6 +69,11 @@ function listenerCandidate(node) {
 }
 
 async function listeners(node) {
+  if (node.session.nodeListeners) {
+    const types = await node.session.nodeListeners(node.backend);
+    node.events = [...new Set(types.filter(type => eventTypes.test(type)))];
+    return;
+  }
   const obj = await node.session.send('DOM.resolveNode', {
     backendNodeId: node.backend, objectGroup: 'fc-observe',
   });
@@ -93,7 +98,7 @@ export async function observeSessions(active, withListeners = true, frameCount) 
     listenerMisses += calls.filter(call => call.status === 'rejected').length;
   }
   if (candidates.length) await Promise.allSettled(active.map(session =>
-    session.send('Runtime.releaseObjectGroup', { objectGroup: 'fc-observe' })));
+    session.nodeListeners ? undefined : session.send('Runtime.releaseObjectGroup', { objectGroup: 'fc-observe' })));
   return { nodes, capture: {
     frames: frameSet.size, playwrightFrames: frameCount ?? frameSet.size, shadowRoots: nodes.filter(node => node.shadow && !node.parent?.shadow).length,
     nodes: nodes.length, listenerQueries: candidates.length, listenerMisses,

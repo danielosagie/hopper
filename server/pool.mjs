@@ -27,7 +27,7 @@ export async function browserPool(browser, maxSessions, extension) {
   }
 
   return {
-    async acquire(request, adapter) {
+    async acquire(request, adapter, { fixture } = {}) {
       if (stopped) throw new HttpError(503, 'pool_closed', 'Browser pool is closed.');
       if (occupied >= maxSessions) {
         throw new HttpError(429, 'pool_limit', `maxSessions is ${maxSessions}. ${request.method} ${request.path} requested another browser session for ${request.url}.`,
@@ -37,7 +37,8 @@ export async function browserPool(browser, maxSessions, extension) {
       try {
         await swapReady();
         let target;
-        if (adapter === 'extension') target = await extension.createTarget();
+        if (adapter === 'extension') target = await extension.createTarget({ fixture });
+        else if (fixture) target = await browser.createTarget({ fixture });
         else if (adapter === 'navigation' || adapter === 'do') target = await browser.createNavigationTarget({ continuations: adapter === 'do' });
         else {
           while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
@@ -53,7 +54,7 @@ export async function browserPool(browser, maxSessions, extension) {
               await target.close();
             } finally {
               occupied--;
-              if (!stopped && (adapter === undefined || adapter === 'playwright')) warm().catch(() => {});
+              if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright')) warm().catch(() => {});
             }
           },
         };

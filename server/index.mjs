@@ -16,6 +16,7 @@ import { createService } from './service.mjs';
 import { startTraceWriter } from './trace-writer.mjs';
 import { openStore } from './store.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
+import { approvalFixtureRoutes } from './approval-fixtures.mjs';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -55,7 +56,7 @@ async function body(request) {
 
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
-function routes({ service, store, directory, token, server, traces, binder }) {
+function routes({ service, store, directory, token, server, traces, binder, fixtureRegistry }) {
   return async (request, response, url) => {
     try {
       const { method } = request;
@@ -66,6 +67,8 @@ function routes({ service, store, directory, token, server, traces, binder }) {
       if (host !== `127.0.0.1:${port}` && !(port === 80 && host === '127.0.0.1')) {
         throw badRequest('Use the 127.0.0.1 service address.');
       }
+      if (path.startsWith('/fixtures/approval/') && await fixtureRegistry()?.route(request, response,
+          new URL(request.url, `http://127.0.0.1:${port}`))) return;
       if (method === 'GET' && assets.has(path)) {
         const [file, type] = assets.get(path);
         return send(response, 200, await readFile(join(dashboard, file)), type);
@@ -89,6 +92,14 @@ function routes({ service, store, directory, token, server, traces, binder }) {
       try { id = encodedId === undefined ? undefined : decodeURIComponent(encodedId); }
       catch { throw badRequest('Invalid path encoding.'); }
       const source = { method, path };
+      if (method === 'POST' && path === '/v1/approvals') {
+        const { proposalId } = await body(request);
+        return send(response, 201, await service.approve(proposalId));
+      }
+      if (method === 'POST' && path === '/v1/commit') {
+        const { token } = await body(request);
+        return send(response, 200, await service.commit(token));
+      }
       if (method === 'POST' && path === '/v1/sessions') {
         const { url, adapter } = await body(request);
         return send(response, 201, await service.session(url, source, adapter));
@@ -178,6 +189,7 @@ export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
+  approvalFixtures = false, approvalTtlMs,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -191,6 +203,8 @@ export async function startServer({
   let store;
   let pool;
   let service;
+  let fixtures;
+  const fixtureRegistry = () => fixtures;
   const server = createServer();
   const extension = extensionBrowser(server, pairingToken);
   const active = new Set();
@@ -199,15 +213,15 @@ export async function startServer({
     store = openStore(directory, { migrate: false, recover: false });
     pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
     service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
-      admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction });
+      admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs });
     warmNavigation();
-    const route = routes({ service, store, directory, token, server, traces, binder });
+    const route = routes({ service, store, directory, token, server, traces, binder, fixtureRegistry });
     server.on('request', (request, response) => {
       let url;
       try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
       if (url?.pathname === '/v1/submit') {
         request.resume();
-        return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. The service has no approval flow.' } });
+        return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. This route is disabled.' } });
       }
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
       const running = route(request, response, url);
@@ -218,6 +232,7 @@ export async function startServer({
       server.once('error', reject);
       server.listen(port, '127.0.0.1', resolve);
     });
+    if (approvalFixtures) fixtures = approvalFixtureRoutes(`http://127.0.0.1:${server.address().port}`, approvalFixtures);
   } catch (error) {
     extension.close();
     await pool?.close();
@@ -233,6 +248,7 @@ export async function startServer({
     pairingTokenPath,
     modelReady,
     service,
+    fixtures: fixtures && { writes: fixtures.writes },
     close() {
       closing ??= (async () => {
         stopping = true;

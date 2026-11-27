@@ -76,6 +76,12 @@ curl -i -X POST "$FC/v1/submit"
 
 Extraction takes a JSON Schema with explicit scalar types and named properties. Arrays read repeated rows with one template, and can return records or scalar values. A proof gives a JSON Pointer, the browser node ID and frame, and the node's text. A URL proof also names the `href` attribute. Check `valid` and `missing` before using the result. A new page kind and schema can use one model call. SQLite stores the row selectors for later pages of the same kind. A goal accepts an optional `schema` to extract data at the destination.
 
+A dry fill or goal that reaches a commit control can return a `proposal` with a screenshot, field proof hash, page fingerprint and exact control location. `POST /v1/approvals` accepts `{"proposalId":"…"}` and returns a single-use token with a 15-second lifetime. `POST /v1/commit` accepts `{"token":"…"}`.
+
+Commits are limited to the listing and application fixtures owned by this service on `127.0.0.1`. The normal service starts with fixtures disabled. The approval integration test enables them in process and exercises both adapters with synthetic data. Public runs stay dry. The run detail shows the proposal, approval and commit audit.
+
+Run the approval test with `node --test test/f12-approval.test.mjs`.
+
 ## JavaScript SDK
 
 ```js

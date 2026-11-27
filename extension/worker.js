@@ -1,5 +1,6 @@
 import { attachment, channelSource, fencedHeaders, protectedRead, speculative } from './browser-policy.js';
-import { clickFenceSource } from './click-policy.js';
+import { clickFenceSource, clickOptions } from './click-policy.js';
+import { fixtureEndpoint, fixtureExpression } from './fixture-policy.js';
 import { installFileProof } from './file-policy.js';
 import { mutate } from './dispatch.js';
 import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
@@ -26,7 +27,7 @@ let pairing;
 let commands = Promise.resolve();
 
 function queue(operation) {
-  const next = commands.then(operation);
+  const next = commands.then(() => operation());
   commands = next.catch(() => {});
   return next;
 }
@@ -75,21 +76,32 @@ const restored = (async () => {
   await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds });
 })();
 
-const initSource = clickFenceSource() + '(' + installFileProof + ')();' + channelSource(true);
+const policySource = '(' + installFileProof + ')();' + channelSource(true);
+const initSource = clickFenceSource() + policySource;
 const debuggerCommand = (target, method, params) => chrome.debugger.sendCommand(target, method, params);
 const attachParams = { autoAttach: true, waitForDebuggerOnStart: true, flatten: true, filter: [{ type: 'iframe' }, { exclude: true }] };
 const targetKey = source => source.sessionId ?? '';
 
-async function fence(target) {
+async function fence(target, fixtureKey, profile) {
+  const send = (method, params) => {
+    const start = profile && performance.now();
+    const pending = debuggerCommand(target, method, params);
+    if (!profile) return pending;
+    return pending.finally(() => {
+      profile['Worker ' + method] = { calls: 1, ms: performance.now() - start };
+    });
+  };
   await Promise.all([
-    debuggerCommand(target, 'Network.enable'),
-    debuggerCommand(target, 'Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
-    debuggerCommand(target, 'Network.setBypassServiceWorker', { bypass: true }),
-    debuggerCommand(target, 'Network.setCacheDisabled', { cacheDisabled: true }),
-    ...(!target.sessionId ? [debuggerCommand(target, 'Page.setPrerenderingAllowed', { isAllowed: false })] : []),
-    debuggerCommand(target, 'Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
-      debuggerCommand(target, 'Page.addScriptToEvaluateOnNewDocument', { source: initSource, runImmediately: true })),
-    debuggerCommand(target, 'Target.setAutoAttach', attachParams),
+    send('Network.enable'),
+    send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
+    send('Network.setBypassServiceWorker', { bypass: true }),
+    send('Network.setCacheDisabled', { cacheDisabled: true }),
+    ...(!target.sessionId ? [send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
+    send('Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
+      send('Page.addScriptToEvaluateOnNewDocument', {
+        source: fixtureKey ? clickFenceSource({ ...clickOptions, fixtureKey }) + policySource : initSource, runImmediately: true,
+      })),
+    send('Target.setAutoAttach', attachParams),
   ]);
 }
 
@@ -118,12 +130,16 @@ function freezeTab(tab) {
   });
 }
 
-async function openTab(settings) {
+async function openTab(settings, fixture, profile) {
   if (working) throw Error('A working tab is already open.');
   const marker = nonce();
   await chrome.storage.local.set({ [ownershipKey]: { marker } });
   const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
   working = { id: tab.id, paused: new Map(), network: new Map(), frozen: false, hosts: settings.hosts, fixtureRoot: settings.fixtureRoot, targets: new Set(['']) };
+  if (fixture === true) {
+    working.fixtureKey = nonce();
+    working.fixtureOrigin = `http://127.0.0.1:${settings.port}`;
+  }
   try {
     await Promise.all([
       chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, marker } }),
@@ -137,7 +153,7 @@ async function openTab(settings) {
         await chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, groupId, marker } });
       })(),
       tabRules(working, false),
-      chrome.debugger.attach(target, '1.3').then(() => fence(target)),
+      chrome.debugger.attach(target, '1.3').then(() => fence(target, working.fixtureKey, profile)),
     ]);
     const failure = installed.find(result => result.status === 'rejected');
     if (failure) throw failure.reason;
@@ -235,6 +251,30 @@ async function command(tab, method, params = {}, sessionId) {
   return debuggerCommand(target, method, params);
 }
 
+async function withNode(tab, sessionId, { backendNodeId, executionContextId, fn, args }, listeners) {
+  const send = (method, params) => command(tab, method, params, sessionId);
+  if (!Number.isSafeInteger(backendNodeId) || executionContextId !== undefined && !Number.isSafeInteger(executionContextId)) {
+    throw Error('Invalid browser node.');
+  }
+  if (!listeners && (!Array.isArray(args) || !readFunctions.has(fn) && !writeFunctions.has(fn))) {
+    throw Error('Unsupported browser function.');
+  }
+  const { object } = await send('DOM.resolveNode', { backendNodeId, executionContextId });
+  const { objectId } = object;
+  try {
+    if (listeners) {
+      const result = await send('DOMDebugger.getEventListeners', { objectId });
+      return result.listeners.map(item => item.type);
+    }
+    const result = await send('Runtime.callFunctionOn', { objectId, functionDeclaration: fn,
+      arguments: args.map(value => ({ value })) });
+    if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description ?? 'Browser evaluation failed');
+    return result.result.value;
+  } finally {
+    send('Runtime.releaseObject', { objectId }).catch(() => {});
+  }
+}
+
 function reconnect(settings, attempt) {
   const delay = reconnectDelay(attempt);
   const at = delay === undefined ? null : Date.now() + delay;
@@ -316,7 +356,7 @@ function connect(settings, attempt = 0) {
     if (working) void cutOff(working).catch(() => {});
     reconnect(settings, ready ? 0 : attempt);
   });
-  async function handle({ id: commandId, op, method, params, sessionId, ping: pong }) {
+  async function handle({ id: commandId, op, method, params, sessionId, ping: pong, fixture, profile }) {
     if (socket !== peer || !ready) return;
     let id;
     try {
@@ -327,9 +367,11 @@ function connect(settings, attempt = 0) {
       }
       if (method === 'pong' || id === undefined) return;
       let result;
-      if (op === 'open') await queue(async () => {
+      if (op === 'open') result = await queue(async () => {
         if (socket !== peer) throw Error('Extension disconnected');
-        await openTab(settings);
+        const timings = profile === true ? {} : undefined;
+        await openTab(settings, fixture, timings);
+        return timings && { profile: timings };
       });
       else if (op === 'close') await queue(closeTab);
       else if (!working) throw Error('Open a working tab first.');
@@ -338,6 +380,34 @@ function connect(settings, attempt = 0) {
         working.teardown = true;
         await freezeTab(working);
       }
+      else if (op === 'clear') {
+        const tab = working;
+        if (!tab.teardown) throw Error('The tab fence must be closed before teardown.');
+        const target = { tabId: tab.id };
+        await debuggerCommand(target, 'Runtime.evaluate', { expression: "location.replace('about:blank')" });
+        const deadline = performance.now() + 1000;
+        while (true) {
+          const settled = await debuggerCommand(target, 'Runtime.evaluate', {
+            expression: 'location.href === "about:blank"', returnByValue: true,
+          }).catch(() => undefined);
+          if (settled?.result?.value === true) break;
+          if (performance.now() >= deadline) throw Error('The working tab did not reach about:blank.');
+          await new Promise(resolve => setTimeout(resolve, 10));
+        }
+      }
+      else if (op === 'fixture') {
+        const tab = working;
+        const endpoint = tab.fixtureKey && tab.entry && fixtureEndpoint(tab.entry, tab.fixtureOrigin);
+        if (!endpoint || tab.teardown || params?.url !== tab.entry || params?.endpoint !== endpoint ||
+            !['continue', 'propose', 'commit'].includes(params?.op)) throw Error('Fixture action refused by the tab fence.');
+        await freezeTab(tab);
+        const { result: evaluated, exceptionDetails } = await debuggerCommand({ tabId: tab.id }, 'Runtime.evaluate', {
+          expression: fixtureExpression(tab.fixtureKey, params), returnByValue: true,
+        });
+        if (exceptionDetails) throw Error('Fixture action failed.');
+        result = evaluated.value;
+      }
+      else if (op === 'node' || op === 'listeners') result = await withNode(working, sessionId, params, op === 'listeners');
       else if (op === 'cdp') result = await command(working, method, params, sessionId);
       else throw Error('Unsupported operation.');
       send({ id, result });

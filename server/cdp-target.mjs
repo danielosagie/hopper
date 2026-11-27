@@ -2,15 +2,18 @@ import { auditExpression, gateExpression, hasControls, readyExpression } from '.
 import { installFileProof } from '../src/file-proof.mjs';
 import { graphqlRecipe } from '../src/page-recipes.mjs';
 import { graphqlRead } from '../src/graphql-read.mjs';
-import { clickFenceSource, countCommitClicks } from '../src/guard.mjs';
+import { clickFenceSource, clickOptions, countCommitClicks } from '../src/guard.mjs';
+import { fixtureExpression } from '../extension/fixture-policy.js';
 import { attachment, channelSource, fencedHeaders, optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
 import { observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
+import { browserProfile } from './browser-profile.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
 const commitPath = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
-const guardSource = clickFenceSource() + " (" + installFileProof + ")();";
+const policySource = '(' + installFileProof + ')();' + channelSource(false);
+const guardSource = clickFenceSource() + policySource;
 
 
 function cleanUrl(raw) {
@@ -25,7 +28,7 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close, freeze, teardown, shared = false }) {
+export async function cdpTarget(root, { close, freeze, teardown, clear, shared = false, fixtureKey, fixtureAction, profile = browserProfile() }) {
   let entry;
   let closing;
   let tearingDown = false;
@@ -124,6 +127,7 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
     if (option) optionQueries.delete(lookup.query);
     const submit = !graphql?.read && (possibleSubmit(url, method) || reads.has(method) && protectedRead(request.url));
     let allowed = !tearingDown && !speculative(request.headers) && entry && !entry.html && !submit &&
+      (!entry.approvalFixture || main && request.url === entry.url) &&
       (!frozen && reads.has(method) && !request.hasPostData || graphql?.read && !shared || option) &&
       ['http:', 'https:'].includes(url.protocol);
     const row = { method, url: cleanUrl(request.url), resource: resourceType, frozen, teardown: tearingDown, graphql,
@@ -165,6 +169,16 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   }
 
   async function setup(cdp) {
+    if (profile) {
+      const send = cdp.send;
+      cdp.send = (method, params) => {
+        const name = method === 'Runtime.evaluate' && params?.expression === auditExpression ? 'Audit frame' :
+          method === 'Runtime.evaluate' && params?.expression === gateExpression ? 'Guard and gate check' :
+          method === 'Runtime.callFunctionOn' && params?.functionDeclaration?.includes('validateDispatch') ?
+            'Isolated dispatch check and action' : method;
+        return profile.measure(name, () => send(method, params));
+      };
+    }
     const { contexts } = sessions.get(cdp);
     trackDispatchWorlds(cdp);
     if (cdp === root) {
@@ -206,7 +220,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       ] : []),
       cdp.send('Page.enable'),
       ...(!shared ? [cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-        source: guardSource + channelSource(false), runImmediately: true,
+        source: fixtureKey && cdp === root ? clickFenceSource({ ...clickOptions, fixtureKey }) + policySource : guardSource,
+        runImmediately: true,
       })] : []),
       ...(!shared ? [cdp.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] })] : []),
       ...(!shared && cdp === root ? [cdp.send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
@@ -227,7 +242,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   async function reached(expression, deadline, interval) {
     do {
       const previous = pageSignal;
-      if (await evaluate(root, expression).catch(() => false)) return true;
+      const value = await evaluate(root, expression).catch(() => false);
+      if (value) return value;
       if (failure || Date.now() >= deadline) return false;
       await nextPageSignal(previous, interval);
     } while (true);
@@ -240,12 +256,15 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
         const capture = frames(auditExpression);
         await teardown?.();
         finalFrames = await capture;
-        const { errorText } = await root.send('Page.navigate', { url: 'about:blank' });
-        if (errorText) throw Error(errorText);
-        const deadline = Date.now() + 1000;
-        while (!await evaluate(root, 'location.href === "about:blank"').catch(() => false)) {
-          if (Date.now() >= deadline) throw Error('The working tab did not reach about:blank');
-          await pause(10);
+        if (clear) await clear();
+        else {
+          const { errorText } = await root.send('Page.navigate', { url: 'about:blank' });
+          if (errorText) throw Error(errorText);
+          const deadline = Date.now() + 1000;
+          while (!await evaluate(root, 'location.href === "about:blank"').catch(() => false)) {
+            if (Date.now() >= deadline) throw Error('The working tab did not reach about:blank');
+            await pause(10);
+          }
         }
         await drain();
       } catch (error) {
@@ -257,6 +276,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   }
 
   return {
+    profile: profile?.rows,
+    fixtureAction: fixtureAction ?? (fixtureKey ? command => evaluate(root, fixtureExpression(fixtureKey, command)) : undefined),
     recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
     recordOptionQuery(query) {
       if (shared || !optionRecipe(documentUrl) || !validOptionQuery(query)) return;
@@ -271,15 +292,15 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
         const deadline = Date.now() + (entry.html ? 3000 : 5500);
         if (errorText) throw Error(errorText);
         const location = readyExpression(Boolean(entry.html));
-        if (entry.html) await reached(location, deadline, 15);
-        else while (!failure && !await evaluate(root, location).catch(() => false) && Date.now() < deadline) await pause(15);
-        if (!entry.html) {
+        const readiness = (entry.html || fixtureKey || fixtureAction) && await reached(readyExpression(true), deadline, 15);
+        if (!entry.html && !fixtureKey && !fixtureAction) {
+          while (!failure && !await evaluate(root, location).catch(() => false) && Date.now() < deadline) await pause(15);
           while (!failure && !await evaluate(root, hasControls).catch(() => false) &&
             Date.now() < deadline) await pause(75);
           await pause(250);
         }
         if (failure) throw Error(failure);
-        return { url: await evaluate(root, 'location.href'), status: documentStatus };
+        return { url: readiness || await evaluate(root, 'location.href'), status: documentStatus };
       } catch (error) {
         navigationError = String(error);
         throw error;
@@ -307,6 +328,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       await drain();
       const commitClicks = values.reduce((sum, frame) => sum + countCommitClicks(frame), 0);
       const blockedFormSubmits = values.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
+      const approvedClicks = values.reduce((sum, frame) => sum + (frame.approvedClicks ?? 0), 0);
+      const approvedSubmits = values.reduce((sum, frame) => sum + (frame.approvedSubmits ?? 0), 0);
       const submitEndpointRequests = requests.filter(row => row.possibleSubmit && row.outcome !== 'blocked').length;
       const submitEndpointBlocked = requests.filter(row => row.possibleSubmit && row.outcome === 'blocked').length;
       const writesReleased = requests.filter(row => row.outcome !== 'blocked' && !reads.has(row.method) && !row.graphql?.read).length;
@@ -317,12 +340,12 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       const graphqlReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.graphql?.read).length;
       const optionReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.optionRead).length;
       return { requests: requests.slice(), teardownRequests: requests.filter(row => row.teardown || row.teardownResponse).length, frames: values, graphqlReadsReleased, optionReadsReleased, commitClicks, blockedFormSubmits, submits, verified,
-        submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure };
+        submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure,
+        ...((fixtureKey || fixtureAction) && { approvedClicks, approvedSubmits }) };
     },
     async screenshot() {
-      const { cssVisualViewport: v } = await root.send('Page.getLayoutMetrics');
       const { data } = await root.send('Page.captureScreenshot', { format: 'jpeg', quality: 42, fromSurface: true, optimizeForSpeed: true,
-        clip: { x: v.pageX, y: v.pageY, width: v.clientWidth, height: v.clientHeight, scale: Math.min(1, 640 / v.clientWidth) } });
+        captureBeyondViewport: false });
       return Buffer.from(data, 'base64');
     },
     close: finish,
