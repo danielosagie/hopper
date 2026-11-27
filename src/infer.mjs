@@ -6,6 +6,11 @@ const popupNames = /listbox|menu|popover|calendar|datepicker|dropdown[_-]?menu|s
 const commitWords = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
 const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
 export const looksCommit = name => commitWords.test(clean(name));
+export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
+const challengeNode = node => /(?:recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile)/i.test(node.documentURL) ||
+  [...parents(node)].some(p => 'data-sitekey' in p.attrs ||
+    /^(?:challenge-(?:stage|form)|cf-chl-|recaptcha)/i.test(p.attrs.id ?? '') ||
+    /(?:recaptcha|hcaptcha|cf-turnstile)/i.test(p.attrs.class ?? ''));
 export const isCommitAttribute = name => commitAttrs.test(clean(name));
 
 export function popupNode(node) {
@@ -35,7 +40,8 @@ function meaning(node, popup) {
   const hint = [a.class, a['data-test'], a['data-testid']].join(' ');
   if (popup && (['option', 'menuitem', 'menuitemradio', 'menuitemcheckbox'].includes(role) ||
     tag === 'a' && (!a.href || a.href === '#') || /flatpickr-day/.test(hint) && !/flatpickr-disabled|prevMonthDay|nextMonthDay/.test(hint) || tag === 'li' && (listens || node.style?.cursor === 'pointer') ||
-    tag === 'button' || role === 'button' && popup.attrs['aria-label'] === 'Dropdown menu')) return 'option';
+    tag === 'button' || ['li', 'div'].includes(tag) && 'data-option-index' in a || role === 'button' && popup.attrs['aria-label'] === 'Dropdown menu')) return 'option';
+  if (/\bselect2-selection__rendered\b/.test(hint)) return;
   if (role === 'combobox' || ['listbox', 'menu', 'true'].includes(a['aria-haspopup']) ||
     /(?:dropdown|select2)[_-]+(?:selector|selection)|\b(?:select|datepicker)[_-]trigger\b/i.test(hint)) return 'dropdown';
   if (role === 'checkbox' || role === 'switch') return 'toggle';
@@ -125,7 +131,7 @@ export function infer(observed, registry, { focus = false } = {}) {
   const controls = [];
   const nativeForms = new Set(observed.nodes.filter(node => node.tag === 'form' && node.visible));
   for (const node of observed.nodes) {
-    if (node.type !== 1) continue;
+    if (node.type !== 1 || challengeNode(node)) continue;
     const a = node.attrs;
     const popup = popupNode(node);
     const kind = meaning(node, popup);
@@ -149,7 +155,12 @@ export function infer(observed, registry, { focus = false } = {}) {
   }
   // Keep hidden native selects available as controls and bind them to adjacent visual dropdowns.
   for (const control of controls.filter(c => c.kind === 'dropdown' && c.node.tag === 'select' && !c.visible)) {
-    const custom = controls.find(c => c.visible && c.kind === 'dropdown' && c.node.parent === control.node.parent);
+    const siblings = control.node.parent?.children ?? [];
+    const next = siblings[siblings.indexOf(control.node) + 1];
+    const custom = controls.find(c => c.visible && c.kind === 'dropdown' &&
+      (/select2-hidden-accessible/.test(control.node.attrs.class ?? '')
+        ? [...parents(c.node)].includes(next) && c.node.attrs.role === 'combobox'
+        : c.node.parent === control.node.parent));
     if (custom) { custom.backing = control.node; custom.options = control.options; control.proxy = custom.id; }
   }
   const formHasFields = focus && controls.some(c => c.form && ['file', 'text', 'toggle', 'dropdown'].includes(c.kind));

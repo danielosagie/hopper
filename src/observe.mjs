@@ -24,7 +24,7 @@ function decode(snapshot, session, seenFrames, sessionIndex) {
       const attrs = Object.fromEntries(Array.from({ length: pairs.length / 2 },
         (_, i) => [str(pairs[i * 2]), str(pairs[i * 2 + 1])]));
       return {
-        index, frame, docIndex, frameSlot: sessionIndex + ':' + docIndex, session, attrs, tag: str(tag).toLowerCase(), type: nodes.nodeType[index],
+        index, frame, documentURL: str(doc.documentURL), docIndex, frameSlot: sessionIndex + ':' + docIndex, session, attrs, tag: str(tag).toLowerCase(), type: nodes.nodeType[index],
         text: str(nodes.nodeValue[index]), backend: nodes.backendNodeId[index], parentIndex: nodes.parentIndex[index],
         shadow: str(column(nodes.shadowRootType, index, -1)), children: [],
         checked: column(nodes.inputChecked, index, false), selected: column(nodes.optionSelected, index, false),

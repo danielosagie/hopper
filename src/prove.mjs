@@ -31,6 +31,11 @@ export function matches(key, asked, actual, family) {
     const short = asked.replace(/^Used\s*-\s*/, '');
     if (normalized(actual) === normalized(short)) return true;
   }
+  if (typeof actual === 'boolean' && /^(?:yes|no)$/i.test(asked)) return actual === /^yes$/i.test(asked);
+  if (['authorized', 'sponsor', 'relocate'].includes(key) && /^(?:yes|no)$/i.test(asked)) {
+    return normalized(actual) === normalized(asked) || normalized(actual).startsWith(normalized(asked) + ',');
+  }
+  if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;
   if (typeof asked === 'boolean') return actual === asked;
   return variants(key, asked).some(value => normalized(value) === normalized(actual));
 }
@@ -50,7 +55,7 @@ export async function onNode(node, fn, args = []) {
   }
 }
 
-function readControl() {
+export function readControl() {
   const el = this;
   if (!el.isConnected) return null;
   if (el.type === 'file') return [...el.files].map(file => file.name);
@@ -191,7 +196,7 @@ export async function prove(entry, expected, data) {
     const match = matches(field.key, asked, onPage, entry.family);
     const reason = match ? undefined : asked === undefined ? 'no supplied answer' : !field.nodes.length ? 'control missing' :
       values.some(item => item.error) ? 'read failed' : Array.isArray(onPage) && field.kind !== 'file upload' ? 'ambiguous field' : 'value differs';
-    const { key, label, required, kind } = field;
-    return { key, label, required, kind, asked, onPage: onPage ?? null, match, reason };
+    const { id, key, label, required, kind } = field;
+    return { id, key, label, required, kind, asked, onPage: onPage ?? null, match, reason };
   }));
 }

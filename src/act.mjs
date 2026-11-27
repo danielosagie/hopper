@@ -1,14 +1,13 @@
 import { basename, resolve as pathResolve } from 'node:path';
-import { locator, resolve } from './locators.mjs';
-import { matches, onNode, variants } from './prove.mjs';
-import { clean } from './observe.mjs';
+import { matches, onNode, readControl, variants } from './prove.mjs';
+import { clean, parents } from './observe.mjs';
 
-const actions = new Set(['fill', 'choose', 'check', 'upload', 'click', 'open']);
+import { challengeSelector } from './infer.mjs';
 const word = value => clean(value).toLowerCase().replace(/[’]/g, "'");
 const clickPattern = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
 const attrPattern = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
 
-function mutate(command, value, labels, guard) {
+function mutate(command, value, labels, guard, challengeSelector) {
   const el = this;
   const attrs = ['id', 'name', 'data-test', 'data-testid', 'data-et-name'];
   const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
@@ -16,12 +15,15 @@ function mutate(command, value, labels, guard) {
     if (node.matches('input[type=submit],input[type=image]') ||
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
     if (node !== el && !control.test(node.tagName) && !node.matches('[role=button],[onclick],[tabindex]')) return false;
-    if (node.matches('a[href]:not([href="#"])') && ['click', 'open', 'choose', 'check'].includes(command)) return true;
+    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'choose', 'check'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button]):not([type=reset]):not([type=image]):not([type=submit])');
     return clickable && ([node.getAttribute('aria-label'), node.getAttribute('value'), node.innerText]
       .some(label => new RegExp(guard[0], 'i').test(label?.trim() ?? '')) ||
       attrs.some(name => new RegExp(guard[1], 'i').test(node.getAttribute(name) ?? '')));
   };
+  if (/recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile/i.test(location.href) || el.closest(challengeSelector)) {
+    throw Error('Verification control refused');
+  }
   if (!el.isConnected || el.disabled || el.closest('[inert],[aria-disabled=true]')) throw Error('Control is unavailable');
   for (let node = el; node; node = node.parentElement ?? node.getRootNode().host) {
     if (forbidden(node)) throw Error('Commit or navigation refused at dispatch');
@@ -35,8 +37,18 @@ function mutate(command, value, labels, guard) {
     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   };
   const before = window.__fcGuard?.blockedClicks;
-  if (command === 'fill') {
-    if (el.readOnly || el.type === 'file' || el.type === 'password') throw Error('Field cannot accept text');
+  if (command === 'date') {
+    if (el._flatpickr) el._flatpickr.setDate(value, true, 'Y-m-d');
+    else if (el.classList.contains('hasDatepicker') && window.jQuery?.fn.datepicker) {
+      const [year, month, day] = value.split('-').map(Number);
+      window.jQuery(el).datepicker('setDate', new Date(year, month - 1, day));
+      events();
+    } else if (el.type === 'date') {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, value);
+      events();
+    } else throw Error('Date control is unknown');
+  } else if (command === 'fill' || command === 'search') {
+    if (el.readOnly || el.type === 'file' || el.type === 'password' || command === 'search' && el.type !== 'search' && el.type !== 'text') throw Error('Field cannot accept text');
     el.focus();
     if (el.isContentEditable) el.textContent = value;
     else {
@@ -44,7 +56,8 @@ function mutate(command, value, labels, guard) {
       if (!el.matches('input,textarea')) throw Error('Unsupported text control');
       Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
     }
-    events();
+    if (command === 'search') el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    else events();
   } else if (command === 'choose' && el.tagName === 'SELECT') {
     const normalized = text => String(text ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
     const candidate = [...el.options].filter(option => !option.disabled &&
@@ -56,6 +69,8 @@ function mutate(command, value, labels, guard) {
   } else if (command === 'check') {
     const selected = el.checked ?? (el.getAttribute('aria-checked') === 'true');
     if (selected !== value) el.click();
+  } else if (command === 'mouseOpen') {
+    el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
   } else {
     if (command === 'open' && el.matches('input')) el.focus();
     el.click();
@@ -63,81 +78,179 @@ function mutate(command, value, labels, guard) {
   if (window.__fcGuard?.blockedClicks !== before) throw Error('Click refused by capture guard');
 }
 
-function optionMatches(entry, option, key, value) {
-  if ([option.label, option.own].some(label => matches(key, value, label, entry.family))) return true;
-  if (key === 'category') return word(option.label).replace(/ shipping available$/, '') === word(value);
-  if (key === 'condition' && entry.id === 'offline-poshmark') return word(option.label).startsWith(word(value.replace(/^Used - /, '')) + ' ');
-  if (key === 'date') {
-    const [year, month, day] = String(value).split('-').map(Number);
-    const actual = new Date(option.label);
-    if (!Number.isNaN(+actual) && /[a-z]{3}/i.test(option.label)) {
-      return actual.getFullYear() === year && actual.getMonth() === month - 1 && actual.getDate() === day;
-    }
-    return Number(option.label) === day &&
-      String(option.node.attrs['data-year']) === String(year) && String(option.node.attrs['data-month']) === String(month - 1) ||
-      Number(option.label) === day && String(option.node.parent?.attrs['data-year']) === String(year) &&
-        String(option.node.parent?.attrs['data-month']) === String(month - 1);
-  }
-  if (['authorized', 'sponsor', 'relocate'].includes(key)) return word(option.label).startsWith(word(value) + ',');
-  return false;
+const cssClass = node => node?.attrs.class ?? '';
+const signature = control => [...parents(control.node)].slice(0, 4).map(cssClass).join(' ');
+const toggleFlyout = (field, controls) => {
+  const nearby = new Set([...parents(field.node)].slice(0, 3));
+  return controls.find(c => c.kind === 'button' && c.visible && !c.commit && /^toggle flyout$/i.test(c.label) &&
+    [...parents(c.node.parent)].slice(0, 3).some(parent => nearby.has(parent)));
+};
+const dropdownFamily = (entry, control, controls) => {
+  const classes = signature(control);
+  if (/select2/i.test(classes)) return 'Select2';
+  if ((control.backing ?? control.node).tag === 'select') return 'native select';
+  if (entry.family === 'greenhouse' && toggleFlyout(control, controls)) return 'Greenhouse';
+  if (/react-select|\bselect__(?:control|container|input)\b/i.test(classes) ||
+    /react-select/i.test(control.node.attrs.id ?? '')) return 'react-select';
+  if (entry.family === 'greenhouse') return 'Greenhouse';
+  if (entry.family === 'ashby') return 'Ashby';
+  if (entry.family === 'lever') return 'Lever';
+  if (entry.id === 'offline-poshmark') return 'Poshmark';
+  if (entry.id === 'offline-facebook') return 'Facebook';
+  return 'custom combobox';
+};
+
+const read = target => onNode(target, readControl);
+const call = (node, operation, value, labels = []) =>
+  onNode(node, mutate, [operation, value ?? null, labels, [clickPattern.source, attrPattern.source], challengeSelector]);
+
+function score(option, key, value, family) {
+  const labels = [option.label, option.own, option.node.attrs.value].filter(Boolean);
+  if (labels.some(label => word(label) === word(value))) return 3;
+  if (labels.some(label => matches(key, value, label, family))) return 2;
+  return labels.some(label => {
+    const text = word(label);
+    if (key === 'category') return text.replace(/ shipping available$/, '') === word(value);
+    if (key === 'country') return text.replace(/\s*(?:\(\+?\d+\)|\+\d+)$/, '') === word(value);
+    if (key === 'condition' && family === 'offline') return text.startsWith(word(value.replace(/^Used - /, '')) + ' ');
+    return ['authorized', 'sponsor', 'relocate'].includes(key) &&
+      new RegExp('^' + word(value) + '[,. ]').test(text);
+  }) ? 1 : 0;
+}
+
+function best(options, key, value, family) {
+  const scored = options.map(option => [option, score(option, key, value, family)]).filter(([, points]) => points)
+    .sort((a, b) => b[1] - a[1]);
+  return scored[0] && scored[0][1] !== scored[1]?.[1] ? scored[0][0] : undefined;
+}
+
+function optionStyle(option) {
+  const role = option.node.attrs.role;
+  if (role === 'option') return 'role=option';
+  if (role?.startsWith('menuitem')) return 'menu items';
+  if (option.node.tag === 'a') return 'menu links';
+  return 'popup controls';
 }
 
 export class Actor {
-  constructor(entry, data) {
+  constructor(entry, recipes, refresh) {
     this.entry = entry;
-    this.data = data;
-    this.steps = [];
-    this.opened = null;
+    this.recipes = recipes;
+    this.refresh = refresh;
   }
 
-  async act(action, controls) {
-    if (!action || typeof action !== 'object' || !actions.has(action.a)) throw Error('Unknown action');
-    const control = controls.find(candidate => candidate.id === action.id);
-    if (!control) throw Error('Unknown or stale control ID');
-    if (control.commit || control.kind === 'link') throw Error('Commit or navigation refused');
-    const value = this.data[action.key];
-    if (!['open', 'click'].includes(action.a) && (!Object.hasOwn(this.data, action.key) || value == null)) throw Error('Unknown data key');
-    const node = control.backing ?? control.node;
-    const labels = variants(action.key, value);
-    const call = (target, operation) => onNode(target, mutate, [operation, value, labels, [clickPattern.source, attrPattern.source]]);
-    if (action.a === 'upload') {
-      if (control.kind !== 'file' || !['photo', 'resume'].includes(action.key) || basename(value) !== value) throw Error('Invalid upload');
-      await call(node, 'validateUpload');
-      await node.session.send('DOM.setFileInputFiles', { backendNodeId: node.backend, files: [pathResolve('fixtures', value)] });
-    } else if (action.a === 'fill') {
-      if (!['text', 'dropdown'].includes(control.kind) || typeof value !== 'string') throw Error('Invalid fill target or value');
-      await call(node, 'fill');
-    } else if (action.a === 'check') {
-      if (control.kind !== 'toggle' || typeof value !== 'boolean') throw Error('Invalid check');
-      await call(node, 'check');
-    } else if (action.a === 'open') {
-      if (!['dropdown', 'text'].includes(control.kind) || !control.visible) throw Error('Invalid opener');
-      if (control.node.tag === 'select' || control.expanded) return;
-      this.opened = { id: control.id, before: new Set(controls.filter(c => c.popup).map(c => c.key)) };
-      await call(control.node, 'open');
-    } else if (action.a === 'choose') {
-      if (node.tag === 'select' && control.kind === 'dropdown') {
-        await call(node, 'choose');
-      } else if (control.kind === 'choice' && optionMatches(this.entry, control, action.key, value)) {
-        await call(node, 'choose');
+  async execute(field, key, value, controls) {
+    if (field.commit || field.popup) throw Error('Commit or popup target refused');
+    const target = field.backing ?? field.node;
+    const { kind } = field;
+    const family = this.entry.family;
+    const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
+      kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
+    const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
+    let proofTarget = target;
+    let recipe;
+    if (op === 'upload') {
+      if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
+      await call(target, 'validateUpload');
+      await target.session.send('DOM.setFileInputFiles', { backendNodeId: target.backend, files: [pathResolve('fixtures', value)] });
+    } else if (op === 'date') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');
+      const widget = /flatpickr/.test(cssClass(target)) ? 'flatpickr' :
+        /hasDatepicker/.test(cssClass(target)) ? 'jQuery UI' : 'native date';
+      await call(target, 'date', value);
+      recipe = this.remember(widget, 'setDate', 'calendar value');
+    } else if (kind === 'choice') {
+      const option = best(field.choices, key, value, family);
+      if (!option) throw Error('Radio option is missing or ambiguous');
+      await call(option.node, 'choose');
+      proofTarget = option.node;
+    } else if (kind === 'dropdown') {
+      if (target.tag === 'select' && dropdownFamily(this.entry, field, controls) === 'native select') {
+        const labels = [...variants(key, value), ...(key === 'country' && value === 'United States' && /phone/.test(field.group.toLowerCase()) ? ['+1'] : [])];
+        await call(target, 'choose', value, labels);
+        recipe = this.remember('native select', 'native value setter', 'select.options');
       } else {
-        if (!this.opened || this.opened.id !== control.id) throw Error('Open the target dropdown first');
-        const options = controls.filter(c => c.popup && !this.opened.before.has(c.key) &&
-          !c.commit && c.kind === 'option' && optionMatches(this.entry, c, action.key, value));
-        if (options.length !== 1) throw Error('Popup option is missing or ambiguous');
-        await call(options[0].node, 'choose');
-        this.opened = null;
+        recipe = await this.choose(field, key, String(value), controls);
       }
     } else {
-      if (control.kind !== 'button' || control.popup && !control.visible) throw Error('Invalid click target');
-      await call(node, 'click');
+      await call(target, op, op === 'fill' ? String(applied) : applied);
     }
-    this.steps.push({ action: action.a, selector: locator(control), key: action.key });
+    const onPage = await read(proofTarget);
+    return { op, onPage, verified: matches(key, applied, onPage, family), recipe };
   }
-}
 
-export function replayAction(step, controls) {
-  const control = resolve(step.selector, controls);
-  if (!control) throw Error('Replay locator is missing or ambiguous');
-  return { a: step.action, id: control.id, key: step.key };
+  remember(family, opener, options, search = false) {
+    const previous = this.recipes.get(family);
+    const recipe = { family, opener, options, search };
+    if (!previous) this.recipes.set(family, recipe);
+    return { ...recipe, reused: Boolean(previous && previous.opener === opener && previous.options === options) };
+  }
+
+  async choose(field, key, value, controls) {
+    const family = dropdownFamily(this.entry, field, controls);
+    const previous = this.recipes.get(family);
+    const before = new Set(controls.filter(c => c.visible).map(c => c.key));
+    const live = () => this.refresh();
+    const owns = (current, option) => {
+      const control = current.find(c => c.key === field.key) ?? field;
+      const ids = [control.node.attrs['aria-controls'], control.node.attrs['aria-owns']].filter(Boolean).join(' ').split(/\s+/).filter(Boolean);
+      return option.node.frame === field.node.frame && (!ids.length ||
+        [...parents(option.node)].some(parent => ids.includes(parent.attrs.id)));
+    };
+    const fresh = current => {
+      const visible = current.filter(c => c.kind === 'option' && c.popup && c.visible &&
+        c.node.frame === field.node.frame && !c.commit && !before.has(c.key));
+      const owned = visible.filter(c => owns(current, c));
+      if (owned.length) return owned;
+      return new Set(visible.map(c => c.popup)).size === 1 ? visible : [];
+    };
+    const searchBox = current => current.find(c => c.popup && c.visible && !c.commit && !before.has(c.key) &&
+      c.node.frame === field.node.frame && c.node.tag === 'input' &&
+      (c.node.attrs.type === 'search' || /select2-search__field/.test(cssClass(c.node)))) ??
+      current.find(c => c.key === field.key && c.node.tag === 'input' && !('readonly' in c.node.attrs));
+    if (field.expanded) throw Error('Dropdown was already open');
+    const flyout = family === 'Greenhouse' && toggleFlyout(field, controls);
+    let opener = flyout ? 'flyout button' : previous?.opener ?? (['react-select', 'Select2'].includes(family) ? 'mouseOpen' : 'open');
+    await call(flyout ? flyout.node : field.node, flyout ? 'open' : opener);
+    let current = await live();
+    let options = fresh(current);
+    if (!flyout && !options.length && current.find(c => c.key === field.key)?.expanded !== true &&
+      ['Greenhouse', 'react-select', 'Ashby', 'Lever'].includes(family)) {
+      opener = opener === 'open' ? 'mouseOpen' : 'open';
+      await call(field.node, opener);
+      current = await live();
+      options = fresh(current);
+    }
+    const popupTrace = () => ({ visible: current.filter(c => c.visible && !before.has(c.key) && c.node.frame === field.node.frame)
+      .slice(0, 12).map(c => [c.kind, c.label, c.node.attrs.role, c.node.attrs.class]) });
+    const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
+    let recipe;
+    for (const part of path) {
+      const preferred = previous ? options.filter(option => optionStyle(option) === previous.options) : options;
+      let option = best(preferred, key, part, this.entry.family) ?? best(options, key, part, this.entry.family);
+      let searched = false;
+      const search = searchBox(current);
+      if (search && (!option || family === 'Select2')) {
+        await call(search.node, 'search', part);
+        current = await live();
+        options = fresh(current);
+        option = best(options, key, part, this.entry.family);
+        searched = true;
+      }
+      if (options.length) recipe = this.remember(family, opener, optionStyle(option ?? options[0]), searched);
+      if (!option) {
+        // Close this run's picker so a failed match cannot affect the next field.
+        if (options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
+          await call(flyout ? flyout.node : field.node, flyout ? 'open' : opener);
+        }
+        throw Error(`${family} option is missing or ambiguous. ${JSON.stringify(popupTrace())}`);
+      }
+      await call(option.node, 'choose');
+      if (part !== path.at(-1)) {
+        current = await live();
+        options = fresh(current);
+      }
+    }
+    return recipe;
+  }
 }

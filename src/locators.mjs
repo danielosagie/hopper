@@ -68,3 +68,37 @@ export function resolve(locator, controls) {
   });
   return matches.length === 1 ? matches[0] : undefined;
 }
+
+const common = new Map([
+  ['applicant', ['first', 'last', 'full', 'email', 'phone', 'location', 'city', 'state', 'country', 'postal', 'company']],
+  ['documents', ['resume', 'cover', 'photo']],
+  ['links', ['linkedin', 'website', 'github']],
+]);
+
+const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 24);
+
+export function sections(family, fields, data) {
+  const groups = new Map();
+  for (const field of fields) {
+    const bucket = [...common].find(([, keys]) => keys.includes(field.rule))?.[0] ??
+      (family === 'custom' || family === 'offline' ? 'fixture' : 'screening');
+    if (!groups.has(bucket)) groups.set(bucket, []);
+    groups.get(bucket).push(field);
+  }
+  return [...groups].map(([name, members]) => {
+    const shape = field => {
+      const a = (field.backing ?? field.node).attrs;
+      const label = name !== 'screening' && typeof field.rule === 'string' && field.rule !== 'skip'
+        ? field.rule : field.question;
+      return [label, field.kind, a.type ?? '', a.accept ?? '', field.required,
+        field.choices.length > 1 ? field.choices.map(c => c.label) : []];
+    };
+    const ordered = name === 'screening' || name === 'fixture' ? members :
+      [...members].sort((a, b) => JSON.stringify(shape(a)).localeCompare(JSON.stringify(shape(b))));
+    return { name, fields: ordered, hash: digest([family, name, Object.keys(data).sort(), ordered.map(shape)]) };
+  });
+}
+
+export function formHash(family, groups) {
+  return digest([family, groups.map(group => group.hash)]);
+}

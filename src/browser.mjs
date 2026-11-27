@@ -1,25 +1,19 @@
 import { chromium } from 'playwright';
-import { Actor, replayAction } from './act.mjs';
+import { Actor } from './act.mjs';
 import { observe, accessibility } from './observe.mjs';
 import { infer } from './infer.mjs';
 import { diff, emit } from './emit.mjs';
-import { fingerprint } from './locators.mjs';
+import { formHash, sections } from './locators.mjs';
 import { fence, installClickFence } from './guard.mjs';
-import { inventory, coverage, prove } from './prove.mjs';
+import { coverage, prove } from './prove.mjs';
 import { clock, measured, pause, swapReady } from './timing.mjs';
-import { prompt } from './model.mjs';
+import { bindingRequest } from './model.mjs';
+import { bindingFields, compatible, validateBinding } from './bind.mjs';
 
 export function launch() {
   return chromium.launch({ headless: true, executablePath: process.env.FC_CHROMIUM,
     args: ['--disable-background-networking', '--disable-features=Prerender2,SpeculationRulesPrefetch'] });
 }
-
-const meaningful = controls => controls.some(c => ['text', 'file', 'dropdown'].includes(c.kind));
-const totals = fields => ({ targets: fields.length, asked: fields.filter(f => f.asked !== undefined).length,
-  proven: fields.filter(f => f.match).length, required: fields.filter(f => f.required).length,
-  requiredUnanswered: fields.filter(f => f.required && !f.match).length });
-const meaningfulText = text => String(text ?? '').trim();
-const compact = fields => fields.map(row => [row.key, row.match, row.onPage ?? null]).filter(row => row[0]);
 
 async function loadPage(page, entry) {
   const publicApply = entry.family === 'workday' ? entry.url.replace(/\/$/, '') + '/apply' : entry.url;
@@ -32,31 +26,70 @@ async function loadPage(page, entry) {
   return { url: page.url(), code: response?.status() };
 }
 
-async function gate(page, entry, status, controls) {
-  const info = await page.evaluate(() => {
-    const body = document.body?.innerText ?? '';
-    const visibleCaptcha = [...document.querySelectorAll('iframe,[data-sitekey]')].filter(el => {
-      const rect = el.getBoundingClientRect();
-      return rect.width > 80 && rect.height > 45 && /captcha|challenge/i.test(el.src || el.className || el.id);
-    });
-    return { title: document.title, sample: body.trim().slice(0, 480), captcha: visibleCaptcha.length > 0,
-      password: [...document.querySelectorAll('input[type=password]')].some(el => el.getBoundingClientRect().height > 0) };
-  });
+async function gate(page, status, fields) {
+  if (fields.some(c => c.visible && ['text', 'dropdown', 'file', 'choice', 'toggle'].includes(c.kind))) return null;
+  const info = await page.evaluate(() => ({
+    title: document.title,
+    sample: document.body?.innerText.trim().slice(0, 1200) ?? '',
+    challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form,iframe[src*="challenges.cloudflare.com"]')),
+    password: [...document.querySelectorAll('input[type=password]')].some(el => el.getBoundingClientRect().height > 0),
+  }));
   const text = info.title + ' ' + info.sample;
-  if (info.captcha || /verify (?:that )?you are human|checking your browser|just a moment/i.test(text)) return 'captcha';
-  if (info.password || entry.family === 'workday' && /sign in|create account|candidate home|already have an account/i.test(text)) return 'account gate';
-  if (status?.code >= 400) return 'HTTP ' + status.code;
-  if (entry.family === 'greenhouse' && !controls.some(c => /first name|last name|resume/i.test(c.label))) {
-    return 'public entry did not expose an application form';
-  }
-  if (entry.family === 'workday' && !controls.some(c => /first name|last name|email address|resume/i.test(c.label))) {
-    return 'public entry did not expose an application form';
-  }
-  if (!meaningful(controls) || /^(?:job not found|page not found)/i.test(info.title)) return 'form unavailable';
-  return null;
+  if (info.challenge || /verify (?:that )?you are human|checking your browser|just a moment|attention required.*cloudflare/i.test(text)) return 'human verification gate';
+  if (info.password || /sign in to (?:apply|continue)|already have an account|candidate home|create an account to apply/i.test(text)) return 'account gate';
+  return status?.code >= 400 ? 'HTTP ' + status.code : 'form unavailable';
 }
 
-export async function run(browser, entry, data, { mode, ask, tokenizer, findPlan, reserveLoad }) {
+function selectBindings(groups, whole, data, cache) {
+  const bindings = new Map();
+  const hits = [];
+  for (const [index, group] of groups.entries()) {
+    const stored = whole?.sections[index] ?? cache.sections.get(group.hash);
+    const restored = stored?.bindings.map((binding, i) => validateBinding(group.fields[i], binding, data));
+    const hit = restored?.length === group.fields.length && restored.every(Boolean);
+    if (hit) hits.push({ name: group.name, hash: group.hash, source: stored.source, company: stored.company, fields: restored.length });
+    for (const [i, field] of group.fields.entries()) {
+      const binding = (hit ? restored[i] : undefined) ?? field.rule;
+      if (binding) bindings.set(field.key, { binding, source: hit ? 'cache' : 'rule' });
+    }
+  }
+  return { bindings, hits };
+}
+
+const expectedKey = (field, data) => {
+  const key = field.reference?.key;
+  return key && compatible(field, key, data) ? key : undefined;
+};
+
+function proofInventory(fields, expected, bindings, data) {
+  const covered = new Set(fields.map(field => field.reference).filter(Boolean));
+  return fields.flatMap(field => {
+    const bound = bindings.get(field.key)?.binding;
+    const key = typeof bound === 'string' && bound !== 'skip' ? bound : expectedKey(field, data);
+    if (!key && !field.required) return [];
+    const node = field.backing ?? field.node;
+    const kind = key === 'date' || node.attrs.type === 'date' ? 'date picker' :
+      { file: 'file upload', dropdown: node.tag === 'select' && !field.backing ? 'native dropdown' : 'custom dropdown',
+        choice: 'radio group', toggle: 'toggle', text: 'contenteditable' in node.attrs ? 'rich text' : 'text' }[field.kind];
+    return [{ id: field.id, key, label: field.question, required: field.required, kind,
+      nodes: field.choices.map(control => control.backing ?? control.node), group: field.kind === 'choice' }];
+  }).concat(expected.filter(field => !covered.has(field) && field.nodes.length === 0));
+}
+
+export function emptyCache() {
+  return { forms: new Map(), sections: new Map() };
+}
+
+export function remember(cache, plan) {
+  if (!plan) return;
+  for (const section of plan.sections) {
+    if (section.bindings?.every(Boolean) && !cache.sections.has(section.hash)) cache.sections.set(section.hash, section);
+  }
+  if (plan.sections.every(section => section.bindings?.every(Boolean))) cache.forms.set(plan.hash, plan);
+}
+
+export async function run(browser, entry, data, { mode, ask, tokenizer, reserveLoad,
+  cache = emptyCache(), recipes = new Map() }) {
   await swapReady();
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
   const network = await fence(context, entry);
@@ -64,162 +97,138 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, findPlan
   const page = await context.newPage();
   const sessions = new Map();
   const registry = new Map();
-  const listeners = new Map();
-  const actor = new Actor(entry, data);
-  const receipt = { entry: entry.id, mode, at: new Date().toISOString(), rounds: [], steps: [], timing: {} };
+  const focus = ['greenhouse', 'lever', 'ashby'].includes(entry.family);
+  const receipt = { entry: entry.id, url: entry.url, mode, at: new Date().toISOString(), rounds: [], steps: [], timing: {}, needs: [] };
   let observed;
   let controls;
-  let finalFields = [];
-  let loaded;
-  let pageToProven;
-  const initial = async () => {
-    observed = await observe(page, sessions);
-    for (const node of observed.nodes) if (node.events.length) listeners.set(node.frame + ':' + node.backend, node.events);
-    controls = infer(observed, registry, { focus: ['greenhouse', 'lever', 'ashby'].includes(entry.family) });
+  const refresh = async (listeners = false) => {
+    observed = await observe(page, sessions, listeners);
+    controls = infer(observed, registry, { focus });
+    return controls;
   };
-  const refresh = async structural => {
-    observed = await observe(page, sessions, structural);
-    for (const node of observed.nodes) {
-      const key = node.frame + ':' + node.backend;
-      if (!structural && listeners.has(key)) node.events = listeners.get(key);
-      if (structural && node.events.length) listeners.set(key, node.events);
-    }
-    controls = infer(observed, registry, { focus: ['greenhouse', 'lever', 'ashby'].includes(entry.family) });
-  };
+  const actor = new Actor(entry, recipes, refresh);
   const all = clock();
+  let readyClock;
   try {
-    await reserveLoad();
+    receipt.load = await reserveLoad();
     const boot = await measured(() => loadPage(page, entry));
     receipt.timing.pageLoad = boot.timing;
-    pageToProven = clock();
+    readyClock = clock();
     network.freeze();
     if (boot.error) throw Error(boot.error);
-    loaded = receipt.navigation = boot.value;
-    const compiled = await measured(initial);
+    receipt.navigation = boot.value;
+    const compiled = await measured(() => refresh(true));
     receipt.timing.observeInfer = compiled.timing;
     if (compiled.error) throw Error(compiled.error);
     receipt.capture = observed.capture;
-    receipt.fingerprint = fingerprint(entry.family, controls);
-    receipt.gate = await gate(page, entry, loaded, controls);
-    const modelView = emit(controls);
-    receipt.view = modelView;
-    const reference = inventory(entry, observed.nodes);
-    const diagnostics = async () => {
-      const diagnostic = await measured(async () => {
-        const [html, aria, ax] = await Promise.all([page.content(),
-          page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]);
-        return {
-          tokens: { tokenizer: 'o200k_base', view: tokenizer.encode(modelView).length, html: tokenizer.encode(html).length,
-            aria: aria === undefined ? null : tokenizer.encode(aria).length,
-            viewBytes: Buffer.byteLength(modelView), htmlBytes: Buffer.byteLength(html),
-            ariaBytes: aria === undefined ? null : Buffer.byteLength(aria) },
-          coverage: coverage(reference, controls, ax),
-        };
-      });
-      receipt.timing.diagnostics = diagnostic.timing;
-      if (diagnostic.error) receipt.diagnosticsError = diagnostic.error;
-      else Object.assign(receipt, diagnostic.value);
-    };
-    // Diagnostics are sampled before writes. The model/fill clock below excludes this benchmark-only work.
-    await diagnostics();
-    const actionClock = clock();
-    const execute = async (action, error) => {
-      const before = controls;
-      const result = error ? { error } : await measured(() => actor.act(action, controls));
-      const observation = await measured(() => refresh(['open', 'choose', 'click', 'upload'].includes(action?.a)));
-      const change = observation.error ? '' : diff(before, controls);
-      receipt.steps.push({ action, ok: !result.error, error: result.error, timing: result.timing,
-        diff: change, refresh: observation.timing, refreshError: observation.error });
-      if (observation.error) throw Error(observation.error);
-      return result.error ? `ID ${action?.id ?? '?'}: ${result.error}\n${change}` : change;
-    };
-    const fillSteps = [];
-    const proofBlocks = [];
-    const initialFields = reference.map(field => ({ ...field, nodes: [] }));
-    const identity = field => (field.key ?? '') + '\n' + field.label;
-    const proveNow = async () => {
-      const independent = await measured(() => {
-        const current = inventory(entry, observed.nodes);
-        const have = new Set(current.map(identity));
-        return prove(entry, [...current, ...initialFields.filter(field => !have.has(identity(field)))], data);
-      });
-      if (independent.error) throw Error(independent.error);
-      finalFields = independent.value;
-      receipt.proveTimings ??= [];
-      receipt.proveTimings.push(independent.timing);
-      proofBlocks.push(independent.timing);
-    };
-    if (!receipt.gate && mode === 'cache') {
-      const plan = findPlan(receipt.fingerprint);
-      receipt.cache = { hit: Boolean(plan), source: plan?.source, model: plan?.model,
-        crossCompany: Boolean(plan && plan.source !== entry.id) };
-      if (plan) for (const step of plan.steps) {
-        let action;
-        try { action = replayAction(step, controls); }
-        catch (err) { await execute(undefined, String(err)); break; }
-        const first = receipt.steps.length;
-        await execute(action);
-        fillSteps.push(receipt.steps[first]);
-        if (!receipt.steps[first].ok) break;
-      }
-      await proveNow();
-    } else if (!receipt.gate) {
-      let view = modelView;
-      for (let index = 0; index < 3; index++) {
-        const progress = index ? JSON.stringify({ results: compact(finalFields),
-          attempted: receipt.steps.map(s => [s.action?.a, s.action?.id, s.action?.key]) }) : '';
-        const allowed = { keys: Object.keys(data), ids: controls.filter(control => !control.commit && control.kind !== 'link')
-          .map(control => control.id) };
-        const result = await measured(() => ask(prompt(entry, data, view, index, progress), allowed));
-        receipt.rounds.push({ index: index + 1, ...result.value, error: result.error, timing: result.timing });
-        if (result.error || !result.value.actions.length) break;
-        const changes = [];
-        for (const action of result.value.actions) {
-          const first = receipt.steps.length;
-          changes.push(await execute(action));
-          fillSteps.push(receipt.steps[first]);
+    const initial = bindingFields(entry, controls, observed.nodes, data);
+    receipt.gate = await gate(page, boot.value, initial.fields);
+    receipt.view = emit(controls);
+    const diagnostic = await measured(async () => {
+      const [html, aria, ax] = await Promise.all([page.content(),
+        page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]);
+      return {
+        tokens: { tokenizer: 'o200k_base', view: tokenizer.encode(receipt.view).length,
+          html: tokenizer.encode(html).length, aria: aria === undefined ? null : tokenizer.encode(aria).length,
+          htmlBytes: Buffer.byteLength(html), viewBytes: Buffer.byteLength(receipt.view) },
+        coverage: coverage(initial.expected, controls, ax),
+      };
+    });
+    receipt.timing.diagnostics = diagnostic.timing;
+    if (diagnostic.error) receipt.diagnosticsError = diagnostic.error;
+    else Object.assign(receipt, diagnostic.value);
+    if (receipt.gate) return receipt;
+
+    const processing = clock();
+    const groups = sections(entry.family, initial.fields, data);
+    const hash = formHash(entry.family, groups);
+    const whole = cache.forms.get(hash);
+    const { bindings, hits } = selectBindings(groups, whole, data, cache);
+    receipt.cache = { whole: Boolean(whole), hash, sections: hits, candidates: groups.length,
+      crossCompany: hits.some(hit => hit.company && hit.company !== entry.company) };
+    const unresolved = initial.fields.filter(c => !bindings.has(c.key));
+    if (unresolved.length && mode !== 'cache') {
+      const request = bindingRequest(unresolved, data, compatible);
+      receipt.bindingRequest = request;
+      await swapReady();
+      const response = await measured(() => ask(request.input, request.schema));
+      const rejections = [];
+      if (!response.error) {
+        for (const field of unresolved) {
+          const supplied = response.value.bindings[field.id];
+          const binding = validateBinding(field, supplied, data);
+          if (binding) bindings.set(field.key, { binding, source: 'model' });
+          else rejections.push({ id: field.id, supplied });
         }
-        await proveNow();
-        const stats = totals(finalFields);
-        if (stats.asked > 0 && stats.asked === stats.proven) break;
-        view = changes.filter(meaningfulText).join('\n');
-        if (!view) break;
+        for (const id of Object.keys(response.value.bindings)) {
+          if (!unresolved.some(field => String(field.id) === id)) rejections.push({ id, reason: 'unknown field' });
+        }
       }
-      if (!finalFields.length) await proveNow();
+      receipt.rounds.push({ timing: response.timing, ...response.value, error: response.error, rejections });
     }
+    receipt.bindings = initial.fields.map(field => ({ id: field.id, question: field.question, required: field.required,
+      expectedKey: expectedKey(field, data), ...bindings.get(field.key) }));
+    const actionClock = clock();
+    const attempted = new Set();
+    let current = initial;
+    for (let iteration = 0; iteration < 3; iteration++) {
+      const pending = current.fields.filter(field => !attempted.has(field.key)).flatMap(field => {
+        const binding = bindings.get(field.key) ?? (iteration && field.rule ? { binding: field.rule, source: 'rule' } : undefined);
+        if (!binding || typeof binding.binding !== 'string' || binding.binding === 'skip') return [];
+        bindings.set(field.key, binding);
+        return [[field, binding.binding]];
+      });
+      if (!pending.length && iteration) break;
+      for (const [field, key] of pending) {
+        const before = controls;
+        attempted.add(field.key);
+        const action = await measured(() => actor.execute(field, key, data[key], controls));
+        receipt.steps.push({ id: field.id, key, ...action.value, error: action.error, timing: action.timing,
+          diff: controls === before ? '' : diff(before, controls) });
+      }
+      await refresh();
+      current = bindingFields(entry, controls, observed.nodes, data);
+    }
+
+    const proof = await measured(() => {
+      const inventory = proofInventory(current.fields, current.expected, bindings, data);
+      const finalIds = new Set(inventory.map(field => field.id));
+      const missing = proofInventory(initial.fields, initial.expected, bindings, data)
+        .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
+      return prove(entry, [...inventory, ...missing], data);
+    });
+    if (proof.error) throw Error(proof.error);
+    const fields = receipt.fields = proof.value;
+    receipt.needs = fields.filter(field => field.required && field.asked === undefined).map(field => field.label);
+    const asked = fields.filter(field => field.asked !== undefined).length;
+    const proven = fields.filter(field => field.match).length;
+    receipt.result = { targets: fields.length, asked, proven, needs: receipt.needs.length,
+      suppliedComplete: asked > 0 && asked === proven };
+    receipt.timing.proof = proof.timing;
     receipt.timing.actionAndProof = actionClock();
-    receipt.fields = finalFields;
-    receipt.result = totals(finalFields);
-    receipt.result.complete = receipt.result.asked > 0 && receipt.result.proven === receipt.result.asked &&
-      receipt.result.requiredUnanswered === 0;
-    receipt.result.suppliedComplete = receipt.result.asked > 0 && receipt.result.proven === receipt.result.asked;
-    const timedWrites = fillSteps.flatMap(step => [step.timing, step.refresh]).filter(Boolean);
-    const fill = [...timedWrites, ...proofBlocks];
-    if (fill.length) receipt.timing.fill = { ms: +fill.reduce((sum, sample) => sum + sample.ms, 0).toFixed(2),
-      start: fill[0].start, end: proofBlocks.at(-1)?.end ?? fill.at(-1).end };
+    const process = processing();
+    receipt.timing.pageToProven = { ms: +(receipt.timing.observeInfer.ms + process.ms).toFixed(2),
+      start: receipt.timing.observeInfer.start, end: process.end };
     receipt.timing.modelMs = receipt.rounds.reduce((sum, round) => sum + round.timing.ms, 0);
-    if (mode !== 'cache' && receipt.result.suppliedComplete && actor.steps.length) {
-      receipt.plan = { source: entry.id, model: mode, fingerprint: receipt.fingerprint.hash, steps: actor.steps };
-    }
+    receipt.plan = { hash, sections: groups.map(group => ({
+      name: group.name, hash: group.hash, source: entry.id, company: entry.company,
+      bindings: group.fields.map(field => bindings.get(field.key)?.binding ?? null),
+    })) };
   } catch (err) {
     receipt.error = String(err);
   } finally {
-    if (pageToProven) receipt.timing.wallAfterReady = pageToProven();
+    if (readyClock) receipt.timing.wallAfterReady = readyClock();
     receipt.timing.total = all();
-    if (receipt.timing.observeInfer && receipt.timing.actionAndProof) {
-      receipt.timing.pageToProven = { ms: +(receipt.timing.observeInfer.ms + receipt.timing.actionAndProof.ms).toFixed(2),
-        start: receipt.timing.observeInfer.start, end: receipt.timing.actionAndProof.end };
-    }
     const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
       ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null,
     })).catch(() => ({ unreadable: true }))));
     await context.close();
     receipt.safety = { ...network.result(), frames,
       commitClicks: frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0),
-      formSubmitEvents: frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0),
-      verified: frames.every(frame => !frame.unreadable) };
-    receipt.safety.verified &&= [receipt.safety.commitClicks, receipt.safety.formSubmitEvents,
-      receipt.safety.submitEndpointRequests, receipt.safety.writesReleased, receipt.safety.frozenRequestsReleased].every(n => n === 0);
+      blockedFormSubmits: frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0) };
+    receipt.safety.verified = frames.every(frame => !frame.unreadable && typeof frame.commitClicks === 'number') &&
+      [receipt.safety.commitClicks, receipt.safety.submitEndpointRequests, receipt.safety.writesReleased,
+        receipt.safety.frozenRequestsReleased].every(n => n === 0);
     if (!receipt.safety.verified) delete receipt.plan;
   }
   return receipt;
