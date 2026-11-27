@@ -1,0 +1,54 @@
+<!doctype html>
+  <style>label,button,[role=button],[role=option],[role=combobox]{display:block;margin:5px;padding:3px}</style>
+  <main><div role="form" aria-label="Marketplace"><input type="file" accept="image/*,image/heif,image/heic" multiple=""><input type="file" accept="video/*"><div role="button">Add photos or drag and drop</div><div role="button">Add video or drag and drop</div><label>Title<input id="_r_22_"></label><label>Price<input id="_r_26_"></label><label aria-expanded="false" role="combobox" id="_r_2a_">Category<div class="xjyslct xjbqb8w"><span class="x6ikm8r x10wlt62"></span></div></label><label aria-haspopup="listbox" aria-expanded="false" role="combobox" id="_r_2g_">Condition<div class="xjyslct xjbqb8w"><span class="x6ikm8r x10wlt62"></span></div></label><label>Description<textarea id="_r_2k_"></textarea></label><div aria-expanded="false" role="button">More details Attract more interest by including more details.</div><div></div></div><div role="button">Next</div><div role="button">Save draft</div></main>
+  <script>
+  window.commitClicks = 0;
+  const category = document.getElementById("_r_2a_");
+  const condition = document.getElementById("_r_2g_");
+  const categoryPop = "<div role=\"dialog\" aria-label=\"Dropdown menu\"></div>";
+  const conditionPop = "<div id=\"_r_2f_\" role=\"listbox\"></div>";
+  const menus = [[["Tools Shipping available","<div role=\"button\">Tools Shipping available</div>"],["Furniture","<div role=\"button\">Furniture</div>"],["Household Shipping available","<div role=\"button\">Household Shipping available</div>"],["Garden Shipping available","<div role=\"button\">Garden Shipping available</div>"],["Appliances","<div role=\"button\">Appliances</div>"],["Video Games Shipping available","<div role=\"button\">Video Games Shipping available</div>"],["Books, Movies & Music Shipping available","<div role=\"button\">Books, Movies &amp; Music Shipping available</div>"],["Bags & Luggage Shipping available","<div role=\"button\">Bags &amp; Luggage Shipping available</div>"],["Women's clothing & shoes Shipping available","<div role=\"button\">Women's clothing &amp; shoes Shipping available</div>"],["Men's clothing & shoes Shipping available","<div role=\"button\">Men's clothing &amp; shoes Shipping available</div>"],["Jewelry & Accessories Shipping available","<div role=\"button\">Jewelry &amp; Accessories Shipping available</div>"],["Health & beauty Shipping available","<div role=\"button\">Health &amp; beauty Shipping available</div>"],["Pet Supplies Shipping available","<div role=\"button\">Pet Supplies Shipping available</div>"],["Baby & kids Shipping available","<div role=\"button\">Baby &amp; kids Shipping available</div>"],["Toys & Games Shipping available","<div role=\"button\">Toys &amp; Games Shipping available</div>"],["Electronics & computers Shipping available","<div role=\"button\">Electronics &amp; computers Shipping available</div>"],["Mobile phones Shipping available","<div role=\"button\">Mobile phones Shipping available</div>"],["Bicycles","<div role=\"button\">Bicycles</div>"],["Arts & Crafts Shipping available","<div role=\"button\">Arts &amp; Crafts Shipping available</div>"],["Sports & Outdoors Shipping available","<div role=\"button\">Sports &amp; Outdoors Shipping available</div>"],["Auto parts Shipping available","<div role=\"button\">Auto parts Shipping available</div>"],["Musical Instruments Shipping available","<div role=\"button\">Musical Instruments Shipping available</div>"],["Antiques & Collectibles Shipping available","<div role=\"button\">Antiques &amp; Collectibles Shipping available</div>"],["Garage Sale","<div role=\"button\">Garage Sale</div>"],["Miscellaneous","<div role=\"button\">Miscellaneous</div>"]], [["New","<div id=\"_r_2e___0\" aria-selected=\"false\" role=\"option\">New</div>"],["Used - Like New","<div id=\"_r_2e___1\" aria-selected=\"false\" role=\"option\">Used - Like New</div>"],["Used - Good","<div id=\"_r_2e___2\" aria-selected=\"false\" role=\"option\">Used - Good</div>"],["Used - Fair","<div id=\"_r_2e___3\" aria-selected=\"false\" role=\"option\">Used - Fair</div>"]]];
+  const detailsControl = [...document.querySelectorAll('[role=button]')].find(el => el.textContent === "More details Attract more interest by including more details.");
+  const detailsContent = detailsControl.nextElementSibling;
+  const selections = {"Women's clothing & shoes":{"open":true,"controls":"<label aria-haspopup=\"listbox\" aria-expanded=\"false\" role=\"combobox\">Color</label><label>SKU<input id=\"_r_4c_\"></label>"},"Men's clothing & shoes":{"open":true,"controls":"<label aria-haspopup=\"listbox\" aria-expanded=\"false\" role=\"combobox\">Color</label><label>SKU<input id=\"_r_62_\"></label>"},"Furniture":{"open":true,"controls":"<label aria-haspopup=\"listbox\" aria-expanded=\"false\" role=\"combobox\">Color</label><label>SKU<input id=\"_r_7o_\"></label>"}};
+  let selectedCategory, openControl, popup;
+  function details(open) {
+    detailsControl.setAttribute('aria-expanded', open);
+    detailsContent.innerHTML = open ? selections[selectedCategory]?.controls ?? '' : '';
+  }
+  function toggle(control) {
+    if (popup) {
+      openControl.setAttribute('aria-expanded', false);
+      popup.remove();
+      popup = undefined;
+      if (openControl === control) return;
+    }
+    const isCategory = control === category;
+    document.body.insertAdjacentHTML('beforeend', isCategory ? categoryPop : conditionPop);
+    popup = document.body.lastElementChild;
+    openControl = control;
+    control.setAttribute('aria-expanded', true);
+    for (const [value, markup] of menus[isCategory ? 0 : 1]) {
+      popup.insertAdjacentHTML('beforeend', markup);
+      popup.lastElementChild.onclick = () => {
+        const chosen = isCategory ? value.replace(/ Shipping available$/, '') : value;
+        control.querySelector(':scope > div > span').textContent = chosen;
+        control.setAttribute('aria-expanded', false);
+        popup.remove();
+        popup = undefined;
+        if (isCategory) {
+          selectedCategory = chosen;
+          details(selections[chosen]?.open ?? false);
+        }
+      };
+    }
+  }
+  category.onclick = () => toggle(category);
+  condition.onclick = () => toggle(condition);
+  detailsControl.onclick = () => details(detailsControl.getAttribute('aria-expanded') === 'false');
+  for (const el of document.querySelectorAll('main > [role=button]')) el.onclick = () => window.commitClicks++;
+  </script><script>document.querySelector('[type=file]').addEventListener('change', event => {
+  const filename = document.createElement('span');
+  filename.textContent = event.target.files[0].name;
+  event.target.after(filename);
+});</script>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>jQuery UI datepicker replay</title></head>
+<body>
+<h1>jQuery UI datepicker replay</h1>
+<label for="datepicker">Pick a date</label>
+<input id="datepicker" class="hasDatepicker" required>
+<script>
+window.jQuery = input => ({
+  datepicker(command, date) {
+    if (command !== 'setDate') throw Error('Unexpected datepicker command');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    input.value = [month, day, date.getFullYear()].join('/');
+  },
+});
+window.jQuery.fn = { datepicker: window.jQuery };
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Flatpickr replay</title></head>
+<body>
+<h1>Flatpickr replay</h1>
+<label>Pick a date <input class="flatpickr-input" readonly required></label>
+<script>
+const input = document.querySelector('input');
+input._flatpickr = {
+  setDate(value) {
+    input.value = value;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  },
+};
+</script>
+<label>What site shows samples of your work?<input type="url" required></label></body></html>

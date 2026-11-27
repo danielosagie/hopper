@@ -1,0 +1,5962 @@
+[
+  {
+    "source": "evidence/f2/runs/ashby-cohere/local.json",
+    "baseline": {
+      "ms": 784.46,
+      "start": {
+        "loadavg": "0.67 3.02 5.81 1/855 467639",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      },
+      "end": {
+        "loadavg": "0.67 3.02 5.81 1/858 467643",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 582.9,
+      "start": {
+        "loadavg": "0.67 3.02 5.81 1/855 467639",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      },
+      "end": {
+        "loadavg": "0.67 3.02 5.81 1/858 467643",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      }
+    },
+    "cold": {
+      "ms": 414.23,
+      "start": {
+        "loadavg": "0.67 3.02 5.81 1/858 467643",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      },
+      "end": {
+        "loadavg": "0.67 3.02 5.81 3/859 467644",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 237.91,
+      "start": {
+        "loadavg": "0.67 3.02 5.81 1/858 467643",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      },
+      "end": {
+        "loadavg": "0.67 3.02 5.81 1/858 467643",
+        "ioAvg10": {
+          "some": 2.19,
+          "full": 2.18
+        }
+      }
+    },
+    "replay": {
+      "ms": 2.5,
+      "start": {
+        "loadavg": "0.62 2.97 5.78 1/863 467738",
+        "ioAvg10": {
+          "some": 8.44,
+          "full": 8.43
+        }
+      },
+      "end": {
+        "loadavg": "0.62 2.97 5.78 1/863 467738",
+        "ioAvg10": {
+          "some": 8.44,
+          "full": 8.43
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3687.51,
+        "start": {
+          "loadavg": "0.67 3.02 5.81 1/858 467643",
+          "ioAvg10": {
+            "some": 2.19,
+            "full": 2.18
+          }
+        },
+        "end": {
+          "loadavg": "0.62 2.97 5.78 1/864 467737",
+          "ioAvg10": {
+            "some": 8.44,
+            "full": 8.43
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 1,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 2,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 3,
+        "expected": "github",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 1,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:39.539Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 2,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:39.539Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 3,
+        "expected": "github",
+        "answer": "github",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "github",
+          "reason": "Opus chose the supplied github value for this question.",
+          "at": "2026-11-27T17:34:39.539Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/ashby-elevenlabs/local.json",
+    "baseline": {
+      "ms": 1102.09,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/859 467806",
+        "ioAvg10": {
+          "some": 7.48,
+          "full": 7.33
+        }
+      },
+      "end": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 909.39,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/859 467806",
+        "ioAvg10": {
+          "some": 7.48,
+          "full": 7.33
+        }
+      },
+      "end": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "cold": {
+      "ms": 1063.56,
+      "start": {
+        "loadavg": "0.62 2.97 5.78 1/863 467738",
+        "ioAvg10": {
+          "some": 8.44,
+          "full": 8.43
+        }
+      },
+      "end": {
+        "loadavg": "0.62 2.97 5.78 2/865 467746",
+        "ioAvg10": {
+          "some": 8.72,
+          "full": 8.72
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 881.6,
+      "start": {
+        "loadavg": "0.62 2.97 5.78 1/863 467738",
+        "ioAvg10": {
+          "some": 8.44,
+          "full": 8.43
+        }
+      },
+      "end": {
+        "loadavg": "0.62 2.97 5.78 1/864 467745",
+        "ioAvg10": {
+          "some": 8.72,
+          "full": 8.72
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.59,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      },
+      "end": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4762.49,
+        "start": {
+          "loadavg": "0.62 2.97 5.78 1/864 467745",
+          "ioAvg10": {
+            "some": 8.72,
+            "full": 8.72
+          }
+        },
+        "end": {
+          "loadavg": "0.57 2.92 5.75 1/859 467806",
+          "ioAvg10": {
+            "some": 7.48,
+            "full": 7.33
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 4,
+        "expected": "source",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 5,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 6,
+        "expected": "github",
+        "answer": "github",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 7,
+        "expected": "linkedin",
+        "answer": "linkedin",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 8,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 9,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 10,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 11,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 4,
+        "expected": "source",
+        "answer": "source",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "source",
+          "reason": "Opus chose the supplied source value for this question.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 5,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 6,
+        "expected": "github",
+        "answer": "github",
+        "state": "verified",
+        "verification": {
+          "fast": "github",
+          "opus": "github",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 7,
+        "expected": "linkedin",
+        "answer": "linkedin",
+        "state": "verified",
+        "verification": {
+          "fast": "linkedin",
+          "opus": "linkedin",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 8,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 9,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 10,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 11,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:45.585Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/ashby-linear/local.json",
+    "baseline": {
+      "ms": 550.37,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      },
+      "end": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 415.07,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      },
+      "end": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "cold": {
+      "ms": 525.65,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      },
+      "end": {
+        "loadavg": "0.60 2.89 5.72 2/859 467810",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 412.23,
+      "start": {
+        "loadavg": "0.57 2.92 5.75 1/858 467808",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      },
+      "end": {
+        "loadavg": "0.60 2.89 5.72 1/858 467809",
+        "ioAvg10": {
+          "some": 7.75,
+          "full": 7.63
+        }
+      }
+    },
+    "replay": {
+      "ms": 2.25,
+      "start": {
+        "loadavg": "0.72 2.88 5.70 2/895 467942",
+        "ioAvg10": {
+          "some": 9.48,
+          "full": 9.32
+        }
+      },
+      "end": {
+        "loadavg": "0.72 2.88 5.70 2/895 467942",
+        "ioAvg10": {
+          "some": 9.48,
+          "full": 9.32
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 7497.4,
+        "start": {
+          "loadavg": "0.60 2.89 5.72 1/858 467809",
+          "ioAvg10": {
+            "some": 7.75,
+            "full": 7.63
+          }
+        },
+        "end": {
+          "loadavg": "0.72 2.88 5.70 2/887 467934",
+          "ioAvg10": {
+            "some": 9.48,
+            "full": 9.32
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 12,
+        "expected": "needs-answer",
+        "answer": "salary",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 13,
+        "expected": "cover",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 14,
+        "expected": "country",
+        "answer": "country",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 15,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 12,
+        "expected": "needs-answer",
+        "answer": "cover",
+        "state": "corrected",
+        "verification": {
+          "fast": "salary",
+          "opus": "cover",
+          "reason": "Opus chose the supplied cover value for this question.",
+          "at": "2026-11-27T17:34:55.453Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 13,
+        "expected": "cover",
+        "answer": "cover",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "cover",
+          "reason": "Opus chose the supplied cover value for this question.",
+          "at": "2026-11-27T17:34:55.453Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 14,
+        "expected": "country",
+        "answer": "country",
+        "state": "verified",
+        "verification": {
+          "fast": "country",
+          "opus": "country",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:55.453Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 15,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:55.453Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/ashby-notion/local.json",
+    "baseline": {
+      "ms": 551.77,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 2/875 468017",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 1/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 324.37,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 2/875 468017",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 2/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      }
+    },
+    "cold": {
+      "ms": 530.23,
+      "start": {
+        "loadavg": "0.72 2.88 5.70 2/895 467942",
+        "ioAvg10": {
+          "some": 9.48,
+          "full": 9.32
+        }
+      },
+      "end": {
+        "loadavg": "0.72 2.88 5.70 3/901 467950",
+        "ioAvg10": {
+          "some": 13.92,
+          "full": 13.61
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 387.71,
+      "start": {
+        "loadavg": "0.72 2.88 5.70 2/895 467942",
+        "ioAvg10": {
+          "some": 9.48,
+          "full": 9.32
+        }
+      },
+      "end": {
+        "loadavg": "0.72 2.88 5.70 3/899 467948",
+        "ioAvg10": {
+          "some": 9.48,
+          "full": 9.32
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.28,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 1/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 1/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3124.29,
+        "start": {
+          "loadavg": "0.72 2.88 5.70 2/900 467949",
+          "ioAvg10": {
+            "some": 13.92,
+            "full": 13.61
+          }
+        },
+        "end": {
+          "loadavg": "0.74 2.85 5.68 1/875 468017",
+          "ioAvg10": {
+            "some": 14.11,
+            "full": 13.86
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 16,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 16,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:34:59.303Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/ashby-openai/local.json",
+    "baseline": {
+      "ms": 889.66,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 1/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 2/871 468049",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 723.42,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 1/877 468021",
+        "ioAvg10": {
+          "some": 14.11,
+          "full": 13.86
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 2/870 468048",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      }
+    },
+    "cold": {
+      "ms": 776.8,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 2/871 468049",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 3/883 468081",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 651.83,
+      "start": {
+        "loadavg": "0.74 2.85 5.68 1/871 468049",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      },
+      "end": {
+        "loadavg": "0.74 2.85 5.68 2/882 468079",
+        "ioAvg10": {
+          "some": 18.8,
+          "full": 18.6
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.64,
+      "start": {
+        "loadavg": "1.00 2.86 5.67 1/857 468223",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.86 5.67 1/857 468223",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5363.96,
+        "start": {
+          "loadavg": "0.74 2.85 5.68 2/882 468080",
+          "ioAvg10": {
+            "some": 18.8,
+            "full": 18.6
+          }
+        },
+        "end": {
+          "loadavg": "1.00 2.86 5.67 1/857 468223",
+          "ioAvg10": {
+            "some": 12.38,
+            "full": 12.27
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 17,
+        "expected": "needs-answer",
+        "answer": "first",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 18,
+        "expected": "cover",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 19,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 20,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 21,
+        "expected": "years",
+        "answer": "years",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 22,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 23,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 17,
+        "expected": "needs-answer",
+        "answer": "first",
+        "state": "verified",
+        "verification": {
+          "fast": "first",
+          "opus": "first",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 18,
+        "expected": "cover",
+        "answer": "cover",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "cover",
+          "reason": "Opus chose the supplied cover value for this question.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 19,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+          },
+          "opus": {
+            "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 20,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 21,
+        "expected": "years",
+        "answer": "years",
+        "state": "verified",
+        "verification": {
+          "fast": "years",
+          "opus": "years",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 22,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 23,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:07.069Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/ashby-ramp/local.json",
+    "baseline": {
+      "ms": 734.57,
+      "start": {
+        "loadavg": "1.00 2.83 5.64 1/863 468299",
+        "ioAvg10": {
+          "some": 10.23,
+          "full": 10.15
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 596.47,
+      "start": {
+        "loadavg": "1.00 2.83 5.64 1/863 468299",
+        "ioAvg10": {
+          "some": 10.23,
+          "full": 10.15
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      }
+    },
+    "cold": {
+      "ms": 768.7,
+      "start": {
+        "loadavg": "1.00 2.86 5.67 1/857 468223",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.83 5.64 2/860 468227",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 654.09,
+      "start": {
+        "loadavg": "1.00 2.86 5.67 1/857 468223",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.83 5.64 1/857 468225",
+        "ioAvg10": {
+          "some": 12.38,
+          "full": 12.27
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.11,
+      "start": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3477.62,
+        "start": {
+          "loadavg": "1.00 2.83 5.64 1/859 468226",
+          "ioAvg10": {
+            "some": 12.38,
+            "full": 12.27
+          }
+        },
+        "end": {
+          "loadavg": "1.00 2.83 5.64 1/863 468299",
+          "ioAvg10": {
+            "some": 10.23,
+            "full": 10.15
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 24,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 25,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 26,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 27,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 24,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?"
+          },
+          "opus": {
+            "needs-answer": "What do you rate your SwiftUI experience 1 to 10 (10 being expert)?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:11.462Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 25,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+          },
+          "opus": {
+            "needs-answer": "Please share some details about your proudest iOS SwiftUI project in 2 to 3 sentences."
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:11.462Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 26,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe."
+          },
+          "opus": {
+            "needs-answer": "Have you contributed to a mobile app(s) and/or several features that reached a large number of users? Please describe."
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:11.462Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 27,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:11.462Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-airbnb/local.json",
+    "baseline": {
+      "ms": 1232.44,
+      "start": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.80 5.62 1/862 468302",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1098.88,
+      "start": {
+        "loadavg": "1.00 2.83 5.64 1/862 468299",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.80 5.62 1/862 468302",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      }
+    },
+    "cold": {
+      "ms": 1453.31,
+      "start": {
+        "loadavg": "1.00 2.80 5.62 1/862 468302",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.80 5.62 2/865 468324",
+        "ioAvg10": {
+          "some": 9.92,
+          "full": 9.87
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 970.86,
+      "start": {
+        "loadavg": "1.00 2.80 5.62 1/862 468302",
+        "ioAvg10": {
+          "some": 9.46,
+          "full": 9.4
+        }
+      },
+      "end": {
+        "loadavg": "1.00 2.80 5.62 3/866 468322",
+        "ioAvg10": {
+          "some": 9.92,
+          "full": 9.87
+        }
+      }
+    },
+    "replay": {
+      "ms": 2.38,
+      "start": {
+        "loadavg": "1.08 2.79 5.60 2/903 468503",
+        "ioAvg10": {
+          "some": 19.09,
+          "full": 19.06
+        }
+      },
+      "end": {
+        "loadavg": "1.08 2.79 5.60 1/903 468503",
+        "ioAvg10": {
+          "some": 19.09,
+          "full": 19.06
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5100.56,
+        "start": {
+          "loadavg": "1.00 2.80 5.62 1/865 468323",
+          "ioAvg10": {
+            "some": 9.92,
+            "full": 9.87
+          }
+        },
+        "end": {
+          "loadavg": "1.08 2.79 5.60 1/903 468503",
+          "ioAvg10": {
+            "some": 19.09,
+            "full": 19.06
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 28,
+        "expected": "country",
+        "answer": "country",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 29,
+        "expected": "city",
+        "answer": "city",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 30,
+        "expected": "source",
+        "answer": "source",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 31,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 32,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 33,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 34,
+        "expected": "consent",
+        "answer": "consent",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 35,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 36,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 37,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 28,
+        "expected": "country",
+        "answer": "country",
+        "state": "verified",
+        "verification": {
+          "fast": "country",
+          "opus": "country",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 29,
+        "expected": "city",
+        "answer": "city",
+        "state": "verified",
+        "verification": {
+          "fast": "city",
+          "opus": "city",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 30,
+        "expected": "source",
+        "answer": "source",
+        "state": "verified",
+        "verification": {
+          "fast": "source",
+          "opus": "source",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 31,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 32,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 33,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 34,
+        "expected": "consent",
+        "answer": "consent",
+        "state": "verified",
+        "verification": {
+          "fast": "consent",
+          "opus": "consent",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 35,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+          },
+          "opus": {
+            "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 36,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+          },
+          "opus": {
+            "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 37,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Candidate AI Usage Attestation: *"
+          },
+          "opus": {
+            "needs-answer": "Candidate AI Usage Attestation: *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:20.112Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-cloudflare/local.json",
+    "baseline": {
+      "ms": 1304.16,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/892 468604",
+        "ioAvg10": {
+          "some": 41.95,
+          "full": 41.66
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 694.52,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/892 468604",
+        "ioAvg10": {
+          "some": 41.95,
+          "full": 41.66
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 41.95,
+          "full": 41.66
+        }
+      }
+    },
+    "cold": {
+      "ms": 1460.39,
+      "start": {
+        "loadavg": "1.08 2.79 5.60 1/903 468503",
+        "ioAvg10": {
+          "some": 19.09,
+          "full": 19.06
+        }
+      },
+      "end": {
+        "loadavg": "1.08 2.79 5.60 2/911 468511",
+        "ioAvg10": {
+          "some": 30.3,
+          "full": 30.28
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 789.29,
+      "start": {
+        "loadavg": "1.08 2.79 5.60 1/903 468503",
+        "ioAvg10": {
+          "some": 19.09,
+          "full": 19.06
+        }
+      },
+      "end": {
+        "loadavg": "1.08 2.79 5.60 1/903 468503",
+        "ioAvg10": {
+          "some": 19.09,
+          "full": 19.06
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.03,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5792.4,
+        "start": {
+          "loadavg": "1.08 2.79 5.60 1/910 468510",
+          "ioAvg10": {
+            "some": 30.3,
+            "full": 30.28
+          }
+        },
+        "end": {
+          "loadavg": "1.38 2.80 5.57 1/898 468601",
+          "ioAvg10": {
+            "some": 39.72,
+            "full": 39.38
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 38,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 39,
+        "expected": "linkedin",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 40,
+        "expected": "sponsor",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 41,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 38,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:28.022Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 39,
+        "expected": "linkedin",
+        "answer": "linkedin",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "linkedin",
+          "reason": "Opus chose the supplied linkedin value for this question.",
+          "at": "2026-11-27T17:35:28.022Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 40,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "corrected",
+        "verification": {
+          "fast": "authorized",
+          "opus": "sponsor",
+          "reason": "Opus chose the supplied sponsor value for this question.",
+          "at": "2026-11-27T17:35:28.022Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 41,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Acknowledge/Confirm"
+          },
+          "opus": {
+            "needs-answer": "Acknowledge/Confirm"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:28.022Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-datadog/local.json",
+    "baseline": {
+      "ms": 1722.41,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.80 5.57 1/880 468606",
+        "ioAvg10": {
+          "some": 51.86,
+          "full": 51.67
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1017.84,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.80 5.57 1/889 468606",
+        "ioAvg10": {
+          "some": 46.3,
+          "full": 46.07
+        }
+      }
+    },
+    "cold": {
+      "ms": 2496.78,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/880 468606",
+        "ioAvg10": {
+          "some": 51.86,
+          "full": 51.67
+        }
+      },
+      "end": {
+        "loadavg": "1.51 2.80 5.55 3/880 468658",
+        "ioAvg10": {
+          "some": 54.06,
+          "full": 53.73
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 940.82,
+      "start": {
+        "loadavg": "1.38 2.80 5.57 1/880 468606",
+        "ioAvg10": {
+          "some": 51.86,
+          "full": 51.67
+        }
+      },
+      "end": {
+        "loadavg": "1.51 2.80 5.55 1/883 468636",
+        "ioAvg10": {
+          "some": 51.86,
+          "full": 51.67
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.5,
+      "start": {
+        "loadavg": "1.55 2.79 5.54 1/879 468769",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      },
+      "end": {
+        "loadavg": "1.55 2.79 5.54 1/879 468769",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5374.76,
+        "start": {
+          "loadavg": "1.51 2.80 5.55 3/880 468657",
+          "ioAvg10": {
+            "some": 54.06,
+            "full": 53.73
+          }
+        },
+        "end": {
+          "loadavg": "1.55 2.79 5.54 2/878 468768",
+          "ioAvg10": {
+            "some": 44.47,
+            "full": 44.13
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 42,
+        "expected": "first",
+        "answer": "first",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 43,
+        "expected": "website",
+        "answer": "website",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 44,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 45,
+        "expected": "consent",
+        "answer": "source",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 46,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 47,
+        "expected": "needs-answer",
+        "answer": "availability",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 48,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 49,
+        "expected": "source",
+        "answer": "source",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 50,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 51,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 42,
+        "expected": "first",
+        "answer": "first",
+        "state": "verified",
+        "verification": {
+          "fast": "first",
+          "opus": "first",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 43,
+        "expected": "website",
+        "answer": "website",
+        "state": "verified",
+        "verification": {
+          "fast": "website",
+          "opus": "website",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 44,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "consent",
+          "opus": {
+            "needs-answer": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 45,
+        "expected": "consent",
+        "answer": "consent",
+        "state": "corrected",
+        "verification": {
+          "fast": "source",
+          "opus": "consent",
+          "reason": "Opus chose the supplied consent value for this question.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 46,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 47,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "availability",
+          "opus": {
+            "needs-answer": "In what cities are you available to work? *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 48,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please select all the languages you speak fluently. *"
+          },
+          "opus": {
+            "needs-answer": "Please select all the languages you speak fluently. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 49,
+        "expected": "source",
+        "answer": "source",
+        "state": "verified",
+        "verification": {
+          "fast": "source",
+          "opus": "source",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 50,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Voluntary Self-Identification of Gender: *"
+          },
+          "opus": {
+            "needs-answer": "Voluntary Self-Identification of Gender: *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 51,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "consent",
+          "opus": {
+            "needs-answer": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:40.226Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-figma/local.json",
+    "baseline": {
+      "ms": 1136.2,
+      "start": {
+        "loadavg": "1.42 2.74 5.51 1/858 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      },
+      "end": {
+        "loadavg": "1.42 2.74 5.51 1/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 841.84,
+      "start": {
+        "loadavg": "1.42 2.74 5.51 1/858 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      },
+      "end": {
+        "loadavg": "1.42 2.74 5.51 1/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      }
+    },
+    "cold": {
+      "ms": 962.89,
+      "start": {
+        "loadavg": "1.55 2.79 5.54 1/879 468769",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      },
+      "end": {
+        "loadavg": "1.55 2.79 5.54 2/862 468774",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 834.95,
+      "start": {
+        "loadavg": "1.55 2.79 5.54 1/879 468769",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      },
+      "end": {
+        "loadavg": "1.55 2.79 5.54 1/861 468773",
+        "ioAvg10": {
+          "some": 44.47,
+          "full": 44.13
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.45,
+      "start": {
+        "loadavg": "1.42 2.74 5.51 1/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      },
+      "end": {
+        "loadavg": "1.42 2.74 5.51 1/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4905.76,
+        "start": {
+          "loadavg": "1.55 2.79 5.54 1/861 468773",
+          "ioAvg10": {
+            "some": 44.47,
+            "full": 44.13
+          }
+        },
+        "end": {
+          "loadavg": "1.42 2.74 5.51 1/857 468830",
+          "ioAvg10": {
+            "some": 25.87,
+            "full": 25.69
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 52,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 53,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 54,
+        "expected": "needs-answer",
+        "answer": "location",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 55,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 56,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 52,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:46.234Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 53,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Why do you want to join Figma? *"
+          },
+          "opus": {
+            "needs-answer": "Why do you want to join Figma? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:46.234Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 54,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "location",
+          "opus": {
+            "needs-answer": "From where do you intend to work? *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:46.234Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 55,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:46.234Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 56,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+          },
+          "opus": {
+            "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:46.234Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-mongodb/local.json",
+    "baseline": {
+      "ms": 1598.13,
+      "start": {
+        "loadavg": "1.42 2.74 5.51 1/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      },
+      "end": {
+        "loadavg": "1.39 2.71 5.48 1/865 468861",
+        "ioAvg10": {
+          "some": 24.8,
+          "full": 24.65
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1461.4,
+      "start": {
+        "loadavg": "1.42 2.74 5.51 2/857 468831",
+        "ioAvg10": {
+          "some": 25.87,
+          "full": 25.69
+        }
+      },
+      "end": {
+        "loadavg": "1.39 2.71 5.48 1/865 468861",
+        "ioAvg10": {
+          "some": 24.8,
+          "full": 24.65
+        }
+      }
+    },
+    "cold": {
+      "ms": 1469.45,
+      "start": {
+        "loadavg": "1.39 2.71 5.48 1/865 468861",
+        "ioAvg10": {
+          "some": 24.8,
+          "full": 24.65
+        }
+      },
+      "end": {
+        "loadavg": "1.39 2.71 5.48 2/858 468862",
+        "ioAvg10": {
+          "some": 21.4,
+          "full": 21.27
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1330.12,
+      "start": {
+        "loadavg": "1.39 2.71 5.48 1/865 468861",
+        "ioAvg10": {
+          "some": 24.8,
+          "full": 24.65
+        }
+      },
+      "end": {
+        "loadavg": "1.39 2.71 5.48 1/857 468861",
+        "ioAvg10": {
+          "some": 21.4,
+          "full": 21.27
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.64,
+      "start": {
+        "loadavg": "1.84 2.78 5.49 1/873 469103",
+        "ioAvg10": {
+          "some": 14.85,
+          "full": 14.63
+        }
+      },
+      "end": {
+        "loadavg": "1.84 2.78 5.49 1/873 469103",
+        "ioAvg10": {
+          "some": 14.85,
+          "full": 14.63
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 6880.51,
+        "start": {
+          "loadavg": "1.39 2.71 5.48 1/857 468861",
+          "ioAvg10": {
+            "some": 21.4,
+            "full": 21.27
+          }
+        },
+        "end": {
+          "loadavg": "1.84 2.78 5.49 1/873 469103",
+          "ioAvg10": {
+            "some": 14.85,
+            "full": 14.63
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 57,
+        "expected": "first",
+        "answer": "first",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 58,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 59,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 60,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 61,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 62,
+        "expected": "sponsor",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 63,
+        "expected": "needs-answer",
+        "answer": "availability",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 64,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 65,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 66,
+        "expected": "source",
+        "answer": "source",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 67,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 68,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 69,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 70,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 57,
+        "expected": "first",
+        "answer": "first",
+        "state": "verified",
+        "verification": {
+          "fast": "first",
+          "opus": "first",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 58,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What are your pronouns? *"
+          },
+          "opus": {
+            "needs-answer": "What are your pronouns? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 59,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What college/university do you attend? *"
+          },
+          "opus": {
+            "needs-answer": "What college/university do you attend? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 60,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your expected graduation date? *"
+          },
+          "opus": {
+            "needs-answer": "What is your expected graduation date? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 61,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 62,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "corrected",
+        "verification": {
+          "fast": "authorized",
+          "opus": "sponsor",
+          "reason": "Opus chose the supplied sponsor value for this question.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 63,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "availability",
+          "opus": {
+            "needs-answer": "Are you available to work full-time for 6 months starting January 2027? *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 64,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you ever worked at MongoDB before? *"
+          },
+          "opus": {
+            "needs-answer": "Have you ever worked at MongoDB before? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 65,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 66,
+        "expected": "source",
+        "answer": "source",
+        "state": "verified",
+        "verification": {
+          "fast": "source",
+          "opus": "source",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 67,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 68,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 69,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 70,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "consent",
+          "opus": {
+            "needs-answer": "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:35:57.451Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-okta/local.json",
+    "baseline": {
+      "ms": 1357.99,
+      "start": {
+        "loadavg": "1.70 2.72 5.44 1/854 469171",
+        "ioAvg10": {
+          "some": 8,
+          "full": 7.9
+        }
+      },
+      "end": {
+        "loadavg": "1.70 2.72 5.44 1/857 469180",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1217.65,
+      "start": {
+        "loadavg": "1.70 2.72 5.44 1/854 469171",
+        "ioAvg10": {
+          "some": 8,
+          "full": 7.9
+        }
+      },
+      "end": {
+        "loadavg": "1.70 2.72 5.44 1/855 469172",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      }
+    },
+    "cold": {
+      "ms": 1579.97,
+      "start": {
+        "loadavg": "1.84 2.78 5.49 1/873 469103",
+        "ioAvg10": {
+          "some": 14.85,
+          "full": 14.63
+        }
+      },
+      "end": {
+        "loadavg": "1.85 2.77 5.47 2/867 469104",
+        "ioAvg10": {
+          "some": 13.24,
+          "full": 13.07
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1436.28,
+      "start": {
+        "loadavg": "1.84 2.78 5.49 1/873 469103",
+        "ioAvg10": {
+          "some": 14.85,
+          "full": 14.63
+        }
+      },
+      "end": {
+        "loadavg": "1.85 2.77 5.47 1/866 469103",
+        "ioAvg10": {
+          "some": 13.24,
+          "full": 13.07
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.6,
+      "start": {
+        "loadavg": "1.70 2.72 5.44 1/857 469180",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      },
+      "end": {
+        "loadavg": "1.70 2.72 5.44 1/857 469180",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 6377.6,
+        "start": {
+          "loadavg": "1.85 2.77 5.47 1/866 469103",
+          "ioAvg10": {
+            "some": 13.24,
+            "full": 13.07
+          }
+        },
+        "end": {
+          "loadavg": "1.70 2.72 5.44 1/854 469171",
+          "ioAvg10": {
+            "some": 8,
+            "full": 7.9
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 71,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 72,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 73,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 74,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 75,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 76,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 77,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 78,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 134,
+        "expected": "country",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 135,
+        "expected": "city",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 71,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 72,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 73,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+          },
+          "opus": {
+            "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 74,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 75,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+          },
+          "opus": {
+            "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 76,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 77,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+          },
+          "opus": {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 78,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "I acknowledge"
+          },
+          "opus": {
+            "needs-answer": "I acknowledge"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 134,
+        "expected": "country",
+        "answer": "country",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "country",
+          "reason": "Opus chose the supplied country value for this question.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 135,
+        "expected": "city",
+        "answer": "city",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "city",
+          "reason": "Opus chose the supplied city value for this question.",
+          "at": "2026-11-27T17:36:05.541Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-reddit/local.json",
+    "baseline": {
+      "ms": 1396.05,
+      "start": {
+        "loadavg": "1.70 2.72 5.44 1/857 469180",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      },
+      "end": {
+        "loadavg": "1.65 2.69 5.42 3/856 469184",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1257.21,
+      "start": {
+        "loadavg": "1.70 2.72 5.44 1/857 469180",
+        "ioAvg10": {
+          "some": 7.45,
+          "full": 7.37
+        }
+      },
+      "end": {
+        "loadavg": "1.65 2.69 5.42 1/856 469184",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      }
+    },
+    "cold": {
+      "ms": 1225.13,
+      "start": {
+        "loadavg": "1.65 2.69 5.42 1/856 469184",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      },
+      "end": {
+        "loadavg": "1.65 2.69 5.42 2/856 469187",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1099.8,
+      "start": {
+        "loadavg": "1.65 2.69 5.42 1/856 469184",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      },
+      "end": {
+        "loadavg": "1.65 2.69 5.42 1/855 469186",
+        "ioAvg10": {
+          "some": 6.65,
+          "full": 6.58
+        }
+      }
+    },
+    "replay": {
+      "ms": 2.22,
+      "start": {
+        "loadavg": "1.51 2.65 5.39 2/896 469284",
+        "ioAvg10": {
+          "some": 5.1,
+          "full": 5.07
+        }
+      },
+      "end": {
+        "loadavg": "1.51 2.65 5.39 2/896 469284",
+        "ioAvg10": {
+          "some": 5.1,
+          "full": 5.07
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5244.26,
+        "start": {
+          "loadavg": "1.65 2.69 5.42 1/855 469186",
+          "ioAvg10": {
+            "some": 6.65,
+            "full": 6.58
+          }
+        },
+        "end": {
+          "loadavg": "1.51 2.65 5.39 2/896 469284",
+          "ioAvg10": {
+            "some": 5.1,
+            "full": 5.07
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 79,
+        "expected": "company",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 80,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 81,
+        "expected": "sponsor",
+        "answer": "relocate",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 82,
+        "expected": "consent",
+        "answer": "consent",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 83,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 84,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 85,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 86,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 87,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 88,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 89,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 79,
+        "expected": "company",
+        "answer": "company",
+        "state": "corrected",
+        "verification": {
+          "fast": "authorized",
+          "opus": "company",
+          "reason": "Opus chose the supplied company value for this question.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 80,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 81,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "corrected",
+        "verification": {
+          "fast": "relocate",
+          "opus": "sponsor",
+          "reason": "Opus chose the supplied sponsor value for this question.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 82,
+        "expected": "consent",
+        "answer": "consent",
+        "state": "verified",
+        "verification": {
+          "fast": "consent",
+          "opus": "consent",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 83,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What gender identity do you most closely identify with? *"
+          },
+          "opus": {
+            "needs-answer": "What gender identity do you most closely identify with? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 84,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you a person of transgender experience? *"
+          },
+          "opus": {
+            "needs-answer": "Are you a person of transgender experience? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 85,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What sexual orientation do you most closely identify with? *"
+          },
+          "opus": {
+            "needs-answer": "What sexual orientation do you most closely identify with? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 86,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Do you live with a disability (as outlined by the ADA)? *"
+          },
+          "opus": {
+            "needs-answer": "Do you live with a disability (as outlined by the ADA)? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 87,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you a veteran/have you served in the military? *"
+          },
+          "opus": {
+            "needs-answer": "Are you a veteran/have you served in the military? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 88,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please select up to 2 ethnicities that you most closely identify with. *"
+          },
+          "opus": {
+            "needs-answer": "Please select up to 2 ethnicities that you most closely identify with. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 89,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "consent",
+          "opus": {
+            "needs-answer": "By checking this box, I consent to Reddit collecting, storing, and processing my responses to the demographic data surveys above. *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:36:14.880Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-robinhood/local.json",
+    "baseline": {
+      "ms": 1727.21,
+      "start": {
+        "loadavg": "1.47 2.62 5.36 1/866 469400",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 15/953 469504",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1571.38,
+      "start": {
+        "loadavg": "1.47 2.62 5.36 1/866 469400",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 2/889 469427",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      }
+    },
+    "cold": {
+      "ms": 1900.5,
+      "start": {
+        "loadavg": "1.51 2.65 5.39 2/896 469284",
+        "ioAvg10": {
+          "some": 5.1,
+          "full": 5.07
+        }
+      },
+      "end": {
+        "loadavg": "1.51 2.65 5.39 3/866 469292",
+        "ioAvg10": {
+          "some": 4.54,
+          "full": 4.51
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1740.27,
+      "start": {
+        "loadavg": "1.51 2.65 5.39 2/896 469284",
+        "ioAvg10": {
+          "some": 5.1,
+          "full": 5.07
+        }
+      },
+      "end": {
+        "loadavg": "1.51 2.65 5.39 1/865 469291",
+        "ioAvg10": {
+          "some": 4.54,
+          "full": 4.51
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.71,
+      "start": {
+        "loadavg": "1.43 2.59 5.34 15/953 469504",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 17/953 469504",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 5237.73,
+        "start": {
+          "loadavg": "1.51 2.65 5.39 1/865 469291",
+          "ioAvg10": {
+            "some": 4.54,
+            "full": 4.51
+          }
+        },
+        "end": {
+          "loadavg": "1.47 2.62 5.36 1/866 469400",
+          "ioAvg10": {
+            "some": 4.08,
+            "full": 4.06
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 90,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 91,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 92,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 93,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 94,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 95,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 96,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 97,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 98,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 99,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 100,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 101,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 90,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 91,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "opus": {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 92,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 93,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 94,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+          },
+          "opus": {
+            "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 95,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+          },
+          "opus": {
+            "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 96,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 97,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          "opus": {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 98,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your military status? *"
+          },
+          "opus": {
+            "needs-answer": "What is your military status? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 99,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your disability status? *"
+          },
+          "opus": {
+            "needs-answer": "What is your disability status? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 100,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 101,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "consent",
+          "opus": {
+            "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:36:22.130Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/greenhouse-stripe/local.json",
+    "baseline": {
+      "ms": 2221.94,
+      "start": {
+        "loadavg": "1.43 2.59 5.34 15/953 469504",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 2/1282 470101",
+        "ioAvg10": {
+          "some": 4.23,
+          "full": 4.04
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1615.33,
+      "start": {
+        "loadavg": "1.43 2.59 5.34 15/953 469504",
+        "ioAvg10": {
+          "some": 4.07,
+          "full": 4.05
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 4/1309 470078",
+        "ioAvg10": {
+          "some": 4.23,
+          "full": 4.04
+        }
+      }
+    },
+    "cold": {
+      "ms": 2471.84,
+      "start": {
+        "loadavg": "1.43 2.59 5.34 2/1282 470101",
+        "ioAvg10": {
+          "some": 4.23,
+          "full": 4.04
+        }
+      },
+      "end": {
+        "loadavg": "2.20 2.73 5.37 5/1300 470496",
+        "ioAvg10": {
+          "some": 16.03,
+          "full": 13.92
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1087.5,
+      "start": {
+        "loadavg": "1.43 2.59 5.34 2/1282 470101",
+        "ioAvg10": {
+          "some": 4.23,
+          "full": 4.04
+        }
+      },
+      "end": {
+        "loadavg": "1.43 2.59 5.34 1/1151 470151",
+        "ioAvg10": {
+          "some": 7.63,
+          "full": 6.39
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.78,
+      "start": {
+        "loadavg": "2.50 2.79 5.37 6/1164 471651",
+        "ioAvg10": {
+          "some": 26.87,
+          "full": 23.41
+        }
+      },
+      "end": {
+        "loadavg": "2.50 2.79 5.37 4/1162 471651",
+        "ioAvg10": {
+          "some": 26.87,
+          "full": 23.41
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 6728.91,
+        "start": {
+          "loadavg": "2.20 2.73 5.37 7/1299 470495",
+          "ioAvg10": {
+            "some": 16.03,
+            "full": 13.92
+          }
+        },
+        "end": {
+          "loadavg": "2.50 2.79 5.37 3/1125 471594",
+          "ioAvg10": {
+            "some": 26.87,
+            "full": 23.41
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 102,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 103,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 104,
+        "expected": "company",
+        "answer": "company",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 105,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 106,
+        "expected": "country",
+        "answer": "country",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 107,
+        "expected": "needs-answer",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 108,
+        "expected": "needs-answer",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 109,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 110,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 111,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 102,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "School *"
+          },
+          "opus": {
+            "needs-answer": "School *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 103,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Degree *"
+          },
+          "opus": {
+            "needs-answer": "Degree *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 104,
+        "expected": "company",
+        "answer": "company",
+        "state": "verified",
+        "verification": {
+          "fast": "company",
+          "opus": "company",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 105,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your current or previous job title? *"
+          },
+          "opus": {
+            "needs-answer": "What is your current or previous job title? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 106,
+        "expected": "country",
+        "answer": "country",
+        "state": "verified",
+        "verification": {
+          "fast": "country",
+          "opus": "country",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 107,
+        "expected": "needs-answer",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 108,
+        "expected": "needs-answer",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 109,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+          },
+          "opus": {
+            "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 110,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+          },
+          "opus": {
+            "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 111,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+          },
+          "opus": {
+            "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:35.424Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-catena-clearing/local.json",
+    "baseline": {
+      "ms": 846.34,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/875 471804",
+        "ioAvg10": {
+          "some": 20.25,
+          "full": 18.23
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 724.77,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/875 471804",
+        "ioAvg10": {
+          "some": 20.25,
+          "full": 18.23
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 20.25,
+          "full": 18.23
+        }
+      }
+    },
+    "cold": {
+      "ms": 925.46,
+      "start": {
+        "loadavg": "2.50 2.79 5.37 4/1160 471651",
+        "ioAvg10": {
+          "some": 26.87,
+          "full": 23.41
+        }
+      },
+      "end": {
+        "loadavg": "2.50 2.79 5.37 3/1095 471743",
+        "ioAvg10": {
+          "some": 26.89,
+          "full": 23.88
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 801.58,
+      "start": {
+        "loadavg": "2.50 2.79 5.37 5/1160 471651",
+        "ioAvg10": {
+          "some": 26.87,
+          "full": 23.41
+        }
+      },
+      "end": {
+        "loadavg": "2.50 2.79 5.37 1/1094 471742",
+        "ioAvg10": {
+          "some": 26.89,
+          "full": 23.88
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.17,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4712.73,
+        "start": {
+          "loadavg": "2.50 2.79 5.37 3/1094 471742",
+          "ioAvg10": {
+            "some": 26.89,
+            "full": 23.88
+          }
+        },
+        "end": {
+          "loadavg": "2.30 2.74 5.34 1/875 471804",
+          "ioAvg10": {
+            "some": 20.25,
+            "full": 18.23
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 112,
+        "expected": "location",
+        "answer": "location",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 113,
+        "expected": "company",
+        "answer": "company",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 114,
+        "expected": "linkedin",
+        "answer": "linkedin",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 115,
+        "expected": "github",
+        "answer": "github",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 116,
+        "expected": "website",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 112,
+        "expected": "location",
+        "answer": "location",
+        "state": "verified",
+        "verification": {
+          "fast": "location",
+          "opus": "location",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:41.252Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 113,
+        "expected": "company",
+        "answer": "company",
+        "state": "verified",
+        "verification": {
+          "fast": "company",
+          "opus": "company",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:41.252Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 114,
+        "expected": "linkedin",
+        "answer": "linkedin",
+        "state": "verified",
+        "verification": {
+          "fast": "linkedin",
+          "opus": "linkedin",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:41.252Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 115,
+        "expected": "github",
+        "answer": "github",
+        "state": "verified",
+        "verification": {
+          "fast": "github",
+          "opus": "github",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:41.252Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 116,
+        "expected": "website",
+        "answer": "website",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "website",
+          "reason": "Opus chose the supplied website value for this question.",
+          "at": "2026-11-27T17:36:41.252Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-infinit/local.json",
+    "baseline": {
+      "ms": 230.54,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 107.58,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "cold": {
+      "ms": 202.41,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      },
+      "end": {
+        "loadavg": "2.28 2.73 5.33 4/878 471819",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 91.72,
+      "start": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      },
+      "end": {
+        "loadavg": "2.30 2.74 5.34 1/873 471804",
+        "ioAvg10": {
+          "some": 19.12,
+          "full": 17.28
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.5,
+      "start": {
+        "loadavg": "2.10 2.68 5.30 1/872 471885",
+        "ioAvg10": {
+          "some": 14.01,
+          "full": 12.77
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.68 5.30 1/872 471885",
+        "ioAvg10": {
+          "some": 14.01,
+          "full": 12.77
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4947.51,
+        "start": {
+          "loadavg": "2.28 2.73 5.33 2/878 471818",
+          "ioAvg10": {
+            "some": 19.12,
+            "full": 17.28
+          }
+        },
+        "end": {
+          "loadavg": "2.10 2.68 5.30 1/872 471884",
+          "ioAvg10": {
+            "some": 14.01,
+            "full": 12.77
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 117,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 117,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:47.653Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-palantir/local.json",
+    "baseline": {
+      "ms": 990.33,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/872 471956",
+        "ioAvg10": {
+          "some": 9.58,
+          "full": 8.9
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 725.54,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/872 471956",
+        "ioAvg10": {
+          "some": 9.58,
+          "full": 8.9
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 1/873 471958",
+        "ioAvg10": {
+          "some": 9.58,
+          "full": 8.9
+        }
+      }
+    },
+    "cold": {
+      "ms": 878.63,
+      "start": {
+        "loadavg": "2.10 2.68 5.30 1/872 471885",
+        "ioAvg10": {
+          "some": 14.01,
+          "full": 12.77
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.68 5.30 2/869 471886",
+        "ioAvg10": {
+          "some": 12.74,
+          "full": 11.73
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 712,
+      "start": {
+        "loadavg": "2.10 2.68 5.30 1/872 471885",
+        "ioAvg10": {
+          "some": 14.01,
+          "full": 12.77
+        }
+      },
+      "end": {
+        "loadavg": "2.10 2.68 5.30 1/868 471885",
+        "ioAvg10": {
+          "some": 12.74,
+          "full": 11.73
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.2,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4513.02,
+        "start": {
+          "loadavg": "2.10 2.68 5.30 1/868 471885",
+          "ioAvg10": {
+            "some": 12.74,
+            "full": 11.73
+          }
+        },
+        "end": {
+          "loadavg": "1.93 2.64 5.27 1/872 471956",
+          "ioAvg10": {
+            "some": 9.58,
+            "full": 8.9
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 118,
+        "expected": "source",
+        "answer": "company",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 119,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 120,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 121,
+        "expected": "needs-answer",
+        "answer": "years",
+        "state": "fast",
+        "correct": false
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 118,
+        "expected": "source",
+        "answer": "source",
+        "state": "corrected",
+        "verification": {
+          "fast": "company",
+          "opus": "source",
+          "reason": "Opus chose the supplied source value for this question.",
+          "at": "2026-11-27T17:36:53.205Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 119,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What has been your favorite project or proudest accomplishment? Why?"
+          },
+          "opus": {
+            "needs-answer": "What has been your favorite project or proudest accomplishment? Why?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:53.205Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 120,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Why do you want to work at Palantir?"
+          },
+          "opus": {
+            "needs-answer": "Why do you want to work at Palantir?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:53.205Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 121,
+        "expected": "needs-answer",
+        "answer": "years",
+        "state": "verified",
+        "verification": {
+          "fast": "years",
+          "opus": "years",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:53.205Z"
+        },
+        "correct": false
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-ro/local.json",
+    "baseline": {
+      "ms": 541.95,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 2/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 369.66,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "cold": {
+      "ms": 469.63,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 2/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 2/874 471961",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 337.45,
+      "start": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      },
+      "end": {
+        "loadavg": "1.93 2.64 5.27 1/873 471960",
+        "ioAvg10": {
+          "some": 10.92,
+          "full": 10.37
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.9,
+      "start": {
+        "loadavg": "1.77 2.59 5.24 3/888 472037",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      },
+      "end": {
+        "loadavg": "1.77 2.59 5.24 6/893 472042",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3036.56,
+        "start": {
+          "loadavg": "1.93 2.64 5.27 3/873 471960",
+          "ioAvg10": {
+            "some": 10.92,
+            "full": 10.37
+          }
+        },
+        "end": {
+          "loadavg": "1.77 2.59 5.24 1/871 472019",
+          "ioAvg10": {
+            "some": 9.54,
+            "full": 9.17
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 122,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 123,
+        "expected": "source",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 124,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 122,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:58.358Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 123,
+        "expected": "source",
+        "answer": "source",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "source",
+          "reason": "Opus chose the supplied source value for this question.",
+          "at": "2026-11-27T17:36:58.358Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 124,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What is your expected compensation range?"
+          },
+          "opus": {
+            "needs-answer": "What is your expected compensation range?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:36:58.358Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-sep/local.json",
+    "baseline": {
+      "ms": 657.09,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/859 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 525.09,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/859 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      }
+    },
+    "cold": {
+      "ms": 763.9,
+      "start": {
+        "loadavg": "1.77 2.59 5.24 2/893 472042",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      },
+      "end": {
+        "loadavg": "1.77 2.59 5.24 3/893 472051",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 632.43,
+      "start": {
+        "loadavg": "1.77 2.59 5.24 2/893 472042",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      },
+      "end": {
+        "loadavg": "1.77 2.59 5.24 2/891 472049",
+        "ioAvg10": {
+          "some": 9.54,
+          "full": 9.17
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.46,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3906.06,
+        "start": {
+          "loadavg": "1.77 2.59 5.24 3/891 472049",
+          "ioAvg10": {
+            "some": 9.54,
+            "full": 9.17
+          }
+        },
+        "end": {
+          "loadavg": "1.63 2.55 5.21 1/859 472109",
+          "ioAvg10": {
+            "some": 7.44,
+            "full": 7.19
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 125,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 126,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 127,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 125,
+        "expected": "authorized",
+        "answer": "authorized",
+        "state": "verified",
+        "verification": {
+          "fast": "authorized",
+          "opus": "authorized",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:03.206Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 126,
+        "expected": "sponsor",
+        "answer": "sponsor",
+        "state": "verified",
+        "verification": {
+          "fast": "sponsor",
+          "opus": "sponsor",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:03.206Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 127,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "We're curious, can you (briefly) share info about a recent data pipeline that you built out?"
+          },
+          "opus": {
+            "needs-answer": "We're curious, can you (briefly) share info about a recent data pipeline that you built out?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:03.206Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/runs/lever-wealthfront/local.json",
+    "baseline": {
+      "ms": 1236.31,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/861 472127",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 797.74,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/858 472109",
+        "ioAvg10": {
+          "some": 7.44,
+          "full": 7.19
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/861 472127",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      }
+    },
+    "cold": {
+      "ms": 817.64,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 1/861 472127",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 2/859 472134",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 693.18,
+      "start": {
+        "loadavg": "1.63 2.55 5.21 2/861 472127",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      },
+      "end": {
+        "loadavg": "1.63 2.55 5.21 1/858 472133",
+        "ioAvg10": {
+          "some": 8.08,
+          "full": 7.88
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.46,
+      "start": {
+        "loadavg": "1.50 2.51 5.18 1/872 472202",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      },
+      "end": {
+        "loadavg": "1.50 2.51 5.18 1/872 472202",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 4430.38,
+        "start": {
+          "loadavg": "1.63 2.55 5.21 1/858 472133",
+          "ioAvg10": {
+            "some": 8.08,
+            "full": 7.88
+          }
+        },
+        "end": {
+          "loadavg": "1.50 2.51 5.18 1/872 472202",
+          "ioAvg10": {
+            "some": 7.96,
+            "full": 7.85
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 128,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 129,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 130,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 131,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 132,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 133,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 128,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 129,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you currently a Wealthfront client?"
+          },
+          "opus": {
+            "needs-answer": "Are you currently a Wealthfront client?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 130,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Why are you interested in Wealthfront?"
+          },
+          "opus": {
+            "needs-answer": "Why are you interested in Wealthfront?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 131,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Highest Education Completed?"
+          },
+          "opus": {
+            "needs-answer": "Highest Education Completed?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 132,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What university did you attend?"
+          },
+          "opus": {
+            "needs-answer": "What university did you attend?"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 133,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Explain in a paragraph the most successful growth experience you've ran."
+          },
+          "opus": {
+            "needs-answer": "Explain in a paragraph the most successful growth experience you've ran."
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:10.466Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/verification/runs/greenhouse-figma/cache.json",
+    "baseline": {
+      "ms": 557.05,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 1/861 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 1/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 445.8,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 1/861 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 1/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "cold": {
+      "ms": 556.3,
+      "start": {
+        "loadavg": "1.50 2.51 5.18 1/872 472202",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      },
+      "end": {
+        "loadavg": "1.50 2.51 5.18 2/873 472203",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 425.56,
+      "start": {
+        "loadavg": "1.50 2.51 5.18 1/872 472202",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      },
+      "end": {
+        "loadavg": "1.50 2.51 5.18 1/872 472202",
+        "ioAvg10": {
+          "some": 7.96,
+          "full": 7.85
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.2,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 1/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 3/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3147.05,
+        "start": {
+          "loadavg": "1.50 2.51 5.18 3/872 472202",
+          "ioAvg10": {
+            "some": 7.96,
+            "full": 7.85
+          }
+        },
+        "end": {
+          "loadavg": "1.38 2.47 5.16 1/867 472264",
+          "ioAvg10": {
+            "some": 8.69,
+            "full": 8.6
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 136,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 136,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *"
+          },
+          "opus": {
+            "needs-answer": "What experience do you have working with Zendesk, and how have you used it in your previous roles? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:14.296Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/verification/runs/greenhouse-stripe/cache.json",
+    "baseline": {
+      "ms": 275.09,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 2/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 1/861 472265",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 149.21,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 2/860 472264",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 1/861 472265",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "cold": {
+      "ms": 237.5,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 1/861 472265",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 3/862 472266",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 124.64,
+      "start": {
+        "loadavg": "1.38 2.47 5.16 1/861 472265",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      },
+      "end": {
+        "loadavg": "1.38 2.47 5.16 1/861 472265",
+        "ioAvg10": {
+          "some": 7.66,
+          "full": 7.58
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.58,
+      "start": {
+        "loadavg": "1.27 2.43 5.13 1/868 472336",
+        "ioAvg10": {
+          "some": 7.95,
+          "full": 7.9
+        }
+      },
+      "end": {
+        "loadavg": "1.27 2.43 5.13 1/868 472336",
+        "ioAvg10": {
+          "some": 7.95,
+          "full": 7.9
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 3476.91,
+        "start": {
+          "loadavg": "1.38 2.47 5.16 1/861 472265",
+          "ioAvg10": {
+            "some": 7.66,
+            "full": 7.58
+          }
+        },
+        "end": {
+          "loadavg": "1.27 2.43 5.13 1/868 472336",
+          "ioAvg10": {
+            "some": 7.95,
+            "full": 7.9
+          }
+        }
+      },
+      "corrected": false
+    },
+    "coldResults": [
+      {
+        "id": 137,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 137,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please select the country or countries you anticipate working in for the role in which you are applying. *"
+          },
+          "opus": {
+            "needs-answer": "Please select the country or countries you anticipate working in for the role in which you are applying. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:18.968Z"
+        },
+        "correct": true
+      }
+    ]
+  },
+  {
+    "source": "evidence/f2/verification/waymo-keyboard/runs/greenhouse-waymo/opus.json",
+    "baseline": {
+      "ms": 1865.34,
+      "start": {
+        "loadavg": "1.23 2.38 5.08 1/864 472416",
+        "ioAvg10": {
+          "some": 4.78,
+          "full": 4.65
+        }
+      },
+      "end": {
+        "loadavg": "1.23 2.38 5.08 11/940 472535",
+        "ioAvg10": {
+          "some": 5.18,
+          "full": 5.08
+        }
+      }
+    },
+    "baselineModel": {
+      "ms": 1711.36,
+      "start": {
+        "loadavg": "1.23 2.38 5.08 1/864 472416",
+        "ioAvg10": {
+          "some": 4.78,
+          "full": 4.65
+        }
+      },
+      "end": {
+        "loadavg": "1.23 2.38 5.08 19/940 472534",
+        "ioAvg10": {
+          "some": 5.18,
+          "full": 5.08
+        }
+      }
+    },
+    "cold": {
+      "ms": 1900.25,
+      "start": {
+        "loadavg": "1.27 2.43 5.13 1/868 472336",
+        "ioAvg10": {
+          "some": 7.95,
+          "full": 7.9
+        }
+      },
+      "end": {
+        "loadavg": "1.27 2.43 5.13 2/862 472337",
+        "ioAvg10": {
+          "some": 7.6,
+          "full": 7.37
+        }
+      }
+    },
+    "coldModel": {
+      "ms": 1777.04,
+      "start": {
+        "loadavg": "1.27 2.43 5.13 1/868 472336",
+        "ioAvg10": {
+          "some": 7.95,
+          "full": 7.9
+        }
+      },
+      "end": {
+        "loadavg": "1.27 2.43 5.13 1/861 472336",
+        "ioAvg10": {
+          "some": 7.6,
+          "full": 7.37
+        }
+      }
+    },
+    "replay": {
+      "ms": 1.76,
+      "start": {
+        "loadavg": "1.23 2.38 5.08 11/940 472535",
+        "ioAvg10": {
+          "some": 5.18,
+          "full": 5.08
+        }
+      },
+      "end": {
+        "loadavg": "1.23 2.38 5.08 12/940 472535",
+        "ioAvg10": {
+          "some": 5.18,
+          "full": 5.08
+        }
+      }
+    },
+    "check": {
+      "model": "claude-opus-5-5",
+      "timing": {
+        "ms": 6570.03,
+        "start": {
+          "loadavg": "1.27 2.43 5.13 1/861 472336",
+          "ioAvg10": {
+            "some": 7.6,
+            "full": 7.37
+          }
+        },
+        "end": {
+          "loadavg": "1.17 2.39 5.10 1/864 472416",
+          "ioAvg10": {
+            "some": 4.78,
+            "full": 4.65
+          }
+        }
+      },
+      "corrected": true
+    },
+    "coldResults": [
+      {
+        "id": 138,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 139,
+        "expected": "source",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 140,
+        "expected": "needs-answer",
+        "answer": "authorized",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 141,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 142,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 143,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 144,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 145,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 146,
+        "expected": "needs-answer",
+        "answer": "full",
+        "state": "fast",
+        "correct": false
+      },
+      {
+        "id": 147,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 148,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 149,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      },
+      {
+        "id": 150,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "fast",
+        "correct": true
+      }
+    ],
+    "replayResults": [
+      {
+        "id": 138,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Discipline *"
+          },
+          "opus": {
+            "needs-answer": "Discipline *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 139,
+        "expected": "source",
+        "answer": "source",
+        "state": "corrected",
+        "verification": {
+          "fast": "skip",
+          "opus": "source",
+          "reason": "Opus chose the supplied source value for this question.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 140,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "corrected",
+        "verification": {
+          "fast": "authorized",
+          "opus": {
+            "needs-answer": "Do you require work authorization? *"
+          },
+          "reason": "Opus found no supplied answer for this question.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 141,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+          },
+          "opus": {
+            "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 142,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Would you require an export license under the circumstances described below? *"
+          },
+          "opus": {
+            "needs-answer": "Would you require an export license under the circumstances described below? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 143,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+          },
+          "opus": {
+            "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 144,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": "skip",
+          "opus": "skip",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 145,
+        "expected": "needs-answer",
+        "answer": "consent",
+        "state": "corrected",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please review and acknowledge our Candidate Privacy Policy linked below: *"
+          },
+          "opus": "consent",
+          "reason": "Opus chose the supplied consent value for this question.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 146,
+        "expected": "needs-answer",
+        "answer": "full",
+        "state": "verified",
+        "verification": {
+          "fast": "full",
+          "opus": "full",
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": false
+      },
+      {
+        "id": 147,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+          },
+          "opus": {
+            "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 148,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please indicate your gender *"
+          },
+          "opus": {
+            "needs-answer": "Please indicate your gender *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 149,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          "opus": {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      },
+      {
+        "id": 150,
+        "expected": "needs-answer",
+        "answer": "needs-answer",
+        "state": "verified",
+        "verification": {
+          "fast": {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          },
+          "opus": {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          },
+          "reason": "Opus chose the same binding.",
+          "at": "2026-11-27T17:37:27.564Z"
+        },
+        "correct": true
+      }
+    ]
+  }
+]
