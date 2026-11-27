@@ -6,10 +6,13 @@ function validateDispatch(command, value, guard, challengeSelector, describe) {
   const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
   const commitText = new RegExp(guard[0], 'i');
   const commitAttribute = new RegExp(guard[1], 'i');
+  const nonClick = ['fill', 'search', 'date', 'validateUpload'].includes(command) ||
+    command === 'choose' && el.tagName === 'SELECT';
   const forbidden = node => {
     if (node.matches('input[type=submit],input[type=image]') ||
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
-    if (node !== el && !control.test(node.tagName) && !node.matches('[role=button],[onclick],[tabindex]')) return false;
+    if (node !== el && !control.test(node.tagName) &&
+      !node.matches(nonClick ? '[role=button],[onclick]' : '[role=button],[onclick],[tabindex]')) return false;
     if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
     if (!clickable) return false;

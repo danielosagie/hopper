@@ -65,10 +65,10 @@ async function openPicker(node, opener) {
   await node.session.send('Input.dispatchKeyEvent', { type: 'keyUp', ...input });
 }
 
-function score(option, key, value, family) {
+function score(option, key, value, { family, company }) {
   const labels = [option.label, option.own, option.node.attrs.value].filter(Boolean);
   if (labels.some(label => word(label) === word(value))) return 3;
-  if (labels.some(label => matches(key, value, label, family))) return 2;
+  if (labels.some(label => matches(key, value, label, family, company))) return 2;
   return labels.some(label => {
     const text = word(label);
     if (key === 'category') return text.replace(/ shipping available$/, '') === word(value);
@@ -79,8 +79,8 @@ function score(option, key, value, family) {
   }) ? 1 : 0;
 }
 
-function best(options, key, value, family) {
-  const scored = options.map(option => [option, score(option, key, value, family)]).filter(([, points]) => points)
+function best(options, key, value, entry) {
+  const scored = options.map(option => [option, score(option, key, value, entry)]).filter(([, points]) => points)
     .sort((a, b) => b[1] - a[1]);
   return scored[0] && scored[0][1] !== scored[1]?.[1] ? scored[0][0] : undefined;
 }
@@ -113,6 +113,7 @@ export class Actor {
     let proofTarget = target;
     let recipe;
     let filled;
+    let sourceDetail;
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
@@ -128,14 +129,22 @@ export class Actor {
       await call(target, 'date', value);
       recipe = this.remember(widget, 'setDate', 'calendar value');
     } else if (kind === 'choice') {
-      const option = best(field.choices, key, value, family);
+      let option = best(field.choices, key, value, this.entry);
+      if (!option && key === 'source' && field.sourceDetail && typeof value === 'string' && !/^other$/i.test(value)) {
+        option = best(field.choices, key, 'Other', this.entry);
+        if (option) {
+          sourceDetail = await call(field.sourceDetail, 'fill', value);
+          if (!matches(key, value, sourceDetail, family, this.entry.company)) throw Error('Source details did not retain the answer');
+        }
+      }
       if (!option) throw Error('Radio option is missing or ambiguous');
       if (option.node.attrs.type === 'checkbox') await call(option.node, 'check', true);
       else await call(option.node, 'choose');
       proofTarget = option.node;
     } else if (kind === 'dropdown') {
       if (target.tag === 'select' && dropdownFamily(this.entry, field, controls) === 'native select') {
-        const labels = [...variants(key, value), ...field.options.filter(label => matches(key, value, label, family))];
+        const labels = [...variants(key, value, this.entry.company),
+          ...field.options.filter(label => matches(key, value, label, family, this.entry.company))];
         await call(target, 'choose', value, labels);
         const name = ['ashby', 'greenhouse', 'lever'].includes(family) ? { ashby: 'Ashby', greenhouse: 'Greenhouse', lever: 'Lever' }[family] : 'native select';
         recipe = this.remember(name, 'native value setter', 'select.options', false, 'in-page');
@@ -148,9 +157,10 @@ export class Actor {
     const readBack = op === 'fill' ? filled : await read(proofTarget);
     const onPage = kind === 'choice' && proofTarget.attrs.type === 'checkbox' && readBack
       ? field.choices.find(option => option.node === proofTarget)?.label : readBack;
-    const verified = matches(key, applied, onPage, family) ||
+    const verified = matches(key, applied, onPage, family, this.entry.company) ||
+      sourceDetail !== undefined && /^other$/i.test(onPage) ||
       key === 'city' && matches('location', cityLocation(applied, this.data), onPage, family);
-    return { op, onPage, verified, recipe };
+    return { op, onPage: sourceDetail === undefined ? onPage : { option: onPage, detail: sourceDetail }, verified, recipe };
   }
 
   remember(family, opener, options, search = false, arrival = 'on-open') {
@@ -194,7 +204,7 @@ export class Actor {
       (owns(current, c) || family === 'Select2' && /select2-search__field/.test(cssClass(c.node)))) ??
       current.find(c => c.key === field.key && c.node.tag === 'input' && !('readonly' in c.node.attrs));
     if (field.expanded) throw Error('Dropdown was already open');
-    if (matches(key, value, await read(field.backing ?? field.node), this.entry.family)) {
+    if (matches(key, value, await read(field.backing ?? field.node), this.entry.family, this.entry.company)) {
       trace.arrival = 'already-selected';
       trace.ms = Math.round(performance.now() - started);
       return;
@@ -218,7 +228,7 @@ export class Actor {
     }
     trace.opener = opener;
     trace.openOptions = options.length;
-    trace.openLabels = options.slice(0, 8).map(option => option.label);
+    trace.openLabels = options.slice(0, key === 'source' ? 40 : 8).map(option => option.label);
     const wait = async (node, priorOptions) => {
       await onNode(node, waitForOptions, [trace.timeoutMs, priorOptions.length > 0,
         priorOptions.map(option => option.own).join('|')]);
@@ -227,8 +237,8 @@ export class Actor {
     };
     const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     const completeLocation = key === 'city' && cityLocation(value, this.data);
-    const pick = (candidates, part) => best(candidates, key, part, this.entry.family) ??
-      (completeLocation ? best(candidates, 'location', completeLocation, this.entry.family) : undefined);
+    const pick = (candidates, part) => best(candidates, key, part, this.entry) ??
+      (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';
       const clear = geoPicker && this.recordOptionQuery?.(query);

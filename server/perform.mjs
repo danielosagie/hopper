@@ -21,11 +21,20 @@ function declaredStep(compiled) {
   return { from, to, label: clean(textOf(node)), node: { backendNodeId: node.backend, frame: node.frame } };
 }
 
-export function finalControl(controls) {
-  return controls.find(control => control.visible && control.commit &&
-    (terminalName.test(control.label) || terminalName.test(control.own) ||
-      (control.node.attrs.type === 'submit' &&
-        !/^(?:next|continue|save\b)/i.test(control.label))));
+export function finalControl(controls, nodes = []) {
+  const intermediate = /^(?:(?:next|continue|save)(?:\b|$))/i;
+  const submit = controls.find(control => control.visible && !control.popup && !intermediate.test(control.label) &&
+    (control.node.attrs.type === 'submit' ||
+      control.node.tag === 'button' && !control.node.attrs.type && control.form && terminalName.test(control.label)));
+  if (submit) return submit;
+  const disabledSubmit = nodes.find(node => node.visible && node.attrs.type === 'submit' &&
+    ['button', 'input'].includes(node.tag) && ('disabled' in node.attrs || node.attrs['aria-disabled'] === 'true') &&
+    !intermediate.test(clean(node.attrs['aria-label'] || node.attrs.value || textOf(node))));
+  if (disabledSubmit) return { node: disabledSubmit, label: clean(
+    disabledSubmit.attrs['aria-label'] || disabledSubmit.attrs.value || textOf(disabledSubmit)) };
+  const buttons = controls.filter(control => control.visible && control.commit && control.kind === 'button' && !control.popup &&
+    (terminalName.test(control.label) || terminalName.test(control.own)));
+  return buttons.find(control => control.form) ?? buttons[0];
 }
 
 export function performSchema(schema, plan, goal) {
@@ -120,7 +129,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
           if (!action.verified) { error = action.error; break; }
           continue;
         }
-        const control = finalControl(session.controls);
+        const control = finalControl(session.controls, session.observed.nodes);
         if (control) {
           stop = { url, step, label: control.label, node: { backendNodeId: control.node.backend, frame: control.node.frame },
             verified: true };

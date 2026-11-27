@@ -14,7 +14,8 @@ export function protectedRead(raw, { allowApplication = false } = {}) {
     if (/%[\da-f]{2}/i.test(path) || segments.some((part, index) => changePart.test(part) ||
       /^(?:submit(?:-application)?|publish|createAccount|signIn)$/i.test(part) ||
       /^api\/listings(?:\/|$)/i.test(segments.slice(index, index + 2).join('/')) ||
-      /^applications?$/i.test(part) && !(index === segments.length - 1 && (/^application$/i.test(part) || allowApplication)))) return true;
+      /^applications?$/i.test(part) && !(allowApplication ||
+        index === segments.length - 1 && /^application$/i.test(part)))) return true;
     const graphql = /graphql/i.test(path);
     return [...url.searchParams].some(([key, value]) => commandKey.test(key) || changeKey.test(key) ||
       /^(?:op|operation|operationName)$/i.test(key) && changePart.test(value) ||

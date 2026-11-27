@@ -23,15 +23,17 @@ export function installFileProof() {
       const token = ++next;
       const scope = input.closest('.file-upload__wrapper,.ashby-application-form-input-file,.field,.application-field,.application-question,.application-file,fieldset,section') ??
         input.parentElement?.parentElement ?? input.parentNode;
+      const container = scope.parentElement ?? scope;
       const seen = { input, name, size };
       const evidence = () => {
-        const nodes = [scope, ...scope.querySelectorAll('label,span,p,div,[role=progressbar],[aria-busy]')];
+        const nodes = [container, ...container.querySelectorAll('label,span,p,div,[role=progressbar],[aria-busy]')];
         return nodes.flatMap(node => {
           if (!visible(node)) return [];
           const text = node.innerText?.trim().replace(/\s+/g, ' ') || '';
           if (text.length > 260 || failed.test(text)) return [];
           if (text.toLowerCase().includes(name.toLowerCase())) return [{ kind: 'filename', text }];
-          if (node.getAttribute('aria-busy') === 'true' || node.getAttribute('role') === 'progressbar' || pendingText.test(text)) {
+          if (scope.contains(node) && (node.getAttribute('aria-busy') === 'true' ||
+              node.getAttribute('role') === 'progressbar' || pendingText.test(text))) {
             return [{ kind: 'pending', text }];
           }
           return [];
@@ -49,7 +51,7 @@ export function installFileProof() {
       };
       seen.sample = sample;
       const observer = new MutationObserver(sample);
-      observer.observe(scope, { subtree: true, childList: true, characterData: true, attributes: true,
+      observer.observe(container, { subtree: true, childList: true, characterData: true, attributes: true,
         attributeFilter: ['aria-busy', 'aria-hidden', 'hidden', 'class', 'style'] });
       input.addEventListener('input', capture, true);
       input.addEventListener('change', capture, true);

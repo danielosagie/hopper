@@ -5,7 +5,7 @@ import { cdpTarget } from './cdp-target.mjs';
 import { clickOptions, clickFenceSource } from '../src/guard.mjs';
 import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
-import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
+import { applicationLink, getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
@@ -62,7 +62,7 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser() {
+export async function playwrightBrowser({ preparePage } = {}) {
   const browser = await launch();
   return {
     close: () => browser.close(),
@@ -92,12 +92,20 @@ export async function playwrightBrowser() {
                 return input && Object.keys(input).some(key => key.startsWith('__reactProps$'));
               }, null, { timeout: 2400 }).catch(() => {});
             }
-            if (new URL(landing.url).hostname === 'jobs.ashbyhq.com' && landing.status < 400) {
-              const selector = new URL(landing.url).pathname.endsWith('/application')
+            const parsed = new URL(landing.url);
+            if (parsed.hostname === 'jobs.ashbyhq.com' && landing.status < 400) {
+              const selector = parsed.pathname.endsWith('/application')
                 ? 'main form input:not([type=hidden]),main form textarea'
                 : 'main a, main form, [class*="ashby-job-posting"]';
               await page.locator(selector).first()
                 .waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+            }
+            if (!landing.fixture && landing.status < 400 &&
+                (parsed.hostname === 'apply.workable.com' && applicationLink(parsed) ||
+                  parsed.hostname === 'jobs.smartrecruiters.com' && parsed.pathname.startsWith('/oneclick-ui/company/') ||
+                  /^\/o\/[^/]+\/c\/new\/?$/.test(parsed.pathname))) {
+              await page.locator('input[type=email],input[autocomplete=email],input[type=file]').first()
+                .waitFor({ state: 'attached', timeout: 3500 }).catch(() => {});
             }
             return landing;
           } finally {
@@ -107,6 +115,7 @@ export async function playwrightBrowser() {
         return {
           async startNavigation(options) {
             navigation = await navigationFence(context, page, root, options);
+            await preparePage?.({ page, context, root });
           },
           readNavigation,
           async followNavigation(action, query) {

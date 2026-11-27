@@ -12,22 +12,29 @@ const formats = {
 };
 const normalized = value => clean(value).toLowerCase().replace(/[’]/g, "'").replace(/\s*\*\s*$/, '');
 
-export function variants(key, value) {
+export function variants(key, value, company) {
   if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
     const [y, m, d] = value.split('-');
     return [value, `${m}/${d}/${y}`, `${+m}/${+d}/${y}`];
   }
   return [value, ...(Object.hasOwn(formats[key] ?? {}, value) ? formats[key][value] : []),
+    ...(key === 'source' && normalized(value) === 'company website' && company ?
+      ['website', 'careers', 'careers page', 'careers site', 'career site'].map(suffix => company + ' ' + suffix) : []),
     ...(key === 'consent' && typeof value === 'boolean' ? value ? ['Yes', 'I agree', 'I acknowledge', 'I consent', 'I understand'] :
       ['No', 'I do not agree', 'I do not consent'] : [])];
 }
 
-export function matches(key, asked, actual, family) {
+export function matches(key, asked, actual, family, company) {
   if (asked === undefined || actual == null) return false;
   if (key === 'resume' || key === 'photo') return Array.isArray(actual) && actual.length === 1 && actual[0] === asked;
   if (key === 'phone') {
-    const digits = String(actual).replace(/\D/g, '');
-    return digits === asked || digits === '1' + asked;
+    const number = clean(actual);
+    const expected = clean(asked);
+    const digits = number.replace(/\D/g, '');
+    const expectedDigits = expected.replace(/\D/g, '');
+    if (!expectedDigits) return false;
+    if (number.startsWith('+') && !expected.startsWith('+')) return digits === '1' + expectedDigits;
+    return digits === expectedDigits || !expected.startsWith('+') && digits === '1' + expectedDigits;
   }
   if (key === 'price' || key === 'salary') {
     return clean(actual) !== '' && /^[$€£\d.,\s]+$/.test(actual) && Number(actual.replace(/[$€£,\s]/g, '')) === Number(asked);
@@ -41,6 +48,7 @@ export function matches(key, asked, actual, family) {
     const text = normalized(actual);
     return text === normalized(asked) || text.startsWith(normalized(asked) + ',') ||
       key === 'authorized' && /^i am (?:legally )?authorized(?: to work)?$/.test(text) && /^yes$/i.test(asked) ||
+      key === 'relocate' && /^(?:i am )?(?:open to relocating|willing to relocate)$/.test(text) && /^yes$/i.test(asked) ||
       key === 'sponsor' && /^(?:no sponsorship required|i do not require sponsorship)$/.test(text) && /^no$/i.test(asked);
   }
   if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;
@@ -49,7 +57,7 @@ export function matches(key, asked, actual, family) {
   if (key === 'consent' && asked === true &&
     /^(?:i (?:agree|understand|acknowledge|consent)|yes,? i (?:agree|understand|acknowledge|consent))\b.*\b(?:will be processed|processing)\b.*\b(?:candidate |applicant )?privacy policy\b/i.test(normalized(actual))) return true;
   if (typeof asked === 'boolean' && typeof actual === 'boolean') return actual === asked;
-  return variants(key, asked).some(value => normalized(value) === normalized(actual));
+  return variants(key, asked, company).some(value => normalized(value) === normalized(actual));
 }
 
 export function cityLocation(city, data) {
@@ -228,11 +236,17 @@ export async function prove(entry, expected, data) {
     }
     const values = await Promise.all(field.nodes.map(node => onNode(node, readControl)
       .then(value => ({ value })).catch(error => ({ error: String(error) }))));
-    const onPage = field.group ? values.map((item, i) => typeof item.value === 'boolean'
-      ? item.value ? field.choiceLabels?.[i] : null : item.value).find(value => value != null) :
+    const selected = field.group && values.map((item, i) => typeof item.value === 'boolean'
+      ? item.value ? field.choiceLabels?.[i] : null : item.value).filter(value => value != null);
+    let onPage = selected ? selected.length <= 1 ? selected[0] : selected :
       values.length <= 1 ? values[0]?.value : values.map(item => item.value);
-    const match = matches(field.key, asked, onPage, entry.family) ||
+    let match = matches(field.key, asked, onPage, entry.family, entry.company) ||
       field.key === 'city' && matches('location', cityLocation(asked, data), onPage, entry.family);
+    if (field.key === 'source' && field.sourceDetail && /^other$/i.test(onPage)) {
+      const detail = await onNode(field.sourceDetail, readControl).catch(() => null);
+      match ||= matches(field.key, asked, detail, entry.family, entry.company);
+      onPage = { option: onPage, detail };
+    }
     const reason = match ? undefined : asked === undefined ? 'no supplied answer' : !field.nodes.length ? 'control missing' :
       values.some(item => item.error) ? 'read failed' : Array.isArray(onPage) && field.kind !== 'file upload' ? 'ambiguous field' : 'value differs';
     const { id, key, label, required, kind } = field;

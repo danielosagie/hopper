@@ -12,17 +12,21 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
   const submit = matches.call(el, 'input[type=submit],input[type=image],button[type=submit]') ||
     el.tagName === 'BUTTON' && el.type === 'submit' && Boolean(el.form);
   const clickable = matches.call(el, selector);
+  // A focusable tab panel can contain the whole form, including its submit
+  // label. Preserve the panel's own labels without treating its contents as
+  // labels for each descendant click.
+  const tabPanel = matches.call(el, '[role=tabpanel]:not([onclick])') && !submit;
   const root = el.getRootNode();
-  const labels = [attr('aria-label'), attr('value'), attr('title'), el.innerText?.trim(),
+  const labels = [attr('aria-label'), attr('value'), attr('title'), tabPanel ? undefined : el.innerText?.trim(),
     ...(attr('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map(id => root.getElementById(id)?.textContent?.trim()),
-    ...(clickable ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
+    ...(clickable && !tabPanel ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
     ...(clickable ? ['::before', '::after'].map(pseudo => css(el, pseudo).content)
       .filter(text => text && text !== 'none' && text !== 'normal').map(text => text.replace(/^["']|["']$/g, '')) : []),
   ].filter(text => text?.trim() && /[\p{L}\p{N}]/u.test(text));
 
   const iconOnly = clickable && !/[\p{L}\p{N}]/u.test(el.innerText ?? '') && Boolean(el.querySelector('svg,img'));
   let ambiguous = false;
-  if (clickable && (!labels.length || iconOnly) && !matches.call(el, '[role=option],[role=combobox],[role=checkbox],[role=radio],[role=switch],input:not([type=button],[type=image],[type=submit])')) {
+  if (clickable && !tabPanel && (!labels.length || iconOnly) && !matches.call(el, '[role=option],[role=combobox],[role=checkbox],[role=radio],[role=switch],input:not([type=button],[type=image],[type=submit])')) {
     const form = el.form ?? el.closest('form') ?? el.parentElement?.previousElementSibling?.closest('form') ??
       (el.previousElementSibling?.tagName === 'FORM' ? el.previousElementSibling : undefined);
     if (form) {

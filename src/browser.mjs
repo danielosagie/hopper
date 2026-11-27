@@ -46,7 +46,7 @@ const expectedKey = (field, data) => {
   return key && compatible(field, key, data) ? key : undefined;
 };
 
-function proofInventory(fields, expected, bindings, data) {
+export function proofInventory(fields, expected, bindings, data) {
   const covered = new Set(fields.map(field => field.reference).filter(Boolean));
   return fields.flatMap(field => {
     const bound = bindings.get(field.key)?.binding;
@@ -59,7 +59,7 @@ function proofInventory(fields, expected, bindings, data) {
         choice: 'radio group', toggle: 'toggle', text: 'contenteditable' in node.attrs ? 'rich text' : 'text' }[field.kind];
     return [{ id: field.id, key, label: field.question, required: field.required, kind,
       nodes: field.choices.map(control => control.backing ?? control.node), group: field.kind === 'choice',
-      choiceLabels: field.choices.map(control => control.label) }];
+      choiceLabels: field.choices.map(control => control.label), sourceDetail: key === 'source' ? field.sourceDetail : undefined }];
   }).concat(expected.filter(field => !covered.has(field) && field.nodes.length === 0));
 }
 

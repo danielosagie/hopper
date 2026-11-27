@@ -22,12 +22,12 @@ const aliases = {
   cover: /^cover letter$|^additional (?:information|comments)$/,
   authorized: /\b(?:authori[sz](?:ed|ation)|eligib\w*|right) (?:legally )?to work\b|\blegal right to work\b/,
   sponsor: /\b(?:require|need|seek)\b.*\bsponsor(?:ship)?\b/,
-  relocate: /\b(?:willing|open|able) to relocate\b/,
+  relocate: /\b(?:willing|open|able) to relocat(?:e|ing)\b/,
   source: /^(?:please (?:tell us )?)?(?:how|where) did you (?:first )?(?:hear (?:about|of)|learn about|find)\b|^source$|^please tell us how you heard about this opportunity\.$/,
   consent: /^(?:i (?:agree|consent|acknowledge|understand)|do you (?:agree|consent|acknowledge)|by selecting)\b.*\bcandidate privacy policy\b|^airbnb candidate privacy policy$/,
   salary: /^(?:what (?:is|are) (?:your|the) )?(?:salary expectations?|desired salary|expected (?:annual )?(?:salary|compensation))\??$/,
-  availability: /^(?:when can you (?:start|begin)|notice period)\??$/,
-  years: /^(?:years of experience\??|how many years of industry experience do you have\?)$/,
+  availability: /^(?:when (?:can you (?:start|begin)|is the earliest you (?:can|could|would want to) start)|notice period|available from)\b/,
+  years: /^(?:years of (?:[a-z]+ )?experience\b|how many years of (?:[a-z]+ ){0,3}experience\b)/,
   title: /^(?:listing )?title$|^what are you selling\?/,
   description: /^(?:listing )?description$|^describe it!/,
   price: /^(?:listing )?price$/,
@@ -49,9 +49,27 @@ const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^
 const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
 const membershipQuestion = /\b(?:based|located|living|live|reside)\s+in\s+(?:any|one)\s+of\s+(?:the\s+)?(?:following|these)\s+(?:countries|states|cities|locations)\b/i;
 const authorizationBasis = /\b(?:describes your work authorization|basis of your work authorization)\b/i;
+const employerQuestion = /\b(?:security clearance|non-compete|non-solicitation|ai policy for application|open to working (?:in[- ]person|in (?:our|the) office)|have you ever interviewed)\b/i;
+const differentFact = /^address\s*[*✱∗]*$|\b(?:export control|(?:country|countries) of citizenship|major field of study|legal name \(if different|which location are you applying for|address from which you plan on working|country where this role is based)\b/i;
+const screeningQuestion = /^(?:discipline|which university|language skills?|what is your (?:age range|highest level of education|preferred work location)|are you (?:currently located in|a resident of)|are you (?:open|prepared|willing) to work(?:ing)?(?: in[- ]person| in (?:the|our|an?) office))\b/i;
+const optIn = /\b(?:opt (?:in|out)|ai notetakers?|(?:sms|text messages)|share my resume and contact information)\b/i;
+const privacy = /\b(?:privacy (?:policy|notice)|processing (?:of )?(?:my |your )?personal data)\b/i;
+const workJurisdiction = /\b(?:in|for) (?:the )?(UK|United Kingdom|EU|European Union|Canada|Australia|Ireland|Germany|France|India)\b/i;
+const questionKeys = new Set(['source', 'authorized', 'sponsor', 'relocate', 'availability', 'years', 'cover']);
 
 export function compatible(field, key, data) {
   if (!Object.hasOwn(data, key) || data[key] == null) return false;
+  const question = words(field.question);
+  if (Object.hasOwn(aliases, key) && field.fixtureKey !== key &&
+      [employerQuestion, differentFact, screeningQuestion].some(pattern => pattern.test(field.question))) return false;
+  if (questionKeys.has(key) && field.fixtureKey !== key && !aliases[key].test(question) &&
+    !(key === 'authorized' && authorizationBasis.test(question))) return false;
+  if (key === 'consent' && field.fixtureKey !== key && (!privacy.test(question) && !aliases.consent.test(question) || optIn.test(question))) return false;
+  if (key === 'authorized' && data.country) {
+    const country = workJurisdiction.exec(question)?.[1];
+    if (country && words(country) !== words(data.country) &&
+        !(words(country) === 'uk' && words(data.country) === 'united kingdom')) return false;
+  }
   if (['location', 'city', 'state', 'country'].includes(key) && membershipQuestion.test(field.question)) return false;
   if (authorizationBasis.test(field.question) && (key !== 'authorized' || /^(?:yes|no|true|false)$/i.test(data[key]))) return false;
   if (field.kind === 'file') {
@@ -60,6 +78,9 @@ export function compatible(field, key, data) {
   }
   if (['resume', 'photo'].includes(key)) return false;
   if (field.kind === 'toggle') return typeof data[key] === 'boolean' || /^(yes|no)$/i.test(data[key]);
+  const options = field.kind === 'choice' ? field.choices?.map(choice => choice.label) : field.kind === 'dropdown' ? field.options : [];
+  if (options?.some(label => /^yes\b/i.test(label)) && options.some(label => /^no\b/i.test(label)) &&
+      !/^(?:yes|no|true|false)$/i.test(data[key])) return false;
   return !Array.isArray(data[key]) && typeof data[key] !== 'object';
 }
 
@@ -85,6 +106,21 @@ function rule(field, entry, data) {
 const questionBlock = node => [...parents(node.parent)].slice(0, 8).find(p =>
   /(?:form-question|application-question|field-entry|fieldEntry|field-wrapper|^field$)/i.test(
     [p.attrs.class, p.attrs['data-testid']].filter(Boolean).join(' ')));
+const otherSourceDetail = /^if (?:you selected )?other[, :]+please specify(?: your source)?[.:]?$/i;
+
+function attachSourceDetails(fields) {
+  for (const field of fields) {
+    if (field.kind !== 'choice' || !aliases.source.test(words(field.question))) continue;
+    const block = questionBlock(field.node);
+    const siblings = block?.parent?.children.filter(node => node.type === 1);
+    const next = siblings?.[siblings.indexOf(block) + 1];
+    if (!next) continue;
+    const candidates = fields.filter(detail => detail.kind === 'text' && detail.visible &&
+      detail.form === field.form && detail.node.frame === field.node.frame &&
+      otherSourceDetail.test(normalized(detail.question)) && questionBlock(detail.node) === next);
+    if (candidates.length === 1) field.sourceDetail = candidates[0].node;
+  }
+}
 function questionTitle(block, node) {
   const excludes = new Set(parents(node));
   const children = block?.children.flatMap(child => [child, ...child.children]) ?? [];
@@ -159,12 +195,13 @@ export function bindingFields(entry, controls, nodes, data) {
       reference, fixtureKey: fixture ? reference?.key : undefined };
     field.rule = rule(field, entry, data);
     const fileExcluded = kind === 'file' && /cover[-_ ]*letter|autofill/i.test([field.question, a.id, a.name].join(' '));
-    const hardSkip = messagingChoice || membershipQuestion.test(field.question) || personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
-      separateAnswer.test(field.question) || fileExcluded;
+    const hardSkip = messagingChoice || optIn.test(field.question) || membershipQuestion.test(field.question) ||
+      personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) || separateAnswer.test(field.question) || fileExcluded;
     if (hardSkip) field.rule = field.required ? { 'needs-answer': field.question } : 'skip';
     if (radioKey) byRadio.set(radioKey, field);
     result.push(field);
   }
+  if (entry.family === 'lever') attachSourceDetails(result);
   return { fields: result, expected };
 }
 

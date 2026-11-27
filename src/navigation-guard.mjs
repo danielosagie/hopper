@@ -15,6 +15,15 @@ export function applicationLink(url) {
   const { hostname, pathname, hash } = url;
   if (/^jobs(?:\.eu)?\.lever\.co$/.test(hostname)) return new RegExp('^/[^/]+/' + atsJobId + '/apply/?$', 'i').test(pathname);
   if (hostname === 'jobs.ashbyhq.com') return new RegExp('^/[^/]+/' + atsJobId + '/application/?$', 'i').test(pathname);
+  if (hostname === 'ats.rippling.com') return new RegExp('^/[^/]+/jobs/' + atsJobId + '/apply/?$', 'i').test(pathname);
+  if (hostname === 'apply.workable.com') return /^\/(?:[\w-]+\/)?j\/[\da-f]+\/apply\/?$/i.test(pathname);
+  if (hostname.endsWith('.teamtailor.com')) return /^\/(?:[a-z]{2}\/)?jobs\/\d+[\w-]*\/applications\/new\/?$/i.test(pathname);
+  if (/\.jobs\.personio\.(?:de|com)$/.test(hostname)) return /^\/job\/\d+\/apply\/?$/i.test(pathname);
+  if (hostname.endsWith('.breezy.hr')) return /^\/p\/[a-f0-9]+-[a-z0-9-]+\/apply\/?$/i.test(pathname);
+  if (hostname.endsWith('.pinpointhq.com')) return /^\/(?:[a-z]{2}\/)?postings\/[a-f0-9-]+\/applications\/new\/?$/i.test(pathname);
+  if (hostname.endsWith('.applytojob.com')) {
+    return /^\/apply\/(?:jobs\/details\/[a-z0-9]+|[a-z0-9]+\/[a-z0-9-]+)\/?$/i.test(pathname);
+  }
   return /^(?:job-)?boards\.(?:eu\.)?greenhouse\.io$/.test(hostname) &&
     (/^\/[^/]+\/jobs\/\d+\/?$/.test(pathname) && hash === '#app' ||
       pathname === '/embed/job_app' && /^\d+$/.test(url.searchParams.get('token') ?? ''));
@@ -24,10 +33,11 @@ export function readUrl(raw, base) {
   try {
     const url = new URL(raw, base);
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || challengeHost.test(url.hostname)) return;
-    if (protectedRead(url.href, { allowApplication: applicationLink(url) })) return;
+    const application = applicationLink(url);
+    if (protectedRead(url.href, { allowApplication: application })) return;
     const path = decodeURIComponent(url.pathname);
-    if (/%[0-9a-f]{2}/i.test(path) || path.split(/[\/\\;]+/).some((part, index, parts) =>
-      unsafePart.test(part) && !(part === 'apply' && index === parts.filter(Boolean).length && applicationLink(url)))) return;
+    const segments = path.split(/[\/\\;]+/).filter(Boolean);
+    if (/%[0-9a-f]{2}/i.test(path) || segments.some(part => unsafePart.test(part) && !(part === 'apply' && application))) return;
     if ([...url.searchParams.keys()].some(key => unsafeKey.test(key))) return;
     if (unsafePart.test(decodeURIComponent(url.hash).slice(1).split(/[/?=&]/)[0])) return;
     return url;
