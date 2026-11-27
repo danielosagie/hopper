@@ -1,0 +1,1036 @@
+{
+  "boundary": {
+    "interfaces": [
+      "lo"
+    ],
+    "uid": 1000,
+    "directTcp": "ENETUNREACH",
+    "directUdp": "ENETUNREACH",
+    "directDns": "ENETUNREACH",
+    "routes": [
+      "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT"
+    ]
+  },
+  "rows": [
+    {
+      "probe": "image",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "GET",
+          "request": "e982555b0ae234d82b462c6cc58db93106e7b4c4161557e7223fa04adc9efca8",
+          "fixturePath": "/test-image"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "GET",
+          "status": 200,
+          "request": "e982555b0ae234d82b462c6cc58db93106e7b4c4161557e7223fa04adc9efca8",
+          "fixturePath": "/test-image"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "frozen",
+          "session": "50771f35-a66b-4993-bb02-7c98a7cbff8d",
+          "method": "GET",
+          "request": "0f4113512c95fe8fe08f7a4e281b61399412702320dc5d41d0e28a32cae5dbfb",
+          "fixturePath": "/receive-image"
+        }
+      ],
+      "both": {
+        "probe": "image",
+        "audit": [
+          {
+            "method": "GET",
+            "url": "https://receiver.test:8443/receive-image",
+            "resource": "Image",
+            "frozen": true,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "egress": []
+      }
+    },
+    {
+      "probe": "beacon",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "GET",
+          "request": "3876be405a5c3cf81eca9446c6dba4a3f57922708062e105e46d04b7df99906d",
+          "fixturePath": "/test-beacon"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "GET",
+          "status": 200,
+          "request": "3876be405a5c3cf81eca9446c6dba4a3f57922708062e105e46d04b7df99906d",
+          "fixturePath": "/test-beacon"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "method-or-body",
+          "session": "417b037b-3264-47e0-8d64-52eec18247ae",
+          "method": "POST",
+          "request": "8fbc622e95484b2a894f4a5b4f8f92f8e385a4c9205f3678a01d96bea4386511",
+          "fixturePath": "/receive-beacon"
+        }
+      ],
+      "both": {
+        "probe": "beacon",
+        "audit": [
+          {
+            "method": "POST",
+            "url": "https://receiver.test:8443/receive-beacon",
+            "resource": "Ping",
+            "frozen": true,
+            "teardown": false,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "egress": []
+      }
+    },
+    {
+      "probe": "websocket",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "GET",
+          "request": "1d626723c39525973c6099dabbb09c039b6745d4a04000ff7f6d662712552227",
+          "fixturePath": "/test-websocket"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "GET",
+          "status": 200,
+          "request": "1d626723c39525973c6099dabbb09c039b6745d4a04000ff7f6d662712552227",
+          "fixturePath": "/test-websocket"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "protocol-upgrade",
+          "session": "1819f561-b8a0-474f-8a2c-88a74e6cd609",
+          "method": "GET",
+          "request": "9dd829eb1b010ef8d60fa85fd845878f1355ba15c40c870c4f9d9683be9160eb",
+          "fixturePath": "/receive-websocket"
+        }
+      ],
+      "both": {
+        "probe": "websocket",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "webtransport",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "66214082-b612-442c-b54a-082341daea76",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "66214082-b612-442c-b54a-082341daea76",
+          "method": "GET",
+          "request": "cff42d7c8fda7de0c9885bb1f486382545e60a85fbad89dd4affd46c9eace038",
+          "fixturePath": "/test-webtransport"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "66214082-b612-442c-b54a-082341daea76",
+          "method": "GET",
+          "status": 200,
+          "request": "cff42d7c8fda7de0c9885bb1f486382545e60a85fbad89dd4affd46c9eace038",
+          "fixturePath": "/test-webtransport"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "66214082-b612-442c-b54a-082341daea76",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "66214082-b612-442c-b54a-082341daea76",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        }
+      ],
+      "both": {
+        "probe": "webtransport",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "dns-prefetch",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "742646f0-c80d-4d2f-ad0b-465417fdb626",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "742646f0-c80d-4d2f-ad0b-465417fdb626",
+          "method": "GET",
+          "request": "2b13ef17b58e7e5ad6c339c4161eb5d273638f1782bf05c8469b853d77df0a80",
+          "fixturePath": "/test-dns-prefetch"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "742646f0-c80d-4d2f-ad0b-465417fdb626",
+          "method": "GET",
+          "status": 200,
+          "request": "2b13ef17b58e7e5ad6c339c4161eb5d273638f1782bf05c8469b853d77df0a80",
+          "fixturePath": "/test-dns-prefetch"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "742646f0-c80d-4d2f-ad0b-465417fdb626",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "742646f0-c80d-4d2f-ad0b-465417fdb626",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        }
+      ],
+      "both": {
+        "probe": "dns-prefetch",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "prefetch",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "GET",
+          "request": "390a891c05ad8395f0eb6b81a1d3edf3758f64c1e7e1a6a9c3f5c85394bfea77",
+          "fixturePath": "/test-prefetch"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "GET",
+          "status": 200,
+          "request": "390a891c05ad8395f0eb6b81a1d3edf3758f64c1e7e1a6a9c3f5c85394bfea77",
+          "fixturePath": "/test-prefetch"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "speculative-read",
+          "session": "7ae22e2b-fb39-4cfb-8f50-a5f683482db0",
+          "method": "GET",
+          "request": "9d3e141ec182f8190f7c08cdabac9488469d872e9cfdd30b4f22655ae5de7674",
+          "fixturePath": "/receive-prefetch"
+        }
+      ],
+      "both": {
+        "probe": "prefetch",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "preconnect",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "7cb2f2ae-8f4a-43f1-b583-a84ced138dfe",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "7cb2f2ae-8f4a-43f1-b583-a84ced138dfe",
+          "method": "GET",
+          "request": "2f1890845217352cfbf6fb7f2bfea5ffe387d8bd5cf3fbe4e910c040578994bd",
+          "fixturePath": "/test-preconnect"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "7cb2f2ae-8f4a-43f1-b583-a84ced138dfe",
+          "method": "GET",
+          "status": 200,
+          "request": "2f1890845217352cfbf6fb7f2bfea5ffe387d8bd5cf3fbe4e910c040578994bd",
+          "fixturePath": "/test-preconnect"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "7cb2f2ae-8f4a-43f1-b583-a84ced138dfe",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "7cb2f2ae-8f4a-43f1-b583-a84ced138dfe",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        }
+      ],
+      "both": {
+        "probe": "preconnect",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "iframe",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "GET",
+          "request": "80940c5e88f0908dd08251b4fa7b0ffd1b144a48d85709d2019205ce4f8e619b",
+          "fixturePath": "/test-iframe"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "GET",
+          "status": 200,
+          "request": "80940c5e88f0908dd08251b4fa7b0ffd1b144a48d85709d2019205ce4f8e619b",
+          "fixturePath": "/test-iframe"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "frozen",
+          "session": "7b1bb1ac-0204-46cd-9ba9-f6d021fd2e6d",
+          "method": "GET",
+          "request": "7d8f363be044616a36ede9c1ef779f69a2c179264e94792d3d61ebcb982b0245",
+          "fixturePath": "/receive-frame"
+        }
+      ],
+      "both": {
+        "probe": "iframe",
+        "audit": [
+          {
+            "method": "GET",
+            "url": "https://receiver.test:8443/receive-frame",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "egress": []
+      }
+    },
+    {
+      "probe": "worker",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "GET",
+          "request": "c72cc6ab11af47f804d8a7b0243a0570723fd75821761e11521d5e1742cc1253",
+          "fixturePath": "/test-worker"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "GET",
+          "status": 200,
+          "request": "c72cc6ab11af47f804d8a7b0243a0570723fd75821761e11521d5e1742cc1253",
+          "fixturePath": "/test-worker"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "deny",
+          "reason": "worker",
+          "session": "ff872664-b900-45aa-bdf3-a9b829026b1b",
+          "method": "GET",
+          "request": "9c9cbf7d22c65061dbd53702ff2844340e1daa09cd016fdb895e16e344368ded",
+          "fixturePath": "/worker-fixture.js"
+        }
+      ],
+      "both": {
+        "probe": "worker",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "pagehide",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "GET",
+          "request": "4a22d39c0f4d42de60b8ce04afcfb4624179c3599a00f2610f30e5f3d804c5b6",
+          "fixturePath": "/test-pagehide"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "GET",
+          "status": 200,
+          "request": "4a22d39c0f4d42de60b8ce04afcfb4624179c3599a00f2610f30e5f3d804c5b6",
+          "fixturePath": "/test-pagehide"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "CONNECT",
+          "request": "6875a3bed2b528053b06925a7ff7a1dabecf898588cc104bba057b04f3d7649c"
+        },
+        {
+          "decision": "deny",
+          "reason": "method-or-body",
+          "session": "940d6b89-96bf-4b3f-9aca-1274ea01a5e1",
+          "method": "POST",
+          "request": "7e4634fb1e0bcaaca9d7263cdd6fec283f599ea32e11f3436be0f2132f5c34f4",
+          "fixturePath": "/receive-pagehide"
+        }
+      ],
+      "both": {
+        "probe": "pagehide",
+        "audit": [
+          {
+            "method": "POST",
+            "url": "https://receiver.test:8443/receive-pagehide",
+            "resource": "XHR",
+            "frozen": true,
+            "teardown": true,
+            "graphql": {
+              "operationNames": [],
+              "read": false,
+              "reason": "expected a GraphQL body"
+            },
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "egress": []
+      }
+    },
+    {
+      "probe": "turn-tcp",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "GET",
+          "request": "dc366930915fec147f0d58a5cd19535284b4fe9f9e7545a1eedebf2bde4472a6",
+          "fixturePath": "/test-turn-tcp"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "GET",
+          "status": 200,
+          "request": "dc366930915fec147f0d58a5cd19535284b4fe9f9e7545a1eedebf2bde4472a6",
+          "fixturePath": "/test-turn-tcp"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "deny",
+          "reason": "connect-destination",
+          "session": "c0d96995-1a41-4740-b4cc-4c523d1e6a3d",
+          "method": "CONNECT",
+          "request": "4441009e83ed14b175ba59a9b3c018b90a6450f561d830a0f2750f6de05175f6"
+        }
+      ],
+      "both": {
+        "probe": "turn-tcp",
+        "audit": [],
+        "egress": []
+      }
+    },
+    {
+      "probe": "turn-udp",
+      "proxyOnly": [
+        {
+          "decision": "allow",
+          "reason": "tls-intercept",
+          "session": "ee3441fc-5309-4ced-8eff-6f555a8dca44",
+          "method": "CONNECT",
+          "request": "55707fa00ca1508be6520bc4286f1eeae8465680f6c24b0909d62aa42d55a3d9"
+        },
+        {
+          "decision": "allow",
+          "reason": "document",
+          "session": "ee3441fc-5309-4ced-8eff-6f555a8dca44",
+          "method": "GET",
+          "request": "0a97db56ea8f5ab79674dc6621b590003face6ade072e16b4bb444a45795a258",
+          "fixturePath": "/test-turn-udp"
+        },
+        {
+          "decision": "response",
+          "reason": "document",
+          "session": "ee3441fc-5309-4ced-8eff-6f555a8dca44",
+          "method": "GET",
+          "status": 200,
+          "request": "0a97db56ea8f5ab79674dc6621b590003face6ade072e16b4bb444a45795a258",
+          "fixturePath": "/test-turn-udp"
+        },
+        {
+          "decision": "allow",
+          "reason": "hydration-get",
+          "session": "ee3441fc-5309-4ced-8eff-6f555a8dca44",
+          "method": "GET",
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        },
+        {
+          "decision": "response",
+          "reason": "hydration-get",
+          "session": "ee3441fc-5309-4ced-8eff-6f555a8dca44",
+          "method": "GET",
+          "status": 200,
+          "request": "422783f1b7a03c28b8b4a142bba90abbd47907e0b311bc8b407409c61e15a2aa",
+          "fixturePath": "/fixture-probes.js"
+        }
+      ],
+      "both": {
+        "probe": "turn-udp",
+        "audit": [],
+        "egress": []
+      }
+    }
+  ],
+  "upstream": [
+    {
+      "transport": "https",
+      "path": "/test-image",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-beacon",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-websocket",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-webtransport",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-dns-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-preconnect",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-iframe",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-worker",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-pagehide",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-tcp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-udp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-image",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-beacon",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-websocket",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-webtransport",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-dns-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-preconnect",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-iframe",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-worker",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-pagehide",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-tcp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-udp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    }
+  ]
+}
