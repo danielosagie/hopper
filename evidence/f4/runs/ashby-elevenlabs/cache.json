@@ -1,0 +1,1154 @@
+{
+  "entry": "ashby-elevenlabs",
+  "url": "https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application",
+  "mode": "cache",
+  "at": "2026-11-27T16:28:44.246Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 11,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 10.73,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 2/914 345527",
+          "ioAvg10": {
+            "some": 11.99,
+            "full": 10.74
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 3/914 345527",
+          "ioAvg10": {
+            "some": 11.99,
+            "full": 10.74
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 30.29,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 3/914 345527",
+          "ioAvg10": {
+            "some": 11.99,
+            "full": 10.74
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 8/914 345527",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 13,
+      "key": "location",
+      "error": "Error: Ashby option is missing or ambiguous",
+      "timing": {
+        "ms": 881.72,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 8/914 345527",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 4/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "picker": {
+        "family": "Ashby",
+        "openOptions": 0,
+        "searches": [
+          "San Fran"
+        ],
+        "timeoutMs": 800,
+        "reads": [
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          }
+        ],
+        "opener": "open",
+        "openLabels": [],
+        "arrival": "after-typing-blocked-post",
+        "options": 0,
+        "labels": [],
+        "ms": 879,
+        "recipe": {
+          "family": "Ashby",
+          "opener": "open",
+          "options": "autocomplete popup",
+          "search": true,
+          "arrival": "after-typing-blocked-post",
+          "reused": true
+        },
+        "popupText": [
+          "No results"
+        ]
+      },
+      "diff": "~ 2 link The following limits apply to all roles at ElevenLabs:\n~ 11 text Name = \"Anorha Test\"\n~ 12 text Email = \"anorha.test@example.com\"\n~ 13 dropdown Start typing... = \"San Fran\" [open]\n+ 38 button No results\n+ 39 button Dismiss\n- 1\n- 8\n- 15"
+    },
+    {
+      "id": 16,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      },
+      "timing": {
+        "ms": 37.64,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 4/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 5/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 18,
+      "key": "source",
+      "error": "Error: Radio option is missing or ambiguous",
+      "timing": {
+        "ms": 0.18,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 4/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 9/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 27,
+      "key": "github",
+      "op": "fill",
+      "onPage": "https://github.com/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 13,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 8/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 4/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 25.79,
+        "start": {
+          "loadavg": "8.41 6.40 3.85 4/925 345538",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        },
+        "end": {
+          "loadavg": "8.41 6.40 3.85 3/933 345548",
+          "ioAvg10": {
+            "some": 16.88,
+            "full": 14.96
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1663.22,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 3/902 345515",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 5/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 136.74,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 5/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 4/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 59.81,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 2/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      }
+    },
+    "proof": {
+      "ms": 9.12,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 4/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1112.2,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 2/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1249.24,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 5/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1313.96,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 5/914 345527",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      }
+    },
+    "total": {
+      "ms": 2978.49,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 3/902 345515",
+        "ioAvg10": {
+          "some": 11.99,
+          "full": 10.74
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 2/933 345548",
+        "ioAvg10": {
+          "some": 16.88,
+          "full": 14.96
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "ashby-elevenlabs",
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:28:44.246Z"
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 435,
+    "listenerQueries": 143,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 button Forward Deployed Engineer - Software Engineer - USA Powered by Privacy Policy Security Vulne\n2 link (unlabeled)\n3 link Back to ElevenLabs’s Job Listings\n# Department\n4 link Overview\n5 link Application\n6 button Application\n7 button This job has application limits\n8 button Autofill from resume Upload your resume here to autofill key application fields. Upload file\n9 file application/pdf,.pdf,application/msword,.doc,application/vnd.openxmlformats-officedocument.w\n# Autofill from resume\n10 button Upload file\n11 text Name\n12 text Email\n13 dropdown Start typing...\n14 button (unlabeled)\n15 button Upload File or drag and drop here\n16 file Resume\n17 button Upload File\n18 choice I'm a user = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n19 choice News article = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n20 choice Job board = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n21 choice Social media (LinkedIn, Instagram, X etc) = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n22 choice In person event = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n23 choice Referral = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n24 choice I was reached out to = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n25 choice Other (please specify) = \"false\" [set=3728d469-af62-4f74-a886-1b75]\n26 text If other, please specify below\n27 text Link to your Github profile\n28 text Link to your LinkedIn profile\n29 text Why ElevenLabs, and why now?\n30 text What's the most impactful thing you've built? What was your specific contribution?\n31 text How did you know it worked? What did success actually look like?\n32 text Have you used ElevenLabs - even in a personal or side project? What did you build or explore\n33 button [STOP] Submit Application\n34 link Learn more about Ashby\n35 link Privacy Policy\n36 link Security\n37 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 516,
+    "html": 22720,
+    "aria": 1051,
+    "htmlBytes": 71572,
+    "viewBytes": 1825
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "Social media (LinkedIn, Instagram, X etc)",
+      "kind": "radio group",
+      "required": false,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "github",
+      "label": "Link to your Github profile",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        27
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "Link to your LinkedIn profile",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "fa7b6ee30b2b8293b63f5153",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "a95c2b80e85ec34e58d91d8c",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "fields": 3
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "5e5d40e17bcff449d9cc20a5",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "fields": 6
+      },
+      {
+        "name": "links",
+        "hash": "a102527f6cb45ca07ad16693",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 11,
+      "question": "Name",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Email",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 13,
+      "question": "Location",
+      "required": true,
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "Resume",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "How did you hear about ElevenLabs?",
+      "required": true,
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 26,
+      "question": "If other, please specify below",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 27,
+      "question": "Link to your Github profile",
+      "required": true,
+      "expectedKey": "github",
+      "binding": "github",
+      "source": "cache"
+    },
+    {
+      "id": 28,
+      "question": "Link to your LinkedIn profile",
+      "required": true,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Why ElevenLabs, and why now?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "What's the most impactful thing you've built? What was your specific contribution?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 31,
+      "question": "How did you know it worked? What did success actually look like?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 32,
+      "question": "Have you used ElevenLabs - even in a personal or side project? What did you build or explore?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 11,
+      "key": "full",
+      "label": "Name",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "email",
+      "label": "Email",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 13,
+      "key": "location",
+      "label": "Location",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 16,
+      "key": "resume",
+      "label": "Resume",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "key": "source",
+      "label": "How did you hear about ElevenLabs?",
+      "required": true,
+      "kind": "radio group",
+      "asked": "Company website",
+      "onPage": null,
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 27,
+      "key": "github",
+      "label": "Link to your Github profile",
+      "required": true,
+      "kind": "text",
+      "asked": "https://github.com/anorha-test-example",
+      "onPage": "https://github.com/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "label": "Link to your LinkedIn profile",
+      "required": true,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 7,
+    "asked": 7,
+    "proven": 5,
+    "needs": 0,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "fa7b6ee30b2b8293b63f5153",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "a95c2b80e85ec34e58d91d8c",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "email",
+          "full",
+          "location"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "5e5d40e17bcff449d9cc20a5",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "a102527f6cb45ca07ad16693",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/a111821f-6b7a-4825-ad50-c1f4588cd23c/06270063-b4fc-4fa2-a5c7-ca4da452a217/99ed4e54-4fbd-4739-bc74-f63082b2c9ac.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/a111821f-6b7a-4825-ad50-c1f4588cd23c/06270063-b4fc-4fa2-a5c7-ca4da452a217/519aa333-9877-4805-b0b7-df5d06744d59.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-Zsxt34vw.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-FJjO-EL2.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "bootstrap": "ApiJobPosting",
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/bframe",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 16,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

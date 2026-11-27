@@ -1,0 +1,528 @@
+{
+  "entry": "custom-select2",
+  "url": "https://select2.org/getting-started/basic-usage/",
+  "mode": "opus",
+  "at": "2026-11-27T16:29:31.419Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 45,
+      "key": "state",
+      "op": "choose",
+      "onPage": "California",
+      "verified": true,
+      "recipe": {
+        "family": "Select2",
+        "opener": "mouseOpen",
+        "options": "role=option",
+        "search": true,
+        "arrival": "on-open",
+        "reused": false
+      },
+      "timing": {
+        "ms": 182.29,
+        "start": {
+          "loadavg": "12.01 7.60 4.38 7/905 346162",
+          "ioAvg10": {
+            "some": 33.89,
+            "full": 26.69
+          }
+        },
+        "end": {
+          "loadavg": "12.01 7.60 4.38 7/905 346163",
+          "ioAvg10": {
+            "some": 33.91,
+            "full": 26.38
+          }
+        }
+      },
+      "picker": {
+        "family": "Select2",
+        "openOptions": 50,
+        "searches": [
+          "California"
+        ],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "mouseOpen",
+        "openLabels": [
+          "Alaska",
+          "Hawaii",
+          "California",
+          "Nevada",
+          "Oregon",
+          "Washington",
+          "Arizona",
+          "Colorado"
+        ],
+        "arrival": "on-open",
+        "options": 1,
+        "labels": [
+          "California"
+        ],
+        "ms": 156
+      },
+      "diff": "~ 45 dropdown Alaska [open] {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n+ 59 text Search = \"California\"\n+ 60 button Pacific Time Zone California [open]\n+ 111 option California = \"true\"\n- 9"
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1883.35,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 9/900 346130",
+        "ioAvg10": {
+          "some": 33.64,
+          "full": 26.18
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/907 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 164.72,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 7/907 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/906 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 574.99,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 8/906 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/905 346162",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      }
+    },
+    "proof": {
+      "ms": 6.98,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 10/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 330.33,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 7/905 346162",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 495.59,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 7/907 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1079.28,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 7/907 346154",
+        "ioAvg10": {
+          "some": 33.89,
+          "full": 26.69
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      }
+    },
+    "total": {
+      "ms": 2966.77,
+      "start": {
+        "loadavg": "12.01 7.60 4.38 9/900 346130",
+        "ioAvg10": {
+          "some": 33.64,
+          "full": 26.18
+        }
+      },
+      "end": {
+        "loadavg": "12.01 7.60 4.38 7/910 346169",
+        "ioAvg10": {
+          "some": 33.91,
+          "full": 26.38
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "custom-select2",
+    "url": "https://select2.org/getting-started/basic-usage/",
+    "mode": "opus",
+    "number": 3,
+    "at": "2026-11-27T16:29:31.420Z"
+  },
+  "navigation": {
+    "url": "https://select2.org/getting-started/basic-usage/",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 1794,
+    "listenerQueries": 211,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 toggle Select2 = \"false\"\n2 toggle __search = \"false\"\n3 link Skip to content\n4 link Select2\n5 choice Switch to light mode = \"false\" [set=__palette]\n6 button Switch to light mode\n7 choice Switch to dark mode = \"false\" [set=__palette]\n8 choice Switch to system preference = \"false\" [set=__palette]\n9 button (unlabeled)\n11 link Go to repository\n12 link Home\n13 toggle __nav_2 = \"true\"\n14 button Getting started\n15 link Installation\n16 toggle Table of contents = \"false\"\n17 link Basic usage\n18 link Builds and modules\n19 toggle __nav_3 = \"false\"\n20 button Troubleshooting\n21 toggle __nav_4 = \"false\"\n22 button Configuration\n23 link Appearance\n24 link Options\n25 toggle __nav_7 = \"false\"\n26 button Data sources\n27 link Dropdown\n28 link Selections\n29 link Dynamic option creation\n30 link Placeholders\n31 link Search\n32 toggle __nav_13 = \"false\"\n33 button Programmatic control\n34 link Internationalization\n35 toggle __nav_15 = \"false\"\n36 button Advanced\n37 toggle __nav_15_2 = \"false\"\n38 toggle __nav_16 = \"false\"\n39 button Upgrading\n40 link Single select boxes\n41 link Multi-select boxes (pillbox)\n# Open menu: dialog\n10 text Search\n# Single select boxes ¶\n42 link Permanent link\n43 dropdown Select2 can take a regular select box like this... {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n45 dropdown Alaska {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n46 dropdown (unlabeled)\n47 button Copy to clipboard\n48 button Copy to clipboard\n49 link $(document).ready()\n# Multi-select boxes (pillbox) ¶\n50 link Permanent link\n52 dropdown attribute. {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n53 text Search\n54 button Copy to clipboard\n55 button Copy to clipboard\n56 link @kevin-brown\n57 link @codingjoe\n58 link Material for MkDocs",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 580,
+    "html": 16312,
+    "aria": 1475,
+    "htmlBytes": 54920,
+    "viewBytes": 2386
+  },
+  "coverage": [
+    {
+      "key": "state",
+      "label": "state",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "d83243f271b5fff46ed5e52b",
+    "sections": [],
+    "candidates": 1,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 45,
+      "question": "Alaska",
+      "required": true,
+      "expectedKey": "state",
+      "binding": "state",
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 45,
+      "key": "state",
+      "label": "California",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "California",
+      "onPage": "California",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 1,
+    "needs": 0,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "hash": "d83243f271b5fff46ed5e52b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "196ca368c6826c084d08efca",
+        "source": "custom-select2",
+        "company": "Select2",
+        "bindings": [
+          "state"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://select2.org/getting-started/basic-usage/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/stylesheets/main.342714a4.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/stylesheets/palette.06af60db.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/gh/jquery/jquery@4.0.0/dist/jquery.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.googleapis.com/css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/overrides/custom.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/images/logo.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://avatars.githubusercontent.com/u/1991850",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://avatars.githubusercontent.com/u/1772890",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/javascripts/bundle.13a4f30d.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.full.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq38.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/javascripts/workers/search.d50fe291.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/search/search_index.json",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/select2/select2/releases/latest",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/select2/select2",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

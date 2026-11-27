@@ -1,0 +1,110 @@
+
+> form-compiler@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: screening rules agree with the frozen labels for contact synonyms and distinct questions
+ok 1 - screening rules agree with the frozen labels for contact synonyms and distinct questions
+  ---
+  duration_ms: 13.88087
+  type: 'test'
+  ...
+# Subtest: proves values, refuses the commit target, and blocks POST and GET from input handlers
+ok 2 - proves values, refuses the commit target, and blocks POST and GET from input handlers
+  ---
+  duration_ms: 4926.037931
+  type: 'test'
+  ...
+# Subtest: detects a click-only div, a shadow input and an iframe control
+ok 3 - detects a click-only div, a shadow input and an iframe control
+  ---
+  duration_ms: 5643.730031
+  type: 'test'
+  ...
+# Subtest: resolves a cached upload and text fill after generated IDs and values change
+ok 4 - resolves a cached upload and text fill after generated IDs and values change
+  ---
+  duration_ms: 3273.884234
+  type: 'test'
+  ...
+# Subtest: replays duplicate fields at their structural position
+ok 5 - replays duplicate fields at their structural position
+  ---
+  duration_ms: 2606.392135
+  type: 'test'
+  ...
+# Subtest: preserves the literal label of a picker beside a changed value
+ok 6 - preserves the literal label of a picker beside a changed value
+  ---
+  duration_ms: 5319.652129
+  type: 'test'
+  ...
+# Subtest: ignores a verification widget beside a usable form and binds only the remaining question
+ok 7 - ignores a verification widget beside a usable form and binds only the remaining question
+  ---
+  duration_ms: 2357.682873
+  type: 'test'
+  ...
+# Subtest: reuses applicant bindings across companies with different screening questions
+ok 8 - reuses applicant bindings across companies with different screening questions
+  ---
+  duration_ms: 3296.635364
+  type: 'test'
+  ...
+# Subtest: Select2 opens on mouse down, searches its new list, and reads the backing select
+ok 9 - Select2 opens on mouse down, searches its new list, and reads the backing select
+  ---
+  duration_ms: 2015.926205
+  type: 'test'
+  ...
+# Subtest: opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+ok 10 - opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+  ---
+  duration_ms: 2556.108989
+  type: 'test'
+  ...
+# Subtest: stops at an account form even when the email input is observable
+ok 11 - stops at an account form even when the email input is observable
+  ---
+  duration_ms: 3050.024946
+  type: 'test'
+  ...
+# Subtest: opens a react-select input with a verified ArrowDown and proves the selected label
+ok 12 - opens a react-select input with a verified ArrowDown and proves the selected label
+  ---
+  duration_ms: 3908.768012
+  type: 'test'
+  ...
+# Subtest: proves a pending file selection after replacement and rejects a different file with the same name
+ok 13 - proves a pending file selection after replacement and rejects a different file with the same name
+  ---
+  duration_ms: 3095.424583
+  type: 'test'
+  ...
+# Subtest: waits for results from the search prefix, ignores a same-named city elsewhere, and proves the choice
+ok 14 - waits for results from the search prefix, ignores a same-named city elsewhere, and proves the choice
+  ---
+  duration_ms: 2912.237972
+  type: 'test'
+  ...
+# Subtest: compiler-authored copy avoids indirect action prompts
+ok 15 - compiler-authored copy avoids indirect action prompts
+  ---
+  duration_ms: 164.623448
+  type: 'test'
+  ...
+# Subtest: the frozen fence releases only approved option GETs and refuses redirects
+ok 16 - the frozen fence releases only approved option GETs and refuses redirects
+  ---
+  duration_ms: 3.239693
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45443.197196

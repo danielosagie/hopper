@@ -1,0 +1,4810 @@
+{
+  "local": {
+    "sections": {
+      "6a665d34ba6449cd3cf198c1": {
+        "name": "applicant",
+        "hash": "6a665d34ba6449cd3cf198c1",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "city",
+          "company",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "af056fb81e4639a7821f86f9": {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "cfacac5ffd697a1b0e547227": {
+        "name": "screening",
+        "hash": "cfacac5ffd697a1b0e547227",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "What is your current or previous job title? *"
+          },
+          "country",
+          {
+            "needs-answer": "Are you authorized to work in the location(s) you selected in your previous response? *"
+          },
+          {
+            "needs-answer": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *"
+          },
+          {
+            "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+          },
+          {
+            "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+          },
+          {
+            "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "195101a73e00f9a390a18cd8": {
+        "name": "screening",
+        "hash": "195101a73e00f9a390a18cd8",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Are you currently a Wealthfront client? ✱"
+          },
+          {
+            "needs-answer": "Why are you interested in Wealthfront? ✱"
+          },
+          "source",
+          "skip",
+          "sponsor",
+          {
+            "needs-answer": "Highest Education Completed? ✱"
+          },
+          "skip",
+          {
+            "needs-answer": "What was your major field of study? ✱"
+          },
+          {
+            "needs-answer": "What university did you attend? ✱"
+          },
+          {
+            "needs-answer": "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱"
+          },
+          {
+            "needs-answer": "Are you able to work from one of our offices at least two days per week? ✱"
+          },
+          {
+            "needs-answer": "What is most important to you in your next role? ✱"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "d64051c1ff0d0366fc25a432": {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "194c7f7c397e570c33bc1e79": {
+        "name": "applicant",
+        "hash": "194c7f7c397e570c33bc1e79",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "72d3b58f8b0e89055736a563": {
+        "name": "links",
+        "hash": "72d3b58f8b0e89055736a563",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      "7bb827600d51bf9ca0ca6560": {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "d974227ccc31c0c425f965f4": {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "94c675a568dc8826bf4824a3": {
+        "name": "links",
+        "hash": "94c675a568dc8826bf4824a3",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "4eaf6f47430e997491343a56": {
+        "name": "screening",
+        "hash": "4eaf6f47430e997491343a56",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+          },
+          "sponsor",
+          "source",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "196ca368c6826c084d08efca": {
+        "name": "applicant",
+        "hash": "196ca368c6826c084d08efca",
+        "source": "custom-select2",
+        "company": "Select2",
+        "bindings": [
+          "state"
+        ]
+      },
+      "bfd0c578b4f42f9980b86d39": {
+        "name": "applicant",
+        "hash": "bfd0c578b4f42f9980b86d39",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "910e882c3e29b64490ed8f80": {
+        "name": "documents",
+        "hash": "910e882c3e29b64490ed8f80",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "e60948a2e2861192039e14e6": {
+        "name": "screening",
+        "hash": "e60948a2e2861192039e14e6",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Why do you want to join Figma? *"
+          },
+          {
+            "needs-answer": "From where do you intend to work? *"
+          },
+          "authorized",
+          {
+            "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "827d09b3c9d6b6ff14907fa6": {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-figma",
+        "company": "figma",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      },
+      "8c175b66fdb73edcac8a442d": {
+        "name": "documents",
+        "hash": "8c175b66fdb73edcac8a442d",
+        "source": "lever-palantir",
+        "company": "palantir",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "c9d4c2f0a6c099c0470c9100": {
+        "name": "applicant",
+        "hash": "c9d4c2f0a6c099c0470c9100",
+        "source": "lever-palantir",
+        "company": "palantir",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "b8eb809afaa402db109d50e2": {
+        "name": "links",
+        "hash": "b8eb809afaa402db109d50e2",
+        "source": "lever-palantir",
+        "company": "palantir",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website"
+        ]
+      },
+      "240f3f6c2fc8fa2bea1b1456": {
+        "name": "screening",
+        "hash": "240f3f6c2fc8fa2bea1b1456",
+        "source": "lever-palantir",
+        "company": "palantir",
+        "bindings": [
+          {
+            "needs-answer": "Language Skill(s) (Check all that apply) ✱"
+          },
+          "skip",
+          "skip",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱"
+          },
+          "source",
+          {
+            "needs-answer": "Do you currently hold an active US security clearance? ✱"
+          },
+          {
+            "needs-answer": "Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements. ✱"
+          },
+          "skip",
+          "skip",
+          {
+            "needs-answer": "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we process your data. Your decision to opt in or out of this tooling will not impact your candidacy. ✱"
+          },
+          {
+            "needs-answer": "Please share my resume and contact information with external Palantir partners for job seeking purposes. ✱"
+          },
+          {
+            "needs-answer": "Are you a resident of California? ✱"
+          },
+          "skip",
+          "skip"
+        ]
+      },
+      "65a14c14ad8726fae4794317": {
+        "name": "screening",
+        "hash": "65a14c14ad8726fae4794317",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "first",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Are you able to work from our US office three days per week?"
+          },
+          {
+            "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+          },
+          {
+            "needs-answer": "What technical domain do you prefer to work in and have most expertise with?"
+          },
+          "years",
+          {
+            "needs-answer": "Applicant Arbitration Agreement Acknowledgement"
+          },
+          {
+            "needs-answer": "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+          },
+          "skip"
+        ]
+      },
+      "f8711cd3d8e4af808977d494": {
+        "name": "documents",
+        "hash": "f8711cd3d8e4af808977d494",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "0884e9c037acbe2244af60b9": {
+        "name": "links",
+        "hash": "0884e9c037acbe2244af60b9",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "589b3889f4beb5cd23425cd5": {
+        "name": "fixture",
+        "hash": "589b3889f4beb5cd23425cd5",
+        "source": "custom-jqueryui",
+        "company": "jQuery UI",
+        "bindings": [
+          "date"
+        ]
+      },
+      "061f28b3e560c475c9b00b4b": {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "90cbc84dbc5b6e6801d21326": {
+        "name": "screening",
+        "hash": "90cbc84dbc5b6e6801d21326",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "skip",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "authorized",
+          "sponsor",
+          "consent",
+          {
+            "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+          },
+          {
+            "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+          },
+          {
+            "needs-answer": "Candidate AI Usage Attestation: *"
+          }
+        ]
+      },
+      "0332b46bb2a1234ced67c06a": {
+        "name": "links",
+        "hash": "0332b46bb2a1234ced67c06a",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "3e53edfc87ff426c9b403ccc": {
+        "name": "screening",
+        "hash": "3e53edfc87ff426c9b403ccc",
+        "source": "lever-zoox",
+        "company": "zoox",
+        "bindings": [
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "first",
+          {
+            "needs-answer": "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you obtained such status. ✱"
+          },
+          "sponsor",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "b53953800bb05aadf4deb8b0": {
+        "name": "links",
+        "hash": "b53953800bb05aadf4deb8b0",
+        "source": "lever-zoox",
+        "company": "zoox",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      },
+      "1628dc8b53f79d682853a616": {
+        "name": "applicant",
+        "hash": "1628dc8b53f79d682853a616",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "email",
+          "full",
+          "phone",
+          "phone",
+          "phone",
+          "phone",
+          "phone",
+          "phone",
+          "phone",
+          "phone"
+        ]
+      },
+      "f406bf99b9ce69922fc1d6ca": {
+        "name": "screening",
+        "hash": "f406bf99b9ce69922fc1d6ca",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Have you partnered with Engineers and PMs to build software products?"
+          },
+          {
+            "needs-answer": "What’s a project you’re most proud of?"
+          },
+          {
+            "needs-answer": "What does “AI-first” mean in your day-to-day workflow?"
+          },
+          "skip",
+          {
+            "needs-answer": "Are you based in NYC or open to relocating to NYC?"
+          }
+        ]
+      },
+      "65bea8c07cf4d0fce191d736": {
+        "name": "screening",
+        "hash": "65bea8c07cf4d0fce191d736",
+        "source": "greenhouse-cloudflare",
+        "company": "cloudflare",
+        "bindings": [
+          "resume",
+          "skip",
+          "skip",
+          "source",
+          "relocate",
+          "sponsor",
+          {
+            "needs-answer": "Acknowledge/Confirm"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "7313fd31e9404e10ecf16de7": {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "c8c32d55200a55e2104ac6bf": {
+        "name": "links",
+        "hash": "c8c32d55200a55e2104ac6bf",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      "9bb1b40fbdb5a16be9da5cf8": {
+        "name": "screening",
+        "hash": "9bb1b40fbdb5a16be9da5cf8",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "authorized"
+        ]
+      },
+      "2e8bb460cd78c96b10fb9e2b": {
+        "name": "applicant",
+        "hash": "2e8bb460cd78c96b10fb9e2b",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "country",
+          "email",
+          "full"
+        ]
+      },
+      "49e8242790966b1ecc28ce53": {
+        "name": "documents",
+        "hash": "49e8242790966b1ecc28ce53",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "36ef28fc00e19228263ab3ac": {
+        "name": "links",
+        "hash": "36ef28fc00e19228263ab3ac",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "384e319fecc61d0221b55df9": {
+        "name": "screening",
+        "hash": "384e319fecc61d0221b55df9",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Are you based in a EU or equivalent timezone?"
+          },
+          "availability",
+          {
+            "needs-answer": "What would you want to work on? Tell us about the features you would want to implement in your first month."
+          },
+          {
+            "needs-answer": "Tell us about a time you had to put your PM hat on to solve a complex product problem."
+          },
+          {
+            "needs-answer": "What are you extremely good at? What could you teach the team?"
+          },
+          "skip"
+        ]
+      },
+      "52a3a4d19cf30dc82c6926d9": {
+        "name": "documents",
+        "hash": "52a3a4d19cf30dc82c6926d9",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "photo"
+        ]
+      },
+      "d59793bd55d65a0e05b6670e": {
+        "name": "fixture",
+        "hash": "d59793bd55d65a0e05b6670e",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "title",
+          "price",
+          "category",
+          "condition",
+          "description"
+        ]
+      },
+      "cb1debe5c0b788a5192db975": {
+        "name": "applicant",
+        "hash": "cb1debe5c0b788a5192db975",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "933518f77cbc8bd55d4cc910": {
+        "name": "screening",
+        "hash": "933518f77cbc8bd55d4cc910",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "authorized",
+          "consent",
+          "authorized",
+          {
+            "needs-answer": "In what cities are you available to work? *"
+          },
+          {
+            "needs-answer": "Please select all the languages you speak fluently. *"
+          },
+          "source",
+          {
+            "needs-answer": "Voluntary Self-Identification of Gender: *"
+          },
+          {
+            "needs-answer": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      "8c78e42a2ae71202df4d233e": {
+        "name": "links",
+        "hash": "8c78e42a2ae71202df4d233e",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website"
+        ]
+      },
+      "d849127b619b0c60fc3607da": {
+        "name": "screening",
+        "hash": "d849127b619b0c60fc3607da",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "skip",
+          "skip"
+        ]
+      },
+      "053fbcec3b410ba37882d72b": {
+        "name": "documents",
+        "hash": "053fbcec3b410ba37882d72b",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "photo"
+        ]
+      },
+      "5a3c401a8136ac0b621885c5": {
+        "name": "fixture",
+        "hash": "5a3c401a8136ac0b621885c5",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "title",
+          "description",
+          "category",
+          "condition",
+          "price"
+        ]
+      },
+      "9acfb0911b1e5af3f625f7f9": {
+        "name": "applicant",
+        "hash": "9acfb0911b1e5af3f625f7f9",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "ce8bb63c401a5df4fb76c54f": {
+        "name": "screening",
+        "hash": "ce8bb63c401a5df4fb76c54f",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "What are your pronouns? *"
+          },
+          {
+            "needs-answer": "What college/university do you attend? *"
+          },
+          {
+            "needs-answer": "What is your expected graduation date? *"
+          },
+          "skip",
+          "sponsor",
+          {
+            "needs-answer": "Are you available to work full-time for 10 weeks starting June 2027? *"
+          },
+          {
+            "needs-answer": "Have you ever worked at MongoDB before? *"
+          },
+          "skip",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          {
+            "needs-answer": "Gender Identity (Select one) *"
+          },
+          {
+            "needs-answer": "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      "22b4db8f0e6b511e75cdbb90": {
+        "name": "links",
+        "hash": "22b4db8f0e6b511e75cdbb90",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "049978ee97ac172ed7307f03": {
+        "name": "screening",
+        "hash": "049978ee97ac172ed7307f03",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "skip",
+          "skip"
+        ]
+      },
+      "a17e0ef573727b3c45bf2e43": {
+        "name": "applicant",
+        "hash": "a17e0ef573727b3c45bf2e43",
+        "source": "ashby-modal",
+        "company": "modal",
+        "bindings": [
+          "email",
+          "full"
+        ]
+      },
+      "7f2e3cde8c0a728ce76235b9": {
+        "name": "screening",
+        "hash": "7f2e3cde8c0a728ce76235b9",
+        "source": "ashby-modal",
+        "company": "modal",
+        "bindings": [
+          {
+            "needs-answer": "Are you excited and able to work from our office 5 days a week?"
+          }
+        ]
+      },
+      "ca15271b15fffac97c2f15d2": {
+        "name": "applicant",
+        "hash": "ca15271b15fffac97c2f15d2",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "4d7212f8147bec34251362dd": {
+        "name": "screening",
+        "hash": "4d7212f8147bec34251362dd",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "skip",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+          },
+          "skip",
+          {
+            "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+          },
+          "skip",
+          {
+            "needs-answer": "I acknowledge"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "5cc0afd18c75a35e279b3706": {
+        "name": "applicant",
+        "hash": "5cc0afd18c75a35e279b3706",
+        "source": "lever-ro",
+        "company": "ro",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "cd32fa1d1dd0b481a812d7c9": {
+        "name": "screening",
+        "hash": "cd32fa1d1dd0b481a812d7c9",
+        "source": "lever-ro",
+        "company": "ro",
+        "bindings": [
+          "sponsor",
+          "source",
+          {
+            "needs-answer": "What is your expected compensation range? ✱"
+          },
+          {
+            "needs-answer": "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱"
+          },
+          {
+            "needs-answer": "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "19001ed6fc985f9d2dde2ae3": {
+        "name": "screening",
+        "hash": "19001ed6fc985f9d2dde2ae3",
+        "source": "ashby-cohere",
+        "company": "cohere",
+        "bindings": [
+          "authorized",
+          "sponsor"
+        ]
+      },
+      "c69fc1d50bf3287d0a81da11": {
+        "name": "applicant",
+        "hash": "c69fc1d50bf3287d0a81da11",
+        "source": "greenhouse-reddit",
+        "company": "reddit",
+        "bindings": [
+          "city",
+          "company",
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "f7b10a147cbd9d48ae90ea61": {
+        "name": "screening",
+        "hash": "f7b10a147cbd9d48ae90ea61",
+        "source": "greenhouse-reddit",
+        "company": "reddit",
+        "bindings": [
+          "skip",
+          "source",
+          "authorized",
+          "sponsor",
+          "consent"
+        ]
+      },
+      "67589c1649b32358a373cafb": {
+        "name": "screening",
+        "hash": "67589c1649b32358a373cafb",
+        "source": "lever-sep",
+        "company": "sep",
+        "bindings": [
+          "salary",
+          "source",
+          "years",
+          "authorized",
+          "sponsor",
+          "authorized",
+          {
+            "needs-answer": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱"
+          },
+          "location",
+          {
+            "needs-answer": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+          },
+          "github",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "a95c2b80e85ec34e58d91d8c": {
+        "name": "applicant",
+        "hash": "a95c2b80e85ec34e58d91d8c",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "email",
+          "full",
+          "location"
+        ]
+      },
+      "5e5d40e17bcff449d9cc20a5": {
+        "name": "screening",
+        "hash": "5e5d40e17bcff449d9cc20a5",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "a102527f6cb45ca07ad16693": {
+        "name": "links",
+        "hash": "a102527f6cb45ca07ad16693",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "3fb66b13b549d7229a1123dd": {
+        "name": "screening",
+        "hash": "3fb66b13b549d7229a1123dd",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "skip",
+          "source",
+          "skip",
+          {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+          },
+          {
+            "needs-answer": "What is your preferred office location? *"
+          },
+          {
+            "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+          },
+          "skip",
+          "skip",
+          {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          {
+            "needs-answer": "What is your military status? *"
+          },
+          {
+            "needs-answer": "What is your disability status? *"
+          },
+          "skip",
+          {
+            "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      "0cdc736c80a3152c94e5e73a": {
+        "name": "screening",
+        "hash": "0cdc736c80a3152c94e5e73a",
+        "source": "lever-infinit",
+        "company": "infinit",
+        "bindings": [
+          {
+            "needs-answer": "Do you have FinTech or Banking experience? ✱"
+          },
+          {
+            "needs-answer": "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱"
+          },
+          {
+            "needs-answer": "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱"
+          },
+          {
+            "needs-answer": "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+          },
+          "salary",
+          "sponsor",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "fe57ce9a391af92d67f7664d": {
+        "name": "screening",
+        "hash": "fe57ce9a391af92d67f7664d",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "sponsor",
+          {
+            "needs-answer": "Are you able to come into the office four days per week?"
+          },
+          {
+            "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+          },
+          {
+            "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+          },
+          {
+            "needs-answer": "Exercise Submission (Shared URL)"
+          },
+          "skip"
+        ]
+      },
+      "81534069c23b65fa46a64da6": {
+        "name": "screening",
+        "hash": "81534069c23b65fa46a64da6",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "Discipline *"
+          },
+          {
+            "needs-answer": "Start date month *"
+          },
+          {
+            "needs-answer": "Start date year *"
+          },
+          {
+            "needs-answer": "End date month *"
+          },
+          {
+            "needs-answer": "End date year *"
+          },
+          "source",
+          {
+            "needs-answer": "Do you require work authorization? *"
+          },
+          {
+            "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+          },
+          {
+            "needs-answer": "Would you require an export license under the circumstances described below? *"
+          },
+          {
+            "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Please review and acknowledge our Candidate Privacy Policy linked below: *"
+          },
+          {
+            "needs-answer": "Please provide your full legal name as it appears on your government ID *"
+          },
+          {
+            "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+          },
+          {
+            "needs-answer": "Please indicate your gender *"
+          },
+          {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          }
+        ]
+      },
+      "ea45ae4ae213199ce81255f5": {
+        "name": "applicant",
+        "hash": "ea45ae4ae213199ce81255f5",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "email",
+          "first",
+          "first",
+          "last",
+          "last",
+          "phone"
+        ]
+      },
+      "390258decb080b0738d30ac5": {
+        "name": "documents",
+        "hash": "390258decb080b0738d30ac5",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "222939e4b786827478adabfa": {
+        "name": "screening",
+        "hash": "222939e4b786827478adabfa",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "skip",
+          "skip",
+          "city",
+          "authorized",
+          "source",
+          "cover",
+          {
+            "needs-answer": "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?"
+          },
+          {
+            "needs-answer": "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+          },
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      }
+    },
+    "forms": {
+      "c8fc92d4c428bf8d7a07a0d0": {
+        "hash": "c8fc92d4c428bf8d7a07a0d0",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "6a665d34ba6449cd3cf198c1",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "city",
+              "company",
+              "country",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "cfacac5ffd697a1b0e547227",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "School *"
+              },
+              {
+                "needs-answer": "Degree *"
+              },
+              {
+                "needs-answer": "What is your current or previous job title? *"
+              },
+              "country",
+              {
+                "needs-answer": "Are you authorized to work in the location(s) you selected in your previous response? *"
+              },
+              {
+                "needs-answer": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *"
+              },
+              {
+                "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+              },
+              {
+                "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+              },
+              {
+                "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "36e054d4f6d29bc2a1194839": {
+        "hash": "36e054d4f6d29bc2a1194839",
+        "sections": [
+          {
+            "name": "screening",
+            "hash": "195101a73e00f9a390a18cd8",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Are you currently a Wealthfront client? ✱"
+              },
+              {
+                "needs-answer": "Why are you interested in Wealthfront? ✱"
+              },
+              "source",
+              "skip",
+              "sponsor",
+              {
+                "needs-answer": "Highest Education Completed? ✱"
+              },
+              "skip",
+              {
+                "needs-answer": "What was your major field of study? ✱"
+              },
+              {
+                "needs-answer": "What university did you attend? ✱"
+              },
+              {
+                "needs-answer": "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱"
+              },
+              {
+                "needs-answer": "Are you able to work from one of our offices at least two days per week? ✱"
+              },
+              {
+                "needs-answer": "What is most important to you in your next role? ✱"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "194c7f7c397e570c33bc1e79",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "72d3b58f8b0e89055736a563",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "linkedin",
+              "website",
+              "website"
+            ]
+          }
+        ]
+      },
+      "d042b1647b00fb58398a2a92": {
+        "hash": "d042b1647b00fb58398a2a92",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-notion",
+            "company": "notion",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-notion",
+            "company": "notion",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "94c675a568dc8826bf4824a3",
+            "source": "ashby-notion",
+            "company": "notion",
+            "bindings": [
+              "linkedin"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "4eaf6f47430e997491343a56",
+            "source": "ashby-notion",
+            "company": "notion",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+              },
+              "sponsor",
+              "source",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "d83243f271b5fff46ed5e52b": {
+        "hash": "d83243f271b5fff46ed5e52b",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "196ca368c6826c084d08efca",
+            "source": "custom-select2",
+            "company": "Select2",
+            "bindings": [
+              "state"
+            ]
+          }
+        ]
+      },
+      "41fde5ef71613dd608974a6d": {
+        "hash": "41fde5ef71613dd608974a6d",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "bfd0c578b4f42f9980b86d39",
+            "source": "greenhouse-figma",
+            "company": "figma",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "910e882c3e29b64490ed8f80",
+            "source": "greenhouse-figma",
+            "company": "figma",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "e60948a2e2861192039e14e6",
+            "source": "greenhouse-figma",
+            "company": "figma",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Why do you want to join Figma? *"
+              },
+              {
+                "needs-answer": "From where do you intend to work? *"
+              },
+              "authorized",
+              {
+                "needs-answer": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-figma",
+            "company": "figma",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "fc27084e2b281deeaa279152": {
+        "hash": "fc27084e2b281deeaa279152",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "8c175b66fdb73edcac8a442d",
+            "source": "lever-palantir",
+            "company": "palantir",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "c9d4c2f0a6c099c0470c9100",
+            "source": "lever-palantir",
+            "company": "palantir",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "b8eb809afaa402db109d50e2",
+            "source": "lever-palantir",
+            "company": "palantir",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "240f3f6c2fc8fa2bea1b1456",
+            "source": "lever-palantir",
+            "company": "palantir",
+            "bindings": [
+              {
+                "needs-answer": "Language Skill(s) (Check all that apply) ✱"
+              },
+              "skip",
+              "skip",
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱"
+              },
+              "source",
+              {
+                "needs-answer": "Do you currently hold an active US security clearance? ✱"
+              },
+              {
+                "needs-answer": "Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements. ✱"
+              },
+              "skip",
+              "skip",
+              {
+                "needs-answer": "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we process your data. Your decision to opt in or out of this tooling will not impact your candidacy. ✱"
+              },
+              {
+                "needs-answer": "Please share my resume and contact information with external Palantir partners for job seeking purposes. ✱"
+              },
+              {
+                "needs-answer": "Are you a resident of California? ✱"
+              },
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "d9c9f9743d9d991637719fec": {
+        "hash": "d9c9f9743d9d991637719fec",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "65a14c14ad8726fae4794317",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "first",
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "Are you able to work from our US office three days per week?"
+              },
+              {
+                "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+              },
+              {
+                "needs-answer": "What technical domain do you prefer to work in and have most expertise with?"
+              },
+              "years",
+              {
+                "needs-answer": "Applicant Arbitration Agreement Acknowledgement"
+              },
+              {
+                "needs-answer": "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+              },
+              "skip"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "f8711cd3d8e4af808977d494",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0884e9c037acbe2244af60b9",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "6bfaf3c591e197ac734bcb7d": {
+        "hash": "6bfaf3c591e197ac734bcb7d",
+        "sections": [
+          {
+            "name": "fixture",
+            "hash": "589b3889f4beb5cd23425cd5",
+            "source": "custom-flatpickr",
+            "company": "flatpickr",
+            "bindings": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "6f9e9b273dcf69acba485347": {
+        "hash": "6f9e9b273dcf69acba485347",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "90cbc84dbc5b6e6801d21326",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "skip",
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "authorized",
+              "sponsor",
+              "consent",
+              {
+                "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+              },
+              {
+                "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+              },
+              {
+                "needs-answer": "Candidate AI Usage Attestation: *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0332b46bb2a1234ced67c06a",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "db8377af32f106d1b8522942": {
+        "hash": "db8377af32f106d1b8522942",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-zoox",
+            "company": "zoox",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "194c7f7c397e570c33bc1e79",
+            "source": "lever-zoox",
+            "company": "zoox",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "3e53edfc87ff426c9b403ccc",
+            "source": "lever-zoox",
+            "company": "zoox",
+            "bindings": [
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "first",
+              {
+                "needs-answer": "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you obtained such status. ✱"
+              },
+              "sponsor",
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "b53953800bb05aadf4deb8b0",
+            "source": "lever-zoox",
+            "company": "zoox",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "3e94c34c34e8fff7d09358b0": {
+        "hash": "3e94c34c34e8fff7d09358b0",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "1628dc8b53f79d682853a616",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "email",
+              "full",
+              "phone",
+              "phone",
+              "phone",
+              "phone",
+              "phone",
+              "phone",
+              "phone",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "94c675a568dc8826bf4824a3",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "linkedin"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "f406bf99b9ce69922fc1d6ca",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Have you partnered with Engineers and PMs to build software products?"
+              },
+              {
+                "needs-answer": "What’s a project you’re most proud of?"
+              },
+              {
+                "needs-answer": "What does “AI-first” mean in your day-to-day workflow?"
+              },
+              "skip",
+              {
+                "needs-answer": "Are you based in NYC or open to relocating to NYC?"
+              }
+            ]
+          }
+        ]
+      },
+      "98e62493a393f7f961c4d63f": {
+        "hash": "98e62493a393f7f961c4d63f",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "65bea8c07cf4d0fce191d736",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "resume",
+              "skip",
+              "skip",
+              "source",
+              "relocate",
+              "sponsor",
+              {
+                "needs-answer": "Acknowledge/Confirm"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "5d94ae6295720499eda0a24b": {
+        "hash": "5d94ae6295720499eda0a24b",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "8c175b66fdb73edcac8a442d",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "9bb1b40fbdb5a16be9da5cf8",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "authorized"
+            ]
+          }
+        ]
+      },
+      "444656bfd26c4c08e1e27820": {
+        "hash": "444656bfd26c4c08e1e27820",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "2e8bb460cd78c96b10fb9e2b",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "country",
+              "email",
+              "full"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "49e8242790966b1ecc28ce53",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "36ef28fc00e19228263ab3ac",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "384e319fecc61d0221b55df9",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Are you based in a EU or equivalent timezone?"
+              },
+              "availability",
+              {
+                "needs-answer": "What would you want to work on? Tell us about the features you would want to implement in your first month."
+              },
+              {
+                "needs-answer": "Tell us about a time you had to put your PM hat on to solve a complex product problem."
+              },
+              {
+                "needs-answer": "What are you extremely good at? What could you teach the team?"
+              },
+              "skip"
+            ]
+          }
+        ]
+      },
+      "0b56c5d76cbae49ddad94d18": {
+        "hash": "0b56c5d76cbae49ddad94d18",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "52a3a4d19cf30dc82c6926d9",
+            "source": "offline-facebook",
+            "company": "Facebook",
+            "bindings": [
+              "photo"
+            ]
+          },
+          {
+            "name": "fixture",
+            "hash": "d59793bd55d65a0e05b6670e",
+            "source": "offline-facebook",
+            "company": "Facebook",
+            "bindings": [
+              "title",
+              "price",
+              "category",
+              "condition",
+              "description"
+            ]
+          }
+        ]
+      },
+      "1995273a7fe8db4ab0aa967b": {
+        "hash": "1995273a7fe8db4ab0aa967b",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "cb1debe5c0b788a5192db975",
+            "source": "greenhouse-datadog",
+            "company": "datadog",
+            "bindings": [
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-datadog",
+            "company": "datadog",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-datadog",
+            "company": "datadog",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "933518f77cbc8bd55d4cc910",
+            "source": "greenhouse-datadog",
+            "company": "datadog",
+            "bindings": [
+              "authorized",
+              "consent",
+              "authorized",
+              {
+                "needs-answer": "In what cities are you available to work? *"
+              },
+              {
+                "needs-answer": "Please select all the languages you speak fluently. *"
+              },
+              "source",
+              {
+                "needs-answer": "Voluntary Self-Identification of Gender: *"
+              },
+              {
+                "needs-answer": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+              }
+            ]
+          }
+        ]
+      },
+      "cdc00dba73cd5a57a4c00f8c": {
+        "hash": "cdc00dba73cd5a57a4c00f8c",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "8c78e42a2ae71202df4d233e",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "d849127b619b0c60fc3607da",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "e2fd765b1fafd8846f27e745": {
+        "hash": "e2fd765b1fafd8846f27e745",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "053fbcec3b410ba37882d72b",
+            "source": "offline-poshmark",
+            "company": "Poshmark",
+            "bindings": [
+              "photo"
+            ]
+          },
+          {
+            "name": "fixture",
+            "hash": "5a3c401a8136ac0b621885c5",
+            "source": "offline-poshmark",
+            "company": "Poshmark",
+            "bindings": [
+              "title",
+              "description",
+              "category",
+              "condition",
+              "price"
+            ]
+          }
+        ]
+      },
+      "272617f26eada028f5f61a12": {
+        "hash": "272617f26eada028f5f61a12",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "9acfb0911b1e5af3f625f7f9",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "ce8bb63c401a5df4fb76c54f",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "What are your pronouns? *"
+              },
+              {
+                "needs-answer": "What college/university do you attend? *"
+              },
+              {
+                "needs-answer": "What is your expected graduation date? *"
+              },
+              "skip",
+              "sponsor",
+              {
+                "needs-answer": "Are you available to work full-time for 10 weeks starting June 2027? *"
+              },
+              {
+                "needs-answer": "Have you ever worked at MongoDB before? *"
+              },
+              "skip",
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              {
+                "needs-answer": "Gender Identity (Select one) *"
+              },
+              {
+                "needs-answer": "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "22b4db8f0e6b511e75cdbb90",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "35c4912929d04c9a86068db0": {
+        "hash": "35c4912929d04c9a86068db0",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "8c78e42a2ae71202df4d233e",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "049978ee97ac172ed7307f03",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "906df5df43e0c00ccd6b36df": {
+        "hash": "906df5df43e0c00ccd6b36df",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "a17e0ef573727b3c45bf2e43",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              "email",
+              "full"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "7f2e3cde8c0a728ce76235b9",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              {
+                "needs-answer": "Are you excited and able to work from our office 5 days a week?"
+              }
+            ]
+          }
+        ]
+      },
+      "d651cdc0614ffe1f853b9964": {
+        "hash": "d651cdc0614ffe1f853b9964",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "ca15271b15fffac97c2f15d2",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "4d7212f8147bec34251362dd",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "skip",
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+              },
+              "skip",
+              {
+                "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+              },
+              "skip",
+              {
+                "needs-answer": "I acknowledge"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "93b6cc9bb3728fdc13950427": {
+        "hash": "93b6cc9bb3728fdc13950427",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "5cc0afd18c75a35e279b3706",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "cd32fa1d1dd0b481a812d7c9",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "sponsor",
+              "source",
+              {
+                "needs-answer": "What is your expected compensation range? ✱"
+              },
+              {
+                "needs-answer": "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱"
+              },
+              {
+                "needs-answer": "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "065b902e75ed3e24efff8954": {
+        "hash": "065b902e75ed3e24efff8954",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-cohere",
+            "company": "cohere",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0884e9c037acbe2244af60b9",
+            "source": "ashby-cohere",
+            "company": "cohere",
+            "bindings": [
+              "linkedin"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-cohere",
+            "company": "cohere",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "19001ed6fc985f9d2dde2ae3",
+            "source": "ashby-cohere",
+            "company": "cohere",
+            "bindings": [
+              "authorized",
+              "sponsor"
+            ]
+          }
+        ]
+      },
+      "c09c1be97374d009174fe9d7": {
+        "hash": "c09c1be97374d009174fe9d7",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "c69fc1d50bf3287d0a81da11",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "city",
+              "company",
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "f7b10a147cbd9d48ae90ea61",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "skip",
+              "source",
+              "authorized",
+              "sponsor",
+              "consent"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0332b46bb2a1234ced67c06a",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "2bb6644ad1f0d662d0bbf0f4": {
+        "hash": "2bb6644ad1f0d662d0bbf0f4",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-sep",
+            "company": "sep",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-sep",
+            "company": "sep",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "67589c1649b32358a373cafb",
+            "source": "lever-sep",
+            "company": "sep",
+            "bindings": [
+              "salary",
+              "source",
+              "years",
+              "authorized",
+              "sponsor",
+              "authorized",
+              {
+                "needs-answer": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱"
+              },
+              "location",
+              {
+                "needs-answer": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+              },
+              "github",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "fa7b6ee30b2b8293b63f5153": {
+        "hash": "fa7b6ee30b2b8293b63f5153",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "a95c2b80e85ec34e58d91d8c",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "email",
+              "full",
+              "location"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "5e5d40e17bcff449d9cc20a5",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "a102527f6cb45ca07ad16693",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "73fa5fb0f610594dd582f656": {
+        "hash": "73fa5fb0f610594dd582f656",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "3fb66b13b549d7229a1123dd",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "skip",
+              "source",
+              "skip",
+              {
+                "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+              },
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+              },
+              {
+                "needs-answer": "What is your preferred office location? *"
+              },
+              {
+                "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+              },
+              "skip",
+              "skip",
+              {
+                "needs-answer": "What is your race or ethnicity? *"
+              },
+              {
+                "needs-answer": "What is your military status? *"
+              },
+              {
+                "needs-answer": "What is your disability status? *"
+              },
+              "skip",
+              {
+                "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "331dd2ff92bf8df28d38116a": {
+        "hash": "331dd2ff92bf8df28d38116a",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "194c7f7c397e570c33bc1e79",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "0cdc736c80a3152c94e5e73a",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              {
+                "needs-answer": "Do you have FinTech or Banking experience? ✱"
+              },
+              {
+                "needs-answer": "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱"
+              },
+              {
+                "needs-answer": "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱"
+              },
+              {
+                "needs-answer": "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+              },
+              "salary",
+              "sponsor",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "7e54234a4a9f46e7b9a927d8": {
+        "hash": "7e54234a4a9f46e7b9a927d8",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "fe57ce9a391af92d67f7664d",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "sponsor",
+              {
+                "needs-answer": "Are you able to come into the office four days per week?"
+              },
+              {
+                "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+              },
+              {
+                "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+              },
+              {
+                "needs-answer": "Exercise Submission (Shared URL)"
+              },
+              "skip"
+            ]
+          }
+        ]
+      },
+      "3acb2554e1758399ffff3b86": {
+        "hash": "3acb2554e1758399ffff3b86",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "81534069c23b65fa46a64da6",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "School *"
+              },
+              {
+                "needs-answer": "Degree *"
+              },
+              {
+                "needs-answer": "Discipline *"
+              },
+              {
+                "needs-answer": "Start date month *"
+              },
+              {
+                "needs-answer": "Start date year *"
+              },
+              {
+                "needs-answer": "End date month *"
+              },
+              {
+                "needs-answer": "End date year *"
+              },
+              "source",
+              {
+                "needs-answer": "Do you require work authorization? *"
+              },
+              {
+                "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+              },
+              {
+                "needs-answer": "Would you require an export license under the circumstances described below? *"
+              },
+              {
+                "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Please review and acknowledge our Candidate Privacy Policy linked below: *"
+              },
+              {
+                "needs-answer": "Please provide your full legal name as it appears on your government ID *"
+              },
+              {
+                "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+              },
+              {
+                "needs-answer": "Please indicate your gender *"
+              },
+              {
+                "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+              },
+              {
+                "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "938f9d7ad24684c224e9e2e4": {
+        "hash": "938f9d7ad24684c224e9e2e4",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "ea45ae4ae213199ce81255f5",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "email",
+              "first",
+              "first",
+              "last",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "390258decb080b0738d30ac5",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "222939e4b786827478adabfa",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "skip",
+              "skip",
+              "city",
+              "authorized",
+              "source",
+              "cover",
+              {
+                "needs-answer": "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?"
+              },
+              {
+                "needs-answer": "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+              },
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0884e9c037acbe2244af60b9",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "opus": {
+    "sections": {
+      "6a665d34ba6449cd3cf198c1": {
+        "name": "applicant",
+        "hash": "6a665d34ba6449cd3cf198c1",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "city",
+          "company",
+          "country",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "af056fb81e4639a7821f86f9": {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "cfacac5ffd697a1b0e547227": {
+        "name": "screening",
+        "hash": "cfacac5ffd697a1b0e547227",
+        "source": "greenhouse-stripe",
+        "company": "stripe",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "What is your current or previous job title? *"
+          },
+          {
+            "needs-answer": "Please select the country or countries you anticipate working in for the role in which you are applying. *"
+          },
+          {
+            "needs-answer": "Are you authorized to work in the location(s) you selected in your previous response? *"
+          },
+          {
+            "needs-answer": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *"
+          },
+          {
+            "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+          },
+          {
+            "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+          },
+          {
+            "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "196ca368c6826c084d08efca": {
+        "name": "applicant",
+        "hash": "196ca368c6826c084d08efca",
+        "source": "custom-select2",
+        "company": "Select2",
+        "bindings": [
+          "state"
+        ]
+      },
+      "589b3889f4beb5cd23425cd5": {
+        "name": "fixture",
+        "hash": "589b3889f4beb5cd23425cd5",
+        "source": "custom-jqueryui",
+        "company": "jQuery UI",
+        "bindings": [
+          "date"
+        ]
+      },
+      "061f28b3e560c475c9b00b4b": {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-cloudflare",
+        "company": "cloudflare",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "65bea8c07cf4d0fce191d736": {
+        "name": "screening",
+        "hash": "65bea8c07cf4d0fce191d736",
+        "source": "greenhouse-cloudflare",
+        "company": "cloudflare",
+        "bindings": [
+          "skip",
+          "skip",
+          "linkedin",
+          "source",
+          "relocate",
+          "sponsor",
+          {
+            "needs-answer": "Acknowledge/Confirm"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "2e8bb460cd78c96b10fb9e2b": {
+        "name": "applicant",
+        "hash": "2e8bb460cd78c96b10fb9e2b",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "country",
+          "email",
+          "full"
+        ]
+      },
+      "49e8242790966b1ecc28ce53": {
+        "name": "documents",
+        "hash": "49e8242790966b1ecc28ce53",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "36ef28fc00e19228263ab3ac": {
+        "name": "links",
+        "hash": "36ef28fc00e19228263ab3ac",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "384e319fecc61d0221b55df9": {
+        "name": "screening",
+        "hash": "384e319fecc61d0221b55df9",
+        "source": "ashby-linear",
+        "company": "linear",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Are you based in a EU or equivalent timezone?"
+          },
+          "availability",
+          {
+            "needs-answer": "What would you want to work on? Tell us about the features you would want to implement in your first month."
+          },
+          {
+            "needs-answer": "Tell us about a time you had to put your PM hat on to solve a complex product problem."
+          },
+          {
+            "needs-answer": "What are you extremely good at? What could you teach the team?"
+          },
+          "skip"
+        ]
+      },
+      "52a3a4d19cf30dc82c6926d9": {
+        "name": "documents",
+        "hash": "52a3a4d19cf30dc82c6926d9",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "photo"
+        ]
+      },
+      "d59793bd55d65a0e05b6670e": {
+        "name": "fixture",
+        "hash": "d59793bd55d65a0e05b6670e",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "title",
+          "price",
+          "category",
+          "condition",
+          "description"
+        ]
+      },
+      "d64051c1ff0d0366fc25a432": {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "7313fd31e9404e10ecf16de7": {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "8c78e42a2ae71202df4d233e": {
+        "name": "links",
+        "hash": "8c78e42a2ae71202df4d233e",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website"
+        ]
+      },
+      "d849127b619b0c60fc3607da": {
+        "name": "screening",
+        "hash": "d849127b619b0c60fc3607da",
+        "source": "lever-Flex",
+        "company": "Flex",
+        "bindings": [
+          "skip",
+          "skip"
+        ]
+      },
+      "053fbcec3b410ba37882d72b": {
+        "name": "documents",
+        "hash": "053fbcec3b410ba37882d72b",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "photo"
+        ]
+      },
+      "5a3c401a8136ac0b621885c5": {
+        "name": "fixture",
+        "hash": "5a3c401a8136ac0b621885c5",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "title",
+          "description",
+          "category",
+          "condition",
+          "price"
+        ]
+      },
+      "9acfb0911b1e5af3f625f7f9": {
+        "name": "applicant",
+        "hash": "9acfb0911b1e5af3f625f7f9",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "ce8bb63c401a5df4fb76c54f": {
+        "name": "screening",
+        "hash": "ce8bb63c401a5df4fb76c54f",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "What are your pronouns? *"
+          },
+          {
+            "needs-answer": "What college/university do you attend? *"
+          },
+          {
+            "needs-answer": "What is your expected graduation date? *"
+          },
+          "skip",
+          "sponsor",
+          {
+            "needs-answer": "Are you available to work full-time for 10 weeks starting June 2027? *"
+          },
+          {
+            "needs-answer": "Have you ever worked at MongoDB before? *"
+          },
+          "skip",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          {
+            "needs-answer": "Gender Identity (Select one) *"
+          },
+          {
+            "needs-answer": "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      "22b4db8f0e6b511e75cdbb90": {
+        "name": "links",
+        "hash": "22b4db8f0e6b511e75cdbb90",
+        "source": "greenhouse-mongodb",
+        "company": "mongodb",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "049978ee97ac172ed7307f03": {
+        "name": "screening",
+        "hash": "049978ee97ac172ed7307f03",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "skip",
+          "skip"
+        ]
+      },
+      "a17e0ef573727b3c45bf2e43": {
+        "name": "applicant",
+        "hash": "a17e0ef573727b3c45bf2e43",
+        "source": "ashby-modal",
+        "company": "modal",
+        "bindings": [
+          "email",
+          "full"
+        ]
+      },
+      "d974227ccc31c0c425f965f4": {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-modal",
+        "company": "modal",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "7f2e3cde8c0a728ce76235b9": {
+        "name": "screening",
+        "hash": "7f2e3cde8c0a728ce76235b9",
+        "source": "ashby-modal",
+        "company": "modal",
+        "bindings": [
+          {
+            "needs-answer": "Are you excited and able to work from our office 5 days a week?"
+          }
+        ]
+      },
+      "ca15271b15fffac97c2f15d2": {
+        "name": "applicant",
+        "hash": "ca15271b15fffac97c2f15d2",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "4d7212f8147bec34251362dd": {
+        "name": "screening",
+        "hash": "4d7212f8147bec34251362dd",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "skip",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+          },
+          "skip",
+          {
+            "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+          },
+          "skip",
+          {
+            "needs-answer": "I acknowledge"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "827d09b3c9d6b6ff14907fa6": {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-okta",
+        "company": "okta",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      },
+      "5cc0afd18c75a35e279b3706": {
+        "name": "applicant",
+        "hash": "5cc0afd18c75a35e279b3706",
+        "source": "lever-ro",
+        "company": "ro",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "c8c32d55200a55e2104ac6bf": {
+        "name": "links",
+        "hash": "c8c32d55200a55e2104ac6bf",
+        "source": "lever-ro",
+        "company": "ro",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      "cd32fa1d1dd0b481a812d7c9": {
+        "name": "screening",
+        "hash": "cd32fa1d1dd0b481a812d7c9",
+        "source": "lever-ro",
+        "company": "ro",
+        "bindings": [
+          "sponsor",
+          "source",
+          {
+            "needs-answer": "What is your expected compensation range? ✱"
+          },
+          {
+            "needs-answer": "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱"
+          },
+          {
+            "needs-answer": "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "c69fc1d50bf3287d0a81da11": {
+        "name": "applicant",
+        "hash": "c69fc1d50bf3287d0a81da11",
+        "source": "greenhouse-reddit",
+        "company": "reddit",
+        "bindings": [
+          "city",
+          "company",
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "f7b10a147cbd9d48ae90ea61": {
+        "name": "screening",
+        "hash": "f7b10a147cbd9d48ae90ea61",
+        "source": "greenhouse-reddit",
+        "company": "reddit",
+        "bindings": [
+          "skip",
+          "source",
+          "authorized",
+          "sponsor",
+          "consent"
+        ]
+      },
+      "0332b46bb2a1234ced67c06a": {
+        "name": "links",
+        "hash": "0332b46bb2a1234ced67c06a",
+        "source": "greenhouse-reddit",
+        "company": "reddit",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "a95c2b80e85ec34e58d91d8c": {
+        "name": "applicant",
+        "hash": "a95c2b80e85ec34e58d91d8c",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "email",
+          "full",
+          "location"
+        ]
+      },
+      "5e5d40e17bcff449d9cc20a5": {
+        "name": "screening",
+        "hash": "5e5d40e17bcff449d9cc20a5",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "a102527f6cb45ca07ad16693": {
+        "name": "links",
+        "hash": "a102527f6cb45ca07ad16693",
+        "source": "ashby-elevenlabs",
+        "company": "elevenlabs",
+        "bindings": [
+          "github",
+          "linkedin"
+        ]
+      },
+      "3fb66b13b549d7229a1123dd": {
+        "name": "screening",
+        "hash": "3fb66b13b549d7229a1123dd",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "skip",
+          "source",
+          "skip",
+          {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+          },
+          {
+            "needs-answer": "What is your preferred office location? *"
+          },
+          {
+            "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+          },
+          "skip",
+          "skip",
+          {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          {
+            "needs-answer": "What is your military status? *"
+          },
+          {
+            "needs-answer": "What is your disability status? *"
+          },
+          "skip",
+          {
+            "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      "194c7f7c397e570c33bc1e79": {
+        "name": "applicant",
+        "hash": "194c7f7c397e570c33bc1e79",
+        "source": "lever-infinit",
+        "company": "infinit",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "0cdc736c80a3152c94e5e73a": {
+        "name": "screening",
+        "hash": "0cdc736c80a3152c94e5e73a",
+        "source": "lever-infinit",
+        "company": "infinit",
+        "bindings": [
+          {
+            "needs-answer": "Do you have FinTech or Banking experience? ✱"
+          },
+          {
+            "needs-answer": "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱"
+          },
+          {
+            "needs-answer": "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱"
+          },
+          {
+            "needs-answer": "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+          },
+          "salary",
+          "sponsor",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "7bb827600d51bf9ca0ca6560": {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "fe57ce9a391af92d67f7664d": {
+        "name": "screening",
+        "hash": "fe57ce9a391af92d67f7664d",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "sponsor",
+          {
+            "needs-answer": "Are you able to come into the office four days per week?"
+          },
+          {
+            "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+          },
+          {
+            "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+          },
+          {
+            "needs-answer": "Exercise Submission (Shared URL)"
+          },
+          "skip"
+        ]
+      },
+      "81534069c23b65fa46a64da6": {
+        "name": "screening",
+        "hash": "81534069c23b65fa46a64da6",
+        "source": "greenhouse-waymo",
+        "company": "waymo",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "School *"
+          },
+          {
+            "needs-answer": "Degree *"
+          },
+          {
+            "needs-answer": "Discipline *"
+          },
+          {
+            "needs-answer": "Start date month *"
+          },
+          {
+            "needs-answer": "Start date year *"
+          },
+          {
+            "needs-answer": "End date month *"
+          },
+          {
+            "needs-answer": "End date year *"
+          },
+          "source",
+          {
+            "needs-answer": "Do you require work authorization? *"
+          },
+          {
+            "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+          },
+          {
+            "needs-answer": "Would you require an export license under the circumstances described below? *"
+          },
+          {
+            "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Please review and acknowledge our Candidate Privacy Policy linked below: *"
+          },
+          {
+            "needs-answer": "Please provide your full legal name as it appears on your government ID *"
+          },
+          {
+            "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+          },
+          {
+            "needs-answer": "Please indicate your gender *"
+          },
+          {
+            "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+          },
+          {
+            "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+          }
+        ]
+      },
+      "ea45ae4ae213199ce81255f5": {
+        "name": "applicant",
+        "hash": "ea45ae4ae213199ce81255f5",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "email",
+          "first",
+          "first",
+          "last",
+          "last",
+          "phone"
+        ]
+      },
+      "390258decb080b0738d30ac5": {
+        "name": "documents",
+        "hash": "390258decb080b0738d30ac5",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "222939e4b786827478adabfa": {
+        "name": "screening",
+        "hash": "222939e4b786827478adabfa",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "skip",
+          "skip",
+          {
+            "needs-answer": "What city/country will you work from?"
+          },
+          "authorized",
+          "source",
+          "source",
+          {
+            "needs-answer": "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?"
+          },
+          {
+            "needs-answer": "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+          },
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "0884e9c037acbe2244af60b9": {
+        "name": "links",
+        "hash": "0884e9c037acbe2244af60b9",
+        "source": "ashby-zapier",
+        "company": "zapier",
+        "bindings": [
+          "linkedin"
+        ]
+      }
+    },
+    "forms": {
+      "c8fc92d4c428bf8d7a07a0d0": {
+        "hash": "c8fc92d4c428bf8d7a07a0d0",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "6a665d34ba6449cd3cf198c1",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "city",
+              "company",
+              "country",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "cfacac5ffd697a1b0e547227",
+            "source": "greenhouse-stripe",
+            "company": "stripe",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "School *"
+              },
+              {
+                "needs-answer": "Degree *"
+              },
+              {
+                "needs-answer": "What is your current or previous job title? *"
+              },
+              {
+                "needs-answer": "Please select the country or countries you anticipate working in for the role in which you are applying. *"
+              },
+              {
+                "needs-answer": "Are you authorized to work in the location(s) you selected in your previous response? *"
+              },
+              {
+                "needs-answer": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *"
+              },
+              {
+                "needs-answer": "If this role offers the option to work from a remote location, do you plan to work remotely? *"
+              },
+              {
+                "needs-answer": "Have you ever been employed by Stripe or a Stripe affiliate? *"
+              },
+              {
+                "needs-answer": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "d83243f271b5fff46ed5e52b": {
+        "hash": "d83243f271b5fff46ed5e52b",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "196ca368c6826c084d08efca",
+            "source": "custom-select2",
+            "company": "Select2",
+            "bindings": [
+              "state"
+            ]
+          }
+        ]
+      },
+      "6bfaf3c591e197ac734bcb7d": {
+        "hash": "6bfaf3c591e197ac734bcb7d",
+        "sections": [
+          {
+            "name": "fixture",
+            "hash": "589b3889f4beb5cd23425cd5",
+            "source": "custom-flatpickr",
+            "company": "flatpickr",
+            "bindings": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "98e62493a393f7f961c4d63f": {
+        "hash": "98e62493a393f7f961c4d63f",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "65bea8c07cf4d0fce191d736",
+            "source": "greenhouse-cloudflare",
+            "company": "cloudflare",
+            "bindings": [
+              "skip",
+              "skip",
+              "linkedin",
+              "source",
+              "relocate",
+              "sponsor",
+              {
+                "needs-answer": "Acknowledge/Confirm"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "444656bfd26c4c08e1e27820": {
+        "hash": "444656bfd26c4c08e1e27820",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "2e8bb460cd78c96b10fb9e2b",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "country",
+              "email",
+              "full"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "49e8242790966b1ecc28ce53",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "36ef28fc00e19228263ab3ac",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "384e319fecc61d0221b55df9",
+            "source": "ashby-linear",
+            "company": "linear",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Are you based in a EU or equivalent timezone?"
+              },
+              "availability",
+              {
+                "needs-answer": "What would you want to work on? Tell us about the features you would want to implement in your first month."
+              },
+              {
+                "needs-answer": "Tell us about a time you had to put your PM hat on to solve a complex product problem."
+              },
+              {
+                "needs-answer": "What are you extremely good at? What could you teach the team?"
+              },
+              "skip"
+            ]
+          }
+        ]
+      },
+      "0b56c5d76cbae49ddad94d18": {
+        "hash": "0b56c5d76cbae49ddad94d18",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "52a3a4d19cf30dc82c6926d9",
+            "source": "offline-facebook",
+            "company": "Facebook",
+            "bindings": [
+              "photo"
+            ]
+          },
+          {
+            "name": "fixture",
+            "hash": "d59793bd55d65a0e05b6670e",
+            "source": "offline-facebook",
+            "company": "Facebook",
+            "bindings": [
+              "title",
+              "price",
+              "category",
+              "condition",
+              "description"
+            ]
+          }
+        ]
+      },
+      "cdc00dba73cd5a57a4c00f8c": {
+        "hash": "cdc00dba73cd5a57a4c00f8c",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "8c78e42a2ae71202df4d233e",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "d849127b619b0c60fc3607da",
+            "source": "lever-Flex",
+            "company": "Flex",
+            "bindings": [
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "e2fd765b1fafd8846f27e745": {
+        "hash": "e2fd765b1fafd8846f27e745",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "053fbcec3b410ba37882d72b",
+            "source": "offline-poshmark",
+            "company": "Poshmark",
+            "bindings": [
+              "photo"
+            ]
+          },
+          {
+            "name": "fixture",
+            "hash": "5a3c401a8136ac0b621885c5",
+            "source": "offline-poshmark",
+            "company": "Poshmark",
+            "bindings": [
+              "title",
+              "description",
+              "category",
+              "condition",
+              "price"
+            ]
+          }
+        ]
+      },
+      "272617f26eada028f5f61a12": {
+        "hash": "272617f26eada028f5f61a12",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "9acfb0911b1e5af3f625f7f9",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "ce8bb63c401a5df4fb76c54f",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "What are your pronouns? *"
+              },
+              {
+                "needs-answer": "What college/university do you attend? *"
+              },
+              {
+                "needs-answer": "What is your expected graduation date? *"
+              },
+              "skip",
+              "sponsor",
+              {
+                "needs-answer": "Are you available to work full-time for 10 weeks starting June 2027? *"
+              },
+              {
+                "needs-answer": "Have you ever worked at MongoDB before? *"
+              },
+              "skip",
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              {
+                "needs-answer": "Gender Identity (Select one) *"
+              },
+              {
+                "needs-answer": "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "22b4db8f0e6b511e75cdbb90",
+            "source": "greenhouse-mongodb",
+            "company": "mongodb",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "35c4912929d04c9a86068db0": {
+        "hash": "35c4912929d04c9a86068db0",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "8c78e42a2ae71202df4d233e",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "049978ee97ac172ed7307f03",
+            "source": "lever-catena-clearing",
+            "company": "catena-clearing",
+            "bindings": [
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "906df5df43e0c00ccd6b36df": {
+        "hash": "906df5df43e0c00ccd6b36df",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "a17e0ef573727b3c45bf2e43",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              "email",
+              "full"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "7f2e3cde8c0a728ce76235b9",
+            "source": "ashby-modal",
+            "company": "modal",
+            "bindings": [
+              {
+                "needs-answer": "Are you excited and able to work from our office 5 days a week?"
+              }
+            ]
+          }
+        ]
+      },
+      "d651cdc0614ffe1f853b9964": {
+        "hash": "d651cdc0614ffe1f853b9964",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "ca15271b15fffac97c2f15d2",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "4d7212f8147bec34251362dd",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "skip",
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *"
+              },
+              "skip",
+              {
+                "needs-answer": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+              },
+              "skip",
+              {
+                "needs-answer": "I acknowledge"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-okta",
+            "company": "okta",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "93b6cc9bb3728fdc13950427": {
+        "hash": "93b6cc9bb3728fdc13950427",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "5cc0afd18c75a35e279b3706",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "cd32fa1d1dd0b481a812d7c9",
+            "source": "lever-ro",
+            "company": "ro",
+            "bindings": [
+              "sponsor",
+              "source",
+              {
+                "needs-answer": "What is your expected compensation range? ✱"
+              },
+              {
+                "needs-answer": "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱"
+              },
+              {
+                "needs-answer": "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "c09c1be97374d009174fe9d7": {
+        "hash": "c09c1be97374d009174fe9d7",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "c69fc1d50bf3287d0a81da11",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "city",
+              "company",
+              "country",
+              "email",
+              "first",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "f7b10a147cbd9d48ae90ea61",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "skip",
+              "source",
+              "authorized",
+              "sponsor",
+              "consent"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0332b46bb2a1234ced67c06a",
+            "source": "greenhouse-reddit",
+            "company": "reddit",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "fa7b6ee30b2b8293b63f5153": {
+        "hash": "fa7b6ee30b2b8293b63f5153",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "a95c2b80e85ec34e58d91d8c",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "email",
+              "full",
+              "location"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "5e5d40e17bcff449d9cc20a5",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "a102527f6cb45ca07ad16693",
+            "source": "ashby-elevenlabs",
+            "company": "elevenlabs",
+            "bindings": [
+              "github",
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "73fa5fb0f610594dd582f656": {
+        "hash": "73fa5fb0f610594dd582f656",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "3fb66b13b549d7229a1123dd",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "skip",
+              "source",
+              "skip",
+              {
+                "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+              },
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+              },
+              {
+                "needs-answer": "What is your preferred office location? *"
+              },
+              {
+                "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+              },
+              "skip",
+              "skip",
+              {
+                "needs-answer": "What is your race or ethnicity? *"
+              },
+              {
+                "needs-answer": "What is your military status? *"
+              },
+              {
+                "needs-answer": "What is your disability status? *"
+              },
+              "skip",
+              {
+                "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-robinhood",
+            "company": "robinhood",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "331dd2ff92bf8df28d38116a": {
+        "hash": "331dd2ff92bf8df28d38116a",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "194c7f7c397e570c33bc1e79",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "0cdc736c80a3152c94e5e73a",
+            "source": "lever-infinit",
+            "company": "infinit",
+            "bindings": [
+              {
+                "needs-answer": "Do you have FinTech or Banking experience? ✱"
+              },
+              {
+                "needs-answer": "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱"
+              },
+              {
+                "needs-answer": "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱"
+              },
+              {
+                "needs-answer": "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+              },
+              "salary",
+              "sponsor",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          }
+        ]
+      },
+      "7e54234a4a9f46e7b9a927d8": {
+        "hash": "7e54234a4a9f46e7b9a927d8",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "fe57ce9a391af92d67f7664d",
+            "source": "ashby-perplexity",
+            "company": "perplexity",
+            "bindings": [
+              "sponsor",
+              {
+                "needs-answer": "Are you able to come into the office four days per week?"
+              },
+              {
+                "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+              },
+              {
+                "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+              },
+              {
+                "needs-answer": "Exercise Submission (Shared URL)"
+              },
+              "skip"
+            ]
+          }
+        ]
+      },
+      "3acb2554e1758399ffff3b86": {
+        "hash": "3acb2554e1758399ffff3b86",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "81534069c23b65fa46a64da6",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "School *"
+              },
+              {
+                "needs-answer": "Degree *"
+              },
+              {
+                "needs-answer": "Discipline *"
+              },
+              {
+                "needs-answer": "Start date month *"
+              },
+              {
+                "needs-answer": "Start date year *"
+              },
+              {
+                "needs-answer": "End date month *"
+              },
+              {
+                "needs-answer": "End date year *"
+              },
+              "source",
+              {
+                "needs-answer": "Do you require work authorization? *"
+              },
+              {
+                "needs-answer": "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *"
+              },
+              {
+                "needs-answer": "Would you require an export license under the circumstances described below? *"
+              },
+              {
+                "needs-answer": "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *"
+              },
+              "skip",
+              {
+                "needs-answer": "Please review and acknowledge our Candidate Privacy Policy linked below: *"
+              },
+              {
+                "needs-answer": "Please provide your full legal name as it appears on your government ID *"
+              },
+              {
+                "needs-answer": "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *"
+              },
+              {
+                "needs-answer": "Please indicate your gender *"
+              },
+              {
+                "needs-answer": "Please indicate your race / ethnic group (choose all that apply) *"
+              },
+              {
+                "needs-answer": "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "827d09b3c9d6b6ff14907fa6",
+            "source": "greenhouse-waymo",
+            "company": "waymo",
+            "bindings": [
+              "linkedin",
+              "website"
+            ]
+          }
+        ]
+      },
+      "938f9d7ad24684c224e9e2e4": {
+        "hash": "938f9d7ad24684c224e9e2e4",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "ea45ae4ae213199ce81255f5",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "email",
+              "first",
+              "first",
+              "last",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "390258decb080b0738d30ac5",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "222939e4b786827478adabfa",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "skip",
+              "skip",
+              {
+                "needs-answer": "What city/country will you work from?"
+              },
+              "authorized",
+              "source",
+              "source",
+              {
+                "needs-answer": "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?"
+              },
+              {
+                "needs-answer": "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+              },
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0884e9c037acbe2244af60b9",
+            "source": "ashby-zapier",
+            "company": "zapier",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "probe": {
+    "sections": {},
+    "forms": {}
+  }
+}

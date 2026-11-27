@@ -1,0 +1,1946 @@
+{
+  "entry": "greenhouse-robinhood",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=6669758",
+  "mode": "cache",
+  "at": "2026-11-27T16:28:48.291Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 9,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 46.03,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 9/918 345561",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 4/919 345562",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 18.5,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 4/919 345562",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 3/920 345563",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 12.41,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 3/920 345563",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 3/920 345563",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "op": "choose",
+      "onPage": "+1",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 146,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 3/920 345563",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 8/922 345565",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 244,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "United States +1",
+          "Afghanistan +93",
+          "Åland Islands +358",
+          "Albania +355",
+          "Algeria +213",
+          "American Samoa +1",
+          "Andorra +376",
+          "Angola +244"
+        ],
+        "arrival": "on-open",
+        "options": 244,
+        "labels": [
+          "United States +1",
+          "Afghanistan +93",
+          "Åland Islands +358",
+          "Albania +355",
+          "Algeria +213",
+          "American Samoa +1",
+          "Andorra +376",
+          "Angola +244"
+        ],
+        "ms": 115
+      },
+      "diff": "~ 9 text First Name * = \"Anorha\"\n~ 10 text Last Name * = \"Test\"\n~ 11 text Email * = \"anorha.test@example.com\"\n~ 12 dropdown Country * [open]\n~ 13 option Toggle flyout = \"false\"\n+ 72 button United States +1 Afghanistan +93 Åland Islands +358 Albania +355 Algeria +213 American Samoa\n+ 73 option United States +1 = \"false\"\n+ 74 option Afghanistan +93 = \"false\"\n+ 75 option Åland Islands +358 = \"false\"\n+ 76 option Albania +355 = \"false\"\n+ 77 option Algeria +213 = \"false\"\n+ 78 option American Samoa +1 = \"false\"\n+ 79 option Andorra +376 = \"false\"\n+ 80 option Angola +244 = \"false\"\n+ 81 option Anguilla +1 = \"false\"\n+ 82 option Antigua & Barbuda +1 = \"false\"\n+ 83 option Argentina +54 = \"false\"\n+ 84 option Armenia +374 = \"false\"\n+ 85 option Aruba +297 = \"false\"\n+ 86 option Ascension Island +247 = \"false\"\n+ 87 option Australia +61 = \"false\"\n+ 88 option Austria +43 = \"false\"\n+ 89 option Azerbaijan +994 = \"false\"\n+ 90 option Bahamas +1 = \"false\"\n+ 91 option Bahrain +973 = \"false\"\n+ 92 option Bangladesh +880 = \"false\"\n+ 93 option Barbados +1 = \"false\"\n+ 94 option Belarus +375 = \"false\"\n+ 95 option Belgium +32 = \"false\"\n+ 96 option Belize +501 = \"false\"\n+ 97 option Benin +229 = \"false\"\n+ 98 option Bermuda +1 = \"false\"\n+ 99 option Bhutan +975 = \"false\"\n+ 100 option Bolivia +591 = \"false\"\n+ 101 option Bosnia & Herzegovina +387 = \"false\"\n+ 102 option Botswana +267 = \"false\"\n+ 103 option Brazil +55 = \"false\"\n+ 104 option British Indian Ocean Territory +246 = \"false\"\n+ 105 option British Virgin Islands +1 = \"false\"\n+ 106 option Brunei +673 = \"false\"\n+ 107 option Bulgaria +359 = \"false\"\n+ 108 option Burkina Faso +226 = \"false\"\n+ 109 option Burundi +257 = \"false\"\n+ 110 option Cambodia +855 = \"false\"\n+ 111 option Cameroon +237 = \"false\"\n+ 112 option Canada +1 = \"false\"\n+ 113 option Cape Verde +238 = \"false\"\n+ 114 option Caribbean Netherlands +599 = \"false\"\n+ 115 option Cayman Islands +1 = \"false\"\n+ 116 option Central African Republic +236 = \"false\"\n+ 117 option Chad +235 = \"false\"\n+ 118 option Chile +56 = \"false\"\n+ 119 option China +86 = \"false\"\n+ 120 option Christmas Island +61 = \"false\"\n+ 121 option Cocos (Keeling) Islands +61 = \"false\"\n+ 122 option Colombia +57 = \"false\"\n+ 123 option Comoros +269 = \"false\"\n+ 124 option Congo - Brazzaville +242 = \"false\"\n+ 125 option Congo - Kinshasa +243 = \"false\"\n+ 126 option Cook Islands +682 = \"false\"\n+ 127 option Costa Rica +506 = \"false\"\n+ 128 option Côte d’Ivoire +225 = \"false\"\n+ 129 option Croatia +385 = \"false\"\n+ 130 option Cuba +53 = \"false\"\n+ 131 option Curaçao +599 = \"false\"\n+ 132 option Cyprus +357 = \"false\"\n+ 133 option Czechia +420 = \"false\"\n+ 134 option Denmark +45 = \"false\"\n+ 135 option Djibouti +253 = \"false\"\n+ 136 option Dominica +1 = \"false\"\n+ 137 option Dominican Republic +1 = \"false\"\n+ 138 option Ecuador +593 = \"false\"\n+ 139 option Egypt +20 = \"false\"\n+ 140 option El Salvador +503 = \"false\"\n+ 141 option Equatorial Guinea +240 = \"false\"\n+ 142 option Eritrea +291 = \"false\"\n+ 143 option Estonia +372 = \"false\"\n+ 144 option Eswatini +268 = \"false\"\n+ 145 option Ethiopia +251 = \"false\"\n+ 146 option Falkland Islands +500 = \"false\"\n+ 147 option Faroe Islands +298 = \"false\"\n+ 148 option Fiji +679 = \"false\"\n+ 149 option Finland +358 = \"false\"\n+ 150 option France +33 = \"false\"\n+ 151 option French Guiana +594 = \"false\"\n+ 152 option French Polynesia +689 = \"false\"\n+ 153 option Gabon +241 = \"false\"\n+ 154 option Gambia +220 = \"false\"\n+ 155 option Georgia +995 = \"false\"\n+ 156 option Germany +49 = \"false\"\n+ 157 option Ghana +233 = \"false\"\n+ 158 option Gibraltar +350 = \"false\"\n+ 159 option Greece +30 = \"false\"\n+ 160 option Greenland +299 = \"false\"\n+ 161 option Grenada +1 = \"false\"\n+ 162 option Guadeloupe +590 = \"false\"\n+ 163 option Guam +1 = \"false\"\n+ 164 option Guatemala +502 = \"false\"\n+ 165 option Guernsey +44 = \"false\"\n+ 166 option Guinea +224 = \"false\"\n+ 167 option Guinea-Bissau +245 = \"false\"\n+ 168 option Guyana +592 = \"false\"\n+ 169 option Haiti +509 = \"false\"\n+ 170 option Honduras +504 = \"false\"\n+ 171 option Hong Kong SAR China +852 = \"false\"\n+ 172 option Hungary +36 = \"false\"\n+ 173 option Iceland +354 = \"false\"\n+ 174 option India +91 = \"false\"\n+ 175 option Indonesia +62 = \"false\"\n+ 176 option Iran +98 = \"false\"\n+ 177 option Iraq +964 = \"false\"\n+ 178 option Ireland +353 = \"false\"\n+ 179 option Isle of Man +44 = \"false\"\n+ 180 option Israel +972 = \"false\"\n+ 181 option Italy +39 = \"false\"\n+ 182 option Jamaica +1 = \"false\"\n+ 183 option Japan +81 = \"false\"\n+ 184 option Jersey +44 = \"false\"\n+ 185 option Jordan +962 = \"false\"\n+ 186 option Kazakhstan +7 = \"false\"\n+ 187 option Kenya +254 = \"false\"\n+ 188 option Kiribati +686 = \"false\"\n+ 189 option Kosovo +383 = \"false\"\n+ 190 option Kuwait +965 = \"false\"\n+ 191 option Kyrgyzstan +996 = \"false\"\n+ 192 option Laos +856 = \"false\"\n+ 193 option Latvia +371 = \"false\"\n+ 194 option Lebanon +961 = \"false\"\n+ 195 option Lesotho +266 = \"false\"\n+ 196 option Liberia +231 = \"false\"\n+ 197 option Libya +218 = \"false\"\n+ 198 option Liechtenstein +423 = \"false\"\n+ 199 option Lithuania +370 = \"false\"\n+ 200 option Luxembourg +352 = \"false\"\n+ 201 option Macao SAR China +853 = \"false\"\n+ 202 option Madagascar +261 = \"false\"\n+ 203 option Malawi +265 = \"false\"\n+ 204 option Malaysia +60 = \"false\"\n+ 205 option Maldives +960 = \"false\"\n+ 206 option Mali +223 = \"false\"\n+ 207 option Malta +356 = \"false\"\n+ 208 option Marshall Islands +692 = \"false\"\n+ 209 option Martinique +596 = \"false\"\n+ 210 option Mauritania +222 = \"false\"\n+ 211 option Mauritius +230 = \"false\"\n+ 212 option Mayotte +262 = \"false\"\n+ 213 option Mexico +52 = \"false\"\n+ 214 option Micronesia +691 = \"false\"\n+ 215 option Moldova +373 = \"false\"\n+ 216 option Monaco +377 = \"false\"\n+ 217 option Mongolia +976 = \"false\"\n+ 218 option Montenegro +382 = \"false\"\n+ 219 option Montserrat +1 = \"false\"\n+ 220 option Morocco +212 = \"false\"\n+ 221 option Mozambique +258 = \"false\"\n+ 222 option Myanmar (Burma) +95 = \"false\"\n+ 223 option Namibia +264 = \"false\"\n+ 224 option Nauru +674 = \"false\"\n+ 225 option Nepal +977 = \"false\"\n+ 226 option Netherlands +31 = \"false\"\n+ 227 option New Caledonia +687 = \"false\"\n+ 228 option New Zealand +64 = \"false\"\n+ 229 option Nicaragua +505 = \"false\"\n+ 230 option Niger +227 = \"false\"\n+ 231 option Nigeria +234 = \"false\"\n+ 232 option Niue +683 = \"false\"\n+ 233 option Norfolk Island +672 = \"false\"\n+ 234 option North Korea +850 = \"false\"\n+ 235 option North Macedonia +389 = \"false\"\n+ 236 option Northern Mariana Islands +1 = \"false\"\n+ 237 option Norway +47 = \"false\"\n+ 238 option Oman +968 = \"false\"\n+ 239 option Pakistan +92 = \"false\"\n+ 240 option Palau +680 = \"false\"\n+ 241 option Palestinian Territories +970 = \"false\"\n+ 242 option Panama +507 = \"false\"\n+ 243 option Papua New Guinea +675 = \"false\"\n+ 244 option Paraguay +595 = \"false\"\n+ 245 option Peru +51 = \"false\"\n+ 246 option Philippines +63 = \"false\"\n+ 247 option Poland +48 = \"false\"\n+ 248 option Portugal +351 = \"false\"\n+ 249 option Puerto Rico +1 = \"false\"\n+ 250 option Qatar +974 = \"false\"\n+ 251 option Réunion +262 = \"false\"\n+ 252 option Romania +40 = \"false\"\n+ 253 option Russia +7 = \"false\"\n+ 254 option Rwanda +250 = \"false\"\n+ 255 option Samoa +685 = \"false\"\n+ 256 option San Marino +378 = \"false\"\n+ 257 option São Tomé & Príncipe +239 = \"false\"\n+ 258 option Saudi Arabia +966 = \"false\"\n+ 259 option Senegal +221 = \"false\"\n+ 260 option Serbia +381 = \"false\"\n+ 261 option Seychelles +248 = \"false\"\n+ 262 option Sierra Leone +232 = \"false\"\n+ 263 option Singapore +65 = \"false\"\n+ 264 option Sint Maarten +1 = \"false\"\n+ 265 option Slovakia +421 = \"false\"\n+ 266 option Slovenia +386 = \"false\"\n+ 267 option Solomon Islands +677 = \"false\"\n+ 268 option Somalia +252 = \"false\"\n+ 269 option South Africa +27 = \"false\"\n+ 270 option South Korea +82 = \"false\"\n+ 271 option South Sudan +211 = \"false\"\n+ 272 option Spain +34 = \"false\"\n+ 273 option Sri Lanka +94 = \"false\"\n+ 274 option St. Barthélemy +590 = \"false\"\n+ 275 option St. Helena +290 = \"false\"\n+ 276 option St. Kitts & Nevis +1 = \"false\"\n+ 277 option St. Lucia +1 = \"false\"\n+ 278 option St. Martin +590 = \"false\"\n+ 279 option St. Pierre & Miquelon +508 = \"false\"\n+ 280 option St. Vincent & Grenadines +1 = \"false\"\n+ 281 option Sudan +249 = \"false\"\n+ 282 option Suriname +597 = \"false\"\n+ 283 option Svalbard & Jan Mayen +47 = \"false\"\n+ 284 option Sweden +46 = \"false\"\n+ 285 option Switzerland +41 = \"false\"\n+ 286 option Syria +963 = \"false\"\n+ 287 option Taiwan +886 = \"false\"\n+ 288 option Tajikistan +992 = \"false\"\n+ 289 option Tanzania +255 = \"false\"\n+ 290 option Thailand +66 = \"false\"\n+ 291 option Timor-Leste +670 = \"false\"\n+ 292 option Togo +228 = \"false\"\n+ 293 option Tokelau +690 = \"false\"\n+ 294 option Tonga +676 = \"false\"\n+ 295 option Trinidad & Tobago +1 = \"false\"\n+ 296 option Tunisia +216 = \"false\"\n+ 297 option Turkey +90 = \"false\"\n+ 298 option Turkmenistan +993 = \"false\"\n+ 299 option Turks & Caicos Islands +1 = \"false\"\n+ 300 option Tuvalu +688 = \"false\"\n+ 301 option U.S. Virgin Islands +1 = \"false\"\n+ 302 option Uganda +256 = \"false\"\n+ 303 option Ukraine +380 = \"false\"\n+ 304 option United Arab Emirates +971 = \"false\"\n+ 305 option United Kingdom +44 = \"false\"\n+ 306 option Uruguay +598 = \"false\"\n+ 307 option Uzbekistan +998 = \"false\"\n+ 308 option Vanuatu +678 = \"false\"\n+ 309 option Vatican City +39 = \"false\"\n+ 310 option Venezuela +58 = \"false\"\n+ 311 option Vietnam +84 = \"false\"\n+ 312 option Wallis & Futuna +681 = \"false\"\n+ 313 option Western Sahara +212 = \"false\"\n+ 314 option Yemen +967 = \"false\"\n+ 315 option Zambia +260 = \"false\"\n+ 316 option Zimbabwe +263 = \"false\"\n~ 35 text Bolivia +591\n~ 38 text Botswana +267\n~ 44 text Brunei +673\n~ 47 text Burkina Faso +226\n~ 50 text Cape Verde +238\n~ 54 text Cocos (Keeling) Islands +61"
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "(415) 555-0143",
+      "verified": true,
+      "timing": {
+        "ms": 32.92,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 8/922 345565",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 8/922 345565",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "op": "choose",
+      "onPage": "San Francisco, California, United States",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": true,
+        "arrival": "after-typing-get",
+        "reused": true
+      },
+      "timing": {
+        "ms": 561.54,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 8/922 345565",
+          "ioAvg10": {
+            "some": 25.78,
+            "full": 23.84
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 11/928 345571",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 0,
+        "searches": [
+          "San Fran"
+        ],
+        "timeoutMs": 800,
+        "reads": [
+          {
+            "method": "GET",
+            "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+            "status": 200,
+            "outcome": "response"
+          }
+        ],
+        "opener": "keyOpen",
+        "openLabels": [],
+        "arrival": "after-typing-get",
+        "options": 6,
+        "labels": [
+          "San Francisco, California, United States",
+          "San Francisco de Macorís, Duarte, Dominican Republic",
+          "San Francisco, Agusan del Sur, Philippines",
+          "San Francisco, Cebu, Philippines",
+          "San Francisco De Borja, Lima, Peru",
+          "South San Francisco, California, United States"
+        ],
+        "ms": 525
+      },
+      "diff": "~ 12 dropdown Country *\n~ 13 button Toggle flyout\n~ 16 text Phone * = \"(415) 555-0143\"\n~ 17 dropdown Location (City) * = \"San Fran\" [open]\n+ 317 button San Francisco, California, United States San Francisco de Macorís, Duarte, Dominican Republi\n+ 318 option San Francisco, California, United States = \"false\"\n+ 319 option San Francisco de Macorís, Duarte, Dominican Republic = \"false\"\n+ 320 option San Francisco, Agusan del Sur, Philippines = \"false\"\n+ 321 option San Francisco, Cebu, Philippines = \"false\"\n+ 322 option San Francisco De Borja, Lima, Peru = \"false\"\n+ 323 option South San Francisco, California, United States = \"false\"\n~ 35 text *\n~ 38 text Are you legally work authorized to work in the US?\n~ 44 text Are you willing to work from the office(s) listed on the job description?\n~ 47 text What is your preferred office location?\n~ 50 text *\n~ 54 text (unlabeled)\n- 72\n- 73\n- 74\n- 75\n- 76\n- 77\n- 78\n- 79\n- 80\n- 81\n- 82\n- 83\n- 84\n- 85\n- 86\n- 87\n- 88\n- 89\n- 90\n- 91\n- 92\n- 93\n- 94\n- 95\n- 96\n- 97\n- 98\n- 99\n- 100\n- 101\n- 102\n- 103\n- 104\n- 105\n- 106\n- 107\n- 108\n- 109\n- 110\n- 111\n- 112\n- 113\n- 114\n- 115\n- 116\n- 117\n- 118\n- 119\n- 120\n- 121\n- 122\n- 123\n- 124\n- 125\n- 126\n- 127\n- 128\n- 129\n- 130\n- 131\n- 132\n- 133\n- 134\n- 135\n- 136\n- 137\n- 138\n- 139\n- 140\n- 141\n- 142\n- 143\n- 144\n- 145\n- 146\n- 147\n- 148\n- 149\n- 150\n- 151\n- 152\n- 153\n- 154\n- 155\n- 156\n- 157\n- 158\n- 159\n- 160\n- 161\n- 162\n- 163\n- 164\n- 165\n- 166\n- 167\n- 168\n- 169\n- 170\n- 171\n- 172\n- 173\n- 174\n- 175\n- 176\n- 177\n- 178\n- 179\n- 180\n- 181\n- 182\n- 183\n- 184\n- 185\n- 186\n- 187\n- 188\n- 189\n- 190\n- 191\n- 192\n- 193\n- 194\n- 195\n- 196\n- 197\n- 198\n- 199\n- 200\n- 201\n- 202\n- 203\n- 204\n- 205\n- 206\n- 207\n- 208\n- 209\n- 210\n- 211\n- 212\n- 213\n- 214\n- 215\n- 216\n- 217\n- 218\n- 219\n- 220\n- 221\n- 222\n- 223\n- 224\n- 225\n- 226\n- 227\n- 228\n- 229\n- 230\n- 231\n- 232\n- 233\n- 234\n- 235\n- 236\n- 237\n- 238\n- 239\n- 240\n- 241\n- 242\n- 243\n- 244\n- 245\n- 246\n- 247\n- 248\n- 249\n- 250\n- 251\n- 252\n- 253\n- 254\n- 255\n- 256\n- 257\n- 258\n- 259\n- 260\n- 261\n- 262\n- 263\n- 264\n- 265\n- 266\n- 267\n- 268\n- 269\n- 270\n- 271\n- 272\n- 273\n- 274\n- 275\n- 276\n- 277\n- 278\n- 279\n- 280\n- 281\n- 282\n- 283\n- 284\n- 285\n- 286\n- 287\n- 288\n- 289\n- 290\n- 291\n- 292\n- 293\n- 294\n- 295\n- 296\n- 297\n- 298\n- 299\n- 300\n- 301\n- 302\n- 303\n- 304\n- 305\n- 306\n- 307\n- 308\n- 309\n- 310\n- 311\n- 312\n- 313\n- 314\n- 315\n- 316\n- 14"
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": ""
+        }
+      },
+      "timing": {
+        "ms": 256.63,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 11/928 345571",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 8/928 345575",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 23.38,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 6/928 345575",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 5/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 29,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 21.89,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 4/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 6/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "op": "fill",
+      "onPage": "Company website",
+      "verified": true,
+      "timing": {
+        "ms": 20.13,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 6/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 5/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 36,
+      "key": "authorized",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 75.29,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 5/929 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 2/927 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 2,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Yes",
+          "No"
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "ms": 62
+      },
+      "diff": "~ 17 dropdown Location (City) *\n+ 324 button Clear selections\n~ 28 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 29 text Website = \"https://example.com\"\n~ 30 text How did you hear about this job? = \"Company website\"\n~ 36 dropdown Are you legally work authorized to work in the US? * [open]\n~ 37 option Toggle flyout = \"false\"\n+ 325 button Yes No\n+ 326 option Yes = \"false\"\n+ 327 option No = \"false\"\n- 317\n- 318\n- 319\n- 320\n- 321\n- 322\n- 323\n- 18\n- 20\n- 21\n- 22\n- 23"
+    },
+    {
+      "id": 39,
+      "key": "sponsor",
+      "op": "choose",
+      "onPage": "No",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 70.75,
+        "start": {
+          "loadavg": "8.70 6.49 3.90 2/927 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        },
+        "end": {
+          "loadavg": "8.70 6.49 3.90 2/927 345576",
+          "ioAvg10": {
+            "some": 29.98,
+            "full": 26.95
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 2,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Yes",
+          "No"
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "ms": 54
+      },
+      "diff": "~ 36 dropdown Are you legally work authorized to work in the US? *\n+ 328 button Clear selections\n~ 37 button Toggle flyout\n~ 39 dropdown Will you now (or in the future) require visa sponsorship in order to work in the US? * [open]\n~ 40 option Toggle flyout = \"false\"\n+ 329 button Yes No\n+ 330 option Yes = \"false\"\n+ 331 option No = \"false\"\n- 325\n- 326\n- 327\n- 38"
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 794.62,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 3/916 345557",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 9/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 205.33,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 9/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.41 6.40 3.85 3/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 154.53,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 2/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 10/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      }
+    },
+    "proof": {
+      "ms": 12.72,
+      "start": {
+        "loadavg": "8.70 6.49 3.90 2/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 5/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1343.77,
+      "start": {
+        "loadavg": "8.70 6.49 3.90 9/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 5/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1549.54,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 9/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 5/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1709.57,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 9/918 345561",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 5/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      }
+    },
+    "total": {
+      "ms": 2505.31,
+      "start": {
+        "loadavg": "8.41 6.40 3.85 4/916 345557",
+        "ioAvg10": {
+          "some": 25.78,
+          "full": 23.84
+        }
+      },
+      "end": {
+        "loadavg": "8.70 6.49 3.90 6/927 345576",
+        "ioAvg10": {
+          "some": 29.98,
+          "full": 26.95
+        }
+      }
+    }
+  },
+  "needs": [
+    "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+    "Are you willing to work from the office(s) listed on the job description? *",
+    "What is your preferred office location? *",
+    "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+    "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+    "What is your race or ethnicity? *",
+    "What is your military status? *",
+    "What is your disability status? *",
+    "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+  ],
+  "load": {
+    "entry": "greenhouse-robinhood",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=6669758",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:28:48.292Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=6669758",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 2,
+    "shadowRoots": 0,
+    "nodes": 2343,
+    "listenerQueries": 395,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Android Engineer, Government Products\n3 button [STOP] Apply\n# Apply for this job\n9 text First Name *\n10 text Last Name *\n11 text Email *\n# Phone\n12 dropdown Country *\n13 button Toggle flyout\n14 text Country\n16 text Phone *\n17 dropdown Location (City) *\n18 text Location (City)\n19 button Locate me\n20 button Attach\n21 file Attach\n22 button Dropbox\n23 button Enter manually\n24 button Attach\n25 file Attach\n26 button Dropbox\n27 button Enter manually\n28 text LinkedIn Profile\n29 text Website\n30 text How did you hear about this job?\n31 dropdown Have you used Robinhood?\n32 button Toggle flyout\n33 dropdown Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing\n34 button Toggle flyout\n35 text *\n36 dropdown Are you legally work authorized to work in the US? *\n37 button Toggle flyout\n38 text Are you legally work authorized to work in the US?\n39 dropdown Will you now (or in the future) require visa sponsorship in order to work in the US? *\n40 button Toggle flyout\n41 text Will you now (or in the future) require visa sponsorship in order to work in the US?\n42 dropdown Are you willing to work from the office(s) listed on the job description? *\n43 button Toggle flyout\n44 text Are you willing to work from the office(s) listed on the job description?\n45 dropdown What is your preferred office location? *\n46 button Toggle flyout\n47 text What is your preferred office location?\n48 dropdown Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employee\n49 button Toggle flyout\n50 text *\n51 text If you answered \"Yes\" to the above question, please provide additional information here:\n52 dropdown Robinhood adheres to applicable laws and regulations in relation to government officials giv\n53 button Toggle flyout\n54 text (unlabeled)\n55 text If you answered \"Yes\" to the above question, please provide additional information here:\n56 dropdown Are you a US citizen or lawful permanent resident?\n57 button Toggle flyout\n# Open menu: dialog\n15 dropdown Search [open]\n# Equal Employment Opportunity Information\n58 link document\n59 dropdown What is your race or ethnicity? *\n60 button Toggle flyout\n61 text What is your race or ethnicity?\n62 dropdown What is your military status? *\n63 button Toggle flyout\n64 text What is your military status?\n65 dropdown What is your disability status? *\n66 button Toggle flyout\n67 text What is your disability status?\n68 dropdown Do you identify as part of the LGBTQ+ community?\n69 button Toggle flyout\n70 toggle By checking this box, I consent to Robinhood collecting, storing, and processing my response = \"false\"\n71 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 584,
+    "html": 49174,
+    "aria": 3806,
+    "htmlBytes": 152111,
+    "viewBytes": 2649
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this job?",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally work authorized to work in the US? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        38
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you willing to work from the office(s) listed on the job description? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        42
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What is your preferred office location? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        50
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        55
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What is your race or ethnicity? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        59
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        61
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What is your military status? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        62
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        64
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "What is your disability status? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        65
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        67
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        70
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "73fa5fb0f610594dd582f656",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 6
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "3fb66b13b549d7229a1123dd",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 18
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 9,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 17,
+      "question": "Location (City) *",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "city",
+      "source": "cache"
+    },
+    {
+      "id": 21,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "Attach",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 28,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "How did you hear about this job?",
+      "required": false,
+      "expectedKey": "source",
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 31,
+      "question": "Have you used Robinhood?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 33,
+      "question": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 36,
+      "question": "Are you legally work authorized to work in the US? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 39,
+      "question": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "required": true,
+      "expectedKey": "sponsor",
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 42,
+      "question": "Are you willing to work from the office(s) listed on the job description? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 45,
+      "question": "What is your preferred office location? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your preferred office location? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 48,
+      "question": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 51,
+      "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "expectedKey": "cover",
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 52,
+      "question": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 55,
+      "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "expectedKey": "cover",
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 56,
+      "question": "Are you a US citizen or lawful permanent resident?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 59,
+      "question": "What is your race or ethnicity? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your race or ethnicity? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 62,
+      "question": "What is your military status? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your military status? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 65,
+      "question": "What is your disability status? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "What is your disability status? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 68,
+      "question": "Do you identify as part of the LGBTQ+ community?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 70,
+      "question": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+      },
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 9,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "+1",
+      "match": true
+    },
+    {
+      "id": 16,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "(415) 555-0143",
+      "match": true
+    },
+    {
+      "id": 17,
+      "key": "city",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco",
+      "onPage": "San Francisco, California, United States",
+      "match": true
+    },
+    {
+      "id": 28,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 29,
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "label": "How did you hear about this job?",
+      "required": false,
+      "kind": "text",
+      "asked": "Company website",
+      "onPage": "Company website",
+      "match": true
+    },
+    {
+      "id": 33,
+      "label": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 36,
+      "key": "authorized",
+      "label": "Are you legally work authorized to work in the US? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 39,
+      "key": "sponsor",
+      "label": "Will you now (or in the future) require visa sponsorship in order to work in the US? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "No",
+      "match": true
+    },
+    {
+      "id": 42,
+      "label": "Are you willing to work from the office(s) listed on the job description? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 45,
+      "label": "What is your preferred office location? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 48,
+      "label": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 51,
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 52,
+      "label": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 55,
+      "key": "cover",
+      "label": "If you answered \"Yes\" to the above question, please provide additional information here:",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 59,
+      "label": "What is your race or ethnicity? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 62,
+      "label": "What is your military status? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 65,
+      "label": "What is your disability status? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 70,
+      "label": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 21,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 23,
+    "asked": 14,
+    "proven": 12,
+    "needs": 9,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "73fa5fb0f610594dd582f656",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "3fb66b13b549d7229a1123dd",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "skip",
+          "source",
+          "skip",
+          {
+            "needs-answer": "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *"
+          },
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Are you willing to work from the office(s) listed on the job description? *"
+          },
+          {
+            "needs-answer": "What is your preferred office location? *"
+          },
+          {
+            "needs-answer": "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *"
+          },
+          "skip",
+          {
+            "needs-answer": "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *"
+          },
+          "skip",
+          "skip",
+          {
+            "needs-answer": "What is your race or ethnicity? *"
+          },
+          {
+            "needs-answer": "What is your military status? *"
+          },
+          {
+            "needs-answer": "What is your disability status? *"
+          },
+          "skip",
+          {
+            "needs-answer": "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-robinhood",
+        "company": "robinhood",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/005/551/original/RH_lockup_black.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 1,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,1197 @@
+{
+  "entry": "ashby-notion",
+  "url": "https://jobs.ashbyhq.com/notion/06e1d3a8-2706-4ed9-9fe6-8b69607de18e/application",
+  "mode": "cache",
+  "at": "2026-11-27T16:26:54.839Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 10,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 54.37,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 3/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 2/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 31.48,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 2/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 2/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 16.53,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 2/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 4/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 13,
+      "key": "location",
+      "error": "Error: Ashby option is missing or ambiguous",
+      "timing": {
+        "ms": 915.38,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 10/914 344505",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "picker": {
+        "family": "Ashby",
+        "openOptions": 0,
+        "searches": [
+          "San Fran"
+        ],
+        "timeoutMs": 800,
+        "reads": [
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          }
+        ],
+        "opener": "open",
+        "openLabels": [],
+        "arrival": "after-typing-blocked-post",
+        "options": 0,
+        "labels": [],
+        "ms": 912,
+        "recipe": {
+          "family": "Ashby",
+          "opener": "open",
+          "options": "autocomplete popup",
+          "search": true,
+          "arrival": "after-typing-blocked-post",
+          "reused": true
+        },
+        "popupText": [
+          "No results"
+        ]
+      },
+      "diff": "~ 10 text Full Name = \"Anorha Test\"\n~ 11 text Email = \"anorha.test@example.com\"\n~ 12 text Phone = \"4155550143\"\n~ 13 dropdown Start typing... = \"San Fran\" [open]\n+ 56 button No results\n+ 57 button Dismiss\n- 1\n- 7\n- 15"
+    },
+    {
+      "id": 16,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      },
+      "timing": {
+        "ms": 28.64,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 3/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 18,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 11.39,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 3/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 29,
+      "key": "sponsor",
+      "op": "check",
+      "onPage": false,
+      "verified": true,
+      "timing": {
+        "ms": 4.12,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "error": "Error: Radio option is missing or ambiguous",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "8.21 5.56 3.30 1/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        },
+        "end": {
+          "loadavg": "8.21 5.56 3.30 2/920 344520",
+          "ioAvg10": {
+            "some": 46.22,
+            "full": 41.57
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1578.2,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 2/901 344485",
+        "ioAvg10": {
+          "some": 44.5,
+          "full": 39.49
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 2/913 344504",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 114.47,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 2/913 344504",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 3/914 344505",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 98.79,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 4/914 344505",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 2/914 344505",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "proof": {
+      "ms": 6.78,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 5/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 1/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1093.78,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 3/914 344505",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 1/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1209.19,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 2/913 344504",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 1/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1313.42,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 2/913 344504",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 1/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    },
+    "total": {
+      "ms": 2892.68,
+      "start": {
+        "loadavg": "8.21 5.56 3.30 2/901 344485",
+        "ioAvg10": {
+          "some": 44.5,
+          "full": 39.49
+        }
+      },
+      "end": {
+        "loadavg": "8.21 5.56 3.30 1/920 344520",
+        "ioAvg10": {
+          "some": 46.22,
+          "full": 41.57
+        }
+      }
+    }
+  },
+  "needs": [
+    "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+  ],
+  "load": {
+    "entry": "ashby-notion",
+    "url": "https://jobs.ashbyhq.com/notion/06e1d3a8-2706-4ed9-9fe6-8b69607de18e/application",
+    "mode": "cache",
+    "number": 3,
+    "at": "2026-11-27T16:26:54.839Z"
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/notion/06e1d3a8-2706-4ed9-9fe6-8b69607de18e/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 663,
+    "listenerQueries": 235,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 button Security Engineer, Detection and Response Powered by Privacy Policy Security Vulnerability D\n2 link (unlabeled)\n3 link Back to Notion’s Job Listings\n# Department\n4 link Overview\n5 link Application\n6 button Application\n7 button Autofill from resume Upload your resume here to autofill key application fields. Upload file\n8 file Overview\n# Autofill from resume\n9 button Upload file\n10 text Full Name\n11 text Email\n12 text Phone\n13 dropdown Start typing...\n14 button (unlabeled)\n15 button Upload File or drag and drop here\n16 file Resume\n17 button Upload File\n18 text LinkedIn Profile\n19 choice He/Him = \"false\" [set=6be6bdbb-6f2e-4922-9ec3-99b2]\n20 choice She/Her = \"false\" [set=6be6bdbb-6f2e-4922-9ec3-99b2]\n21 choice They/Them = \"false\" [set=6be6bdbb-6f2e-4922-9ec3-99b2]\n22 choice Prefer not to say = \"false\" [set=6be6bdbb-6f2e-4922-9ec3-99b2]\n23 choice Not represented here = \"false\" [set=6be6bdbb-6f2e-4922-9ec3-99b2]\n24 button Yes\n25 button No\n26 toggle e01a85db-feaa-42b3-a9ad-69b1dcbbab3f = \"false\"\n27 button Yes\n28 button No\n29 toggle 790b5934-74f5-46f5-897a-675b7f37f2f3 = \"false\"\n30 toggle LinkedIn = \"false\"\n31 toggle Glassdoor = \"false\"\n32 toggle Notion Blog = \"false\"\n33 toggle Notion Employee = \"false\"\n34 toggle Notion Website = \"false\"\n35 toggle Billboard/Outdoor Ads = \"false\"\n36 toggle Conference or Meetup = \"false\"\n37 choice Male = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n38 choice Female = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n39 choice Decline to self-identify = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n40 choice Hispanic or Latino = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n41 choice White (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n42 choice Black or African American (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n43 choice Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n44 choice Asian (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n45 choice American Indian or Alaska Native (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n46 choice Two or More Races (Not Hispanic or Latino) = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n47 choice Decline to self-identify = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n48 choice I identify as one or more of the classifications of protected veteran listed above = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n49 choice I am not a protected veteran = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n50 choice I decline to self-identify for protected veteran status = \"false\" [set=e4427b2a-b34f-422d-b186-7a0e]\n51 button [STOP] Submit Application\n52 link Learn more about Ashby\n53 link Privacy Policy\n54 link Security\n55 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 980,
+    "html": 31386,
+    "aria": 2258,
+    "htmlBytes": 100844,
+    "viewBytes": 2791
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Full Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "kind": "toggle",
+      "required": false,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "d042b1647b00fb58398a2a92",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-notion",
+        "company": "notion",
+        "fields": 4
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-notion",
+        "company": "notion",
+        "fields": 1
+      },
+      {
+        "name": "links",
+        "hash": "94c675a568dc8826bf4824a3",
+        "source": "ashby-notion",
+        "company": "notion",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "4eaf6f47430e997491343a56",
+        "source": "ashby-notion",
+        "company": "notion",
+        "fields": 7
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 10,
+      "question": "Full Name",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Email",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Phone",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 13,
+      "question": "Location",
+      "required": true,
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "Resume",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "LinkedIn Profile",
+      "required": true,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 19,
+      "question": "What pronouns would you like our team to use when addressing you?",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 26,
+      "question": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?",
+      "required": true,
+      "binding": {
+        "needs-answer": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "How did you hear about this opportunity? (select all that apply)",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 37,
+      "question": "Gender",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 40,
+      "question": "Race",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 48,
+      "question": "Veteran Status",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 10,
+      "key": "full",
+      "label": "Full Name",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "phone",
+      "label": "Phone",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 13,
+      "key": "location",
+      "label": "Location",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 16,
+      "key": "resume",
+      "label": "Resume",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 26,
+      "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 29,
+      "key": "sponsor",
+      "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+      "required": true,
+      "kind": "toggle",
+      "asked": "No",
+      "onPage": false,
+      "match": true
+    },
+    {
+      "id": 30,
+      "key": "source",
+      "label": "How did you hear about this opportunity? (select all that apply)",
+      "required": false,
+      "kind": "radio group",
+      "asked": "Company website",
+      "onPage": null,
+      "match": false,
+      "reason": "value differs"
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 9,
+    "asked": 8,
+    "proven": 6,
+    "needs": 1,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "d042b1647b00fb58398a2a92",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "94c675a568dc8826bf4824a3",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "4eaf6f47430e997491343a56",
+        "source": "ashby-notion",
+        "company": "notion",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+          },
+          "sponsor",
+          "source",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/notion/06e1d3a8-2706-4ed9-9fe6-8b69607de18e/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/4a71b03c-fa8a-4a82-b6cc-4c53aafefd2e.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/ccfe1af7-26ca-4359-b300-2fafaa9a4dc6.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-Zsxt34vw.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-FJjO-EL2.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "bootstrap": "ApiJobPosting",
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/bframe",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 15,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

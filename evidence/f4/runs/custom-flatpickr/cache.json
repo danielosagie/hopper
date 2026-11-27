@@ -1,0 +1,530 @@
+{
+  "entry": "custom-flatpickr",
+  "url": "https://flatpickr.js.org/examples/",
+  "mode": "cache",
+  "at": "2026-11-27T16:27:38.890Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 46,
+      "key": "date",
+      "op": "date",
+      "onPage": "2026-11-27",
+      "verified": true,
+      "recipe": {
+        "family": "flatpickr",
+        "opener": "setDate",
+        "options": "calendar value",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 8.93,
+        "start": {
+          "loadavg": "6.79 5.56 3.41 3/923 344886",
+          "ioAvg10": {
+            "some": 59.87,
+            "full": 55.81
+          }
+        },
+        "end": {
+          "loadavg": "6.79 5.56 3.41 2/923 344886",
+          "ioAvg10": {
+            "some": 59.87,
+            "full": 55.81
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 629.14,
+      "start": {
+        "loadavg": "6.86 5.55 3.39 3/916 344878",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 3/924 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 406.37,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 4/924 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 4/923 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 231.19,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 2/923 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 3/923 344886",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    },
+    "proof": {
+      "ms": 3.1,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 99.7,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 3/923 344886",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 506.26,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 4/924 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 744.66,
+      "start": {
+        "loadavg": "6.79 5.56 3.41 4/924 344886",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    },
+    "total": {
+      "ms": 1375.06,
+      "start": {
+        "loadavg": "6.86 5.55 3.39 4/916 344878",
+        "ioAvg10": {
+          "some": 68.03,
+          "full": 64.62
+        }
+      },
+      "end": {
+        "loadavg": "6.79 5.56 3.41 2/923 344887",
+        "ioAvg10": {
+          "some": 59.87,
+          "full": 55.81
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "custom-flatpickr",
+    "url": "https://flatpickr.js.org/examples/",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:27:38.891Z"
+  },
+  "navigation": {
+    "url": "https://flatpickr.js.org/examples/",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 5040,
+    "listenerQueries": 457,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 toggle toggle-drawer = \"false\"\n2 toggle toggle-search = \"false\"\n3 button GitHub\n4 link @flatpickr/flatpickr on GitHub\n5 button Close\n6 button Examples\n7 text Search\n8 button Search\n9 button reset-search\n10 link flatpickr v4 flatpickr/flatpickr\n11 link Download\n12 link Stargazers\n13 link Introduction\n14 link Getting Started\n15 link Examples\n16 link Basic\n17 link DateTime\n18 link Human-friendly Dates\n19 link Supplying Dates for flatpickr\n20 link Preloading a Date\n21 link minDate and maxDate\n22 link Disabling dates\n23 link Disabling all dates except select few\n24 link Selecting multiple dates\n25 link Range Calendar\n26 link Time Picker\n27 link DateTimePicker with Limited Time Range\n28 link Inline Calendar\n29 link Display Week Numbers\n30 link flatpickr + external elements\n31 link Custom parsing and formating\n32 link The Flatpickr Instance\n33 link Events & Hooks\n34 link Config Options\n35 link Formatting Tokens\n36 link Localization\n37 link Plugins\n38 link Themes\n39 link Mobile Support\n40 link IE9\n41 link Updating from v2\n42 link @flatpickr/flatpickr on GitHub\n# Examples #\n43 link Permanent link\n44 link invocation\n# Basic #\n45 link Permanent link\n46 text Select Date..\n# DateTime #\n47 link Permanent link\n48 text Select Date..\n# Human-friendly Dates #\n49 link Permanent link\n50 text Select Date..\n# Supplying Dates for flatpickr #\n51 link Permanent link\n52 link Date Objects\n53 link Timestamps\n# Preloading a Date #\n54 link Permanent link\n55 link supplying dates\n# minDate and maxDate #\n56 link Permanent link\n57 text Select Date..\n58 text Select Date..\n59 text Select Date..\n60 text Select Date..\n# Disabling dates #\n61 link Permanent link\n# Disabling specific dates #\n62 link Permanent link\n63 text Select Date..\n# Disabling range(s) of dates: #\n64 link Permanent link\n65 text Select Date..\n# Disabling dates by a function: #\n66 link Permanent link\n67 text Select Date..\n# Disabling all dates except select few #\n68 link Permanent link\n# Enabling specific dates #\n69 link Permanent link\n70 text Select Date..\n# Enabling range(s) of dates: #\n71 link Permanent link\n72 text Select Date..\n# Enabling dates by a function: #\n73 link Permanent link\n74 text Select Date..\n# Selecting multiple dates #\n75 link Permanent link\n76 text Select Date..\n# Preloading multiple dates #\n77 link Permanent link\n78 text Select Date.. = \"2016-10-20, 2016-11-04\"\n# Customizing the Conjunction #\n79 link Permanent link\n80 text Select Date..\n# Open menu: range-calendar\n81 link Permanent link\n# Range Calendar #\n82 text Select Date..\n83 text Select Date..\n# Preloading range dates #\n84 link Permanent link\n85 text Select Date.. = \"2016-10-10 to 2016-10-20\"\n# Time Picker #\n86 link Permanent link\n87 text Select Date..\n# 24-hour Time Picker #\n88 link Permanent link\n89 text Select Date..\n# Time Picker w/ Limits #\n90 link Permanent link\n91 text Select Date..\n# Preloading Time #\n92 link Permanent link\n93 text Select Date.. = \"13:45\"\n# DateTimePicker with Limited Time Range #\n94 link Permanent link\n95 text Select Date..\n96 text Select Date..\n# Open menu: inline-calendar\n97 link Permanent link\n# Inline Calendar #\n98 text Select Date..\n99 button (unlabeled)\n# Open menu: Inline Calendar #\n100 button (unlabeled)\n101 button (unlabeled)\n102 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n103 text Year = \"2026\"\n104 button (unlabeled)\n105 button (unlabeled)\n106 button (unlabeled)\n107 option 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 = \"false\"\n108 option November 1, 2026 = \"false\"\n109 option November 2, 2026 = \"false\"\n110 option November 3, 2026 = \"false\"\n111 option November 4, 2026 = \"false\"\n112 option November 5, 2026 = \"false\"\n113 option November 6, 2026 = \"false\"\n114 option November 7, 2026 = \"false\"\n115 option November 8, 2026 = \"false\"\n116 option November 9, 2026 = \"false\"\n117 option November 10, 2026 = \"false\"\n118 option November 11, 2026 = \"false\"\n119 option November 12, 2026 = \"false\"\n120 option November 13, 2026 = \"false\"\n121 option November 14, 2026 = \"false\"\n122 option November 15, 2026 = \"false\"\n123 option November 16, 2026 = \"false\"\n124 option November 17, 2026 = \"false\"\n125 option November 18, 2026 = \"false\"\n126 option November 19, 2026 = \"false\"\n127 option November 20, 2026 = \"false\"\n128 option November 21, 2026 = \"false\"\n129 option November 22, 2026 = \"false\"\n130 option November 23, 2026 = \"false\"\n131 option November 24, 2026 = \"false\"\n132 option November 25, 2026 = \"false\"\n133 option November 26, 2026 = \"false\"\n134 option November 27, 2026 = \"false\"\n135 option November 28, 2026 = \"false\"\n136 option November 29, 2026 = \"false\"\n137 option November 30, 2026 = \"false\"\n# Display Week Numbers #\n138 link Permanent link\n139 text Select Date..\n# flatpickr + external elements #\n140 link Permanent link\n141 text Select Date..\n142 button toggle\n143 button clear\n# Custom parsing and formating #\n144 link Permanent link\n145 link The flatpickr Instance\n146 button Previous\n147 link [STOP] Getting Started\n148 button [STOP] Next\n# Open menu: Custom parsing and formating #\n149 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n150 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n151 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n152 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n153 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n154 dropdown Month {November | December}\n155 dropdown Month {November | December}\n156 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n157 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n158 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n159 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n160 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n161 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n162 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n163 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n164 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n165 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n166 dropdown Month {November | December}\n167 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n168 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n169 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n170 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}\n171 dropdown Month {January | February | March | April | May | June | July | August | September | October | November | December}",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 1999,
+    "html": 60098,
+    "aria": 5359,
+    "htmlBytes": 191755,
+    "viewBytes": 7827
+  },
+  "coverage": [
+    {
+      "key": "date",
+      "label": "date",
+      "kind": "date picker",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "6bfaf3c591e197ac734bcb7d",
+    "sections": [
+      {
+        "name": "fixture",
+        "hash": "589b3889f4beb5cd23425cd5",
+        "source": "custom-flatpickr",
+        "company": "flatpickr",
+        "fields": 1
+      }
+    ],
+    "candidates": 1,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 46,
+      "question": "Select Date..",
+      "required": true,
+      "expectedKey": "date",
+      "binding": "date",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 46,
+      "key": "date",
+      "label": "Select Date..",
+      "required": true,
+      "kind": "date picker",
+      "asked": "2026-11-27",
+      "onPage": "2026-11-27",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 1,
+    "needs": 0,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "hash": "6bfaf3c591e197ac734bcb7d",
+    "sections": [
+      {
+        "name": "fixture",
+        "hash": "589b3889f4beb5cd23425cd5",
+        "source": "custom-flatpickr",
+        "company": "flatpickr",
+        "bindings": [
+          "date"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/examples/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/stylesheets/application.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/stylesheets/temporary.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/stylesheets/palettes.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.googleapis.com/css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/site.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/confirmDate/confirmDate.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/javascripts/modernizr.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/images/logo.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/javascripts/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/init.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/confirmDate/confirmDate.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/weekSelect/weekSelect.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/rangePlugin.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/minMaxTimePlugin.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/flatpickr.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/themer.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zc.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://flatpickr.js.org/fonts/icon.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/robotomono/v31/L0xuDF4xlVMF-BfR8bXMIhJHg45mwgGEFl0_3vq_ROW4.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/flatpickr/flatpickr",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

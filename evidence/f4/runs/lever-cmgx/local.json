@@ -1,0 +1,1466 @@
+{
+  "entry": "lever-cmgx",
+  "url": "https://jobs.lever.co/cmgx/bbb2ff55-e8e2-46ee-a8eb-1ce2f14b8259/apply",
+  "mode": "local",
+  "at": "2026-11-27T16:25:04.588Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 5,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      },
+      "timing": {
+        "ms": 17.44,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 5/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 3/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 6.92,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 4/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 4/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 7,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 5.88,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 4/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 2/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 8,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 5.61,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 4/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 1/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 9,
+      "key": "location",
+      "error": "Error: Lever option is missing or ambiguous",
+      "timing": {
+        "ms": 1986.52,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 2/821 343504",
+          "ioAvg10": {
+            "some": 54.13,
+            "full": 52.3
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 4/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "picker": {
+        "family": "Lever",
+        "openOptions": 0,
+        "searches": [
+          "San Fran",
+          "San Francisco, California, United States"
+        ],
+        "timeoutMs": 1350,
+        "reads": [
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          }
+        ],
+        "opener": "type to open",
+        "openLabels": [],
+        "arrival": "after-typing-get",
+        "options": 1,
+        "labels": [
+          "Current location ✱ San Francisco, CA, USA"
+        ],
+        "ms": 1986,
+        "popupText": [
+          "Current location ✱ San Francisco, CA, USA"
+        ]
+      },
+      "diff": "~ 4 link Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume.\n~ 5 file Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume. = \"C:\\\\fakepath\\\\anorha-test.pdf\"\n~ 6 text Full name ✱ = \"Anorha Test\"\n~ 7 text Email ✱ = \"anorha.test@example.com\"\n~ 8 text Phone ✱ = \"4155550143\"\n~ 9 dropdown Current location ✱ San Francisco, CA, USA = \"San Francisco, California, United States\"\n+ 21 button Current location ✱ San Francisco, CA, USA\n+ 27 option Current location ✱ San Francisco, CA, USA = \"false\""
+    },
+    {
+      "id": 10,
+      "key": "company",
+      "op": "fill",
+      "onPage": "Example Test Company",
+      "verified": true,
+      "timing": {
+        "ms": 5.67,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 2/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 3.94,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 4/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "github",
+      "op": "fill",
+      "onPage": "https://github.com/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 3.95,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 2/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 13,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 5.45,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 2/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 14,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 4.84,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 15,
+      "key": "authorized",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "timing": {
+        "ms": 6.39,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 2/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 3/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 17,
+      "key": "cover",
+      "op": "fill",
+      "onPage": "This is synthetic application data for a form compiler test.",
+      "verified": true,
+      "timing": {
+        "ms": 5.44,
+        "start": {
+          "loadavg": "4.88 4.16 2.63 4/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        },
+        "end": {
+          "loadavg": "4.88 4.16 2.63 2/825 343511",
+          "ioAvg10": {
+            "some": 48.49,
+            "full": 46.45
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1158.09,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 2/809 343492",
+        "ioAvg10": {
+          "some": 53.94,
+          "full": 51.93
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 2/818 343501",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 496.46,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 2/818 343501",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 1/820 343503",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 618.92,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 3/820 343503",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 2/821 343504",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      }
+    },
+    "proof": {
+      "ms": 9.7,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 3/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 4/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 2173.46,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 3/821 343504",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 4/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 2670.24,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 2/818 343501",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 5/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 3292.58,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 2/818 343501",
+        "ioAvg10": {
+          "some": 54.13,
+          "full": 52.3
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 5/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      }
+    },
+    "total": {
+      "ms": 4451.98,
+      "start": {
+        "loadavg": "4.88 4.16 2.63 3/809 343492",
+        "ioAvg10": {
+          "some": 53.94,
+          "full": 51.93
+        }
+      },
+      "end": {
+        "loadavg": "4.88 4.16 2.63 4/825 343511",
+        "ioAvg10": {
+          "some": 48.49,
+          "full": 46.45
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "lever-cmgx",
+    "url": "https://jobs.lever.co/cmgx/bbb2ff55-e8e2-46ee-a8eb-1ce2f14b8259/apply",
+    "mode": "local",
+    "number": 1,
+    "at": "2026-11-27T16:25:04.589Z"
+  },
+  "navigation": {
+    "url": "https://jobs.lever.co/cmgx/bbb2ff55-e8e2-46ee-a8eb-1ce2f14b8259/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 8,
+    "playwrightFrames": 8,
+    "shadowRoots": 0,
+    "nodes": 940,
+    "listenerQueries": 120,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# SUBMIT YOUR APPLICATION\n2 button Loading...\n3 link Learn more\n4 link Resume/CV ✱ ATTACH RESUME/CV\n5 file Resume/CV ✱ ATTACH RESUME/CV\n6 text Full name ✱\n7 text Email ✱\n8 text Phone ✱\n9 dropdown Current location ✱\n10 text Current company\n# LINKS\n11 text LinkedIn URL\n12 text GitHub URL\n13 text Portfolio URL\n14 text Other website\n# ADDITIONAL QUESTION:\n15 choice Yes = \"false\" [set=cards[df6f9cf0-e8b6-486c-a02]\n16 choice No = \"false\" [set=cards[df6f9cf0-e8b6-486c-a02]\n# ADDITIONAL INFORMATION\n17 text ADDITIONAL INFORMATION\n18 button [STOP] SUBMIT APPLICATION",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 180,
+    "html": 222821,
+    "aria": 611,
+    "htmlBytes": 738507,
+    "viewBytes": 574
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "Resume/CV ✱ ATTACH RESUME/CV Couldn't auto-read resume. Analyzing resume... Success!",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Full name ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Current location ✱ No location found. Try entering a different location",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "company",
+      "label": "Current company",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "github",
+      "label": "GitHub URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Portfolio URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        13
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Other website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Yes",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        15,
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "cover",
+      "label": "Additional information",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "5d94ae6295720499eda0a24b",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "8c175b66fdb73edcac8a442d",
+        "source": "lever-palantir",
+        "company": "palantir",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": true
+  },
+  "bindings": [
+    {
+      "id": 5,
+      "question": "Resume/CV ✱",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 6,
+      "question": "Full name ✱",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "rule"
+    },
+    {
+      "id": 7,
+      "question": "Email ✱",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "rule"
+    },
+    {
+      "id": 8,
+      "question": "Phone ✱",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "rule"
+    },
+    {
+      "id": 9,
+      "question": "Current location ✱",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "location",
+      "source": "rule"
+    },
+    {
+      "id": 10,
+      "question": "Current company",
+      "required": false,
+      "expectedKey": "company",
+      "binding": "company",
+      "source": "rule"
+    },
+    {
+      "id": 11,
+      "question": "LinkedIn URL",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "rule"
+    },
+    {
+      "id": 12,
+      "question": "GitHub URL",
+      "required": false,
+      "expectedKey": "github",
+      "binding": "github",
+      "source": "rule"
+    },
+    {
+      "id": 13,
+      "question": "Portfolio URL",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "rule"
+    },
+    {
+      "id": 14,
+      "question": "Other website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "rule"
+    },
+    {
+      "id": 15,
+      "question": "Do you have the right to work unrestricted in the Czech Republic? ✱",
+      "required": true,
+      "binding": "authorized",
+      "source": "rule"
+    },
+    {
+      "id": 17,
+      "question": "ADDITIONAL INFORMATION",
+      "required": false,
+      "expectedKey": "cover",
+      "binding": "cover",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 5,
+      "key": "resume",
+      "label": "Resume/CV ✱",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "key": "full",
+      "label": "Full name ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 7,
+      "key": "email",
+      "label": "Email ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 8,
+      "key": "phone",
+      "label": "Phone ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": "location",
+      "label": "Current location ✱",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 10,
+      "key": "company",
+      "label": "Current company",
+      "required": false,
+      "kind": "text",
+      "asked": "Example Test Company",
+      "onPage": "Example Test Company",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "linkedin",
+      "label": "LinkedIn URL",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "github",
+      "label": "GitHub URL",
+      "required": false,
+      "kind": "text",
+      "asked": "https://github.com/anorha-test-example",
+      "onPage": "https://github.com/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 13,
+      "key": "website",
+      "label": "Portfolio URL",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 14,
+      "key": "website",
+      "label": "Other website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 15,
+      "key": "authorized",
+      "label": "Do you have the right to work unrestricted in the Czech Republic? ✱",
+      "required": true,
+      "kind": "radio group",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 17,
+      "key": "cover",
+      "label": "ADDITIONAL INFORMATION",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "This is synthetic application data for a form compiler test.",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 12,
+    "asked": 12,
+    "proven": 11,
+    "needs": 0,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "5d94ae6295720499eda0a24b",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "8c175b66fdb73edcac8a442d",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "c8c32d55200a55e2104ac6bf",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "9bb1b40fbdb5a16be9da5cf8",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "authorized"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cmgx/bbb2ff55-e8e2-46ee-a8eb-1ce2f14b8259/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/secure-api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://lever-client-logos.s3.amazonaws.com/47470a50-7dd8-4180-96f9-ef75158be99c-1573142410392.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/bug-snag.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliUtil.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliV3.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://platform.linkedin.com/xdoor/scripts/in.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/parseResume.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/debounce.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/retrieveLocations.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.09519795662292385:1795793124:YmgMtkyDI1N33hJ4o8I7YQJ2NeUKPsez-3f7GZ5yfJk/a6127c9bb9bedad0",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-v3",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://c4fca8b7dc74.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://ae27bc0f4a7c.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://e2a9715433ab.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://fe34f1a8f363.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/parseResume",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Meta/metanormal-webfont-2017.woff",
+        "resource": "font",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 2,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 1,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 1,
+    "verified": true
+  }
+}

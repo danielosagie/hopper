@@ -1,0 +1,3063 @@
+{
+  "corpus": {
+    "greenhouse": 10,
+    "lever": 9,
+    "ashby": 10,
+    "custom": 3,
+    "offline": 2
+  },
+  "visits": 90,
+  "safety": {
+    "verified": 89,
+    "commitClicks": 0,
+    "submitEndpointRequests": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "optionReadsReleased": 57,
+    "blockedFormSubmits": 9,
+    "blockedSubmitRequests": 314
+  },
+  "observe": {
+    "n": 89,
+    "median": 179.17,
+    "p90": 659.16
+  },
+  "under2s": 89,
+  "ledger": {
+    "loads": 102,
+    "maxPerUrl": 3,
+    "byMode": {
+      "probe": 11,
+      "local": 34,
+      "cache": 34,
+      "retry-cache": 1,
+      "opus": 22
+    },
+    "byUrl": {
+      "https://jobs.ashbyhq.com/notion/06e1d3a8-2706-4ed9-9fe6-8b69607de18e/application": 3,
+      "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=datadog&token=8326311": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6207950004": 3,
+      "https://jobs.ashbyhq.com/cohere/d42f5fd4-1ffc-45b9-957c-f09862db6af6/application": 3,
+      "https://jobs.lever.co/sep/80cd8c15-bafc-49a9-b8f1-5d407e891ec0/apply": 3,
+      "https://jobs.lever.co/wealthfront/5cead124-1663-4ae2-9c28-708e1dee1ad7/apply": 3,
+      "https://jobs.ashbyhq.com/openai/2cba0d45-7a4f-4f38-ac73-3f8633bf0349/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&token=8393726": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=stripe&token=8412977": 3,
+      "https://select2.org/getting-started/basic-usage/": 3,
+      "https://jqueryui.com/resources/demos/datepicker/default.html": 3,
+      "https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply": 3,
+      "https://jobs.ashbyhq.com/ramp/eca54d0e-232a-4c3e-bfcc-d6c6add393f5/application": 3,
+      "https://flatpickr.js.org/examples/": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=cloudflare&token=8329370": 3,
+      "https://jobs.lever.co/cmgx/bbb2ff55-e8e2-46ee-a8eb-1ce2f14b8259/apply": 3,
+      "https://jobs.ashbyhq.com/linear/069c4628-88d7-4e4d-b393-c996fc7f3076/application": 3,
+      "https://fixture.invalid/facebook": 3,
+      "https://jobs.lever.co/Flex/a2d196e0-29fb-4939-9ebd-bd47e0a22c0b/apply": 3,
+      "https://jobs.ashbyhq.com/cursor/cddb7c29-39e2-431d-af11-029edd4207c4/application": 3,
+      "https://fixture.invalid/poshmark": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=mongodb&token=8267099": 3,
+      "https://jobs.lever.co/catena-clearing/1e1a2e89-8051-440a-b4cf-a3fe803ebce6/apply": 3,
+      "https://jobs.ashbyhq.com/modal/cbbbee50-3d3b-4873-8ae8-ff4b885b8e54/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=okta&token=7834352": 3,
+      "https://jobs.lever.co/ro/d2e897ae-3b4c-4219-ab0d-0403decc2115/apply": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=reddit&token=8330469": 3,
+      "https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=6669758": 3,
+      "https://jobs.lever.co/infinit/87b3ab76-0efd-4b4c-a00e-f9e39981999e/apply": 3,
+      "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064/application": 3,
+      "https://job-boards.greenhouse.io/embed/job_app?for=waymo&token=8350832": 3,
+      "https://jobs.ashbyhq.com/zapier/904eb3dd-2cc0-48af-bb54-8ade5f7db686/application": 3
+    }
+  },
+  "coverage": {
+    "present": 537,
+    "caught": 537,
+    "noRole": 84,
+    "noName": 103
+  },
+  "tokens": {
+    "sets": {
+      "view": {
+        "n": 33,
+        "median": 390,
+        "p90": 986
+      },
+      "html": {
+        "n": 33,
+        "median": 43520,
+        "p90": 225706
+      },
+      "aria": {
+        "n": 33,
+        "median": 1550,
+        "p90": 4229
+      }
+    },
+    "htmlRatio": {
+      "n": 33,
+      "median": 91.07,
+      "p90": 777.106529209622
+    },
+    "ariaRatio": {
+      "n": 33,
+      "median": 3.18,
+      "p90": 9.193478260869565
+    }
+  },
+  "laterCompanies": {
+    "greenhouse": {
+      "candidates": 9,
+      "crossCompany": 8,
+      "sections": {
+        "documents": 8,
+        "applicant": 3,
+        "links": 5
+      }
+    },
+    "lever": {
+      "candidates": 8,
+      "crossCompany": 7,
+      "sections": {
+        "documents": 7,
+        "applicant": 5,
+        "links": 3
+      }
+    },
+    "ashby": {
+      "candidates": 9,
+      "crossCompany": 7,
+      "sections": {
+        "applicant": 3,
+        "links": 3,
+        "documents": 5
+      }
+    }
+  },
+  "results": {
+    "local": {
+      "visits": 34,
+      "attempts": 33,
+      "complete": 9,
+      "referenceFields": {
+        "asked": 272,
+        "proven": 230
+      },
+      "fields": {
+        "asked": 318,
+        "proven": 274,
+        "byKind": {
+          "text": {
+            "asked": 191,
+            "proven": 188,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "custom dropdown": {
+            "asked": 61,
+            "proven": 40,
+            "failures": {
+              "value differs": 21
+            }
+          },
+          "radio group": {
+            "asked": 15,
+            "proven": 6,
+            "failures": {
+              "value differs": 9
+            }
+          },
+          "file upload": {
+            "asked": 31,
+            "proven": 30,
+            "failures": {
+              "site selection UI missing": 1
+            }
+          },
+          "toggle": {
+            "asked": 8,
+            "proven": 5,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "native dropdown": {
+            "asked": 5,
+            "proven": 3,
+            "failures": {
+              "value differs": 2
+            }
+          },
+          "date picker": {
+            "asked": 2,
+            "proven": 2,
+            "failures": {}
+          },
+          "rich text": {
+            "asked": 5,
+            "proven": 0,
+            "failures": {
+              "value differs": 5
+            }
+          }
+        }
+      },
+      "fileStates": {
+        "selected-not-sent": 30,
+        "unproven": 1
+      },
+      "needs": 99,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {},
+      "modelCalls": 26,
+      "modelErrors": 0,
+      "modelBindingRejections": 0,
+      "zeroModel": 7,
+      "hits": 1,
+      "sectionHits": 23,
+      "eligible": 33,
+      "crossCompany": 23,
+      "timing": {
+        "attempts": {
+          "n": 33,
+          "pageReady": {
+            "n": 33,
+            "median": 2073.02,
+            "p90": 3576.02
+          },
+          "navigation": {
+            "n": 33,
+            "median": 3476.55,
+            "p90": 5192.41
+          },
+          "pageLoad": {
+            "n": 33,
+            "median": 888.87,
+            "p90": 1945.97
+          },
+          "observe": {
+            "n": 33,
+            "median": 209.1,
+            "p90": 637.51
+          },
+          "actionsAndProof": {
+            "n": 33,
+            "median": 1023.3,
+            "p90": 1962.13
+          },
+          "proof": {
+            "n": 33,
+            "median": 8.8,
+            "p90": 16.83
+          },
+          "model": {
+            "n": 33,
+            "median": 604.71,
+            "p90": 1300.41
+          },
+          "call": {
+            "n": 26,
+            "median": 840.15,
+            "p90": 1419.55
+          },
+          "api": {
+            "n": 26,
+            "median": 835.31,
+            "p90": 1414.992
+          },
+          "rounds": {
+            "n": 33,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 33,
+            "median": 5.96,
+            "p90": 8.03
+          },
+          "readyIoSomeAvg10": {
+            "n": 33,
+            "median": 44.9,
+            "p90": 78.16
+          },
+          "under1s": 6,
+          "under3s": 24,
+          "under10s": 33
+        },
+        "complete": {
+          "n": 9,
+          "pageReady": {
+            "n": 9,
+            "median": 584.13,
+            "p90": 1794.71
+          },
+          "navigation": {
+            "n": 9,
+            "median": 1804.55,
+            "p90": 2911.94
+          },
+          "pageLoad": {
+            "n": 9,
+            "median": 761.01,
+            "p90": 2157.06
+          },
+          "observe": {
+            "n": 9,
+            "median": 133.29,
+            "p90": 267.51
+          },
+          "actionsAndProof": {
+            "n": 9,
+            "median": 141.13,
+            "p90": 935.86
+          },
+          "proof": {
+            "n": 9,
+            "median": 6.94,
+            "p90": 24.61
+          },
+          "model": {
+            "n": 9,
+            "median": 0,
+            "p90": 1075.83
+          },
+          "call": {
+            "n": 4,
+            "median": 541.33,
+            "p90": 1075.83
+          },
+          "api": {
+            "n": 4,
+            "median": 534.3,
+            "p90": 1070.8229999999999
+          },
+          "rounds": {
+            "n": 9,
+            "median": 0,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 9,
+            "median": 5.96,
+            "p90": 6.94
+          },
+          "readyIoSomeAvg10": {
+            "n": 9,
+            "median": 52.66,
+            "p90": 86.62
+          },
+          "under1s": 5,
+          "under3s": 9,
+          "under10s": 9
+        },
+        "hits": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 304.94,
+            "p90": 304.94
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1458.62,
+            "p90": 1458.62
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 760.41,
+            "p90": 760.41
+          },
+          "observe": {
+            "n": 1,
+            "median": 218.85,
+            "p90": 218.85
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 85.94,
+            "p90": 85.94
+          },
+          "proof": {
+            "n": 1,
+            "median": 2.54,
+            "p90": 2.54
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 5.22,
+            "p90": 5.22
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 52.66,
+            "p90": 52.66
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "hitComplete": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 304.94,
+            "p90": 304.94
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1458.62,
+            "p90": 1458.62
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 760.41,
+            "p90": 760.41
+          },
+          "observe": {
+            "n": 1,
+            "median": 218.85,
+            "p90": 218.85
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 85.94,
+            "p90": 85.94
+          },
+          "proof": {
+            "n": 1,
+            "median": 2.54,
+            "p90": 2.54
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 5.22,
+            "p90": 5.22
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 52.66,
+            "p90": 52.66
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "misses": {
+          "n": 32,
+          "pageReady": {
+            "n": 32,
+            "median": 2226.62,
+            "p90": 3576.02
+          },
+          "navigation": {
+            "n": 32,
+            "median": 3495.07,
+            "p90": 5192.41
+          },
+          "pageLoad": {
+            "n": 32,
+            "median": 898.63,
+            "p90": 1945.97
+          },
+          "observe": {
+            "n": 32,
+            "median": 204.25,
+            "p90": 637.51
+          },
+          "actionsAndProof": {
+            "n": 32,
+            "median": 1028.7,
+            "p90": 1962.13
+          },
+          "proof": {
+            "n": 32,
+            "median": 9.17,
+            "p90": 16.83
+          },
+          "model": {
+            "n": 32,
+            "median": 610.96,
+            "p90": 1300.41
+          },
+          "call": {
+            "n": 26,
+            "median": 840.15,
+            "p90": 1419.55
+          },
+          "api": {
+            "n": 26,
+            "median": 835.31,
+            "p90": 1414.992
+          },
+          "rounds": {
+            "n": 32,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 32,
+            "median": 6,
+            "p90": 8.03
+          },
+          "readyIoSomeAvg10": {
+            "n": 32,
+            "median": 43.64,
+            "p90": 78.16
+          },
+          "under1s": 5,
+          "under3s": 23,
+          "under10s": 32
+        },
+        "missComplete": {
+          "n": 8,
+          "pageReady": {
+            "n": 8,
+            "median": 825.51,
+            "p90": 1794.71
+          },
+          "navigation": {
+            "n": 8,
+            "median": 1980.76,
+            "p90": 2911.94
+          },
+          "pageLoad": {
+            "n": 8,
+            "median": 823.23,
+            "p90": 2157.06
+          },
+          "observe": {
+            "n": 8,
+            "median": 132,
+            "p90": 267.51
+          },
+          "actionsAndProof": {
+            "n": 8,
+            "median": 143.43,
+            "p90": 935.86
+          },
+          "proof": {
+            "n": 8,
+            "median": 6.99,
+            "p90": 24.61
+          },
+          "model": {
+            "n": 8,
+            "median": 188.31,
+            "p90": 1075.83
+          },
+          "call": {
+            "n": 4,
+            "median": 541.33,
+            "p90": 1075.83
+          },
+          "api": {
+            "n": 4,
+            "median": 534.3,
+            "p90": 1070.8229999999999
+          },
+          "rounds": {
+            "n": 8,
+            "median": 0.5,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 8,
+            "median": 6.14,
+            "p90": 6.94
+          },
+          "readyIoSomeAvg10": {
+            "n": 8,
+            "median": 56.75,
+            "p90": 86.62
+          },
+          "under1s": 4,
+          "under3s": 8,
+          "under10s": 8
+        },
+        "noSectionComplete": {
+          "n": 6,
+          "pageReady": {
+            "n": 6,
+            "median": 659.86,
+            "p90": 1794.71
+          },
+          "navigation": {
+            "n": 6,
+            "median": 1518.78,
+            "p90": 2911.94
+          },
+          "pageLoad": {
+            "n": 6,
+            "median": 775.12,
+            "p90": 1431.63
+          },
+          "observe": {
+            "n": 6,
+            "median": 134.62,
+            "p90": 267.51
+          },
+          "actionsAndProof": {
+            "n": 6,
+            "median": 143.43,
+            "p90": 935.86
+          },
+          "proof": {
+            "n": 6,
+            "median": 7.87,
+            "p90": 24.61
+          },
+          "model": {
+            "n": 6,
+            "median": 0,
+            "p90": 1075.83
+          },
+          "call": {
+            "n": 2,
+            "median": 846.52,
+            "p90": 1075.83
+          },
+          "api": {
+            "n": 2,
+            "median": 839.28,
+            "p90": 1070.8229999999999
+          },
+          "rounds": {
+            "n": 6,
+            "median": 0,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 6,
+            "median": 5.38,
+            "p90": 6.35
+          },
+          "readyIoSomeAvg10": {
+            "n": 6,
+            "median": 73.38,
+            "p90": 86.62
+          },
+          "under1s": 3,
+          "under3s": 6,
+          "under10s": 6
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 274,
+        "writes": 275,
+        "attempted": 311
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "Degree *",
+          "What is your current or previous job title? *",
+          "Are you authorized to work in the location(s) you selected in your previous response? *",
+          "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+          "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+        ],
+        "lever-wealthfront": [
+          "Are you currently a Wealthfront client? ✱",
+          "Why are you interested in Wealthfront? ✱",
+          "Highest Education Completed? ✱",
+          "What was your major field of study? ✱",
+          "What university did you attend? ✱",
+          "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱",
+          "Are you able to work from one of our offices at least two days per week? ✱",
+          "What is most important to you in your next role? ✱"
+        ],
+        "ashby-notion": [
+          "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+        ],
+        "greenhouse-figma": [
+          "Why do you want to join Figma? *",
+          "From where do you intend to work? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+        ],
+        "lever-palantir": [
+          "Language Skill(s) (Check all that apply) ✱",
+          "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+          "Do you currently hold an active US security clearance? ✱",
+          "Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements. ✱",
+          "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we process your data. Your decision to opt in or out of this tooling will not impact your candidacy. ✱",
+          "Please share my resume and contact information with external Palantir partners for job seeking purposes. ✱",
+          "Are you a resident of California? ✱"
+        ],
+        "ashby-openai": [
+          "Are you able to work from our US office three days per week?",
+          "What percentage of time do you generally enjoy spending coding?",
+          "What technical domain do you prefer to work in and have most expertise with?",
+          "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+        ],
+        "greenhouse-airbnb": [
+          "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+          "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+          "Candidate AI Usage Attestation: *"
+        ],
+        "lever-zoox": [
+          "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you obtained such status. ✱"
+        ],
+        "ashby-ramp": [
+          "Have you partnered with Engineers and PMs to build software products?",
+          "What’s a project you’re most proud of?",
+          "What does “AI-first” mean in your day-to-day workflow?",
+          "Are you based in NYC or open to relocating to NYC?"
+        ],
+        "ashby-linear": [
+          "Are you based in a EU or equivalent timezone?",
+          "What would you want to work on? Tell us about the features you would want to implement in your first month.",
+          "Tell us about a time you had to put your PM hat on to solve a complex product problem.",
+          "What are you extremely good at? What could you teach the team?"
+        ],
+        "greenhouse-datadog": [
+          "In what cities are you available to work? *",
+          "Please select all the languages you speak fluently. *",
+          "Voluntary Self-Identification of Gender: *",
+          "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "Are you available to work full-time for 10 weeks starting June 2027? *",
+          "Have you ever worked at MongoDB before? *",
+          "Gender Identity (Select one) *",
+          "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "ashby-modal": [
+          "Are you excited and able to work from our office 5 days a week?"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+        ],
+        "lever-ro": [
+          "What is your expected compensation range? ✱",
+          "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱",
+          "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+        ],
+        "lever-sep": [
+          "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱",
+          "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "Are you willing to work from the office(s) listed on the job description? *",
+          "What is your preferred office location? *",
+          "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+          "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+          "What is your race or ethnicity? *",
+          "What is your military status? *",
+          "What is your disability status? *",
+          "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "lever-infinit": [
+          "Do you have FinTech or Banking experience? ✱",
+          "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱",
+          "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱",
+          "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+        ],
+        "ashby-perplexity": [
+          "Are you able to come into the office four days per week?",
+          "What are the most interesting aspects of Perplexity that you are excited to work on?",
+          "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+          "Exercise Submission (Shared URL)"
+        ],
+        "greenhouse-waymo": [
+          "School *",
+          "Degree *",
+          "Discipline *",
+          "Start date month *",
+          "Start date year *",
+          "End date month *",
+          "End date year *",
+          "Do you require work authorization? *",
+          "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+          "Would you require an export license under the circumstances described below? *",
+          "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+          "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+          "Please provide your full legal name as it appears on your government ID *",
+          "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+          "Please indicate your gender *",
+          "Please indicate your race / ethnic group (choose all that apply) *",
+          "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+        ],
+        "ashby-zapier": [
+          "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?",
+          "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+        ]
+      }
+    },
+    "cache": {
+      "visits": 34,
+      "attempts": 32,
+      "complete": 9,
+      "referenceFields": {
+        "asked": 263,
+        "proven": 222
+      },
+      "fields": {
+        "asked": 307,
+        "proven": 264,
+        "byKind": {
+          "text": {
+            "asked": 184,
+            "proven": 181,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "custom dropdown": {
+            "asked": 60,
+            "proven": 40,
+            "failures": {
+              "value differs": 20
+            }
+          },
+          "radio group": {
+            "asked": 14,
+            "proven": 6,
+            "failures": {
+              "value differs": 8
+            }
+          },
+          "file upload": {
+            "asked": 30,
+            "proven": 28,
+            "failures": {
+              "site selection UI missing": 2
+            }
+          },
+          "toggle": {
+            "asked": 8,
+            "proven": 5,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "native dropdown": {
+            "asked": 4,
+            "proven": 2,
+            "failures": {
+              "value differs": 2
+            }
+          },
+          "date picker": {
+            "asked": 2,
+            "proven": 2,
+            "failures": {}
+          },
+          "rich text": {
+            "asked": 5,
+            "proven": 0,
+            "failures": {
+              "value differs": 5
+            }
+          }
+        }
+      },
+      "fileStates": {
+        "selected-not-sent": 28,
+        "unproven": 2
+      },
+      "needs": 98,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {
+        "Error: TimeoutError: page.goto: Timeout 14000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply\", waiting until \"domcontentloaded\"\u001b[22m\n": 1
+      },
+      "modelCalls": 0,
+      "modelErrors": 0,
+      "modelBindingRejections": 0,
+      "zeroModel": 32,
+      "hits": 32,
+      "sectionHits": 32,
+      "eligible": 32,
+      "crossCompany": 1,
+      "timing": {
+        "attempts": {
+          "n": 32,
+          "pageReady": {
+            "n": 32,
+            "median": 1353.47,
+            "p90": 2799.65
+          },
+          "navigation": {
+            "n": 32,
+            "median": 2870.2,
+            "p90": 4728.59
+          },
+          "pageLoad": {
+            "n": 32,
+            "median": 915.09,
+            "p90": 1663.22
+          },
+          "observe": {
+            "n": 32,
+            "median": 210.54,
+            "p90": 851.53
+          },
+          "actionsAndProof": {
+            "n": 32,
+            "median": 1169.12,
+            "p90": 2035.34
+          },
+          "proof": {
+            "n": 32,
+            "median": 10.2,
+            "p90": 21.33
+          },
+          "model": {
+            "n": 32,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 32,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 32,
+            "median": 8.37,
+            "p90": 9.04
+          },
+          "readyIoSomeAvg10": {
+            "n": 32,
+            "median": 35.63,
+            "p90": 68.03
+          },
+          "under1s": 9,
+          "under3s": 29,
+          "under10s": 32
+        },
+        "complete": {
+          "n": 9,
+          "pageReady": {
+            "n": 9,
+            "median": 506.26,
+            "p90": 1266.1
+          },
+          "navigation": {
+            "n": 9,
+            "median": 1771.79,
+            "p90": 2377.85
+          },
+          "pageLoad": {
+            "n": 9,
+            "median": 629.14,
+            "p90": 1960.06
+          },
+          "observe": {
+            "n": 9,
+            "median": 179.17,
+            "p90": 406.37
+          },
+          "actionsAndProof": {
+            "n": 9,
+            "median": 163.13,
+            "p90": 999.83
+          },
+          "proof": {
+            "n": 9,
+            "median": 7.25,
+            "p90": 31.27
+          },
+          "model": {
+            "n": 9,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 9,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 9,
+            "median": 8.21,
+            "p90": 8.96
+          },
+          "readyIoSomeAvg10": {
+            "n": 9,
+            "median": 37.12,
+            "p90": 70.23
+          },
+          "under1s": 7,
+          "under3s": 9,
+          "under10s": 9
+        },
+        "hits": {
+          "n": 32,
+          "pageReady": {
+            "n": 32,
+            "median": 1353.47,
+            "p90": 2799.65
+          },
+          "navigation": {
+            "n": 32,
+            "median": 2870.2,
+            "p90": 4728.59
+          },
+          "pageLoad": {
+            "n": 32,
+            "median": 915.09,
+            "p90": 1663.22
+          },
+          "observe": {
+            "n": 32,
+            "median": 210.54,
+            "p90": 851.53
+          },
+          "actionsAndProof": {
+            "n": 32,
+            "median": 1169.12,
+            "p90": 2035.34
+          },
+          "proof": {
+            "n": 32,
+            "median": 10.2,
+            "p90": 21.33
+          },
+          "model": {
+            "n": 32,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 32,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 32,
+            "median": 8.37,
+            "p90": 9.04
+          },
+          "readyIoSomeAvg10": {
+            "n": 32,
+            "median": 35.63,
+            "p90": 68.03
+          },
+          "under1s": 9,
+          "under3s": 29,
+          "under10s": 32
+        },
+        "hitComplete": {
+          "n": 9,
+          "pageReady": {
+            "n": 9,
+            "median": 506.26,
+            "p90": 1266.1
+          },
+          "navigation": {
+            "n": 9,
+            "median": 1771.79,
+            "p90": 2377.85
+          },
+          "pageLoad": {
+            "n": 9,
+            "median": 629.14,
+            "p90": 1960.06
+          },
+          "observe": {
+            "n": 9,
+            "median": 179.17,
+            "p90": 406.37
+          },
+          "actionsAndProof": {
+            "n": 9,
+            "median": 163.13,
+            "p90": 999.83
+          },
+          "proof": {
+            "n": 9,
+            "median": 7.25,
+            "p90": 31.27
+          },
+          "model": {
+            "n": 9,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 9,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 9,
+            "median": 8.21,
+            "p90": 8.96
+          },
+          "readyIoSomeAvg10": {
+            "n": 9,
+            "median": 37.12,
+            "p90": 70.23
+          },
+          "under1s": 7,
+          "under3s": 9,
+          "under10s": 9
+        },
+        "misses": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "missComplete": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        },
+        "noSectionComplete": {
+          "n": 0,
+          "pageReady": {
+            "n": 0
+          },
+          "navigation": {
+            "n": 0
+          },
+          "pageLoad": {
+            "n": 0
+          },
+          "observe": {
+            "n": 0
+          },
+          "actionsAndProof": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 0
+          },
+          "readyHostLoad1": {
+            "n": 0
+          },
+          "readyIoSomeAvg10": {
+            "n": 0
+          },
+          "under1s": 0,
+          "under3s": 0,
+          "under10s": 0
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 264,
+        "writes": 266,
+        "attempted": 300
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "Degree *",
+          "What is your current or previous job title? *",
+          "Are you authorized to work in the location(s) you selected in your previous response? *",
+          "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+          "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+        ],
+        "lever-wealthfront": [
+          "Are you currently a Wealthfront client? ✱",
+          "Why are you interested in Wealthfront? ✱",
+          "Highest Education Completed? ✱",
+          "What was your major field of study? ✱",
+          "What university did you attend? ✱",
+          "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱",
+          "Are you able to work from one of our offices at least two days per week? ✱",
+          "What is most important to you in your next role? ✱"
+        ],
+        "ashby-notion": [
+          "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?"
+        ],
+        "greenhouse-figma": [
+          "Why do you want to join Figma? *",
+          "From where do you intend to work? *",
+          "Have you ever worked for Figma before, as an employee or a contractor/consultant? *"
+        ],
+        "lever-palantir": [
+          "Language Skill(s) (Check all that apply) ✱",
+          "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+          "Do you currently hold an active US security clearance? ✱",
+          "Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements. ✱",
+          "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we process your data. Your decision to opt in or out of this tooling will not impact your candidacy. ✱",
+          "Please share my resume and contact information with external Palantir partners for job seeking purposes. ✱",
+          "Are you a resident of California? ✱"
+        ],
+        "ashby-openai": [
+          "Are you able to work from our US office three days per week?",
+          "What percentage of time do you generally enjoy spending coding?",
+          "What technical domain do you prefer to work in and have most expertise with?",
+          "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+        ],
+        "greenhouse-airbnb": [
+          "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+          "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+          "Candidate AI Usage Attestation: *"
+        ],
+        "ashby-ramp": [
+          "Have you partnered with Engineers and PMs to build software products?",
+          "What’s a project you’re most proud of?",
+          "What does “AI-first” mean in your day-to-day workflow?",
+          "Are you based in NYC or open to relocating to NYC?"
+        ],
+        "ashby-linear": [
+          "Are you based in a EU or equivalent timezone?",
+          "What would you want to work on? Tell us about the features you would want to implement in your first month.",
+          "Tell us about a time you had to put your PM hat on to solve a complex product problem.",
+          "What are you extremely good at? What could you teach the team?"
+        ],
+        "greenhouse-datadog": [
+          "In what cities are you available to work? *",
+          "Please select all the languages you speak fluently. *",
+          "Voluntary Self-Identification of Gender: *",
+          "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "Are you available to work full-time for 10 weeks starting June 2027? *",
+          "Have you ever worked at MongoDB before? *",
+          "Gender Identity (Select one) *",
+          "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "ashby-modal": [
+          "Are you excited and able to work from our office 5 days a week?"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+        ],
+        "lever-ro": [
+          "What is your expected compensation range? ✱",
+          "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱",
+          "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+        ],
+        "lever-sep": [
+          "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱",
+          "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "Are you willing to work from the office(s) listed on the job description? *",
+          "What is your preferred office location? *",
+          "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+          "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+          "What is your race or ethnicity? *",
+          "What is your military status? *",
+          "What is your disability status? *",
+          "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "lever-infinit": [
+          "Do you have FinTech or Banking experience? ✱",
+          "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱",
+          "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱",
+          "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+        ],
+        "ashby-perplexity": [
+          "Are you able to come into the office four days per week?",
+          "What are the most interesting aspects of Perplexity that you are excited to work on?",
+          "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+          "Exercise Submission (Shared URL)"
+        ],
+        "greenhouse-waymo": [
+          "School *",
+          "Degree *",
+          "Discipline *",
+          "Start date month *",
+          "Start date year *",
+          "End date month *",
+          "End date year *",
+          "Do you require work authorization? *",
+          "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+          "Would you require an export license under the circumstances described below? *",
+          "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+          "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+          "Please provide your full legal name as it appears on your government ID *",
+          "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+          "Please indicate your gender *",
+          "Please indicate your race / ethnic group (choose all that apply) *",
+          "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+        ],
+        "ashby-zapier": [
+          "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?",
+          "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+        ]
+      }
+    },
+    "opus": {
+      "visits": 22,
+      "attempts": 21,
+      "complete": 8,
+      "referenceFields": {
+        "asked": 166,
+        "proven": 142
+      },
+      "fields": {
+        "asked": 177,
+        "proven": 159,
+        "byKind": {
+          "text": {
+            "asked": 112,
+            "proven": 110,
+            "failures": {
+              "value differs": 2
+            }
+          },
+          "custom dropdown": {
+            "asked": 38,
+            "proven": 29,
+            "failures": {
+              "value differs": 9
+            }
+          },
+          "file upload": {
+            "asked": 18,
+            "proven": 17,
+            "failures": {
+              "site selection UI missing": 1
+            }
+          },
+          "date picker": {
+            "asked": 2,
+            "proven": 2,
+            "failures": {}
+          },
+          "toggle": {
+            "asked": 4,
+            "proven": 1,
+            "failures": {
+              "value differs": 3
+            }
+          },
+          "radio group": {
+            "asked": 3,
+            "proven": 0,
+            "failures": {
+              "value differs": 3
+            }
+          }
+        }
+      },
+      "fileStates": {
+        "selected-not-sent": 17,
+        "unproven": 1
+      },
+      "needs": 64,
+      "gates": {
+        "HTTP 404": 1
+      },
+      "errors": {},
+      "modelCalls": 16,
+      "modelErrors": 0,
+      "modelBindingRejections": 0,
+      "zeroModel": 5,
+      "hits": 1,
+      "sectionHits": 12,
+      "eligible": 21,
+      "crossCompany": 12,
+      "timing": {
+        "attempts": {
+          "n": 21,
+          "pageReady": {
+            "n": 21,
+            "median": 5155.14,
+            "p90": 7368.88
+          },
+          "navigation": {
+            "n": 21,
+            "median": 6345.94,
+            "p90": 8448.61
+          },
+          "pageLoad": {
+            "n": 21,
+            "median": 831.94,
+            "p90": 1566.88
+          },
+          "observe": {
+            "n": 21,
+            "median": 153.17,
+            "p90": 561.67
+          },
+          "actionsAndProof": {
+            "n": 21,
+            "median": 881.09,
+            "p90": 1731.54
+          },
+          "proof": {
+            "n": 21,
+            "median": 8.02,
+            "p90": 15.17
+          },
+          "model": {
+            "n": 21,
+            "median": 3782.15,
+            "p90": 6227.08
+          },
+          "call": {
+            "n": 16,
+            "median": 4427.76,
+            "p90": 6282.73
+          },
+          "api": {
+            "n": 16,
+            "median": 3585,
+            "p90": 5476
+          },
+          "rounds": {
+            "n": 21,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 21,
+            "median": 10.4,
+            "p90": 12.22
+          },
+          "readyIoSomeAvg10": {
+            "n": 21,
+            "median": 64.95,
+            "p90": 81.81
+          },
+          "under1s": 5,
+          "under3s": 6,
+          "under10s": 21
+        },
+        "complete": {
+          "n": 8,
+          "pageReady": {
+            "n": 8,
+            "median": 1699.83,
+            "p90": 8031.47
+          },
+          "navigation": {
+            "n": 8,
+            "median": 3640.43,
+            "p90": 9171.12
+          },
+          "pageLoad": {
+            "n": 8,
+            "median": 769.84,
+            "p90": 1883.35
+          },
+          "observe": {
+            "n": 8,
+            "median": 141.25,
+            "p90": 659.16
+          },
+          "actionsAndProof": {
+            "n": 8,
+            "median": 271.61,
+            "p90": 1731.54
+          },
+          "proof": {
+            "n": 8,
+            "median": 7.06,
+            "p90": 40.1
+          },
+          "model": {
+            "n": 8,
+            "median": 1322.9,
+            "p90": 5931.28
+          },
+          "call": {
+            "n": 4,
+            "median": 3883.28,
+            "p90": 5931.28
+          },
+          "api": {
+            "n": 4,
+            "median": 2865.5,
+            "p90": 4162
+          },
+          "rounds": {
+            "n": 8,
+            "median": 0.5,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 8,
+            "median": 11.41,
+            "p90": 12.33
+          },
+          "readyIoSomeAvg10": {
+            "n": 8,
+            "median": 42.63,
+            "p90": 77.47
+          },
+          "under1s": 4,
+          "under3s": 5,
+          "under10s": 8
+        },
+        "hits": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 630.85,
+            "p90": 630.85
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1737.03,
+            "p90": 1737.03
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 707.74,
+            "p90": 707.74
+          },
+          "observe": {
+            "n": 1,
+            "median": 417.7,
+            "p90": 417.7
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 212.89,
+            "p90": 212.89
+          },
+          "proof": {
+            "n": 1,
+            "median": 7.14,
+            "p90": 7.14
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 12.33,
+            "p90": 12.33
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 33.92,
+            "p90": 33.92
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "hitComplete": {
+          "n": 1,
+          "pageReady": {
+            "n": 1,
+            "median": 630.85,
+            "p90": 630.85
+          },
+          "navigation": {
+            "n": 1,
+            "median": 1737.03,
+            "p90": 1737.03
+          },
+          "pageLoad": {
+            "n": 1,
+            "median": 707.74,
+            "p90": 707.74
+          },
+          "observe": {
+            "n": 1,
+            "median": 417.7,
+            "p90": 417.7
+          },
+          "actionsAndProof": {
+            "n": 1,
+            "median": 212.89,
+            "p90": 212.89
+          },
+          "proof": {
+            "n": 1,
+            "median": 7.14,
+            "p90": 7.14
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "call": {
+            "n": 0
+          },
+          "api": {
+            "n": 0
+          },
+          "rounds": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "readyHostLoad1": {
+            "n": 1,
+            "median": 12.33,
+            "p90": 12.33
+          },
+          "readyIoSomeAvg10": {
+            "n": 1,
+            "median": 33.92,
+            "p90": 33.92
+          },
+          "under1s": 1,
+          "under3s": 1,
+          "under10s": 1
+        },
+        "misses": {
+          "n": 20,
+          "pageReady": {
+            "n": 20,
+            "median": 5463.19,
+            "p90": 7368.88
+          },
+          "navigation": {
+            "n": 20,
+            "median": 6486.23,
+            "p90": 8448.61
+          },
+          "pageLoad": {
+            "n": 20,
+            "median": 835.12,
+            "p90": 1566.88
+          },
+          "observe": {
+            "n": 20,
+            "median": 151.32,
+            "p90": 561.67
+          },
+          "actionsAndProof": {
+            "n": 20,
+            "median": 882.55,
+            "p90": 1731.54
+          },
+          "proof": {
+            "n": 20,
+            "median": 8.71,
+            "p90": 15.17
+          },
+          "model": {
+            "n": 20,
+            "median": 3827.59,
+            "p90": 6227.08
+          },
+          "call": {
+            "n": 16,
+            "median": 4427.76,
+            "p90": 6282.73
+          },
+          "api": {
+            "n": 16,
+            "median": 3585,
+            "p90": 5476
+          },
+          "rounds": {
+            "n": 20,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 20,
+            "median": 10.21,
+            "p90": 12.08
+          },
+          "readyIoSomeAvg10": {
+            "n": 20,
+            "median": 64.95,
+            "p90": 81.81
+          },
+          "under1s": 4,
+          "under3s": 5,
+          "under10s": 20
+        },
+        "missComplete": {
+          "n": 7,
+          "pageReady": {
+            "n": 7,
+            "median": 2768.81,
+            "p90": 8031.47
+          },
+          "navigation": {
+            "n": 7,
+            "median": 4314.09,
+            "p90": 9171.12
+          },
+          "pageLoad": {
+            "n": 7,
+            "median": 831.94,
+            "p90": 1883.35
+          },
+          "observe": {
+            "n": 7,
+            "median": 117.79,
+            "p90": 659.16
+          },
+          "actionsAndProof": {
+            "n": 7,
+            "median": 330.33,
+            "p90": 1731.54
+          },
+          "proof": {
+            "n": 7,
+            "median": 6.98,
+            "p90": 40.1
+          },
+          "model": {
+            "n": 7,
+            "median": 2645.8,
+            "p90": 5931.28
+          },
+          "call": {
+            "n": 4,
+            "median": 3883.28,
+            "p90": 5931.28
+          },
+          "api": {
+            "n": 4,
+            "median": 2865.5,
+            "p90": 4162
+          },
+          "rounds": {
+            "n": 7,
+            "median": 1,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 7,
+            "median": 11.01,
+            "p90": 12.33
+          },
+          "readyIoSomeAvg10": {
+            "n": 7,
+            "median": 51.34,
+            "p90": 77.47
+          },
+          "under1s": 3,
+          "under3s": 4,
+          "under10s": 7
+        },
+        "noSectionComplete": {
+          "n": 6,
+          "pageReady": {
+            "n": 6,
+            "median": 1632.2,
+            "p90": 8031.47
+          },
+          "navigation": {
+            "n": 6,
+            "median": 3640.43,
+            "p90": 9171.12
+          },
+          "pageLoad": {
+            "n": 6,
+            "median": 1153.61,
+            "p90": 1883.35
+          },
+          "observe": {
+            "n": 6,
+            "median": 111.66,
+            "p90": 659.16
+          },
+          "actionsAndProof": {
+            "n": 6,
+            "median": 196.41,
+            "p90": 1731.54
+          },
+          "proof": {
+            "n": 6,
+            "median": 5.45,
+            "p90": 40.1
+          },
+          "model": {
+            "n": 6,
+            "median": 1322.9,
+            "p90": 5931.28
+          },
+          "call": {
+            "n": 3,
+            "median": 3609.05,
+            "p90": 5931.28
+          },
+          "api": {
+            "n": 3,
+            "median": 2405,
+            "p90": 4162
+          },
+          "rounds": {
+            "n": 6,
+            "median": 0.5,
+            "p90": 1
+          },
+          "readyHostLoad1": {
+            "n": 6,
+            "median": 11.41,
+            "p90": 12.33
+          },
+          "readyIoSomeAvg10": {
+            "n": 6,
+            "median": 42.63,
+            "p90": 64.95
+          },
+          "under1s": 3,
+          "under3s": 4,
+          "under10s": 6
+        }
+      },
+      "proofAfterWrite": {
+        "proven": 159,
+        "writes": 160,
+        "attempted": 172
+      },
+      "needsByRun": {
+        "greenhouse-stripe": [
+          "School *",
+          "Degree *",
+          "What is your current or previous job title? *",
+          "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+          "Are you authorized to work in the location(s) you selected in your previous response? *",
+          "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+          "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+          "Have you ever been employed by Stripe or a Stripe affiliate? *",
+          "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *"
+        ],
+        "ashby-linear": [
+          "Are you based in a EU or equivalent timezone?",
+          "What would you want to work on? Tell us about the features you would want to implement in your first month.",
+          "Tell us about a time you had to put your PM hat on to solve a complex product problem.",
+          "What are you extremely good at? What could you teach the team?"
+        ],
+        "greenhouse-mongodb": [
+          "What are your pronouns? *",
+          "What college/university do you attend? *",
+          "What is your expected graduation date? *",
+          "Are you available to work full-time for 10 weeks starting June 2027? *",
+          "Have you ever worked at MongoDB before? *",
+          "Gender Identity (Select one) *",
+          "By checking this box, I consent to MongoDB collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "ashby-modal": [
+          "Are you excited and able to work from our office 5 days a week?"
+        ],
+        "greenhouse-okta": [
+          "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making. *",
+          "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role? *",
+          "Have you been employed by Okta, Inc. or any of its subsidiaries in the past? *"
+        ],
+        "lever-ro": [
+          "What is your expected compensation range? ✱",
+          "This position is based in NYC. Are you located in the tri-state area and able to commute into the NYC office 2x a week? ✱",
+          "Have you had experience leading a team in a relevant technical domain (e.g., infrastructure, platform, SRE, DevOps, backend, or production engineering)? ✱"
+        ],
+        "greenhouse-robinhood": [
+          "Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process. *",
+          "Are you willing to work from the office(s) listed on the job description? *",
+          "What is your preferred office location? *",
+          "Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood? *",
+          "Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official? *",
+          "What is your race or ethnicity? *",
+          "What is your military status? *",
+          "What is your disability status? *",
+          "By checking this box, I consent to Robinhood collecting, storing, and processing my responses to the demographic data surveys above. *"
+        ],
+        "lever-infinit": [
+          "Do you have FinTech or Banking experience? ✱",
+          "Have you owned feature development end-to-end, from idea and scoping to deployment in production and beyond? ✱",
+          "Do you have experience with Python or C# building backend applications or Typescript building both backend or frontend applications? ✱",
+          "Are you familiar with agentic coding tools (Claude Code, Cursor, etc.)? ✱"
+        ],
+        "ashby-perplexity": [
+          "Are you able to come into the office four days per week?",
+          "What are the most interesting aspects of Perplexity that you are excited to work on?",
+          "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+          "Exercise Submission (Shared URL)"
+        ],
+        "greenhouse-waymo": [
+          "School *",
+          "Degree *",
+          "Discipline *",
+          "Start date month *",
+          "Start date year *",
+          "End date month *",
+          "End date year *",
+          "Do you require work authorization? *",
+          "If yes, what kind? (If you do not require work authorization sponsorship please select Not Applicable.) *",
+          "Would you require an export license under the circumstances described below? *",
+          "Are you a current or former Alphabet employee, intern, vendor, contractor, or temp (including Google and other Alphabet subsidiaries)? *",
+          "Please review and acknowledge our Candidate Privacy Policy linked below: *",
+          "Please provide your full legal name as it appears on your government ID *",
+          "To ensure a fair and accurate assessment of each candidate's unique capabilities, Waymo prohibits the use of unauthorized outside assistance during the interview process. This includes, but is not limited to, artificial intelligence (AI) tools, generative software, or third-party resources, unless explicitly authorized by the hiring team. By submitting this application, you acknowledge and agree to adhere to these guidelines. *",
+          "Please indicate your gender *",
+          "Please indicate your race / ethnic group (choose all that apply) *",
+          "Please indicate if you are a veteran or active member of the United States Armed Forces. *"
+        ],
+        "ashby-zapier": [
+          "What city/country will you work from?",
+          "What’s one way you’ve expanded your impact at work with AI — what problem were you trying to solve, why did you approach it that way, and how has your approach evolved over time?",
+          "At Zapier, we don't just embrace automation and Al - our mission is to help others do the same. We expect the smart use of these tools when you join us, so we understand if you used Al to shape your application."
+        ]
+      }
+    }
+  },
+  "failures": {
+    "local": [
+      {
+        "entry": "lever-wealthfront",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "How did you hear about us? ✱",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-notion",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-notion",
+        "question": "How did you hear about this opportunity? (select all that apply)",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Please tell us how you heard about this opportunity. ✱",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:62:39)"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Where are you currently located?",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Applicant Arbitration Agreement Acknowledgement",
+        "key": "consent",
+        "kind": "radio group",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Airbnb Candidate Privacy Policy *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-zoox",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-zoox",
+        "question": "How did you hear about us? ✱",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Would you like to include your LinkedIn profile, personal website or blog?",
+        "key": "linkedin",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you currently live or are you willing to relocate to the job’s location? *",
+        "key": "relocate",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Acknowledge/Confirm",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-cmgx",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "offline-facebook",
+        "question": "image/*,image/heif,image/heic",
+        "key": "photo",
+        "kind": "file upload",
+        "reason": "site selection UI missing"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-Flex",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "I acknowledge",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-cohere",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Do you now or will you ever require sponsorship for a work visa? ✱",
+        "key": "sponsor",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:62:39)"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-perplexity",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-waymo",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "What city/country will you work from?",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "Are you legally authorized to work in that country without company support?",
+        "key": "authorized",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "How’d you hear about this role?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      }
+    ],
+    "cache": [
+      {
+        "entry": "lever-wealthfront",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-wealthfront",
+        "question": "How did you hear about us? ✱",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-notion",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-notion",
+        "question": "How did you hear about this opportunity? (select all that apply)",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-palantir",
+        "question": "Please tell us how you heard about this opportunity. ✱",
+        "key": "source",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:62:39)"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Where are you currently located?",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-openai",
+        "question": "Applicant Arbitration Agreement Acknowledgement",
+        "key": "consent",
+        "kind": "radio group",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-airbnb",
+        "question": "Airbnb Candidate Privacy Policy *",
+        "key": "consent",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "ashby-ramp",
+        "question": "Phone",
+        "key": "phone",
+        "kind": "rich text",
+        "reason": "value differs",
+        "write": "Error: Error: Unsupported text control\n    at HTMLDivElement.mutate (<anonymous>:47:48)"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Would you like to include your LinkedIn profile, personal website or blog?",
+        "key": "linkedin",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you currently live or are you willing to relocate to the job’s location? *",
+        "key": "relocate",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Acknowledge/Confirm",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-cmgx",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "offline-facebook",
+        "question": "image/*,image/heif,image/heic",
+        "key": "photo",
+        "kind": "file upload",
+        "reason": "site selection UI missing"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+        "key": "authorized",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-datadog",
+        "question": "How did you hear about this opportunity? *",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-Flex",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "I acknowledge",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-cohere",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-sep",
+        "question": "Do you now or will you ever require sponsorship for a work visa? ✱",
+        "key": "sponsor",
+        "kind": "native dropdown",
+        "reason": "value differs",
+        "write": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:62:39)"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-perplexity",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-waymo",
+        "question": "Attach",
+        "key": "resume",
+        "kind": "file upload",
+        "reason": "site selection UI missing"
+      },
+      {
+        "entry": "greenhouse-waymo",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "What city/country will you work from?",
+        "key": "city",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "Are you legally authorized to work in that country without company support?",
+        "key": "authorized",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "How’d you hear about this role?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      }
+    ],
+    "opus": [
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Do you currently live or are you willing to relocate to the job’s location? *",
+        "key": "relocate",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-cloudflare",
+        "question": "Acknowledge/Confirm",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "offline-facebook",
+        "question": "image/*,image/heif,image/heic",
+        "key": "photo",
+        "kind": "file upload",
+        "reason": "site selection UI missing"
+      },
+      {
+        "entry": "lever-Flex",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-mongodb",
+        "question": "How did you learn about this job?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "lever-catena-clearing",
+        "question": "Current location ✱",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "Yes",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-okta",
+        "question": "I acknowledge",
+        "key": "consent",
+        "kind": "toggle",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-ro",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-elevenlabs",
+        "question": "How did you hear about ElevenLabs?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "greenhouse-robinhood",
+        "question": "If you answered \"Yes\" to the above question, please provide additional information here:",
+        "key": "cover",
+        "kind": "text",
+        "reason": "value differs"
+      },
+      {
+        "entry": "lever-infinit",
+        "question": "Current location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Lever option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-perplexity",
+        "question": "Location",
+        "key": "location",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Ashby option is missing or ambiguous"
+      },
+      {
+        "entry": "greenhouse-waymo",
+        "question": "How did you hear about this opportunity?",
+        "key": "source",
+        "kind": "custom dropdown",
+        "reason": "value differs",
+        "write": "Error: Greenhouse option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "Are you legally authorized to work in that country without company support?",
+        "key": "authorized",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      },
+      {
+        "entry": "ashby-zapier",
+        "question": "How’d you hear about this role?",
+        "key": "source",
+        "kind": "radio group",
+        "reason": "value differs",
+        "write": "Error: Radio option is missing or ambiguous"
+      }
+    ]
+  },
+  "pickers": {
+    "Greenhouse": {
+      "arrival": {
+        "on-open": 84,
+        "after-typing-get": 25
+      },
+      "proven": 94,
+      "byArrival": {
+        "on-open": {
+          "timings": {
+            "n": 84,
+            "median": 77.5,
+            "p90": 169
+          },
+          "proven": 69
+        },
+        "after-typing-get": {
+          "timings": {
+            "n": 25,
+            "median": 460,
+            "p90": 562
+          },
+          "proven": 25
+        }
+      }
+    },
+    "Lever": {
+      "arrival": {
+        "after-typing-get": 21
+      },
+      "proven": 0,
+      "byArrival": {
+        "after-typing-get": {
+          "timings": {
+            "n": 21,
+            "median": 1622,
+            "p90": 2157
+          },
+          "proven": 0
+        }
+      }
+    },
+    "Ashby": {
+      "arrival": {
+        "after-typing-blocked-post": 14
+      },
+      "proven": 0,
+      "byArrival": {
+        "after-typing-blocked-post": {
+          "timings": {
+            "n": 14,
+            "median": 924.5,
+            "p90": 1215
+          },
+          "proven": 0
+        }
+      }
+    },
+    "Select2": {
+      "arrival": {
+        "on-open": 3
+      },
+      "proven": 3,
+      "byArrival": {
+        "on-open": {
+          "timings": {
+            "n": 3,
+            "median": 80,
+            "p90": 156
+          },
+          "proven": 3
+        }
+      }
+    },
+    "Facebook": {
+      "arrival": {
+        "on-open": 6
+      },
+      "proven": 6,
+      "byArrival": {
+        "on-open": {
+          "timings": {
+            "n": 6,
+            "median": 10.5,
+            "p90": 19
+          },
+          "proven": 6
+        }
+      }
+    },
+    "Poshmark": {
+      "arrival": {
+        "on-open": 6
+      },
+      "proven": 6,
+      "byArrival": {
+        "on-open": {
+          "timings": {
+            "n": 6,
+            "median": 14,
+            "p90": 26
+          },
+          "proven": 6
+        }
+      }
+    }
+  },
+  "bindingEvaluation": {
+    "qwen3": {
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "score": {
+        "correct": 119,
+        "total": 150
+      },
+      "suppliedKeys": {
+        "correct": 33,
+        "total": 49
+      },
+      "needsAnswer": {
+        "correct": 86,
+        "total": 101
+      },
+      "call": {
+        "n": 24,
+        "median": 676.81,
+        "p90": 1405.13
+      },
+      "modelLoadMs": 27055.15,
+      "warmupMs": 495.32,
+      "gpuBefore": "2988, 5002",
+      "gpuLoaded": "6146, 1844",
+      "gpuAfter": "2979, 5011"
+    },
+    "qwen35": {
+      "model": "Qwen3.5-4B-Q4_K_M",
+      "score": {
+        "correct": 116,
+        "total": 150
+      },
+      "suppliedKeys": {
+        "correct": 22,
+        "total": 49
+      },
+      "needsAnswer": {
+        "correct": 94,
+        "total": 101
+      },
+      "call": {
+        "n": 24,
+        "median": 775.15,
+        "p90": 1349.06
+      },
+      "modelLoadMs": 10859.23,
+      "warmupMs": 373.03,
+      "gpuBefore": "2979, 5011",
+      "gpuLoaded": "5935, 2055",
+      "gpuAfter": "2993, 4997"
+    },
+    "opus": {
+      "model": "claude-opus-5-5",
+      "score": {
+        "correct": 142,
+        "total": 150
+      },
+      "suppliedKeys": {
+        "correct": 46,
+        "total": 49
+      },
+      "needsAnswer": {
+        "correct": 96,
+        "total": 101
+      },
+      "call": {
+        "n": 24,
+        "median": 3879.34,
+        "p90": 5743.4
+      }
+    }
+  }
+}

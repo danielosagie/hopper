@@ -1,0 +1,681 @@
+{
+  "entry": "offline-poshmark",
+  "url": "https://fixture.invalid/poshmark",
+  "mode": "local",
+  "at": "2026-11-27T16:25:31.687Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 1,
+      "key": "photo",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.png",
+          "size": 99
+        },
+        "files": [
+          {
+            "name": "anorha-test.png",
+            "size": 99
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": "PHOTOS & VIDEO Select a Covershot. Cancel Apply"
+        }
+      },
+      "timing": {
+        "ms": 25.06,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 11/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 12/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 2,
+      "key": "title",
+      "op": "fill",
+      "onPage": "Anorha test - Wired headphones",
+      "verified": true,
+      "timing": {
+        "ms": 14.76,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 11/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 18/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 3,
+      "key": "description",
+      "op": "fill",
+      "onPage": "Anorha test listing. Wired headphones with a synthetic product photo.",
+      "verified": true,
+      "timing": {
+        "ms": 4.57,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 16/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 13/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "category",
+      "op": "choose",
+      "onPage": "Electronics > Headphones",
+      "verified": true,
+      "recipe": {
+        "family": "Poshmark",
+        "opener": "open",
+        "options": "menu links",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 42.21,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 13/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 16/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "picker": {
+        "family": "Poshmark",
+        "openOptions": 1,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "open",
+        "openLabels": [
+          "Electronics"
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Cell Phones & Accessories",
+          "Headphones"
+        ],
+        "ms": 25
+      },
+      "diff": "~ 1 file PHOTOS & VIDEO = \"C:\\\\fakepath\\\\anorha-test.png\"\n+ 17 button Cancel\n+ 18 button [STOP] Apply\n~ 2 text What are you selling? (required) = \"Anorha test - Wired headphones\"\n~ 3 text form__text = \"Anorha test listing. Wired headphones with a synthetic product photo.\"\n~ 4 button Select Category Cell Phones & Accessories Headphones\n+ 20 option Cell Phones & Accessories = \"false\"\n+ 21 option Headphones = \"false\""
+    },
+    {
+      "id": 11,
+      "key": "condition",
+      "op": "choose",
+      "onPage": "Like New",
+      "verified": true,
+      "recipe": {
+        "family": "Poshmark",
+        "opener": "open",
+        "options": "menu links",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 23.18,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 15/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 7/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "picker": {
+        "family": "Poshmark",
+        "openOptions": 4,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "open",
+        "openLabels": [
+          "New With Tags New with tags attached",
+          "Like New New without tags or like new",
+          "Good Gently used with minor flaws",
+          "Fair"
+        ],
+        "arrival": "on-open",
+        "options": 4,
+        "labels": [
+          "New With Tags New with tags attached",
+          "Like New New without tags or like new",
+          "Good Gently used with minor flaws",
+          "Fair"
+        ],
+        "ms": 14
+      },
+      "diff": "~ 4 button Electronics > Headphones\n~ 5 dropdown category = \"Electronics > Headphones\"\n~ 8 button OS\n~ 9 dropdown size = \"OS\"\n~ 10 button Select Condition New With Tags New with tags attached Like New New without tags or like new \n+ 22 option New With Tags New with tags attached = \"false\"\n+ 23 option Like New New without tags or like new = \"false\"\n+ 24 option Good Gently used with minor flaws = \"false\"\n+ 25 option Fair = \"false\"\n- 20\n- 21"
+    },
+    {
+      "id": 14,
+      "key": "price",
+      "op": "fill",
+      "onPage": "45",
+      "verified": true,
+      "timing": {
+        "ms": 4.81,
+        "start": {
+          "loadavg": "4.40 4.10 2.65 7/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        },
+        "end": {
+          "loadavg": "4.40 4.10 2.65 7/823 343683",
+          "ioAvg10": {
+            "some": 30.53,
+            "full": 28.75
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 121.02,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 11/820 343680",
+        "ioAvg10": {
+          "some": 31.76,
+          "full": 29.81
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 12/820 343680",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 27.17,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 12/820 343680",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 15/823 343683",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 45.03,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 13/823 343683",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 9/823 343683",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "proof": {
+      "ms": 13.06,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 10/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 8/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 141.13,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 10/823 343683",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 8/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 168.85,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 12/820 343680",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 8/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 218.94,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 12/820 343680",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 8/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    },
+    "total": {
+      "ms": 341.5,
+      "start": {
+        "loadavg": "4.40 4.10 2.65 13/820 343680",
+        "ioAvg10": {
+          "some": 31.76,
+          "full": 29.81
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.10 2.65 8/824 343684",
+        "ioAvg10": {
+          "some": 30.53,
+          "full": 28.75
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "offline-poshmark",
+    "url": "https://fixture.invalid/poshmark",
+    "mode": "local",
+    "number": 1,
+    "at": "2026-11-27T16:25:31.687Z"
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/poshmark",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 129,
+    "listenerQueries": 17,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO\n# TITLE\n2 text What are you selling? (required)\n# DESCRIPTION\n3 text form__text\n# CATEGORY *\n4 button Select Category\n5 dropdown category = \"Select Category\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button Select Size\n9 dropdown size = \"Select Size\"\n# CONDITION\n10 button Select Condition\n11 dropdown condition = \"Select Condition\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text\n15 text PRICE\n# Cancel\n16 button [STOP] Next",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 135,
+    "html": 1628,
+    "aria": 240,
+    "htmlBytes": 6278,
+    "viewBytes": 511
+  },
+  "coverage": [
+    {
+      "key": "title",
+      "label": "title",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": false,
+    "hash": "e2fd765b1fafd8846f27e745",
+    "sections": [],
+    "candidates": 2,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 1,
+      "question": "PHOTOS & VIDEO",
+      "required": true,
+      "expectedKey": "photo",
+      "binding": "photo",
+      "source": "rule"
+    },
+    {
+      "id": 2,
+      "question": "What are you selling? (required)",
+      "required": true,
+      "expectedKey": "title",
+      "binding": "title",
+      "source": "rule"
+    },
+    {
+      "id": 3,
+      "question": "description",
+      "required": true,
+      "expectedKey": "description",
+      "binding": "description",
+      "source": "rule"
+    },
+    {
+      "id": 5,
+      "question": "category",
+      "required": true,
+      "expectedKey": "category",
+      "binding": "category",
+      "source": "rule"
+    },
+    {
+      "id": 11,
+      "question": "condition",
+      "required": true,
+      "expectedKey": "condition",
+      "binding": "condition",
+      "source": "rule"
+    },
+    {
+      "id": 14,
+      "question": "price",
+      "required": true,
+      "expectedKey": "price",
+      "binding": "price",
+      "source": "rule"
+    }
+  ],
+  "fields": [
+    {
+      "id": 1,
+      "key": "photo",
+      "label": "PHOTOS & VIDEO",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.png",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.png",
+          "size": 99
+        },
+        "files": [
+          {
+            "name": "anorha-test.png",
+            "size": 99
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": "PHOTOS & VIDEO Select a Covershot. Cancel Apply"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "key": "title",
+      "label": "What are you selling? (required)",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test - Wired headphones",
+      "onPage": "Anorha test - Wired headphones",
+      "match": true
+    },
+    {
+      "id": 3,
+      "key": "description",
+      "label": "description",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test listing. Wired headphones with a synthetic product photo.",
+      "onPage": "Anorha test listing. Wired headphones with a synthetic product photo.",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "category",
+      "label": "category",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Electronics > Headphones",
+      "onPage": "Electronics > Headphones",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "condition",
+      "label": "condition",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Used - Like New",
+      "onPage": "Like New",
+      "match": true
+    },
+    {
+      "id": 14,
+      "key": "price",
+      "label": "price",
+      "required": true,
+      "kind": "text",
+      "asked": "45",
+      "onPage": "45",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 6,
+    "asked": 6,
+    "proven": 6,
+    "needs": 0,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "hash": "e2fd765b1fafd8846f27e745",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "053fbcec3b410ba37882d72b",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "photo"
+        ]
+      },
+      {
+        "name": "fixture",
+        "hash": "5a3c401a8136ac0b621885c5",
+        "source": "offline-poshmark",
+        "company": "Poshmark",
+        "bindings": [
+          "title",
+          "description",
+          "category",
+          "condition",
+          "price"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/poshmark",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

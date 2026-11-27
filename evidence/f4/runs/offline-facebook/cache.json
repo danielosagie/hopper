@@ -1,0 +1,747 @@
+{
+  "entry": "offline-facebook",
+  "url": "https://fixture.invalid/facebook",
+  "mode": "cache",
+  "at": "2026-11-27T16:27:53.555Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 1,
+      "key": "photo",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "verified": false,
+      "file": {
+        "state": "unproven",
+        "expected": {
+          "name": "anorha-test.png",
+          "size": 99
+        },
+        "files": [
+          {
+            "name": "anorha-test.png",
+            "size": 99
+          }
+        ]
+      },
+      "timing": {
+        "ms": 253,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 7/924 345007",
+          "ioAvg10": {
+            "some": 29.02,
+            "full": 24.16
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 9/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "title",
+      "op": "fill",
+      "onPage": "Anorha test - Leather chelsea boots",
+      "verified": true,
+      "timing": {
+        "ms": 5.7,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 9/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 8/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "price",
+      "op": "fill",
+      "onPage": "120",
+      "verified": true,
+      "timing": {
+        "ms": 4.13,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 8/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 11/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 7,
+      "key": "category",
+      "op": "choose",
+      "onPage": "Men's clothing & shoes",
+      "verified": true,
+      "recipe": {
+        "family": "Facebook",
+        "opener": "open",
+        "options": "popup controls",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 19.49,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 11/924 345007",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 8/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "picker": {
+        "family": "Facebook",
+        "openOptions": 25,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "open",
+        "openLabels": [
+          "Tools Shipping available",
+          "Furniture",
+          "Household Shipping available",
+          "Garden Shipping available",
+          "Appliances",
+          "Video Games Shipping available",
+          "Books, Movies & Music Shipping available",
+          "Bags & Luggage Shipping available"
+        ],
+        "arrival": "on-open",
+        "options": 25,
+        "labels": [
+          "Tools Shipping available",
+          "Furniture",
+          "Household Shipping available",
+          "Garden Shipping available",
+          "Appliances",
+          "Video Games Shipping available",
+          "Books, Movies & Music Shipping available",
+          "Bags & Luggage Shipping available"
+        ],
+        "ms": 14
+      },
+      "diff": "~ 1 file image/*,image/heif,image/heic = \"C:\\\\fakepath\\\\anorha-test.png\"\n~ 5 text Title = \"Anorha test - Leather chelsea boots\"\n~ 6 text Price = \"120\"\n~ 7 dropdown Category [open]\n+ 13 option Tools Shipping available = \"false\"\n+ 14 option Furniture = \"false\"\n+ 15 option Household Shipping available = \"false\"\n+ 16 option Garden Shipping available = \"false\"\n+ 17 option Appliances = \"false\"\n+ 18 option Video Games Shipping available = \"false\"\n+ 19 option Books, Movies & Music Shipping available = \"false\"\n+ 20 option Bags & Luggage Shipping available = \"false\"\n+ 21 option Women's clothing & shoes Shipping available = \"false\"\n+ 22 option Men's clothing & shoes Shipping available = \"false\"\n+ 23 option Jewelry & Accessories Shipping available = \"false\"\n+ 24 option Health & beauty Shipping available = \"false\"\n+ 25 option Pet Supplies Shipping available = \"false\"\n+ 26 option Baby & kids Shipping available = \"false\"\n+ 27 option Toys & Games Shipping available = \"false\"\n+ 28 option Electronics & computers Shipping available = \"false\"\n+ 29 option Mobile phones Shipping available = \"false\"\n+ 30 option Bicycles = \"false\"\n+ 31 option Arts & Crafts Shipping available = \"false\"\n+ 32 option Sports & Outdoors Shipping available = \"false\"\n+ 33 option Auto parts Shipping available = \"false\"\n+ 34 option Musical Instruments Shipping available = \"false\"\n+ 35 option Antiques & Collectibles Shipping available = \"false\"\n+ 36 option Garage Sale = \"false\"\n+ 37 option Miscellaneous = \"false\""
+    },
+    {
+      "id": 8,
+      "key": "condition",
+      "op": "choose",
+      "onPage": "Used - Good",
+      "verified": true,
+      "recipe": {
+        "family": "Facebook",
+        "opener": "open",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 11.83,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 8/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 8/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "picker": {
+        "family": "Facebook",
+        "openOptions": 4,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "open",
+        "openLabels": [
+          "New",
+          "Used - Like New",
+          "Used - Good",
+          "Used - Fair"
+        ],
+        "arrival": "on-open",
+        "options": 4,
+        "labels": [
+          "New",
+          "Used - Like New",
+          "Used - Good",
+          "Used - Fair"
+        ],
+        "ms": 7
+      },
+      "diff": "~ 7 dropdown Category = \"Men's clothing & shoes\"\n~ 8 dropdown Condition [open]\n~ 10 button More details Attract more interest by including more details. [open]\n+ 38 dropdown Color\n+ 39 text SKU\n+ 40 button New Used - Like New Used - Good Used - Fair\n+ 41 option New = \"false\"\n+ 42 option Used - Like New = \"false\"\n+ 43 option Used - Good = \"false\"\n+ 44 option Used - Fair = \"false\"\n- 13\n- 14\n- 15\n- 16\n- 17\n- 18\n- 19\n- 20\n- 21\n- 22\n- 23\n- 24\n- 25\n- 26\n- 27\n- 28\n- 29\n- 30\n- 31\n- 32\n- 33\n- 34\n- 35\n- 36\n- 37"
+    },
+    {
+      "id": 9,
+      "key": "description",
+      "op": "fill",
+      "onPage": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "verified": true,
+      "timing": {
+        "ms": 5.59,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 8/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 9/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 39,
+      "key": "sku",
+      "op": "fill",
+      "onPage": "ANR-TEST-002",
+      "verified": true,
+      "timing": {
+        "ms": 4.14,
+        "start": {
+          "loadavg": "7.95 5.84 3.52 8/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "7.95 5.84 3.52 9/924 345008",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 258.1,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 19/921 345004",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 12/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 11.8,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 11/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 7/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 35.57,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 7/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 7/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      }
+    },
+    "proof": {
+      "ms": 10.43,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 320.64,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 7/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 332.65,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 11/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 373.14,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 12/924 345007",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "total": {
+      "ms": 634.09,
+      "start": {
+        "loadavg": "7.95 5.84 3.52 12/921 345004",
+        "ioAvg10": {
+          "some": 29.02,
+          "full": 24.16
+        }
+      },
+      "end": {
+        "loadavg": "7.95 5.84 3.52 8/924 345008",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "offline-facebook",
+    "url": "https://fixture.invalid/facebook",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:27:53.557Z"
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/facebook",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 43,
+    "listenerQueries": 17,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Marketplace\n1 file image/*,image/heif,image/heic\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title\n6 text Price\n7 dropdown Category\n8 dropdown Condition\n9 text Description\n10 button More details Attract more interest by including more details.\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 87,
+    "html": 1638,
+    "aria": 123,
+    "htmlBytes": 6515,
+    "viewBytes": 353
+  },
+  "coverage": [
+    {
+      "key": "title",
+      "label": "title",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "sku",
+      "label": "sku",
+      "kind": "other",
+      "required": true,
+      "ids": [],
+      "present": false,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "0b56c5d76cbae49ddad94d18",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "52a3a4d19cf30dc82c6926d9",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "fields": 1
+      },
+      {
+        "name": "fixture",
+        "hash": "d59793bd55d65a0e05b6670e",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "fields": 5
+      }
+    ],
+    "candidates": 2,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 1,
+      "question": "image/*,image/heif,image/heic",
+      "required": true,
+      "expectedKey": "photo",
+      "binding": "photo",
+      "source": "cache"
+    },
+    {
+      "id": 5,
+      "question": "Title",
+      "required": true,
+      "expectedKey": "title",
+      "binding": "title",
+      "source": "cache"
+    },
+    {
+      "id": 6,
+      "question": "Price",
+      "required": true,
+      "expectedKey": "price",
+      "binding": "price",
+      "source": "cache"
+    },
+    {
+      "id": 7,
+      "question": "Category",
+      "required": true,
+      "expectedKey": "category",
+      "binding": "category",
+      "source": "cache"
+    },
+    {
+      "id": 8,
+      "question": "Condition",
+      "required": true,
+      "expectedKey": "condition",
+      "binding": "condition",
+      "source": "cache"
+    },
+    {
+      "id": 9,
+      "question": "Description",
+      "required": true,
+      "expectedKey": "description",
+      "binding": "description",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 1,
+      "key": "photo",
+      "label": "image/*,image/heif,image/heic",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.png",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "match": false,
+      "state": "unproven",
+      "file": {
+        "state": "unproven",
+        "expected": {
+          "name": "anorha-test.png",
+          "size": 99
+        },
+        "files": [
+          {
+            "name": "anorha-test.png",
+            "size": 99
+          }
+        ]
+      },
+      "reason": "site selection UI missing"
+    },
+    {
+      "id": 5,
+      "key": "title",
+      "label": "Title",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test - Leather chelsea boots",
+      "onPage": "Anorha test - Leather chelsea boots",
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": "price",
+      "label": "Price",
+      "required": true,
+      "kind": "text",
+      "asked": "120",
+      "onPage": "120",
+      "match": true
+    },
+    {
+      "id": 7,
+      "key": "category",
+      "label": "Category",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Men's clothing & shoes",
+      "onPage": "Men's clothing & shoes",
+      "match": true
+    },
+    {
+      "id": 8,
+      "key": "condition",
+      "label": "Condition",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Used - Good",
+      "onPage": "Used - Good",
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": "description",
+      "label": "Description",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "onPage": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "match": true
+    },
+    {
+      "id": 39,
+      "key": "sku",
+      "label": "SKU",
+      "required": true,
+      "kind": "text",
+      "asked": "ANR-TEST-002",
+      "onPage": "ANR-TEST-002",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 7,
+    "asked": 7,
+    "proven": 6,
+    "needs": 0,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "0b56c5d76cbae49ddad94d18",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "52a3a4d19cf30dc82c6926d9",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "photo"
+        ]
+      },
+      {
+        "name": "fixture",
+        "hash": "d59793bd55d65a0e05b6670e",
+        "source": "offline-facebook",
+        "company": "Facebook",
+        "bindings": [
+          "title",
+          "price",
+          "category",
+          "condition",
+          "description"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/facebook",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": 0
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,1631 @@
+{
+  "entry": "greenhouse-datadog",
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=datadog&token=8326311",
+  "mode": "cache",
+  "at": "2026-11-27T16:27:54.454Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 1,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 62.59,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 7/930 345030",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 23/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 2,
+      "key": "last",
+      "op": "fill",
+      "onPage": "Test",
+      "verified": true,
+      "timing": {
+        "ms": 30.53,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 21/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 15/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 3,
+      "key": "first",
+      "op": "fill",
+      "onPage": "Anorha",
+      "verified": true,
+      "timing": {
+        "ms": 42.56,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 15/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 22/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 4,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 25.32,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 22/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 22/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "country",
+      "op": "choose",
+      "onPage": "+1",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 399.72,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 22/931 345031",
+          "ioAvg10": {
+            "some": 26.66,
+            "full": 21.95
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 12/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 244,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "United States +1",
+          "Afghanistan +93",
+          "Åland Islands +358",
+          "Albania +355",
+          "Algeria +213",
+          "American Samoa +1",
+          "Andorra +376",
+          "Angola +244"
+        ],
+        "arrival": "on-open",
+        "options": 244,
+        "labels": [
+          "United States +1",
+          "Afghanistan +93",
+          "Åland Islands +358",
+          "Albania +355",
+          "Algeria +213",
+          "American Samoa +1",
+          "Andorra +376",
+          "Angola +244"
+        ],
+        "ms": 320
+      },
+      "diff": "~ 1 text First Name * = \"Anorha\"\n~ 2 text Last Name * = \"Test\"\n~ 3 text Preferred First Name * = \"Anorha\"\n~ 4 text Email * = \"anorha.test@example.com\"\n~ 5 dropdown Country * [open]\n~ 6 option Toggle flyout = \"false\"\n+ 42 button United States +1 Afghanistan +93 Åland Islands +358 Albania +355 Algeria +213 American Samoa\n+ 43 option United States +1 = \"false\"\n+ 44 option Afghanistan +93 = \"false\"\n+ 45 option Åland Islands +358 = \"false\"\n+ 46 option Albania +355 = \"false\"\n+ 47 option Algeria +213 = \"false\"\n+ 48 option American Samoa +1 = \"false\"\n+ 49 option Andorra +376 = \"false\"\n+ 50 option Angola +244 = \"false\"\n+ 51 option Anguilla +1 = \"false\"\n+ 52 option Antigua & Barbuda +1 = \"false\"\n+ 53 option Argentina +54 = \"false\"\n+ 54 option Armenia +374 = \"false\"\n+ 55 option Aruba +297 = \"false\"\n+ 56 option Ascension Island +247 = \"false\"\n+ 57 option Australia +61 = \"false\"\n+ 58 option Austria +43 = \"false\"\n+ 59 option Azerbaijan +994 = \"false\"\n+ 60 option Bahamas +1 = \"false\"\n+ 61 option Bahrain +973 = \"false\"\n+ 62 option Bangladesh +880 = \"false\"\n+ 63 option Barbados +1 = \"false\"\n+ 64 option Belarus +375 = \"false\"\n+ 65 option Belgium +32 = \"false\"\n+ 66 option Belize +501 = \"false\"\n+ 67 option Benin +229 = \"false\"\n+ 68 option Bermuda +1 = \"false\"\n+ 69 option Bhutan +975 = \"false\"\n+ 70 option Bolivia +591 = \"false\"\n+ 71 option Bosnia & Herzegovina +387 = \"false\"\n+ 72 option Botswana +267 = \"false\"\n+ 73 option Brazil +55 = \"false\"\n+ 74 option British Indian Ocean Territory +246 = \"false\"\n+ 75 option British Virgin Islands +1 = \"false\"\n+ 76 option Brunei +673 = \"false\"\n+ 77 option Bulgaria +359 = \"false\"\n+ 78 option Burkina Faso +226 = \"false\"\n+ 79 option Burundi +257 = \"false\"\n+ 80 option Cambodia +855 = \"false\"\n+ 81 option Cameroon +237 = \"false\"\n+ 82 option Canada +1 = \"false\"\n+ 83 option Cape Verde +238 = \"false\"\n+ 84 option Caribbean Netherlands +599 = \"false\"\n+ 85 option Cayman Islands +1 = \"false\"\n+ 86 option Central African Republic +236 = \"false\"\n+ 87 option Chad +235 = \"false\"\n+ 88 option Chile +56 = \"false\"\n+ 89 option China +86 = \"false\"\n+ 90 option Christmas Island +61 = \"false\"\n+ 91 option Cocos (Keeling) Islands +61 = \"false\"\n+ 92 option Colombia +57 = \"false\"\n+ 93 option Comoros +269 = \"false\"\n+ 94 option Congo - Brazzaville +242 = \"false\"\n+ 95 option Congo - Kinshasa +243 = \"false\"\n+ 96 option Cook Islands +682 = \"false\"\n+ 97 option Costa Rica +506 = \"false\"\n+ 98 option Côte d’Ivoire +225 = \"false\"\n+ 99 option Croatia +385 = \"false\"\n+ 100 option Cuba +53 = \"false\"\n+ 101 option Curaçao +599 = \"false\"\n+ 102 option Cyprus +357 = \"false\"\n+ 103 option Czechia +420 = \"false\"\n+ 104 option Denmark +45 = \"false\"\n+ 105 option Djibouti +253 = \"false\"\n+ 106 option Dominica +1 = \"false\"\n+ 107 option Dominican Republic +1 = \"false\"\n+ 108 option Ecuador +593 = \"false\"\n+ 109 option Egypt +20 = \"false\"\n+ 110 option El Salvador +503 = \"false\"\n+ 111 option Equatorial Guinea +240 = \"false\"\n+ 112 option Eritrea +291 = \"false\"\n+ 113 option Estonia +372 = \"false\"\n+ 114 option Eswatini +268 = \"false\"\n+ 115 option Ethiopia +251 = \"false\"\n+ 116 option Falkland Islands +500 = \"false\"\n+ 117 option Faroe Islands +298 = \"false\"\n+ 118 option Fiji +679 = \"false\"\n+ 119 option Finland +358 = \"false\"\n+ 120 option France +33 = \"false\"\n+ 121 option French Guiana +594 = \"false\"\n+ 122 option French Polynesia +689 = \"false\"\n+ 123 option Gabon +241 = \"false\"\n+ 124 option Gambia +220 = \"false\"\n+ 125 option Georgia +995 = \"false\"\n+ 126 option Germany +49 = \"false\"\n+ 127 option Ghana +233 = \"false\"\n+ 128 option Gibraltar +350 = \"false\"\n+ 129 option Greece +30 = \"false\"\n+ 130 option Greenland +299 = \"false\"\n+ 131 option Grenada +1 = \"false\"\n+ 132 option Guadeloupe +590 = \"false\"\n+ 133 option Guam +1 = \"false\"\n+ 134 option Guatemala +502 = \"false\"\n+ 135 option Guernsey +44 = \"false\"\n+ 136 option Guinea +224 = \"false\"\n+ 137 option Guinea-Bissau +245 = \"false\"\n+ 138 option Guyana +592 = \"false\"\n+ 139 option Haiti +509 = \"false\"\n+ 140 option Honduras +504 = \"false\"\n+ 141 option Hong Kong SAR China +852 = \"false\"\n+ 142 option Hungary +36 = \"false\"\n+ 143 option Iceland +354 = \"false\"\n+ 144 option India +91 = \"false\"\n+ 145 option Indonesia +62 = \"false\"\n+ 146 option Iran +98 = \"false\"\n+ 147 option Iraq +964 = \"false\"\n+ 148 option Ireland +353 = \"false\"\n+ 149 option Isle of Man +44 = \"false\"\n+ 150 option Israel +972 = \"false\"\n+ 151 option Italy +39 = \"false\"\n+ 152 option Jamaica +1 = \"false\"\n+ 153 option Japan +81 = \"false\"\n+ 154 option Jersey +44 = \"false\"\n+ 155 option Jordan +962 = \"false\"\n+ 156 option Kazakhstan +7 = \"false\"\n+ 157 option Kenya +254 = \"false\"\n+ 158 option Kiribati +686 = \"false\"\n+ 159 option Kosovo +383 = \"false\"\n+ 160 option Kuwait +965 = \"false\"\n+ 161 option Kyrgyzstan +996 = \"false\"\n+ 162 option Laos +856 = \"false\"\n+ 163 option Latvia +371 = \"false\"\n+ 164 option Lebanon +961 = \"false\"\n+ 165 option Lesotho +266 = \"false\"\n+ 166 option Liberia +231 = \"false\"\n+ 167 option Libya +218 = \"false\"\n+ 168 option Liechtenstein +423 = \"false\"\n+ 169 option Lithuania +370 = \"false\"\n+ 170 option Luxembourg +352 = \"false\"\n+ 171 option Macao SAR China +853 = \"false\"\n+ 172 option Madagascar +261 = \"false\"\n+ 173 option Malawi +265 = \"false\"\n+ 174 option Malaysia +60 = \"false\"\n+ 175 option Maldives +960 = \"false\"\n+ 176 option Mali +223 = \"false\"\n+ 177 option Malta +356 = \"false\"\n+ 178 option Marshall Islands +692 = \"false\"\n+ 179 option Martinique +596 = \"false\"\n+ 180 option Mauritania +222 = \"false\"\n+ 181 option Mauritius +230 = \"false\"\n+ 182 option Mayotte +262 = \"false\"\n+ 183 option Mexico +52 = \"false\"\n+ 184 option Micronesia +691 = \"false\"\n+ 185 option Moldova +373 = \"false\"\n+ 186 option Monaco +377 = \"false\"\n+ 187 option Mongolia +976 = \"false\"\n+ 188 option Montenegro +382 = \"false\"\n+ 189 option Montserrat +1 = \"false\"\n+ 190 option Morocco +212 = \"false\"\n+ 191 option Mozambique +258 = \"false\"\n+ 192 option Myanmar (Burma) +95 = \"false\"\n+ 193 option Namibia +264 = \"false\"\n+ 194 option Nauru +674 = \"false\"\n+ 195 option Nepal +977 = \"false\"\n+ 196 option Netherlands +31 = \"false\"\n+ 197 option New Caledonia +687 = \"false\"\n+ 198 option New Zealand +64 = \"false\"\n+ 199 option Nicaragua +505 = \"false\"\n+ 200 option Niger +227 = \"false\"\n+ 201 option Nigeria +234 = \"false\"\n+ 202 option Niue +683 = \"false\"\n+ 203 option Norfolk Island +672 = \"false\"\n+ 204 option North Korea +850 = \"false\"\n+ 205 option North Macedonia +389 = \"false\"\n+ 206 option Northern Mariana Islands +1 = \"false\"\n+ 207 option Norway +47 = \"false\"\n+ 208 option Oman +968 = \"false\"\n+ 209 option Pakistan +92 = \"false\"\n+ 210 option Palau +680 = \"false\"\n+ 211 option Palestinian Territories +970 = \"false\"\n+ 212 option Panama +507 = \"false\"\n+ 213 option Papua New Guinea +675 = \"false\"\n+ 214 option Paraguay +595 = \"false\"\n+ 215 option Peru +51 = \"false\"\n+ 216 option Philippines +63 = \"false\"\n+ 217 option Poland +48 = \"false\"\n+ 218 option Portugal +351 = \"false\"\n+ 219 option Puerto Rico +1 = \"false\"\n+ 220 option Qatar +974 = \"false\"\n+ 221 option Réunion +262 = \"false\"\n+ 222 option Romania +40 = \"false\"\n+ 223 option Russia +7 = \"false\"\n+ 224 option Rwanda +250 = \"false\"\n+ 225 option Samoa +685 = \"false\"\n+ 226 option San Marino +378 = \"false\"\n+ 227 option São Tomé & Príncipe +239 = \"false\"\n+ 228 option Saudi Arabia +966 = \"false\"\n+ 229 option Senegal +221 = \"false\"\n+ 230 option Serbia +381 = \"false\"\n+ 231 option Seychelles +248 = \"false\"\n+ 232 option Sierra Leone +232 = \"false\"\n+ 233 option Singapore +65 = \"false\"\n+ 234 option Sint Maarten +1 = \"false\"\n+ 235 option Slovakia +421 = \"false\"\n+ 236 option Slovenia +386 = \"false\"\n+ 237 option Solomon Islands +677 = \"false\"\n+ 238 option Somalia +252 = \"false\"\n+ 239 option South Africa +27 = \"false\"\n+ 240 option South Korea +82 = \"false\"\n+ 241 option South Sudan +211 = \"false\"\n+ 242 option Spain +34 = \"false\"\n+ 243 option Sri Lanka +94 = \"false\"\n+ 244 option St. Barthélemy +590 = \"false\"\n+ 245 option St. Helena +290 = \"false\"\n+ 246 option St. Kitts & Nevis +1 = \"false\"\n+ 247 option St. Lucia +1 = \"false\"\n+ 248 option St. Martin +590 = \"false\"\n+ 249 option St. Pierre & Miquelon +508 = \"false\"\n+ 250 option St. Vincent & Grenadines +1 = \"false\"\n+ 251 option Sudan +249 = \"false\"\n+ 252 option Suriname +597 = \"false\"\n+ 253 option Svalbard & Jan Mayen +47 = \"false\"\n+ 254 option Sweden +46 = \"false\"\n+ 255 option Switzerland +41 = \"false\"\n+ 256 option Syria +963 = \"false\"\n+ 257 option Taiwan +886 = \"false\"\n+ 258 option Tajikistan +992 = \"false\"\n+ 259 option Tanzania +255 = \"false\"\n+ 260 option Thailand +66 = \"false\"\n+ 261 option Timor-Leste +670 = \"false\"\n+ 262 option Togo +228 = \"false\"\n+ 263 option Tokelau +690 = \"false\"\n+ 264 option Tonga +676 = \"false\"\n+ 265 option Trinidad & Tobago +1 = \"false\"\n+ 266 option Tunisia +216 = \"false\"\n+ 267 option Turkey +90 = \"false\"\n+ 268 option Turkmenistan +993 = \"false\"\n+ 269 option Turks & Caicos Islands +1 = \"false\"\n+ 270 option Tuvalu +688 = \"false\"\n+ 271 option U.S. Virgin Islands +1 = \"false\"\n+ 272 option Uganda +256 = \"false\"\n+ 273 option Ukraine +380 = \"false\"\n+ 274 option United Arab Emirates +971 = \"false\"\n+ 275 option United Kingdom +44 = \"false\"\n+ 276 option Uruguay +598 = \"false\"\n+ 277 option Uzbekistan +998 = \"false\"\n+ 278 option Vanuatu +678 = \"false\"\n+ 279 option Vatican City +39 = \"false\"\n+ 280 option Venezuela +58 = \"false\"\n+ 281 option Vietnam +84 = \"false\"\n+ 282 option Wallis & Futuna +681 = \"false\"\n+ 283 option Western Sahara +212 = \"false\"\n+ 284 option Yemen +967 = \"false\"\n+ 285 option Zambia +260 = \"false\"\n+ 286 option Zimbabwe +263 = \"false\"\n~ 7 text 244 results available.\n~ 18 text Australia +61\n~ 21 text Bahamas +1\n~ 25 text Barbados +1\n~ 32 text Bhutan +975\n~ 35 text Brazil +55\n~ 39 text Chad +235"
+    },
+    {
+      "id": 9,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "(415) 555-0143",
+      "verified": true,
+      "timing": {
+        "ms": 27.65,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 10/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 9/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": ""
+        }
+      },
+      "timing": {
+        "ms": 31.43,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 9/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 14/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 14,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 34.3,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 14/936 345036",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 7/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 15,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 37.87,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 7/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 17/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 16,
+      "key": "authorized",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 109.44,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 17/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 8/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 2,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Yes",
+          "No"
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "ms": 77
+      },
+      "diff": "~ 5 dropdown Country *\n~ 6 button Toggle flyout\n~ 9 text Phone * = \"(415) 555-0143\"\n~ 14 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"\n~ 15 text Website = \"https://example.com\"\n~ 16 dropdown I certify that the information provided in this application is true and correct to the best  [open]\n~ 17 option Toggle flyout = \"false\"\n+ 287 button Yes No\n+ 288 option Yes = \"false\"\n+ 289 option No = \"false\"\n~ 18 text 2 results available.\n~ 21 text No\n~ 25 text Are you legally authorised to work full-time in the country where this job is based?\n~ 32 text Please select all the languages you speak fluently.\n~ 35 text How did you hear about this opportunity?\n~ 39 text Voluntary Self-Identification of Gender:\n- 42\n- 43\n- 44\n- 45\n- 46\n- 47\n- 48\n- 49\n- 50\n- 51\n- 52\n- 53\n- 54\n- 55\n- 56\n- 57\n- 58\n- 59\n- 60\n- 61\n- 62\n- 63\n- 64\n- 65\n- 66\n- 67\n- 68\n- 69\n- 70\n- 71\n- 72\n- 73\n- 74\n- 75\n- 76\n- 77\n- 78\n- 79\n- 80\n- 81\n- 82\n- 83\n- 84\n- 85\n- 86\n- 87\n- 88\n- 89\n- 90\n- 91\n- 92\n- 93\n- 94\n- 95\n- 96\n- 97\n- 98\n- 99\n- 100\n- 101\n- 102\n- 103\n- 104\n- 105\n- 106\n- 107\n- 108\n- 109\n- 110\n- 111\n- 112\n- 113\n- 114\n- 115\n- 116\n- 117\n- 118\n- 119\n- 120\n- 121\n- 122\n- 123\n- 124\n- 125\n- 126\n- 127\n- 128\n- 129\n- 130\n- 131\n- 132\n- 133\n- 134\n- 135\n- 136\n- 137\n- 138\n- 139\n- 140\n- 141\n- 142\n- 143\n- 144\n- 145\n- 146\n- 147\n- 148\n- 149\n- 150\n- 151\n- 152\n- 153\n- 154\n- 155\n- 156\n- 157\n- 158\n- 159\n- 160\n- 161\n- 162\n- 163\n- 164\n- 165\n- 166\n- 167\n- 168\n- 169\n- 170\n- 171\n- 172\n- 173\n- 174\n- 175\n- 176\n- 177\n- 178\n- 179\n- 180\n- 181\n- 182\n- 183\n- 184\n- 185\n- 186\n- 187\n- 188\n- 189\n- 190\n- 191\n- 192\n- 193\n- 194\n- 195\n- 196\n- 197\n- 198\n- 199\n- 200\n- 201\n- 202\n- 203\n- 204\n- 205\n- 206\n- 207\n- 208\n- 209\n- 210\n- 211\n- 212\n- 213\n- 214\n- 215\n- 216\n- 217\n- 218\n- 219\n- 220\n- 221\n- 222\n- 223\n- 224\n- 225\n- 226\n- 227\n- 228\n- 229\n- 230\n- 231\n- 232\n- 233\n- 234\n- 235\n- 236\n- 237\n- 238\n- 239\n- 240\n- 241\n- 242\n- 243\n- 244\n- 245\n- 246\n- 247\n- 248\n- 249\n- 250\n- 251\n- 252\n- 253\n- 254\n- 255\n- 256\n- 257\n- 258\n- 259\n- 260\n- 261\n- 262\n- 263\n- 264\n- 265\n- 266\n- 267\n- 268\n- 269\n- 270\n- 271\n- 272\n- 273\n- 274\n- 275\n- 276\n- 277\n- 278\n- 279\n- 280\n- 281\n- 282\n- 283\n- 284\n- 285\n- 286\n- 7\n- 10\n- 11\n- 12\n- 13"
+    },
+    {
+      "id": 19,
+      "key": "consent",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "recipe": {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open",
+        "reused": true
+      },
+      "timing": {
+        "ms": 98.94,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 8/938 345038",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 9/937 345039",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 2,
+        "searches": [],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Yes",
+          "No"
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "ms": 77
+      },
+      "diff": "~ 16 dropdown I certify that the information provided in this application is true and correct to the best \n+ 290 button Clear selections\n~ 17 button Toggle flyout\n~ 19 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy [open]\n~ 20 option Toggle flyout = \"false\"\n+ 291 button Yes No\n+ 292 option Yes = \"false\"\n+ 293 option No = \"false\"\n~ 21 text 2 results available.\n- 287\n- 288\n- 289\n- 18"
+    },
+    {
+      "id": 23,
+      "key": "authorized",
+      "error": "Error: Greenhouse option is missing or ambiguous",
+      "timing": {
+        "ms": 115.67,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 10/937 345039",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 7/938 345040",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 3,
+        "searches": [
+          "Yes"
+        ],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Yes, no restriction.",
+          "Yes, but I will need sponsorship in the future.",
+          "No, I need sponsorship now."
+        ],
+        "arrival": "on-open",
+        "options": 2,
+        "labels": [
+          "Yes, no restriction.",
+          "Yes, but I will need sponsorship in the future."
+        ],
+        "ms": 103,
+        "popupText": [
+          "Yes, no restriction. Yes, but I will need sponsorship in the future.",
+          "Yes, no restriction.",
+          "Yes, but I will need sponsorship in the future.",
+          "Yes, no restriction. Yes, but I will need sponsorship in the future."
+        ]
+      },
+      "diff": "~ 19 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n+ 294 button Clear selections\n~ 20 button Toggle flyout\n~ 23 dropdown Are you legally authorised to work full-time in the country where this job is based? * = \"Yes\" [open]\n~ 24 option Toggle flyout = \"false\"\n+ 295 button Yes, no restriction. Yes, but I will need sponsorship in the future.\n+ 296 option Yes, no restriction. = \"false\"\n+ 297 option Yes, but I will need sponsorship in the future. = \"false\"\n~ 25 text 2 results available for search term Yes.\n~ 28 text Yes, but I will need sponsorship in the future.\n- 291\n- 292\n- 293\n- 21"
+    },
+    {
+      "id": 33,
+      "key": "source",
+      "error": "Error: Greenhouse option is missing or ambiguous",
+      "timing": {
+        "ms": 144.1,
+        "start": {
+          "loadavg": "8.03 5.89 3.55 8/938 345040",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        },
+        "end": {
+          "loadavg": "8.03 5.89 3.55 8/938 345040",
+          "ioAvg10": {
+            "some": 24.18,
+            "full": 18.88
+          }
+        }
+      },
+      "picker": {
+        "family": "Greenhouse",
+        "openOptions": 35,
+        "searches": [
+          "Company"
+        ],
+        "timeoutMs": 800,
+        "reads": [],
+        "opener": "keyOpen",
+        "openLabels": [
+          "Advisor or Faculty referral",
+          "AfroTech",
+          "Angelist",
+          "Attended a talk or conference",
+          "Blind App",
+          "Break Through Tech",
+          "BuiltIn Boston",
+          "BuiltIn NYC"
+        ],
+        "arrival": "on-open",
+        "options": 0,
+        "labels": [],
+        "ms": 132,
+        "popupText": [
+          "No options",
+          "No options"
+        ]
+      },
+      "diff": "~ 23 dropdown Are you legally authorised to work full-time in the country where this job is based? *\n~ 24 button Toggle flyout\n~ 25 text Are you legally authorised to work full-time in the country where this job is based?\n~ 28 text In what cities are you available to work?\n~ 33 dropdown How did you hear about this opportunity? * = \"Company\" [open]\n~ 34 option Toggle flyout = \"false\"\n+ 299 button No options\n~ 35 text 0 results available for search term Company.\n- 295\n- 296\n- 297"
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 847.49,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 14/925 345020",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 9/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 144.25,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 9/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 128.63,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 8/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      }
+    },
+    "proof": {
+      "ms": 12.61,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1212.79,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 7/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1358.98,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 9/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1492.35,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 9/930 345030",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      }
+    },
+    "total": {
+      "ms": 2343.26,
+      "start": {
+        "loadavg": "8.03 5.89 3.55 12/925 345020",
+        "ioAvg10": {
+          "some": 26.66,
+          "full": 21.95
+        }
+      },
+      "end": {
+        "loadavg": "8.03 5.89 3.55 7/938 345040",
+        "ioAvg10": {
+          "some": 24.18,
+          "full": 18.88
+        }
+      }
+    }
+  },
+  "needs": [
+    "In what cities are you available to work? *",
+    "Please select all the languages you speak fluently. *",
+    "Voluntary Self-Identification of Gender: *",
+    "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+  ],
+  "load": {
+    "entry": "greenhouse-datadog",
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=datadog&token=8326311",
+    "mode": "cache",
+    "number": 3,
+    "at": "2026-11-27T16:27:54.457Z"
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=datadog&token=8326311",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 1910,
+    "listenerQueries": 222,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Apply for this job\n1 text First Name *\n2 text Last Name *\n3 text Preferred First Name *\n4 text Email *\n# Phone\n5 dropdown Country *\n6 button Toggle flyout\n7 text Country\n9 text Phone *\n10 button Attach\n11 file Attach\n12 button Dropbox\n13 button Enter manually\n14 text LinkedIn Profile\n15 text Website\n16 dropdown I certify that the information provided in this application is true and correct to the best \n17 button Toggle flyout\n18 text (unlabeled)\n19 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n20 button Toggle flyout\n21 text I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n22 link Applicant and Candidate Privacy Policy\n23 dropdown Are you legally authorised to work full-time in the country where this job is based? *\n24 button Toggle flyout\n25 text Are you legally authorised to work full-time in the country where this job is based?\n26 dropdown In what cities are you available to work? *\n27 button Toggle flyout\n28 text In what cities are you available to work?\n29 link here\n30 dropdown Please select all the languages you speak fluently. *\n31 button Toggle flyout\n32 text Please select all the languages you speak fluently.\n33 dropdown How did you hear about this opportunity? *\n34 button Toggle flyout\n35 text How did you hear about this opportunity?\n# Open menu: dialog\n8 dropdown Search [open]\n# Voluntary Self-Identification of Gender\n36 link Applicant and Candidate Privacy Policy\n37 dropdown Voluntary Self-Identification of Gender: *\n38 button Toggle flyout\n39 text Voluntary Self-Identification of Gender:\n40 toggle By checking this box, I consent to Datadog collecting, storing, and processing my responses  = \"false\"\n41 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 383,
+    "html": 38304,
+    "aria": 1186,
+    "htmlBytes": 120337,
+    "viewBytes": 1780
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Preferred First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        19
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorised to work full-time in the country where this job is based? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        23
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        25
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "In what cities are you available to work? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select all the languages you speak fluently. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this opportunity? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Voluntary Self-Identification of Gender: *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "1995273a7fe8db4ab0aa967b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "cb1debe5c0b788a5192db975",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "fields": 6
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "fields": 1
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "fields": 2
+      },
+      {
+        "name": "screening",
+        "hash": "933518f77cbc8bd55d4cc910",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "fields": 8
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 1,
+      "question": "First Name *",
+      "required": true,
+      "expectedKey": "first",
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 2,
+      "question": "Last Name *",
+      "required": true,
+      "expectedKey": "last",
+      "binding": "last",
+      "source": "cache"
+    },
+    {
+      "id": 3,
+      "question": "Preferred First Name *",
+      "required": true,
+      "binding": "first",
+      "source": "cache"
+    },
+    {
+      "id": 4,
+      "question": "Email *",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 5,
+      "question": "Country *",
+      "required": true,
+      "expectedKey": "country",
+      "binding": "country",
+      "source": "cache"
+    },
+    {
+      "id": 9,
+      "question": "Phone *",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Attach",
+      "required": false,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 14,
+      "question": "LinkedIn Profile",
+      "required": false,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 15,
+      "question": "Website",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 19,
+      "question": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+      "required": true,
+      "binding": "consent",
+      "source": "cache"
+    },
+    {
+      "id": 23,
+      "question": "Are you legally authorised to work full-time in the country where this job is based? *",
+      "required": true,
+      "expectedKey": "authorized",
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 26,
+      "question": "In what cities are you available to work? *",
+      "required": true,
+      "binding": {
+        "needs-answer": "In what cities are you available to work? *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 30,
+      "question": "Please select all the languages you speak fluently. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Please select all the languages you speak fluently. *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 33,
+      "question": "How did you hear about this opportunity? *",
+      "required": true,
+      "expectedKey": "source",
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 37,
+      "question": "Voluntary Self-Identification of Gender: *",
+      "required": true,
+      "binding": {
+        "needs-answer": "Voluntary Self-Identification of Gender: *"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 40,
+      "question": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "binding": {
+        "needs-answer": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+      },
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 1,
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 2,
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "id": 3,
+      "key": "first",
+      "label": "Preferred First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "id": 4,
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "+1",
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "(415) 555-0143",
+      "match": true
+    },
+    {
+      "id": 14,
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 15,
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "id": 16,
+      "key": "authorized",
+      "label": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 19,
+      "key": "consent",
+      "label": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": true,
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 23,
+      "key": "authorized",
+      "label": "Are you legally authorised to work full-time in the country where this job is based? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 26,
+      "label": "In what cities are you available to work? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 30,
+      "label": "Please select all the languages you speak fluently. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 33,
+      "key": "source",
+      "label": "How did you hear about this opportunity? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 37,
+      "label": "Voluntary Self-Identification of Gender: *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 40,
+      "label": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 11,
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "pending",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 17,
+    "asked": 13,
+    "proven": 11,
+    "needs": 4,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "1995273a7fe8db4ab0aa967b",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "cb1debe5c0b788a5192db975",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "country",
+          "email",
+          "first",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "827d09b3c9d6b6ff14907fa6",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "linkedin",
+          "website"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "933518f77cbc8bd55d4cc910",
+        "source": "greenhouse-datadog",
+        "company": "datadog",
+        "bindings": [
+          "authorized",
+          "consent",
+          "authorized",
+          {
+            "needs-answer": "In what cities are you available to work? *"
+          },
+          {
+            "needs-answer": "Please select all the languages you speak fluently. *"
+          },
+          "source",
+          {
+            "needs-answer": "Voluntary Self-Identification of Gender: *"
+          },
+          {
+            "needs-answer": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *"
+          }
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

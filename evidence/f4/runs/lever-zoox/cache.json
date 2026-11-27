@@ -1,0 +1,96 @@
+{
+  "entry": "lever-zoox",
+  "url": "https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply",
+  "mode": "cache",
+  "at": "2026-11-27T16:27:18.048Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 14000.39,
+      "start": {
+        "loadavg": "7.38 5.54 3.34 2/937 344734",
+        "ioAvg10": {
+          "some": 72.16,
+          "full": 66.49
+        }
+      },
+      "end": {
+        "loadavg": "7.11 5.57 3.39 1/919 344830",
+        "ioAvg10": {
+          "some": 68.22,
+          "full": 65.41
+        }
+      }
+    },
+    "wallAfterReady": {
+      "ms": 0.04,
+      "start": {
+        "loadavg": "7.11 5.57 3.39 1/919 344830",
+        "ioAvg10": {
+          "some": 68.22,
+          "full": 65.41
+        }
+      },
+      "end": {
+        "loadavg": "7.11 5.57 3.39 1/919 344830",
+        "ioAvg10": {
+          "some": 68.22,
+          "full": 65.41
+        }
+      }
+    },
+    "total": {
+      "ms": 14001.8,
+      "start": {
+        "loadavg": "7.38 5.54 3.34 3/937 344734",
+        "ioAvg10": {
+          "some": 72.16,
+          "full": 66.49
+        }
+      },
+      "end": {
+        "loadavg": "7.11 5.57 3.39 1/919 344830",
+        "ioAvg10": {
+          "some": 68.22,
+          "full": 65.41
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "lever-zoox",
+    "url": "https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:27:18.048Z"
+  },
+  "error": "Error: TimeoutError: page.goto: Timeout 14000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply\", waiting until \"domcontentloaded\"\u001b[22m\n",
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/zoox/7980e9a3-99f3-4988-ae6d-355c9199d8fb/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "unreadable": true
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": false
+  }
+}

@@ -1,0 +1,1622 @@
+{
+  "entry": "lever-sep",
+  "url": "https://jobs.lever.co/sep/80cd8c15-bafc-49a9-b8f1-5d407e891ec0/apply",
+  "mode": "cache",
+  "at": "2026-11-27T16:28:39.644Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 3,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      },
+      "timing": {
+        "ms": 18.28,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 7/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 4,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 4.17,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 5/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 3.78,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 3.6,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 7,
+      "key": "location",
+      "error": "Error: Lever option is missing or ambiguous",
+      "timing": {
+        "ms": 1572.25,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 2/910 345492",
+          "ioAvg10": {
+            "some": 11.27,
+            "full": 9.68
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 5/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "picker": {
+        "family": "Lever",
+        "openOptions": 0,
+        "searches": [
+          "San Fran",
+          "San Francisco, California, United States"
+        ],
+        "timeoutMs": 1350,
+        "reads": [
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          }
+        ],
+        "opener": "type to open",
+        "openLabels": [],
+        "arrival": "after-typing-get",
+        "options": 1,
+        "labels": [
+          "Current location ✱ San Francisco, CA, USA"
+        ],
+        "ms": 1572,
+        "popupText": [
+          "Current location ✱ San Francisco, CA, USA"
+        ]
+      },
+      "diff": "~ 2 link Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume.\n~ 3 file Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume. = \"C:\\\\fakepath\\\\anorha-test.pdf\"\n~ 4 text Full name ✱ = \"Anorha Test\"\n~ 5 text Email ✱ = \"anorha.test@example.com\"\n~ 6 text Phone ✱ = \"4155550143\"\n~ 7 dropdown Current location ✱ San Francisco, CA, USA = \"San Francisco, California, United States\"\n+ 26 button Current location ✱ San Francisco, CA, USA\n+ 32 option Current location ✱ San Francisco, CA, USA = \"false\""
+    },
+    {
+      "id": 8,
+      "key": "company",
+      "op": "fill",
+      "onPage": "Example Test Company",
+      "verified": true,
+      "timing": {
+        "ms": 6.1,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 5/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 9,
+      "key": "salary",
+      "op": "fill",
+      "onPage": "100000",
+      "verified": true,
+      "timing": {
+        "ms": 3.92,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "source",
+      "op": "fill",
+      "onPage": "Company website",
+      "verified": true,
+      "timing": {
+        "ms": 5.75,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 4/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "years",
+      "op": "fill",
+      "onPage": "5",
+      "verified": true,
+      "timing": {
+        "ms": 3.87,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 6/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "authorized",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "recipe": {
+        "family": "Lever",
+        "opener": "native value setter",
+        "options": "select.options",
+        "search": false,
+        "arrival": "in-page",
+        "reused": true
+      },
+      "timing": {
+        "ms": 3.73,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 13,
+      "key": "sponsor",
+      "error": "Error: Error: Native option is missing or ambiguous\n    at HTMLSelectElement.mutate (<anonymous>:62:39)",
+      "timing": {
+        "ms": 2.25,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 14,
+      "key": "authorized",
+      "op": "choose",
+      "onPage": "Yes",
+      "verified": true,
+      "recipe": {
+        "family": "Lever",
+        "opener": "native value setter",
+        "options": "select.options",
+        "search": false,
+        "arrival": "in-page",
+        "reused": true
+      },
+      "timing": {
+        "ms": 3.26,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 16,
+      "key": "location",
+      "op": "fill",
+      "onPage": "San Francisco, California, United States",
+      "verified": true,
+      "timing": {
+        "ms": 9.06,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 3/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 7/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 18,
+      "key": "github",
+      "op": "fill",
+      "onPage": "https://github.com/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 5.76,
+        "start": {
+          "loadavg": "8.89 6.45 3.86 7/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        },
+        "end": {
+          "loadavg": "8.89 6.45 3.86 7/912 345506",
+          "ioAvg10": {
+            "some": 11.76,
+            "full": 10.47
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 640.83,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 6/911 345475",
+        "ioAvg10": {
+          "some": 8.9,
+          "full": 7.4
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 6/919 345483",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 780.13,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 6/919 345483",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 3/910 345491",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 458.44,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 5/910 345491",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 4/910 345492",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      }
+    },
+    "proof": {
+      "ms": 9.39,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 5/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 3/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1772.06,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 3/910 345492",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 5/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 2552.68,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 6/919 345483",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 5/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 3015.96,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 6/919 345483",
+        "ioAvg10": {
+          "some": 11.27,
+          "full": 9.68
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 5/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      }
+    },
+    "total": {
+      "ms": 3658.12,
+      "start": {
+        "loadavg": "8.89 6.45 3.86 3/911 345475",
+        "ioAvg10": {
+          "some": 8.9,
+          "full": 7.4
+        }
+      },
+      "end": {
+        "loadavg": "8.89 6.45 3.86 5/912 345506",
+        "ioAvg10": {
+          "some": 11.76,
+          "full": 10.47
+        }
+      }
+    }
+  },
+  "needs": [
+    "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱",
+    "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+  ],
+  "load": {
+    "entry": "lever-sep",
+    "url": "https://jobs.lever.co/sep/80cd8c15-bafc-49a9-b8f1-5d407e891ec0/apply",
+    "mode": "cache",
+    "number": 3,
+    "at": "2026-11-27T16:28:39.645Z"
+  },
+  "navigation": {
+    "url": "https://jobs.lever.co/sep/80cd8c15-bafc-49a9-b8f1-5d407e891ec0/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 8,
+    "playwrightFrames": 8,
+    "shadowRoots": 0,
+    "nodes": 614,
+    "listenerQueries": 151,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# SUBMIT YOUR APPLICATION\n2 link Resume/CV ✱ ATTACH RESUME/CV\n3 file Resume/CV ✱ ATTACH RESUME/CV\n4 text Full name ✱\n5 text Email ✱\n6 text Phone ✱\n7 dropdown Current location ✱\n8 text Current company\n# REQUIRED FOR ALL APPLICANTS\n9 text Type your response\n10 text Type your response\n11 text Type your response\n12 dropdown Are you authorized to work in the US? {Select... | Yes | No}\n13 dropdown Do you now or will you ever require sponsorship for a work visa? {Select... | I require sponsorship to work in the US at | I do not and will not require sponsorship  | I am in the process of obtaining permanent | I do not require sponsorship right now, bu}\n14 dropdown ✱ {Select... | Yes | No}\n15 dropdown cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field6] {Select... | Yes | No}\n# EXPERIENCED CANDIDATE QUESTIONS\n16 text Type your response\n# AI TOOLS FAMILIARITY\n17 text cards[cca5365b-f04a-429f-9461-e7152e562e14][field0]\n# ADDITIONAL OPTIONAL INFORMATION\n18 text cards[5f3519fa-ac34-4007-b46d-e27a26d993c2][field0]\n# U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION (Completion is voluntary and will not subject \n19 dropdown Gender {Select ... | Male | Female | Decline to self-identify}\n20 link Race\n21 dropdown Race {Select ... | Hispanic or Latino | White (Not Hispanic or Latino) | Black or African American (Not Hispanic or | Native Hawaiian or Other Pacific Islander  | Asian (Not Hispanic or Latino) | American Indian or Alaska Native (Not Hisp | Two or More Races (Not Hispanic or Latino) | Decline to self-identify}\n# SELF-IDENTIFICATION OF VETERAN STATUS (Completion is voluntary and will not subject you to a\n22 dropdown Veteran status {Select ... | I identify as one or more of the classific | I am not a protected veteran | I decline to self-identify for protected v}\n23 button [STOP] SUBMIT APPLICATION",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 491,
+    "html": 221182,
+    "aria": 1781,
+    "htmlBytes": 741315,
+    "viewBytes": 1826
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "Resume/CV ✱ ATTACH RESUME/CV Couldn't auto-read resume. Analyzing resume... Success!",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Full name ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Current location ✱ No location found. Try entering a different location",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "company",
+      "label": "Current company",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Type your response",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Type your response",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Type your response",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field3]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field4]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        13
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field5]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "cards[d1f55a4b-2033-45eb-9ed9-cb634295ba23][field6]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "Type your response",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "cards[cca5365b-f04a-429f-9461-e7152e562e14][field0]",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "2bb6644ad1f0d662d0bbf0f4",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-sep",
+        "company": "sep",
+        "fields": 1
+      },
+      {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-sep",
+        "company": "sep",
+        "fields": 5
+      },
+      {
+        "name": "screening",
+        "hash": "67589c1649b32358a373cafb",
+        "source": "lever-sep",
+        "company": "sep",
+        "fields": 13
+      }
+    ],
+    "candidates": 3,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 3,
+      "question": "Resume/CV ✱",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 4,
+      "question": "Full name ✱",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 5,
+      "question": "Email ✱",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 6,
+      "question": "Phone ✱",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 7,
+      "question": "Current location ✱",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 8,
+      "question": "Current company",
+      "required": false,
+      "expectedKey": "company",
+      "binding": "company",
+      "source": "cache"
+    },
+    {
+      "id": 9,
+      "question": "What is your compensation expectation? ✱",
+      "required": true,
+      "binding": "salary",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "How did you hear about us? ✱",
+      "required": true,
+      "binding": "source",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Years of relevant experience? ✱",
+      "required": true,
+      "binding": "years",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Are you authorized to work in the US? ✱",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 13,
+      "question": "Do you now or will you ever require sponsorship for a work visa? ✱",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 14,
+      "question": "Does your work authorization now, or will it in the future, involve CPT (Curricular Practical Training) or OPT (Optional Practical Training)? ✱",
+      "required": true,
+      "binding": "authorized",
+      "source": "cache"
+    },
+    {
+      "id": 15,
+      "question": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱",
+      "required": true,
+      "binding": {
+        "needs-answer": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "If you are accepted for this in-person position, what city will you be working from? ✱",
+      "required": true,
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 17,
+      "question": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱",
+      "required": true,
+      "binding": {
+        "needs-answer": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 18,
+      "question": "We'd love to know more about what makes you, you! Use the open field to include more information or links so we can learn more. (GitHub, Blog, etc)",
+      "required": false,
+      "binding": "github",
+      "source": "cache"
+    },
+    {
+      "id": 19,
+      "question": "Gender",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 21,
+      "question": "Race",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 22,
+      "question": "Veteran status",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 3,
+      "key": "resume",
+      "label": "Resume/CV ✱",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "key": "full",
+      "label": "Full name ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "email",
+      "label": "Email ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": "phone",
+      "label": "Phone ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 7,
+      "key": "location",
+      "label": "Current location ✱",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 8,
+      "key": "company",
+      "label": "Current company",
+      "required": false,
+      "kind": "text",
+      "asked": "Example Test Company",
+      "onPage": "Example Test Company",
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": "salary",
+      "label": "What is your compensation expectation? ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "100000",
+      "onPage": "100000",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "source",
+      "label": "How did you hear about us? ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "Company website",
+      "onPage": "Company website",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "years",
+      "label": "Years of relevant experience? ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "5",
+      "onPage": "5",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "authorized",
+      "label": "Are you authorized to work in the US? ✱",
+      "required": true,
+      "kind": "native dropdown",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 13,
+      "key": "sponsor",
+      "label": "Do you now or will you ever require sponsorship for a work visa? ✱",
+      "required": true,
+      "kind": "native dropdown",
+      "asked": "No",
+      "onPage": "Select...",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 14,
+      "key": "authorized",
+      "label": "Does your work authorization now, or will it in the future, involve CPT (Curricular Practical Training) or OPT (Optional Practical Training)? ✱",
+      "required": true,
+      "kind": "native dropdown",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "id": 15,
+      "label": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱",
+      "required": true,
+      "kind": "native dropdown",
+      "onPage": "Select...",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 16,
+      "key": "location",
+      "label": "If you are accepted for this in-person position, what city will you be working from? ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "San Francisco, California, United States",
+      "onPage": "San Francisco, California, United States",
+      "match": true
+    },
+    {
+      "id": 17,
+      "label": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 18,
+      "key": "github",
+      "label": "We'd love to know more about what makes you, you! Use the open field to include more information or links so we can learn more. (GitHub, Blog, etc)",
+      "required": false,
+      "kind": "text",
+      "asked": "https://github.com/anorha-test-example",
+      "onPage": "https://github.com/anorha-test-example",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 16,
+    "asked": 14,
+    "proven": 12,
+    "needs": 2,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "2bb6644ad1f0d662d0bbf0f4",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-sep",
+        "company": "sep",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-sep",
+        "company": "sep",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "67589c1649b32358a373cafb",
+        "source": "lever-sep",
+        "company": "sep",
+        "bindings": [
+          "salary",
+          "source",
+          "years",
+          "authorized",
+          "sponsor",
+          "authorized",
+          {
+            "needs-answer": "SEP headquarters is in Westfield, IN. We believe we do our best work together - so, this is not a remote role. Are you able to work from our Westfield, IN headquarters? ✱"
+          },
+          "location",
+          {
+            "needs-answer": "We're curious — how have AI tools shown up in your work, studies, or personal projects over the past six months? What worked, what surprised you, or what are you still figuring out? ✱"
+          },
+          "github",
+          "skip",
+          "skip",
+          "skip"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/sep/80cd8c15-bafc-49a9-b8f1-5d407e891ec0/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/secure-api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://lever-client-logos.s3.amazonaws.com/0149bc68-5a83-45f2-a0df-012a84aa44e9-1559157882714.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/bug-snag.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/parseResume.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/debounce.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/retrieveLocations.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.09519795662292385:1795793124:YmgMtkyDI1N33hJ4o8I7YQJ2NeUKPsez-3f7GZ5yfJk/a61281dbdb125f98",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://a762680cd843.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://d6bf31e0c43b.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://ffdbdcaea324.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://de41b2a3a143.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/parseResume",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Meta/metanormal-webfont-2017.woff",
+        "resource": "font",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 2,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

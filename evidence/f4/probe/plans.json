@@ -1,0 +1,411 @@
+{
+  "local": {
+    "sections": {},
+    "forms": {}
+  },
+  "opus": {
+    "sections": {},
+    "forms": {}
+  },
+  "probe": {
+    "sections": {
+      "195101a73e00f9a390a18cd8": {
+        "name": "screening",
+        "hash": "195101a73e00f9a390a18cd8",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "skip",
+          {
+            "needs-answer": "Are you currently a Wealthfront client? ✱"
+          },
+          {
+            "needs-answer": "Why are you interested in Wealthfront? ✱"
+          },
+          "source",
+          "skip",
+          "sponsor",
+          {
+            "needs-answer": "Highest Education Completed? ✱"
+          },
+          "skip",
+          {
+            "needs-answer": "What was your major field of study? ✱"
+          },
+          {
+            "needs-answer": "What university did you attend? ✱"
+          },
+          {
+            "needs-answer": "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱"
+          },
+          {
+            "needs-answer": "Are you able to work from one of our offices at least two days per week? ✱"
+          },
+          {
+            "needs-answer": "What is most important to you in your next role? ✱"
+          },
+          "skip",
+          "skip",
+          "skip"
+        ]
+      },
+      "d64051c1ff0d0366fc25a432": {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "46616881029af3b9fbc2967c": {
+        "name": "applicant",
+        "hash": "46616881029af3b9fbc2967c",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "72d3b58f8b0e89055736a563": {
+        "name": "links",
+        "hash": "72d3b58f8b0e89055736a563",
+        "source": "lever-wealthfront",
+        "company": "wealthfront",
+        "bindings": [
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      "7bb827600d51bf9ca0ca6560": {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "65a14c14ad8726fae4794317": {
+        "name": "screening",
+        "hash": "65a14c14ad8726fae4794317",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "skip",
+          "authorized",
+          "sponsor",
+          {
+            "needs-answer": "Are you able to work from our US office three days per week?"
+          },
+          {
+            "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+          },
+          {
+            "needs-answer": "What technical domain do you prefer to work in and have most expertise with?"
+          },
+          "years",
+          {
+            "needs-answer": "Applicant Arbitration Agreement Acknowledgement"
+          },
+          {
+            "needs-answer": "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+          },
+          "skip"
+        ]
+      },
+      "f8711cd3d8e4af808977d494": {
+        "name": "documents",
+        "hash": "f8711cd3d8e4af808977d494",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "0884e9c037acbe2244af60b9": {
+        "name": "links",
+        "hash": "0884e9c037acbe2244af60b9",
+        "source": "ashby-openai",
+        "company": "openai",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "061f28b3e560c475c9b00b4b": {
+        "name": "applicant",
+        "hash": "061f28b3e560c475c9b00b4b",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "city",
+          "country",
+          "email",
+          "first",
+          "last",
+          "phone"
+        ]
+      },
+      "af056fb81e4639a7821f86f9": {
+        "name": "documents",
+        "hash": "af056fb81e4639a7821f86f9",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "90cbc84dbc5b6e6801d21326": {
+        "name": "screening",
+        "hash": "90cbc84dbc5b6e6801d21326",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "skip",
+          "source",
+          "skip",
+          "skip",
+          "skip",
+          "skip",
+          "authorized",
+          "sponsor",
+          "consent",
+          {
+            "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+          },
+          {
+            "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+          },
+          {
+            "needs-answer": "Candidate AI Usage Attestation: *"
+          }
+        ]
+      },
+      "0332b46bb2a1234ced67c06a": {
+        "name": "links",
+        "hash": "0332b46bb2a1234ced67c06a",
+        "source": "greenhouse-airbnb",
+        "company": "airbnb",
+        "bindings": [
+          "linkedin"
+        ]
+      }
+    },
+    "forms": {
+      "1b6ffcfb121501a278e46139": {
+        "hash": "1b6ffcfb121501a278e46139",
+        "sections": [
+          {
+            "name": "screening",
+            "hash": "195101a73e00f9a390a18cd8",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "skip",
+              {
+                "needs-answer": "Are you currently a Wealthfront client? ✱"
+              },
+              {
+                "needs-answer": "Why are you interested in Wealthfront? ✱"
+              },
+              "source",
+              "skip",
+              "sponsor",
+              {
+                "needs-answer": "Highest Education Completed? ✱"
+              },
+              "skip",
+              {
+                "needs-answer": "What was your major field of study? ✱"
+              },
+              {
+                "needs-answer": "What university did you attend? ✱"
+              },
+              {
+                "needs-answer": "We have offices in Seattle, NYC, San Francisco, and Palo Alto. Do you live in one of these locations, or are you open to relocation? ✱"
+              },
+              {
+                "needs-answer": "Are you able to work from one of our offices at least two days per week? ✱"
+              },
+              {
+                "needs-answer": "What is most important to you in your next role? ✱"
+              },
+              "skip",
+              "skip",
+              "skip"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d64051c1ff0d0366fc25a432",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "46616881029af3b9fbc2967c",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "72d3b58f8b0e89055736a563",
+            "source": "lever-wealthfront",
+            "company": "wealthfront",
+            "bindings": [
+              "linkedin",
+              "website",
+              "website"
+            ]
+          }
+        ]
+      },
+      "d9c9f9743d9d991637719fec": {
+        "hash": "d9c9f9743d9d991637719fec",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "7bb827600d51bf9ca0ca6560",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "65a14c14ad8726fae4794317",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "skip",
+              "authorized",
+              "sponsor",
+              {
+                "needs-answer": "Are you able to work from our US office three days per week?"
+              },
+              {
+                "needs-answer": "What percentage of time do you generally enjoy spending coding?"
+              },
+              {
+                "needs-answer": "What technical domain do you prefer to work in and have most expertise with?"
+              },
+              "years",
+              {
+                "needs-answer": "Applicant Arbitration Agreement Acknowledgement"
+              },
+              {
+                "needs-answer": "I hereby certify that I have not knowingly withheld any information that might adversely affect my chances for employment and that the answers given by me are true and correct to the best of my knowledge. I further certify that I, the undersigned applicant, have personally completed this application. I understand that, to the extent permitted by applicable law, any omission or misstatement of material fact on this application or on any document used to secure employment shall be grounds for rejection of this application or for immediate discharge if I am employed, regardless of the time elapsed before discovery."
+              },
+              "skip"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "f8711cd3d8e4af808977d494",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0884e9c037acbe2244af60b9",
+            "source": "ashby-openai",
+            "company": "openai",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      },
+      "6f9e9b273dcf69acba485347": {
+        "hash": "6f9e9b273dcf69acba485347",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "061f28b3e560c475c9b00b4b",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "city",
+              "country",
+              "email",
+              "first",
+              "last",
+              "phone"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "af056fb81e4639a7821f86f9",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "resume"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "90cbc84dbc5b6e6801d21326",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "skip",
+              "source",
+              "skip",
+              "skip",
+              "skip",
+              "skip",
+              "authorized",
+              "sponsor",
+              "consent",
+              {
+                "needs-answer": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *"
+              },
+              {
+                "needs-answer": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *"
+              },
+              {
+                "needs-answer": "Candidate AI Usage Attestation: *"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "0332b46bb2a1234ced67c06a",
+            "source": "greenhouse-airbnb",
+            "company": "airbnb",
+            "bindings": [
+              "linkedin"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

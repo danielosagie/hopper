@@ -1,0 +1,1138 @@
+{
+  "entry": "ashby-perplexity",
+  "url": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064/application",
+  "mode": "cache",
+  "at": "2026-11-27T16:28:59.450Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 10,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 163.88,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 11/932 345676",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 16/942 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 51.81,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 16/942 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 9/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 12,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 58.84,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 9/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 12/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 14,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      },
+      "timing": {
+        "ms": 93.75,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 12/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 16/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 16,
+      "key": "location",
+      "error": "Error: Ashby option is missing or ambiguous",
+      "timing": {
+        "ms": 941.61,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 14/941 345686",
+          "ioAvg10": {
+            "some": 52.98,
+            "full": 45.82
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 3/940 345702",
+          "ioAvg10": {
+            "some": 54.25,
+            "full": 45.31
+          }
+        }
+      },
+      "picker": {
+        "family": "Ashby",
+        "openOptions": 0,
+        "searches": [
+          "San Fran"
+        ],
+        "timeoutMs": 800,
+        "reads": [
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+            "outcome": "blocked",
+            "optionLookup": "ApiAutocompleteGeoLocation"
+          }
+        ],
+        "opener": "open",
+        "openLabels": [],
+        "arrival": "after-typing-blocked-post",
+        "options": 0,
+        "labels": [],
+        "ms": 937,
+        "recipe": {
+          "family": "Ashby",
+          "opener": "open",
+          "options": "autocomplete popup",
+          "search": true,
+          "arrival": "after-typing-blocked-post",
+          "reused": true
+        },
+        "popupText": [
+          "No results"
+        ]
+      },
+      "diff": "~ 2 link Phone Number\n~ 10 text Name = \"Anorha Test\"\n~ 11 text Email = \"anorha.test@example.com\"\n~ 12 text Phone Number = \"4155550143\"\n~ 14 file Resume = \"C:\\\\fakepath\\\\anorha-test.pdf\"\n+ 37 button Delete file\n~ 15 button Replace\n~ 16 dropdown Start typing... = \"San Fran\" [open]\n+ 38 button (unlabeled)\n+ 39 button No results\n+ 40 button Dismiss\n- 1\n- 7\n- 13"
+    },
+    {
+      "id": 20,
+      "key": "sponsor",
+      "op": "check",
+      "onPage": false,
+      "verified": true,
+      "timing": {
+        "ms": 3.14,
+        "start": {
+          "loadavg": "9.94 6.82 4.03 2/940 345702",
+          "ioAvg10": {
+            "some": 54.25,
+            "full": 45.31
+          }
+        },
+        "end": {
+          "loadavg": "9.94 6.82 4.03 2/940 345702",
+          "ioAvg10": {
+            "some": 54.25,
+            "full": 45.31
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1537.21,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 4/936 345662",
+        "ioAvg10": {
+          "some": 46.78,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 9/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 60.17,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 8/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 4/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 96.57,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 4/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 10/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      }
+    },
+    "proof": {
+      "ms": 6.27,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 3/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 2/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1335.07,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 10/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 2/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 1396.29,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 8/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 2/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1500.33,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 7/932 345676",
+        "ioAvg10": {
+          "some": 52.98,
+          "full": 45.82
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 3/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      }
+    },
+    "total": {
+      "ms": 3038.72,
+      "start": {
+        "loadavg": "9.94 6.82 4.03 3/936 345662",
+        "ioAvg10": {
+          "some": 46.78,
+          "full": 41.57
+        }
+      },
+      "end": {
+        "loadavg": "9.94 6.82 4.03 3/940 345702",
+        "ioAvg10": {
+          "some": 54.25,
+          "full": 45.31
+        }
+      }
+    }
+  },
+  "needs": [
+    "Are you able to come into the office four days per week?",
+    "What are the most interesting aspects of Perplexity that you are excited to work on?",
+    "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+    "Exercise Submission (Shared URL)"
+  ],
+  "load": {
+    "entry": "ashby-perplexity",
+    "url": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064/application",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:28:59.451Z"
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 456,
+    "listenerQueries": 107,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# Page\n1 button Product Marketing Manager, Partnerships Powered by Privacy Policy Security Vulnerability Dis\n2 link (unlabeled)\n3 link Back to Perplexity’s Job Listings\n# Compensation\n4 link Overview\n5 link Application\n6 button Application\n7 button Autofill from resume Upload your resume here to autofill key application fields. Upload file\n8 file Overview\n# Autofill from resume\n9 button Upload file\n10 text Name\n11 text Email\n12 text Phone Number\n13 button Upload File or drag and drop here\n14 file Resume\n15 button Upload File\n16 dropdown Start typing...\n17 button (unlabeled)\n18 button Yes\n19 button No\n20 toggle 58e0316a-0a17-407f-b53b-ccdda089d28b = \"false\"\n21 button Yes\n22 button No\n23 toggle c44870a9-fd51-4d0e-80e9-ec1898856786 = \"false\"\n# More about yourself\n24 text What are the most interesting aspects of Perplexity that you are excited to work on?\n25 text How do you use AI in your day-to-day work? What are some of the underappreciated benefits an\n# Perplexity Exercise\n26 link Perplexity\n27 link Perplexity\n28 link Here\n29 text Exercise Submission (Shared URL)\n30 link Recruiting Privacy Policy\n31 toggle I agree = \"false\"\n32 button [STOP] Submit Application\n33 link Learn more about Ashby\n34 link Privacy Policy\n35 link Security\n36 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 330,
+    "html": 19837,
+    "aria": 1556,
+    "htmlBytes": 63726,
+    "viewBytes": 1282
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone Number",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What are the most interesting aspects of Perplexity that you are excited to work on?",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        24
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        25
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Exercise Submission (Shared URL)",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "7e54234a4a9f46e7b9a927d8",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "fields": 4
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "fields": 1
+      },
+      {
+        "name": "screening",
+        "hash": "fe57ce9a391af92d67f7664d",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "fields": 6
+      }
+    ],
+    "candidates": 3,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 10,
+      "question": "Name",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Email",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Phone Number",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 14,
+      "question": "Resume",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 16,
+      "question": "Location",
+      "required": true,
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 20,
+      "question": "Will you now or in the future require sponsorship for employment visa status in the United States?",
+      "required": true,
+      "binding": "sponsor",
+      "source": "cache"
+    },
+    {
+      "id": 23,
+      "question": "Are you able to come into the office four days per week?",
+      "required": true,
+      "binding": {
+        "needs-answer": "Are you able to come into the office four days per week?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 24,
+      "question": "What are the most interesting aspects of Perplexity that you are excited to work on?",
+      "required": true,
+      "binding": {
+        "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 25,
+      "question": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+      "required": true,
+      "binding": {
+        "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 29,
+      "question": "Exercise Submission (Shared URL)",
+      "required": true,
+      "binding": {
+        "needs-answer": "Exercise Submission (Shared URL)"
+      },
+      "source": "cache"
+    },
+    {
+      "id": 31,
+      "question": "I agree",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 10,
+      "key": "full",
+      "label": "Name",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "email",
+      "label": "Email",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": "phone",
+      "label": "Phone Number",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 14,
+      "key": "resume",
+      "label": "Resume",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "anorha-test.pdf Replace or drag and drop here"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "key": "location",
+      "label": "Location",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "San Fran",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 20,
+      "key": "sponsor",
+      "label": "Will you now or in the future require sponsorship for employment visa status in the United States?",
+      "required": true,
+      "kind": "toggle",
+      "asked": "No",
+      "onPage": false,
+      "match": true
+    },
+    {
+      "id": 23,
+      "label": "Are you able to come into the office four days per week?",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 24,
+      "label": "What are the most interesting aspects of Perplexity that you are excited to work on?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 25,
+      "label": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "id": 29,
+      "label": "Exercise Submission (Shared URL)",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 10,
+    "asked": 6,
+    "proven": 5,
+    "needs": 4,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "7e54234a4a9f46e7b9a927d8",
+    "sections": [
+      {
+        "name": "applicant",
+        "hash": "7bb827600d51bf9ca0ca6560",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "fe57ce9a391af92d67f7664d",
+        "source": "ashby-perplexity",
+        "company": "perplexity",
+        "bindings": [
+          "sponsor",
+          {
+            "needs-answer": "Are you able to come into the office four days per week?"
+          },
+          {
+            "needs-answer": "What are the most interesting aspects of Perplexity that you are excited to work on?"
+          },
+          {
+            "needs-answer": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?"
+          },
+          {
+            "needs-answer": "Exercise Submission (Shared URL)"
+          },
+          "skip"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/Perplexity/d5bc2302-202f-4596-9c4d-8720d1e79064/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/f3f98ccb-6ef3-41a2-9f4d-0785749abb79/85627f2c-40f1-4c56-9ee7-886a02f991d5/3833f7f9-78b5-42a5-b1a9-77bd277bcae7.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/f3f98ccb-6ef3-41a2-9f4d-0785749abb79/85627f2c-40f1-4c56-9ee7-886a02f991d5/1e404590-0d83-4abe-a492-c41dcf8b8a9a.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/2da062539e00b9f9edd3fe505368f40b64b57254/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-Zsxt34vw.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/2da062539e00b9f9edd3fe505368f40b64b57254/assets/index-FJjO-EL2.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "bootstrap": "ApiJobPosting",
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/bframe",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": true,
+        "outcome": "blocked",
+        "optionLookup": "ApiAutocompleteGeoLocation"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 14,
+    "writesReleased": 0,
+    "optionReadsReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

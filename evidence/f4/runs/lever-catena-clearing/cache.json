@@ -1,0 +1,1285 @@
+{
+  "entry": "lever-catena-clearing",
+  "url": "https://jobs.lever.co/catena-clearing/1e1a2e89-8051-440a-b4cf-a3fe803ebce6/apply",
+  "mode": "cache",
+  "at": "2026-11-27T16:28:13.787Z",
+  "rounds": [],
+  "steps": [
+    {
+      "id": 2,
+      "key": "resume",
+      "op": "upload",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "verified": true,
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      },
+      "timing": {
+        "ms": 35.78,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 7/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 7/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 3,
+      "key": "full",
+      "op": "fill",
+      "onPage": "Anorha Test",
+      "verified": true,
+      "timing": {
+        "ms": 7.41,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 8/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 7/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 4,
+      "key": "email",
+      "op": "fill",
+      "onPage": "anorha.test@example.com",
+      "verified": true,
+      "timing": {
+        "ms": 11.12,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 7/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 8/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 5,
+      "key": "phone",
+      "op": "fill",
+      "onPage": "4155550143",
+      "verified": true,
+      "timing": {
+        "ms": 12.13,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 8/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 9/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 6,
+      "key": "location",
+      "error": "Error: Lever option is missing or ambiguous",
+      "timing": {
+        "ms": 1668.35,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 7/917 345290",
+          "ioAvg10": {
+            "some": 14.15,
+            "full": 11.5
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 7/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        }
+      },
+      "picker": {
+        "family": "Lever",
+        "openOptions": 0,
+        "searches": [
+          "San Fran",
+          "San Francisco, California, United States"
+        ],
+        "timeoutMs": 1350,
+        "reads": [
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/searchLocations",
+            "status": 200,
+            "outcome": "response"
+          }
+        ],
+        "opener": "type to open",
+        "openLabels": [],
+        "arrival": "after-typing-get",
+        "options": 1,
+        "labels": [
+          "Current location ✱ San Francisco, CA, USA"
+        ],
+        "ms": 1668,
+        "popupText": [
+          "Current location ✱ San Francisco, CA, USA"
+        ]
+      },
+      "diff": "~ 1 link Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume.\n~ 2 file Resume/CV ✱ ANORHA-TEST.PDF Couldn't auto-read resume. = \"C:\\\\fakepath\\\\anorha-test.pdf\"\n~ 3 text Full name ✱ = \"Anorha Test\"\n~ 4 text Email ✱ = \"anorha.test@example.com\"\n~ 5 text Phone ✱ = \"4155550143\"\n~ 6 dropdown Current location ✱ San Francisco, CA, USA = \"San Francisco, California, United States\"\n+ 16 button Current location ✱ San Francisco, CA, USA\n+ 22 option Current location ✱ San Francisco, CA, USA = \"false\""
+    },
+    {
+      "id": 7,
+      "key": "company",
+      "op": "fill",
+      "onPage": "Example Test Company",
+      "verified": true,
+      "timing": {
+        "ms": 19.67,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 7/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 8/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 8,
+      "key": "linkedin",
+      "op": "fill",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 13.9,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 8/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 10/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 10,
+      "key": "github",
+      "op": "fill",
+      "onPage": "https://github.com/anorha-test-example",
+      "verified": true,
+      "timing": {
+        "ms": 15.57,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 10/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 8/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        }
+      },
+      "diff": ""
+    },
+    {
+      "id": 11,
+      "key": "website",
+      "op": "fill",
+      "onPage": "https://example.com",
+      "verified": true,
+      "timing": {
+        "ms": 9.97,
+        "start": {
+          "loadavg": "9.03 6.27 3.73 8/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        },
+        "end": {
+          "loadavg": "9.03 6.27 3.73 7/910 345290",
+          "ioAvg10": {
+            "some": 14.12,
+            "full": 11.41
+          }
+        }
+      },
+      "diff": ""
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 844.43,
+      "start": {
+        "loadavg": "8.94 6.20 3.69 9/903 345265",
+        "ioAvg10": {
+          "some": 15.11,
+          "full": 11.92
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 10/910 345272",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 851.53,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 10/910 345272",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 8/915 345286",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 859.26,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 12/915 345286",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 9/917 345290",
+        "ioAvg10": {
+          "some": 14.15,
+          "full": 11.5
+        }
+      }
+    },
+    "proof": {
+      "ms": 8.91,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 8/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 8/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 1941.88,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 7/917 345290",
+        "ioAvg10": {
+          "some": 14.15,
+          "full": 11.5
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 8/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 2799.65,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 10/910 345272",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 9/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 3674.54,
+      "start": {
+        "loadavg": "9.03 6.27 3.73 10/910 345272",
+        "ioAvg10": {
+          "some": 14.18,
+          "full": 11.39
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 8/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      }
+    },
+    "total": {
+      "ms": 4522.11,
+      "start": {
+        "loadavg": "8.94 6.20 3.69 11/903 345265",
+        "ioAvg10": {
+          "some": 15.11,
+          "full": 11.92
+        }
+      },
+      "end": {
+        "loadavg": "9.03 6.27 3.73 9/910 345290",
+        "ioAvg10": {
+          "some": 14.12,
+          "full": 11.41
+        }
+      }
+    }
+  },
+  "needs": [],
+  "load": {
+    "entry": "lever-catena-clearing",
+    "url": "https://jobs.lever.co/catena-clearing/1e1a2e89-8051-440a-b4cf-a3fe803ebce6/apply",
+    "mode": "cache",
+    "number": 2,
+    "at": "2026-11-27T16:28:13.789Z"
+  },
+  "navigation": {
+    "url": "https://jobs.lever.co/catena-clearing/1e1a2e89-8051-440a-b4cf-a3fe803ebce6/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 8,
+    "playwrightFrames": 8,
+    "shadowRoots": 0,
+    "nodes": 346,
+    "listenerQueries": 88,
+    "listenerMisses": 1,
+    "failedSessions": 0
+  },
+  "gate": null,
+  "view": "# SUBMIT YOUR APPLICATION\n1 link Resume/CV ✱ ATTACH RESUME/CV\n2 file Resume/CV ✱ ATTACH RESUME/CV\n3 text Full name ✱\n4 text Email ✱\n5 text Phone ✱\n6 dropdown Current location ✱\n7 text Current company\n# LINKS\n8 text LinkedIn URL ✱\n9 text Twitter URL\n10 text GitHub URL\n11 text Portfolio URL\n12 text Catena Clearing\n13 button [STOP] SUBMIT APPLICATION",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 106,
+    "html": 215524,
+    "aria": 405,
+    "htmlBytes": 722033,
+    "viewBytes": 363
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "Resume/CV ✱ ATTACH RESUME/CV Couldn't auto-read resume. Analyzing resume... Success!",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Full name ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Current location ✱ No location found. Try entering a different location",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "company",
+      "label": "Current company",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn URL ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "github",
+      "label": "GitHub URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Portfolio URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "whole": true,
+    "hash": "35c4912929d04c9a86068db0",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "fields": 1
+      },
+      {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "fields": 5
+      },
+      {
+        "name": "links",
+        "hash": "8c78e42a2ae71202df4d233e",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "fields": 3
+      },
+      {
+        "name": "screening",
+        "hash": "049978ee97ac172ed7307f03",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "fields": 2
+      }
+    ],
+    "candidates": 4,
+    "crossCompany": false
+  },
+  "bindings": [
+    {
+      "id": 2,
+      "question": "Resume/CV ✱",
+      "required": true,
+      "expectedKey": "resume",
+      "binding": "resume",
+      "source": "cache"
+    },
+    {
+      "id": 3,
+      "question": "Full name ✱",
+      "required": true,
+      "expectedKey": "full",
+      "binding": "full",
+      "source": "cache"
+    },
+    {
+      "id": 4,
+      "question": "Email ✱",
+      "required": true,
+      "expectedKey": "email",
+      "binding": "email",
+      "source": "cache"
+    },
+    {
+      "id": 5,
+      "question": "Phone ✱",
+      "required": true,
+      "expectedKey": "phone",
+      "binding": "phone",
+      "source": "cache"
+    },
+    {
+      "id": 6,
+      "question": "Current location ✱",
+      "required": true,
+      "expectedKey": "location",
+      "binding": "location",
+      "source": "cache"
+    },
+    {
+      "id": 7,
+      "question": "Current company",
+      "required": false,
+      "expectedKey": "company",
+      "binding": "company",
+      "source": "cache"
+    },
+    {
+      "id": 8,
+      "question": "LinkedIn URL ✱",
+      "required": true,
+      "expectedKey": "linkedin",
+      "binding": "linkedin",
+      "source": "cache"
+    },
+    {
+      "id": 9,
+      "question": "Twitter URL",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    },
+    {
+      "id": 10,
+      "question": "GitHub URL",
+      "required": false,
+      "expectedKey": "github",
+      "binding": "github",
+      "source": "cache"
+    },
+    {
+      "id": 11,
+      "question": "Portfolio URL",
+      "required": false,
+      "expectedKey": "website",
+      "binding": "website",
+      "source": "cache"
+    },
+    {
+      "id": 12,
+      "question": "Catena Clearing",
+      "required": false,
+      "binding": "skip",
+      "source": "cache"
+    }
+  ],
+  "fields": [
+    {
+      "id": 2,
+      "key": "resume",
+      "label": "Resume/CV ✱",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true,
+      "state": "selected-not-sent",
+      "file": {
+        "state": "selected-not-sent",
+        "expected": {
+          "name": "anorha-test.pdf",
+          "size": 653
+        },
+        "files": [
+          {
+            "name": "anorha-test.pdf",
+            "size": 653
+          }
+        ],
+        "ui": {
+          "kind": "filename",
+          "text": "ANORHA-TEST.PDF"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "key": "full",
+      "label": "Full name ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha Test",
+      "onPage": "Anorha Test",
+      "match": true
+    },
+    {
+      "id": 4,
+      "key": "email",
+      "label": "Email ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": "phone",
+      "label": "Phone ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": "location",
+      "label": "Current location ✱",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "id": 7,
+      "key": "company",
+      "label": "Current company",
+      "required": false,
+      "kind": "text",
+      "asked": "Example Test Company",
+      "onPage": "Example Test Company",
+      "match": true
+    },
+    {
+      "id": 8,
+      "key": "linkedin",
+      "label": "LinkedIn URL ✱",
+      "required": true,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": "github",
+      "label": "GitHub URL",
+      "required": false,
+      "kind": "text",
+      "asked": "https://github.com/anorha-test-example",
+      "onPage": "https://github.com/anorha-test-example",
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": "website",
+      "label": "Portfolio URL",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    }
+  ],
+  "unlabeledRequired": [],
+  "result": {
+    "targets": 9,
+    "asked": 9,
+    "proven": 8,
+    "needs": 0,
+    "suppliedComplete": false
+  },
+  "plan": {
+    "hash": "35c4912929d04c9a86068db0",
+    "sections": [
+      {
+        "name": "documents",
+        "hash": "d64051c1ff0d0366fc25a432",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "resume"
+        ]
+      },
+      {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      {
+        "name": "links",
+        "hash": "8c78e42a2ae71202df4d233e",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website"
+        ]
+      },
+      {
+        "name": "screening",
+        "hash": "049978ee97ac172ed7307f03",
+        "source": "lever-catena-clearing",
+        "company": "catena-clearing",
+        "bindings": [
+          "skip",
+          "skip"
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/catena-clearing/1e1a2e89-8051-440a-b4cf-a3fe803ebce6/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/secure-api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/bug-snag.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/parseResume.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/debounce.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/retrieveLocations.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.09519795662292385:1795793124:YmgMtkyDI1N33hJ4o8I7YQJ2NeUKPsez-3f7GZ5yfJk/a612813a49f253cd",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://1c51fc0fcc2c.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://97a5680884ec.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://0d7e017c2f43.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://a1e968177977.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api2.hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://hcaptcha.com/checksiteconfig",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/parseResume",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Meta/metanormal-webfont-2017.woff",
+        "resource": "font",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/searchLocations",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "optionRead": true,
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "optionReadsReleased": 2,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "verified": true
+  }
+}

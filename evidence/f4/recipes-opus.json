@@ -1,0 +1,85 @@
+{
+  "Greenhouse": {
+    "family": "Greenhouse",
+    "opener": "keyOpen",
+    "options": "role=option",
+    "search": false,
+    "arrival": "on-open",
+    "alternates": [
+      {
+        "family": "Greenhouse",
+        "opener": "keyOpen",
+        "options": "role=option",
+        "search": true,
+        "arrival": "after-typing-get"
+      }
+    ]
+  },
+  "Select2": {
+    "family": "Select2",
+    "opener": "mouseOpen",
+    "options": "role=option",
+    "search": true,
+    "arrival": "on-open"
+  },
+  "jQuery UI": {
+    "family": "jQuery UI",
+    "opener": "setDate",
+    "options": "calendar value",
+    "search": false,
+    "arrival": "on-open"
+  },
+  "flatpickr": {
+    "family": "flatpickr",
+    "opener": "setDate",
+    "options": "calendar value",
+    "search": false,
+    "arrival": "on-open"
+  },
+  "Facebook": {
+    "family": "Facebook",
+    "opener": "open",
+    "options": "popup controls",
+    "search": false,
+    "arrival": "on-open",
+    "alternates": [
+      {
+        "family": "Facebook",
+        "opener": "open",
+        "options": "role=option",
+        "search": false,
+        "arrival": "on-open"
+      }
+    ]
+  },
+  "Poshmark": {
+    "family": "Poshmark",
+    "opener": "open",
+    "options": "menu links",
+    "search": false,
+    "arrival": "on-open"
+  },
+  "Lever": {
+    "family": "Lever",
+    "opener": "type to open",
+    "options": "popup controls",
+    "search": true,
+    "arrival": "after-typing-get"
+  },
+  "Ashby": {
+    "family": "Ashby",
+    "opener": "mouseOpen",
+    "options": "autocomplete popup",
+    "search": true,
+    "arrival": "after-typing-blocked-post",
+    "alternates": [
+      {
+        "family": "Ashby",
+        "opener": "open",
+        "options": "autocomplete popup",
+        "search": true,
+        "arrival": "after-typing-blocked-post"
+      }
+    ]
+  }
+}

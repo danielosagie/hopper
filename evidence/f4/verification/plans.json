@@ -1,0 +1,228 @@
+{
+  "local": {
+    "sections": {},
+    "forms": {}
+  },
+  "opus": {
+    "sections": {},
+    "forms": {}
+  },
+  "probe": {
+    "sections": {
+      "9b5a7e8f651b9649ac971189": {
+        "name": "applicant",
+        "hash": "9b5a7e8f651b9649ac971189",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "email",
+          "full",
+          "phone"
+        ]
+      },
+      "ddd70e7e7b4dfe817ee9c1f8": {
+        "name": "screening",
+        "hash": "ddd70e7e7b4dfe817ee9c1f8",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          {
+            "needs-answer": "- I consent to receiving SMS text messages"
+          },
+          {
+            "needs-answer": "- I consent to receiving WhatsApp messages"
+          },
+          "skip",
+          {
+            "needs-answer": "Have you partnered with Engineers and PMs to build software products?"
+          },
+          {
+            "needs-answer": "What’s a project you’re most proud of?"
+          },
+          {
+            "needs-answer": "What does “AI-first” mean in your day-to-day workflow?"
+          },
+          "skip",
+          {
+            "needs-answer": "Are you based in NYC or open to relocating to NYC?"
+          }
+        ]
+      },
+      "94c675a568dc8826bf4824a3": {
+        "name": "links",
+        "hash": "94c675a568dc8826bf4824a3",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "linkedin"
+        ]
+      },
+      "d974227ccc31c0c425f965f4": {
+        "name": "documents",
+        "hash": "d974227ccc31c0c425f965f4",
+        "source": "ashby-ramp",
+        "company": "ramp",
+        "bindings": [
+          "resume"
+        ]
+      },
+      "8c175b66fdb73edcac8a442d": {
+        "name": "documents",
+        "hash": "8c175b66fdb73edcac8a442d",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "cover",
+          "resume"
+        ]
+      },
+      "7313fd31e9404e10ecf16de7": {
+        "name": "applicant",
+        "hash": "7313fd31e9404e10ecf16de7",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "company",
+          "email",
+          "full",
+          "location",
+          "phone"
+        ]
+      },
+      "c8c32d55200a55e2104ac6bf": {
+        "name": "links",
+        "hash": "c8c32d55200a55e2104ac6bf",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "github",
+          "linkedin",
+          "website",
+          "website"
+        ]
+      },
+      "9bb1b40fbdb5a16be9da5cf8": {
+        "name": "screening",
+        "hash": "9bb1b40fbdb5a16be9da5cf8",
+        "source": "lever-cmgx",
+        "company": "cmgx",
+        "bindings": [
+          "authorized"
+        ]
+      }
+    },
+    "forms": {
+      "852bf0f294ef5def23a3c1bf": {
+        "hash": "852bf0f294ef5def23a3c1bf",
+        "sections": [
+          {
+            "name": "applicant",
+            "hash": "9b5a7e8f651b9649ac971189",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "email",
+              "full",
+              "phone"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "ddd70e7e7b4dfe817ee9c1f8",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              {
+                "needs-answer": "- I consent to receiving SMS text messages"
+              },
+              {
+                "needs-answer": "- I consent to receiving WhatsApp messages"
+              },
+              "skip",
+              {
+                "needs-answer": "Have you partnered with Engineers and PMs to build software products?"
+              },
+              {
+                "needs-answer": "What’s a project you’re most proud of?"
+              },
+              {
+                "needs-answer": "What does “AI-first” mean in your day-to-day workflow?"
+              },
+              "skip",
+              {
+                "needs-answer": "Are you based in NYC or open to relocating to NYC?"
+              }
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "94c675a568dc8826bf4824a3",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "linkedin"
+            ]
+          },
+          {
+            "name": "documents",
+            "hash": "d974227ccc31c0c425f965f4",
+            "source": "ashby-ramp",
+            "company": "ramp",
+            "bindings": [
+              "resume"
+            ]
+          }
+        ]
+      },
+      "5d94ae6295720499eda0a24b": {
+        "hash": "5d94ae6295720499eda0a24b",
+        "sections": [
+          {
+            "name": "documents",
+            "hash": "8c175b66fdb73edcac8a442d",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "cover",
+              "resume"
+            ]
+          },
+          {
+            "name": "applicant",
+            "hash": "7313fd31e9404e10ecf16de7",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "company",
+              "email",
+              "full",
+              "location",
+              "phone"
+            ]
+          },
+          {
+            "name": "links",
+            "hash": "c8c32d55200a55e2104ac6bf",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "github",
+              "linkedin",
+              "website",
+              "website"
+            ]
+          },
+          {
+            "name": "screening",
+            "hash": "9bb1b40fbdb5a16be9da5cf8",
+            "source": "lever-cmgx",
+            "company": "cmgx",
+            "bindings": [
+              "authorized"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
