@@ -1,26 +1,29 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { planScope } from '../src/plan-state.mjs';
 import { remember } from '../src/browser.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { createEngine, describeUrl, validateData } from './engine.mjs';
 import { navigate, navigationGoal } from './navigation.mjs';
+import { verificationQueue } from './verification.mjs';
 import { badRequest, notFound } from './errors.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
   const missing = result.proof.find(field => field.required && field.asked === undefined);
   const reason = result.error ?? (!safety.verified ? 'Browser safety could not be verified' : null) ??
-    result.gate ?? field?.reason ?? (result.needs.length ? 'Unanswered required field' : null) ??
+    result.gate ?? field?.reason ?? result.managed?.repairs.find(repair => repair.status === 'broken')?.error ?? (result.needs.length ? 'Unanswered required field' : null) ??
     (!result.result?.suppliedComplete ? 'No fields proved' : null);
   const status = result.error || !safety.verified ? 'error' : result.gate ? 'gated' :
-    field ? 'partial' : result.needs.length ? 'needs' : reason ? 'partial' : 'passed';
+    field || result.managed?.repairs.some(repair => repair.status === 'broken') ? 'partial' : result.needs.length ? 'needs' : reason ? 'partial' : 'passed';
   return { status, failure: reason ? { runId: id, reason, kind: (field ?? missing)?.kind ?? null,
     field: (field ?? missing)?.label ?? null } : null };
 }
 
-export function createService({ directory, pool, store, traces, ask, resolveEntry, admitNavigation, navigationDiagnostics, navigationReplay, sessionIdleMs = 300000 }) {
+export function createService({ directory, pool, store, traces, ask, verify, resolveEntry, admitNavigation, navigationDiagnostics, navigationReplay, sessionIdleMs = 300000 }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
+  const checks = verificationQueue(store, verify);
   const sessions = new Map();
   const closingSessions = new Set();
 
@@ -219,19 +222,26 @@ export function createService({ directory, pool, store, traces, ask, resolveEntr
     async fill(url, data, mode, request, adapter) {
       validateData(data, mode);
       const { run } = await open(url, 'fill', request, adapter);
+      const scope = planScope(url, data);
+      const previous = store.latestPlan(scope);
       let result;
       try {
-        result = await engine.fill(run.session, data, { mode, onStep: entry => step(run, entry) });
+        result = await engine.fill(run.session, data, { mode, managed: true, previous, onStep: entry => step(run, entry) });
       } catch (error) {
         result = { proof: [], needs: [], timings: {}, error: String(error) };
       }
-      const { proof, needs, error, sections, rounds, cache } = result;
+      const { proof, needs, error, sections, rounds, cache, managed } = result;
+      const repairs = managed?.repairs ?? [];
       const timings = await finish(run, (safety, audit) => {
         const { status, failure } = disposition(result, safety, run.id);
-        return save(run, status, { proof, needs, error, sections, rounds, cache, safety,
+        if (safety.verified && !error && run.fingerprint && managed) {
+          store.commitPlan({ ...managed, scope, previous, host: run.host, fingerprint: run.fingerprint,
+            runId: run.id, job: verify ? managed.job : undefined });
+        }
+        return save(run, status, { proof, needs, error, sections, rounds, cache, repairs, safety,
           timings: { ...result.timings, audit } }, failure, result);
       });
-      return { runId: run.id, proof, needs, timings };
+      return { runId: run.id, proof, needs, timings, cache, repairs };
     },
     async session(url, request, adapter) {
       const { run, view } = await open(url, 'session', request, adapter);
@@ -268,6 +278,8 @@ export function createService({ directory, pool, store, traces, ask, resolveEntr
       if (!run) throw notFound('Session');
       await remove(run);
     },
+    afterFillResponse: checks.schedule,
+    waitForVerification: checks.idle,
     waitForImages: id => images.get(id)?.catch(() => {}),
     close() {
       for (const run of sessions.values()) remove(run);

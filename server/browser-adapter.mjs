@@ -72,7 +72,10 @@ export async function playwrightBrowser() {
           try {
             const landing = await navigation.load(url);
             if (new URL(landing.url).hostname === 'jobs.ashbyhq.com' && landing.status < 400) {
-              await page.locator('main a, main form, [class*="ashby-job-posting"]').first()
+              const selector = new URL(landing.url).pathname.endsWith('/application')
+                ? 'main form input:not([type=hidden]),main form textarea'
+                : 'main a, main form, [class*="ashby-job-posting"]';
+              await page.locator(selector).first()
                 .waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
             }
             return landing;
@@ -117,7 +120,7 @@ export async function playwrightBrowser() {
         await context.routeWebSocket('**/*', socket => socket.close());
         const page = await context.newPage();
         return await cdpTarget(playwrightCdp(await context.newCDPSession(page)), {
-          close: () => context.close(), allowAshbyReads: true,
+          close: () => context.close(),
         });
       } catch (error) {
         await context.close();

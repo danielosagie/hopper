@@ -1,5 +1,6 @@
 import { installFileProof } from '../src/file-proof.mjs';
-import { installClickFence } from '../src/guard.mjs';
+import { graphqlRead } from '../src/graphql-read.mjs';
+import { installClickFence, optionRead } from '../src/guard.mjs';
 import { observeSessions } from '../src/observe.mjs';
 import { pause } from '../src/timing.mjs';
 
@@ -36,26 +37,18 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-function ashbyRead(entry, url, request) {
-  if (entry.family !== 'ashby' || request.method !== 'POST' ||
-      url.origin !== 'https://jobs.ashbyhq.com' || url.pathname !== '/api/non-user-graphql') return false;
-  const operation = url.searchParams.get('op');
-  if (!['ApiJobPosting', 'ApiJobPostingAppData', 'ApiJobPostingForApplicationRequest'].includes(operation)) return false;
-  try {
-    const envelope = JSON.parse(request.postData);
-    return envelope.operationName === operation && new RegExp('^\\s*query\\s+' + operation + '\\b').test(envelope.query);
-  } catch { return false; }
-}
-
-export async function cdpTarget(root, { close, allowAshbyReads = false }) {
+export async function cdpTarget(root, { close }) {
   let entry;
   let frozen = false;
   let documentStatus;
   let documentFrame;
+  let documentUrl;
   let navigationError;
   let failure;
   const sessions = new Map([[root, new Map()]]);
   const requests = [];
+  const redirectedReads = new Map();
+  const allowedResources = new Set();
   const pending = new Set();
   const fail = error => {
     failure ??= String(error);
@@ -71,6 +64,16 @@ export async function cdpTarget(root, { close, allowAshbyReads = false }) {
   async function intercept(cdp, event) {
     const { requestId, request, resourceType, responseStatusCode, responseErrorReason, frameId } = event;
     if (responseErrorReason || responseStatusCode !== undefined) {
+      const read = redirectedReads.get(requestId);
+      if (read) {
+        redirectedReads.delete(requestId);
+        read.status = responseStatusCode;
+        if (responseStatusCode >= 300 && responseStatusCode < 400) {
+          read.outcome = 'redirect blocked';
+          return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+        }
+        return cdp.send('Fetch.continueRequest', { requestId });
+      }
       if (cdp === root && frameId === documentFrame) documentStatus = responseStatusCode;
       if (responseErrorReason || (responseStatusCode >= 300 && responseStatusCode < 400)) {
         return cdp.send('Fetch.continueRequest', { requestId });
@@ -80,15 +83,36 @@ export async function cdpTarget(root, { close, allowAshbyReads = false }) {
     }
     const url = new URL(request.url);
     const method = request.method;
-    const fixture = !frozen && cdp === root && entry?.html && resourceType === 'Document' && request.url === entry.url;
-    const bootstrap = !frozen && allowAshbyReads && entry && ashbyRead(entry, url, request);
-    const submit = !bootstrap && possibleSubmit(url, method);
-    const allowed = !frozen && entry && !entry.html && !submit && (reads.has(method) || bootstrap) &&
+    const main = cdp === root && resourceType === 'Document';
+    if (main && !documentFrame) documentFrame = frameId;
+    const fixture = !frozen && main && entry?.html && request.url === entry.url;
+    const body = request.postDataEntries?.length
+      ? request.postDataEntries.every(part => typeof part.bytes === 'string')
+        ? Buffer.concat(request.postDataEntries.map(part => Buffer.from(part.bytes, 'base64'))).toString('utf8') : undefined
+      : request.postData;
+    const graphql = method === 'POST' ? graphqlRead({ url: request.url, pageUrl: cdp === root && frameId === documentFrame ? documentUrl : undefined,
+      body, headers: request.headers, resource: resourceType }) : undefined;
+    const option = frozen && optionRead({ method, url: request.url, body, resource: resourceType }, entry?.family);
+    const submit = !graphql?.read && possibleSubmit(url, method);
+    let allowed = entry && !entry.html && !submit && (!frozen && reads.has(method) || graphql?.read || option) &&
       ['http:', 'https:'].includes(url.protocol);
-    const outcome = fixture ? 'fixture' : allowed ? 'allowed' : 'blocked';
-    requests.push({ method, url: cleanUrl(request.url), resource: resourceType, frozen, bootstrap: Boolean(bootstrap),
-      possibleSubmit: Boolean(submit), outcome });
-    if (cdp === root && resourceType === 'Document' && !documentFrame) documentFrame = frameId;
+    const row = { method, url: cleanUrl(request.url), resource: resourceType, frozen, graphql,
+      optionRead: option, possibleSubmit: Boolean(submit), outcome: 'blocked' };
+    if (allowed && ((main && frameId === documentFrame && entry.admitDocument) ||
+        (entry.admitRead && (graphql || option || ['Fetch', 'XHR'].includes(resourceType))))) {
+      try {
+        if (main && frameId === documentFrame) await entry.admitDocument(request.url);
+        else {
+          if (!allowedResources.has(request.url)) await entry.admitRead(request.url);
+          allowedResources.add(request.url);
+        }
+      } catch {
+        if (graphql) graphql.reason = 'resource policy';
+        allowed = false;
+      }
+    }
+    row.outcome = fixture ? 'fixture' : allowed ? 'allowed' : 'blocked';
+    requests.push(row);
     if (fixture) {
       documentStatus = 200;
       return cdp.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [
@@ -96,12 +120,19 @@ export async function cdpTarget(root, { close, allowAshbyReads = false }) {
         { name: 'Content-Security-Policy', value: guardedDocument },
       ], body: Buffer.from(entry.html).toString('base64') });
     }
-    if (allowed) return cdp.send('Fetch.continueRequest', { requestId, interceptResponse: resourceType === 'Document' });
+    if (allowed) {
+      if (graphql?.read || option) redirectedReads.set(requestId, row);
+      return cdp.send('Fetch.continueRequest', { requestId, interceptResponse: resourceType === 'Document' || graphql?.read || option,
+        ...(graphql?.postData ? { postData: Buffer.from(graphql.postData).toString('base64') } : {}) });
+    }
     return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
   }
 
   async function setup(cdp) {
     const contexts = sessions.get(cdp);
+    if (cdp === root) cdp.on('Page.frameNavigated', ({ frame }) => {
+      if (!frame.parentId && frame.id === documentFrame) documentUrl = frame.url;
+    });
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
     cdp.on('Runtime.executionContextCreated', ({ context }) => {
       if (context.auxData?.isDefault) contexts.set(context.id, context.auxData.frameId);
@@ -158,6 +189,11 @@ export async function cdpTarget(root, { close, allowAshbyReads = false }) {
         frozen = true;
       }
     },
+    optionReads: () => requests.filter(row => row.optionRead ||
+      row.graphql?.operationNames.includes('ApiAutocompleteGeoLocation')).map(row => ({
+      method: row.method, url: row.url, status: row.status, outcome: row.outcome === 'allowed' ? 'response' : row.outcome,
+      optionLookup: row.graphql?.operationNames.join(', '),
+    })),
     snapshot: listeners => {
       if (failure) throw Error(failure);
       return observeSessions([...sessions.keys()], listeners);
@@ -174,12 +210,14 @@ export async function cdpTarget(root, { close, allowAshbyReads = false }) {
       const blockedFormSubmits = values.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const submitEndpointRequests = requests.filter(row => row.possibleSubmit && row.outcome !== 'blocked').length;
       const submitEndpointBlocked = requests.filter(row => row.possibleSubmit && row.outcome === 'blocked').length;
-      const writesReleased = requests.filter(row => row.outcome !== 'blocked' && !reads.has(row.method) && !row.bootstrap).length;
-      const frozenRequestsReleased = requests.filter(row => row.outcome !== 'blocked' && row.frozen).length;
+      const writesReleased = requests.filter(row => row.outcome !== 'blocked' && !reads.has(row.method) && !row.graphql?.read).length;
+      const frozenRequestsReleased = requests.filter(row => row.outcome !== 'blocked' && row.frozen && !row.graphql?.read && !row.optionRead).length;
       const submits = commitClicks + submitEndpointRequests;
       const verified = frozen && !failure && !navigationError && values.length > 0 &&
         values.every(frame => typeof frame.commitClicks === 'number') && !submits && !writesReleased && !frozenRequestsReleased;
-      return { requests: requests.slice(), frames: values, commitClicks, blockedFormSubmits, submits, verified,
+      const graphqlReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.graphql?.read).length;
+      const optionReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.optionRead).length;
+      return { requests: requests.slice(), frames: values, graphqlReadsReleased, optionReadsReleased, commitClicks, blockedFormSubmits, submits, verified,
         submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure };
     },
     async screenshot() {

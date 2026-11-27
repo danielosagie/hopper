@@ -90,3 +90,13 @@ Set `adapter: 'extension'` in the JSON body of `POST /v1/sessions` or `POST /v1/
 The extension integration test launches Playwright's full Chromium in headless mode with a temporary persistent profile. Run it with `node --test test/extension.test.mjs` after installing Chromium without `--only-shell`. The extension allows one active tab at a time. File selection uses the service's packaged synthetic fixtures and assumes Chromium runs on the same machine.
 
 The trace keeps step views and diffs as text. Final captures and failed-step captures are small JPEGs. The writer thread queues text traces in SQLite before returning the corresponding API result and batches their application to the run store. `node test/measure-service.mjs --compare-transport evidence/f6/transport.json` measures traced HTTP fills and bare engine calls at one and three simultaneous fills.
+
+## Plan health and repair
+
+`GET /v1/sites/:host` returns the pass rate over up to 50 completed fills for the host and each form fingerprint. It includes binding states, the oldest fast binding, plan versions, and repair receipts. Open the host in the dashboard to see the same history.
+
+Dry fills use rules first and Qwen for the remaining bindings. After the HTTP response finishes, the local service checks fast bindings with Claude Opus. The job sends the same field questions and supplied profile values to Opus. The job survives a service restart. A correction records the Qwen and Opus bindings and becomes the answer on later visits to that page. Rules enter the cache as verified. A real submission would require verified or corrected bindings.
+
+When a saved locator or its proof fails, the service binds and proves that section against the open page. A successful repair adds a version. A failed repair records the section as broken and keeps the failed step and the prior version.
+
+The browser fence parses JSON GraphQL envelopes and raw GraphQL bodies. The destination must share the page's origin and every operation must be a query. The audit records operation names for permitted and refused POSTs. Uploads and GraphQL redirects stay fenced. A site admission policy can also refuse the read.

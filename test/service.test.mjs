@@ -74,7 +74,9 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       assert.ok(run.timings.total.start.loadavg);
       assert.equal(run.steps.at(-1).phase, 'prove');
       assert.ok(run.steps.every(step => step.view?.text));
-      assert.deepEqual(run.steps.filter(step => step.screenshot).map(step => step.phase), photoWithoutUi ? ['act', 'prove'] : ['prove']);
+      const failedActions = run.steps.filter(step => step.actions.some(action => action.error || action.verified === false));
+      assert.deepEqual(run.steps.filter(step => step.screenshot).map(step => step.sequence),
+        [...failedActions, run.steps.at(-1)].map(step => step.sequence));
       assert.ok(run.steps.some(step => step.actions.length && step.diff));
       const path = run.steps.at(-1).screenshot.url;
       assert.equal((await call(path)).status, 401);

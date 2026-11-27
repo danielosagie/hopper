@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { benchmarkTarget } from '../server/browser-adapter.mjs';
 export { launch } from '../server/browser-adapter.mjs';
 import { Actor } from './act.mjs';
@@ -7,6 +8,7 @@ import { diff, emit } from './emit.mjs';
 import { formHash, sections } from './locators.mjs';
 import { coverage, prove } from './prove.mjs';
 import { clock, measured, swapReady } from './timing.mjs';
+import { fieldShape, same, sectionPlan, verificationJob } from './plan-state.mjs';
 import { bindingRequest } from './model.mjs';
 import { bindingFields, compatible, validateBinding } from './bind.mjs';
 
@@ -48,7 +50,8 @@ function proofInventory(fields, expected, bindings, data) {
   const covered = new Set(fields.map(field => field.reference).filter(Boolean));
   return fields.flatMap(field => {
     const bound = bindings.get(field.key)?.binding;
-    const key = typeof bound === 'string' && bound !== 'skip' ? bound : expectedKey(field, data);
+    const key = bound === undefined ? expectedKey(field, data) :
+      typeof bound === 'string' && bound !== 'skip' ? bound : undefined;
     if (!key && !field.required) return [];
     const node = field.backing ?? field.node;
     const kind = key === 'date' || node.attrs.type === 'date' ? 'date picker' :
@@ -72,9 +75,33 @@ export function remember(cache, plan) {
   if (plan.sections.every(section => section.bindings?.every(Boolean))) cache.forms.set(plan.hash, plan);
 }
 
+function changedFields(old, group) {
+  const before = old.fields;
+  const after = group?.fields.map(fieldShape) ?? [];
+  return Array.from({ length: Math.max(before.length, after.length) }, (_, index) => {
+    const prior = before[index];
+    const live = after[index];
+    if (!prior || !live) return { field: (prior ?? live).question, reason: prior ? 'Field removed' : 'Field added' };
+    if (prior.question !== live.question) return { field: live.question, reason: 'Label changed', before: prior.question, after: live.question };
+    if (prior.accept !== live.accept) return { field: live.question, reason: 'File types changed', before: prior.accept, after: live.accept };
+    if (prior.type !== live.type || prior.locator.kind !== live.locator.kind || prior.locator.tag !== live.locator.tag) {
+      return { field: live.question, reason: 'Control type changed', before: prior.locator.tag, after: live.locator.tag };
+    }
+    if (prior.required !== live.required) return { field: live.question, reason: 'Requirement changed' };
+    if (!same(prior.options, live.options) || !same(prior.choices, live.choices)) return { field: live.question, reason: 'Options changed' };
+    if (!same(prior.locator, live.locator)) return { field: live.question, reason: 'Locator changed' };
+  }).filter(Boolean);
+}
+
+function sectionDrift(old, group) {
+  if (old.status === 'broken') return old.failure.failed;
+  const changes = changedFields(old, group);
+  if (changes.length) return changes[0];
+}
+
 // Run the binder and proof against a compiled session without owning its browser lifecycle.
 export async function fillCompiled({ entry, data, initial, controls, actor, refresh, receipt,
-  cache, mode, ask, onBindings, onStep }) {
+  cache, mode, ask, onBindings, onStep, managed, previous, onRepair }) {
   let current = initial;
   const update = async () => {
     const snapshot = await refresh();
@@ -88,12 +115,50 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   const { bindings, hits } = selectBindings(groups, whole, data, cache);
   receipt.cache = { whole: Boolean(whole), hash, sections: hits, candidates: groups.length,
     crossCompany: hits.some(hit => hit.company && hit.company !== entry.company) };
-  const unresolved = initial.fields.filter(c => !bindings.has(c.key));
-  if (unresolved.length && mode !== 'cache' && ask) {
+  const repairQueue = new Map();
+  const named = new Map(groups.map(group => [group.name, group]));
+  if (previous) {
+    for (const old of previous.sections) {
+      const group = named.get(old.name);
+      const failed = sectionDrift(old, group);
+      for (const [index, field] of (group?.fields ?? []).entries()) {
+        bindings.delete(field.key);
+        if (failed) continue;
+        const cached = old.fields[index];
+        const binding = validateBinding(field, cached.answer, data);
+        if (binding) bindings.set(field.key, { binding, source: 'cache', state: cached.state, since: cached.since });
+        else if (field.rule) bindings.set(field.key, { binding: field.rule, source: 'rule' });
+      }
+      if (failed) repairQueue.set(old.name, { old, failed });
+      else if (!hits.some(hit => hit.name === group.name)) {
+        hits.push({ name: group.name, hash: group.hash, source: entry.id, company: entry.company, fields: group.fields.length });
+      }
+    }
+    for (const group of groups) {
+      if (previous.sections.some(part => part.name === group.name)) continue;
+      const old = { name: group.name, fields: [], status: 'ready' };
+      repairQueue.set(group.name, { old, failed: sectionDrift(old, group) });
+    }
+    receipt.cache.sections = hits.filter(hit => !repairQueue.has(hit.name));
+    receipt.cache.whole = groups.every(group => previous.sections.some(part => part.name === group.name)) && !repairQueue.size;
+  }
+  if (managed) {
+    for (const field of initial.fields) {
+      const selected = bindings.get(field.key);
+      if (selected?.source === 'cache' && !selected.state && same(field.rule, selected.binding)) selected.state = 'verified';
+    }
+  }
+  async function bind(fields, section) {
+    const unresolved = fields.filter(field => !bindings.has(field.key));
+    if (!unresolved.length || mode === 'cache' || !ask) return;
     const request = bindingRequest(unresolved, data, compatible);
-    receipt.bindingRequest = request;
+    if (!section) receipt.bindingRequest = request;
     await swapReady();
-    const response = await measured(() => ask(request.input, request.schema));
+    const response = await measured(async () => {
+      const result = await ask(request.input, request.schema);
+      if (!result?.bindings || typeof result.bindings !== 'object') throw Error('Model returned no binding map');
+      return result;
+    });
     const rejections = [];
     if (!response.error) {
       for (const field of unresolved) {
@@ -106,15 +171,31 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
         if (!unresolved.some(field => String(field.id) === id)) rejections.push({ id, reason: 'unknown field' });
       }
     }
-    receipt.rounds.push({ timing: response.timing, ...response.value, error: response.error, rejections });
+    receipt.rounds.push({ timing: response.timing, ...response.value, section, error: response.error, rejections });
   }
+  const held = new Set(groups.filter(group => repairQueue.has(group.name)).flatMap(group => group.fields.map(field => field.key)));
+  await bind(initial.fields.filter(field => !held.has(field.key)));
   receipt.bindings = initial.fields.map(field => ({ id: field.id, question: field.question, required: field.required,
-    expectedKey: expectedKey(field, data), ...bindings.get(field.key) }));
+    expectedKey: expectedKey(field, data), ...bindings.get(field.key),
+    state: bindings.has(field.key) ? bindings.get(field.key).state ??
+      (bindings.get(field.key).source === 'rule' ? 'verified' : 'fast') : undefined }));
   if (onBindings) await onBindings(processing());
   const actionClock = clock();
+  async function execute(field, key) {
+    const before = controls;
+    const action = await measured(() => actor.execute(field, key, data[key], controls));
+    if (onStep) await update();
+    const step = { id: field.id, key, ...action.value, error: action.error, timing: action.timing,
+      picker: actor.pickers.get(field.id), diff: controls === before ? '' : diff(before, controls) };
+    receipt.steps.push(step);
+    if (onStep) await onStep(step, controls, field, data[key]);
+  }
+
   const attempted = new Set();
   for (let iteration = 0; iteration < 3; iteration++) {
-    const pending = current.fields.filter(field => !attempted.has(field.key)).flatMap(field => {
+    const withheld = repairQueue.size ? new Set(sections(entry.family, current.fields, data)
+      .filter(group => repairQueue.has(group.name)).flatMap(group => group.fields.map(field => field.key))) : held;
+    const pending = current.fields.filter(field => !attempted.has(field.key) && !withheld.has(field.key)).flatMap(field => {
       const binding = bindings.get(field.key) ?? (iteration && field.rule ? { binding: field.rule, source: 'rule' } : undefined);
       if (!binding || typeof binding.binding !== 'string' || binding.binding === 'skip') return [];
       bindings.set(field.key, binding);
@@ -122,26 +203,98 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
     });
     if (!pending.length && iteration) break;
     for (const [field, key] of pending) {
-      const before = controls;
       attempted.add(field.key);
-      const action = await measured(() => actor.execute(field, key, data[key], controls));
-      if (onStep) await update();
-      const step = { id: field.id, key, ...action.value, error: action.error, timing: action.timing,
-        picker: actor.pickers.get(field.id), diff: controls === before ? '' : diff(before, controls) };
-      receipt.steps.push(step);
-      if (onStep) await onStep(step, controls, field, data[key]);
+      await execute(field, key);
     }
     await update();
   }
 
-  const proof = await measured(() => {
+  const readProof = () => measured(() => {
     const inventory = proofInventory(current.fields, current.expected, bindings, data);
     const finalIds = new Set(inventory.map(field => field.id));
     const missing = proofInventory(initial.fields, initial.expected, bindings, data)
       .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
-    const files = new Map(receipt.steps.filter(step => step.file).map(step => [step.id, step.file]));
+    const files = new Map(receipt.steps.map(step => [step.id, step.file]));
     return prove(entry, [...inventory, ...missing].map(field => ({ ...field, file: files.get(field.id) })), data);
   });
+  let proof = await readProof();
+  if (proof.error) throw Error(proof.error);
+  if (managed) {
+    for (const group of groups) {
+      if (repairQueue.has(group.name)) continue;
+      const old = previous?.sections.find(part => part.name === group.name) ??
+        (hits.some(hit => hit.name === group.name) && sectionPlan(group, bindings, new Date().toISOString()));
+      if (!old) continue;
+      for (const field of group.fields) {
+        if (bindings.get(field.key)?.source !== 'cache') continue;
+        const step = receipt.steps.find(action => action.id === field.id && action.error);
+        const row = proof.value.find(row => row.id === field.id && row.asked !== undefined && !row.match);
+        if (!step && !row) continue;
+        repairQueue.set(group.name, { old, failed: { field: field.question, reason: step?.error ?? row.reason,
+          step: receipt.steps.find(action => action.id === field.id), proof: row } });
+        break;
+      }
+    }
+  }
+
+  const repairs = [];
+  const rebuilt = new Map();
+  const repairedGroups = new Map();
+  const at = new Date().toISOString();
+  for (const [name, { old, failed }] of repairQueue) {
+    const start = clock();
+    const calls = receipt.rounds.length;
+    const actionStart = receipt.steps.length;
+    let group;
+    let error;
+    let repairedProof;
+    try {
+      await update();
+      group = sections(entry.family, current.fields, data).find(part => part.name === name);
+      if (!group) throw Error('Section locator did not match any live fields');
+      const repairedFields = new Map();
+      let live = group;
+      for (let round = 0; round < 3 && live; round++) {
+        const pending = live.fields.filter(field => !repairedFields.has(field.key));
+        if (!pending.length) break;
+        for (const field of pending) {
+          bindings.delete(field.key);
+          if (field.rule) bindings.set(field.key, { binding: field.rule, source: 'rule' });
+        }
+        await bind(pending, name);
+        for (const field of pending) {
+          repairedFields.set(field.key, field);
+          const key = bindings.get(field.key)?.binding;
+          if (!key) throw Error('No binding for ' + field.question);
+          if (typeof key === 'string' && key !== 'skip') await execute(field, key);
+        }
+        await update();
+        live = sections(entry.family, current.fields, data).find(part => part.name === name);
+      }
+      proof = await readProof();
+      if (proof.error) throw Error(proof.error);
+      repairedProof = proof.value.filter(row => [...repairedFields.values()].some(field => field.id === row.id));
+      const unproved = [...repairedFields.values()].find(field => {
+        const key = bindings.get(field.key)?.binding;
+        return typeof key === 'string' && key !== 'skip' && !repairedProof.some(row => row.id === field.id && row.match);
+      });
+      const failedAttempt = receipt.steps.slice(actionStart).find(step => step.error);
+      if (failedAttempt) throw Error(failedAttempt.error);
+      if (unproved) throw Error(repairedProof.find(row => row.id === unproved.id)?.reason ?? 'No proof for ' + unproved.question);
+    } catch (failure) {
+      error = String(failure);
+    }
+    const changes = changedFields(old, group);
+    if (!changes.length) changes.push({ field: failed.field, reason: 'Section rebound and replayed' });
+    const record = { section: name, status: error ? 'broken' : 'repaired', failed, error, proof: repairedProof,
+      modelCalls: receipt.rounds.length - calls, timing: start(), before: old.hash, after: group?.hash,
+      attempts: receipt.steps.slice(actionStart), changes };
+    if (group) repairedGroups.set(name, group);
+    rebuilt.set(name, error ? { ...old, id: randomUUID(), status: 'broken', failure: record } : sectionPlan(group, bindings, at));
+    repairs.push(record);
+    await onRepair?.(record);
+  }
+
   if (proof.error) throw Error(proof.error);
   const fields = receipt.fields = proof.value;
   const unanswered = fields.filter(field => field.required && field.asked === undefined);
@@ -157,6 +310,17 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   receipt.timing.pageToProven = { ms: +(receipt.timing.observeInfer.ms + process.ms).toFixed(2),
     start: receipt.timing.observeInfer.start, end: process.end };
   receipt.timing.modelMs = receipt.rounds.reduce((sum, round) => sum + round.timing.ms, 0);
+  if (managed) {
+    const activeGroups = groups.map(group => repairedGroups.get(group.name) ?? group);
+    const managedSections = activeGroups.map(group => {
+      const next = rebuilt.get(group.name);
+      if (next) return next;
+      const prior = previous?.sections.find(part => part.name === group.name);
+      if (prior && group.fields.every((field, index) => same(bindings.get(field.key)?.binding, prior.fields[index].answer))) return prior;
+      return sectionPlan(group, bindings, at);
+    }).concat([...rebuilt.values()].filter(part => !named.has(part.name)));
+    receipt.managed = { at, sections: managedSections, repairs, job: verificationJob(activeGroups, managedSections, data) };
+  }
   receipt.plan = { hash, sections: groups.map(group => ({
     name: group.name, hash: group.hash, source: entry.id, company: entry.company,
     bindings: group.fields.map(field => bindings.get(field.key)?.binding ?? null),

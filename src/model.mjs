@@ -54,17 +54,37 @@ function runProcess(file, args, input) {
   });
 }
 
-async function opusRequest(input) {
+async function opusRequest(input, schema, effort = 'low') {
   const response = JSON.parse(await runProcess('claude', ['-p', '--model', model, '--tools', '', '--strict-mcp-config',
-    '--setting-sources', '', '--no-session-persistence', '--effort', 'low', '--output-format', 'json'], input));
+    '--setting-sources', '', '--no-session-persistence', '--effort', effort, '--output-format', 'json',
+    ...(schema ? ['--json-schema', JSON.stringify(schema)] : [])], input));
   if (response.is_error || !response.modelUsage?.[model]) throw Error('Opus 5.5 did not return a result');
-  return { model, output: response.result, usage: response.usage, cliMs: response.duration_ms,
+  return { model, output: response.result, structured: response.structured_output, usage: response.usage, cliMs: response.duration_ms,
     modelMs: response.duration_api_ms, timeToFirstTokenMs: response.ttft_ms };
 }
 
 export async function opus(input) {
   const response = await opusRequest(input);
   return { ...response, bindings: parse(response.output) };
+}
+
+export async function verifyWithOpus(input, schema) {
+  const prompt = input + `
+Review the scope of every binding before returning the map.
+Common first-name aliases include given name and preferred name. A cover note can answer an open-ended additional-comments field.
+A supplied consent answer can address a general candidate privacy notice. It does not cover demographic data, optional disclosures or a separate agreement.
+An answer scoped to another field, employer, location choice or qualification requires that specific context in DATA. Work eligibility, a need for work authorization, and sponsorship are separate questions.
+Check every field ID against the schema.`;
+  const verify = async () => {
+    const response = await opusRequest(prompt, schema, 'medium');
+    const bindings = response.structured ?? parse(response.output);
+    if (!Object.entries(schema.properties).every(([id, property]) => property.enum.includes(bindings[id]))) {
+      throw Error('Opus returned an incomplete or invalid binding map');
+    }
+    return { ...response, bindings };
+  };
+  try { return await verify(); }
+  catch { return { ...await verify(), retried: true }; }
 }
 
 export const opusProbe = () => opusRequest('Reply with exactly OK.');

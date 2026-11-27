@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyWithOpus } from '../src/model.mjs';
 import { swapReady } from '../src/timing.mjs';
 import { authorized, readOrCreateToken } from './auth.mjs';
 import { playwrightBrowser } from './browser-adapter.mjs';
@@ -84,7 +85,13 @@ function routes({ service, store, directory, token, server, traces }) {
       }
       if (method === 'POST' && path === '/v1/fill') {
         const { url, data, mode, adapter } = await body(request);
-        return send(response, 200, await service.fill(url, data, mode, source, adapter));
+        const result = await service.fill(url, data, mode, source, adapter);
+        if (response.destroyed) service.afterFillResponse(result.runId);
+        else {
+          response.once('finish', () => service.afterFillResponse(result.runId));
+          response.once('close', () => { if (!response.writableFinished) service.afterFillResponse(result.runId); });
+        }
+        return send(response, 200, result);
       }
       if (method === 'POST' && path === '/v1/navigate') {
         const { url, goal, data } = await body(request);
@@ -151,7 +158,7 @@ function routes({ service, store, directory, token, server, traces }) {
 
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, ask, resolveEntry, sessionIdleMs, migrate = true, admitNavigation, navigationDiagnostics = false, navigationReplay,
+  model = true, modelUrl, ask, verify = model && !ask ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true, admitNavigation, navigationDiagnostics = false, navigationReplay,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -172,7 +179,7 @@ export async function startServer({
   try {
     store = openStore(directory, { migrate: false, recover: false });
     pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
-    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
+    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
     const route = routes({ service, store, directory, token, server, traces });
     server.on('request', (request, response) => {
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
@@ -205,7 +212,7 @@ export async function startServer({
           await Promise.allSettled(active);
           await service.close();
           await Promise.all([pool.close(), binder.stop?.()]);
-          await service.flushImages();
+          await Promise.all([service.flushImages(), service.waitForVerification()]);
         } finally {
           extension.close();
           await Promise.all([stopped, traces.close()]);

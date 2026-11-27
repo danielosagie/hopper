@@ -12,7 +12,10 @@ export function installFileProof() {
   const capture = event => {
     const input = event.composedPath()[0];
     const seen = byInput.get(input);
-    if (seen) seen.files ??= readFiles(input);
+    if (!seen) return;
+    const files = readFiles(input);
+    if (files.length) seen.files ??= files;
+    seen.sample?.();
   };
   window.addEventListener('input', capture, true);
   window.addEventListener('change', capture, true);
@@ -42,11 +45,14 @@ export function installFileProof() {
       const before = new Set(evidence().map(row => JSON.stringify(row)));
       const exact = files => files?.length === 1 && files[0].name === name && files[0].size === size;
       const sample = () => {
+        const current = readFiles(input);
+        if (current.length) seen.files ??= current;
         if (!exact(seen.files)) return;
         const after = evidence().find(row => !before.has(JSON.stringify(row)));
         if (after?.kind === 'filename' || after && !seen.ui) seen.ui = after;
         if (seen.ui) seen.done?.();
       };
+      seen.sample = sample;
       const observer = new MutationObserver(sample);
       observer.observe(scope, { subtree: true, childList: true, characterData: true, attributes: true,
         attributeFilter: ['aria-busy', 'aria-hidden', 'hidden', 'class', 'style'] });
@@ -60,7 +66,7 @@ export function installFileProof() {
       const { seen, sample, observer, exact } = byToken.get(token);
       try {
         sample();
-        if (!seen.ui && exact(seen.files)) await new Promise(resolve => {
+        if (!seen.ui) await new Promise(resolve => {
           const timeout = setTimeout(resolve, 240);
           seen.done = () => { clearTimeout(timeout); resolve(); };
         });

@@ -1,3 +1,4 @@
+import { graphqlRead } from './graphql-read.mjs';
 import { isCommitAttribute, looksCommit } from './infer.mjs';
 import { onNode } from './prove.mjs';
 
@@ -37,6 +38,9 @@ export function blockedControl(label, attrs) {
 
 export async function navigationFence(context, page, { resolve, admit }) {
   let expected;
+  let documentUrl;
+  let documentVersion = 0;
+  const graphqlRequests = [];
   let browsing = false;
   let redirect;
   const documents = [];
@@ -50,11 +54,18 @@ export async function navigationFence(context, page, { resolve, admit }) {
   await context.routeWebSocket('**/*', socket => socket.close());
   await context.route('**/*', async route => {
     const request = route.request();
-    const url = readUrl(request.url());
+    const version = documentVersion;
+    const post = request.method() === 'POST';
+    const graphql = post ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
+      body: request.postData(),
+      headers: request.headers(), resource: request.resourceType() }) : undefined;
+    const graphRow = graphql && { url: new URL(request.url()).origin + new URL(request.url()).pathname, ...graphql, outcome: 'blocked' };
+    if (graphRow) graphqlRequests.push(graphRow);
+    const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
     const type = request.resourceType();
     const ashbyManifest = url?.hostname === 'cdn.ashbyprd.com' &&
       /^\/frontend_non_user\/[0-9a-f]{40}\/\.vite\/manifest\.json$/.test(url.pathname);
-    if (!['GET', 'HEAD'].includes(request.method()) || request.postData()) return abort(route, 'request method');
+    if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) return abort(route, 'request method');
     if (!url || !browsing) return abort(route, url ? 'page frozen' : 'protected destination');
     if (request.isNavigationRequest()) {
       if (!expected || request.url() !== expected || request.frame() !== page.mainFrame()) {
@@ -68,17 +79,22 @@ export async function navigationFence(context, page, { resolve, admit }) {
 
     if (['fetch', 'xhr'].includes(type) || ashbyManifest) {
       try { await admit?.(url.href, true); }
-      catch { return abort(route, 'resource policy'); }
+      catch {
+        if (graphRow) graphRow.reason = 'resource policy';
+        return abort(route, 'resource policy');
+      }
     }
     try {
       const pageEntry = request.isNavigationRequest() ? await resolve?.(url.href) : null;
       if (pageEntry?.html !== undefined) return await route.fulfill({ contentType: 'text/html', body: pageEntry.html });
-      if (!browsing) return await abort(route, 'page frozen');
+      if ((!browsing && !graphql?.read) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
-      const response = await route.fetch({ maxRedirects: 0, timeout: 10000 });
+      if (graphRow) graphRow.outcome = 'allowed';
+      const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData });
       try {
         if (response.status() >= 300 && response.status() < 400) {
           const location = response.headers().location;
+          if (graphRow) graphRow.reason = 'resource redirect';
           if (!request.isNavigationRequest() || !location) return await abort(route, 'resource redirect');
           redirect = new URL(location, url).href;
           return await route.fulfill({ status: 200, contentType: 'text/html', body: '' });
@@ -101,7 +117,7 @@ export async function navigationFence(context, page, { resolve, admit }) {
         for (let hop = 0; hop < 5; hop++) {
           const url = readUrl(destination);
           if (!url) throw Error('Protected navigation destination');
-          const documentUrl = url.href.split('#')[0];
+          documentUrl = url.href.split('#')[0];
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
           const admission = sameDocument ? undefined : await admit?.(documentUrl);
@@ -109,6 +125,7 @@ export async function navigationFence(context, page, { resolve, admit }) {
             visited.add(documentUrl);
             documents.push({ url: documentUrl, ...admission });
           }
+          documentVersion++;
           expected = documentUrl;
           redirect = undefined;
           browsing = true;
@@ -136,8 +153,8 @@ export async function navigationFence(context, page, { resolve, admit }) {
         .catch(() => ({}))));
       const commitClicks = frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0), 0);
       const blockedFormSubmits = frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
-      const writesReleased = [...released].reduce((sum, [method, count]) => sum + (['GET', 'HEAD'].includes(method) ? 0 : count), 0);
-      return { documents, blocked: Object.fromEntries(blocked), released: Object.fromEntries(released), writesReleased,
+      const writesReleased = (released.get('POST') ?? 0) - graphqlRequests.filter(row => row.outcome === 'allowed').length;
+      return { documents, graphqlRequests, blocked: Object.fromEntries(blocked), released: Object.fromEntries(released), writesReleased,
         commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
           (page.url() === 'about:blank' || frames.every(frame => typeof frame.commitClicks === 'number')) };
     },

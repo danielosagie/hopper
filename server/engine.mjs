@@ -153,7 +153,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       }
       return { diff: diff(before, session.controls), receipts, timing: start() };
     },
-    async fill(session, data, { mode = 'dry', onStep } = {}) {
+    async fill(session, data, { mode = 'dry', onStep, managed, previous } = {}) {
       validateData(data, mode);
       const start = clock();
       const result = { runId: session.runId, proof: [], needs: [], timings: { ...session.timings }, sections: [],
@@ -171,8 +171,9 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       const receipt = { steps: [], rounds: [], needs: [], timing: result.timings };
       const snapshot = () => jsonView(session);
       try {
-        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask, mode,
+        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask, mode, managed, previous,
           refresh: () => refresh(session),
+          onRepair: onStep && (repair => onStep({ phase: 'repair', view: snapshot(), repair, actions: [], diff: '', timing: repair.timing })),
           onBindings: onStep && (timing => onStep({ phase: 'bind', view: snapshot(), bindings: receipt.bindings,
             cache: receipt.cache, actions: [], diff: '', timing })),
           onStep: onStep && ((step, _controls, field, value) => {
@@ -187,8 +188,9 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       result.proof = receipt.fields ?? [];
       result.needs = [...receipt.needs, ...(receipt.unlabeledRequired ?? []).map(id => id ? 'Field ' + id : 'Unlabeled required field')];
       result.actions = receipt.steps;
-      result.rounds = receipt.rounds.map(({ timing, model, error, rejections, startupTiming }) => ({ timing, model, error, rejections, startupTiming }));
+      result.rounds = receipt.rounds.map(({ timing, model, error, rejections, startupTiming, section }) => ({ timing, model, error, rejections, startupTiming, section }));
       result.plan = receipt.plan;
+      result.managed = receipt.managed;
       result.cache = receipt.cache;
       result.result = receipt.result;
       result.timings.fill = start();

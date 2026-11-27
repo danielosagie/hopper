@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { chmodSync, closeSync, mkdirSync, openSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { planStore } from './plan-store.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const parse = value => JSON.parse(value);
@@ -15,7 +16,7 @@ function percentile(values, p) {
 }
 
 function health(runs) {
-  const fills = runs.filter(run => run.kind === 'fill' && run.status !== 'running');
+  const fills = runs.filter(run => run.kind === 'fill' && run.status !== 'running').slice(0, 50);
   const timed = fills.map(run => run.totalMs).filter(Number.isFinite).sort((a, b) => a - b);
   return {
     runCount: fills.length,
@@ -157,24 +158,27 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
   const summaries = (query = '', ...params) => all(
     'SELECT id, host, fingerprint, kind, status, startedAt, totalMs, metadata FROM runs ' + query, ...params).map(summary);
 
+  const plans = planStore(db, { get, all, run, atomic });
+
   function site(host, detail = false) {
     const runs = summaries('WHERE host = ? ORDER BY startedAt DESC, rowid DESC', host);
     const forms = all('SELECT fingerprint, sections FROM forms WHERE host = ? ORDER BY fingerprint', host).map(row => {
       const recent = runs.filter(run => run.fingerprint === row.fingerprint);
       const stats = { fingerprint: row.fingerprint, ...health(recent) };
       if (!detail) return stats;
-      return { ...stats, sections: parse(row.sections),
+      return { ...stats, ...plans.planHealth(host, row.fingerprint), sections: parse(row.sections),
         plans: plansFor('form_plans', 'host = ? AND fingerprint = ?', host, row.fingerprint),
         recipes: recipesFor('form_recipes', 'host = ? AND fingerprint = ?', host, row.fingerprint),
         runs: recent.slice(0, 20) };
     });
     const stats = { host, ...health(runs), forms };
     if (!detail) return stats;
-    return { ...stats, plans: plansFor('plan_sites', 'host = ?', host),
+    return { ...stats, ...plans.planHealth(host), plans: plansFor('plan_sites', 'host = ?', host),
       recipes: recipesFor('recipe_sites', 'host = ?', host), runs: runs.slice(0, 20) };
   }
 
   const store = {
+    ...plans,
     cache: {
       forms: new Map(all('SELECT hash, payload FROM plans').map(row => [row.hash, parse(row.payload)])),
       sections: new Map(all('SELECT hash, payload FROM section_bindings').map(row => [row.hash, parse(row.payload)])),

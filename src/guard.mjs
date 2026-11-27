@@ -1,27 +1,16 @@
+import { graphqlRead } from './graphql-read.mjs';
+
 const submitPaths = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
 const safeRead = /^(GET|HEAD|OPTIONS)$/;
-const ashbyReads = new Set(['ApiJobPosting', 'ApiJobPostingAppData', 'ApiJobPostingForApplicationRequest']);
-
-function optionRead(request, entry) {
-  if (request.method() !== 'GET' || request.postData() || !['fetch', 'xhr'].includes(request.resourceType())) return false;
-  const { origin, pathname, searchParams } = new URL(request.url());
-  if (entry.family === 'lever' && new Set(['https://jobs.lever.co', 'https://jobs.eu.lever.co']).has(origin)) {
+export function optionRead({ method, url, body, resource }, family) {
+  if (method !== 'GET' || body || !['fetch', 'xhr'].includes(resource.toLowerCase())) return false;
+  const { origin, pathname, searchParams } = new URL(url);
+  if (family === 'lever' && ['https://jobs.lever.co', 'https://jobs.eu.lever.co'].includes(origin)) {
     return pathname === '/searchLocations' && searchParams.size === 1 &&
       Boolean(searchParams.get('text')) && searchParams.get('text').length <= 100;
   }
-  return entry.family === 'greenhouse' &&
+  return family === 'greenhouse' &&
     origin === 'https://api-geocode-earth-proxy.greenhouse.io' && pathname === '/v1/autocomplete';
-}
-
-function ashbyBootstrap(request, entry) {
-  if (entry.family !== 'ashby' || request.method() !== 'POST') return;
-  const url = new URL(request.url());
-  const operation = url.searchParams.get('op');
-  if (url.origin !== 'https://jobs.ashbyhq.com' || url.pathname !== '/api/non-user-graphql' || !ashbyReads.has(operation)) return;
-  try {
-    const envelope = request.postDataJSON();
-    if (envelope.operationName === operation && new RegExp('^\\s*query\\s+' + operation + '\\b').test(envelope.query)) return operation;
-  } catch {}
 }
 
 const cleanUrl = url => {
@@ -40,9 +29,10 @@ export async function fence(context, entry) {
   context.on('request', request => {
     const method = request.method();
     const url = request.url();
-    const bootstrap = ashbyBootstrap(request, entry);
-    const row = { method, url: cleanUrl(url), resource: request.resourceType(), frozen, bootstrap,
-      possibleSubmit: !bootstrap && submitEndpoint(url, method), outcome: 'observed' };
+    const graphql = method === 'POST' ? graphqlRead({ url, pageUrl: entry.url, body: request.postData(),
+      headers: request.headers?.() ?? {}, resource: request.resourceType() }) : undefined;
+    const row = { method, url: cleanUrl(url), resource: request.resourceType(), frozen, graphql,
+      possibleSubmit: !graphql?.read && submitEndpoint(url, method), outcome: 'observed' };
     if (entry.family === 'ashby' && frozen && method === 'POST' && row.url === 'https://jobs.ashbyhq.com/api/non-user-graphql' &&
       new URL(url).searchParams.get('op') === 'ApiAutocompleteGeoLocation') row.optionLookup = 'ApiAutocompleteGeoLocation';
     byRequest.set(request, row);
@@ -66,11 +56,22 @@ export async function fence(context, entry) {
       if (row) row.outcome = 'fixture';
       return route.fulfill({ contentType: 'text/html', body: entry.html });
     }
-    if (!entry.html && frozen && row && !row.possibleSubmit && optionRead(request, entry)) {
-      // Inspect the response without following redirects outside the allowlist.
-      row.optionRead = true;
+    const option = frozen && optionRead({ method: request.method(), url: request.url(), body: request.postData(),
+      resource: request.resourceType() }, entry.family);
+    if (!entry.html && row && !row.possibleSubmit && (option || row.graphql?.read)) {
+      row.optionRead = option;
+      if (entry.admitRead) {
+        try { await entry.admitRead(request.url()); }
+        catch {
+          if (row.graphql) row.graphql.reason = 'resource policy';
+          row.outcome = 'blocked';
+          return route.abort('blockedbyclient');
+        }
+      }
+      // Inspect the response without following redirects outside the allowance.
       try {
-        const response = await route.fetch({ maxRedirects: 0, timeout: 1100 });
+        const response = await route.fetch({ maxRedirects: 0, timeout: row.graphql?.read ? 5500 : 1100,
+          ...(row.graphql?.postData ? { postData: row.graphql.postData } : {}) });
         row.status = response.status();
         if (row.status < 300 || row.status >= 400) {
           await route.fulfill({ response });
@@ -82,7 +83,7 @@ export async function fence(context, entry) {
       row.outcome = 'blocked';
       return route.abort('blockedbyclient').catch(() => {});
     }
-    if (entry.html || frozen || !safeRead.test(request.method()) && !row?.bootstrap || row?.possibleSubmit) {
+    if (entry.html || frozen || !safeRead.test(request.method()) || row?.possibleSubmit) {
       if (row) row.outcome = 'blocked';
       return route.abort('blockedbyclient');
     }
@@ -103,9 +104,9 @@ export async function fence(context, entry) {
       const candidates = requests.filter(row => row.possibleSubmit);
       return { requests, submitEndpointRequests: candidates.filter(row => row.outcome !== 'blocked').length,
         submitEndpointBlocked: candidates.filter(row => row.outcome === 'blocked').length,
-        writesReleased: requests.filter(row => row.outcome !== 'blocked' && !safeRead.test(row.method) && !row.bootstrap).length,
+        writesReleased: requests.filter(row => row.outcome !== 'blocked' && !safeRead.test(row.method) && !row.graphql?.read).length,
         optionReadsReleased: requests.filter(row => row.outcome === 'response' && row.optionRead).length,
-        frozenRequestsReleased: requests.filter(row => row.outcome !== 'blocked' && row.frozen && !row.optionRead).length };
+        frozenRequestsReleased: requests.filter(row => row.outcome !== 'blocked' && row.frozen && !row.optionRead && !row.graphql?.read).length };
     },
   };
 }

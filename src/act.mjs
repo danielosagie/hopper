@@ -32,6 +32,13 @@ function mutate(command, value, labels, guard, challengeSelector) {
   }
   if (command === 'validateUpload') {
     if (el.type !== 'file') throw Error('Target is not a file input');
+    const accepted = el.accept.toLowerCase().split(',').map(type => type.trim()).filter(Boolean);
+    const name = value.toLowerCase();
+    const mime = name.endsWith('.png') ? 'image/png' : name.endsWith('.pdf') ? 'application/pdf' : '';
+    if (accepted.length && !accepted.some(type => type.startsWith('.') ? name.endsWith(type) :
+      type === mime || type.endsWith('/*') && mime.startsWith(type.slice(0, -1)))) {
+      throw Error('File type is outside the input accept list');
+    }
     return;
   }
   const events = () => {
@@ -209,7 +216,7 @@ export class Actor {
     let recipe;
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
-      await call(target, 'validateUpload');
+      await call(target, 'validateUpload', value);
       const file = await selectDryFile(target, pathResolve('fixtures', value));
       return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file };
     } else if (op === 'date') {
