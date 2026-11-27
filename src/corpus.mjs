@@ -6,7 +6,9 @@ const boards = {
   lever: ['wealthfront', 'appian', 'palantir', 'shieldai', 'anduril', 'zoox', 'cmgx', 'Flex', 'catena-clearing', 'ro', 'sep', 'infinit', 'vercel', 'netflix', 'khanacademy', 'grammarly', 'fivetran', 'twitch', 'klink', 'bluesky', 'highspot'],
   ashby: ['notion', 'openai', 'anthropic', 'ramp', 'linear', 'retool', 'mercury', 'cursor', 'modal', 'deel', 'cohere', 'elevenlabs', 'perplexity', 'zapier', 'webflow', 'clickhouse', 'togetherai'],
 };
-const count = { greenhouse: 9, lever: 8, ashby: 8 };
+const f4 = process.argv.includes('--f4');
+const count = f4 ? { greenhouse: 10, lever: 10, ashby: 10 } : { greenhouse: 9, lever: 8, ashby: 8 };
+const evidenceDir = f4 ? 'evidence/f4' : 'evidence/f2';
 const previous = JSON.parse(await readFile('fixtures/corpus.json', 'utf8'));
 const f1Loads = (await readFile('evidence/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line));
 const f2Loads = await readFile('evidence/f2/load-budget.jsonl', 'utf8').then(body =>
@@ -15,7 +17,8 @@ const f2Loads = await readFile('evidence/f2/load-budget.jsonl', 'utf8').then(bod
   throw error;
 });
 const postingId = url => new URL(url).searchParams.get('token') ?? url.match(/(?:\d{5,}|[0-9a-f]{8}-[0-9a-f-]{27})(?=\/|$)/i)?.[0];
-const used = new Set([...previous, ...f1Loads, ...f2Loads].map(entry => postingId(entry.url)).filter(Boolean));
+const f2Corpus = f4 ? JSON.parse(await readFile('fixtures/corpus-f2.json', 'utf8')) : [];
+const used = new Set([...previous, ...f1Loads, ...f2Loads, ...f2Corpus].map(entry => postingId(entry.url)).filter(Boolean));
 const discoveries = [];
 const groups = [];
 
@@ -66,7 +69,7 @@ const extras = previous.filter(entry => ['custom', 'offline'].includes(entry.fam
 groups.push(extras);
 const corpus = Array.from({ length: Math.max(...groups.map(group => group.length)) },
   (_, index) => groups.map(group => group[index]).filter(Boolean)).flat();
-await mkdir('evidence/f2', { recursive: true });
-await writeFile('fixtures/corpus-f2.json', JSON.stringify(corpus, null, 2) + '\n');
-await writeFile('evidence/f2/discovery.json', JSON.stringify(discoveries, null, 2) + '\n');
+await mkdir(evidenceDir, { recursive: true });
+await writeFile(`fixtures/corpus-${f4 ? 'f4' : 'f2'}.json`, JSON.stringify(corpus, null, 2) + '\n');
+await writeFile(evidenceDir + '/discovery.json', JSON.stringify(discoveries, null, 2) + '\n');
 console.log(Object.fromEntries(groups.map(group => [group[0]?.family, group.length])));

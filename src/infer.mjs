@@ -2,7 +2,7 @@ import { clean, parents, textOf } from './observe.mjs';
 
 const interactive = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'combobox',
   'listbox', 'textbox', 'searchbox', 'spinbutton', 'option', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'tab']);
-const popupNames = /listbox|menu|popover|calendar|datepicker|dropdown[_-]?menu|select2-results|(?:^|[\s_-])(?:flyout(?:__content)?|select__menu|dropdown__content)(?:$|[\s_-])/i;
+const popupNames = /listbox|menu|popover|calendar|datepicker|dropdown[_-]?menu|select2-results|autocomplete-popup|(?:^|[\s_-])(?:flyout(?:__content)?|select__menu|dropdown__content|dropdown-results)(?:$|[\s_-])/i;
 const commitWords = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
 const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
 export const looksCommit = name => commitWords.test(clean(name));
@@ -30,13 +30,13 @@ function meaning(node, popup) {
     if (type === 'checkbox') return 'toggle';
     if (type === 'radio') return 'choice';
     if (/^(submit|reset|button|image)$/.test(type)) return 'button';
-    if (a.list || role === 'combobox') return 'dropdown';
+    if (a.list || role === 'combobox' || a.id === 'location-input' && /\blocation-input\b/.test(a.class ?? '')) return 'dropdown';
     return 'text';
   }
   if (tag === 'textarea' || 'contenteditable' in a && a.contenteditable !== 'false') return 'text';
   if (tag === 'select') return 'dropdown';
   if (tag === 'option') return;
-  if (popup && /(?:select__option|select2-results__option--selectable)(?:\s|$)/.test(a.class ?? '')) return 'option';
+  if (popup && /(?:select__option|select2-results__option--selectable|dropdown-location|autocomplete-popup-result)(?:\s|$)/.test(a.class ?? '')) return 'option';
   const listens = events.length > 0 || 'onclick' in a || 'onkeydown' in a;
   const hint = [a.class, a['data-test'], a['data-testid']].join(' ');
   if (popup && (['option', 'menuitem', 'menuitemradio', 'menuitemcheckbox'].includes(role) ||

@@ -54,7 +54,7 @@ test('resolves a cached upload and text fill after generated IDs and values chan
   const browser = await launch();
   try {
     const html = (id, value) => `<form><label for="_r_${id}">Email</label><input id="_r_${id}" type="email" value="${value}" required>
-      <label>Resume<input type="file" accept="application/pdf"></label><button>Submit</button></form>`;
+      <label>Resume<input type="file" accept="application/pdf" onchange="this.nextElementSibling.textContent=this.files[0].name"><span></span></label><button>Submit</button></form>`;
     const data = { email: 'test@example.com', resume: 'anorha-test.pdf' };
     const learned = await run(browser, { ...entry('first', html(12, '')), company: 'First' }, data, {
       mode: 'opus', tokenizer, reserveLoad: load,
@@ -167,7 +167,7 @@ test('reuses applicant bindings across companies with different screening questi
     const cache = emptyCache();
     const data = { email: 'test@example.com', resume: 'anorha-test.pdf' };
     const html = question => `<form><label>Email<input type=email required></label>
-      <label>Resume<input type=file required></label><label>${question}<input required></label></form>`;
+      <label>Resume<input type=file required onchange="this.nextElementSibling.textContent=this.files[0].name"><span></span></label><label>${question}<input required></label></form>`;
     for (const company of ['First', 'Second']) {
       const question = `Why ${company}?`;
       const receipt = await run(browser, { ...entry(company, html(question)), company }, data, {
@@ -302,8 +302,68 @@ test('opens a react-select input with a verified ArrowDown and proves the select
       mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('Country should bind by rule'),
     });
     assert.equal(result.result?.proven, 1, JSON.stringify(result.steps));
-    assert.equal(result.steps[0].recipe.family, 'react-select');
+    assert.equal(result.steps[0].recipe.family, 'Greenhouse');
     assert.equal(result.steps[0].recipe.opener, 'keyOpen');
     assert.equal(result.safety.verified, true);
+  } finally { await browser.close(); }
+});
+
+test('proves a pending file selection after replacement and rejects a different file with the same name', async () => {
+  const browser = await launch();
+  try {
+    const html = action => `<form><div class="field"><label for="resume">Resume</label>
+      <input id="resume" type="file"><span></span></div></form>
+      <script>document.querySelector('#resume').onchange = e => {
+        const input = e.target;
+        input.nextElementSibling.textContent = 'Uploading resume';
+        fetch('/upload', {method: 'PUT', body: input.files[0]}).catch(() => {
+          ${action}
+          document.querySelector('span').textContent = 'Could not upload';
+        });
+      };</script>`;
+    const contents = [
+      ["input.replaceWith(input.cloneNode()); document.querySelector('#resume').replaceWith(document.createElement('div'))", true],
+      ["const transfer = new DataTransfer(); transfer.items.add(new File(['bad'], input.files[0].name)); input.files = transfer.files", false],
+    ];
+    for (const [action, match] of contents) {
+      const receipt = await run(browser, entry('file-lifecycle', html(action)), { resume: 'anorha-test.pdf' }, {
+        mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('Resume should bind by rule'),
+      });
+      assert.equal(receipt.steps[0].file.state, 'selected-not-sent');
+      assert.equal(receipt.fields[0].state, match ? 'selected-not-sent' : 'unproven');
+      assert.equal(receipt.fields[0].match, match);
+      assert.equal(receipt.safety.writesReleased, 0);
+      assert.ok(receipt.safety.requests.some(row => row.method === 'PUT' && row.outcome === 'blocked'));
+      assert.equal(receipt.safety.verified, true);
+    }
+  } finally { await browser.close(); }
+});
+
+test('waits for results from the search prefix, ignores a same-named city elsewhere, and proves the choice', async () => {
+  const browser = await launch();
+  try {
+    const html = `<label for="city">Location (City)</label><div class="select__control">
+       <input id="city" role="combobox" class="select__input" aria-controls="options" aria-expanded="false"><span class="select__single-value"></span>
+       <div id="options" role="listbox"></div></div>
+       <script>const city = document.querySelector('#city'); const options = document.querySelector('#options');
+         city.onkeydown = () => city.setAttribute('aria-expanded', 'true');
+         city.oninput = () => setTimeout(() => {
+           if (city.value !== 'San Fran') return;
+           for (const label of ['San Francisco, Cebu, Philippines', 'San Francisco, California, United States']) {
+             const option = document.createElement('div'); option.role='option'; option.textContent=label;
+             option.onclick=()=>{document.querySelector('span').textContent=label; options.replaceChildren();};
+             options.append(option);
+           }
+         }, 70);
+       </script>`;
+    const receipt = await run(browser, entry('delayed-choice', html, 'greenhouse'),
+      { city: 'San Francisco', location: 'San Francisco, California, United States' }, {
+        mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('City should bind by rule'),
+      });
+    assert.equal(receipt.result.proven, 1);
+    assert.equal(receipt.steps[0].picker.arrival, 'after-typing-dom');
+    assert.deepEqual(receipt.steps[0].picker.searches, ['San Fran']);
+    assert.equal(receipt.fields[0].onPage, 'San Francisco, California, United States');
+    assert.equal(receipt.safety.verified, true);
   } finally { await browser.close(); }
 });

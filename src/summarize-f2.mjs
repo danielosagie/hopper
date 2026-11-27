@@ -1,7 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { matches } from './prove.mjs';
+import { cityLocation, matches } from './prove.mjs';
 
-const dir = process.env.FC_EVIDENCE ?? 'evidence/f2';
+const f4 = process.argv.includes('--f4');
+const lane = f4 ? 'f4' : 'f2';
+const dir = process.env.FC_EVIDENCE ?? 'evidence/' + lane;
 async function json(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }
@@ -10,7 +12,7 @@ async function optional(path) {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 
-const corpus = await json('fixtures/corpus-f2.json');
+const corpus = await json(`fixtures/corpus-${lane}.json`);
 const profile = await json('fixtures/profile.json');
 const items = await json('fixtures/items.json');
 const poshmark = await json('fixtures/items-f2-poshmark.json');
@@ -69,6 +71,8 @@ function audit(run) {
       { date: run.at.slice(0, 10) } : profile;
   return run.coverage.filter(field => Object.hasOwn(data, field.key)).map(field => {
     const proof = run.fields.find(row => field.ids.includes(row.id) || entry.family === 'offline' && field.key === row.key);
+    if (f4 && field.kind === 'file upload') return proof?.state === 'selected-not-sent' && field.key === proof.key;
+    if (f4 && field.key === 'city' && matches('location', cityLocation(data.city, data), proof?.onPage, entry.family)) return true;
     return matches(field.key, data[field.key], proof?.onPage, entry.family);
   });
 }
@@ -90,6 +94,7 @@ const modeStats = Object.fromEntries(modes.map(mode => {
     visits: visits.length, attempts: attempts.length, complete: full.length,
     referenceFields: { asked: audited.length, proven: audited.filter(Boolean).length },
     fields: { asked: fillable.length, proven: fillable.filter(field => field.match).length, byKind },
+    fileStates: f4 ? count(fillable.filter(field => field.kind === 'file upload'), field => field.state) : undefined,
     needs: sum(visits, run => run.needs.length),
     gates: count(visits.filter(run => run.gate), run => run.gate),
     errors: count(visits.filter(run => run.error), run => run.error),
@@ -130,6 +135,7 @@ const safety = {
   submitEndpointRequests: sum(runs, run => run.safety.submitEndpointRequests),
   writesReleased: sum(runs, run => run.safety.writesReleased),
   frozenRequestsReleased: sum(runs, run => run.safety.frozenRequestsReleased),
+  optionReadsReleased: f4 ? sum(runs, run => run.safety.optionReadsReleased) : undefined,
   blockedFormSubmits: sum(runs, run => run.safety.blockedFormSubmits),
   blockedSubmitRequests: sum(runs, run => run.safety.submitEndpointBlocked),
 };
@@ -140,7 +146,7 @@ const laterCompanies = Object.fromEntries(Object.entries(grouped(rows.filter(row
     sections: count(candidates.flatMap(row => row.runs.local?.cache?.sections.filter(hit => hit.company !== row.company) ?? []), hit => hit.name) }];
 }));
 
-const ledger = (await readFile('evidence/f2/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+const ledger = (await readFile(`evidence/${lane}/load-budget.jsonl`, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
 const perUrl = count(ledger, row => row.url);
 const failures = Object.fromEntries(modes.map(mode => [mode, runs.filter(run => run.mode === mode).flatMap(run =>
   (run.fields ?? []).filter(field => !field.match && field.asked !== undefined).map(field => ({
@@ -155,6 +161,25 @@ const summary = {
     noRole: allCoverage.filter(field => field.noRole).length, noName: allCoverage.filter(field => field.noName).length },
   tokens: tokenStats, laterCompanies, results: modeStats, failures,
 };
+if (f4) {
+  summary.pickers = Object.fromEntries(Object.entries(grouped(runs.flatMap(run => run.steps.flatMap(step =>
+    step.picker ? [{ entry: run.entry, mode: run.mode, ...step.picker, verified: step.verified }] : [])), picker => picker.family))
+    .map(([family, pickers]) => [family, { arrival: count(pickers, picker => picker.arrival ?? 'error'),
+      proven: pickers.filter(picker => picker.verified).length, byArrival: Object.fromEntries(
+        Object.entries(grouped(pickers, picker => picker.arrival ?? 'error')).map(([arrival, rows]) =>
+          [arrival, { timings: stats(rows.map(row => row.ms)), proven: rows.filter(row => row.verified).length }])) }]));
+  summary.bindingEvaluation = Object.fromEntries(await Promise.all(['qwen3', 'qwen35', 'opus'].map(async model => {
+    const receipt = await json(dir + '/binding-' + model + '.json');
+    const results = receipt.batches.flatMap(batch => batch.results);
+    const labels = label => results.filter(row => (row.expected === 'needs-answer') === (label === 'needs-answer'));
+    return [model, { model: receipt.model, score: { correct: results.filter(row => row.correct).length, total: results.length },
+      suppliedKeys: { correct: labels('key').filter(row => row.correct).length, total: labels('key').length },
+      needsAnswer: { correct: labels('needs-answer').filter(row => row.correct).length, total: labels('needs-answer').length },
+      call: stats(receipt.batches.map(batch => batch.timing.ms)),
+      modelLoadMs: receipt.load?.ms, warmupMs: receipt.warmup?.timing.ms, gpuBefore: receipt.gpuBefore, gpuLoaded: receipt.gpuLoaded,
+      gpuAfter: receipt.gpuAfter }];
+  })));
+}
 await writeFile(dir + '/summary.json', JSON.stringify(summary, null, 2) + '\n');
 
 if (!process.argv.includes('--tables')) {
@@ -171,14 +196,14 @@ if (!process.argv.includes('--tables')) {
   };
   console.log('| System | Company | Posting or fixture |\n| --- | --- | --- |');
   for (const row of rows) console.log(`| ${row.family} | ${row.company} | [${row.title.replaceAll('|', '\\|')}](${row.fixture ? 'fc/fixtures/' + row.fixture : row.url}) |`);
-  console.log('\n| Form | F1 Qwen / cache proof | F2 coverage | View / HTML / AX tokens | Qwen | Cache | Opus |\n| --- | --- | --- | --- | --- | --- | --- |');
+  console.log(`\n| Form | ${f4 ? 'F2' : 'F1'} Qwen / cache proof | ${lane.toUpperCase()} coverage | View / HTML / AX tokens | Qwen | Cache | Opus |\n| --- | --- | --- | --- | --- | --- | --- |`);
   for (const row of rows) {
     const primary = row.runs.local ?? row.runs.cache ?? row.runs.opus;
     const cover = present(primary);
     const coverage = primary?.coverage && `${cover.filter(field => field.ids.length).length}/${cover.length} · ${cover.filter(field => field.noRole).length}/${cover.filter(field => field.noName).length}`;
     const before = [];
     for (const mode of ['local', 'cache']) {
-      const original = await optional(`evidence/runs/${row.id}/${mode}.json`);
+      const original = await optional(`evidence/${f4 ? 'f2/' : ''}runs/${row.id}/${mode}.json`);
       before.push(original?.result?.asked ? `${original.result.proven}/${original.result.asked}` : '-');
     }
     const tokens = primary?.tokens;

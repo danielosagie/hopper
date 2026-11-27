@@ -5,29 +5,29 @@ const kinds = new Set(['text', 'dropdown', 'toggle', 'choice', 'file']);
 const normalized = value => clean(value).toLowerCase().replace(/[*✱∗]+\s*$/, '').trim();
 const words = value => normalized(String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' '));
 const aliases = {
-  first: /^(?:(?:legal|preferred) )?(?:first|given)(?: name)?$/,
+  first: /^(?:(?:legal|preferred) )?(?:first|given)(?: name)?$|^preferred name$/,
   last: /^(?:(?:legal|preferred) )?(?:last|family|sur)(?: name)?$/,
   full: /^(?:your |legal )?(?:full )?name$/,
   email: /^(?:your |primary )?e ?mail(?: address)?$/,
   phone: /^(?:(?:your|cell|mobile|contact) )?(?:phone|mobile)(?: number)?$/,
   location: /^(?:(?:current|your|candidate) )?location$|^where (?:are you (?:currently )?(?:located|based)|do you (?:currently )?live)\??$/,
-  city: /^(?:current )?city$|^location \(city\)$|^in what cit(?:y|ies) are you available to work/,
+  city: /^(?:current )?city$|^location \(city\)$/,
   state: /^(?:current )?state(?:\/province)?$/,
   country: /^country(?: of residence)?$|^please select the country where you currently reside\.?$|^(?:what|which) country (?:are you based in|do you (?:currently )?(?:reside|live) in)\??$/,
   postal: /^(?:zip|postal)(?: code)?$/,
-  linkedin: /^(?:your )?linked ?in(?: (?:profile|url|link|profile url))?$/,
-  github: /^git ?hub(?: (?:profile|url|link))?$/,
+  linkedin: /^(?:(?:link to )?your )?linked ?in(?: (?:profile|url|link|profile url))?$|^would you like to include your linkedin profile, personal website or blog\?$/,
+  github: /^(?:link to your )?git ?hub(?: (?:profile|url|link))?$|^if you have a portfolio, github, or other project showcases, please share a link below\.$/,
   website: /^(?:(?:your|personal|other) )?(?:website|portfolio)(?: (?:url|link))?$/,
-  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$|^who is your current or previous employer\?$/,
+  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$|^who is your current or previous employer\?$|^please provide the name of your current \(or most recent\) company$/,
   cover: /^cover letter$|^additional (?:information|comments)$/,
   authorized: /\b(?:authori[sz](?:ed|ation)|eligib\w*|right) (?:legally )?to work\b|\blegal right to work\b/,
   sponsor: /\b(?:require|need|seek)\b.*\bsponsor(?:ship)?\b/,
   relocate: /\b(?:willing|open|able) to relocate\b/,
-  source: /^(?:please (?:tell us )?)?how did you (?:first )?(?:hear (?:about|of)|find)\b|^source$/,
-  consent: /^(?:i (?:agree|consent|acknowledge|understand)|do you (?:agree|consent|acknowledge))\b.*\bprivacy\b/,
+  source: /^(?:please (?:tell us )?)?how did you (?:first )?(?:hear (?:about|of)|learn about|find)\b|^source$|^please tell us how you heard about this opportunity\.$/,
+  consent: /^(?:i (?:agree|consent|acknowledge|understand)|do you (?:agree|consent|acknowledge)|by selecting)\b.*\bcandidate privacy policy\b|^airbnb candidate privacy policy$/,
   salary: /^(?:what (?:is|are) (?:your|the) )?(?:salary expectations?|desired salary|expected (?:annual )?(?:salary|compensation))\??$/,
   availability: /^(?:when can you (?:start|begin)|notice period)\??$/,
-  years: /^years of experience\??$/,
+  years: /^(?:years of experience\??|how many years of industry experience do you have\?)$/,
   title: /^(?:listing )?title$|^what are you selling\?/,
   description: /^(?:listing )?description$|^describe it!/,
   price: /^(?:listing )?price$/,
@@ -44,7 +44,8 @@ const autoKeys = {
 };
 const accountField = /^search$|^search (?:jobs|site)|verification code|captcha|password|passcode|honeypot|\btrap\b/i;
 const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)|explain (?:in a paragraph|how)|highest education|what (?:experience do you|makes you|is your (?:current or previous|current|previous|preferred) (?:job |position )?title|university did you)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
-const personalDisclosure = /\b(?:gender|ethnicity|veteran|disability|latino|transgender|sexual orientation|race)\b/i;
+const personalDisclosure = /\b(?:gender|ethnicity|ethnicities|ethnic group|veteran|disability|latino|transgender|sexual orientation|race|pronouns?|demographic data|military status|lgbtq)\b/i;
+const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b/i;
 const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
 
 export function compatible(field, key, data) {
@@ -59,7 +60,7 @@ function rule(field, entry, data) {
   const { node, kind, question, label } = field;
   const a = node.attrs;
   let key = field.fixtureKey;
-  if (!key && kind === 'file' && !/cover|letter|autofill/i.test([question, a.name, field.group].join(' '))) {
+  if (!key && kind === 'file' && !/cover|letter|autofill/i.test([question, a.name].join(' '))) {
     if (/résumé|resume|curriculum vitae|\bcv\b/i.test(question) ||
       entry.family === 'greenhouse' && /resume/i.test(a.id ?? '')) key = 'resume';
   }
@@ -74,8 +75,8 @@ function rule(field, entry, data) {
   return key && compatible(field, key, data) ? key : undefined;
 }
 
-const questionBlock = node => [...parents(node.parent)].slice(0, 6).find(p =>
-  /(?:form-question|application-question|application-field|application-question-block|field-entry|fieldEntry|application-field|field-wrapper|^field$)/i.test(
+const questionBlock = node => [...parents(node.parent)].slice(0, 8).find(p =>
+  /(?:form-question|application-question|field-entry|fieldEntry|field-wrapper|^field$)/i.test(
     [p.attrs.class, p.attrs['data-testid']].filter(Boolean).join(' ')));
 function questionTitle(block, node) {
   const excludes = new Set(parents(node));
@@ -100,24 +101,31 @@ export function bindingFields(entry, controls, nodes, data) {
     const a = node.attrs;
     const reference = references.get(backing ?? node);
     if (fixture && !reference || inForm && !control.form && !reference) continue;
-    if (accountField.test(label) || accountField.test(a.name ?? '') || kind === 'file' && /autofill/i.test(group)) continue;
+    if (accountField.test(label) || accountField.test(a.name ?? '')) continue;
+    if (kind === 'file' && [...parents(node)].some(n => /ashby-application-form-autofill/.test(n.attrs.class ?? ''))) continue;
     if (kind !== 'file' && [...parents(node.parent)].some(parent => dropdowns.has(parent))) continue;
     if (entry.family === 'greenhouse') {
-      if (kind === 'text' && /^react-select-/.test(a.id ?? '')) continue;
+      if (kind === 'text' && (/^react-select-/.test(a.id ?? '') || /\brequiredInput\b/.test(a.class ?? ''))) continue;
       if (kind === 'toggle' && [...parents(node.parent)].some(p => /option|menu/i.test(p.attrs.role ?? '') ||
         /select[-_](?:menu|option)|flyout|checkbox-list/i.test(p.attrs.class ?? ''))) continue;
     }
     const block = questionBlock(node);
-    const title = textOf(questionTitle(block, node));
+    const titleNode = questionTitle(block, node);
+    const title = textOf(titleNode);
     const checkboxQuestion = kind === 'toggle' && /^(?:please select|select all|which .*\?|what .*\?)/i.test(group) && group !== label;
-    const radio = a.type === 'radio' || a.role === 'radio' ? a.name || reference?.group : checkboxQuestion ? group : undefined;
+    const groupedCheckbox = kind === 'toggle' && title && title !== label && (
+      entry.family === 'lever' && /application-question.*custom-question/.test(block?.attrs.class ?? '') ||
+      entry.family === 'ashby' && /checkbox-(?:group|list)/.test([...parents(node)].slice(0, 5).map(n => n.attrs.class).join(' ')));
+    const radio = a.type === 'radio' || a.role === 'radio' ? a.name || reference?.group :
+      groupedCheckbox ? block.backend : checkboxQuestion ? group : undefined;
     const radioKey = radio && node.frame + ':' + radio;
     const listQuestion = kind === 'toggle' && [...parents(node.parent)].find(p =>
       p.attrs.role === 'group' && p.attrs['aria-labelledby']);
     const listTitle = listQuestion?.attrs?.['aria-labelledby'];
     const groupLabel = listTitle && textOf(nodes.find(n => n.frame === node.frame && n.attrs.id === listTitle));
     const question = radio ? title || (checkboxQuestion ? group : reference?.label) || label :
-      label && !/^(?:type your response|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label;
+      title && ['lever', 'ashby'].includes(entry.family) ? title :
+      label && !/^(?:type your response|start typing\.{3}|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label;
     if (entry.family === 'greenhouse' && kind === 'toggle' && /^[a-z]{2,3}$/i.test(a.value ?? '') && title) continue;
     if (kind === 'toggle' && groupLabel && groupLabel !== question && !checkboxQuestion) continue;
     if (entry.family === 'greenhouse' && kind === 'text' && !['tel', 'email'].includes(a.type)) {
@@ -127,19 +135,21 @@ export function bindingFields(entry, controls, nodes, data) {
       if (duplicate || related && !a.name) continue;
     }
     const required = reference?.required || 'required' in a || a['aria-required'] === 'true' ||
-      /[*✱∗]\s*$|\(required\)\s*$/i.test(title || question);
+      /[*✱∗]\s*$|\(required\)\s*$/i.test(title || question) ||
+      /_required_/.test(titleNode?.attrs.class ?? '') ||
+      entry.family === 'lever' && [...parents(node.parent)].slice(0, 4).some(p => /\brequired-field\b/.test(p.attrs.class ?? ''));
     const prior = byRadio.get(radioKey);
     if (prior) {
       prior.choices.push(control);
       prior.required ||= Boolean(required);
       continue;
     }
-    const field = { ...control, kind: checkboxQuestion ? 'choice' : kind, question: clean(question),
+    const field = { ...control, kind: checkboxQuestion || groupedCheckbox ? 'choice' : kind, question: clean(question),
       required: Boolean(required), choices: [control],
       reference, fixtureKey: fixture ? reference?.key : undefined };
     field.rule = rule(field, entry, data);
     const hardSkip = personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
-      kind === 'file' && /cover letter|autofill/i.test(field.question + ' ' + group);
+      separateAnswer.test(field.question) || kind === 'file' && /cover letter|autofill/i.test(field.question);
     if (hardSkip) field.rule = field.required ? { 'needs-answer': field.question } : 'skip';
     if (radioKey) byRadio.set(radioKey, field);
     result.push(field);
@@ -150,7 +160,7 @@ export function bindingFields(entry, controls, nodes, data) {
 export function validateBinding(field, binding, data) {
   if (typeof binding === 'string' && binding !== 'skip' && compatible(field, binding, data)) return binding;
   if (binding === 'skip' && !field.required) return binding;
-  if (field.required && (binding === 'needs-answer: ' + field.question || binding?.['needs-answer'] === field.question)) {
+  if (field.required && (binding === 'needs-answer' || binding === 'needs-answer: ' + field.question || binding?.['needs-answer'] === field.question)) {
     return { 'needs-answer': field.question };
   }
 }

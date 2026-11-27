@@ -2,6 +2,17 @@ const submitPaths = /\/(?:submit(?:-application)?|publish|applications?(?:\/subm
 const safeRead = /^(GET|HEAD|OPTIONS)$/;
 const ashbyReads = new Set(['ApiJobPosting', 'ApiJobPostingAppData', 'ApiJobPostingForApplicationRequest']);
 
+function optionRead(request, entry) {
+  if (request.method() !== 'GET' || request.postData() || !['fetch', 'xhr'].includes(request.resourceType())) return false;
+  const { origin, pathname, searchParams } = new URL(request.url());
+  if (entry.family === 'lever' && new Set(['https://jobs.lever.co', 'https://jobs.eu.lever.co']).has(origin)) {
+    return pathname === '/searchLocations' && searchParams.size === 1 &&
+      Boolean(searchParams.get('text')) && searchParams.get('text').length <= 100;
+  }
+  return entry.family === 'greenhouse' &&
+    origin === 'https://api-geocode-earth-proxy.greenhouse.io' && pathname === '/v1/autocomplete';
+}
+
 function ashbyBootstrap(request, entry) {
   if (entry.family !== 'ashby' || request.method() !== 'POST') return;
   const url = new URL(request.url());
@@ -32,6 +43,8 @@ export async function fence(context, entry) {
     const bootstrap = ashbyBootstrap(request, entry);
     const row = { method, url: cleanUrl(url), resource: request.resourceType(), frozen, bootstrap,
       possibleSubmit: !bootstrap && submitEndpoint(url, method), outcome: 'observed' };
+    if (entry.family === 'ashby' && frozen && method === 'POST' && row.url === 'https://jobs.ashbyhq.com/api/non-user-graphql' &&
+      new URL(url).searchParams.get('op') === 'ApiAutocompleteGeoLocation') row.optionLookup = 'ApiAutocompleteGeoLocation';
     byRequest.set(request, row);
     requests.push(row);
   });
@@ -53,6 +66,22 @@ export async function fence(context, entry) {
       if (row) row.outcome = 'fixture';
       return route.fulfill({ contentType: 'text/html', body: entry.html });
     }
+    if (!entry.html && frozen && row && !row.possibleSubmit && optionRead(request, entry)) {
+      // Inspect the response without following redirects outside the allowlist.
+      row.optionRead = true;
+      try {
+        const response = await route.fetch({ maxRedirects: 0, timeout: 1100 });
+        row.status = response.status();
+        if (row.status < 300 || row.status >= 400) {
+          await route.fulfill({ response });
+          return;
+        }
+      } catch {
+        row.readFailed = true;
+      }
+      row.outcome = 'blocked';
+      return route.abort('blockedbyclient').catch(() => {});
+    }
     if (entry.html || frozen || !safeRead.test(request.method()) && !row?.bootstrap || row?.possibleSubmit) {
       if (row) row.outcome = 'blocked';
       return route.abort('blockedbyclient');
@@ -66,12 +95,17 @@ export async function fence(context, entry) {
   });
   return {
     freeze() { frozen = true; },
+    reads() {
+      return requests.filter(row => row.optionRead || row.optionLookup)
+        .map(({ method, url, status, outcome, optionLookup }) => ({ method, url, status, outcome, optionLookup }));
+    },
     result() {
       const candidates = requests.filter(row => row.possibleSubmit);
       return { requests, submitEndpointRequests: candidates.filter(row => row.outcome !== 'blocked').length,
         submitEndpointBlocked: candidates.filter(row => row.outcome === 'blocked').length,
         writesReleased: requests.filter(row => row.outcome !== 'blocked' && !safeRead.test(row.method) && !row.bootstrap).length,
-        frozenRequestsReleased: requests.filter(row => row.outcome !== 'blocked' && row.frozen).length };
+        optionReadsReleased: requests.filter(row => row.outcome === 'response' && row.optionRead).length,
+        frozenRequestsReleased: requests.filter(row => row.outcome !== 'blocked' && row.frozen && !row.optionRead).length };
     },
   };
 }

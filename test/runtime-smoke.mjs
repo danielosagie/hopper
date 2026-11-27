@@ -25,7 +25,8 @@ try {
   browser = await launch();
   const entry = { id: 'local-runtime-smoke', family: 'lever', fixture: 'inline', url: 'https://fixture.invalid/local-runtime-smoke',
     html: '<form><label>Full name <input name="name" required></label><label>Email <input name="email" type="email" required></label>' +
-      '<label>Resume <input type="file" accept="application/pdf" required></label><label>Describe your experience with widgets <textarea required></textarea></label><button>Submit</button></form>' };
+      '<label>Resume <input type="file" accept="application/pdf" required onchange="this.nextElementSibling.textContent=this.files[0].name"><span></span></label>' +
+      '<label>Describe your experience with widgets <textarea required></textarea></label><button>Submit</button></form>' };
   result = await run(browser, entry, { full: 'Anorha Test', email: 'anorha.test@example.com', resume: 'anorha-test.pdf' }, {
     mode: 'local', reserveLoad: async () => {}, tokenizer: { encode: value => value.split(/\s+/) },
     ask: (input, allowed) => local(input, runtime.url, allowed),

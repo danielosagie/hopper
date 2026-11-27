@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { Actor } from './act.mjs';
-import { observe, accessibility } from './observe.mjs';
+import { installFileProof } from './file-proof.mjs';
+import { observe, accessibility, parents, textOf } from './observe.mjs';
 import { infer } from './infer.mjs';
 import { diff, emit } from './emit.mjs';
 import { formHash, sections } from './locators.mjs';
@@ -22,6 +23,12 @@ async function loadPage(page, entry) {
     entry.id === 'custom-flatpickr' ? '.flatpickr-input' : entry.id === 'custom-select2' ? '.js-example-basic-single' :
     entry.id === 'custom-jqueryui' ? '#datepicker' : 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
   if (!entry.fixture) await page.locator(selector).first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
+  if (!entry.fixture && entry.family === 'greenhouse') {
+    await page.waitForFunction(() => {
+      const field = document.querySelector('input.select__input, input[type=email]');
+      return field && Object.keys(field).some(key => key.startsWith('__reactProps$'));
+    }, null, { timeout: 2500 }).catch(() => {});
+  }
   if (!entry.fixture) await pause(250);
   return { url: page.url(), code: response?.status() };
 }
@@ -100,6 +107,7 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
   const network = await fence(context, entry);
   await context.addInitScript(installClickFence);
+  await context.addInitScript(installFileProof);
   const page = await context.newPage();
   const sessions = new Map();
   const registry = new Map();
@@ -113,6 +121,8 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
     return controls;
   };
   const actor = new Actor(entry, recipes, refresh);
+  actor.optionReads = network.reads;
+  actor.data = data;
   const all = clock();
   let readyClock;
   try {
@@ -128,6 +138,16 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
     if (compiled.error) throw Error(compiled.error);
     receipt.capture = observed.capture;
     const initial = bindingFields(entry, controls, observed.nodes, data);
+    if (mode === 'probe') {
+      receipt.widgetDom = controls.filter(control => ['file', 'dropdown', 'choice', 'toggle'].includes(control.kind) ||
+        /location|type your response|^✱$/.test(control.label.toLowerCase())).map(({ id, label, node }) => ({
+        id, label, ancestry: [...parents(node)].slice(0, 5).map(parent => ({
+          tag: parent.tag, attrs: parent.attrs,
+          children: parent.children.filter(child => child.visible && child.type === 1).slice(0, 8)
+            .map(child => ({ tag: child.tag, class: child.attrs.class, value: textOf(child, 2).slice(0, 200) })),
+        })),
+      }));
+    }
     receipt.gate = await gate(page, boot.value, initial.fields);
     receipt.view = emit(controls);
     const diagnostic = await measured(async () => {
@@ -190,7 +210,7 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
         attempted.add(field.key);
         const action = await measured(() => actor.execute(field, key, data[key], controls));
         receipt.steps.push({ id: field.id, key, ...action.value, error: action.error, timing: action.timing,
-          diff: controls === before ? '' : diff(before, controls) });
+          picker: actor.pickers.get(field.id), diff: controls === before ? '' : diff(before, controls) });
       }
       await refresh();
       current = bindingFields(entry, controls, observed.nodes, data);
@@ -201,7 +221,8 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
       const finalIds = new Set(inventory.map(field => field.id));
       const missing = proofInventory(initial.fields, initial.expected, bindings, data)
         .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
-      return prove(entry, [...inventory, ...missing], data);
+      const files = new Map(receipt.steps.filter(step => step.file).map(step => [step.id, step.file]));
+      return prove(entry, [...inventory, ...missing].map(field => ({ ...field, file: files.get(field.id) })), data);
     });
     if (proof.error) throw Error(proof.error);
     const fields = receipt.fields = proof.value;

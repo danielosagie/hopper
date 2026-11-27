@@ -1,17 +1,20 @@
 import { appendFile, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { getEncoding } from 'js-tiktoken';
 import { emptyCache, launch, remember, run } from './browser.mjs';
-import { local, opus, opusProbe, startLocal } from './model.mjs';
+import { local, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
 import { measured, pause, swapReady } from './timing.mjs';
 
 const args = process.argv.slice(2);
 const modes = (args.find(arg => arg.startsWith('--mode='))?.split('=')[1] ?? 'local,cache,opus').split(',');
-if (modes.some(mode => !['local', 'opus', 'cache'].includes(mode))) throw Error('Use local, opus or cache');
+if (modes.some(mode => !['local', 'opus', 'cache', 'probe'].includes(mode))) throw Error('Use local, opus, cache or probe');
 const selection = args.find(arg => arg.startsWith('--only='))?.split('=')[1]?.split(',');
-const evidenceDir = process.env.FC_EVIDENCE ?? 'evidence/f2';
-const ledgerFile = 'evidence/f2/load-budget.jsonl';
+const f4 = args.includes('--f4');
+const laneDir = f4 ? 'evidence/f4' : 'evidence/f2';
+const evidenceDir = process.env.FC_EVIDENCE ?? laneDir;
+const ledgerFile = laneDir + '/load-budget.jsonl';
+const localModel = process.env.FC_LOCAL_MODEL === 'qwen35' ? qwen35 : qwen3;
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
-const corpus = (await json(process.env.FC_CORPUS ?? 'fixtures/corpus-f2.json')).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
+const corpus = (await json(process.env.FC_CORPUS ?? `fixtures/corpus-${f4 ? 'f4' : 'f2'}.json`)).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
 const profile = await json('fixtures/profile.json');
 const items = await json('fixtures/items.json');
 const poshmark = await json('fixtures/items-f2-poshmark.json');
@@ -22,7 +25,7 @@ const readLedger = () => readFile(ledgerFile, 'utf8').then(body => body.trim().s
 const parseDate = date => new Date(date).toISOString().slice(0, 10);
 const today = parseDate(Date.now());
 const state = getEncoding('o200k_base');
-const caches = { local: emptyCache(), opus: emptyCache() };
+const caches = { local: emptyCache(), opus: emptyCache(), probe: emptyCache() };
 const recipes = new Map();
 
 async function save(path, value) {
@@ -36,24 +39,30 @@ const readReceipt = (entry, mode) => json(receiptFile(entry, mode)).catch(err =>
   throw err;
 });
 await mkdir(evidenceDir + '/runs', { recursive: true });
-await mkdir('evidence/f2', { recursive: true });
+await mkdir(laneDir, { recursive: true });
 const restore = async mode => {
   // Rebuild in run order. Reference bindings and recipes stay independent of Qwen.
   const receipts = (await Promise.all(corpus.map(entry => readReceipt(entry, mode))))
     .filter(Boolean).sort((a, b) => a.at.localeCompare(b.at));
   for (const receipt of receipts) {
     if (mode !== 'cache') remember(caches[mode], receipt.plan);
-    for (const { recipe } of receipt.steps) {
-      if (!recipe || recipes.has(recipe.family)) continue;
+    for (const step of receipt.steps) {
+      const recipe = step.recipe ?? step.picker?.recipe;
+      if (!recipe) continue;
       const { reused, ...description } = recipe;
-      recipes.set(recipe.family, description);
+      const prior = recipes.get(recipe.family);
+      if (!prior) recipes.set(recipe.family, description);
+      else if (![prior, ...prior.alternates ?? []].some(row => ['opener', 'options', 'search', 'arrival'].every(key => row[key] === recipe[key]))) {
+        recipes.set(recipe.family, { ...prior, alternates: [...prior.alternates ?? [], description] });
+      }
     }
   }
 };
 
 const prior = await readFile('evidence/load-budget.jsonl', 'utf8').then(body =>
   body.trim().split('\n').map(line => JSON.parse(line)));
-const f1Urls = new Set(prior.filter(row => !/^(offline|custom)-/.test(row.entry)).map(row => row.url));
+if (f4) prior.push(...(await readFile('evidence/f2/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line)));
+const priorUrls = new Set(prior.filter(row => !/^(offline|custom)-/.test(row.entry)).map(row => row.url));
 await swapReady();
 const browser = await launch();
 let runtime;
@@ -65,7 +74,7 @@ try {
     recipes.clear();
     if (mode === 'cache') {
       await restore('local');
-      const pilot = await json('evidence/f2/pilot/runs/custom-select2/local.json').catch(error => {
+      const pilot = !f4 && await json('evidence/f2/pilot/runs/custom-select2/local.json').catch(error => {
         if (error.code !== 'ENOENT') throw error;
         return null;
       });
@@ -73,12 +82,12 @@ try {
     }
     await restore(mode);
     if (mode === 'local') {
-      runtime = await startLocal({ logPath: evidenceDir + '/runtime.log' });
+      runtime = await startLocal({ model: localModel, logPath: evidenceDir + '/runtime.log' });
       await save(evidenceDir + '/local-load.json', runtime.timing);
       if (runtime.timing.error) throw Error(runtime.timing.error);
       const warm = await measured(() => local('Reply with {"ready":"skip"}.', runtime.url, {
         type: 'object', properties: { ready: { const: 'skip' } }, required: ['ready'], additionalProperties: false,
-      }));
+      }, localModel));
       await save(evidenceDir + '/local-warmup.json', warm);
       if (warm.error) throw Error(warm.error);
     } else if (mode === 'opus') {
@@ -86,7 +95,7 @@ try {
       await save(evidenceDir + '/opus-preflight.json', preflight);
       if (preflight.error) throw Error(preflight.error);
     }
-    const cache = caches[mode === 'opus' ? 'opus' : 'local'];
+    const cache = caches[mode === 'cache' ? 'local' : mode];
     for (const entry of corpus) {
       if (stopRequested) break;
       const priorLoads = (await readLedger()).filter(row => row.url === entry.url).length;
@@ -110,7 +119,7 @@ try {
         try {
           const ledger = await readLedger();
           const related = ledger.filter(row => row.url === entry.url);
-          if (f1Urls.has(entry.url)) throw Error('Entry appeared in F1');
+          if (priorUrls.has(entry.url)) throw Error('Entry appeared in an earlier lane');
           if (related.length >= 3) throw Error('Three-load budget exhausted');
           if (related.some(row => row.mode === mode)) throw Error('This pass already reserved a load');
           const row = { entry: entry.id, url: entry.url, mode, number: related.length + 1, at: new Date().toISOString() };
@@ -121,8 +130,12 @@ try {
           await unlink(lockPath);
         }
       };
-      const receipt = await run(browser, entry, data, { mode, tokenizer: state, reserveLoad, cache, recipes,
-        ask: mode === 'local' ? (input, schema) => local(input, runtime.url, schema) : opus });
+      const abstain = (_, { properties }) => ({
+        bindings: Object.fromEntries(Object.entries(properties).map(([id, { enum: [value] }]) => [id, value])),
+      });
+      const ask = mode === 'local' ? (input, schema) => local(input, runtime.url, schema, localModel) :
+        mode === 'probe' ? abstain : opus;
+      const receipt = await run(browser, entry, data, { mode, tokenizer: state, reserveLoad, cache, recipes, ask });
       await mkdir(`${evidenceDir}/runs/${entry.id}`, { recursive: true });
       await save(receiptFile(entry, mode), receipt);
       if (!receipt.safety.verified && (receipt.steps.length || receipt.safety.writesReleased ||

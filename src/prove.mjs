@@ -1,11 +1,10 @@
 import { clean, parents } from './observe.mjs';
 
 const formats = {
-  location: ['San Francisco, CA', 'San Francisco', 'San Francisco, California'],
-  state: ['CA'], country: ['US', 'USA', 'United States of America'],
-  source: ['Company careers page', 'Careers website', 'Company Website / Careers Page'],
-  authorized: ['I am authorized', 'Yes, I am authorized to work'],
-  sponsor: ['No sponsorship required', 'I do not require sponsorship'],
+  location: { 'San Francisco, California, United States': ['San Francisco, CA', 'San Francisco', 'San Francisco, California', 'San Francisco, CA, United States'] },
+  state: { California: ['CA'] },
+  country: { 'United States': ['US', 'USA', 'United States of America'] },
+  source: { 'Company website': ['Company careers page', 'Careers website', 'Company Website / Careers Page', 'Career Site', 'Company Careers Site'] },
 };
 const normalized = value => clean(value).toLowerCase().replace(/[’]/g, "'").replace(/\s*\*\s*$/, '');
 
@@ -14,7 +13,9 @@ export function variants(key, value) {
     const [y, m, d] = value.split('-');
     return [value, `${m}/${d}/${y}`, `${+m}/${+d}/${y}`];
   }
-  return [value, ...(formats[key] ?? [])];
+  return [value, ...(Object.hasOwn(formats[key] ?? {}, value) ? formats[key][value] : []),
+    ...(key === 'consent' && typeof value === 'boolean' ? value ? ['Yes', 'I agree', 'I acknowledge', 'I consent', 'I understand'] :
+      ['No', 'I do not agree', 'I do not consent'] : [])];
 }
 
 export function matches(key, asked, actual, family) {
@@ -33,11 +34,22 @@ export function matches(key, asked, actual, family) {
   }
   if (typeof actual === 'boolean' && /^(?:yes|no)$/i.test(asked)) return actual === /^yes$/i.test(asked);
   if (['authorized', 'sponsor', 'relocate'].includes(key) && /^(?:yes|no)$/i.test(asked)) {
-    return normalized(actual) === normalized(asked) || normalized(actual).startsWith(normalized(asked) + ',');
+    const text = normalized(actual);
+    return text === normalized(asked) || text.startsWith(normalized(asked) + ',') ||
+      key === 'authorized' && /^i am (?:legally )?authorized(?: to work)?$/.test(text) && /^yes$/i.test(asked) ||
+      key === 'sponsor' && /^(?:no sponsorship required|i do not require sponsorship)$/.test(text) && /^no$/i.test(asked);
   }
   if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;
-  if (typeof asked === 'boolean') return actual === asked;
+  if (key === 'source' && normalized(asked) === 'company website' &&
+    /^company website \([^()]+ careers\)$/i.test(normalized(actual))) return true;
+  if (key === 'consent' && asked === true &&
+    /^(?:i (?:agree|understand|acknowledge|consent)|yes,? i (?:agree|understand|acknowledge|consent))\b.*\b(?:will be processed|processing)\b.*\b(?:candidate |applicant )?privacy policy\b/i.test(normalized(actual))) return true;
+  if (typeof asked === 'boolean' && typeof actual === 'boolean') return actual === asked;
   return variants(key, asked).some(value => normalized(value) === normalized(actual));
+}
+
+export function cityLocation(city, data) {
+  return clean(data?.location).toLowerCase().startsWith(clean(city).toLowerCase() + ',') ? data.location : undefined;
 }
 
 export async function onNode(node, fn, args = []) {
@@ -194,12 +206,28 @@ export function coverage(fields, controls, ax) {
 export async function prove(entry, expected, data) {
   return Promise.all(expected.map(async field => {
     const asked = field.key ? data[field.key] : undefined;
+    if (field.kind === 'file upload' && asked !== undefined) {
+      const live = await Promise.all(field.nodes.map(node => onNode(node, function () {
+        return this.isConnected ? [...this.files].map(({ name, size }) => ({ name, size })) : [];
+      }).catch(() => null)));
+      const file = field.file;
+      const onPageFiles = live.flatMap(files => files ?? []);
+      const changed = onPageFiles.length > 0 && (onPageFiles.length !== 1 ||
+        onPageFiles[0].name !== asked || onPageFiles[0].size !== file?.expected.size);
+      const match = file?.state === 'selected-not-sent' && file.expected.name === asked && !changed;
+      const { id, key, label, required, kind } = field;
+      return { id, key, label, required, kind, asked, onPage: (changed ? onPageFiles : file?.files ?? onPageFiles).map(item => item.name),
+        match, state: match ? 'selected-not-sent' : 'unproven', file,
+        reason: match ? undefined : changed ? 'file differs' : !file?.files.length ? 'file selection missing' :
+          !file.ui ? 'site selection UI missing' : 'file differs' };
+    }
     const values = await Promise.all(field.nodes.map(node => onNode(node, readControl)
       .then(value => ({ value })).catch(error => ({ error: String(error) }))));
     const onPage = field.group ? values.map((item, i) => typeof item.value === 'boolean'
       ? item.value ? field.choiceLabels?.[i] : null : item.value).find(value => value != null) :
       values.length <= 1 ? values[0]?.value : values.map(item => item.value);
-    const match = matches(field.key, asked, onPage, entry.family);
+    const match = matches(field.key, asked, onPage, entry.family) ||
+      field.key === 'city' && matches('location', cityLocation(asked, data), onPage, entry.family);
     const reason = match ? undefined : asked === undefined ? 'no supplied answer' : !field.nodes.length ? 'control missing' :
       values.some(item => item.error) ? 'read failed' : Array.isArray(onPage) && field.kind !== 'file upload' ? 'ambiguous field' : 'value differs';
     const { id, key, label, required, kind } = field;
