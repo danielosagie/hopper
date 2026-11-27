@@ -1,0 +1,1731 @@
+{
+  "adapter": "extension",
+  "mode": "headless full Chromium, persistent test profile",
+  "startedAt": "2026-11-27T16:56:38.684Z",
+  "runs": [
+    {
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4739727005",
+      "attempts": 1,
+      "http": {
+        "ms": 6512.5,
+        "start": {
+          "loadavg": "12.59 8.43 7.24 3/972 404160",
+          "ioAvg10": {
+            "some": 62.21,
+            "full": 55.45
+          }
+        },
+        "end": {
+          "loadavg": "11.63 8.36 7.23 2/982 404230",
+          "ioAvg10": {
+            "some": 46.74,
+            "full": 42.07
+          }
+        }
+      },
+      "id": "fe52c693-fb9d-4549-82d2-c5869d99b629",
+      "status": "partial",
+      "proof": [
+        {
+          "id": 7,
+          "key": "first",
+          "label": "First Name *",
+          "required": true,
+          "kind": "text",
+          "asked": "Anorha",
+          "onPage": "Anorha",
+          "match": true
+        },
+        {
+          "id": 8,
+          "key": "last",
+          "label": "Last Name *",
+          "required": true,
+          "kind": "text",
+          "asked": "Test",
+          "onPage": "Test",
+          "match": true
+        },
+        {
+          "id": 9,
+          "key": "first",
+          "label": "Preferred First Name",
+          "required": false,
+          "kind": "text",
+          "asked": "Anorha",
+          "onPage": "Anorha",
+          "match": true
+        },
+        {
+          "id": 10,
+          "key": "email",
+          "label": "Email *",
+          "required": true,
+          "kind": "text",
+          "asked": "anorha.test@example.com",
+          "onPage": "anorha.test@example.com",
+          "match": true
+        },
+        {
+          "id": 11,
+          "key": "country",
+          "label": "Country *",
+          "required": true,
+          "kind": "custom dropdown",
+          "asked": "United States",
+          "onPage": "+1",
+          "match": true
+        },
+        {
+          "id": 15,
+          "key": "phone",
+          "label": "Phone *",
+          "required": true,
+          "kind": "text",
+          "asked": "4155550143",
+          "onPage": "(415) 555-0143",
+          "match": true
+        },
+        {
+          "id": 29,
+          "key": "linkedin",
+          "label": "LinkedIn Profile",
+          "required": false,
+          "kind": "text",
+          "asked": "https://www.linkedin.com/in/anorha-test-example",
+          "onPage": "https://www.linkedin.com/in/anorha-test-example",
+          "match": true
+        },
+        {
+          "id": 30,
+          "key": "website",
+          "label": "Website",
+          "required": false,
+          "kind": "text",
+          "asked": "https://example.com",
+          "onPage": "https://example.com",
+          "match": true
+        },
+        {
+          "id": 31,
+          "label": "Are you open to working in person in our San Francisco or New York office 3 times a week? *",
+          "required": true,
+          "kind": "custom dropdown",
+          "onPage": "",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 34,
+          "label": "Are you currently bound by any agreements with a current or former employer that may restrict your ability to work for Scale AI or perform the duties of the position for which you are applying? This includes, but is not limited to, non-compete agreements, non-solicitation agreements, confidentiality or non-disclosure agreements, or any other contractual obligations that could limit your employment activities. *",
+          "required": true,
+          "kind": "custom dropdown",
+          "onPage": "",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 36,
+          "label": "",
+          "required": true,
+          "kind": "text",
+          "onPage": "",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 38,
+          "key": "authorized",
+          "label": "Are you legally authorized to work in the country where the job is located? *",
+          "required": true,
+          "kind": "custom dropdown",
+          "asked": "Yes",
+          "onPage": "Yes",
+          "match": true
+        },
+        {
+          "id": 41,
+          "key": "sponsor",
+          "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+          "required": true,
+          "kind": "custom dropdown",
+          "asked": "No",
+          "onPage": "No",
+          "match": true
+        },
+        {
+          "id": 44,
+          "label": "Who is your current or most recent employer? *",
+          "required": true,
+          "kind": "text",
+          "onPage": "",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 45,
+          "label": "What is your current or most recent job title? *",
+          "required": true,
+          "kind": "text",
+          "onPage": "",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 16,
+          "key": "city",
+          "label": "Location (City) *",
+          "required": true,
+          "kind": "custom dropdown",
+          "asked": "San Francisco",
+          "onPage": null,
+          "match": false,
+          "reason": "control missing"
+        },
+        {
+          "id": 20,
+          "key": "resume",
+          "label": "Attach",
+          "required": false,
+          "kind": "file upload",
+          "asked": "anorha-test.pdf",
+          "onPage": null,
+          "match": false,
+          "reason": "control missing"
+        },
+        {
+          "id": 43,
+          "label": "",
+          "required": true,
+          "kind": "text",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        }
+      ],
+      "needs": [
+        "Are you open to working in person in our San Francisco or New York office 3 times a week? *",
+        "Are you currently bound by any agreements with a current or former employer that may restrict your ability to work for Scale AI or perform the duties of the position for which you are applying? This includes, but is not limited to, non-compete agreements, non-solicitation agreements, confidentiality or non-disclosure agreements, or any other contractual obligations that could limit your employment activities. *",
+        "Who is your current or most recent employer? *",
+        "What is your current or most recent job title? *",
+        "Field 36",
+        "Field 43"
+      ],
+      "gate": null,
+      "failure": {
+        "runId": "fe52c693-fb9d-4549-82d2-c5869d99b629",
+        "reason": "control missing",
+        "kind": "custom dropdown",
+        "field": "Location (City) *"
+      },
+      "navigation": {
+        "url": "https://job-boards.greenhouse.io/scaleai/jobs/4739727005",
+        "status": 200
+      },
+      "safety": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://job-boards.greenhouse.io/scaleai/jobs/4739727005",
+            "resource": "Document",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+            "resource": "Stylesheet",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+            "resource": "Stylesheet",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/_url_token_.jobs_._job_post_id-DKR4Ckk8.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-RegularItalic.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-RegularItalic.woff",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.greenhouse.io/favicon.ico",
+            "resource": "Other",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://www.dropbox.com/static/api/2/dropins.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://my.greenhouse.io/users/self",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "OPTIONS",
+            "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://apis.google.com/js/api.js",
+            "resource": "Script",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://accounts.google.com/gsi/client",
+            "resource": "Script",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+            "resource": "Script",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "POST",
+            "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://my.greenhouse.io/users/self",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+            "resource": "Image",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+            "resource": "Image",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "OPTIONS",
+            "url": "https://grnhse-prod-jben-us-east-1.s3.amazonaws.com/",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://job-boards.cdn.greenhouse.io/assets/flags-a2kmUSbF.webp",
+            "resource": "Image",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "frames": [
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          }
+        ],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0
+      },
+      "fingerprint": "e82c75de4b69e0c05802f63a",
+      "timings": {
+        "pageLoad": {
+          "ms": 1965.58,
+          "start": {
+            "loadavg": "12.59 8.43 7.24 6/981 404169",
+            "ioAvg10": {
+              "some": 62.21,
+              "full": 55.45
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 4/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          }
+        },
+        "observeInfer": {
+          "ms": 268.33,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 4/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 2/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          }
+        },
+        "proof": {
+          "ms": 10.1,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        },
+        "actionAndProof": {
+          "ms": 4029.44,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 2/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        },
+        "pageToProven": {
+          "ms": 4299.35,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 4/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        },
+        "modelMs": 0,
+        "fill": {
+          "ms": 4127.94,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 2/989 404202",
+            "ioAvg10": {
+              "some": 58.19,
+              "full": 52.1
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        },
+        "audit": {
+          "ms": 1.2,
+          "start": {
+            "loadavg": "12.38 8.45 7.26 4/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        },
+        "total": {
+          "ms": 6382.87,
+          "start": {
+            "loadavg": "12.59 8.43 7.24 2/972 404160",
+            "ioAvg10": {
+              "some": 62.21,
+              "full": 55.45
+            }
+          },
+          "end": {
+            "loadavg": "12.38 8.45 7.26 3/982 404230",
+            "ioAvg10": {
+              "some": 46.74,
+              "full": 42.07
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd/apply",
+      "attempts": 1,
+      "http": {
+        "ms": 5739.5,
+        "start": {
+          "loadavg": "11.63 8.36 7.23 3/957 404231",
+          "ioAvg10": {
+            "some": 39.72,
+            "full": 35.72
+          }
+        },
+        "end": {
+          "loadavg": "10.86 8.26 7.20 4/1000 404333",
+          "ioAvg10": {
+            "some": 23.86,
+            "full": 21.66
+          }
+        }
+      },
+      "id": "11fa5d77-e032-474a-a66b-195a331885a0",
+      "status": "partial",
+      "proof": [
+        {
+          "id": 3,
+          "key": "resume",
+          "label": "Resume/CV \u2731 ANORHA-TEST.PDF Couldn't auto-read resume.",
+          "required": false,
+          "kind": "file upload",
+          "asked": "anorha-test.pdf",
+          "onPage": [
+            "anorha-test.pdf"
+          ],
+          "match": true
+        },
+        {
+          "id": 4,
+          "key": "full",
+          "label": "Full name \u2731",
+          "required": true,
+          "kind": "text",
+          "asked": "Anorha Test",
+          "onPage": "Anorha Test",
+          "match": true
+        },
+        {
+          "id": 5,
+          "key": "email",
+          "label": "Email \u2731",
+          "required": true,
+          "kind": "text",
+          "asked": "anorha.test@example.com",
+          "onPage": "anorha.test@example.com",
+          "match": true
+        },
+        {
+          "id": 6,
+          "key": "phone",
+          "label": "Phone",
+          "required": false,
+          "kind": "text",
+          "asked": "4155550143",
+          "onPage": "4155550143",
+          "match": true
+        },
+        {
+          "id": 7,
+          "key": "location",
+          "label": "Current location \u2731",
+          "required": true,
+          "kind": "text",
+          "asked": "San Francisco, California, United States",
+          "onPage": "",
+          "match": false,
+          "reason": "value differs"
+        },
+        {
+          "id": 8,
+          "key": "company",
+          "label": "Current company",
+          "required": false,
+          "kind": "text",
+          "asked": "Example Test Company",
+          "onPage": "Example Test Company",
+          "match": true
+        },
+        {
+          "id": 9,
+          "key": "linkedin",
+          "label": "LinkedIn URL",
+          "required": false,
+          "kind": "text",
+          "asked": "https://www.linkedin.com/in/anorha-test-example",
+          "onPage": "https://www.linkedin.com/in/anorha-test-example",
+          "match": true
+        },
+        {
+          "id": 10,
+          "key": "github",
+          "label": "GitHub URL",
+          "required": false,
+          "kind": "text",
+          "asked": "https://github.com/anorha-test-example",
+          "onPage": "https://github.com/anorha-test-example",
+          "match": true
+        },
+        {
+          "id": 11,
+          "key": "website",
+          "label": "Portfolio URL",
+          "required": false,
+          "kind": "text",
+          "asked": "https://example.com",
+          "onPage": "https://example.com",
+          "match": true
+        },
+        {
+          "id": 12,
+          "label": "English (ENG)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 13,
+          "label": "Spanish (SPA)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 14,
+          "label": "French (FRA)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 15,
+          "label": "German (DEU)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 16,
+          "label": "Japanese (JPN)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 17,
+          "label": "Cantonese (CANT)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 18,
+          "label": "Mandarin (MAN)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 19,
+          "label": "Dutch (NLD)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 20,
+          "label": "Hindi (HIN)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 21,
+          "label": "Arabic (ARA)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 22,
+          "label": "Danish (DAN)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 23,
+          "label": "Turkish (TUR)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 24,
+          "label": "Portuguese (POR)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 25,
+          "label": "Hebrew (HEB)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 26,
+          "label": "Swedish (SWE)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 27,
+          "label": "Norwegian (NOR)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 28,
+          "label": "Italian (ITA)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 29,
+          "label": "Vietnamese (VIE)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 30,
+          "label": "Tagalog (TGL)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 31,
+          "label": "Khmer (KHM)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 32,
+          "label": "Hmong (HMN)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 33,
+          "label": "Telugu (TEL)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 34,
+          "label": "Bengali (BNE)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 35,
+          "label": "Marathi (MAR)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 36,
+          "label": "Urdu (URD)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 37,
+          "label": "Gujarati (GUJ)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 38,
+          "label": "Lithuanian (LIT)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 39,
+          "label": "Korean (KOR)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 40,
+          "label": "American Sign Language (ASL)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 41,
+          "label": "British Sign Language (BSL)",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 42,
+          "label": "Choose not to disclose",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 43,
+          "label": "Polish",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 44,
+          "label": "Other",
+          "required": true,
+          "kind": "toggle",
+          "onPage": false,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 47,
+          "label": "Yes",
+          "required": true,
+          "kind": "radio group",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 49,
+          "label": "Yes",
+          "required": true,
+          "kind": "radio group",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 51,
+          "label": "\u2731",
+          "required": true,
+          "kind": "native dropdown",
+          "onPage": "Click Here (If you encounter an issue, make sure your browser is updated and try clearing cache & cookies)",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 52,
+          "label": "Please tell us how you heard about this opportunity.",
+          "required": true,
+          "kind": "native dropdown",
+          "onPage": "Select...",
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 55,
+          "label": "Yes, I consent",
+          "required": true,
+          "kind": "radio group",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 57,
+          "label": "Yes",
+          "required": true,
+          "kind": "radio group",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 59,
+          "label": "Yes",
+          "required": true,
+          "kind": "radio group",
+          "onPage": null,
+          "match": false,
+          "reason": "no supplied answer"
+        },
+        {
+          "id": 61,
+          "key": "cover",
+          "label": "ADDITIONAL INFORMATION",
+          "required": false,
+          "kind": "text",
+          "asked": "This is synthetic application data for a form compiler test.",
+          "onPage": "This is synthetic application data for a form compiler test.",
+          "match": true
+        }
+      ],
+      "needs": [
+        "English (ENG)",
+        "Spanish (SPA)",
+        "French (FRA)",
+        "German (DEU)",
+        "Japanese (JPN)",
+        "Cantonese (CANT)",
+        "Mandarin (MAN)",
+        "Dutch (NLD)",
+        "Hindi (HIN)",
+        "Arabic (ARA)",
+        "Danish (DAN)",
+        "Turkish (TUR)",
+        "Portuguese (POR)",
+        "Hebrew (HEB)",
+        "Swedish (SWE)",
+        "Norwegian (NOR)",
+        "Italian (ITA)",
+        "Vietnamese (VIE)",
+        "Tagalog (TGL)",
+        "Khmer (KHM)",
+        "Hmong (HMN)",
+        "Telugu (TEL)",
+        "Bengali (BNE)",
+        "Marathi (MAR)",
+        "Urdu (URD)",
+        "Gujarati (GUJ)",
+        "Lithuanian (LIT)",
+        "Korean (KOR)",
+        "American Sign Language (ASL)",
+        "British Sign Language (BSL)",
+        "Choose not to disclose",
+        "Polish",
+        "Other",
+        "Yes",
+        "Yes",
+        "Please tell us how you heard about this opportunity.",
+        "Yes, I consent",
+        "Yes",
+        "Yes",
+        "Field 51"
+      ],
+      "gate": null,
+      "failure": {
+        "runId": "11fa5d77-e032-474a-a66b-195a331885a0",
+        "reason": "value differs",
+        "kind": "text",
+        "field": "Current location \u2731"
+      },
+      "navigation": {
+        "url": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd/apply",
+        "status": 200
+      },
+      "safety": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd/apply",
+            "resource": "Document",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://js.hcaptcha.com/1/secure-api.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/b8300af6-ed1c-4d0b-8956-cee7839555b9-1599675095718.png",
+            "resource": "Image",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+            "resource": "Font",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+            "resource": "Image",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/bug-snag.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://www.googletagmanager.com/gtag/js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/cookieconsent.min.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/parseResume.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/application.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/debounce.min.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/js/retrieveLocations.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://www.google-analytics.com/analytics.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+            "resource": "Document",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://js.hcaptcha.com/1/api.js",
+            "resource": "Script",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "GET",
+            "url": "https://8ab608ff7125.w.hcaptcha.com/logo.png",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/",
+            "resource": "XHR",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+            "resource": "Document",
+            "frozen": false,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          },
+          {
+            "method": "POST",
+            "url": "https://www.google-analytics.com/j/collect",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+            "resource": "Document",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+            "resource": "Document",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://js.hcaptcha.com/1/api.js",
+            "resource": "Script",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Meta/metanormal-webfont-2017.woff",
+            "resource": "Font",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Meta/MetaScWeb-Normal.woff",
+            "resource": "Font",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://cdn.lever.co/fonts/Meta/metaboldlf-webfont-2017.woff",
+            "resource": "Font",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "GET",
+            "url": "https://jobs.lever.co/favicon.ico",
+            "resource": "Other",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          },
+          {
+            "method": "POST",
+            "url": "https://jobs.lever.co/parseResume",
+            "resource": "XHR",
+            "frozen": true,
+            "bootstrap": false,
+            "possibleSubmit": false,
+            "outcome": "blocked"
+          }
+        ],
+        "frames": [
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          },
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          },
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          },
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          },
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          },
+          {
+            "blockedClicks": 0,
+            "commitClicks": 0,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          }
+        ],
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0
+      },
+      "fingerprint": "b87e8e17bc5c1e43a9e18229",
+      "timings": {
+        "pageLoad": {
+          "ms": 2037.05,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 6/964 404238",
+            "ioAvg10": {
+              "some": 39.72,
+              "full": 35.72
+            }
+          },
+          "end": {
+            "loadavg": "11.63 8.36 7.23 7/987 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          }
+        },
+        "observeInfer": {
+          "ms": 383.58,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 5/987 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          },
+          "end": {
+            "loadavg": "11.63 8.36 7.23 3/985 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          }
+        },
+        "proof": {
+          "ms": 28.83,
+          "start": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        },
+        "actionAndProof": {
+          "ms": 3108.61,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 5/985 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        },
+        "pageToProven": {
+          "ms": 3492.64,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 5/987 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        },
+        "modelMs": 0,
+        "fill": {
+          "ms": 3112.71,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 3/985 404300",
+            "ioAvg10": {
+              "some": 34.7,
+              "full": 31.42
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        },
+        "audit": {
+          "ms": 1.4,
+          "start": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        },
+        "total": {
+          "ms": 5552.5,
+          "start": {
+            "loadavg": "11.63 8.36 7.23 3/957 404231",
+            "ioAvg10": {
+              "some": 39.72,
+              "full": 35.72
+            }
+          },
+          "end": {
+            "loadavg": "10.86 8.26 7.20 2/1007 404328",
+            "ioAvg10": {
+              "some": 23.86,
+              "full": 21.66
+            }
+          }
+        }
+      }
+    }
+  ],
+  "browser": "148.0.7778.96"
+}
