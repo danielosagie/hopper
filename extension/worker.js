@@ -34,9 +34,11 @@ async function closeTab(tab = working) {
   if (!tab) return;
   await (tab.removing ??= remove(tab.id));
   if (working === tab) working = undefined;
-  await chrome.storage.local.remove(ownershipKey);
-  await chrome.storage.session.remove('workingTab');
-  await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds });
+  await Promise.all([
+    chrome.storage.local.remove(ownershipKey),
+    chrome.storage.session.remove('workingTab'),
+    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds }),
+  ]);
 }
 
 const restored = (async () => {
@@ -88,16 +90,22 @@ async function openTab() {
       chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, marker } }),
       chrome.storage.session.set({ workingTab: tab.id }),
     ]);
-    const groupId = await chrome.tabs.group({ tabIds: [tab.id] });
-    await chrome.tabGroups.update(groupId, { title: 'Form Compiler ' + marker });
-    await chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, groupId, marker } });
-    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: [
-      { id: 1, action: { type: 'block' }, condition: {
-        tabIds: [tab.id], resourceTypes: ['websocket', 'webtransport', 'csp_report'],
-      } },
-    ] });
-    await chrome.debugger.attach({ tabId: tab.id }, '1.3');
-    await fence({ tabId: tab.id });
+    const target = { tabId: tab.id };
+    const installed = await Promise.allSettled([
+      (async () => {
+        const groupId = await chrome.tabs.group({ tabIds: [tab.id] });
+        await chrome.tabGroups.update(groupId, { title: 'Form Compiler ' + marker });
+        await chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, groupId, marker } });
+      })(),
+      chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: [
+        { id: 1, action: { type: 'block' }, condition: {
+          tabIds: [tab.id], resourceTypes: ['websocket', 'webtransport', 'csp_report'],
+        } },
+      ] }),
+      chrome.debugger.attach(target, '1.3').then(() => fence(target)),
+    ]);
+    const failure = installed.find(result => result.status === 'rejected');
+    if (failure) throw failure.reason;
   } catch (error) {
     await closeTab();
     throw error;

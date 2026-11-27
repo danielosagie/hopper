@@ -194,7 +194,7 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
       run('INSERT OR IGNORE INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid, url }), pack({ url }));
     },
     step: insertStep,
-    save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, cacheHash,
+    save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, plans = [], cacheHash,
       recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [], ownerPid = process.pid }) {
       const save = () => {
         run('UPDATE runs SET fingerprint = ?, status = ?, totalMs = ?, metadata = ?, trace = ? WHERE id = ?',
@@ -211,6 +211,7 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
             host, fingerprint, pack(trace.sections ?? []), '[]');
         }
         if (plan) insertPlan(plan, [host]);
+        for (const part of plans) insertPlan(part, [host]);
         if (cacheHash && get('SELECT hash FROM plans WHERE hash = ?', cacheHash)) {
           run('INSERT OR IGNORE INTO plan_sites VALUES (?, ?)', host, cacheHash);
           if (fingerprint) run('INSERT OR IGNORE INTO form_plans VALUES (?, ?, ?)', host, fingerprint, cacheHash);
@@ -244,7 +245,9 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
     screenshot(id, sequence) {
       return get('SELECT screenshot FROM steps WHERE run_id = ? AND sequence = ?', id, sequence)?.screenshot;
     },
-    list: (limit = 50) => summaries('ORDER BY startedAt DESC, rowid DESC LIMIT ?', limit),
+    list: (limit = 50, kind) => kind ?
+      summaries('WHERE kind = ? ORDER BY startedAt DESC, rowid DESC LIMIT ?', kind, limit) :
+      summaries('ORDER BY startedAt DESC, rowid DESC LIMIT ?', limit),
     sites() {
       return all('SELECT DISTINCT host FROM runs ORDER BY host').map(({ host }) => site(host));
     },

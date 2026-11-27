@@ -8,9 +8,13 @@ const statusNames = {
   passed: 'Passed', partial: 'Partial proof', needs: 'Unanswered fields', gated: 'Gated',
   fast: 'Fast', verified: 'Verified', corrected: 'Corrected', repaired: 'Repaired', broken: 'Broken',
   error: 'Error', running: 'Running', open: 'Open', closed: 'Closed', interrupted: 'Interrupted',
+  ready: 'Ready', starting: 'Starting', reloading: 'Reloading', unavailable: 'Unavailable',
+  external: 'External', disabled: 'Disabled', matched: 'Yes',
 };
+const kindNames = { fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal', extract: 'Extraction' };
 const images = new Set();
 let generation = 0;
+let healthTimer;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -22,19 +26,28 @@ const link = (text, href) => Object.assign(element('a', text), { href });
 const code = text => element('code', text);
 const empty = text => element('p', text, 'muted');
 const valueText = value => value == null ? '–' : typeof value === 'string' ? value : JSON.stringify(value);
+const valueAt = (data, pointer) => pointer ? pointer.slice(1).split('/').reduce((value, part) => {
+  const key = part.replace(/~1/g, '/').replace(/~0/g, '~');
+  return Object.hasOwn(value ?? {}, key) ? value[key] : undefined;
+}, data) : data;
 const ms = value => value == null ? '–' : Math.round(value).toLocaleString() + ' ms';
 const percent = value => value == null ? '–' : Math.round(value * 100) + '%';
 const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
 const hostHash = host => '#sites/' + encodeURIComponent(host);
-const runLink = run => link(run.id.slice(0, 8), '#runs/' + encodeURIComponent(run.id));
-const status = name => element('span', statusNames[name] ?? name, ['passed', 'verified', 'repaired'].includes(name) ? 'status-pass' :
-  ['needs', 'gated', 'partial', 'error', 'interrupted', 'broken'].includes(name) ? 'status-warn' : '');
+const runLink = run => Object.assign(link(run.id.slice(0, 8), '#runs/' + encodeURIComponent(run.id)), { className: 'run-link' });
+const status = name => {
+  const node = element('span', statusNames[name] ?? name, 'status');
+  if (['passed', 'verified', 'repaired', 'ready', 'matched'].includes(name)) node.classList.add('status-pass');
+  if (['needs', 'gated', 'partial', 'error', 'interrupted', 'broken', 'unavailable'].includes(name)) node.classList.add('status-warn');
+  return node;
+};
+const errorText = value => typeof value === 'string' ? value.replace(/^(?:\s*(?:[\w]+Error|Error):\s*)+/i, '') : value;
 
 async function api(path, asBlob = false) {
   const response = await fetch(path, { headers: { Authorization: 'Bearer ' + (sessionStorage.getItem(tokenKey) ?? '') } });
   if (asBlob && response.ok) return response.blob();
   const data = await response.json();
-  if (!response.ok) throw Object.assign(Error(data.error.message), { status: response.status });
+  if (!response.ok) throw Object.assign(Error(errorText(data.error.message)), { status: response.status });
   return data;
 }
 
@@ -77,23 +90,48 @@ function details(title, content) {
 }
 
 function failureText(failure) {
-  return failure ? [failure.field, failure.kind, failure.reason].filter(Boolean).join(' · ') : '–';
+  return failure ? [failure.field, failure.kind, errorText(failure.reason)].filter(Boolean).join(' · ') : '–';
 }
 
 function runsTable(runs) {
   return table(['Run', 'Type', 'Status', 'Time', 'Started'], runs.map(run =>
-    [runLink(run), ({ fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal' })[run.kind] ?? run.kind, status(run.status),
+    [runLink(run), kindNames[run.kind] ?? run.kind, status(run.status),
       ms(run.totalMs), new Date(run.startedAt).toLocaleString()]));
 }
 
-function sitesPage({ sites }) {
+function healthRow({ model }) {
+  return table(['Service', 'Status', 'Startup', 'Restarts', 'Last error'], [
+    [model.model ?? 'Local model', status(model.status), ms(model.startup?.ms), model.restarts, errorText(model.error)],
+  ]);
+}
+
+function sitesPage({ sites }, health, request) {
   screen.append(element('h1', 'Sites'));
-  if (!sites.length) return screen.append(empty('No runs yet.'));
-  screen.append(table(['Host', 'Forms', 'Runs', 'Pass rate (last 50)', 'Median', 'P90', 'Last failure'],
+  screen.append(sites.length ? table(['Host', 'Forms', 'Runs', 'Pass rate (last 50)', 'Median', 'P90', 'Last failure'],
     sites.map(site => [
       link(site.host, hostHash(site.host)), site.forms.length, site.runCount, percent(site.passRate),
       ms(site.medianMs), ms(site.p90Ms), failureText(site.lastFailure),
-    ])));
+    ])) : empty('No runs yet.'));
+  const panel = section('Health', [healthRow(health)]);
+  screen.append(panel);
+  async function refreshHealth() {
+    try {
+      const result = await api('/v1/health');
+      if (request === generation) panel.lastElementChild.replaceWith(healthRow(result));
+    } catch {}
+    if (request === generation) healthTimer = setTimeout(refreshHealth, 2000);
+  }
+  healthTimer = setTimeout(refreshHealth, 2000);
+}
+
+function goalRunsPage(goals, extractions) {
+  screen.append(element('h1', 'Runs'));
+  for (const [title, rows, goal] of [['Goals', goals.runs, true], ['Extractions', extractions.runs, false]]) {
+    screen.append(section(title, rows.length ? [table(['Run', 'Site', ...(goal ? ['Goal'] : []), 'Status', 'Model calls', 'Time', 'Started'],
+      rows.map(run => [runLink(run), Object.assign(link(run.host, hostHash(run.host)), { className: 'host-link' }),
+        ...(goal ? [run.goal] : []), status(run.status),
+        run.modelCalls, element('span', ms(run.totalMs), 'numeric'), timestamp(run.startedAt)]))] : [], 'No runs recorded.'));
+  }
 }
 
 function plansTable(plans) {
@@ -132,7 +170,7 @@ function planHealth(scope, showFingerprint = false) {
     ['Section', 'Status', 'Failed step', 'Outcome', 'Time', 'Model calls', 'Run'],
     repairs.map(repair => [repair.section, status(repair.status),
       [repair.failed?.field, repair.failed?.reason].filter(Boolean).join(' · '),
-      repair.error ?? (countLabel(repair.proof?.filter(field => field.match).length ?? 0, 'field') + ' proved'),
+      errorText(repair.error) ?? (countLabel(repair.proof?.filter(field => field.match).length ?? 0, 'field') + ' proved'),
       ms(repair.timing.ms), repair.modelCalls, shortRun(repair.runId)])) : empty('No repairs recorded.');
   const bindingTable = bindings.length ? details('Binding details', [table(
     ['Section', 'Question', 'State', 'Fast binding', 'Opus binding', 'Reason'],
@@ -172,7 +210,7 @@ function sitePage(site) {
     ]);
   });
   if (forms.length) forms[0].open = true;
-  screen.append(section('Host health', [table(['Pass rate (last 50)', 'Fills', 'Median', 'P90'],
+  screen.append(section('Host health', [table(['Pass rate (last 50)', 'Runs', 'Median', 'P90'],
     [[percent(site.passRate), site.runCount, ms(site.medianMs), ms(site.p90Ms)]]), ...planHealth(site, true)]),
     section('Form fingerprints', forms, 'No forms compiled.'),
     section('Site plans', site.plans.length ? [plansTable(site.plans)] : [], 'No cached plans.'),
@@ -224,7 +262,7 @@ function timingTable(timings) {
 }
 
 function screenshotStep(step) {
-  if (!step.screenshot) return empty(step.screenshotError ?? 'No screenshot captured.');
+  if (!step.screenshot) return empty(errorText(step.screenshotError) ?? 'No screenshot captured.');
   const button = element('button', 'Show screenshot');
   button.type = 'button';
   const box = element('div');
@@ -253,13 +291,13 @@ function timelineStep(step) {
   label.append(element('strong', step.sequence + '. ' + (phaseLabel[step.phase] ?? step.phase)),
     element('span', ms(step.timing?.ms)));
   if (first) label.append(element('span', (first.op ?? 'Field') + ' · ' + first.id),
-    first.error ? element('span', 'Failed', 'status-warn') :
-      element('span', first.verified ? 'Matched' : 'Unproven', first.verified ? 'status-pass' : 'status-warn'));
+    first.error ? element('span', 'Failed', 'status status-warn') :
+      element('span', first.verified ? 'Matched' : 'Unproven', first.verified ? 'status status-pass' : 'status status-warn'));
   const blocks = [element('h3', 'View'), element('pre', step.view?.text || 'No compiled view.'),
     element('h3', 'Diff'), step.diff ? element('pre', step.diff) : empty('No changes.')];
   if (step.actions.length) blocks.push(element('h3', 'Actions'),
     table(['Field', 'Operation', 'Asked', 'On page', 'Result'], step.actions.map(action =>
-      [action.id, action.op, action.asked ?? action.value, action.onPage, action.error ?? (action.verified ? 'Matched' : 'Unproven')])));
+      [action.id, action.op, action.asked ?? action.value, action.onPage, errorText(action.error) ?? (action.verified ? 'Matched' : 'Unproven')])));
   if (step.phase === 'continue' && first?.proof) blocks.push(element('h3', 'Continuation proof'),
     table(['Guarded clicks', 'Network attempts', 'Blocked form submits', 'Next stage opened'],
       [[first.proof.guardClicks, first.proof.networkAttempts, first.proof.blockedFormSubmits, first.proof.changed ? 'Yes' : 'No']]));
@@ -267,7 +305,7 @@ function timelineStep(step) {
     table(['Question', 'Binding', 'Source', 'State'], step.bindings.map(binding => [binding.question, binding.binding, binding.source, binding.state ? status(binding.state) : null])));
   if (step.repair) blocks.push(element('h3', 'Repair'),
     table(['Section', 'Status', 'Failed step', 'Outcome'], [[step.repair.section, status(step.repair.status),
-      step.repair.failed?.reason, step.repair.error ?? 'Proved']]));
+      step.repair.failed?.reason, errorText(step.repair.error) ?? 'Proved']]));
   if (step.timing) blocks.push(timingTable({ [step.phase]: step.timing, screenshot: step.screenshot?.timing }));
   blocks.push(screenshotStep(step));
   return details(label, blocks);
@@ -275,37 +313,43 @@ function timelineStep(step) {
 
 function runPage(run) {
   const crumbs = element('p', undefined, 'crumb');
-  crumbs.append(link('Sites', '#sites'), ' / ', link(run.host, hostHash(run.host)));
+  crumbs.append(['do', 'extract'].includes(run.kind) ? link('Runs', '#runs') : link('Sites', '#sites'),
+    ' / ', link(run.host, hostHash(run.host)));
   screen.append(crumbs, element('h1', 'Run ' + run.id.slice(0, 8)));
   const meta = element('p', undefined, 'meta');
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
-  if (run.kind === 'navigate') return navigationRun(run);
+  if (run.kind === 'navigate' && run.path) return navigationRun(run);
   if (run.kind === 'do') {
     screen.append(element('p', run.goal));
     if (run.stop) screen.append(element('p', 'Stopped before ' + run.stop.label));
-    screen.append(section('Path', [table(['Action', 'From', 'To', 'Proof'], run.path.map(step => [
+    screen.append(section('Path', [table(['Action', 'From', 'To', 'Source', 'Proof'], (run.path ?? []).map(step => [
       step.op === 'fill' ? 'Fill' : phaseLabel[step.op] ?? step.op, step.from, step.to ?? step.url ?? step.step,
+      step.op === 'fill' && run.cache?.find(stage => stage.step === step.step)?.whole ? 'Cache' : step.source,
       step.proof?.label ?? step.label ?? step.proof?.heading ?? (Array.isArray(step.proof) ? step.proof.length : null),
     ]))]));
-    if (run.result?.proof.length) screen.append(section('Extracted values', [table(['Path', 'Node', 'Page text'],
-      run.result.proof.map(row => [row.path, row.node.backendNodeId, row.text]))]));
   }
-  const proof = run.proof ?? [];
-  screen.append(section('Field proof', proof.length ? [table(['Question', 'Kind', 'Asked', 'On page', 'Match'], proof.map(field => [
-    field.label || 'Field ' + field.id, field.kind, field.asked, field.onPage,
-    field.match ? element('span', 'Yes', 'status-pass') : field.reason,
-  ]))] : [], 'No field proof.'));
-  const needs = element('ul');
-  needs.append(...(run.needs ?? []).map(question => element('li', typeof question === 'string' ? question : question.field)));
-  screen.append(section('Unanswered fields', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
+  const extracted = run.kind === 'extract' ? run : run.result;
+  if (extracted) screen.append(section('Extracted values', extracted.proof?.length ?
+    [table(['Path', 'Value', 'Node', 'Page text'], extracted.proof.map(row =>
+      [row.path, valueAt(extracted.data, row.path), row.node.backendNodeId, row.text]))] : [], 'No extracted values.'));
+  if (run.kind !== 'extract') {
+    const proof = run.proof ?? [];
+    screen.append(section('Field proof', proof.length ? [table(['Question', 'Kind', 'Asked', 'On page', 'Match'], proof.map(field => [
+      field.label || 'Field ' + field.id, field.kind, field.asked, field.onPage,
+      field.match ? status('matched') : errorText(field.reason),
+    ]))] : [], 'No field proof.'));
+    const needs = element('ul');
+    needs.append(...(run.needs ?? []).map(question => element('li', typeof question === 'string' ? question : question.field)));
+    screen.append(section('Unanswered fields', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
+  }
   screen.append(section('Step timeline', run.steps.map(timelineStep), 'No steps recorded.'));
   const timings = { ...run.timings };
   const modelErrors = [];
   for (const [index, round] of (run.rounds ?? []).entries()) {
     timings['model ' + (index + 1)] = round.timing;
     if (round.startupTiming) timings['model startup ' + (index + 1)] = round.startupTiming;
-    if (round.error) modelErrors.push(element('p', 'Model call ' + (index + 1) + ' · ' + round.error));
+    if (round.error) modelErrors.push(element('p', 'Model call ' + (index + 1) + ' · ' + errorText(round.error)));
   }
   screen.append(section('Timings and load', [timingTable(timings), ...modelErrors]));
   if (run.safety) screen.append(section('Submission audit', [table(['Submits', 'Commit clicks', 'Blocked form submits', 'Released writes'],
@@ -314,12 +358,13 @@ function runPage(run) {
 }
 
 function showMessage(text = '') {
-  message.textContent = text;
+  message.textContent = errorText(text);
   message.hidden = !text;
 }
 
 async function render() {
   const request = ++generation;
+  clearTimeout(healthTimer);
   for (const image of images) URL.revokeObjectURL(image);
   images.clear();
   screen.replaceChildren();
@@ -331,14 +376,21 @@ async function render() {
   showMessage('Loading…');
   try {
     const [page, id] = location.hash.slice(1).split('/');
-    const path = page === 'site-map' ? '/v1/site-map' : page === 'runs' && id ? '/v1/runs/' + id : page === 'sites' && id ? '/v1/sites/' + id : '/v1/sites';
-    const result = await api(path);
+    for (const link of document.querySelectorAll('.top nav a')) {
+      if (link.hash === '#' + (page || 'sites')) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    const paths = page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
+      id ? ['/v1/runs/' + id] : ['/v1/runs?kind=do', '/v1/runs?kind=extract'] :
+      page === 'sites' && id ? ['/v1/sites/' + id] : ['/v1/sites', '/v1/health'];
+    const [result, secondary] = await Promise.all(paths.map(path => api(path)));
     if (request !== generation) return;
     showMessage();
     if (page === 'site-map') siteMapPage(result);
     else if (page === 'runs' && id) runPage(result);
+    else if (page === 'runs') goalRunsPage(result, secondary);
     else if (page === 'sites' && id) sitePage(result);
-    else sitesPage(result);
+    else sitesPage(result, secondary, request);
   } catch (error) {
     if (request !== generation) return;
     if (error.status === 401) {

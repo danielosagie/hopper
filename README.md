@@ -20,7 +20,9 @@ fc serve
 
 Use `npm exec -- fc serve` to start from the checkout. Bash has an `fc` history builtin. To use the linked command in Bash, run `enable -n fc` first. Open `http://127.0.0.1:4747` and paste the token from the file printed at startup. The default state directory is `~/.local/state/form-compiler`. Set `FC_HOME` to change it.
 
-The service starts Qwen on its first model call. Use `fc serve --no-model` for rules and cached mappings or pass `--model-url http://127.0.0.1:8080` for a running llama.cpp server. For the built-in runtime, put `model.gguf`, `bin/llama-b12814`, and `bin/cudart-llama-b12814-bin-ubuntu-cuda-12.8-x64` under `FC_LLAMA_HOME`, which defaults to `~/.local/share/form-compiler-f1`. The same weights work for navigation, extraction, and field binding. [Qwen GGUF weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), [llama.cpp build b12814](https://github.com/ggml-org/llama.cpp/releases/tag/b12814)
+The service loads Qwen at startup, keeps it warm, and restarts it after an exit. The health route is available while the model boots. Model-capable requests return HTTP 503 during startup or reload. Use `fc serve --no-model` for rules and cached mappings or pass `--model-url http://127.0.0.1:8080` for a running llama.cpp server. For the built-in runtime, put `model.gguf`, `bin/llama-b12814`, and `bin/cudart-llama-b12814-bin-ubuntu-cuda-12.8-x64` under `FC_LLAMA_HOME`, which defaults to `~/.local/share/form-compiler-f1`. The same weights work for navigation, extraction, and field binding. [Qwen GGUF weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), [llama.cpp build b12814](https://github.com/ggml-org/llama.cpp/releases/tag/b12814)
+
+Run `fc demo` for an offline listing extraction, application navigation, two-step dry fill, and cache replay. It prints each run link and saves the traces in a fresh directory. Use `fc demo --keep-open` to view the dashboard until you press Ctrl-C, or reopen saved runs with `FC_HOME=<demo-directory> fc serve --no-model` on the same port.
 
 ## HTTP API
 
@@ -36,6 +38,7 @@ json=(-H 'Content-Type: application/json')
 
 # Dashboard
 curl "$FC/"
+curl "${auth[@]}" "$FC/v1/health"
 
 # Open, inspect, change, and close a session. Pick the field ID from the view.
 curl "${auth[@]}" "${json[@]}" "$FC/v1/sessions" -d "{\"url\":\"$FORM\"}"
@@ -60,6 +63,7 @@ curl "${auth[@]}" "${json[@]}" "$FC/v1/do" \
 
 # Inspect saved runs, screenshots, and site history.
 curl "${auth[@]}" "$FC/v1/runs?limit=10"
+curl "${auth[@]}" "$FC/v1/runs?kind=extract"
 curl "${auth[@]}" "$FC/v1/runs/$RUN"
 curl "${auth[@]}" "$FC/v1/runs/$RUN/screenshots/1" -o step.jpg
 curl "${auth[@]}" "$FC/v1/sites"
@@ -111,4 +115,4 @@ For a client-side wizard, give each stage an ID and a `data-fc-step` attribute. 
 
 ## Dashboard
 
-Open a host under **Sites** and select a run. **Goal** runs show the stop control, field proof, unanswered questions, and step timeline. Open a step for the compiled view, the action result, and its timing. **Site map** shows saved navigation transitions and navigation runs. Open a host's form fingerprint to see binding versions and repairs.
+**Sites** shows the model's current state and each host's history. **Runs** lists goals and extractions. Goal runs show the stop control, field proof, unanswered questions, and step timeline. Extraction runs show each value and its source node. Open a step for the compiled view, action result, and timing. **Site map** shows saved navigation transitions and navigation runs. Open a host's form fingerprint to see binding versions and repairs.

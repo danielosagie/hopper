@@ -164,17 +164,34 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       }
       const plan = extractionSchema(schema);
       const timer = clock();
+      const id = randomUUID();
+      const startedAt = new Date().toISOString();
+      function record(response, site, view) {
+        const status = response.valid ? 'passed' : response.gate ? 'gated' : 'error';
+        const result = { ...response, runId: id, status };
+        const reason = response.error ?? response.gate ?? response.model?.error ??
+          (!response.valid ? 'The extracted values do not satisfy the schema' : undefined);
+        const failure = reason ? { runId: id, reason, kind: null } : null;
+        const { kind: pageKind, ...trace } = result;
+        store.create({ id, host: site.host, kind: 'extract', startedAt, url: site.url });
+        store.save(id, { status, totalMs: response.timings.total.ms, trace: { ...trace, pageKind },
+          metadata: { url: site.url, modelCalls: response.modelCalls, failure, sessionId },
+          steps: view ? [{ phase: 'extract', view, timing: response.timings.extract,
+            actions: response.proof.map(row => ({ op: 'extract', id: row.node.backendNodeId, onPage: row.text, verified: true })) }] : [] });
+        return result;
+      }
       if (sessionId !== undefined) return withSession(sessionId, async run => {
         const { session } = run;
         if (!session.error) await engine.observe(session);
         const location = session.navigation?.url ?? session.entry.url;
         const safety = await engine.audit(session);
         const gate = session.gate === 'form unavailable' ? undefined : session.gate;
-        if (!safety.verified || session.error || gate) return { url: location, gate, error: session.error,
-          valid: false, data: null, proof: [], modelCalls: 0, safety, timings: { total: timer() } };
+        if (!safety.verified || session.error || gate) return record({ url: location, gate,
+          error: session.error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined),
+          valid: false, data: null, proof: [], modelCalls: 0, safety, timings: { total: timer() } }, session.entry);
         const compiled = compilePage(session.observed, location);
         const result = await extractPage({ compiled, observed: session.observed, controls: session.controls }, plan);
-        return { ...result, safety, timings: { ...result.timings, total: timer() } };
+        return record({ ...result, safety, timings: { ...result.timings, total: timer() } }, session.entry, compiled.view);
       });
       const site = describeUrl(url);
       const lease = await pool.acquire({ ...request, url: site.url }, 'navigation');
@@ -197,7 +214,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         const result = error || gate ? { url: location, gate, error, valid: false, data: null, proof: [], modelCalls: 0 } :
           await extractPage(compiled.value, plan);
         const response = { ...result, safety, timings: { ...result.timings, load: load.timing, compile: compiled?.timing, total: timer() } };
-        return response;
+        return record(response, site, compiled?.value?.compiled.view);
       } finally { await lease.release(); }
     },
     async perform({ url, goal, data = {}, stopAt, schema }, request) {
@@ -212,7 +229,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       try {
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
         await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
-        const { response, steps, edges, terminal } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
+        const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
           schema: extraction, extractPage, store, ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
         await lease.release();
         response.safety = await lease.target.navigationAudit();
@@ -223,9 +240,14 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         const reason = response.error ?? response.gate ?? response.needs[0]?.field ??
           response.proof.find(field => field.asked !== undefined && !field.match)?.reason;
         const failure = reason ? { runId: id, reason, kind: null } : null;
-        store.save(id, { status: response.status, totalMs: response.timings.total.ms,
+        const provedPlans = response.status === 'passed' ? plans : [];
+        store.save(id, { host: site.host, status: response.status, totalMs: response.timings.total.ms,
           metadata: { url: site.url, goal, modelCalls: response.modelCalls, failure }, trace: response, steps,
-          edges: response.safety.verified ? edges : [], navigationGoal: plan.key, terminal: response.safety.verified ? terminal : null });
+          edges: response.safety.verified ? edges : [], navigationGoal: plan.key, terminal: response.safety.verified ? terminal : null,
+          plans: provedPlans });
+        for (const plan of provedPlans) {
+          if (!store.cache.forms.has(plan.hash)) remember(store.cache, plan);
+        }
         return response;
       } finally { await lease.release(); }
     },

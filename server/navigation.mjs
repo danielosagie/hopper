@@ -4,6 +4,9 @@ import { clock, measured, swapReady } from '../src/timing.mjs';
 import { badRequest } from './errors.mjs';
 
 let tokenizer;
+export function warmNavigation() {
+  tokenizer ??= getEncoding('o200k_base');
+}
 export const maxGoalModelCalls = 3;
 const was = (a, b) => a?.toLowerCase() === b?.toLowerCase();
 const includes = (a, b) => Boolean(b) && a.toLowerCase().includes(b.toLowerCase());
@@ -169,7 +172,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
   const distances = distanceToGoal(saved, terminal);
   try {
     if (plan.refused) throw Error('This goal asks for a protected action');
-    tokenizer ??= getEncoding('o200k_base');
+    warmNavigation();
     for (let step = 0; step < 10; step++) {
       await swapReady();
       const transfer = await measured(async () => {

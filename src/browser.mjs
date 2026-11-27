@@ -5,7 +5,7 @@ import { Actor } from './act.mjs';
 import { parents, textOf } from './observe.mjs';
 import { infer } from './infer.mjs';
 import { diff, emit } from './emit.mjs';
-import { formHash, sections } from './locators.mjs';
+import { formHash, locator, resolve, sections } from './locators.mjs';
 import { coverage, prove } from './prove.mjs';
 import { clock, measured, swapReady } from './timing.mjs';
 import { fieldShape, same, sectionPlan, verificationJob } from './plan-state.mjs';
@@ -103,11 +103,34 @@ function sectionDrift(old, group) {
 export async function fillCompiled({ entry, data, initial, controls, actor, refresh, receipt,
   cache, mode, ask, onBindings, onStep, managed, previous, onRepair }) {
   let current = initial;
+  let currentByKey = new Map(initial.fields.map(field => [field.key, field]));
+  const attempted = new Set();
+  const replacements = new Map();
   const update = async () => {
     const snapshot = await refresh();
     controls = snapshot.controls;
-    current = bindingFields(entry, controls, snapshot.nodes, data);
+    const live = bindingFields(entry, controls, snapshot.nodes, data);
+    const byKey = new Map(live.fields.map(field => [field.key, field]));
+    const added = live.fields.filter(field => !currentByKey.has(field.key));
+    if (added.length) {
+      for (const field of current.fields) {
+        if (byKey.has(field.key) || !bindings.has(field.key)) continue;
+        const replacement = resolve(locator(field), added.filter(candidate => candidate.question === field.question));
+        const selected = bindings.get(field.key);
+        if (!replacement || bindings.has(replacement.key) || !validateBinding(replacement, selected.binding, data)) continue;
+        replacements.set(field.key, replacement.key);
+        bindings.set(replacement.key, selected);
+        if (attempted.has(field.key)) attempted.add(replacement.key);
+      }
+    }
+    current = live;
+    currentByKey = byKey;
   };
+  function liveField(field) {
+    let key = field.key;
+    while (replacements.has(key)) key = replacements.get(key);
+    return currentByKey.get(key);
+  }
   const processing = clock();
   const groups = sections(entry.family, initial.fields, data);
   const hash = formHash(entry.family, groups);
@@ -191,7 +214,6 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
     if (onStep) await onStep(step, controls, field, data[key]);
   }
 
-  const attempted = new Set();
   for (let iteration = 0; iteration < 3; iteration++) {
     const withheld = repairQueue.size ? new Set(sections(entry.family, current.fields, data)
       .filter(group => repairQueue.has(group.name)).flatMap(group => group.fields.map(field => field.key))) : held;
@@ -202,18 +224,21 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
       return [[field, binding.binding]];
     });
     if (!pending.length && iteration) break;
-    for (const [field, key] of pending) {
+    for (const [previousField, key] of pending) {
+      const field = liveField(previousField);
+      if (!field || attempted.has(field.key)) continue;
       attempted.add(field.key);
       await execute(field, key);
     }
-    await update();
+    if (!onStep || !pending.length) await update();
   }
 
   const readProof = () => measured(() => {
     const inventory = proofInventory(current.fields, current.expected, bindings, data);
     const finalIds = new Set(inventory.map(field => field.id));
+    const replacedIds = new Set(initial.fields.filter(field => replacements.has(field.key) && liveField(field)).map(field => field.id));
     const missing = proofInventory(initial.fields, initial.expected, bindings, data)
-      .filter(field => field.id != null && !finalIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
+      .filter(field => field.id != null && !finalIds.has(field.id) && !replacedIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
     const files = new Map(receipt.steps.map(step => [step.id, step.file]));
     return prove(entry, [...inventory, ...missing].map(field => ({ ...field, file: files.get(field.id) })), data);
   });

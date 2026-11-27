@@ -61,7 +61,7 @@ export function* parents(node) {
 
 function listenerCandidate(node) {
   if (!node.visible || node.style['pointer-events'] === 'none' || node.type !== 1) return false;
-  if (/^(button|input|textarea|select|summary|body|form)$/.test(node.tag)) return true;
+  // Native controls and their forms are classified from their tags and attributes.
   if (!genericTags.has(node.tag) || node.tag === 'a' && 'href' in node.attrs) return false;
   return node.style.cursor === 'pointer' && node.parent?.style?.cursor !== 'pointer' ||
     node.tag === 'label' || ['onclick', 'onkeydown', 'tabindex', 'role', 'contenteditable'].some(key => key in node.attrs) ||

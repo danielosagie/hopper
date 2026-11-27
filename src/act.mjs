@@ -13,6 +13,8 @@ function validateDispatch(command, value, guard, challengeSelector) {
   const el = this;
   const attrs = ['id', 'name', 'data-test', 'data-testid', 'data-et-name'];
   const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
+  const commitText = new RegExp(guard[0], 'i');
+  const commitAttribute = new RegExp(guard[1], 'i');
   const forbidden = node => {
     if (node.matches('input[type=submit],input[type=image]') ||
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
@@ -20,8 +22,8 @@ function validateDispatch(command, value, guard, challengeSelector) {
     if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
     return clickable && ([node.getAttribute('aria-label'), node.getAttribute('value'), node.innerText]
-      .some(label => new RegExp(guard[0], 'i').test(label?.trim() ?? '')) ||
-      attrs.some(name => new RegExp(guard[1], 'i').test(node.getAttribute(name) ?? '')));
+      .some(label => commitText.test(label?.trim() ?? '')) ||
+      attrs.some(name => commitAttribute.test(node.getAttribute(name) ?? '')));
   };
   if (/recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile/i.test(location.href) || el.closest(challengeSelector)) {
     throw Error('Verification control refused');
@@ -139,6 +141,11 @@ const guardedMutation = `function(command, value, labels, guard, challenge) {
   (${validateDispatch.toString()}).call(this, command, value, guard, challenge);
   return (${mutate.toString()}).call(this, command, value, labels);
 }`;
+const guardedFill = `async function(command, value, labels, guard, challenge) {
+  (${guardedMutation}).call(this, command, value, labels, guard, challenge);
+  await Promise.resolve();
+  return (${readControl.toString()}).call(this);
+}`;
 
 async function call(node, operation, value, labels = [], recordValue) {
   const args = [operation, value ?? null];
@@ -149,7 +156,7 @@ async function call(node, operation, value, labels = [], recordValue) {
     return onNode(node, mutate, [...args, labels]);
   }
   if (operation === 'search') recordValue?.(value);
-  return onNode(node, guardedMutation, [...args, labels, ...guard], { isolated: true });
+  return onNode(node, operation === 'fill' ? guardedFill : guardedMutation, [...args, labels, ...guard], { isolated: true });
 }
 
 async function openPicker(node, opener) {
@@ -232,6 +239,7 @@ export class Actor {
     this.recordValue?.(applied);
     let proofTarget = target;
     let recipe;
+    let filled;
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
@@ -262,9 +270,9 @@ export class Actor {
         recipe = await this.choose(field, key, value, controls);
       }
     } else {
-      await call(target, op, op === 'fill' ? String(applied) : applied);
+      filled = await call(target, op, op === 'fill' ? String(applied) : applied);
     }
-    const readBack = await read(proofTarget);
+    const readBack = op === 'fill' ? filled : await read(proofTarget);
     const onPage = kind === 'choice' && proofTarget.attrs.type === 'checkbox' && readBack
       ? field.choices.find(option => option.node === proofTarget)?.label : readBack;
     const verified = matches(key, applied, onPage, family) ||
@@ -348,6 +356,16 @@ export class Actor {
     const completeLocation = key === 'city' && cityLocation(value, this.data);
     const pick = (candidates, part) => best(candidates, key, part, this.entry.family) ??
       (completeLocation ? best(candidates, 'location', completeLocation, this.entry.family) : undefined);
+    const searchFor = async (node, query) => {
+      const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';
+      const clear = geoPicker && this.recordOptionQuery?.(query);
+      try {
+        await call(node, 'search', query, [], this.recordValue);
+        await wait(node, options);
+      } finally {
+        if (clear) clear();
+      }
+    };
     let recipe;
     for (const part of path) {
       const preferred = previous ? options.filter(option => optionStyle(option) === previous.options) : options;
@@ -358,13 +376,11 @@ export class Actor {
         const prefix = leverLocation ? searchValue.split(',')[0] : searchValue.slice(0, 8).trimEnd();
         const query = family === 'Select2' ? searchValue : prefix;
         trace.searches.push(query);
-        await call(search.node, 'search', query, [], this.recordValue);
-        await wait(search.node, options);
+        await searchFor(search.node, query);
         option = pick(options, part);
         if (!option && query !== searchValue && (options.length || leverLocation)) {
           trace.searches.push(searchValue);
-          await call(search.node, 'search', searchValue, [], this.recordValue);
-          await wait(search.node, options);
+          await searchFor(search.node, searchValue);
           option = pick(options, part);
         }
       } else if (!option && !options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
@@ -387,7 +403,10 @@ export class Actor {
           .slice(0, 8).map(control => control.label);
         const ownedPopup = current.find(c => c.key === field.key)?.node.attrs['aria-controls'];
         if (ownedPopup) trace.popupText.push(textOf(current.find(c => c.node.attrs.id === ownedPopup)?.node));
-        if (opener === 'keyOpen') await openPicker(field.node, 'keyClose');
+        if (opener === 'keyOpen') {
+          const liveInput = searchBox(current);
+          if (liveInput) await openPicker(liveInput.node, 'keyClose').catch(() => {});
+        }
         else if (flyout || current.find(c => c.key === field.key)?.expanded) await openPicker(openerNode, opener);
         throw Error(`${family} option is missing or ambiguous`);
       }

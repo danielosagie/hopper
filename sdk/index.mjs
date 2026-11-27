@@ -22,6 +22,7 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     return result;
   }
   return {
+    health: () => request('/v1/health'),
     fill: (url, data, { adapter } = {}) => request('/v1/fill', 'POST', { url, data, mode: 'dry', adapter }),
     navigate: (url, goal, data) => request('/v1/navigate', 'POST', { url, goal, data }),
     extract: (source, schema) => request('/v1/extract', 'POST', { ...(typeof source === 'string' ? { url: source } : source), schema }),
@@ -40,7 +41,7 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     },
     runs: {
       get: id => request('/v1/runs/' + encodeURIComponent(id)),
-      list: ({ limit = 50 } = {}) => request('/v1/runs?limit=' + encodeURIComponent(limit)),
+      list: ({ limit = 50, kind } = {}) => request('/v1/runs?' + new URLSearchParams({ limit, ...(kind ? { kind } : {}) })),
     },
     sites: {
       list: () => request('/v1/sites'),

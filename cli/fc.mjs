@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { createClient } from '../sdk/index.mjs';
 import { defaultDirectory, port } from '../server/config.mjs';
 
 const usage = `Usage
   fc serve [--port 4747] [--max-sessions N] [--no-model | --model-url URL]
+  fc demo [--port 4747] [--keep-open]
   fc view <url>
   fc fill <url> --data file.json
   fc runs [--limit N]
@@ -28,11 +29,34 @@ async function main() {
       maxSessions: values['max-sessions'] === undefined ? undefined : Number(values['max-sessions']),
       model: !values['no-model'], modelUrl: values['model-url'],
     });
-    console.log('Form Compiler is listening at ' + server.url);
-    console.log('Token file ' + server.tokenPath);
     const stop = () => server.close().catch(error => { console.error(error.message); process.exitCode = 1; });
     process.once('SIGTERM', stop);
     process.once('SIGINT', stop);
+    await server.modelReady;
+    console.log('Form Compiler is listening at ' + server.url);
+    console.log('Token file ' + server.tokenPath);
+    return;
+  }
+  if (command === 'demo') {
+    const { values } = parseArgs({ args, options: { port: { type: 'string' }, 'keep-open': { type: 'boolean' } } });
+    const { openDemo, runDemo } = await import('./demo.mjs');
+    const server = await openDemo(join(defaultDirectory(), 'demos'), values.port === undefined ? port : Number(values.port));
+    const stop = () => server.close().catch(error => { console.error(error.message); process.exitCode = 1; });
+    process.once('SIGTERM', stop);
+    process.once('SIGINT', stop);
+    let complete = false;
+    try {
+      console.log('Dashboard ' + server.url + '/#runs');
+      console.log('Token file ' + server.tokenPath);
+      await runDemo(server, ({ step, timing, modelCalls, link }) => {
+        console.log(`${step}  ${timing.ms} ms  ${modelCalls} model call${modelCalls === 1 ? '' : 's'}  ${link}`);
+      });
+      complete = true;
+      if (values['keep-open']) console.log('Press Ctrl-C to stop the demo service.');
+      else console.log('Run data saved in ' + dirname(server.tokenPath));
+    } finally {
+      if (!complete || !values['keep-open']) await server.close();
+    }
     return;
   }
 

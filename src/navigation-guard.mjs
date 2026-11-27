@@ -1,7 +1,7 @@
 import { graphqlRead } from './graphql-read.mjs';
 import { isCommitAttribute, looksCommit } from './infer.mjs';
 import { onNode } from './prove.mjs';
-import { protectedRead, speculative } from '../extension/browser-policy.js';
+import { optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
 import { countCommitClicks, safeHeaders } from './guard.mjs';
 
 const mutations = /^(?:apply|buy|bid|add to (?:cart|bag|watchlist)|make (?:an? )?offer|cart|checkout|delete|remove|edit|save|sell|post|sign[ -]?up|my account|account|watch|purchase|message seller|subscribe)\b/i;
@@ -47,7 +47,10 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
   const teardownRequests = [];
   const pending = new Set();
   const writtenValues = new Set();
+  const optionQueries = new Set();
+  const optionRequests = [];
   let documentUrl;
+  let family;
   let documentVersion = 0;
   let fixtureEntry;
   const graphqlRequests = [];
@@ -58,18 +61,22 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
   const blocked = new Map();
   const released = new Map();
   let frozenAttempts = 0;
-  const abort = (route, reason) => {
+  function countBlock(reason) {
     blocked.set(reason, (blocked.get(reason) ?? 0) + 1);
+  }
+  function abort(route, reason) {
+    countBlock(reason);
     return route.abort('blockedbyclient').catch(() => {});
-  };
+  }
+  function recordTeardown(raw, method) {
+    const url = new URL(raw);
+    teardownRequests.push({ method, url: url.origin + url.pathname, outcome: 'blocked' });
+    frozenAttempts++;
+    return !['GET', 'HEAD'].includes(method) ? 'request method' : !readUrl(raw) ? 'protected destination' : 'teardown';
+  }
   async function intercept(route) {
     const request = route.request();
-    if (tearingDown) {
-      const url = new URL(request.url());
-      teardownRequests.push({ method: request.method(), url: url.origin + url.pathname, outcome: 'blocked' });
-      frozenAttempts++;
-      return abort(route, 'teardown');
-    }
+    if (tearingDown) return abort(route, recordTeardown(request.url(), request.method()));
     if (speculative(request.headers())) return abort(route, 'speculative request');
     if (!browsing) frozenAttempts++;
     const version = documentVersion;
@@ -81,10 +88,27 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
     if (graphRow) graphqlRequests.push(graphRow);
     const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
     const type = request.resourceType();
+    const optionLookup = !browsing && !fixtureEntry?.html && url &&
+      optionRead({ method: request.method(), url: url.href, body: request.postData(), resource: type }, family);
+    const query = optionLookup && url.searchParams.get('text');
+    const option = optionLookup && !request.isNavigationRequest() &&
+      request.frame() === page.mainFrame() && optionQueries.has(query) &&
+      new Set(url.searchParams.keys()).size === url.searchParams.size &&
+      [...url.searchParams].every(([key, value]) => key === 'text' && value === query ||
+        family === 'greenhouse' && (
+          key === 'layers' && /^(?:locality|localadmin|borough)(?:,(?:locality|localadmin|borough)){0,2}$/.test(value) ||
+          key === 'size' && /^\d{1,2}$/.test(value) ||
+          key === 'lang' && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(value) ||
+          key === 'api_key' && /^[a-z0-9_-]{8,80}$/i.test(value) &&
+            ![...writtenValues].some(typed => typed && value.toLowerCase().includes(typed))));
+    const optionRow = optionLookup && { method: 'GET', url: url.origin + url.pathname,
+      parameters: [...url.searchParams.keys()], outcome: 'blocked' };
+    if (optionRow) optionRequests.push(optionRow);
+    if (option) optionQueries.delete(query);
     const ashbyManifest = url?.hostname === 'cdn.ashbyprd.com' &&
       /^\/frontend_non_user\/[0-9a-f]{40}\/\.vite\/manifest\.json$/.test(url.pathname);
     if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) return abort(route, 'request method');
-    if (!url || !browsing) return abort(route, url ? 'page frozen' : 'protected destination');
+    if (!url || !browsing && !option) return abort(route, url ? 'page frozen' : 'protected destination');
     if (request.isNavigationRequest()) {
       if (!expected || request.url() !== expected || request.frame() !== page.mainFrame()) {
         return abort(route, 'unsolicited navigation');
@@ -106,11 +130,12 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
     try {
       const pageEntry = request.isNavigationRequest() ? fixtureEntry : null;
       if (pageEntry?.html !== undefined) return await route.fulfill({ headers: safeHeaders({ 'content-type': 'text/html' }, true), body: pageEntry.html });
-      if (tearingDown || (!browsing && !graphql?.read) || version !== documentVersion) return await abort(route, 'page frozen');
+      if (tearingDown || (!browsing && !graphql?.read && !option) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
       if (graphRow) graphRow.outcome = 'allowed';
       const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData });
       try {
+        if (optionRow) optionRow.status = response.status();
         if (response.status() >= 300 && response.status() < 400) {
           const location = response.headers().location;
           if (graphRow) graphRow.reason = 'resource redirect';
@@ -119,7 +144,8 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           return await route.fulfill({ status: 200, contentType: 'text/html', body: '' });
         }
         if (/\battachment\b/i.test(response.headers()['content-disposition'] ?? '')) return await abort(route, 'download');
-        return await route.fulfill({ response, headers: safeHeaders(response.headers(), request.isNavigationRequest()) });
+        await route.fulfill({ response, headers: safeHeaders(response.headers(), request.isNavigationRequest()) });
+        if (optionRow) optionRow.outcome = 'response';
       } finally {
         await response.dispose();
       }
@@ -141,14 +167,18 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
 
   return {
     recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
+    recordOptionQuery(query) {
+      if (!/^[\p{L}][\p{L}\p{M} .,'’()-]{1,99}$/u.test(query)) return;
+      optionQueries.add(query);
+      return () => optionQueries.delete(query);
+    },
+    optionReads() { return optionRequests.slice(); },
     async teardown() {
       tearingDown = true;
       browsing = false;
       finalFrames = await clickAudit();
       root.on('Fetch.requestPaused', ({ requestId, request }) => {
-        const url = new URL(request.url);
-        teardownRequests.push({ method: request.method, url: url.origin + url.pathname, outcome: 'blocked' });
-        frozenAttempts++;
+        countBlock(recordTeardown(request.url, request.method));
         const work = root.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
         pending.add(work);
         work.finally(() => pending.delete(work)).catch(() => {});
@@ -165,6 +195,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           const url = readUrl(destination);
           if (!url) throw Error('Protected navigation destination');
           documentUrl = url.href.split('#')[0];
+          family = /(^|\.)greenhouse\.io$/.test(url.hostname) ? 'greenhouse' : /(^|\.)lever\.co$/.test(url.hostname) ? 'lever' : undefined;
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
           fixtureEntry = await resolve?.(documentUrl);
@@ -175,6 +206,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           }
           if (!sameDocument && page.url() !== 'about:blank') priorFrames.push(...await clickAudit());
           documentVersion++;
+          optionQueries.clear();
           expected = documentUrl;
           redirect = undefined;
           browsing = true;
@@ -185,7 +217,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           } finally {
             if (!sameDocument) networkMs += performance.now() - started;
           }
-          if (!redirect) return { url: page.url(), status: response?.status(), networkMs };
+          if (!redirect) return { url: page.url(), status: response?.status(), networkMs, fixture: fixtureEntry?.html !== undefined };
           destination = redirect;
         }
         throw Error('Too many navigation redirects');
@@ -204,7 +236,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
       const writesReleased = (released.get('POST') ?? 0) - graphqlRequests.filter(row => row.outcome === 'allowed').length;
       const continuations = frames.reduce((sum, frame) => sum + (frame.continuations ?? 0), 0);
       const blockedClicks = frames.reduce((sum, frame) => sum + (frame.blockedClicks ?? 0), 0);
-      return { documents: documents.slice(), graphqlRequests: graphqlRequests.slice(), blocked: Object.fromEntries(blocked),
+      return { documents: documents.slice(), graphqlRequests: graphqlRequests.slice(), optionReads: optionRequests.slice(), blocked: Object.fromEntries(blocked),
         released: Object.fromEntries(released), teardownRequests: teardownRequests.slice(), writesReleased, frozenAttempts, continuations, blockedClicks,
         clicks: frames.flatMap(frame => frame.clicks ?? []), commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
           (page.url() === 'about:blank' || frames.every(frame => typeof frame.commitClicks === 'number')) };

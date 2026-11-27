@@ -23,7 +23,7 @@ const aliases = {
   authorized: /\b(?:authori[sz](?:ed|ation)|eligib\w*|right) (?:legally )?to work\b|\blegal right to work\b/,
   sponsor: /\b(?:require|need|seek)\b.*\bsponsor(?:ship)?\b/,
   relocate: /\b(?:willing|open|able) to relocate\b/,
-  source: /^(?:please (?:tell us )?)?how did you (?:first )?(?:hear (?:about|of)|learn about|find)\b|^source$|^please tell us how you heard about this opportunity\.$/,
+  source: /^(?:please (?:tell us )?)?(?:how|where) did you (?:first )?(?:hear (?:about|of)|learn about|find)\b|^source$|^please tell us how you heard about this opportunity\.$/,
   consent: /^(?:i (?:agree|consent|acknowledge|understand)|do you (?:agree|consent|acknowledge)|by selecting)\b.*\bcandidate privacy policy\b|^airbnb candidate privacy policy$/,
   salary: /^(?:what (?:is|are) (?:your|the) )?(?:salary expectations?|desired salary|expected (?:annual )?(?:salary|compensation))\??$/,
   availability: /^(?:when can you (?:start|begin)|notice period)\??$/,
@@ -47,10 +47,17 @@ const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)
 const personalDisclosure = /\b(?:gender|ethnicity|ethnicities|ethnic group|veteran|disability|latino|transgender|sexual orientation|race|pronouns?|demographic data|military status|lgbtq)\b/i;
 const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b|^(?:i acknowledge|acknowledge\/confirm|i confirm i have read the above\.)$/i;
 const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
+const membershipQuestion = /\b(?:based|located|living|live|reside)\s+in\s+(?:any|one)\s+of\s+(?:the\s+)?(?:following|these)\s+(?:countries|states|cities|locations)\b/i;
+const authorizationBasis = /\b(?:describes your work authorization|basis of your work authorization)\b/i;
 
 export function compatible(field, key, data) {
   if (!Object.hasOwn(data, key) || data[key] == null) return false;
-  if (field.kind === 'file') return ['resume', 'photo'].includes(key);
+  if (['location', 'city', 'state', 'country'].includes(key) && membershipQuestion.test(field.question)) return false;
+  if (authorizationBasis.test(field.question) && (key !== 'authorized' || /^(?:yes|no|true|false)$/i.test(data[key]))) return false;
+  if (field.kind === 'file') {
+    if (/cover[-_ ]*letter|autofill/i.test([field.question, field.node.attrs.id, field.node.attrs.name, field.reference?.label].join(' '))) return false;
+    return ['resume', 'photo'].includes(key) && (key === 'resume' || !field.reference?.key || field.reference.key === key);
+  }
   if (['resume', 'photo'].includes(key)) return false;
   if (field.kind === 'toggle') return typeof data[key] === 'boolean' || /^(yes|no)$/i.test(data[key]);
   return !Array.isArray(data[key]) && typeof data[key] !== 'object';
@@ -125,9 +132,10 @@ export function bindingFields(entry, controls, nodes, data) {
     const listTitle = listQuestion?.attrs?.['aria-labelledby'];
     const groupLabel = listTitle && textOf(nodes.find(n => n.frame === node.frame && n.attrs.id === listTitle));
     const messagingChoice = entry.family === 'ashby' && /^(?:smsConsent|whatsAppConsent)$/.test(a.name ?? '');
-    const question = messagingChoice ? label : radio ? title || (checkboxQuestion ? group : reference?.label) || label :
+    const question = messagingChoice ? label : (kind === 'file' && /^attach$/i.test(label) && reference?.label) ||
+      (radio ? title || (checkboxQuestion ? group : reference?.label) || label :
       title && ['lever', 'ashby'].includes(entry.family) ? title :
-      label && !/^(?:type your response|start typing\.{3}|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label;
+      label && !/^(?:type your response|start typing\.{3}|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label);
     if (entry.family === 'greenhouse' && kind === 'toggle' && /^[a-z]{2,3}$/i.test(a.value ?? '') && title) continue;
     if (kind === 'toggle' && groupLabel && groupLabel !== question && !checkboxQuestion) continue;
     if (entry.family === 'greenhouse' && kind === 'text' && !['tel', 'email'].includes(a.type)) {
@@ -150,8 +158,9 @@ export function bindingFields(entry, controls, nodes, data) {
       required: Boolean(required), choices: [control],
       reference, fixtureKey: fixture ? reference?.key : undefined };
     field.rule = rule(field, entry, data);
-    const hardSkip = messagingChoice || personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
-      separateAnswer.test(field.question) || kind === 'file' && /cover letter|autofill/i.test(field.question);
+    const fileExcluded = kind === 'file' && /cover[-_ ]*letter|autofill/i.test([field.question, a.id, a.name].join(' '));
+    const hardSkip = messagingChoice || membershipQuestion.test(field.question) || personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
+      separateAnswer.test(field.question) || fileExcluded;
     if (hardSkip) field.rule = field.required ? { 'needs-answer': field.question } : 'skip';
     if (radioKey) byRadio.set(radioKey, field);
     result.push(field);

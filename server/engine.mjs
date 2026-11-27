@@ -100,6 +100,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
     session.actor.optionReads = target.optionReads;
     session.actor.recordValue = target.recordValue;
+    session.actor.recordOptionQuery = target.recordOptionQuery;
     const compile = await measured(async () => {
       await refresh(session, true);
       const shape = fingerprint(entry.family, session.controls);

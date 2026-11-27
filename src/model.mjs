@@ -6,6 +6,7 @@ import { request } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { setTimeout as delay } from 'node:timers/promises';
 import { measured, pause, swapReady } from './timing.mjs';
 
 const model = 'claude-opus-5-5';
@@ -126,8 +127,9 @@ export async function local(input, endpoint, schema, model = qwen3) {
   return { model: model.name, bindings: parse(output), output, usage: body.usage, serverTiming: body.timings };
 }
 
-export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log' } = {}) {
+export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log', signal } = {}) {
   await swapReady();
+  signal?.throwIfAborted();
   const root = process.env.FC_LLAMA_HOME ?? join(homedir(), '.local/share/form-compiler-f1');
   const build = 'b12814';
   const exe = join(root, 'bin', 'llama-' + build);
@@ -151,8 +153,10 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
       child.once('exit', code => resolve(code));
     });
     for (let attempt = 0; attempt < 600; attempt++) {
+      signal?.throwIfAborted();
       if (await Promise.race([exit.then(() => true), pause(0).then(() => false)])) throw Error('llama-server exited during model load');
-      const response = await socketRequest(socketPath, '/health', { signal: AbortSignal.timeout(500) }).catch(() => null);
+      const deadline = AbortSignal.timeout(500);
+      const response = await socketRequest(socketPath, '/health', { signal: signal ? AbortSignal.any([signal, deadline]) : deadline }).catch(() => null);
       if (response?.ok) return;
       await pause(250);
     }
@@ -161,7 +165,7 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   let stopped;
   const stop = () => stopped ??= (async () => {
     if (child?.exitCode == null && child?.signalCode == null) child?.kill('SIGTERM');
-    if (await Promise.race([exit.then(() => false), pause(4000).then(() => true)])) child.kill('SIGKILL');
+    if (await Promise.race([exit.then(() => false), delay(4000, true, { ref: false })])) child.kill('SIGKILL');
     await exit;
     log.end();
     await rm(directory, { recursive: true, force: true });
@@ -169,5 +173,5 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   if (timing.error) await stop();
   const endpoint = (path, options) => socketRequest(socketPath, path,
     { ...options, headers: { ...options.headers, Authorization: 'Bearer ' + apiKey } });
-  return { ask: (input, schema) => local(input, endpoint, schema, model), socketPath, timing, stop };
+  return { ask: (input, schema) => local(input, endpoint, schema, model), socketPath, timing, exited: exit, stop };
 }

@@ -50,14 +50,38 @@ export function matches(key, asked, actual, family) {
 }
 
 export function cityLocation(city, data) {
-  return clean(data?.location).toLowerCase().startsWith(clean(city).toLowerCase() + ',') ? data.location : undefined;
+  const locality = clean(city);
+  if (!locality) return;
+  if (clean(data?.location).toLowerCase().startsWith(locality.toLowerCase() + ',')) return data.location;
+  const state = clean(data?.state);
+  const country = clean(data?.country);
+  if (state && country) return [locality, state, country].join(', ');
+}
+
+const dispatchWorld = 'fc-dispatch';
+const isolatedWorlds = new WeakMap();
+
+export function trackDispatchWorlds(session) {
+  if (isolatedWorlds.has(session)) return;
+  const worlds = new Map();
+  isolatedWorlds.set(session, worlds);
+  session.on('Runtime.executionContextCreated', ({ context }) => {
+    if (context.name === dispatchWorld && context.auxData?.type === 'isolated') {
+      worlds.set(context.auxData.frameId, context.id);
+    }
+  });
+  session.on('Runtime.executionContextDestroyed', ({ executionContextId }) => {
+    for (const [frame, id] of worlds) if (id === executionContextId) worlds.delete(frame);
+  });
+  session.on('Runtime.executionContextsCleared', () => worlds.clear());
 }
 
 export async function onNode(node, fn, args = [], { isolated = false } = {}) {
   const { session, backend } = node;
-  const world = isolated && await session.send('Page.createIsolatedWorld', { frameId: node.frame, worldName: 'fc-dispatch' });
+  const executionContextId = isolated ? isolatedWorlds.get(session)?.get(node.frame) ??
+    (await session.send('Page.createIsolatedWorld', { frameId: node.frame, worldName: dispatchWorld })).executionContextId : undefined;
   const { object } = await session.send('DOM.resolveNode', { backendNodeId: backend,
-    ...(world ? { executionContextId: world.executionContextId } : {}) });
+    ...(executionContextId === undefined ? {} : { executionContextId }) });
   try {
     const result = await session.send('Runtime.callFunctionOn', {
       objectId: object.objectId, functionDeclaration: fn.toString(),
@@ -66,7 +90,7 @@ export async function onNode(node, fn, args = [], { isolated = false } = {}) {
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description ?? 'Browser evaluation failed');
     return result.result.value;
   } finally {
-    await session.send('Runtime.releaseObject', { objectId: object.objectId }).catch(() => {});
+    session.send('Runtime.releaseObject', { objectId: object.objectId }).catch(() => {});
   }
 }
 

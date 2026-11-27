@@ -3,6 +3,7 @@ import { graphqlRead } from '../src/graphql-read.mjs';
 import { clickOptions, countCommitClicks, installClickFence } from '../src/guard.mjs';
 import { attachment, channelSource, fencedHeaders, optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
 import { observeSessions } from '../src/observe.mjs';
+import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
@@ -41,6 +42,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
   let documentStatus;
   let documentFrame;
   let documentUrl;
+  let pageSignal = 0;
+  let wake;
   let navigationError;
   let failure;
   const sessionState = () => ({ contexts: new Map(), inflight: new Map() });
@@ -59,6 +62,22 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
     pending.add(work);
     work.finally(() => pending.delete(work));
   };
+  function changed() {
+    pageSignal++;
+    wake?.();
+  }
+  function nextPageSignal(previous, interval) {
+    if (pageSignal !== previous) return;
+    return new Promise(resolve => {
+      const timer = setTimeout(complete, interval);
+      function complete() {
+        clearTimeout(timer);
+        wake = undefined;
+        resolve();
+      }
+      wake = complete;
+    });
+  }
 
   async function intercept(cdp, event) {
     const { requestId, request, resourceType, responseStatusCode, responseErrorReason, frameId } = event;
@@ -145,9 +164,15 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
 
   async function setup(cdp) {
     const { contexts } = sessions.get(cdp);
-    if (cdp === root) cdp.on('Page.frameNavigated', ({ frame }) => {
-      if (!frame.parentId && frame.id === documentFrame) documentUrl = frame.url;
-    });
+    trackDispatchWorlds(cdp);
+    if (cdp === root) {
+      cdp.on('Page.frameNavigated', ({ frame }) => {
+        if (!frame.parentId && frame.id === documentFrame) documentUrl = frame.url;
+        if (!frame.parentId) changed();
+      });
+      cdp.on('Page.domContentEventFired', changed);
+      cdp.on('Page.loadEventFired', changed);
+    }
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
     if (shared) cdp.on('Runtime.bindingCalled', ({ name, payload }) => {
       if (name !== '__fcTeardownAttempt' || !tearingDown) return;
@@ -167,9 +192,12 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       track(setup(child).then(() => child.send('Runtime.runIfWaitingForDebugger')));
     }, child => sessions.delete(child));
     await Promise.all([
-      cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
-      cdp.send('Network.setBypassServiceWorker', { bypass: true }),
-      cdp.send('Network.setCacheDisabled', { cacheDisabled: true }),
+      ...(!shared ? [
+        cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
+        cdp.send('Network.setBypassServiceWorker', { bypass: true }),
+        cdp.send('Network.setCacheDisabled', { cacheDisabled: true }),
+        cdp.autoAttach(),
+      ] : []),
       cdp.send('Page.enable'),
       cdp.send('Page.addScriptToEvaluateOnNewDocument', {
         source: (shared ? '' : channelSource(false)) + guardSource, runImmediately: true,
@@ -177,7 +205,6 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
       ...(!shared ? [cdp.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] })] : []),
       ...(!shared && cdp === root ? [cdp.send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
       cdp.send('Runtime.enable'),
-      cdp.autoAttach(),
     ]);
   }
 
@@ -191,6 +218,14 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
     [...contexts.keys()].map(id => evaluate(cdp, expression, id).catch(() => ({ unreadable: true })))));
 
   async function drain() { while (pending.size) await Promise.all(pending); }
+  async function reached(expression, deadline, interval) {
+    do {
+      const previous = pageSignal;
+      if (await evaluate(root, expression).catch(() => false)) return true;
+      if (failure || Date.now() >= deadline) return false;
+      await nextPageSignal(previous, interval);
+    } while (true);
+  }
   function finish() {
     return closing ??= (async () => {
       tearingDown = true;
@@ -227,7 +262,8 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false 
         const ready = entry.html ? `document.readyState === 'complete'` :
           `document.readyState === 'complete' || (document.readyState === 'interactive' && !!document.querySelector(${JSON.stringify(controls)}))`;
         const location = `location.href !== 'about:blank' && (${ready})`;
-        while (!failure && !await evaluate(root, location).catch(() => false) && Date.now() < deadline) await pause(15);
+        if (entry.html) await reached(location, deadline, 15);
+        else while (!failure && !await evaluate(root, location).catch(() => false) && Date.now() < deadline) await pause(15);
         if (!entry.html) {
           while (!failure && !await evaluate(root, `!!document.querySelector(${JSON.stringify(controls)})`).catch(() => false) &&
             Date.now() < deadline) await pause(75);

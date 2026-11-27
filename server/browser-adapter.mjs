@@ -7,6 +7,7 @@ import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
 import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
+import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
 export function launch() {
@@ -69,9 +70,9 @@ export async function playwrightBrowser() {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(channelSource(false));
-        await context.addInitScript(installClickFence, { ...clickOptions, continuationKey });
-        if (continuations) await context.addInitScript(installFileProof);
+        await context.addInitScript(channelSource(false) +
+          `(${installClickFence}) (${JSON.stringify({ ...clickOptions, continuationKey })});` +
+          (continuations ? `(${installFileProof})();` : ''));
         const page = await context.newPage();
         const root = await context.newCDPSession(page);
         await Promise.all([
@@ -85,6 +86,13 @@ export async function playwrightBrowser() {
         async function readNavigation(url) {
           try {
             const landing = await navigation.load(url);
+            if (/(^|\.)greenhouse\.io$/.test(new URL(landing.url).hostname) && continuations &&
+                !landing.fixture && landing.status < 400) {
+              await page.waitForFunction(() => {
+                const input = document.querySelector('input.select__input, input[type=email]');
+                return input && Object.keys(input).some(key => key.startsWith('__reactProps$'));
+              }, null, { timeout: 2400 }).catch(() => {});
+            }
             if (new URL(landing.url).hostname === 'jobs.ashbyhq.com' && landing.status < 400) {
               const selector = new URL(landing.url).pathname.endsWith('/application')
                 ? 'main form input:not([type=hidden]),main form textarea'
@@ -148,6 +156,8 @@ export async function playwrightBrowser() {
             return { html, ax };
           },
           recordValue: value => navigation.recordValue(value),
+          recordOptionQuery: query => navigation.recordOptionQuery(query),
+          optionReads: () => navigation.optionReads(),
           navigationAudit: () => navigation.audit(),
           audit: () => navigation.audit(),
           inspectGate: () => Promise.all(page.frames().map(frame => frame.evaluate(() => ({
@@ -187,7 +197,12 @@ async function observePlaywright(page, sessions, withListeners = true) {
   const frames = page.frames();
   for (const frame of frames) {
     if (sessions.has(frame)) continue;
-    try { sessions.set(frame, await page.context().newCDPSession(frame)); }
+    try {
+      const session = await page.context().newCDPSession(frame);
+      trackDispatchWorlds(session);
+      await session.send('Runtime.enable');
+      sessions.set(frame, session);
+    }
     catch (error) {
       if (frame === page.mainFrame()) throw error;
     }

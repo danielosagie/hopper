@@ -9,6 +9,7 @@ import { playwrightBrowser } from './browser-adapter.mjs';
 import { defaultDirectory, maxSessions as defaultMaxSessions, port as defaultPort } from './config.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
 import { localBinder } from './model.mjs';
+import { warmNavigation } from './navigation.mjs';
 import { extensionBrowser } from './extension-adapter.mjs';
 import { browserPool } from './pool.mjs';
 import { createService } from './service.mjs';
@@ -52,7 +53,9 @@ async function body(request) {
   throw badRequest('Provide a JSON object.');
 }
 
-function routes({ service, store, directory, token, server, traces }) {
+const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
+
+function routes({ service, store, directory, token, server, traces, binder }) {
   return async (request, response) => {
     try {
       const port = server.address().port;
@@ -73,6 +76,15 @@ function routes({ service, store, directory, token, server, traces }) {
       if (!authorized(request.headers.authorization, token)) {
         response.setHeader('WWW-Authenticate', 'Bearer');
         throw new HttpError(401, 'unauthorized', 'Provide the local bearer token.');
+      }
+      if (method === 'GET' && path === '/v1/health') {
+        return send(response, 200, { model: binder.health() });
+      }
+      if (method === 'POST' && modelRoutes.has(path) &&
+          ['starting', 'reloading'].includes(binder.health().status)) {
+        response.setHeader('Retry-After', '1');
+        request.resume();
+        throw new HttpError(503, 'model_loading', 'The local model is loading. Retry when it is ready.');
       }
       const parts = path.split('/').slice(1);
       const [, name, encodedId, operation, sequence] = parts;
@@ -126,7 +138,9 @@ function routes({ service, store, directory, token, server, traces }) {
         if (parts.length === 2) {
           const limit = Number(url.searchParams.get('limit') ?? 50);
           if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw badRequest('Set limit between 1 and 200.');
-          return send(response, 200, { runs: store.list(limit) });
+          const kind = url.searchParams.get('kind');
+          if (kind && !['do', 'extract'].includes(kind)) throw badRequest('Set kind to do or extract.');
+          return send(response, 200, { runs: store.list(limit, kind) });
         }
         if (id && parts.length === 3) {
           const run = store.get(id);
@@ -166,7 +180,7 @@ function routes({ service, store, directory, token, server, traces }) {
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
   model = true, modelUrl, ask, verify = model && !ask ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
-  admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction,
+  admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -175,7 +189,7 @@ export async function startServer({
   const token = await readOrCreateToken(tokenPath);
   const pairingTokenPath = join(directory, 'pairing-token');
   const pairingToken = await readOrCreateToken(pairingTokenPath);
-  const binder = localBinder(directory, { model, modelUrl });
+  const binder = localBinder(directory, { model, modelUrl, start: startModel, injected: Boolean(ask) });
   const traces = await startTraceWriter(directory, migrate);
   let store;
   let pool;
@@ -189,7 +203,8 @@ export async function startServer({
     pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
     service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
       admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction });
-    const route = routes({ service, store, directory, token, server, traces });
+    warmNavigation();
+    const route = routes({ service, store, directory, token, server, traces, binder });
     server.on('request', (request, response) => {
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
       const running = route(request, response);
@@ -208,10 +223,12 @@ export async function startServer({
     throw error;
   }
   let closing;
+  const modelReady = binder.warm?.() ?? Promise.resolve();
   return {
     url: `http://127.0.0.1:${server.address().port}`,
     tokenPath,
     pairingTokenPath,
+    modelReady,
     service,
     close() {
       closing ??= (async () => {

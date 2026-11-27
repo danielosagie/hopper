@@ -41,6 +41,8 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const proof = [];
   const needs = [];
   const steps = [];
+  const plans = [];
+  const cache = [];
   let modelCalls = 0;
   let cap;
   let nav;
@@ -96,6 +98,8 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         visited.add(step);
         const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry) });
         const fields = fill.proof.filter(field => field.asked !== undefined || field.required);
+        if (fill.cache) cache.push({ step, ...fill.cache });
+        if (fill.plan && fill.result?.suppliedComplete) plans.push(fill.plan);
         proof.push(...fields.map(field => ({ step, ...field })));
         needs.push(...fill.needs.map(field => ({ step, field })));
         partial ||= fields.some(field => field.asked !== undefined && !field.match);
@@ -148,5 +152,5 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
   return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, result, timings,
-    safety, modelCalls, gate, error }, steps, edges: nav?.edges ?? [], terminal: nav?.terminal };
+    safety, modelCalls, cache, gate, error }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }
