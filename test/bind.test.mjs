@@ -7,7 +7,6 @@ test('screening rules agree with the frozen labels for contact synonyms and dist
   const rows = JSON.parse(await readFile('evidence/f4/binding-labels.json'));
   const profile = JSON.parse(await readFile('fixtures/profile.json'));
   const samples = [
-    'Preferred Name *',
     'Link to your Github profile',
     'Link to your LinkedIn profile',
     'Please provide the name of your current (or most recent) company *',

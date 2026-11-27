@@ -4,7 +4,7 @@ import { bankEntry } from '../server/task-answer-bank.mjs';
 import { taskFieldAnswers } from '../server/task-questions.mjs';
 import { scoreRoles, selectRoles } from '../server/task-ranking.mjs';
 import { locationResponses } from '../extension/offline-location.js';
-import { compatible } from '../src/bind.mjs';
+import { bindingFields, compatible } from '../src/bind.mjs';
 import { matches } from '../src/prove.mjs';
 
 test('rank caps company aliases and ranks similar titles below a distinct role', () => {
@@ -100,9 +100,11 @@ test('a sealed document can read a cached location with no browser request', { t
 
 test('a preferred name and future sponsorship use the corresponding profile facts', () => {
   const data = { first: 'Morgan', authorized: 'Yes', sponsor: 'No', country: 'United States' };
-  const name = { kind: 'text', question: 'Preferred Name *', node: { attrs: { type: 'text' } } };
-  assert.equal(compatible(name, 'first', data), false);
-  assert.equal(compatible(name, 'preferredName', { ...data, preferredName: 'Mo' }), true);
+  const node = { type: 1, tag: 'input', visible: true, attrs: { type: 'text' }, children: [], frame: 1 };
+  const name = { node, id: 1, kind: 'text', label: 'Preferred Name *', group: 'Application' };
+  const bindName = values => bindingFields({ family: 'ashby' }, [name], [node], values).fields[0].rule;
+  assert.equal(bindName(data), undefined);
+  assert.equal(bindName({ ...data, preferredName: 'Mo' }), 'preferredName');
   const future = controlFor('Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States? *', ['Yes', 'No']);
   assert.equal(compatible(future, 'authorized', data), false);
   assert.equal(compatible(future, 'sponsor', data), true);
