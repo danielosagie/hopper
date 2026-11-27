@@ -1,28 +1,20 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { clock, measured } from '../src/timing.mjs';
-import { locator } from '../src/locators.mjs';
+import { measured } from '../src/timing.mjs';
 import { allowNonLoopbackCommits, approvalTtlMs, proposalHoldMs } from './config.mjs';
 import { badRequest, HttpError } from './errors.mjs';
 
 export const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export const screenshotUrl = (id, sequence) => `/v1/runs/${id}/screenshots/${sequence}`;
 
-export function describeControl(control) {
-  const stable = locator(control);
-  return { label: control.label, role: control.node.attrs.role || (control.kind === 'link' ? 'link' : 'button'),
-    locator: stable, structuralKey: hash(stable.position) };
-}
-
-export function pageValues(controls) {
-  return controls.filter(control => !control.commit && !control.popup && ['text', 'dropdown', 'toggle', 'choice', 'file'].includes(control.kind))
-    .map(({ id, kind, label, value }) => ({ id, kind, label, onPage: value }));
-}
-
-export function commitProposal(runId, url, fingerprint, control, proof, sequence) {
-  return { id: runId, runId, url, fingerprint, control, proofHash: hash(proof), screenshot: screenshotUrl(runId, sequence) };
+export function commitProposal(runId, expected, rows, sequence) {
+  const { url, markup, control, fields, endpoint, method, standard } = expected;
+  const proof = { rows, values: fields };
+  return { id: runId, runId, url, fingerprint: hash(markup), control, proofHash: hash(proof), proof,
+    document: { markup, endpoint, method, standard }, screenshot: screenshotUrl(runId, sequence) };
 }
 
 const messages = {
+  proposal_limit: 'The browser pool has no free approval slot.',
   proposal_expired: 'The fixture session expired. Start a new dry run.',
   approval_exists: 'This proposal already has an approval. Start a new dry run.',
   invalid_approval: 'The approval token is unknown.',
@@ -36,11 +28,15 @@ const messages = {
   commit_unconfirmed: 'The fixture did not confirm the write. The token cannot be used again.',
 };
 const denied = (code, status = 409) => new HttpError(status, code, messages[code]);
+export const proposalRefusal = { code: 'commit_loopback_only', message: messages.commit_loopback_only };
 
-export function approvals({ store, engine, fixtureRegistry, ttl = approvalTtlMs }) {
-  if (!Number.isSafeInteger(ttl) || ttl < 1 || ttl > proposalHoldMs) throw Error('Invalid approval lifetime.');
+export function approvals({ store, engine, fixtureRegistry, limit = 0, ttl = approvalTtlMs, holdMs = proposalHoldMs }) {
+  if (!Number.isSafeInteger(holdMs) || holdMs < 1 || holdMs > proposalHoldMs ||
+      !Number.isSafeInteger(ttl) || ttl < 1 || ttl > holdMs) throw Error('Invalid approval lifetime.');
   const held = new Map();
   const releases = new Set();
+  let reserved = 0;
+
   function take(id) {
     const live = held.get(id);
     if (live) {
@@ -50,36 +46,78 @@ export function approvals({ store, engine, fixtureRegistry, ttl = approvalTtlMs 
     return live;
   }
   function close(live) {
-    const release = engine.close(live.session);
+    const release = engine.close(live.session).finally(live.releaseSlot);
     releases.add(release);
     release.finally(() => releases.delete(release)).catch(() => {});
     return release;
   }
+  function expireAt(id, live, deadline) {
+    clearTimeout(live.timer);
+    live.timer = setTimeout(() => {
+      if (performance.now() < deadline) return expireAt(id, live, deadline);
+      if (take(id)) void close(live).catch(() => {});
+    }, Math.ceil(deadline - performance.now())).unref();
+  }
+  function proposalFor(id) {
+    if (typeof id !== 'string' || !id) throw badRequest('Provide a proposalId.');
+    const { proposal, proposalRefusal: refusal } = store.get(id) ?? {};
+    if (refusal || proposal && !fixtureRegistry()?.page(proposal.url)) throw denied('commit_loopback_only', 403);
+    if (!proposal) throw new HttpError(404, 'proposal_not_found', 'The commit proposal was not found.');
+    return proposal;
+  }
 
-  const fixtureFor = proposal => fixtureRegistry()?.page(proposal?.url);
   return {
-    hold(proposal, session, expected, proof) {
-      const live = { session, expected, proof, until: Date.now() + proposalHoldMs };
-      live.timer = setTimeout(() => { if (take(proposal.id)) void close(live).catch(() => {}); }, proposalHoldMs).unref();
+    reserve() {
+      if (reserved >= limit) throw denied('proposal_limit', 429);
+      reserved++;
+      let released = false;
+      return () => {
+        if (released) return;
+        released = true;
+        reserved--;
+      };
+    },
+    hold(proposal, session, browserClock, releaseSlot) {
+      const live = { session, browserClock, releaseSlot, digest: hash(proposal), until: performance.now() + holdMs };
       held.set(proposal.id, live);
+      expireAt(proposal.id, live, live.until);
       return () => {
         if (take(proposal.id)) return close(live);
       };
     },
-    approve(id) {
-      if (typeof id !== 'string' || !id) throw badRequest('Provide a proposalId.');
-      const proposal = store.get(id)?.proposal;
-      if (!proposal) throw new HttpError(404, 'proposal_not_found', 'The commit proposal was not found.');
-      const now = Date.now();
+    async approve(id) {
       const live = held.get(id);
-      if (fixtureFor(proposal) && (!live || live.until <= now)) throw denied('proposal_expired', 410);
-      const expires = Math.min(now + ttl, live?.until ?? Infinity);
-      const token = randomBytes(32).toString('base64url');
-      const info = { proposalId: id, issuedAt: new Date(now).toISOString(), expiresAt: new Date(expires).toISOString(), ttlMs: expires - now };
-      if (!store.issueApproval(id, hash(token), now, expires, { phase: 'approval', approval: info, actions: [] })) {
-        throw denied('approval_exists');
+      try {
+        const proposal = proposalFor(id);
+        const now = performance.now();
+        if (!live || live.until <= now) throw denied('proposal_expired', 410);
+        if (live.approval) throw denied('approval_exists');
+        if (hash(proposal) !== live.digest) throw denied('page_changed');
+        const expires = Math.min(now + ttl, live.until);
+        const token = randomBytes(32).toString('base64url');
+        const issuedAt = new Date();
+        const ttlMs = Math.floor(expires - now);
+        const info = { proposalId: id, issuedAt: issuedAt.toISOString(),
+          expiresAt: new Date(+issuedAt + ttlMs).toISOString(), ttlMs };
+        if (!store.issueApproval(id, hash(token), +issuedAt, +issuedAt + ttlMs,
+          { phase: 'approval', approval: info, actions: [] })) throw denied('approval_exists');
+        live.approval = { start: now, expires };
+        expireAt(id, live, expires);
+        return { ...info, token };
+      } catch (error) {
+        if (live && error.code !== 'approval_exists' && take(id)) await close(live).catch(() => {});
+        throw error;
       }
-      return { ...info, token };
+    },
+    async reject(id) {
+      const live = take(id);
+      try {
+        proposalFor(id);
+        if (!live || performance.now() >= (live.approval?.expires ?? live.until)) throw denied('proposal_expired', 410);
+        store.appendStep(id, { phase: 'approval', approval: { status: 'rejected', issuedAt: new Date().toISOString() }, actions: [] });
+      } finally {
+        if (live) await close(live);
+      }
     },
     async commit(token) {
       if (typeof token !== 'string' || !/^[\w-]{43}$/.test(token)) throw badRequest('Provide an approval token.');
@@ -87,8 +125,7 @@ export function approvals({ store, engine, fixtureRegistry, ttl = approvalTtlMs 
       const approval = store.approval(tokenHash);
       if (!approval) throw denied('invalid_approval', 404);
       const id = approval.proposal_id;
-      const now = Date.now();
-      const trace = { proposalId: id, at: new Date(now).toISOString(), approvalAgeMs: now - approval.issued_at };
+      const trace = { proposalId: id, at: new Date().toISOString() };
       let sequence;
       const record = () => {
         const entry = { phase: 'commit', commit: trace, actions: [] };
@@ -98,27 +135,31 @@ export function approvals({ store, engine, fixtureRegistry, ttl = approvalTtlMs 
       let live;
       try {
         if (approval.used_at !== null) throw denied('approval_used');
-        if (approval.expires_at <= now) {
-          live = take(id);
-          throw denied('approval_expired', 410);
-        }
-        if (!store.useApproval(tokenHash, now)) throw denied('approval_used');
+        live = take(id);
+        const current = live?.approval;
+        const now = performance.now();
+        if (!current || now >= current.expires) throw denied('approval_expired', 410);
+        if (!store.useApproval(tokenHash)) throw denied('approval_used');
+        trace.approvalAgeMs = now - current.start;
         trace.status = 'checking';
         record();
         const proposal = store.get(id)?.proposal;
         const fixtures = fixtureRegistry();
-        const fixture = fixtureFor(proposal);
+        const fixture = fixtures?.page(proposal?.url);
         if (!fixture) {
           if (!allowNonLoopbackCommits) throw denied('commit_loopback_only', 403);
           throw denied('commit_blocked');
         }
-        live = take(id);
-        if (!live) throw denied('proposal_expired', 410);
-        const { expected, session, proof } = live;
-        if (proposal.fingerprint !== hash(expected.markup) || proposal.proofHash !== hash(proof) ||
-            hash(proposal.control) !== hash(expected.control)) throw denied('page_changed');
+        const { session, browserClock } = live;
+        if (typeof proposal.document?.markup !== 'string' || !proposal.proof ||
+            proposal.fingerprint !== hash(proposal.document.markup) || proposal.proofHash !== hash(proposal.proof) ||
+            hash(proposal) !== live.digest) throw denied('page_changed');
+        const expected = { ...proposal.document, url: proposal.url, control: proposal.control, fields: proposal.proof.values };
+        // The local receipt is after the browser sample, so transit time shortens the in-page deadline.
+        const deadline = browserClock.remote + (current.expires - browserClock.local);
+        if (performance.now() >= current.expires) throw denied('approval_expired', 410);
         const click = await measured(() => session.target.fixtureAction({
-          op: 'commit', url: proposal.url, endpoint: fixture.endpoint, expected, expiresAt: approval.expires_at,
+          op: 'commit', url: proposal.url, endpoint: fixture.endpoint, expected, deadline,
         }));
         trace.reproof = click.timing;
         const audit = await measured(async () => {
@@ -134,7 +175,7 @@ export function approvals({ store, engine, fixtureRegistry, ttl = approvalTtlMs 
             trace.browser.writesReleased || hash(payload) !== hash(expected.fields.map(([name, , , value]) => [name, value]))) {
           throw denied('commit_blocked');
         }
-        if (Date.now() >= approval.expires_at) throw denied('approval_expired', 410);
+        if (performance.now() >= current.expires) throw denied('approval_expired', 410);
         trace.network = { method: 'POST', url: new URL(fixture.endpoint, fixture.url).href, outcome: 'attempted', payloadHash: hash(payload) };
         record();
         const network = await measured(() => fixtures.release(fixture, payload));

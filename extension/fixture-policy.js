@@ -15,95 +15,147 @@ export const fixtureExpression = (key, command) =>
 
 // Installed in the main world before page scripts, only on dedicated fixture targets.
 export function installFixtureAction(key, stop, counts) {
-  const query = Document.prototype.querySelectorAll;
-  const byId = Document.prototype.getElementById;
-  const attr = Element.prototype.getAttribute;
-  const rects = Element.prototype.getClientRects;
-  const click = HTMLElement.prototype.click;
-  const FormEntries = window.FormData;
-  const stringify = JSON.stringify;
-  const now = Date.now;
-  const children = Object.getOwnPropertyDescriptor(Element.prototype, 'children').get;
-  const markup = Object.getOwnPropertyDescriptor(Element.prototype, 'outerHTML').get;
-  const text = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText').get;
-  const submitter = Object.getOwnPropertyDescriptor(SubmitEvent.prototype, 'submitter').get;
-  const matches = Element.prototype.matches;
+  const bind = method => Function.prototype.call.bind(method);
+  const getter = (prototype, property) => bind(Object.getOwnPropertyDescriptor(prototype, property).get);
+  const query = bind(Document.prototype.querySelectorAll);
+  const findById = bind(Document.prototype.getElementById);
+  const create = bind(Document.prototype.createElement);
+  const attr = bind(Element.prototype.getAttribute);
+  const rects = bind(Element.prototype.getClientRects);
+  const closest = bind(Element.prototype.closest);
+  const matches = bind(Element.prototype.matches);
+  const contains = bind(Node.prototype.contains);
+  const click = bind(HTMLElement.prototype.click);
+  const rectCount = getter(DOMRectList.prototype, 'length');
+  const nodeCount = getter(NodeList.prototype, 'length');
+  const nodeAt = bind(NodeList.prototype.item);
+  const collectionCount = getter(HTMLCollection.prototype, 'length');
+  const collectionAt = bind(HTMLCollection.prototype.item);
+  const children = getter(Element.prototype, 'children');
+  const parent = getter(Node.prototype, 'parentElement');
+  const localName = getter(Element.prototype, 'localName');
+  const documentElement = getter(Document.prototype, 'documentElement');
+  const markup = getter(Element.prototype, 'outerHTML');
+  const text = getter(HTMLElement.prototype, 'innerText');
+  const hidden = getter(HTMLElement.prototype, 'hidden');
+  const associatedForm = getter(HTMLButtonElement.prototype, 'form');
+  const elements = getter(HTMLFormElement.prototype, 'elements');
+  const noValidate = getter(HTMLFormElement.prototype, 'noValidate');
+  const input = HTMLInputElement.prototype;
+  const textarea = HTMLTextAreaElement.prototype;
+  const readers = [input, textarea].map(prototype =>
+    ['name', 'type', 'value', 'disabled'].map(property => getter(prototype, property)));
+  const eventTarget = getter(Event.prototype, 'target');
+  const submitter = getter(SubmitEvent.prototype, 'submitter');
   const css = window.getComputedStyle.bind(window);
-  const entries = FormEntries.prototype.entries;
-  const find = id => byId.call(document, id);
+  const style = bind(CSSStyleDeclaration.prototype.getPropertyValue);
+  const trim = bind(String.prototype.trim);
+  const push = bind(Array.prototype.push);
+  const unshift = bind(Array.prototype.unshift);
+  const isArray = Array.isArray;
+  const isFinite = Number.isFinite;
+  const now = performance.now.bind(performance);
+  const FormEntries = window.FormData;
+  const entries = bind(FormEntries.prototype.entries);
+  const nextEntry = bind(Object.getPrototypeOf(entries(new FormEntries(create(document, 'form')))).next);
+  const find = id => findById(document, id);
+  const overrides = ['name', 'formaction', 'formmethod', 'formenctype', 'formtarget', 'formnovalidate'];
   let armedClick, armedSubmit, originalControl, lastSubmit, used;
   counts.approvedClicks = counts.approvedSubmits = 0;
 
   function state() {
-    const forms = query.call(document, 'form');
+    const forms = query(document, 'form');
     const button = find('fixture-commit');
     let control;
-    if (button && query.call(document, '#fixture-commit').length === 1 &&
-        matches.call(button, 'button[type=submit]:enabled:not([aria-disabled=true])') &&
-        !button.closest('[inert]') && rects.call(button).length && css(button).visibility === 'visible') {
+    if (button && nodeCount(query(document, '#fixture-commit')) === 1 &&
+        matches(button, 'button[type=submit]:enabled:not([aria-disabled=true])') &&
+        !closest(button, '[inert]') && rectCount(rects(button)) && style(css(button), 'visibility') === 'visible') {
       const path = [];
-      for (let element = button; element.parentElement; element = element.parentElement) {
-        path.unshift([element.localName, Array.prototype.indexOf.call(children.call(element.parentElement), element)]);
+      for (let element = button, container; (container = parent(element)); element = container) {
+        const siblings = children(container);
+        let index = 0;
+        while (collectionAt(siblings, index) !== element) index++;
+        unshift(path, [localName(element), index]);
       }
-      control = { role: attr.call(button, 'role') || 'button', label: (attr.call(button, 'aria-label') ?? text.call(button)).trim(),
+      control = { role: attr(button, 'role') || 'button', label: trim(attr(button, 'aria-label') ?? text(button)),
         locator: '#fixture-commit', structuralKey: path };
     }
-    const form = forms.length === 1 && forms[0];
-    const fields = form && Array.from(form.elements).filter(element => !matches.call(element, 'button')).map(element => [
-      element.name, element.localName, element.type, element.value, element.disabled,
-    ]);
-    return { url: location.href, markup: markup.call(document.documentElement), control, fields,
-      endpoint: form && attr.call(form, 'action'), method: form && attr.call(form, 'method'),
-      standard: Boolean(form && !attr.call(form, 'enctype') && !attr.call(form, 'target') && !form.noValidate &&
-        button?.form === form && ['name', 'formaction', 'formmethod', 'formenctype', 'formtarget', 'formnovalidate']
-          .every(name => !button.hasAttribute(name))) };
+    const form = nodeCount(forms) === 1 && nodeAt(forms, 0);
+    let standard = !!(form && control && !attr(form, 'enctype') && !attr(form, 'target') &&
+      !noValidate(form) && associatedForm(button) === form);
+    for (let i = 0; standard && i < overrides.length; i++) standard = attr(button, overrides[i]) === null;
+    const fields = [];
+    if (form) {
+      const controls = elements(form);
+      for (let i = 0; i < collectionCount(controls); i++) {
+        const field = collectionAt(controls, i);
+        const tag = localName(field);
+        if (tag === 'button') continue;
+        const read = tag === 'input' ? readers[0] : tag === 'textarea' ? readers[1] : undefined;
+        if (!read) { standard = false; break; }
+        push(fields, [read[0](field), tag, read[1](field), read[2](field), read[3](field)]);
+      }
+    }
+    return { url: location.href, markup: markup(documentElement(document)), control, fields,
+      endpoint: form && attr(form, 'action'), method: form && attr(form, 'method'), standard };
+  }
+
+  function same(a, b) {
+    if (a === b) return true;
+    if (!isArray(a) || !isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (!same(a[i], b[i])) return false;
+    return true;
   }
 
   function mismatch(expected, actual) {
     if (actual.url !== expected.url) return 'page_changed';
-    if (!actual.control || find('fixture-commit') !== originalControl ||
-        ['role', 'label', 'locator', 'structuralKey'].some(name =>
-          stringify(actual.control[name]) !== stringify(expected.control?.[name]))) return 'control_moved';
-    const keys = fields => fields && fields.map(([name, tag, type, , disabled]) => [name, tag, type, disabled]);
-    if (stringify(keys(actual.fields)) !== stringify(keys(expected.fields))) return 'page_changed';
-    if (stringify(actual.fields) !== stringify(expected.fields)) return 'field_changed';
+    const a = actual.control, b = expected.control;
+    if (!a || !b || find('fixture-commit') !== originalControl || a.role !== b.role || a.label !== b.label ||
+        a.locator !== b.locator || !same(a.structuralKey, b.structuralKey)) return 'control_moved';
+    if (actual.fields.length !== expected.fields.length) return 'page_changed';
+    for (let i = 0; i < actual.fields.length; i++) {
+      const x = actual.fields[i], y = expected.fields[i];
+      if (x[0] !== y[0] || x[1] !== y[1] || x[2] !== y[2] || x[4] !== y[4]) return 'page_changed';
+    }
+    if (!same(actual.fields, expected.fields)) return 'field_changed';
     if (actual.markup !== expected.markup || !actual.standard || actual.endpoint !== expected.endpoint ||
         actual.method !== 'post') return 'page_changed';
   }
 
-  Object.defineProperty(window, '__fcFixtureAction', { value(secret, { op, url, endpoint, expected, expiresAt }) {
+  Object.defineProperty(window, '__fcFixtureAction', { value(secret, { op, url, endpoint, expected, deadline }) {
     if (secret !== key || window !== window.top) return { error: 'commit_loopback_only' };
     if (location.href !== url) return { error: 'page_changed' };
     if (op === 'continue') {
       const next = find('fixture-next');
       const first = find('fixture-first');
       const second = find('fixture-second');
-      if (!next || !first?.contains(next) || !second?.hidden || !rects.call(next).length ||
-          !matches.call(next, 'button[type=button]:enabled') || text.call(next).trim() !== 'Continue') return { error: 'page_changed' };
+      if (!next || !first || !contains(first, next) || !second || !hidden(second) || !rectCount(rects(next)) ||
+          !matches(next, 'button[type=button]:enabled') || trim(text(next)) !== 'Continue') return { error: 'page_changed' };
       armedClick = next;
-      try { click.call(next); }
+      try { click(next); }
       finally { armedClick = undefined; }
-      return { advanced: first.hidden && !second.hidden };
+      return { advanced: hidden(first) && !hidden(second) };
     }
     if (op === 'propose') {
       originalControl = find('fixture-commit');
-      return state();
+      return { ...state(), time: now() };
     }
     if (op !== 'commit' || used || !expected) return { error: 'approval_used' };
     used = true;
-    if (!Number.isSafeInteger(expiresAt) || now() >= expiresAt) return { error: 'approval_expired' };
+    if (!isFinite(deadline) || now() >= deadline) return { error: 'approval_expired' };
     const changed = mismatch(expected, state());
     if (changed) return { error: changed };
     if (!expected.standard || expected.endpoint !== endpoint) return { error: 'page_changed' };
-    armedSubmit = { button: originalControl, form: originalControl.form, expected };
+    if (now() >= deadline) return { error: 'approval_expired' };
+    armedSubmit = { button: originalControl, form: associatedForm(originalControl), expected, deadline };
     armedClick = originalControl;
-    try { click.call(originalControl); }
+    try { click(originalControl); }
     finally { armedClick = armedSubmit = undefined; }
     return lastSubmit ?? { error: 'commit_blocked' };
   } });
   return {
     allowClick(element, event) {
-      if (element !== armedClick || element !== event.target) return false;
+      if (element !== armedClick || element !== eventTarget(event)) return false;
       armedClick = undefined;
       if (element === armedSubmit?.button) {
         counts.approvedClicks++;
@@ -113,17 +165,24 @@ export function installFixtureAction(key, stop, counts) {
       return 'continuation';
     },
     submit(event) {
-      if (!armedSubmit || event.target !== armedSubmit.form || submitter.call(event) !== armedSubmit.button || !event.isTrusted) return false;
-      const { form, expected } = armedSubmit;
+      if (!armedSubmit || eventTarget(event) !== armedSubmit.form || submitter(event) !== armedSubmit.button || !event.isTrusted) return false;
+      const { form, expected, deadline } = armedSubmit;
       armedSubmit = undefined;
       stop(event);
       const error = mismatch(expected, state());
       if (error) lastSubmit = { error };
       else {
-        const payload = Array.from(entries.call(new FormEntries(form)));
+        const payload = [];
+        const iterator = entries(new FormEntries(form));
+        for (let row; !(row = nextEntry(iterator)).done;) push(payload, row.value);
         const changed = mismatch(expected, state());
-        const wanted = expected.fields.map(([name, , , value]) => [name, value]);
-        if (changed || stringify(payload) !== stringify(wanted)) lastSubmit = { error: changed ?? 'field_changed' };
+        const wanted = [];
+        for (let i = 0; i < expected.fields.length; i++) {
+          const field = expected.fields[i];
+          push(wanted, [field[0], field[3]]);
+        }
+        if (now() >= deadline) lastSubmit = { error: 'approval_expired' };
+        else if (changed || !same(payload, wanted)) lastSubmit = { error: changed ?? 'field_changed' };
         else {
           counts.approvedSubmits++;
           lastSubmit = { payload };

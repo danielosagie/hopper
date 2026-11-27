@@ -76,11 +76,17 @@ curl -i -X POST "$FC/v1/submit"
 
 Extraction takes a JSON Schema with explicit scalar types and named properties. Arrays read repeated rows with one template, and can return records or scalar values. A proof gives a JSON Pointer, the browser node ID and frame, and the node's text. A URL proof also names the `href` attribute. Check `valid` and `missing` before using the result. A new page kind and schema can use one model call. SQLite stores the row selectors for later pages of the same kind. A goal accepts an optional `schema` to extract data at the destination.
 
-A dry fill or goal that reaches a commit control can return a `proposal` with a screenshot, field proof hash, page fingerprint and exact control location. `POST /v1/approvals` accepts `{"proposalId":"…"}` and returns a single-use token with a 15-second lifetime. `POST /v1/commit` accepts `{"token":"…"}`.
+### Fixture approvals
 
-Commits are limited to the listing and application fixtures owned by this service on `127.0.0.1`. The normal service starts with fixtures disabled. The approval integration test enables them in process and exercises both adapters with synthetic data. Public runs stay dry. The run detail shows the proposal, approval and commit audit.
+A dry fill or goal on a registered listing or application fixture can return a `proposal`. Open its run in the dashboard. The review shows the target URL, the exact commit control, the full-page screenshot and every field that the fixture would receive. Enter the credential from the local `approver-token` file to approve and commit or to reject the proposal. The first service start creates that file with mode `0600`. The dashboard clears the field on use and keeps the credential in tab memory during the request.
 
-Run the approval test with `node --test test/f12-approval.test.mjs`.
+`POST /v1/approvals` takes `{"proposalId":"…"}` with the approver bearer credential and returns a single-use token. `DELETE /v1/approvals` takes the same body and credential and releases the held session. `POST /v1/commit` takes `{"token":"…"}` with the API bearer token. The API and pairing tokens receive HTTP 403 on the approval route. A proposal holds its session for up to 60 seconds. Once issued, the approval expires within 15 seconds and cannot outlast the proposal. The service closes the session on rejection or expiry. A restart invalidates pending proposals and approvals.
+
+`proofHash` is the lowercase hexadecimal SHA-256 of the UTF-8 bytes of `JSON.stringify(proposal.proof)`. The proof object stores `rows` first, in dry-run order, then `values`, in form order. Rows contain the dry field proofs, including the asked value and step. Each value tuple contains the form field name, tag, type, on-page string and disabled flag, in that order. Empty strings are preserved. The fingerprint is the same hash of `JSON.stringify(proposal.document.markup)`, including the JSON string quotes. The service recomputes both from the saved run and checks that the saved proposal still matches the one it held.
+
+Only the two fixtures on the service's own loopback listener support commits. For a dry run that stops at a commit control elsewhere, `proposalRefusal` gives the reason. The normal service starts with fixtures disabled. The integration tests enable them in process with synthetic data. The default pool of three sessions holds at most one proposal. A one-session pool has no approval slots. The extension uses a dedicated fixture tab slot while an ordinary tab can keep working.
+
+Run both approval suites with `node --test test/f12-approval.test.mjs test/f13-approval.test.mjs`.
 
 ## JavaScript SDK
 

@@ -16,9 +16,9 @@ function bridge(socket, codec) {
   });
   const send = (message, failed = () => socket.terminate()) =>
     codec.send(message, frame => socket.send(frame, error => { if (error) failed(error); }), failed);
-  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, sessionId, ping }) => {
+  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, slot = 0, sessionId, ping }) => {
     if (method === 'ping') send({ method: 'pong', ping });
-    else if (typeof method === 'string') events.emit(`${sessionId ?? ''}:${method}`, params);
+    else if (typeof method === 'string') events.emit(`${slot}:${sessionId ?? ''}:${method}`, params);
     else pending.get(id)?.(error ? Error(error) : null, result);
   }, () => socket.close(1003)));
   function call(op, details = {}) {
@@ -40,22 +40,22 @@ function bridge(socket, codec) {
     });
   }
 
-  function channel(sessionId, profile) {
+  function channel(slot, sessionId, profile) {
     const listeners = [];
     const children = new Map();
     const on = (method, listener) => {
-      const key = `${sessionId ?? ''}:${method}`;
+      const key = `${slot}:${sessionId ?? ''}:${method}`;
       listeners.push([key, listener]);
       events.on(key, listener);
     };
     const cdp = {
-      send: (method, params) => call('cdp', { method, params, sessionId }),
+      send: (method, params) => call('cdp', { method, params, slot, sessionId }),
       callNode: (backendNodeId, executionContextId, fn, args) => {
-        const operation = () => call('node', { sessionId, params: { backendNodeId, executionContextId, fn, args } });
+        const operation = () => call('node', { slot, sessionId, params: { backendNodeId, executionContextId, fn, args } });
         return profile ? profile.measure(fn.includes('validateDispatch') ? 'Isolated dispatch check and action' : 'Node read or action', operation) : operation();
       },
       nodeListeners: backendNodeId => {
-        const operation = () => call('listeners', { sessionId, params: { backendNodeId } });
+        const operation = () => call('listeners', { slot, sessionId, params: { backendNodeId } });
         return profile ? profile.measure('Node listeners', operation) : operation();
       },
       on,
@@ -63,7 +63,7 @@ function bridge(socket, codec) {
         flatten: true, filter: [{ type: 'iframe' }, { exclude: true }] }),
       children(attach, detach) {
         on('Target.attachedToTarget', ({ sessionId, targetInfo }) => {
-          const child = channel(sessionId, profile);
+          const child = channel(slot, sessionId, profile);
           children.set(sessionId, child);
           attach(child, targetInfo);
         });
@@ -90,7 +90,7 @@ export function extensionBrowser(server, token) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024 * 1024 });
   const fixtureRoot = realpathSync(new URL('../fixtures', import.meta.url));
   let connection;
-  let occupied = false;
+  const occupied = new Set();
   server.on('upgrade', (request, socket, head) => {
     const port = server.address().port;
     const protocols = request.headers['sec-websocket-protocol']?.split(/,\s*/);
@@ -138,18 +138,22 @@ export function extensionBrowser(server, token) {
     async createTarget({ fixture } = {}) {
       const peer = connection;
       if (!peer) throw new HttpError(503, 'extension_unpaired', 'Pair the browser extension with this service.');
-      if (occupied) throw new HttpError(429, 'extension_busy', 'The browser extension has one working tab.');
-      occupied = true;
+      const slot = fixture ? 1 : 0;
+      if (occupied.has(slot)) throw new HttpError(429, 'extension_busy', 'The browser extension tab is in use.');
+      occupied.add(slot);
       const profile = browserProfile();
-      const root = peer.channel(undefined, profile);
-      const call = (op, params) => profile ? profile.measure('Extension ' + op, () => peer.call(op, params)) : peer.call(op, params);
+      const root = peer.channel(slot, undefined, profile);
+      const call = (op, params) => {
+        const operation = () => peer.call(op, { ...params, slot });
+        return profile ? profile.measure('Extension ' + op, operation) : operation();
+      };
       let closing;
       const close = () => closing ??= call('close').finally(() => {
         root.dispose();
-        occupied = false;
+        occupied.delete(slot);
       });
       try {
-        const opened = await call('open', { ...(fixture && { fixture: true }), profile: Boolean(profile) });
+        const opened = await call('open', { profile: Boolean(profile) });
         if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
         return await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
           clear: () => call('clear'), shared: true,

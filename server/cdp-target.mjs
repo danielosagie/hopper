@@ -343,9 +343,14 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, shared =
         submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure,
         ...((fixtureKey || fixtureAction) && { approvedClicks, approvedSubmits }) };
     },
-    async screenshot() {
+    async screenshot({ fullPage = false } = {}) {
+      let clip;
+      if (fullPage) {
+        const { cssContentSize: { x, y, width, height } } = await root.send('Page.getLayoutMetrics');
+        clip = { x, y, width, height, scale: 1 };
+      }
       const { data } = await root.send('Page.captureScreenshot', { format: 'jpeg', quality: 42, fromSurface: true, optimizeForSpeed: true,
-        captureBeyondViewport: false });
+        captureBeyondViewport: fullPage, clip });
       return Buffer.from(data, 'base64');
     },
     close: finish,

@@ -27,7 +27,6 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     navigate: (url, goal, data) => request('/v1/navigate', 'POST', { url, goal, data }),
     extract: (source, schema) => request('/v1/extract', 'POST', { ...(typeof source === 'string' ? { url: source } : source), schema }),
     do: (url, goal, data, { schema, adapter } = {}) => request('/v1/do', 'POST', { url, goal, data, stopAt: 'submit', schema, adapter }),
-    approve: proposalId => request('/v1/approvals', 'POST', { proposalId }),
     commit: token => request('/v1/commit', 'POST', { token }),
     siteMap: () => request('/v1/site-map'),
     async session(url, { adapter } = {}) {

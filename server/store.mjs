@@ -215,9 +215,9 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
       });
       return Boolean(created);
     },
-    useApproval(hash, now) {
-      return Boolean(run('UPDATE commit_approvals SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?',
-        now, hash, now).changes);
+    useApproval(hash) {
+      return Boolean(run('UPDATE commit_approvals SET used_at = ? WHERE token_hash = ? AND used_at IS NULL',
+        Date.now(), hash).changes);
     },
     appendStep,
     save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, plans = [], cacheHash,

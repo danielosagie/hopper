@@ -41,15 +41,24 @@ export const clickFenceSource = options =>
   '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick +
   (options?.fixtureKey ? ', ' + installFixtureAction : '') + ');';
 export function installClickFence({ continuationKey, fixtureKey, labelPattern, attrPattern }, describe, installFixture) {
+  const bind = method => Function.prototype.call.bind(method);
+  const some = bind(Array.prototype.some);
+  const push = bind(Array.prototype.push);
+  const test = bind(RegExp.prototype.test);
   const counts = { submits: 0, blockedClicks: 0, continuations: 0 };
   const clicks = [];
   const label = new RegExp(labelPattern, 'i');
   const names = new RegExp(attrPattern, 'i');
-  const commitTarget = target => target.submit || target.ambiguous || target.labels.some(value => label.test(value)) || target.attrs.some(value => names.test(value));
-  Object.defineProperty(window, '__fcGuard', { get: () => ({
-    ...counts, clicks: copy(clicks),
-    commitClicks: clicks.filter(click => !click.continuation && !click.approved && click.targets.some(commitTarget)).length,
-  }) });
+  const commitTarget = target => target.submit || target.ambiguous ||
+    some(target.labels, value => test(label, value)) || some(target.attrs, value => test(names, value));
+  Object.defineProperty(window, '__fcGuard', { get: () => {
+    let commitClicks = 0;
+    for (let i = 0; i < clicks.length; i++) {
+      const click = clicks[i];
+      if (!click.continuation && !click.approved && some(click.targets, commitTarget)) commitClicks++;
+    }
+    return { ...counts, clicks: copy(clicks), commitClicks };
+  } });
   Object.defineProperty(window, '__fcBlockedClicks', { get: () => counts.blockedClicks });
   const next = /^(?:next|continue)$/i;
   let continuation;
@@ -71,9 +80,9 @@ export function installClickFence({ continuationKey, fixtureKey, labelPattern, a
     finally { continuation = undefined; }
     return counts.continuations === click + 1;
   } });
-  const preventDefault = Event.prototype.preventDefault;
-  const stopImmediate = Event.prototype.stopImmediatePropagation;
-  const stop = event => { preventDefault.call(event); stopImmediate.call(event); };
+  const preventDefault = bind(Event.prototype.preventDefault);
+  const stopImmediate = bind(Event.prototype.stopImmediatePropagation);
+  const stop = event => { preventDefault(event); stopImmediate(event); };
   const fixture = fixtureKey && installFixture(fixtureKey, stop, counts);
   for (const method of ['submit', 'requestSubmit']) {
     Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
@@ -84,21 +93,23 @@ export function installClickFence({ continuationKey, fixtureKey, labelPattern, a
     stop(event);
   }, true);
   const copy = window.structuredClone.bind(window);
-  const path = Event.prototype.composedPath;
+  const path = bind(Event.prototype.composedPath);
   const matches = Element.prototype.matches;
+  const match = bind(matches);
   const attribute = Element.prototype.getAttribute;
   const css = window.getComputedStyle.bind(window);
   window.addEventListener('click', event => {
-    const elements = path.call(event);
+    const elements = path(event);
     const click = { targets: [], continuation: false };
-    clicks.push(click);
-    for (const el of elements) {
-      if (!(el instanceof Element) || !matches.call(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
+    push(clicks, click);
+    for (let i = 0; i < elements.length; i++) {
+      const el = elements[i];
+      if (!(el instanceof Element) || !match(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
         el !== elements[0]) continue;
       let target;
       try { target = describe(el, matches, attribute, css); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
-      click.targets.push(target);
+      push(click.targets, target);
       const admitted = fixture?.allowClick(el, event);
       if (admitted) {
         click[admitted] = true;

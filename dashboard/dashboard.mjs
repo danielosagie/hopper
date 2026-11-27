@@ -43,11 +43,14 @@ const status = name => {
 };
 const errorText = value => typeof value === 'string' ? value.replace(/^(?:\s*(?:[\w]+Error|Error):\s*)+/i, '') : value;
 
-async function api(path, asBlob = false) {
-  const response = await fetch(path, { headers: { Authorization: 'Bearer ' + (sessionStorage.getItem(tokenKey) ?? '') } });
+async function api(path, asBlob = false, { method = 'GET', credential = sessionStorage.getItem(tokenKey) ?? '', body } = {}) {
+  const headers = { Authorization: 'Bearer ' + credential };
+  if (body) headers['Content-Type'] = 'application/json';
+  const response = await fetch(path, { method, headers, body: body && JSON.stringify(body) });
+  if (response.status === 204) return;
   if (asBlob && response.ok) return response.blob();
   const data = await response.json();
-  if (!response.ok) throw Object.assign(Error(errorText(data.error.message)), { status: response.status });
+  if (!response.ok) throw Object.assign(Error(errorText(data.error.message)), { code: data.error.code, status: response.status });
   return data;
 }
 
@@ -311,26 +314,103 @@ function timelineStep(step) {
   return details(label, blocks);
 }
 
+function approvalForm(proposal, image) {
+  const form = element('form', undefined, 'approval-form');
+  const input = Object.assign(element('input'), {
+    id: 'approver-credential', type: 'password', autocomplete: 'off', required: true,
+  });
+  const label = Object.assign(element('label', 'Approver credential'), { htmlFor: input.id });
+  const approve = Object.assign(element('button', 'Approve and commit'), { type: 'submit', disabled: true });
+  const reject = Object.assign(element('button', 'Reject proposal'), { type: 'submit' });
+  const feedback = element('p', '', 'status-warn');
+  feedback.setAttribute('role', 'status');
+  let loaded = false;
+  image.addEventListener('load', () => { loaded = true; approve.disabled = false; });
+  form.append(label, input, element('p', 'Use the credential from your local approver-token file.', 'muted'),
+    approve, reject, feedback);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const rejecting = event.submitter === reject;
+    if (reject.disabled || (!rejecting && !loaded)) return;
+    const credential = input.value.trim();
+    input.value = '';
+    approve.disabled = reject.disabled = true;
+    feedback.textContent = '';
+    let issued = false;
+    try {
+      const response = await api('/v1/approvals', false, {
+        method: rejecting ? 'DELETE' : 'POST', credential, body: { proposalId: proposal.id },
+      });
+      if (!rejecting) {
+        issued = true;
+        await api('/v1/commit', false, { method: 'POST', body: { token: response.token } });
+      }
+      if (form.isConnected) render();
+    } catch (error) {
+      if (!form.isConnected) return;
+      feedback.textContent = error.message;
+      if (issued || ['page_changed', 'proposal_expired', 'commit_loopback_only', 'approval_exists'].includes(error.code)) return;
+      approve.disabled = !loaded;
+      reject.disabled = false;
+      input.focus();
+    }
+  });
+  return form;
+}
+
 function approvalTrace(run) {
   const { proposal } = run;
-  const captures = run.steps.find(step => step.screenshot?.url === proposal.screenshot);
   const { control } = proposal;
-  const items = [table(['Proposal', 'Page', 'Control', 'Fingerprint', 'Field proof', 'Screenshot step'],
-    [[code(proposal.id), proposal.url, control.role + ' · ' + control.label,
-      code(proposal.fingerprint), code(proposal.proofHash), captures?.sequence]]),
-  details(element('span', 'Commit control location'), [element('pre', JSON.stringify({
-    locator: control.locator, structuralKey: control.structuralKey,
-  }, null, 2))])];
-  const rows = run.steps.flatMap(step => {
-    if (step.approval) return [['Approved', step.approval.issuedAt, 'Expires ' + step.approval.expiresAt, null]];
+  const heading = Object.assign(element('h2', 'Commit proposal'), { id: 'commit-proposal' });
+  const panel = element('section', undefined, 'approval-panel');
+  panel.setAttribute('aria-labelledby', heading.id);
+  panel.append(heading, table(['Target URL', 'Commit control', 'Locator'], [[
+    link(proposal.url, proposal.url), control.label, code(typeof control.locator === 'string' ? control.locator : JSON.stringify(control.locator)),
+  ]]));
+  if (proposal.proof) {
+    const rows = new Map(proposal.proof.rows.map(row => [row.key, row]));
+    panel.append(element('h3', 'Fields to be written'), table(['Field', 'Asked', 'On page'], proposal.proof.values.map(([name, , , value]) => {
+      const row = rows.get(name);
+      const display = value => value === '' ? 'Empty' : value;
+      return [row?.label ?? name, row?.asked === undefined ? 'Not supplied' : display(row.asked), display(value)];
+    })));
+  }
+  const image = Object.assign(element('img'), { alt: proposal.proof ? 'Full-page screenshot' : 'Browser viewport' });
+  const preview = element('div', undefined, 'approval-capture');
+  preview.tabIndex = 0;
+  preview.setAttribute('role', 'group');
+  preview.setAttribute('aria-label', image.alt);
+  const unavailable = empty('Loading screenshot…');
+  preview.append(unavailable);
+  panel.append(element('h3', image.alt), preview);
+  api(proposal.screenshot, true).then(blob => {
+    if (!preview.isConnected) return;
+    const url = URL.createObjectURL(blob);
+    images.add(url);
+    image.src = url;
+    preview.replaceChildren(image);
+  }).catch(error => { unavailable.textContent = error.message; });
+  image.addEventListener('error', () => {
+    unavailable.textContent = 'The screenshot could not be displayed.';
+    preview.replaceChildren(unavailable);
+  });
+
+  const events = run.steps.flatMap(step => {
+    if (step.approval) return step.approval.status === 'rejected' ?
+      [['Rejected', step.approval.issuedAt, null, null]] :
+      [['Approved', step.approval.issuedAt, 'Expires ' + step.approval.expiresAt, null]];
     if (step.commit) {
       const { status: result, at, error, network } = step.commit;
       return [['Commit', at, error ?? result, network && [network.method, network.url, network.status ?? network.outcome].join(' ')]];
     }
     return [];
   });
-  if (rows.length) items.push(table(['Event', 'Time', 'Result', 'Network'], rows));
-  return section('Commit proposal', items);
+  if (events.length) panel.append(table(['Event', 'Time', 'Result', 'Network'], events));
+  else if (proposal.proof) panel.append(approvalForm(proposal, image));
+  panel.append(details(element('span', 'Proposal hashes and control structure'), [element('pre', JSON.stringify({
+    id: proposal.id, fingerprint: proposal.fingerprint, proofHash: proposal.proofHash, structuralKey: control.structuralKey,
+  }, null, 2))]));
+  return panel;
 }
 
 function runPage(run) {
@@ -341,6 +421,8 @@ function runPage(run) {
   const meta = element('p', undefined, 'meta');
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
+  if (run.proposal) screen.append(approvalTrace(run));
+  if (run.proposalRefusal) screen.append(empty(run.proposalRefusal.message));
   if (run.kind === 'navigate' && run.path) return navigationRun(run);
   if (run.kind === 'do') {
     screen.append(element('p', run.goal));
@@ -365,7 +447,6 @@ function runPage(run) {
     needs.append(...(run.needs ?? []).map(question => element('li', typeof question === 'string' ? question : question.field)));
     screen.append(section('Unanswered fields', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
   }
-  if (run.proposal) screen.append(approvalTrace(run));
   screen.append(section('Step timeline', run.steps.map(timelineStep), 'No steps recorded.'));
   const timings = { ...run.timings };
   const modelErrors = [];

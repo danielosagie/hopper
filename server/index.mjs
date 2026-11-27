@@ -6,7 +6,7 @@ import { verifyWithOpus } from '../src/model.mjs';
 import { swapReady } from '../src/timing.mjs';
 import { authorized, readOrCreateToken } from './auth.mjs';
 import { playwrightBrowser } from './browser-adapter.mjs';
-import { defaultDirectory, maxSessions as defaultMaxSessions, port as defaultPort } from './config.mjs';
+import { defaultDirectory, maxHeldProposals, maxSessions as defaultMaxSessions, port as defaultPort } from './config.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
 import { localBinder } from './model.mjs';
 import { warmNavigation } from './navigation.mjs';
@@ -56,12 +56,11 @@ async function body(request) {
 
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
-function routes({ service, store, directory, token, server, traces, binder, fixtureRegistry }) {
-  return async (request, response, url) => {
+function routes({ service, store, directory, token, approverToken, server, traces, binder, fixtureRegistry }) {
+  return async (request, response, url, path) => {
     try {
       const { method } = request;
       if (!url) throw badRequest('Invalid request URL.');
-      const { pathname: path } = url;
       const port = server.address().port;
       const host = request.headers.host;
       if (host !== `127.0.0.1:${port}` && !(port === 80 && host === '127.0.0.1')) {
@@ -72,6 +71,23 @@ function routes({ service, store, directory, token, server, traces, binder, fixt
       if (method === 'GET' && assets.has(path)) {
         const [file, type] = assets.get(path);
         return send(response, 200, await readFile(join(dashboard, file)), type);
+      }
+      if (path === '/v1/approvals') {
+        if (!authorized(request.headers.authorization, approverToken)) {
+          request.resume();
+          throw new HttpError(403, 'approver_required', 'Use the approver credential from the local approver-token file.');
+        }
+        if (method === 'POST') {
+          const { proposalId } = await body(request);
+          return send(response, 201, await service.approve(proposalId));
+        }
+        if (method === 'DELETE') {
+          const { proposalId } = await body(request);
+          await service.rejectProposal(proposalId);
+          response.writeHead(204, headers);
+          return response.end();
+        }
+        throw notFound('Route');
       }
       if (!authorized(request.headers.authorization, token)) {
         response.setHeader('WWW-Authenticate', 'Bearer');
@@ -92,10 +108,6 @@ function routes({ service, store, directory, token, server, traces, binder, fixt
       try { id = encodedId === undefined ? undefined : decodeURIComponent(encodedId); }
       catch { throw badRequest('Invalid path encoding.'); }
       const source = { method, path };
-      if (method === 'POST' && path === '/v1/approvals') {
-        const { proposalId } = await body(request);
-        return send(response, 201, await service.approve(proposalId));
-      }
       if (method === 'POST' && path === '/v1/commit') {
         const { token } = await body(request);
         return send(response, 200, await service.commit(token));
@@ -189,15 +201,18 @@ export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
-  approvalFixtures = false, approvalTtlMs,
+  approvalFixtures = false, approvalTtlMs, proposalHoldMs,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
   await swapReady();
   const tokenPath = join(directory, 'token');
   const token = await readOrCreateToken(tokenPath);
+  const approverTokenPath = join(directory, 'approver-token');
+  const approverToken = await readOrCreateToken(approverTokenPath);
   const pairingTokenPath = join(directory, 'pairing-token');
   const pairingToken = await readOrCreateToken(pairingTokenPath);
+  if (approverToken === token || approverToken === pairingToken) throw Error('Use a distinct approver credential.');
   const binder = localBinder(directory, { model, modelUrl, start: startModel, injected: Boolean(ask) });
   const traces = await startTraceWriter(directory, migrate);
   let store;
@@ -213,18 +228,21 @@ export async function startServer({
     store = openStore(directory, { migrate: false, recover: false });
     pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
     service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
-      admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs });
+      admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs, proposalHoldMs,
+      proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
     warmNavigation();
-    const route = routes({ service, store, directory, token, server, traces, binder, fixtureRegistry });
+    const route = routes({ service, store, directory, token, approverToken, server, traces, binder, fixtureRegistry });
     server.on('request', (request, response) => {
       let url;
       try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
-      if (url?.pathname === '/v1/submit') {
+      const path = url?.pathname.replace(/\/+/g, '/').replace(/\/$/, '').replace(
+        /^\/v1(?:\/[^/]+)?(?=\/|$)/i, prefix => prefix.toLowerCase()) || (url && '/');
+      if (path === '/v1/submit') {
         request.resume();
         return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. This route is disabled.' } });
       }
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
-      const running = route(request, response, url);
+      const running = route(request, response, url, path);
       active.add(running);
       running.finally(() => active.delete(running)).catch(() => {});
     });
@@ -246,6 +264,7 @@ export async function startServer({
     url: `http://127.0.0.1:${server.address().port}`,
     tokenPath,
     pairingTokenPath,
+    approverTokenPath,
     modelReady,
     service,
     fixtures: fixtures && { writes: fixtures.writes },

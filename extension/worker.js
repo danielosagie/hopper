@@ -6,7 +6,10 @@ import { mutate } from './dispatch.js';
 import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, validNonce, verify } from './pairing.js';
 
-const ruleIds = [1, 2, 3];
+const slots = [
+  { ownership: 'ownedTab', session: 'workingTab', ruleIds: [1, 2, 3] },
+  { ownership: 'ownedFixtureTab', session: 'workingFixtureTab', ruleIds: [4, 5, 6] },
+];
 const resourceTypes = Object.values(chrome.declarativeNetRequest.ResourceType);
 const pingIntervalMs = 15000;
 const pongTimeoutMs = 4000;
@@ -19,8 +22,8 @@ const cdpMethods = new Set([
 const handshakeMs = 3000;
 const retryKey = 'pairingRetry';
 const reads = /^(?:GET|HEAD|OPTIONS)$/;
-const ownershipKey = 'ownedTab';
-let working;
+const working = new Map();
+const tabById = id => [...working.values()].find(tab => tab.id === id);
 let socket;
 let retry;
 let pairing;
@@ -38,42 +41,54 @@ function remove(id) {
   });
 }
 
-async function closeTab(tab = working) {
-  if (!tab) return;
+async function closeTab(tab) {
+  if (!tab || working.get(tab.slot) !== tab) return;
   await (tab.removing ??= remove(tab.id));
   await tab.sealed?.catch(() => {});
-  if (working === tab) working = undefined;
+  const { ownership, session, ruleIds } = slots[tab.slot];
   await Promise.all([
-    chrome.storage.local.remove(ownershipKey),
-    chrome.storage.session.remove('workingTab'),
+    chrome.storage.local.remove(ownership),
+    chrome.storage.session.remove(session),
     chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds }),
   ]);
+  working.delete(tab.slot);
+}
+
+const closeAll = () => Promise.all([...working.values()].map(closeTab));
+
+async function ownedTabs({ ownership, session }) {
+  const [{ [ownership]: owned }, { [session]: workingId }] = await Promise.all([
+    chrome.storage.local.get(ownership), chrome.storage.session.get(session),
+  ]);
+  const ids = new Set();
+  if (Number.isInteger(workingId)) ids.add(workingId);
+  if (owned && validNonce(owned.marker)) {
+    const title = 'Form Compiler ' + owned.marker;
+    for (const group of await chrome.tabGroups.query({ title })) {
+      for (const tab of await chrome.tabs.query({ groupId: group.id })) {
+        if (tab.id === owned.id || !ids.size) ids.add(tab.id);
+      }
+    }
+    const tab = Number.isInteger(owned.id) ? await chrome.tabs.get(owned.id).catch(() => null) : null;
+    if (tab?.windowId === owned.windowId &&
+        (tab.groupId === owned.groupId || owned.groupId === undefined && tab.url === 'about:blank')) ids.add(tab.id);
+  }
+  return [...ids];
 }
 
 const restored = (async () => {
-  const { ownedTab } = await chrome.storage.local.get(ownershipKey);
-  const { workingTab } = await chrome.storage.session.get('workingTab');
-  const ids = new Set();
-  if (Number.isInteger(workingTab)) ids.add(workingTab);
-  if (ownedTab && validNonce(ownedTab.marker)) {
-    const title = 'Form Compiler ' + ownedTab.marker;
-    for (const group of await chrome.tabGroups.query({ title })) {
-      for (const tab of await chrome.tabs.query({ groupId: group.id })) {
-        if (tab.id === ownedTab.id || !ids.size) ids.add(tab.id);
-      }
-    }
-    const tab = Number.isInteger(ownedTab.id) ? await chrome.tabs.get(ownedTab.id).catch(() => null) : null;
-    if (tab?.windowId === ownedTab.windowId &&
-        (tab.groupId === ownedTab.groupId || ownedTab.groupId === undefined && tab.url === 'about:blank')) ids.add(tab.id);
+  const owned = await Promise.all(slots.map(ownedTabs));
+  const ruleIds = slots.flatMap(slot => slot.ruleIds);
+  const addRules = owned.flatMap((ids, slot) => ids.length ? [allNetworkRule(slots[slot].ruleIds[0], ids)] : []);
+  if (addRules.length) {
+    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules });
+    await Promise.all([...new Set(owned.flat())].map(remove));
   }
-  if (ids.size) {
-    await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds,
-      addRules: [allNetworkRule([...ids])] });
-    await Promise.all([...ids].map(remove));
-  }
-  await chrome.storage.local.remove(ownershipKey);
-  await chrome.storage.session.remove('workingTab');
-  await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds });
+  await Promise.all([
+    chrome.storage.local.remove(slots.map(slot => slot.ownership)),
+    chrome.storage.session.remove(slots.map(slot => slot.session)),
+    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds }),
+  ]);
 })();
 
 const policySource = '(' + installFileProof + ')();' + channelSource(true);
@@ -105,60 +120,64 @@ async function fence(target, fixtureKey, profile) {
   ]);
 }
 
-function allNetworkRule(tabIds) {
-  return { id: 1, action: { type: 'block' }, condition: { tabIds, resourceTypes } };
+function allNetworkRule(id, tabIds) {
+  return { id, action: { type: 'block' }, condition: { tabIds, resourceTypes } };
 }
 
 function tabRules(tab, hydrating) {
+  const { ruleIds } = slots[tab.slot];
+  const [network, documents, allow] = ruleIds;
   const condition = { tabIds: [tab.id] };
   const block = (id, fields) => ({ id, action: { type: 'block' }, condition: { ...condition, ...fields } });
   const rules = hydrating ? [
-    block(1, { resourceTypes: ['websocket', 'webtransport', 'csp_report'] }),
-    block(2, { resourceTypes: ['main_frame', 'sub_frame'] }),
-    { id: 3, priority: 2, action: { type: 'allow' }, condition: { ...condition,
+    block(network, { resourceTypes: ['websocket', 'webtransport', 'csp_report'] }),
+    block(documents, { resourceTypes: ['main_frame', 'sub_frame'] }),
+    { id: allow, priority: 2, action: { type: 'allow' }, condition: { ...condition,
       resourceTypes: ['main_frame', 'sub_frame'], regexFilter: '^https?://(' +
         tab.hosts.map(host => host.replaceAll('.', '\\.')).join('|') + ')(:[0-9]+)?/' } },
-  ] : [allNetworkRule([tab.id])];
+  ] : [allNetworkRule(network, [tab.id])];
   return chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: ruleIds, addRules: rules });
 }
 
 function freezeTab(tab) {
   tab.frozen = true;
   return tab.sealed ??= tabRules(tab, false).catch(error => {
-    void closeTab(tab).catch(() => {});
+    void cutOff(tab).catch(() => {});
     throw error;
   });
 }
 
-async function openTab(settings, fixture, profile) {
-  if (working) throw Error('A working tab is already open.');
+async function openTab(settings, slot, profile) {
+  if (working.has(slot)) throw Error('A working tab is already open.');
+  const { ownership, session } = slots[slot];
   const marker = nonce();
-  await chrome.storage.local.set({ [ownershipKey]: { marker } });
-  const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
-  working = { id: tab.id, paused: new Map(), network: new Map(), frozen: false, hosts: settings.hosts, fixtureRoot: settings.fixtureRoot, targets: new Set(['']) };
-  if (fixture === true) {
-    working.fixtureKey = nonce();
-    working.fixtureOrigin = `http://127.0.0.1:${settings.port}`;
+  const { id, windowId } = await chrome.tabs.create({ url: 'about:blank', active: false });
+  const tab = { id, slot, paused: new Map(), network: new Map(), frozen: false,
+    hosts: settings.hosts, fixtureRoot: settings.fixtureRoot, targets: new Set(['']) };
+  if (slot === 1) {
+    tab.fixtureKey = nonce();
+    tab.fixtureOrigin = `http://127.0.0.1:${settings.port}`;
   }
+  working.set(slot, tab);
   try {
     await Promise.all([
-      chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, marker } }),
-      chrome.storage.session.set({ workingTab: tab.id }),
+      chrome.storage.local.set({ [ownership]: { id, windowId, marker } }),
+      chrome.storage.session.set({ [session]: id }),
     ]);
-    const target = { tabId: tab.id };
+    const target = { tabId: id };
     const installed = await Promise.allSettled([
       (async () => {
-        const groupId = await chrome.tabs.group({ tabIds: [tab.id] });
+        const groupId = await chrome.tabs.group({ tabIds: [id] });
         await chrome.tabGroups.update(groupId, { title: 'Form Compiler ' + marker });
-        await chrome.storage.local.set({ [ownershipKey]: { id: tab.id, windowId: tab.windowId, groupId, marker } });
+        await chrome.storage.local.set({ [ownership]: { id, windowId, groupId, marker } });
       })(),
-      tabRules(working, false),
-      chrome.debugger.attach(target, '1.3').then(() => fence(target, working.fixtureKey, profile)),
+      tabRules(tab, false),
+      chrome.debugger.attach(target, '1.3').then(() => fence(target, tab.fixtureKey, profile)),
     ]);
     const failure = installed.find(result => result.status === 'rejected');
     if (failure) throw failure.reason;
   } catch (error) {
-    await closeTab();
+    await closeTab(tab);
     throw error;
   }
 }
@@ -206,7 +225,8 @@ async function command(tab, method, params = {}, sessionId) {
   if (method === 'Page.navigate') {
     const url = new URL(params.url);
     if (sessionId || (tab.teardown ? url.href !== 'about:blank' :
-        tab.frozen || tab.entry || protectedRead(url.href) || !tab.hosts.includes(url.hostname))) {
+        tab.frozen || tab.entry || protectedRead(url.href) || !tab.hosts.includes(url.hostname) ||
+        tab.fixtureKey && !fixtureEndpoint(url.href, tab.fixtureOrigin))) {
       throw Error('Navigation refused by the tab fence.');
     }
     if (tab.teardown) {
@@ -324,8 +344,7 @@ function connect(settings, attempt = 0) {
             ping = nonce();
             send({ method: 'ping', ping });
             pongTimer = setTimeout(() => {
-              const tab = working;
-              if (tab) void cutOff(tab).catch(() => {});
+              for (const tab of working.values()) void cutOff(tab).catch(() => {});
               disconnect();
             }, pongTimeoutMs);
           }, pingIntervalMs);
@@ -353,10 +372,10 @@ function connect(settings, attempt = 0) {
     clearTimeout(pongTimer);
     if (socket !== peer) return;
     socket = undefined;
-    if (working) void cutOff(working).catch(() => {});
+    for (const tab of working.values()) void cutOff(tab).catch(() => {});
     reconnect(settings, ready ? 0 : attempt);
   });
-  async function handle({ id: commandId, op, method, params, sessionId, ping: pong, fixture, profile }) {
+  async function handle({ id: commandId, op, method, params, sessionId, ping: pong, slot = 0, profile }) {
     if (socket !== peer || !ready) return;
     let id;
     try {
@@ -366,22 +385,23 @@ function connect(settings, attempt = 0) {
         ping = undefined;
       }
       if (method === 'pong' || id === undefined) return;
+      if (slot !== 0 && slot !== 1) throw Error('Unknown browser tab slot.');
       let result;
+      const tab = working.get(slot);
       if (op === 'open') result = await queue(async () => {
         if (socket !== peer) throw Error('Extension disconnected');
         const timings = profile === true ? {} : undefined;
-        await openTab(settings, fixture, timings);
+        await openTab(settings, slot, timings);
         return timings && { profile: timings };
       });
-      else if (op === 'close') await queue(closeTab);
-      else if (!working) throw Error('Open a working tab first.');
-      else if (op === 'freeze') await freezeTab(working);
+      else if (op === 'close') await queue(() => closeTab(tab));
+      else if (!tab || tab.removing) throw Error('Open a working tab first.');
+      else if (op === 'freeze') await freezeTab(tab);
       else if (op === 'teardown') {
-        working.teardown = true;
-        await freezeTab(working);
+        tab.teardown = true;
+        await freezeTab(tab);
       }
       else if (op === 'clear') {
-        const tab = working;
         if (!tab.teardown) throw Error('The tab fence must be closed before teardown.');
         const target = { tabId: tab.id };
         await debuggerCommand(target, 'Runtime.evaluate', { expression: "location.replace('about:blank')" });
@@ -396,7 +416,6 @@ function connect(settings, attempt = 0) {
         }
       }
       else if (op === 'fixture') {
-        const tab = working;
         const endpoint = tab.fixtureKey && tab.entry && fixtureEndpoint(tab.entry, tab.fixtureOrigin);
         if (!endpoint || tab.teardown || params?.url !== tab.entry || params?.endpoint !== endpoint ||
             !['continue', 'propose', 'commit'].includes(params?.op)) throw Error('Fixture action refused by the tab fence.');
@@ -407,8 +426,8 @@ function connect(settings, attempt = 0) {
         if (exceptionDetails) throw Error('Fixture action failed.');
         result = evaluated.value;
       }
-      else if (op === 'node' || op === 'listeners') result = await withNode(working, sessionId, params, op === 'listeners');
-      else if (op === 'cdp') result = await command(working, method, params, sessionId);
+      else if (op === 'node' || op === 'listeners') result = await withNode(tab, sessionId, params, op === 'listeners');
+      else if (op === 'cdp') result = await command(tab, method, params, sessionId);
       else throw Error('Unsupported operation.');
       send({ id, result });
     } catch (error) { send({ id, error: error.message }); }
@@ -418,15 +437,15 @@ function connect(settings, attempt = 0) {
 }
 
 chrome.debugger.onEvent.addListener(async (source, method, params) => {
-  const tab = working;
-  if (source.tabId !== tab?.id || !socket?.relay) return;
+  const tab = tabById(source.tabId);
+  if (!tab || tab.removing || !socket?.relay) return;
   if (method === 'Target.attachedToTarget') {
     const target = { tabId: source.tabId, sessionId: params.sessionId };
     try {
       await fence(target);
       tab.targets.add(params.sessionId);
     } catch {
-      await closeTab(tab);
+      void cutOff(tab).catch(() => {});
       return;
     }
   }
@@ -446,7 +465,7 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
       const request = tab.network.get(key);
       tab.network.delete(key);
       if (request && params.errorText === 'net::ERR_BLOCKED_BY_CLIENT') {
-        socket?.relay({ sessionId: source.sessionId, method: 'FC.networkBlocked', params: request });
+        socket?.relay({ slot: tab.slot, sessionId: source.sessionId, method: 'FC.networkBlocked', params: request });
       }
     }
     return;
@@ -455,25 +474,26 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
     tab.paused.set(targetKey(source) + ':' + params.requestId, params);
     tab.network.delete(targetKey(source) + ':' + params.networkId);
   }
-  if (tab === working) socket?.relay({ sessionId: source.sessionId, method, params });
+  if (working.get(tab.slot) === tab) socket?.relay({ slot: tab.slot, sessionId: source.sessionId, method, params });
 });
 function cutOff(tab) {
   const sealed = freezeTab(tab);
   tab.removing ??= remove(tab.id);
   return queue(async () => {
     await sealed.catch(() => {});
-    if (working === tab) await closeTab(tab);
+    await closeTab(tab);
   });
 }
 
 chrome.debugger.onDetach.addListener(source => {
-  if (working?.id === source.tabId) void cutOff(working).catch(() => {});
+  const tab = tabById(source.tabId);
+  if (tab && !tab.removing) void cutOff(tab).catch(() => {});
 });
 chrome.tabs.onRemoved.addListener(id => {
-  if (working?.id === id) {
-    const tab = working;
-    tab.removing ??= Promise.resolve();
-    void queue(() => working === tab && closeTab(tab)).catch(() => {});
+  const tab = tabById(id);
+  if (tab && !tab.removing) {
+    tab.removing = Promise.resolve();
+    void queue(() => closeTab(tab)).catch(() => {});
   }
 });
 
@@ -484,7 +504,7 @@ function validFixtureRoot(path) {
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.url !== chrome.runtime.getURL('pair.html')) return;
   restored.then(async () => {
-    await queue(closeTab);
+    await queue(closeAll);
     await chrome.storage.session.remove(retryKey);
     await connect(message.pairing);
     await chrome.storage.local.set({ pairing: message.pairing });

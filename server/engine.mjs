@@ -203,7 +203,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       result.timings.fill = start();
       return result;
     },
-    capture: session => session.target.screenshot(),
+    capture: (session, options) => session.target.screenshot(options),
     audit: session => session.target.audit(),
     close: session => session.release(),
   };

@@ -17,9 +17,11 @@ Local run traces, screenshots and proof contain the values used to review a run.
 
 The integration tests enable two fixture routes on the service's own 127.0.0.1 listener. The service matches the origin, port and full page path against its in-process registry. The worker independently matches the fixture URLs against the paired service port. The public commit flag is a code constant with no HTTP, CLI or environment override.
 
-The fixture tab stays frozen after dry proof. The approval token expires within 15 seconds. SQLite stores its hash and consumes it before any commit click. The service retains the browser for up to 60 seconds after it records the proposal. Restarting the service loses that browser session, and the token can no longer release a write.
+The service generates a separate mode `0600` approver credential. The dashboard accepts it in a password field and uses it from tab memory. The API and pairing tokens cannot authorize an approval. This separates the HTTP roles. A process running as the same OS user can still read the state directory, so grant agent callers the API token without access to the approver file.
 
-The document-start guard checks the retained control and re-reads every fixture form value before the click. It captures the matching native submit event, prevents the default action, and checks the values again before returning the payload. The tab stays fenced through teardown. After the audit, one direct HTTP POST can carry the proven values to the registered handler. The fixture handler checks a private per-service header. The relay has no redirect or retry path.
+The fixture tab stays frozen after dry proof. Monotonic deadlines in memory cap each proposal at 60 seconds and each approval at 15 seconds. SQLite stores the token hash and records consumption before any commit click. Restarting the service loses all pending browser sessions and deadlines. Rejection or expiry closes the fixture tab. The default service caps pending proposals at one across both adapters. The extension isolates fixture and ordinary tabs with separate debugger channels, ownership records and network rules.
+
+At commit time the service rehashes the saved document and field proof and checks that the saved proposal matches its original digest. The document-start guard re-reads the retained control and every fixture form value using captured native methods and getters. It captures the native submit event, prevents the default action and checks the values again before returning the payload. The tab stays fenced through teardown. After the audit, one direct HTTP POST carries the proven values to the registered handler. The fixture handler checks a private per-service header. The relay uses a fixed URL and sends one request.
 
 ## A site designed to defeat the fence
 
@@ -48,6 +50,6 @@ The worker installs its own scripts, target attachments and Fetch settings befor
 | Input.dispatchKeyEvent | Open or close a picker with Arrow Down or Escape after the tab has been blocked. |
 | DOM.setFileInputFiles | Select one of two fixture paths under the pinned folder after the tab has been blocked. Pair with a fixture directory whose files you control. |
 | Runtime.releaseObject, Runtime.releaseObjectGroup | Release temporary handles used for snapshots and dispatch. |
-| Page.getLayoutMetrics, Page.captureScreenshot | Record the viewport as local proof. The compiler captures the viewport in one command. |
+| Page.getLayoutMetrics, Page.captureScreenshot | Record the viewport as local proof. For an approval fixture, use the document dimensions to capture the full page. |
 | Fetch.continueRequest, Fetch.continueResponse, Fetch.fulfillRequest, Fetch.failRequest | Resolve requests that the worker has actually paused. The worker reconstructs allowed commands, strips response headers and only accepts fixture bodies for the entry document. A tab-wide DNR block prevents requests from reaching CDP. |
 | Fixture action | Advance the first fixture step, capture a proposal or dispatch its approved control through the document-start guard. The worker checks the exact fixture page and its paired port before calling it with a per-tab secret. |

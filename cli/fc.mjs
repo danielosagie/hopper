@@ -35,6 +35,7 @@ async function main() {
     await server.modelReady;
     console.log('Form Compiler is listening at ' + server.url);
     console.log('Token file ' + server.tokenPath);
+    console.log('Approver credential file ' + server.approverTokenPath);
     return;
   }
   if (command === 'demo') {

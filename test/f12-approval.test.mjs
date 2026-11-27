@@ -32,12 +32,22 @@ async function compiler(t, options = {}) {
   const token = (await readFile(server.tokenPath, 'utf8')).trim();
   const client = createClient({ baseUrl: server.url, token });
   const authorization = { Authorization: 'Bearer ' + token };
+  const approver = (await readFile(server.approverTokenPath, 'utf8')).trim();
+  async function approve(proposalId) {
+    const response = await fetch(server.url + '/v1/approvals', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + approver, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ proposalId }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(Error(result.error.message), { status: response.status, code: result.error.code });
+    return result;
+  }
   const url = name => server.url + '/fixtures/approval/' + name;
-  return { server, client, url, authorization, token, async pair() { return extension = await testExtension(server); } };
+  return { server, client, approve, url, authorization, token, async pair() { return extension = await testExtension(server); } };
 }
 
 test('two-step listing and application proposals release exactly one proven POST per adapter', { timeout: 45000 }, async t => {
-  const { server, client, url, authorization, token, pair } = await compiler(t);
+  const { server, client, approve, url, authorization, token, pair } = await compiler(t);
   const extension = await pair();
   const evidence = [];
   const incomplete = await client.fill(url('listing'), { title: listing.title });
@@ -67,9 +77,9 @@ test('two-step listing and application proposals release exactly one proven POST
       assert.equal(image.status, 200);
       assert.equal(image.headers.get('content-type'), 'image/jpeg');
       await image.arrayBuffer();
-      const approval = await client.approve(proposal.id);
+      const approval = await approve(proposal.id);
       assert.equal(Date.parse(approval.expiresAt) - Date.parse(approval.issuedAt), approval.ttlMs);
-      await assert.rejects(client.approve(proposal.id), { code: 'approval_exists' });
+      await assert.rejects(approve(proposal.id), { code: 'approval_exists' });
       assert.equal(server.fixtures.writes().length, before);
       const outcomes = await Promise.allSettled([client.commit(approval.token), client.commit(approval.token)]);
       const committed = outcomes.find(outcome => outcome.status === 'fulfilled')?.value;
@@ -106,19 +116,20 @@ test('two-step listing and application proposals release exactly one proven POST
 });
 
 test('commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route', { timeout: 25000 }, async t => {
-  const { server, client, url, authorization } = await compiler(t, { approvalTtlMs: 400 });
-  await assert.rejects(client.approve('unknown'), { status: 404, code: 'proposal_not_found' });
+  const { server, client, approve, url, authorization } = await compiler(t, { approvalTtlMs: 400 });
+  await assert.rejects(approve('unknown'), { status: 404, code: 'proposal_not_found' });
   const dry = await client.fill(url('listing'), listing);
-  const expired = await client.approve(dry.proposal.id);
+  const expired = await approve(dry.proposal.id);
   await pause(expired.ttlMs + 25);
   await assert.rejects(client.commit(expired.token), { status: 410, code: 'approval_expired' });
   assert.equal((await client.runs.get(dry.runId)).steps.at(-1).commit.error, 'approval_expired');
   await assert.rejects(client.commit('A'.repeat(43)), { status: 404, code: 'invalid_approval' });
   for (const page of [publicUrl, otherLoopback]) {
     const run = await client.fill(page, { email: application.email });
-    assert.equal(run.proposal.url, page);
-    const approval = await client.approve(run.proposal.id);
-    await assert.rejects(client.commit(approval.token), { status: 403, code: 'commit_loopback_only' });
+    assert.equal(run.proposal, undefined);
+    assert.equal(run.proposalRefusal.code, 'commit_loopback_only');
+    await assert.rejects(approve(run.runId), { status: 403, code: 'commit_loopback_only' });
+    assert.ok((await client.runs.get(run.runId)).steps.every(step => !step.approval));
   }
   const route = await fetch(server.url + '/v1/submit', { method: 'POST', headers: authorization, body: '{' });
   assert.equal(route.status, 403);
@@ -136,14 +147,14 @@ test('page script changes to a prior-stage field, an unasked field, the control 
     if (detail === 'replace') button.replaceWith(button.cloneNode(true));
     if (detail === 'page') document.querySelector('h1').textContent = 'A different page';
   });`;
-  const { server, client, url, pair } = await compiler(t, { approvalFixtures: { script } });
+  const { server, client, approve, url, pair } = await compiler(t, { approvalFixtures: { script } });
   const extension = await pair();
   for (const [mutation, code] of [
     ['first', 'field_changed'], ['optional', 'field_changed'], ['control', 'control_moved'],
     ['replace', 'control_moved'], ['page', 'page_changed'],
   ]) {
     const dry = await client.fill(url('listing'), listing, { adapter: 'extension' });
-    const approval = await client.approve(dry.proposal.id);
+    const approval = await approve(dry.proposal.id);
     const browser = extension.context.pages().find(page => page.url() === url('listing'));
     assert.ok(browser);
     await browser.evaluate(detail => document.dispatchEvent(new CustomEvent('fixture-mutation', { detail })), mutation);
@@ -156,11 +167,11 @@ test('page script changes to a prior-stage field, an unasked field, the control 
 });
 
 test('a value changed by the approved click handler is refused before the write', { timeout: 15000 }, async t => {
-  const { server, client, url } = await compiler(t, { approvalFixtures: { script:
+  const { server, client, approve, url } = await compiler(t, { approvalFixtures: { script:
     "document.querySelector('#fixture-commit').onclick = () => document.querySelector('[name=title]').value = 'Changed on click';",
   } });
   const dry = await client.fill(url('listing'), listing);
-  const approval = await client.approve(dry.proposal.id);
+  const approval = await approve(dry.proposal.id);
   await assert.rejects(client.commit(approval.token), { status: 409, code: 'field_changed' });
   const trace = (await client.runs.get(dry.runId)).steps.at(-1).commit;
   assert.equal(trace.browser.approvedClicks, 1);

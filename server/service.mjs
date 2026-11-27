@@ -11,8 +11,7 @@ import { createExtractor, extractionSchema } from './extraction.mjs';
 import { fillsGoal, finalControl, perform, performSchema } from './perform.mjs';
 import { verificationQueue } from './verification.mjs';
 import { badRequest, notFound } from './errors.mjs';
-import { approvals, commitProposal, describeControl, hash, pageValues, screenshotUrl } from './approvals.mjs';
-import { fingerprint } from '../src/locators.mjs';
+import { approvals, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
@@ -27,11 +26,11 @@ function disposition(result, safety, id) {
 }
 
 export function createService({ directory, pool, store, traces, ask, verify, resolveEntry, admitNavigation, navigationDiagnostics,
-  navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs }) {
+  navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs, proposalHoldMs, proposalLimit }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
   const extractPage = createExtractor(store, ask);
   const checks = verificationQueue(store, verify);
-  const approval = approvals({ store, engine, fixtureRegistry, ttl: approvalTtlMs });
+  const approval = approvals({ store, engine, fixtureRegistry, ttl: approvalTtlMs, holdMs: proposalHoldMs, limit: proposalLimit });
   const sessions = new Map();
   const closingSessions = new Set();
 
@@ -165,7 +164,14 @@ export function createService({ directory, pool, store, traces, ask, verify, res
   }
 
   async function fixtureRun(fixture, data, request, adapter, kind, goal, schema) {
-    const { run } = await open(fixture.url, kind, request, adapter, fixture);
+    const releaseSlot = approval.reserve();
+    let run;
+    try {
+      ({ run } = await open(fixture.url, kind, request, adapter, fixture));
+    } catch (error) {
+      releaseSlot();
+      throw error;
+    }
     const { session } = run;
     const terminal = { proof: [], needs: [], path: [] };
     let retained = false;
@@ -212,10 +218,11 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       }
       let proposal;
       let expected;
-      let fieldProof;
+      let browserClock;
       let capture;
       if (terminal.stop && complete()) {
         expected = await action('propose');
+        browserClock = { local: performance.now(), remote: expected?.time };
         const rows = new Map(terminal.proof.filter(row => row.match).map(row => [row.key, row]));
         const requested = Object.entries(data).filter(([, value]) => value != null);
         const fieldsMatch = expected?.fields && hash(expected.fields.map(([name]) => name)) === hash(fixture.keys) &&
@@ -224,12 +231,11 @@ export function createService({ directory, pool, store, traces, ask, verify, res
             (rows.has(name) ? value === String(rows.get(name).onPage) : !value));
         const ready = expected?.control?.role === 'button' && expected.control.label === fixture.label &&
           terminal.stop.label === fixture.label && expected.standard && expected.endpoint === fixture.endpoint &&
-          expected.method === 'post' && expected.url === fixture.url && fieldsMatch && requested.every(([key]) => rows.has(key));
+          Number.isFinite(browserClock.remote) && expected.method === 'post' && expected.url === fixture.url && fieldsMatch && requested.every(([key]) => rows.has(key));
         if (ready) {
           await step(run, { phase: 'stop', actions: [] });
-          capture = await measured(() => engine.capture(session));
-          fieldProof = { rows: terminal.proof, values: expected.fields };
-          if (capture.value) proposal = commitProposal(run.id, fixture.url, hash(expected.markup), expected.control, fieldProof, run.sequence);
+          capture = await measured(() => engine.capture(session, { fullPage: true }));
+          if (capture.value) proposal = commitProposal(run.id, expected, terminal.proof, run.sequence);
         }
       }
       const persist = async (safety, audit) => {
@@ -251,13 +257,16 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         return await finish(run, persist);
       }
       Object.assign(run.steps.at(-1)[2], image);
-      discard = approval.hold(proposal, session, expected, fieldProof);
+      discard = approval.hold(proposal, session, browserClock, releaseSlot);
       const result = await persist(audit.value, audit.timing);
       queueImages(run, run.failedImages.splice(0));
       retained = true;
       return result;
     } finally {
-      if (!retained) await (discard?.() ?? engine.close(session));
+      if (!retained) {
+        if (discard) await discard();
+        else await engine.close(session).finally(releaseSlot);
+      }
     }
   }
 
@@ -265,6 +274,10 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     async approve(id) {
       await traces.flush();
       return approval.approve(id);
+    },
+    async rejectProposal(id) {
+      await traces.flush();
+      await approval.reject(id);
     },
     commit: approval.commit,
     async extract({ url, sessionId, schema }, request) {
@@ -342,9 +355,9 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       try {
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
         await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
-        const { response, steps, edges, terminal, plans, boundary } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
+        const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
           schema: extraction, extractPage, store, ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
-        const capture = boundary && await measured(() => lease.target.screenshot());
+        const capture = response.stop && await measured(() => lease.target.screenshot());
         await lease.release();
         response.safety = await lease.target.navigationAudit();
         if (!response.safety.verified) {
@@ -355,14 +368,12 @@ export function createService({ directory, pool, store, traces, ask, verify, res
           response.proof.find(field => field.asked !== undefined && !field.match)?.reason;
         const failure = reason ? { runId: id, reason, kind: null } : null;
         const provedPlans = response.status === 'passed' ? plans : [];
-        if (response.safety.verified && capture?.value) {
-          response.proposal = commitProposal(id, boundary.url, boundary.fingerprint, boundary.control, boundary.fieldProof, steps.length);
-        }
+        if (response.stop) response.proposalRefusal = proposalRefusal;
         store.save(id, { host: site.host, status: response.status, totalMs: response.timings.total.ms,
           metadata: { url: site.url, goal, modelCalls: response.modelCalls, failure }, trace: response, steps,
           edges: response.safety.verified ? edges : [], navigationGoal: plan.key, terminal: response.safety.verified ? terminal : null,
           plans: provedPlans });
-        if (response.proposal) queueImages({ id }, [[steps.length, capture]]);
+        if (capture) queueImages({ id }, [[steps.length, capture]]);
         for (const plan of provedPlans) {
           if (!store.cache.forms.has(plan.hash)) remember(store.cache, plan);
         }
@@ -419,23 +430,17 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       const { proof, needs, error, sections, rounds, cache, managed } = result;
       const repairs = managed?.repairs ?? [];
       const boundary = !error && !result.gate && finalControl(run.session.controls);
-      let proposal;
-      const timings = await finish(run, (safety, audit, capture) => {
+      const refusal = boundary ? proposalRefusal : undefined;
+      const timings = await finish(run, (safety, audit) => {
         const { status, failure } = disposition(result, safety, run.id);
-        if (boundary && safety.verified && capture?.value) {
-          const url = run.session.navigation.url;
-          const view = compilePage(run.session.observed, url).view;
-          proposal = commitProposal(run.id, url, hash([view.text, fingerprint(run.session.entry.family, run.session.controls).hash]),
-            describeControl(boundary), { rows: proof, values: pageValues(run.session.controls) }, run.sequence);
-        }
         if (safety.verified && !error && run.fingerprint && managed) {
           store.commitPlan({ ...managed, scope, previous, host: run.host, fingerprint: run.fingerprint,
             runId: run.id, job: verify ? managed.job : undefined });
         }
-        return save(run, status, { proof, needs, error, sections, rounds, cache, repairs, safety, proposal,
+        return save(run, status, { proof, needs, error, sections, rounds, cache, repairs, safety, proposalRefusal: refusal,
           timings: { ...result.timings, audit } }, failure, result);
       });
-      return { runId: run.id, proof, needs, timings, cache, repairs, proposal };
+      return { runId: run.id, proof, needs, timings, cache, repairs, proposalRefusal: refusal };
     },
     async session(url, request, adapter) {
       const { run, view } = await open(url, 'session', request, adapter);
