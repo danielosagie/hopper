@@ -5,7 +5,8 @@ import { createEngine, describeUrl } from '../server/engine.mjs';
 import { finalControl } from '../server/perform.mjs';
 import { compatible } from '../src/bind.mjs';
 import { readUrl } from '../src/navigation-guard.mjs';
-import { matches } from '../src/prove.mjs';
+import { matches, onNode } from '../src/prove.mjs';
+import { readFiles } from '../extension/file-policy.js';
 
 test('application entry admits only known public paths and rejects commands', () => {
   for (const url of [
@@ -62,13 +63,14 @@ test('proof reads scoped source details, relocation, and a replaced upload from 
         <button type="submit" disabled>Submit application</button>
       </div>
       <div id="attachments"><div class="application-file">
-        <label for="resume">Resume</label><input id="resume" name="resume" type="file" accept=".pdf" />
+        <h4>Resume</h4><input id="document-1" name="attachment1" type="file" aria-label="Attach" accept=".pdf" />
       </div></div>
+      <div><h4>Cover letter</h4><input name="attachment2" type="file" aria-label="Attach" accept=".pdf" /></div>
       <label for="experience">How many years of post college experience do you have?</label>
       <select id="experience" name="post-college"><option>Choose</option></select>
     </form>
     <script>
-      const resume = document.getElementById('resume');
+      const resume = document.getElementById('document-1');
       resume.addEventListener('change', () => {
         const file = resume.files[0];
         if (!file) return;
@@ -104,6 +106,8 @@ test('proof reads scoped source details, relocation, and a replaced upload from 
       assert.equal(resume.match, true);
       assert.equal(resume.file.ui.kind, 'filename');
       assert.equal(resume.file.ui.text, 'anorha-test.pdf');
+      const cover = session.observed.nodes.find(node => node.attrs.name === 'attachment2');
+      assert.deepEqual(await onNode(cover, readFiles), []);
       const audit = await target.audit();
       assert.equal(audit.writesReleased, 0);
       assert.equal(audit.commitClicks, 0);

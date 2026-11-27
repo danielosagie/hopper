@@ -120,8 +120,9 @@ export async function compare({ target, transport: { page, root }, entry, profil
       const match = candidates.find(row => row.id === field.id) ?? (candidates.length === 1 && candidates[0]);
       const own = extra.find(item => item.key && field.choices.some(c =>
         c.node.attrs['data-scout-id'] === item.id || c.backing?.attrs['data-scout-id'] === item.id));
-      const key = match?.key ?? own?.key ?? (typeof field.rule === 'string' && field.rule !== 'skip' ? field.rule : undefined);
-      if (key && compatible(field, key, profile)) bindings.set(field.key, { binding: key });
+      const key = [own?.key, match?.key, field.rule].find(key =>
+        typeof key === 'string' && key !== 'skip' && compatible(field, key, profile));
+      if (key) bindings.set(field.key, { binding: key });
     }
     return proofInventory(current.fields, current.expected, bindings, profile).filter(field => field.key);
   }

@@ -56,12 +56,16 @@ const optIn = /\b(?:opt (?:in|out)|ai notetakers?|(?:sms|text messages)|share my
 const privacy = /\b(?:privacy (?:policy|notice)|processing (?:of )?(?:my |your )?personal data)\b/i;
 const workJurisdiction = /\b(?:in|for) (?:the )?(UK|United Kingdom|EU|European Union|Canada|Australia|Ireland|Germany|France|India)\b/i;
 const questionKeys = new Set(['source', 'authorized', 'sponsor', 'relocate', 'availability', 'years', 'cover']);
+const resumeLabel = /résumé|resume|curriculum vitae|\bcv\b/i;
+const separateFile = /cover[-_ ]*letter|autofill/i;
+const unclearQuestion = /^(?:select|yes|no|field \d+)$|^learn more\b/i;
 
 export function compatible(field, key, data) {
   if (!Object.hasOwn(data, key) || data[key] == null) return false;
   const question = words(field.question);
   if (Object.hasOwn(aliases, key) && field.fixtureKey !== key &&
       [employerQuestion, differentFact, screeningQuestion].some(pattern => pattern.test(field.question))) return false;
+  if (Object.hasOwn(aliases, key) && unclearQuestion.test(question)) return false;
   if (questionKeys.has(key) && field.fixtureKey !== key && !aliases[key].test(question) &&
     !(key === 'authorized' && authorizationBasis.test(question))) return false;
   if (key === 'consent' && field.fixtureKey !== key && (!privacy.test(question) && !aliases.consent.test(question) || optIn.test(question))) return false;
@@ -73,7 +77,8 @@ export function compatible(field, key, data) {
   if (['location', 'city', 'state', 'country'].includes(key) && membershipQuestion.test(field.question)) return false;
   if (authorizationBasis.test(field.question) && (key !== 'authorized' || /^(?:yes|no|true|false)$/i.test(data[key]))) return false;
   if (field.kind === 'file') {
-    if (/cover[-_ ]*letter|autofill/i.test([field.question, field.node.attrs.id, field.node.attrs.name, field.reference?.label].join(' '))) return false;
+    if (separateFile.test([field.question, field.node.attrs.id, field.node.attrs.name, field.reference?.label].join(' '))) return false;
+    if (key === 'resume' && field.ambiguousFile) return false;
     return ['resume', 'photo'].includes(key) && (key === 'resume' || !field.reference?.key || field.reference.key === key);
   }
   if (['resume', 'photo'].includes(key)) return false;
@@ -89,7 +94,7 @@ function rule(field, entry, data) {
   const a = node.attrs;
   let key = field.fixtureKey;
   if (!key && kind === 'file' && !/cover|letter|autofill/i.test([question, a.name].join(' '))) {
-    if (/résumé|resume|curriculum vitae|\bcv\b/i.test(question) ||
+    if (resumeLabel.test(question) ||
       entry.family === 'greenhouse' && /resume/i.test(a.id ?? '')) key = 'resume';
   }
   if (!key && kind !== 'file') {
@@ -107,6 +112,18 @@ const questionBlock = node => [...parents(node.parent)].slice(0, 8).find(p =>
   /(?:form-question|application-question|field-entry|fieldEntry|field-wrapper|^field$)/i.test(
     [p.attrs.class, p.attrs['data-testid']].filter(Boolean).join(' ')));
 const otherSourceDetail = /^if (?:you selected )?other[, :]+please specify(?: your source)?[.:]?$/i;
+
+function fileLabel(node, question) {
+  if (resumeLabel.test(question) || separateFile.test(question)) return question;
+  for (const parent of [...parents(node.parent)].slice(0, 5)) {
+    if (parent.tag === 'form') break;
+    const text = textOf(parent);
+    if (resumeLabel.test(text) && separateFile.test(text)) break;
+    if (/^(?:upload |attach )?(?:résumé|resume|curriculum vitae|cv)\b/i.test(text)) return 'Resume';
+    if (/^(?:upload |attach )?cover[- ]letter\b/i.test(text)) return 'Cover letter';
+  }
+  return question;
+}
 
 function attachSourceDetails(fields) {
   for (const field of fields) {
@@ -190,11 +207,15 @@ export function bindingFields(entry, controls, nodes, data) {
       prior.required ||= Boolean(required);
       continue;
     }
-    const field = { ...control, kind: checkboxQuestion || groupedCheckbox ? 'choice' : kind, question: clean(question),
+    const field = { ...control, kind: checkboxQuestion || groupedCheckbox ? 'choice' : kind,
+      question: clean(kind === 'file' ? fileLabel(node, question) : question),
       required: Boolean(required), choices: [control],
       reference, fixtureKey: fixture ? reference?.key : undefined };
+    if (kind === 'file' && !field.fixtureKey && !resumeLabel.test([field.question, a.id, a.name].join(' '))) {
+      field.ambiguousFile = controls.some(other => other !== control && other.kind === 'file' && other.form === control.form);
+    }
     field.rule = rule(field, entry, data);
-    const fileExcluded = kind === 'file' && /cover[-_ ]*letter|autofill/i.test([field.question, a.id, a.name].join(' '));
+    const fileExcluded = kind === 'file' && separateFile.test([field.question, a.id, a.name].join(' '));
     const hardSkip = messagingChoice || optIn.test(field.question) || membershipQuestion.test(field.question) ||
       personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) || separateAnswer.test(field.question) || fileExcluded;
     if (hardSkip) field.rule = field.required ? { 'needs-answer': field.question } : 'skip';
