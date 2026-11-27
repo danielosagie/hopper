@@ -26,6 +26,23 @@ function stats(numbers) {
     p90: ordered[Math.ceil(n * 0.9) - 1] };
 }
 
+function writes(run) {
+  const successful = run.steps.filter(step => step.ok && ['fill', 'choose', 'check', 'upload'].includes(step.action?.a));
+  const targets = Map.groupBy(successful, step => step.action.id);
+  const proved = new Set();
+  for (const field of run.fields ?? []) {
+    if (!field.match) continue;
+    const reference = run.coverage?.find(candidate => candidate.key === field.key && candidate.label === field.label);
+    const candidates = successful.filter(step => step.action.key === field.key &&
+      (!reference?.ids.length || reference.ids.includes(step.action.id)));
+    if (reference?.ids.length || (run.fields.filter(candidate => candidate.key === field.key).length === 1 &&
+      new Set(candidates.map(step => step.action.id)).size === 1)) {
+      for (const step of candidates) proved.add(step.action.id);
+    }
+  }
+  return { wrote: targets.size, proved: proved.size };
+}
+
 const grouped = (items, key) => Object.groupBy(items, key);
 const count = items => Object.fromEntries(Object.entries(items).map(([key, rows]) => [key, rows.length]));
 const summaries = {};
@@ -89,6 +106,7 @@ const summary = {
     ariaToView: stats(baselineRows.map(run => run.tokens?.view && run.tokens?.aria &&
       +(run.tokens.aria / run.tokens.view).toFixed(2)).filter(x => x != null)),
   },
+  writesByVisit: Object.fromEntries(all.filter(usable).map(run => [run.path, writes(run)])),
   coverage: {
     targets: fields.length, present: fields.filter(field => field.present).length, caught: fields.filter(field => field.ids.length).length,
     noRole: fields.filter(field => field.noRole).length, noName: fields.filter(field => field.noName).length,
@@ -113,7 +131,8 @@ const describe = run => {
   const { proven, asked, complete, targets } = run.result;
   const { pageToProven, modelMs, fill, observeInfer } = run.timing;
   const counts = `${proven}/${asked} of ${targets}${complete ? ' full' : ''}`;
-  return `${counts} · ${seconds(observeInfer?.ms)} / ${seconds(modelMs)} / ${seconds(fill?.ms)} / ${seconds(pageToProven?.ms)} s · ${run.rounds.length}r. ${receiptLink(run)}`;
+  const written = writes(run);
+  return `${counts} · ${written.proved}/${written.wrote} writes · ${seconds(observeInfer?.ms)} / ${seconds(modelMs)} / ${seconds(fill?.ms)} / ${seconds(pageToProven?.ms)} s · ${run.rounds.length}r. ${receiptLink(run)}`;
 };
 console.log('| Form | Company | Posting or fixture |\n| --- | --- | --- |');
 for (const entry of corpus) console.log(`| ${entry.family} | ${entry.company} | [${escape(entry.title)}](${entry.fixture ? 'fc/fixtures/' + entry.fixture : entry.url}) |`);

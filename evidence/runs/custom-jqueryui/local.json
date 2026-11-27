@@ -1,0 +1,617 @@
+{
+  "entry": "custom-jqueryui",
+  "mode": "local",
+  "at": "2026-11-27T14:22:25.150Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 123,
+          "key": "first"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":123,\"key\":\"first\"}]",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 221,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 188
+        }
+      },
+      "serverTiming": {
+        "cache_n": 188,
+        "prompt_n": 33,
+        "prompt_ms": 89.415,
+        "prompt_per_token_ms": 2.709545454545455,
+        "prompt_per_second": 369.0655930213051,
+        "predicted_n": 18,
+        "predicted_ms": 278.952,
+        "predicted_per_token_ms": 16.408941176470588,
+        "predicted_per_second": 60.94238435286358
+      },
+      "timing": {
+        "ms": 372.47,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 2/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 123,
+          "key": "first"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":123,\"key\":\"first\"}]",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 271,
+        "total_tokens": 289,
+        "prompt_tokens_details": {
+          "cached_tokens": 188
+        }
+      },
+      "serverTiming": {
+        "cache_n": 188,
+        "prompt_n": 83,
+        "prompt_ms": 44.221,
+        "prompt_per_token_ms": 0.5327831325301204,
+        "prompt_per_second": 1876.9362972343458,
+        "predicted_n": 18,
+        "predicted_ms": 170.235,
+        "predicted_per_token_ms": 10.013823529411766,
+        "predicted_per_second": 99.86195553205862
+      },
+      "timing": {
+        "ms": 218.06,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 2/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 123,
+          "key": "first"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":123,\"key\":\"first\"}]",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 279,
+        "total_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 247
+        }
+      },
+      "serverTiming": {
+        "cache_n": 247,
+        "prompt_n": 32,
+        "prompt_ms": 21.437,
+        "prompt_per_token_ms": 0.66990625,
+        "prompt_per_second": 1492.7461864999766,
+        "predicted_n": 18,
+        "predicted_ms": 168.874,
+        "predicted_per_token_ms": 9.933764705882353,
+        "predicted_per_second": 100.6667693072942
+      },
+      "timing": {
+        "ms": 194.08,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 2/940 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 123,
+        "key": "first"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 2/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.65,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 2/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 123,
+        "key": "first"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.59,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 3/940 295811",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 123,
+        "key": "first"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.04,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 2/940 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 2/940 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.38,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 2/940 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 2/940 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 533.58,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 12/938 295809",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 4.48,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 4/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 7.05,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 2/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 2/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 796.99,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 2/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 7/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "fill": {
+      "ms": 10.94,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 7/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "modelMs": 784.61,
+    "wallAfterReady": {
+      "ms": 811.37,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 4/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "total": {
+      "ms": 1345.73,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 6/938 295809",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 5/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 801.47,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 4/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 7/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 31,
+    "listenerQueries": 2,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "c3292144deb74bf726835174",
+    "fields": 1,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "date",
+        [
+          "p",
+          "body"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Page\n1 text Date:",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 7,
+    "html": 213,
+    "aria": 13,
+    "viewBytes": 19,
+    "htmlBytes": 782,
+    "ariaBytes": 42
+  },
+  "coverage": [
+    {
+      "key": "date",
+      "label": "date",
+      "kind": "date picker",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 1.89,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 2/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    {
+      "ms": 2.28,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 3/940 295811",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    {
+      "ms": 2,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 2/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 7/940 295813",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "date",
+      "label": "date",
+      "required": true,
+      "kind": "date picker",
+      "asked": "2026-11-27",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 0,
+    "required": 1,
+    "requiredUnanswered": 1,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/style.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/jquery-3.7.1.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/jquery-ui.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

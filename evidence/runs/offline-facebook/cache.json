@@ -1,0 +1,706 @@
+{
+  "entry": "offline-facebook",
+  "mode": "cache",
+  "at": "2026-11-27T14:25:05.460Z",
+  "rounds": [],
+  "steps": [
+    {
+      "action": {
+        "a": "upload",
+        "id": 1,
+        "key": "photo"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.21,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 6/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 3/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      },
+      "diff": "~ 1 file image/*,image/heif,image/heic = \"C:\\\\fakepath\\\\anorha-test.png\"",
+      "refresh": {
+        "ms": 9.33,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 3/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 4/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 5,
+        "key": "title"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.97,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 5/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 8/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      },
+      "diff": "~ 5 text Title = \"Anorha test - Leather chelsea boots\"",
+      "refresh": {
+        "ms": 2.55,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 7/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 8/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 6,
+        "key": "price"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.89,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 9/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 9/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      },
+      "diff": "~ 6 text Price = \"120\"",
+      "refresh": {
+        "ms": 2.5,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 9/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 6/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 7,
+        "key": "category"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 7.5,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 7/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 5/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      },
+      "diff": "~ 7 dropdown Price = \"Category\" [open]\n+ 13 option Tools Shipping available = \"false\"\n+ 14 option Furniture = \"false\"\n+ 15 option Household Shipping available = \"false\"\n+ 16 option Garden Shipping available = \"false\"\n+ 17 option Appliances = \"false\"\n+ 18 option Video Games Shipping available = \"false\"\n+ 19 option Books, Movies & Music Shipping available = \"false\"\n+ 20 option Bags & Luggage Shipping available = \"false\"\n+ 21 option Women's clothing & shoes Shipping available = \"false\"\n+ 22 option Men's clothing & shoes Shipping available = \"false\"\n+ 23 option Jewelry & Accessories Shipping available = \"false\"\n+ 24 option Health & beauty Shipping available = \"false\"\n+ 25 option Pet Supplies Shipping available = \"false\"\n+ 26 option Baby & kids Shipping available = \"false\"\n+ 27 option Toys & Games Shipping available = \"false\"\n+ 28 option Electronics & computers Shipping available = \"false\"\n+ 29 option Mobile phones Shipping available = \"false\"\n+ 30 option Bicycles = \"false\"\n+ 31 option Arts & Crafts Shipping available = \"false\"\n+ 32 option Sports & Outdoors Shipping available = \"false\"\n+ 33 option Auto parts Shipping available = \"false\"\n+ 34 option Musical Instruments Shipping available = \"false\"\n+ 35 option Antiques & Collectibles Shipping available = \"false\"\n+ 36 option Garage Sale = \"false\"\n+ 37 option Miscellaneous = \"false\"",
+      "refresh": {
+        "ms": 27.8,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 5/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 3/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 7,
+        "key": "category"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.86,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 4/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 4/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      },
+      "diff": "~ 7 dropdown Price = \"Men's clothing & shoes\"\n~ 8 dropdown Men's clothing & shoes = \"Condition\"\n~ 10 button More details Attract more interest by including more details. [open]\n+ 38 dropdown More details Attract more interest by including more details. = \"Color\"\n+ 39 text SKU\n- 13\n- 14\n- 15\n- 16\n- 17\n- 18\n- 19\n- 20\n- 21\n- 22\n- 23\n- 24\n- 25\n- 26\n- 27\n- 28\n- 29\n- 30\n- 31\n- 32\n- 33\n- 34\n- 35\n- 36\n- 37",
+      "refresh": {
+        "ms": 11.26,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 4/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 2/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    },
+    {
+      "ok": false,
+      "error": "Error: Replay locator is missing or ambiguous",
+      "diff": "",
+      "refresh": {
+        "ms": 2.04,
+        "start": {
+          "loadavg": "3.63 3.66 3.38 3/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.66 3.38 2/809 297441",
+          "ioAvg10": {
+            "some": 75.71,
+            "full": 73.72
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 15.31,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 5/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 6/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 10.62,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 4/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 31.59,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 3/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 6/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 89.12,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "fill": {
+      "ms": 83.21,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 135.56,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "total": {
+      "ms": 151.5,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 99.74,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 6/806 297438",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/facebook",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 43,
+    "listenerQueries": 17,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "6f0ae7cf37de8c0999596c12",
+    "fields": 7,
+    "shape": [
+      [
+        "file",
+        "input",
+        "file",
+        "image/*,image/heif,image/heic",
+        "image/*,image/heif,image/heic",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        "video/*",
+        "video/",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "title",
+        [
+          "label",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "price",
+        [
+          "label",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "label",
+        null,
+        null,
+        "price",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "dropdown",
+        "label",
+        null,
+        null,
+        "category",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "description",
+        [
+          "label",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Marketplace\n1 file image/*,image/heif,image/heic\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title\n6 text Price\n7 dropdown Price = \"Category\"\n8 dropdown Category = \"Condition\"\n9 text Description\n10 button More details Attract more interest by including more details.\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 93,
+    "html": 1638,
+    "aria": 123,
+    "viewBytes": 376,
+    "htmlBytes": 6515,
+    "ariaBytes": 472
+  },
+  "coverage": [
+    {
+      "key": "title",
+      "label": "title",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "sku",
+      "label": "sku",
+      "kind": "other",
+      "required": true,
+      "ids": [],
+      "present": false,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "cache": {
+    "hit": true,
+    "source": "offline-facebook",
+    "model": "opus",
+    "crossCompany": false
+  },
+  "proveTimings": [
+    {
+      "ms": 4.34,
+      "start": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.66 3.38 2/809 297441",
+        "ioAvg10": {
+          "some": 75.71,
+          "full": 73.72
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "title",
+      "label": "title",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test - Leather chelsea boots",
+      "onPage": "Anorha test - Leather chelsea boots",
+      "match": true
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "required": true,
+      "kind": "text",
+      "asked": "120",
+      "onPage": "120",
+      "match": true
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Men's clothing & shoes",
+      "onPage": "Men's clothing & shoes",
+      "match": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Used - Good",
+      "onPage": "Condition",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "sku",
+      "label": "sku",
+      "required": true,
+      "kind": "text",
+      "asked": "ANR-TEST-002",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.png",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 7,
+    "asked": 7,
+    "proven": 4,
+    "required": 7,
+    "requiredUnanswered": 3,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/facebook",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": 0
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "entry": "greenhouse-stripe",
+  "mode": "opus",
+  "at": "2026-11-27T14:17:26.715Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "claude-opus-5-5",
+      "actions": [],
+      "output": "[]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1447,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 73,
+        "output_tokens_details": {
+          "thinking_tokens": 69
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1447,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 73,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1447,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1447
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 3360,
+      "timeToFirstTokenMs": 3504,
+      "timing": {
+        "ms": 4386.11,
+        "start": {
+          "loadavg": "6.29 4.74 3.38 2/759 286415",
+          "ioAvg10": {
+            "some": 61.38,
+            "full": 58.56
+          }
+        },
+        "end": {
+          "loadavg": "6.02 4.71 3.37 2/775 286508",
+          "ioAvg10": {
+            "some": 51.38,
+            "full": 48.75
+          }
+        }
+      }
+    }
+  ],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 4331.62,
+      "start": {
+        "loadavg": "6.40 4.74 3.37 4/773 286276",
+        "ioAvg10": {
+          "some": 65.08,
+          "full": 62.61
+        }
+      },
+      "end": {
+        "loadavg": "6.29 4.74 3.38 3/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 136.33,
+      "start": {
+        "loadavg": "6.29 4.74 3.38 5/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      },
+      "end": {
+        "loadavg": "6.29 4.74 3.38 3/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 154.54,
+      "start": {
+        "loadavg": "6.29 4.74 3.38 1/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      },
+      "end": {
+        "loadavg": "6.29 4.74 3.38 2/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 4390.07,
+      "start": {
+        "loadavg": "6.29 4.74 3.38 2/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    },
+    "fill": {
+      "ms": 3.65,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    },
+    "modelMs": 4386.11,
+    "wallAfterReady": {
+      "ms": 4688.08,
+      "start": {
+        "loadavg": "6.29 4.74 3.38 4/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    },
+    "total": {
+      "ms": 9101.89,
+      "start": {
+        "loadavg": "6.40 4.74 3.37 2/773 286276",
+        "ioAvg10": {
+          "some": 65.08,
+          "full": 62.61
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 4526.4,
+      "start": {
+        "loadavg": "6.29 4.74 3.38 5/759 286415",
+        "ioAvg10": {
+          "some": 61.38,
+          "full": 58.56
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://stripe.com/careers/listing/account-executive-product-billing-japanese-fluency/8188088?gh_jid=8188088",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 702,
+    "listenerQueries": 107,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "72d22f78c77ddd6ddb87d529",
+    "fields": 1,
+    "shape": [
+      [
+        "text",
+        "input",
+        "email",
+        null,
+        "get industry insights and updates from stripe",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Page\n1 button [STOP] __next\n# Open menu: navigation-menu\n2 link Stripe homepage\n3 link Stripe careers\n# Open menu: Page\n4 link Opportunity\n5 link Compatibility\n6 link Emerging talent\n7 link Open roles\n# We look forward to hearing from you.\n9 link [STOP] Apply now\n# Employment type\n10 link [STOP] Apply for this role\n96 link [STOP] Sign in\n97 text Get industry insights and updates from Stripe\n98 button [STOP] Continue\n99 link unsubscribe\n100 link Privacy Policy\n101 dropdown United States. Choose your country = \"United States ( English )\"",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 133,
+    "html": 52306,
+    "aria": 3460,
+    "viewBytes": 543,
+    "htmlBytes": 173366,
+    "ariaBytes": 13848
+  },
+  "coverage": [
+    {
+      "key": "email",
+      "label": "Get industry insights and updates from Stripe",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        97
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 3.65,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 2/775 286508",
+        "ioAvg10": {
+          "some": 51.38,
+          "full": 48.75
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "email",
+      "label": "Get industry insights and updates from Stripe",
+      "required": false,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/stripe/jobs/8188088",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/jobs/search",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/careers/search/redirect",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/careers/listing/account-executive-product-billing-japanese-fluency/8188088",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/Sohne.cb178166.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/SourceCodePro-Medium.f5ba3e6a.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/60659a0c8c9a22ea.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/27238d8b7fd015ee.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/4e70285bd4f6d514.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/3aeaf338f4fa635c.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/css/889a618d4279176c.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/webpack-ac2dd8438b300e25.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/framework-c4f698a998fed36e.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/main-3c7d998f8c27c812.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/pages/_app-8bd800f72ab89f9b.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/d814da65-0c10661a7e2a8854.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/91479-8b2c0430e7ec3a2b.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/57271-a584c448ac97cc99.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/97591-3481d3e58659d8dc.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/95692-66bc371c8217075f.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/7654-f9d940ec8be13263.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/93287-73eb4b2f68b68d3f.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/96815-8ecb88f9d38798a0.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/14964-378bb811199a20c7.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/77339-7ed7b6e2c3517721.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/86516-03b884cb140a278c.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/88683-3f11116c5bb3b3da.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/34857-26dc5a7a7678cfcc.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/pages/careers/listing/%5Bslug%5D/%5Bid%5D-f78f3aad22442b3c.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/Ws4gsi8aLWZ4FkMU2gD2Khz807si6CDlzL0qdnEM4aA%3D/_buildManifest.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/Ws4gsi8aLWZ4FkMU2gD2Khz807si6CDlzL0qdnEM4aA%3D/_ssgManifest.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/cookie-settings/enforcement-mode",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/PrivacyCompliance.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/36322.1afe8adb9afbca38.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/vendors~AddressAutocomplete~AffirmInContext~AfterpayInContext~AlgoliaSearch~AmazonPayButton~ApplePay~834487d7.1fe7f389cb7255baebcd.bundle.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/PrivacyCompliance.2a784d61fe051092c5dd.bundle.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/notifications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://r.stripe.com/0",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://r.stripe.com/0",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/GoogleTagManager.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/source-attribution/imt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/vendors~AddressAutocomplete~AffirmInContext~AfterpayInContext~AlgoliaSearch~AmazonPayButton~ApplePay~834487d7.1fe7f389cb7255baebcd.bundle.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/stripethirdparty-srv/assets/v33.1/GoogleTagManager.d1238f0d2797867a533d.bundle.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtm.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-statics-srv/assets/imt-700f383498821c0051d7b82497de85a1.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/98932.ced5a45710274bb4.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://stripe.com/cookie-settings/enforcement-mode",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://munchkin.marketo.net/156/munchkin.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://static.ads-twitter.com/uwt.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.redditstatic.com/ads/pixel.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://tag.flvcdn.net/lytag.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://s.yimg.jp/images/listing/tool/cv/ytag.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://bat.bing.com/bat.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://js.zi-scripts.com/zi-tag.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://tag.demandbase.com/e5737616348cbfe8.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://d34r8q7sht0t9k.cloudfront.net/tag.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/ccm/collect",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.facebook.com/tr",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://b91.yahoo.co.jp/pagead/conversion/1001232614/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://s.ml-attr.com/getuid",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://match.adsrvr.org/track/cmf/generic",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/ccm/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/destination",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/destination",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://r.stripe.com/0",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

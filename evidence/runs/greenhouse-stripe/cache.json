@@ -1,0 +1,2183 @@
+{
+  "entry": "greenhouse-stripe",
+  "mode": "cache",
+  "at": "2026-11-27T14:24:54.800Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 807.44,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 3/826 297357",
+        "ioAvg10": {
+          "some": 87.59,
+          "full": 87.19
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 2/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 199.28,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 2/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 2/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 125.01,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 4/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 34.38,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 4/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "fill": {
+      "ms": 34.09,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 4/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 367.69,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 2/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "total": {
+      "ms": 1176.35,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 4/827 297357",
+        "ioAvg10": {
+          "some": 87.59,
+          "full": 87.19
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 233.66,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 2/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=stripe&token=8188088",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2158,
+    "listenerQueries": 382,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "21802a54e039daf954acd2b7",
+    "fields": 59,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "search",
+        null,
+        "search",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "tel",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "school",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "school",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "degree",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "degree",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "please select the country where you currently reside.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "please select the country where you currently reside.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "australia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "belgium",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "brazil",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "canada",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "france",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "germany",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "india",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "indonesia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "ireland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "israel",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "italy",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "japan",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "luxembourg",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "malaysia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "mexico",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "new zealand",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "poland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "portugal",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "romania",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "singapore",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "south korea",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "spain",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "sweden",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "switzerland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "taiwan",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "thailand",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "the netherlands",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "uae",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "uk",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "us",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you authorized to work in the location(s) you selected in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "are you authorized to work in the location(s) you selected in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "will you require stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "if this role offers the option to work from a remote location, do you plan to work remotely?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "if this role offers the option to work from a remote location, do you plan to work remotely?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "have you ever been employed by stripe or a stripe affiliate?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "have you ever been employed by stripe or a stripe affiliate?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "who is your current or previous employer?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "what is your current or previous job title?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "do you opt-in to receive whatsapp messages from stripe recruiting?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "do you opt-in to receive whatsapp messages from stripe recruiting?",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Apply for this job\n2 text First Name *\n3 text Last Name *\n4 text Email *\n# Phone\n5 dropdown Country *\n6 button Toggle flyout\n7 text Phone\n9 text Phone *\n10 dropdown Location (City) *\n11 text Location (City)\n12 button Locate me\n13 button Attach\n14 file Attach\n15 button Dropbox\n16 button Enter manually\n17 button Attach\n18 file Attach\n19 button Dropbox\n20 button Enter manually\n21 dropdown School *\n22 button Toggle flyout\n23 text School\n24 dropdown Degree *\n25 button Toggle flyout\n26 text Degree\n27 button Add another\n28 dropdown Please select the country where you currently reside. *\n29 button Toggle flyout\n30 text Please select the country where you currently reside.\n# Open menu: dialog\n8 dropdown Search [open]\n# Please select the country or countries you anticipate working in for the role in which you a\n31 toggle Australia = \"false\"\n32 toggle Belgium = \"false\"\n33 toggle Brazil = \"false\"\n34 toggle Canada = \"false\"\n35 toggle France = \"false\"\n36 toggle Germany = \"false\"\n37 toggle India = \"false\"\n38 toggle Indonesia = \"false\"\n39 toggle Ireland = \"false\"\n40 toggle Israel = \"false\"\n41 toggle Italy = \"false\"\n42 toggle Japan = \"false\"\n43 toggle Luxembourg = \"false\"\n44 toggle Malaysia = \"false\"\n45 toggle Mexico = \"false\"\n46 toggle New Zealand = \"false\"\n47 toggle Poland = \"false\"\n48 toggle Portugal = \"false\"\n49 toggle Romania = \"false\"\n50 toggle Singapore = \"false\"\n51 toggle South Korea = \"false\"\n52 toggle Spain = \"false\"\n53 toggle Sweden = \"false\"\n54 toggle Switzerland = \"false\"\n55 toggle Taiwan = \"false\"\n56 toggle Thailand = \"false\"\n57 toggle The Netherlands = \"false\"\n58 toggle UAE = \"false\"\n59 toggle UK = \"false\"\n60 toggle US = \"false\"\n61 dropdown Are you authorized to work in the location(s) you selected in your previous response? *\n62 button Toggle flyout\n63 text Are you authorized to work in the location(s) you selected in your previous response?\n64 dropdown Will you require Stripe to sponsor you for a work permit now or in the future for the locati\n65 button Toggle flyout\n66 text *\n67 dropdown If this role offers the option to work from a remote location, do you plan to work remotely?\n68 button Toggle flyout\n69 text If this role offers the option to work from a remote location, do you plan to work remotely?\n70 dropdown Have you ever been employed by Stripe or a Stripe affiliate? *\n71 button Toggle flyout\n72 text Have you ever been employed by Stripe or a Stripe affiliate?\n73 text Who is your current or previous employer? *\n74 text What is your current or previous job title? *\n75 dropdown Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *\n76 button Toggle flyout\n77 text Do you opt-in to receive WhatsApp messages from Stripe Recruiting?\n78 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 628,
+    "html": 61942,
+    "aria": 1510,
+    "viewBytes": 2733,
+    "htmlBytes": 170949,
+    "ariaBytes": 5873
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "School *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        23
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Degree *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        24
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select the country where you currently reside. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        31
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        38
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        42
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        50
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        53
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        55
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        56
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        57
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        58
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        59
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        60
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the location(s) you selected in your previous response? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        61
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        63
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        64
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        66
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        67
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        69
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Have you ever been employed by Stripe or a Stripe affiliate? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        70
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        72
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Who is your current or previous employer? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        73
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What is your current or previous job title? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        74
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        75
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        77
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "hit": false,
+    "crossCompany": false
+  },
+  "proveTimings": [
+    {
+      "ms": 34.09,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 4/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/835 297366",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [],
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "School *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Degree *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country where you currently reside. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the location(s) you selected in your previous response? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Have you ever been employed by Stripe or a Stripe affiliate? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Who is your current or previous employer? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "What is your current or previous job title? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    }
+  ],
+  "result": {
+    "targets": 57,
+    "asked": 9,
+    "proven": 0,
+    "required": 56,
+    "requiredUnanswered": 56,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.googleapis.com/css2",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC53FwrK3iLTcvneQg7Ca725JhhKnNqk6L5UUM.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,1367 @@
+{
+  "entry": "offline-poshmark",
+  "mode": "opus",
+  "at": "2026-11-27T14:22:17.993Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "upload",
+          "id": 1,
+          "key": "photo"
+        },
+        {
+          "a": "fill",
+          "id": 2,
+          "key": "title"
+        },
+        {
+          "a": "fill",
+          "id": 3,
+          "key": "description"
+        },
+        {
+          "a": "open",
+          "id": 5,
+          "key": "category"
+        },
+        {
+          "a": "choose",
+          "id": 5,
+          "key": "category"
+        },
+        {
+          "a": "open",
+          "id": 11,
+          "key": "condition"
+        },
+        {
+          "a": "choose",
+          "id": 11,
+          "key": "condition"
+        },
+        {
+          "a": "fill",
+          "id": 15,
+          "key": "price"
+        }
+      ],
+      "output": "[{\"a\":\"upload\",\"id\":1,\"key\":\"photo\"},{\"a\":\"fill\",\"id\":2,\"key\":\"title\"},{\"a\":\"fill\",\"id\":3,\"key\":\"description\"},{\"a\":\"open\",\"id\":5,\"key\":\"category\"},{\"a\":\"choose\",\"id\":5,\"key\":\"category\"},{\"a\":\"open\",\"id\":11,\"key\":\"condition\"},{\"a\":\"choose\",\"id\":11,\"key\":\"condition\"},{\"a\":\"fill\",\"id\":15,\"key\":\"price\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1345,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 244,
+        "output_tokens_details": {
+          "thinking_tokens": 87
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1345,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 244,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1345,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1345
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 3544,
+      "timeToFirstTokenMs": 2658,
+      "timing": {
+        "ms": 4278.8,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/888 295584",
+          "ioAvg10": {
+            "some": 32.93,
+            "full": 31.01
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 2/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "open",
+          "id": 4,
+          "key": "category"
+        },
+        {
+          "a": "choose",
+          "id": 4,
+          "key": "category"
+        },
+        {
+          "a": "fill",
+          "id": 15,
+          "key": "price"
+        }
+      ],
+      "output": "[{\"a\":\"open\",\"id\":4,\"key\":\"category\"},{\"a\":\"choose\",\"id\":4,\"key\":\"category\"},{\"a\":\"fill\",\"id\":15,\"key\":\"price\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1694,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 178,
+        "output_tokens_details": {
+          "thinking_tokens": 118
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1694,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 178,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1694,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1694
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 3355,
+      "timeToFirstTokenMs": 3438,
+      "timing": {
+        "ms": 4142.82,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 5/904 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "open",
+          "id": 5,
+          "key": "category"
+        },
+        {
+          "a": "choose",
+          "id": 5,
+          "key": "category"
+        },
+        {
+          "a": "fill",
+          "id": 15,
+          "key": "price"
+        }
+      ],
+      "output": "[{\"a\":\"open\",\"id\":5,\"key\":\"category\"},{\"a\":\"choose\",\"id\":5,\"key\":\"category\"},{\"a\":\"fill\",\"id\":15,\"key\":\"price\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1388,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 221,
+        "output_tokens_details": {
+          "thinking_tokens": 161
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1388,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 221,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1388,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1388
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 4766,
+      "timeToFirstTokenMs": 4712,
+      "timing": {
+        "ms": 5646.47,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 4/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "upload",
+        "id": 1,
+        "key": "photo"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.51,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 5/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 1 file PHOTOS & VIDEO = \"C:\\\\fakepath\\\\anorha-test.png\"\n+ 17 button Cancel\n+ 18 button [STOP] Apply",
+      "refresh": {
+        "ms": 12.2,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 5/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 3/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 2,
+        "key": "title"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.97,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 3/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 4/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 2 text What are you selling? (required) = \"Anorha test - Linen button-down shirt\"",
+      "refresh": {
+        "ms": 2.78,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 5/922 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 7/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 3,
+        "key": "description"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.56,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 9/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 6/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 3 text form__text = \"Anorha test listing. Relaxed linen button-down, worn twice, no flaws.\"",
+      "refresh": {
+        "ms": 2.2,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 6/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 2/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 5,
+        "key": "category"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.94,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 2/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 4 button Select Category Electronics\n+ 19 option Electronics = \"false\"",
+      "refresh": {
+        "ms": 13.18,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/909 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 2/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 5,
+        "key": "category"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 2/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 9.45,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 2/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 4/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 11,
+        "key": "condition"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.06,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 3/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 4/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 10 button Select Condition New With Tags New with tags attached Like New New without tags or like new \n+ 20 option New With Tags New with tags attached = \"false\"\n+ 21 option Like New New without tags or like new = \"false\"\n+ 22 option Good Gently used with minor flaws = \"false\"\n+ 23 option Fair = \"false\"",
+      "refresh": {
+        "ms": 13.3,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 5/907 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 11,
+        "key": "condition"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.07,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 10 button Like New\n~ 11 dropdown CONDITION = \"Like New\"\n- 20\n- 21\n- 22\n- 23",
+      "refresh": {
+        "ms": 12.46,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 15,
+        "key": "price"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.16,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      },
+      "diff": "~ 15 text PRICE = \"45\"",
+      "refresh": {
+        "ms": 2.45,
+        "start": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        },
+        "end": {
+          "loadavg": "3.19 3.87 3.39 1/901 295723",
+          "ioAvg10": {
+            "some": 36.99,
+            "full": 34.71
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 4,
+        "key": "category"
+      },
+      "ok": false,
+      "error": "Error: Invalid opener",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 5/904 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 5/904 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 15.85,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 5/904 295813",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 4/905 295814",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 4,
+        "key": "category"
+      },
+      "ok": false,
+      "error": "Error: Open the target dropdown first",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 4/905 295814",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 4/905 295814",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 12.96,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 5/905 295814",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 5/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 15,
+        "key": "price"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.87,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 5/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 4/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 2.57,
+        "start": {
+          "loadavg": "3.58 3.94 3.42 4/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        },
+        "end": {
+          "loadavg": "3.58 3.94 3.42 4/905 295815",
+          "ioAvg10": {
+            "some": 37.24,
+            "full": 35.23
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 5,
+        "key": "category"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.05,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 4/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 4 button Select Category\n- 19",
+      "refresh": {
+        "ms": 8.75,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 4/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 5,
+        "key": "category"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 8.48,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 15,
+        "key": "price"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 1.7,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.84,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 3/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/878 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 11.27,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 3/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 12.24,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 4/888 295584",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 26.72,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 1/888 295584",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 1/888 295584",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 14233.55,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 1/888 295584",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    },
+    "fill": {
+      "ms": 161.27,
+      "start": {
+        "loadavg": "3.19 3.87 3.39 2/922 295723",
+        "ioAvg10": {
+          "some": 36.99,
+          "full": 34.71
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    },
+    "modelMs": 14068.09,
+    "wallAfterReady": {
+      "ms": 14276.33,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    },
+    "total": {
+      "ms": 14288.13,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 14245.79,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/885 295581",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/poshmark",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 129,
+    "listenerQueries": 17,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "bfbedc2f00689f5436b46f7b",
+    "fields": 10,
+    "shape": [
+      [
+        "file",
+        "input",
+        "file",
+        null,
+        "photos & video",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "what are you selling? (required)",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "form__text",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "div",
+        null,
+        null,
+        "category",
+        [
+          "div",
+          "section"
+        ]
+      ],
+      [
+        "dropdown",
+        "div",
+        null,
+        null,
+        "size",
+        [
+          "div",
+          "section"
+        ]
+      ],
+      [
+        "dropdown",
+        "div",
+        null,
+        null,
+        "condition",
+        [
+          "div",
+          "section"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "input",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "input",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "form__text",
+        [
+          "section",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "price",
+        [
+          "section",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# PHOTOS & VIDEO\n1 file PHOTOS & VIDEO\n# TITLE\n2 text What are you selling? (required)\n# DESCRIPTION\n3 text form__text\n# CATEGORY *\n4 button Select Category\n5 dropdown CATEGORY * = \"Select Category\"\n# QUANTITY\n6 button Single Item\n7 button Multi Item\n# SIZE\n8 button Select Size\n9 dropdown SIZE = \"Select Size\"\n# CONDITION\n10 button Select Condition\n11 dropdown CONDITION = \"Select Condition\"\n# BRAND\n12 text input\n# STYLE TAGS\n13 text input\n# PRICE\n14 text form__text\n15 text PRICE\n# Cancel\n16 button [STOP] Next",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 136,
+    "html": 1628,
+    "aria": 240,
+    "viewBytes": 513,
+    "htmlBytes": 6278,
+    "ariaBytes": 783
+  },
+  "coverage": [
+    {
+      "key": "title",
+      "label": "title",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 4.54,
+      "start": {
+        "loadavg": "3.19 3.87 3.39 2/901 295723",
+        "ioAvg10": {
+          "some": 36.99,
+          "full": 34.71
+        }
+      },
+      "end": {
+        "loadavg": "3.19 3.87 3.39 2/901 295723",
+        "ioAvg10": {
+          "some": 36.99,
+          "full": 34.71
+        }
+      }
+    },
+    {
+      "ms": 7.11,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 4/905 295815",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      },
+      "end": {
+        "loadavg": "3.58 3.94 3.42 4/905 295815",
+        "ioAvg10": {
+          "some": 37.24,
+          "full": 35.23
+        }
+      }
+    },
+    {
+      "ms": 2.98,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/878 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "title",
+      "label": "title",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test - Linen button-down shirt",
+      "onPage": "Anorha test - Linen button-down shirt",
+      "match": true
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "required": true,
+      "kind": "text",
+      "asked": "45",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "match": true
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Women's clothing & shoes",
+      "onPage": "Select Category",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Used - Like New",
+      "onPage": "Like New",
+      "match": true
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.png",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 6,
+    "asked": 6,
+    "proven": 4,
+    "required": 6,
+    "requiredUnanswered": 2,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/poshmark",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

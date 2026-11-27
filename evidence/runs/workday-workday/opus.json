@@ -1,0 +1,714 @@
+{
+  "entry": "workday-workday",
+  "mode": "opus",
+  "at": "2026-11-27T14:21:12.280Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6547.93,
+      "start": {
+        "loadavg": "2.77 4.03 3.41 6/741 294225",
+        "ioAvg10": {
+          "some": 7.26,
+          "full": 7.15
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 4/869 294372",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 36.68,
+      "start": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 104.38,
+      "start": {
+        "loadavg": "2.65 3.96 3.39 5/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 144.26,
+      "start": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    },
+    "total": {
+      "ms": 6692.74,
+      "start": {
+        "loadavg": "2.77 4.03 3.41 6/741 294225",
+        "ioAvg10": {
+          "some": 7.26,
+          "full": 7.15
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 36.69,
+      "start": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "2.65 3.96 3.39 3/869 294372",
+        "ioAvg10": {
+          "some": 4.39,
+          "full": 4.34
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Sweden-Stockholm/Senior-AI-Engineer---Sana_JR-0107620/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 229,
+    "listenerQueries": 63,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "e0de75a3bc8af4c4daafafb4",
+    "fields": 1,
+    "shape": [
+      [
+        "dropdown",
+        "button",
+        null,
+        null,
+        "english",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": "account gate",
+  "view": "# Page\n1 button Skip to main content Follow Us\n2 button Skip to main content\n3 link (unlabeled)\n# Careers at Workday\n4 dropdown English\n5 button [STOP] Sign In\n6 button Careers Page\n7 button Search for Jobs\n8 button Join Our Talent Community!\n9 button Careers at Workday\n# Senior AI Engineer - Sana\n10 link Autofill with Resume\n11 link [STOP] Apply Manually\n12 link Use My Last Application\n# Follow Us\n13 button Follow Us\n14 link LinkedIn\n15 button Follow Us\n16 link X\n17 button Follow Us\n18 link Facebook\n19 link Recruitment Privacy Statement",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 136,
+    "html": 48681,
+    "aria": 307,
+    "viewBytes": 543,
+    "htmlBytes": 144012,
+    "ariaBytes": 1053
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Sweden-Stockholm/Senior-AI-Engineer---Sana_JR-0107620/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/2.373.0/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/approot",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/job/Senior-AI-Engineer---Sana_JR-0107620",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/videoplayerlabels",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/sidebar",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/Workday/assets/logo",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/calypso/cxs/jobdetails/workday/job/Senior-AI-Engineer---Sana_JR-0107620/info",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/workday/Workday/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/workday/Workday/applications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://applywithlinkedin.myworkdaygadgets.com/awli/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://workday.wd5.myworkdayjobs.com/wday/calypso/cxs/jobapplication/workday/Workday/seek/v2/button",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/mjobs/awli/awliWidget",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://platform.linkedin.com/in.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-script",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 303
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-v3",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 2,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 1,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 1,
+    "verified": false
+  }
+}

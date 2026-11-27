@@ -1,0 +1,2722 @@
+{
+  "entry": "greenhouse-figma",
+  "mode": "opus",
+  "at": "2026-11-27T14:18:13.969Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 9,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 10,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 11,
+          "key": "email"
+        },
+        {
+          "a": "open",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "choose",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "fill",
+          "id": 16,
+          "key": "phone"
+        },
+        {
+          "a": "open",
+          "id": 17,
+          "key": "location"
+        },
+        {
+          "a": "choose",
+          "id": 17,
+          "key": "location"
+        },
+        {
+          "a": "upload",
+          "id": 21,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 28,
+          "key": "linkedin"
+        },
+        {
+          "a": "fill",
+          "id": 29,
+          "key": "website"
+        },
+        {
+          "a": "fill",
+          "id": 30,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 32,
+          "key": "location"
+        },
+        {
+          "a": "open",
+          "id": 33,
+          "key": "authorized"
+        },
+        {
+          "a": "choose",
+          "id": 33,
+          "key": "authorized"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":9,\"key\":\"first\"},{\"a\":\"fill\",\"id\":10,\"key\":\"last\"},{\"a\":\"fill\",\"id\":11,\"key\":\"email\"},{\"a\":\"open\",\"id\":12,\"key\":\"country\"},{\"a\":\"choose\",\"id\":12,\"key\":\"country\"},{\"a\":\"fill\",\"id\":16,\"key\":\"phone\"},{\"a\":\"open\",\"id\":17,\"key\":\"location\"},{\"a\":\"choose\",\"id\":17,\"key\":\"location\"},{\"a\":\"upload\",\"id\":21,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":28,\"key\":\"linkedin\"},{\"a\":\"fill\",\"id\":29,\"key\":\"website\"},{\"a\":\"fill\",\"id\":30,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":32,\"key\":\"location\"},{\"a\":\"open\",\"id\":33,\"key\":\"authorized\"},{\"a\":\"choose\",\"id\":33,\"key\":\"authorized\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1762,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 496,
+        "output_tokens_details": {
+          "thinking_tokens": 200
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1762,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 496,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1762,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1762
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 5723,
+      "timeToFirstTokenMs": 3972,
+      "timing": {
+        "ms": 6686.72,
+        "start": {
+          "loadavg": "5.87 4.82 3.46 2/860 287398",
+          "ioAvg10": {
+            "some": 54.7,
+            "full": 50.38
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/885 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "open",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "choose",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "fill",
+          "id": 30,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 32,
+          "key": "location"
+        },
+        {
+          "a": "open",
+          "id": 33,
+          "key": "authorized"
+        },
+        {
+          "a": "choose",
+          "id": 33,
+          "key": "authorized"
+        }
+      ],
+      "output": "[{\"a\":\"open\",\"id\":12,\"key\":\"country\"},{\"a\":\"choose\",\"id\":12,\"key\":\"country\"},{\"a\":\"fill\",\"id\":30,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":32,\"key\":\"location\"},{\"a\":\"open\",\"id\":33,\"key\":\"authorized\"},{\"a\":\"choose\",\"id\":33,\"key\":\"authorized\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1878,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 272,
+        "output_tokens_details": {
+          "thinking_tokens": 151
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1878,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 272,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1878,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1878
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 4071,
+      "timeToFirstTokenMs": 3420,
+      "timing": {
+        "ms": 4919.22,
+        "start": {
+          "loadavg": "6.52 4.99 3.53 10/903 287826",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "open",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "choose",
+          "id": 12,
+          "key": "country"
+        },
+        {
+          "a": "open",
+          "id": 32,
+          "key": "location"
+        },
+        {
+          "a": "choose",
+          "id": 32,
+          "key": "location"
+        },
+        {
+          "a": "fill",
+          "id": 30,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 33,
+          "key": "authorized"
+        },
+        {
+          "a": "open",
+          "id": 33,
+          "key": "authorized"
+        },
+        {
+          "a": "choose",
+          "id": 33,
+          "key": "authorized"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":12,\"key\":\"country\"},{\"a\":\"open\",\"id\":12,\"key\":\"country\"},{\"a\":\"choose\",\"id\":12,\"key\":\"country\"},{\"a\":\"open\",\"id\":32,\"key\":\"location\"},{\"a\":\"choose\",\"id\":32,\"key\":\"location\"},{\"a\":\"fill\",\"id\":30,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":33,\"key\":\"authorized\"},{\"a\":\"open\",\"id\":33,\"key\":\"authorized\"},{\"a\":\"choose\",\"id\":33,\"key\":\"authorized\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1687,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 304,
+        "output_tokens_details": {
+          "thinking_tokens": 125
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1687,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 304,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 1687,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1687
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 4393,
+      "timeToFirstTokenMs": 3291,
+      "timing": {
+        "ms": 5201.96,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 4/815 287898",
+          "ioAvg10": {
+            "some": 53.32,
+            "full": 49.24
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 16/1022 288203",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 9,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 24.31,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/885 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/884 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 9 text First Name * = \"Anorha\"",
+      "refresh": {
+        "ms": 30.85,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 4/884 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/884 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 10,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 11.98,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/884 287792",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 10/886 287794",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 10 text Last Name * = \"Test\"",
+      "refresh": {
+        "ms": 24.2,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 9/886 287794",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 3/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 11,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 15.46,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 3/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 5/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 11 text Email * = \"anorha.test@example.com\"",
+      "refresh": {
+        "ms": 19.03,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 8/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 12.56,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 104.69,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 4/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.21,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 3/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 6/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 111.92,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 5/888 287796",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/891 287799",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 16,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 16.68,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/891 287799",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 5/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 16 text Phone * = \"4155550143\"",
+      "refresh": {
+        "ms": 21.59,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 5/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 17,
+        "key": "location"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 7.45,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 3/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 112.49,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 3/894 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/895 287802",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 17,
+        "key": "location"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.14,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 6/896 287803",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/896 287803",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 109.19,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 5/896 287803",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "upload",
+        "id": 21,
+        "key": "resume"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 12.84,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 21 file Attach = \"C:\\\\fakepath\\\\anorha-test.pdf\"",
+      "refresh": {
+        "ms": 133.73,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 28,
+        "key": "linkedin"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 11.21,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/898 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 6/897 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        }
+      },
+      "diff": "~ 28 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"",
+      "refresh": {
+        "ms": 102.74,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/897 287806",
+          "ioAvg10": {
+            "some": 53.78,
+            "full": 49.85
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/898 287812",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 29,
+        "key": "website"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 10.63,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/898 287812",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 4/898 287812",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      },
+      "diff": "~ 29 text Other Website = \"https://example.com\"",
+      "refresh": {
+        "ms": 26.15,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 3/898 287812",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 30,
+        "key": "cover"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 10.92,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      },
+      "diff": "~ 30 text Why do you want to join Figma? * = \"This is synthetic application data for a form compiler test.\"",
+      "refresh": {
+        "ms": 54.38,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 3/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 32,
+        "key": "location"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 10.69,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 2/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      },
+      "diff": "~ 32 text From where do you intend to work? * = \"San Francisco, California, United States\"",
+      "refresh": {
+        "ms": 19.86,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/901 287816",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/902 287817",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.76,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 1/902 287817",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 1/902 287817",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 126.54,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 2/902 287817",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 7/900 287821",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 7/900 287821",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.04 4.87 3.49 7/900 287821",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 381.01,
+        "start": {
+          "loadavg": "6.04 4.87 3.49 7/900 287821",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        },
+        "end": {
+          "loadavg": "6.52 4.99 3.53 4/903 287826",
+          "ioAvg10": {
+            "some": 54.73,
+            "full": 50.05
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 6.12,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 3/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 102.87,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 4/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 88.57,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/816 287897",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 30,
+        "key": "cover"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.31,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 17.37,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 32,
+        "key": "location"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.68,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 18.85,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.36,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 88.19,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 2/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 3/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 3/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 102.46,
+        "start": {
+          "loadavg": "6.32 4.97 3.54 3/815 287898",
+          "ioAvg10": {
+            "some": 51.17,
+            "full": 46.64
+          }
+        },
+        "end": {
+          "loadavg": "6.32 4.97 3.54 1/815 287898",
+          "ioAvg10": {
+            "some": 53.32,
+            "full": 49.24
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 10.16,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 19/1022 288203",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 5/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "~ 12 dropdown Country * = \"United States\"",
+      "refresh": {
+        "ms": 24.71,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 4/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.1,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 117.71,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 6/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 12,
+        "key": "country"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 6/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 3/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 161.87,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 3/1025 288206",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 4/1064 288247",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 32,
+        "key": "location"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.19,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 4/1064 288247",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 6/1064 288247",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "~ 12 dropdown Country *",
+      "refresh": {
+        "ms": 144.78,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 6/1064 288247",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 7/962 288248",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 32,
+        "key": "location"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 5/962 288248",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 5/962 288248",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 112.81,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 5/962 288248",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 30,
+        "key": "cover"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.91,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 3/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 20.49,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 3/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.89,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 3/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "~ 33 dropdown Are you authorized to work in the country for which you applied? * = \"Yes\"",
+      "refresh": {
+        "ms": 20.09,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 3/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "open",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.36,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 3/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 115.45,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/879 288255",
+          "ioAvg10": {
+            "some": 60.69,
+            "full": 57.15
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/792 288256",
+          "ioAvg10": {
+            "some": 62.74,
+            "full": 57.67
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 33,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Popup option is missing or ambiguous",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/792 288256",
+          "ioAvg10": {
+            "some": 62.74,
+            "full": 57.67
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 2/792 288256",
+          "ioAvg10": {
+            "some": 62.74,
+            "full": 57.67
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 104.29,
+        "start": {
+          "loadavg": "6.45 5.02 3.56 2/792 288256",
+          "ioAvg10": {
+            "some": 62.74,
+            "full": 57.67
+          }
+        },
+        "end": {
+          "loadavg": "6.45 5.02 3.56 3/792 288256",
+          "ioAvg10": {
+            "some": 62.74,
+            "full": 57.67
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 626.77,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 4/826 287349",
+        "ioAvg10": {
+          "some": 57.29,
+          "full": 52.9
+        }
+      },
+      "end": {
+        "loadavg": "5.87 4.82 3.46 3/861 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 260.7,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 3/861 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      },
+      "end": {
+        "loadavg": "5.87 4.82 3.46 4/860 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 128.79,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 3/860 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      },
+      "end": {
+        "loadavg": "5.87 4.82 3.46 2/860 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 19672.02,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 2/860 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    },
+    "fill": {
+      "ms": 2850.55,
+      "start": {
+        "loadavg": "6.04 4.87 3.49 1/885 287792",
+        "ioAvg10": {
+          "some": 53.78,
+          "full": 49.85
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    },
+    "modelMs": 16807.9,
+    "wallAfterReady": {
+      "ms": 20067.61,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 3/861 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    },
+    "total": {
+      "ms": 20726.99,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 6/820 287341",
+        "ioAvg10": {
+          "some": 57.29,
+          "full": 52.9
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 19932.72,
+      "start": {
+        "loadavg": "5.87 4.82 3.46 3/861 287398",
+        "ioAvg10": {
+          "some": 54.7,
+          "full": 50.38
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/figma/jobs/6233043004",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2180,
+    "listenerQueries": 271,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "801ca437be0e00c98a4543ea",
+    "fields": 24,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "search",
+        null,
+        "search",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "tel",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "preferred first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "pronouns",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "linkedin profile",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "other website",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "why do you want to join figma?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "additional information",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "from where do you intend to work?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you authorized to work in the country for which you applied?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "are you authorized to work in the country for which you applied?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "have you ever worked for figma before, as an employee or a contractor/consultant?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "have you ever worked for figma before, as an employee or a contractor/consultant?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "gender",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you hispanic/latino?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "veteran status",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# AI Engineer, Internal Tools\n3 button [STOP] Apply\n# Apply for this job\n9 text First Name *\n10 text Last Name *\n11 text Email *\n# Phone\n12 dropdown Country *\n13 button Toggle flyout\n14 text Country\n16 text Phone *\n17 dropdown Location (City) *\n18 text Location (City)\n19 button Locate me\n20 button Attach\n21 file Attach\n22 button Dropbox\n23 button Google Drive\n24 button Enter manually\n25 text Preferred First Name\n26 dropdown Pronouns\n27 button Toggle flyout\n28 text LinkedIn Profile\n29 text Other Website\n30 text Why do you want to join Figma? *\n31 text Additional Information\n32 text From where do you intend to work? *\n33 dropdown Are you authorized to work in the country for which you applied? *\n34 button Toggle flyout\n35 text Are you authorized to work in the country for which you applied?\n36 dropdown Have you ever worked for Figma before, as an employee or a contractor/consultant? *\n37 button Toggle flyout\n38 text Have you ever worked for Figma before, as an employee or a contractor/consultant?\n# Open menu: dialog\n15 dropdown Search [open]\n# Voluntary Self-Identification\n39 dropdown Gender\n40 button Toggle flyout\n41 dropdown Are you Hispanic/Latino?\n42 button Toggle flyout\n43 link Race & Ethnicity Definitions\n44 dropdown Veteran Status\n45 button Toggle flyout\n46 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 307,
+    "html": 41923,
+    "aria": 3541,
+    "viewBytes": 1315,
+    "htmlBytes": 127928,
+    "ariaBytes": 16302
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        17
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        18
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Other Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        29
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Why do you want to join Figma? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "cover",
+      "label": "Additional Information",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        31
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "From where do you intend to work? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the country for which you applied? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        38
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 14.9,
+      "start": {
+        "loadavg": "6.52 4.99 3.53 4/903 287826",
+        "ioAvg10": {
+          "some": 54.73,
+          "full": 50.05
+        }
+      },
+      "end": {
+        "loadavg": "6.52 4.99 3.53 10/903 287826",
+        "ioAvg10": {
+          "some": 54.73,
+          "full": 50.05
+        }
+      }
+    },
+    {
+      "ms": 11.02,
+      "start": {
+        "loadavg": "6.32 4.97 3.54 1/815 287898",
+        "ioAvg10": {
+          "some": 53.32,
+          "full": 49.24
+        }
+      },
+      "end": {
+        "loadavg": "6.32 4.97 3.54 4/815 287898",
+        "ioAvg10": {
+          "some": 53.32,
+          "full": 49.24
+        }
+      }
+    },
+    {
+      "ms": 11.38,
+      "start": {
+        "loadavg": "6.45 5.02 3.56 3/792 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      },
+      "end": {
+        "loadavg": "6.45 5.02 3.56 3/786 288256",
+        "ioAvg10": {
+          "some": 62.74,
+          "full": 57.67
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [
+        "anorha-test.pdf"
+      ],
+      "match": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "key": "website",
+      "label": "Other Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "label": "Why do you want to join Figma? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "This is synthetic application data for a form compiler test.",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "cover",
+      "label": "Additional Information",
+      "required": false,
+      "kind": "text",
+      "asked": "This is synthetic application data for a form compiler test.",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "From where do you intend to work? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "San Francisco, California, United States",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the country for which you applied? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "Yes",
+      "match": true
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    }
+  ],
+  "result": {
+    "targets": 18,
+    "asked": 11,
+    "proven": 8,
+    "required": 14,
+    "requiredUnanswered": 9,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/figma/jobs/6233043004",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://s4-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/377/100/original/Figma-icon-sm.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/_url_token_.jobs_._job_post_id-DKR4Ckk8.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "entry": "custom-jqueryui",
+  "mode": "opus",
+  "at": "2026-11-27T14:20:36.284Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "claude-opus-5-5",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 1,
+          "key": "date"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":1,\"key\":\"date\"}]",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 994,
+        "cache_read_input_tokens": 2415,
+        "output_tokens": 23,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 994,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 23,
+            "cache_read_input_tokens": 2415,
+            "cache_creation_input_tokens": 994,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 994
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelMs": 2952,
+      "timeToFirstTokenMs": 3046,
+      "timing": {
+        "ms": 3698.41,
+        "start": {
+          "loadavg": "4.40 4.45 3.51 1/780 293763",
+          "ioAvg10": {
+            "some": 32.02,
+            "full": 31.13
+          }
+        },
+        "end": {
+          "loadavg": "4.12 4.39 3.50 1/756 293827",
+          "ioAvg10": {
+            "some": 34.55,
+            "full": 33.28
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 1,
+        "key": "date"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 17.67,
+        "start": {
+          "loadavg": "4.12 4.39 3.50 1/756 293827",
+          "ioAvg10": {
+            "some": 34.55,
+            "full": 33.28
+          }
+        },
+        "end": {
+          "loadavg": "4.12 4.39 3.50 2/756 293827",
+          "ioAvg10": {
+            "some": 34.55,
+            "full": 33.28
+          }
+        }
+      },
+      "diff": "~ 1 text Date: = \"2026-11-27\"\n+ 2 option Prev = \"false\"\n+ 3 option [STOP] Next = \"false\"\n+ 4 option 1 = \"false\"\n+ 5 option 2 = \"false\"\n+ 6 option 3 = \"false\"\n+ 7 option 4 = \"false\"\n+ 8 option 5 = \"false\"\n+ 9 option 6 = \"false\"\n+ 10 option 7 = \"false\"\n+ 11 option 8 = \"false\"\n+ 12 option 9 = \"false\"\n+ 13 option 10 = \"false\"\n+ 14 option 11 = \"false\"\n+ 15 option 12 = \"false\"\n+ 16 option 13 = \"false\"\n+ 17 option 14 = \"false\"\n+ 18 option 15 = \"false\"\n+ 19 option 16 = \"false\"\n+ 20 option 17 = \"false\"\n+ 21 option 18 = \"false\"\n+ 22 option 19 = \"false\"\n+ 23 option 20 = \"false\"\n+ 24 option 21 = \"false\"\n+ 25 option 22 = \"false\"\n+ 26 option 23 = \"false\"\n+ 27 option 24 = \"false\"\n+ 28 option 25 = \"false\"\n+ 29 option 26 = \"false\"\n+ 30 option 27 = \"false\"\n+ 31 option 28 = \"false\"\n+ 32 option 29 = \"false\"\n+ 33 option 30 = \"false\"",
+      "refresh": {
+        "ms": 4.6,
+        "start": {
+          "loadavg": "4.12 4.39 3.50 2/756 293827",
+          "ioAvg10": {
+            "some": 34.55,
+            "full": 33.28
+          }
+        },
+        "end": {
+          "loadavg": "4.12 4.39 3.50 1/756 293827",
+          "ioAvg10": {
+            "some": 34.55,
+            "full": 33.28
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 685.31,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 4/770 293751",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 4.65,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 9.1,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 3724.02,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    },
+    "fill": {
+      "ms": 24.85,
+      "start": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 2/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    },
+    "modelMs": 3698.41,
+    "wallAfterReady": {
+      "ms": 3741,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    },
+    "total": {
+      "ms": 4426.89,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 5/770 293751",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 3728.67,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/780 293763",
+        "ioAvg10": {
+          "some": 32.02,
+          "full": 31.13
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 31,
+    "listenerQueries": 2,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "c3292144deb74bf726835174",
+    "fields": 1,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "date",
+        [
+          "p",
+          "body"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Page\n1 text Date:",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 7,
+    "html": 213,
+    "aria": 13,
+    "viewBytes": 19,
+    "htmlBytes": 782,
+    "ariaBytes": 42
+  },
+  "coverage": [
+    {
+      "key": "date",
+      "label": "date",
+      "kind": "date picker",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 2.58,
+      "start": {
+        "loadavg": "4.12 4.39 3.50 1/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      },
+      "end": {
+        "loadavg": "4.12 4.39 3.50 2/756 293827",
+        "ioAvg10": {
+          "some": 34.55,
+          "full": 33.28
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "date",
+      "label": "date",
+      "required": true,
+      "kind": "date picker",
+      "asked": "2026-11-27",
+      "onPage": "2026-11-27",
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 1,
+    "required": 1,
+    "requiredUnanswered": 0,
+    "complete": true,
+    "suppliedComplete": true
+  },
+  "plan": {
+    "source": "custom-jqueryui",
+    "model": "opus",
+    "fingerprint": "c3292144deb74bf726835174",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": {
+          "kind": "text",
+          "tag": "input",
+          "attrs": [
+            [
+              "id",
+              "datepicker"
+            ],
+            [
+              "type",
+              "text"
+            ]
+          ],
+          "label": "date",
+          "parents": [
+            [
+              "p",
+              []
+            ],
+            [
+              "body",
+              []
+            ],
+            [
+              "html",
+              []
+            ]
+          ],
+          "frame": 0
+        },
+        "key": "date"
+      }
+    ]
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/datepicker/default.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jqueryui.com/resources/demos/style.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/jquery-3.7.1.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/jquery-ui.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://code.jquery.com/ui/1.14.2/themes/base/images/ui-icons_444444_256x240.png",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

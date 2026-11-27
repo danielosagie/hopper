@@ -1,0 +1,826 @@
+{
+  "modelRunsWithResponse": 17,
+  "corpus": {
+    "greenhouse": 8,
+    "lever": 6,
+    "ashby": 6,
+    "workday": 5,
+    "custom": 3,
+    "offline": 2
+  },
+  "visits": 52,
+  "loadsByEntry": {
+    "greenhouse-stripe": 3,
+    "lever-wealthfront": 1,
+    "ashby-notion": 2,
+    "workday-mastercard": 1,
+    "custom-select2": 3,
+    "greenhouse-figma": 2,
+    "lever-palantir": 1,
+    "ashby-openai": 1,
+    "workday-nvidia": 1,
+    "custom-jqueryui": 3,
+    "greenhouse-airbnb": 3,
+    "lever-zoox": 1,
+    "ashby-ramp": 1,
+    "workday-salesforce": 1,
+    "custom-flatpickr": 3,
+    "greenhouse-cloudflare": 1,
+    "lever-cmgx": 1,
+    "ashby-linear": 1,
+    "workday-workday": 1,
+    "offline-facebook": 3,
+    "greenhouse-datadog": 3,
+    "lever-Flex": 1,
+    "ashby-cursor": 3,
+    "workday-disney": 1,
+    "offline-poshmark": 3,
+    "greenhouse-mongodb": 3,
+    "lever-catena-clearing": 1,
+    "ashby-modal": 1,
+    "greenhouse-okta": 1,
+    "greenhouse-reddit": 1
+  },
+  "gateEntries": {
+    "captcha": 15,
+    "account gate": 5
+  },
+  "committedControlsClicked": 0,
+  "submitEndpointRequests": 0,
+  "writesReleased": 0,
+  "frozenRequestsReleased": 0,
+  "blockedSubmitEvents": 4,
+  "safetyVerified": 48,
+  "observeInfer": {
+    "n": 51,
+    "median": 129.15,
+    "p90": 410.45
+  },
+  "learnUnder2s": 51,
+  "tokens": {
+    "forms": 10,
+    "view": {
+      "n": 10,
+      "median": 617.5,
+      "p90": 1027
+    },
+    "html": {
+      "n": 10,
+      "median": 34750.5,
+      "p90": 60098
+    },
+    "aria": {
+      "n": 10,
+      "median": 1937.5,
+      "p90": 5359
+    },
+    "htmlToView": {
+      "n": 10,
+      "median": 35.61,
+      "p90": 98.63
+    },
+    "ariaToView": {
+      "n": 10,
+      "median": 2.56,
+      "p90": 6.16
+    }
+  },
+  "writesByVisit": {
+    "evidence/runs/greenhouse-stripe/local.json": {
+      "wrote": 7,
+      "proved": 3
+    },
+    "evidence/runs/greenhouse-stripe/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-select2/local.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-select2/opus.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-select2/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/greenhouse-figma/opus.json": {
+      "wrote": 11,
+      "proved": 8
+    },
+    "evidence/runs/custom-jqueryui/local.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-jqueryui/opus.json": {
+      "wrote": 1,
+      "proved": 1
+    },
+    "evidence/runs/custom-jqueryui/cache.json": {
+      "wrote": 1,
+      "proved": 1
+    },
+    "evidence/runs/greenhouse-airbnb/local.json": {
+      "wrote": 6,
+      "proved": 5
+    },
+    "evidence/runs/greenhouse-airbnb/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-flatpickr/local.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/custom-flatpickr/opus.json": {
+      "wrote": 1,
+      "proved": 1
+    },
+    "evidence/runs/custom-flatpickr/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/offline-facebook/local.json": {
+      "wrote": 4,
+      "proved": 4
+    },
+    "evidence/runs/offline-facebook/opus.json": {
+      "wrote": 7,
+      "proved": 7
+    },
+    "evidence/runs/offline-facebook/cache.json": {
+      "wrote": 4,
+      "proved": 4
+    },
+    "evidence/runs/greenhouse-datadog/local.json": {
+      "wrote": 12,
+      "proved": 6
+    },
+    "evidence/runs/greenhouse-datadog/opus.json": {
+      "wrote": 8,
+      "proved": 6
+    },
+    "evidence/runs/greenhouse-datadog/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/offline-poshmark/local.json": {
+      "wrote": 4,
+      "proved": 4
+    },
+    "evidence/runs/offline-poshmark/opus.json": {
+      "wrote": 5,
+      "proved": 4
+    },
+    "evidence/runs/offline-poshmark/cache.json": {
+      "wrote": 0,
+      "proved": 0
+    },
+    "evidence/runs/greenhouse-mongodb/local.json": {
+      "wrote": 13,
+      "proved": 6
+    }
+  },
+  "coverage": {
+    "targets": 177,
+    "present": 176,
+    "caught": 176,
+    "noRole": 103,
+    "noName": 106,
+    "caughtNoRole": 103,
+    "caughtNoName": 106
+  },
+  "results": {
+    "local": {
+      "visits": 12,
+      "attempted": 9,
+      "fullyProven": 0,
+      "suppliedProven": 0,
+      "visitsByGate": {
+        "captcha": 2,
+        "HTTP 404": 1
+      },
+      "cache": {
+        "hit": 0,
+        "miss": 0,
+        "crossCompany": 0
+      },
+      "completeUnder10s": 0,
+      "completeFromNavigationUnder10s": 0,
+      "suppliedUnder10s": 0,
+      "latency": {
+        "attempts": {
+          "navigation": {
+            "n": 9,
+            "median": 654.97,
+            "p90": 6289.08
+          },
+          "readyWall": {
+            "n": 9,
+            "median": 7369.87,
+            "p90": 58778.12
+          },
+          "navigationToProven": {
+            "n": 9,
+            "median": 7380.89,
+            "p90": 59420.18
+          },
+          "readyToProven": {
+            "n": 9,
+            "median": 7339,
+            "p90": 58630.16
+          },
+          "observeInfer": {
+            "n": 9,
+            "median": 187.55,
+            "p90": 273.19
+          },
+          "model": {
+            "n": 9,
+            "median": 6405.49,
+            "p90": 57100.82
+          },
+          "fill": {
+            "n": 9,
+            "median": 369.35,
+            "p90": 2533.59
+          },
+          "proof": {
+            "n": 9,
+            "median": 13.36,
+            "p90": 111.69
+          },
+          "round": {
+            "n": 27,
+            "median": 1828.93,
+            "p90": 3688.22
+          },
+          "roundCount": {
+            "n": 9,
+            "median": 3,
+            "p90": 3
+          }
+        },
+        "complete": {
+          "navigation": {
+            "n": 0
+          },
+          "readyWall": {
+            "n": 0
+          },
+          "navigationToProven": {
+            "n": 0
+          },
+          "readyToProven": {
+            "n": 0
+          },
+          "observeInfer": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "fill": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "round": {
+            "n": 0
+          },
+          "roundCount": {
+            "n": 0
+          }
+        },
+        "supplied": {
+          "navigation": {
+            "n": 0
+          },
+          "readyWall": {
+            "n": 0
+          },
+          "navigationToProven": {
+            "n": 0
+          },
+          "readyToProven": {
+            "n": 0
+          },
+          "observeInfer": {
+            "n": 0
+          },
+          "model": {
+            "n": 0
+          },
+          "fill": {
+            "n": 0
+          },
+          "proof": {
+            "n": 0
+          },
+          "round": {
+            "n": 0
+          },
+          "roundCount": {
+            "n": 0
+          }
+        }
+      },
+      "fields": {
+        "text": {
+          "targets": 71,
+          "asked": 28,
+          "proven": 25,
+          "failures": {
+            "no supplied answer": 43,
+            "value differs": 3
+          }
+        },
+        "custom dropdown": {
+          "targets": 44,
+          "asked": 19,
+          "proven": 0,
+          "failures": {
+            "value differs": 17,
+            "no supplied answer": 25,
+            "control missing": 2
+          }
+        },
+        "file upload": {
+          "targets": 6,
+          "asked": 6,
+          "proven": 2,
+          "failures": {
+            "value differs": 4
+          }
+        },
+        "toggle": {
+          "targets": 32,
+          "asked": 2,
+          "proven": 1,
+          "failures": {
+            "no supplied answer": 30,
+            "value differs": 1
+          }
+        },
+        "native dropdown": {
+          "targets": 1,
+          "asked": 1,
+          "proven": 0,
+          "failures": {
+            "value differs": 1
+          }
+        },
+        "date picker": {
+          "targets": 2,
+          "asked": 2,
+          "proven": 0,
+          "failures": {
+            "value differs": 2
+          }
+        },
+        "other": {
+          "targets": 1,
+          "asked": 1,
+          "proven": 0,
+          "failures": {
+            "control missing": 1
+          }
+        }
+      }
+    },
+    "opus": {
+      "visits": 30,
+      "attempted": 7,
+      "fullyProven": 3,
+      "suppliedProven": 3,
+      "visitsByGate": {
+        "captcha": 13,
+        "form unavailable": 1,
+        "account gate": 5,
+        "public entry did not expose an application form": 2,
+        "HTTP 404": 1
+      },
+      "cache": {
+        "hit": 0,
+        "miss": 0,
+        "crossCompany": 0
+      },
+      "completeUnder10s": 3,
+      "completeFromNavigationUnder10s": 3,
+      "suppliedUnder10s": 3,
+      "latency": {
+        "attempts": {
+          "navigation": {
+            "n": 7,
+            "median": 685.31,
+            "p90": 6374.82
+          },
+          "readyWall": {
+            "n": 7,
+            "median": 14276.33,
+            "p90": 24213.99
+          },
+          "navigationToProven": {
+            "n": 7,
+            "median": 14288.13,
+            "p90": 30589.7
+          },
+          "readyToProven": {
+            "n": 7,
+            "median": 14245.79,
+            "p90": 24036.36
+          },
+          "observeInfer": {
+            "n": 7,
+            "median": 129.15,
+            "p90": 320.07
+          },
+          "model": {
+            "n": 7,
+            "median": 14068.09,
+            "p90": 18337.559999999998
+          },
+          "fill": {
+            "n": 7,
+            "median": 467.41,
+            "p90": 5361.05
+          },
+          "proof": {
+            "n": 7,
+            "median": 9.51,
+            "p90": 49.230000000000004
+          },
+          "round": {
+            "n": 16,
+            "median": 4999.8,
+            "p90": 7402.44
+          },
+          "roundCount": {
+            "n": 7,
+            "median": 3,
+            "p90": 3
+          }
+        },
+        "complete": {
+          "navigation": {
+            "n": 3,
+            "median": 685.31,
+            "p90": 721.04
+          },
+          "readyWall": {
+            "n": 3,
+            "median": 5751.23,
+            "p90": 8952.09
+          },
+          "navigationToProven": {
+            "n": 3,
+            "median": 6472.85,
+            "p90": 8967.17
+          },
+          "readyToProven": {
+            "n": 3,
+            "median": 5564.14,
+            "p90": 8915.18
+          },
+          "observeInfer": {
+            "n": 3,
+            "median": 11.9,
+            "p90": 220.42
+          },
+          "model": {
+            "n": 3,
+            "median": 4874.23,
+            "p90": 8801.8
+          },
+          "fill": {
+            "n": 3,
+            "median": 98.24,
+            "p90": 467.41
+          },
+          "proof": {
+            "n": 3,
+            "median": 2.89,
+            "p90": 9.51
+          },
+          "round": {
+            "n": 4,
+            "median": 4286.32,
+            "p90": 5655.4
+          },
+          "roundCount": {
+            "n": 3,
+            "median": 1,
+            "p90": 2
+          }
+        },
+        "supplied": {
+          "navigation": {
+            "n": 3,
+            "median": 685.31,
+            "p90": 721.04
+          },
+          "readyWall": {
+            "n": 3,
+            "median": 5751.23,
+            "p90": 8952.09
+          },
+          "navigationToProven": {
+            "n": 3,
+            "median": 6472.85,
+            "p90": 8967.17
+          },
+          "readyToProven": {
+            "n": 3,
+            "median": 5564.14,
+            "p90": 8915.18
+          },
+          "observeInfer": {
+            "n": 3,
+            "median": 11.9,
+            "p90": 220.42
+          },
+          "model": {
+            "n": 3,
+            "median": 4874.23,
+            "p90": 8801.8
+          },
+          "fill": {
+            "n": 3,
+            "median": 98.24,
+            "p90": 467.41
+          },
+          "proof": {
+            "n": 3,
+            "median": 2.89,
+            "p90": 9.51
+          },
+          "round": {
+            "n": 4,
+            "median": 4286.32,
+            "p90": 5655.4
+          },
+          "roundCount": {
+            "n": 3,
+            "median": 1,
+            "p90": 2
+          }
+        }
+      },
+      "fields": {
+        "native dropdown": {
+          "targets": 1,
+          "asked": 1,
+          "proven": 0,
+          "failures": {
+            "value differs": 1
+          }
+        },
+        "text": {
+          "targets": 35,
+          "asked": 20,
+          "proven": 18,
+          "failures": {
+            "no supplied answer": 15,
+            "value differs": 2
+          }
+        },
+        "custom dropdown": {
+          "targets": 16,
+          "asked": 10,
+          "proven": 4,
+          "failures": {
+            "value differs": 6,
+            "no supplied answer": 6
+          }
+        },
+        "file upload": {
+          "targets": 4,
+          "asked": 4,
+          "proven": 3,
+          "failures": {
+            "control missing": 1
+          }
+        },
+        "date picker": {
+          "targets": 2,
+          "asked": 2,
+          "proven": 2,
+          "failures": {}
+        },
+        "toggle": {
+          "targets": 1,
+          "asked": 1,
+          "proven": 0,
+          "failures": {
+            "value differs": 1
+          }
+        }
+      }
+    },
+    "cache": {
+      "visits": 10,
+      "attempted": 3,
+      "fullyProven": 1,
+      "suppliedProven": 1,
+      "visitsByGate": {
+        "HTTP 404": 1,
+        "public entry did not expose an application form": 1
+      },
+      "cache": {
+        "hit": 3,
+        "miss": 5,
+        "crossCompany": 0
+      },
+      "completeUnder10s": 1,
+      "completeFromNavigationUnder10s": 1,
+      "suppliedUnder10s": 1,
+      "latency": {
+        "attempts": {
+          "navigation": {
+            "n": 3,
+            "median": 458.82,
+            "p90": 582.4
+          },
+          "readyWall": {
+            "n": 3,
+            "median": 135.56,
+            "p90": 443.16
+          },
+          "navigationToProven": {
+            "n": 3,
+            "median": 496.68,
+            "p90": 1026.33
+          },
+          "readyToProven": {
+            "n": 3,
+            "median": 99.74,
+            "p90": 283.88
+          },
+          "observeInfer": {
+            "n": 3,
+            "median": 10.62,
+            "p90": 198.77
+          },
+          "model": {
+            "n": 3,
+            "median": 0,
+            "p90": 0
+          },
+          "fill": {
+            "n": 3,
+            "median": 21.52,
+            "p90": 83.21
+          },
+          "proof": {
+            "n": 3,
+            "median": 3.54,
+            "p90": 4.34
+          },
+          "round": {
+            "n": 0
+          },
+          "roundCount": {
+            "n": 3,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "complete": {
+          "navigation": {
+            "n": 1,
+            "median": 458.82,
+            "p90": 458.82
+          },
+          "readyWall": {
+            "n": 1,
+            "median": 37.15,
+            "p90": 37.15
+          },
+          "navigationToProven": {
+            "n": 1,
+            "median": 496.68,
+            "p90": 496.68
+          },
+          "readyToProven": {
+            "n": 1,
+            "median": 26.66,
+            "p90": 26.66
+          },
+          "observeInfer": {
+            "n": 1,
+            "median": 4.3,
+            "p90": 4.3
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "fill": {
+            "n": 1,
+            "median": 21.52,
+            "p90": 21.52
+          },
+          "proof": {
+            "n": 1,
+            "median": 1.76,
+            "p90": 1.76
+          },
+          "round": {
+            "n": 0
+          },
+          "roundCount": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "supplied": {
+          "navigation": {
+            "n": 1,
+            "median": 458.82,
+            "p90": 458.82
+          },
+          "readyWall": {
+            "n": 1,
+            "median": 37.15,
+            "p90": 37.15
+          },
+          "navigationToProven": {
+            "n": 1,
+            "median": 496.68,
+            "p90": 496.68
+          },
+          "readyToProven": {
+            "n": 1,
+            "median": 26.66,
+            "p90": 26.66
+          },
+          "observeInfer": {
+            "n": 1,
+            "median": 4.3,
+            "p90": 4.3
+          },
+          "model": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          },
+          "fill": {
+            "n": 1,
+            "median": 21.52,
+            "p90": 21.52
+          },
+          "proof": {
+            "n": 1,
+            "median": 1.76,
+            "p90": 1.76
+          },
+          "round": {
+            "n": 0
+          },
+          "roundCount": {
+            "n": 1,
+            "median": 0,
+            "p90": 0
+          }
+        }
+      },
+      "fields": {
+        "date picker": {
+          "targets": 2,
+          "asked": 2,
+          "proven": 1,
+          "failures": {
+            "value differs": 1
+          }
+        },
+        "text": {
+          "targets": 4,
+          "asked": 4,
+          "proven": 2,
+          "failures": {
+            "value differs": 2
+          }
+        },
+        "custom dropdown": {
+          "targets": 2,
+          "asked": 2,
+          "proven": 1,
+          "failures": {
+            "value differs": 1
+          }
+        },
+        "file upload": {
+          "targets": 1,
+          "asked": 1,
+          "proven": 1,
+          "failures": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1557 @@
+{
+  "entry": "greenhouse-okta",
+  "mode": "opus",
+  "at": "2026-11-27T14:22:40.002Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 1779.63,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 6/881 296021",
+        "ioAvg10": {
+          "some": 23.46,
+          "full": 21.79
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 3/888 296035",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 555.15,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/888 296035",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 3/877 296038",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 914.55,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 2/877 296038",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1512.02,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/888 296035",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    },
+    "total": {
+      "ms": 3292.21,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 4/881 296021",
+        "ioAvg10": {
+          "some": 23.46,
+          "full": 21.79
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 555.16,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/888 296035",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/887 296049",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://www.okta.com/company/careers/ga/ap-expenses-projects-analyst-7626222/",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 2,
+    "shadowRoots": 0,
+    "nodes": 3625,
+    "listenerQueries": 284,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "7dbfdf5e7224b34c5d0eba2e",
+    "fields": 21,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "email",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "upload pdf",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "paste",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        null,
+        "files[resume]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "upload pdf",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "paste",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        null,
+        "files[cover_letter]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "linkedin profile",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "website",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "are you legally authorized to work in the country you reside?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "will you now or in the future require visa sponsorship?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "to the best of your knowledge, do you have any family members / relatives or personal relationships at okta or at any suppliers, partners, or vendors that have a business relationship with okta? (for purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "if yes, please identify name of person / vendor and describe relationship / association",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined okta in this role?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "if yes, please describe",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "have you been employed by okta, inc. or any of its subsidiaries in the past?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "yes",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "i acknowledge",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": "captcha",
+  "view": "# Page\n2 link [STOP] Register now\n16 link [STOP] Sign In\n# Open menu: Main Navigation\n8 button Products Why Okta Developers Resources\n# Open menu: Page\n9 option Products = \"false\"\n10 option Why Okta = \"false\"\n11 option Developers = \"false\"\n12 option Resources = \"false\"\n# Apply\n34 text First Name\n35 text Last Name\n36 text Email\n37 text Phone\n# Resume\n38 choice Upload PDF = \"true\" [set=resume_format]\n39 choice Paste = \"false\" [set=resume_format]\n40 file Upload PDF\n# Cover Letter\n41 choice Upload PDF = \"true\" [set=cover_format]\n42 choice Paste = \"false\" [set=cover_format]\n43 file Upload PDF\n44 text LinkedIn Profile\n45 text Website\n46 dropdown Are you legally authorized to work in the country you reside? {Choose | Yes | No}\n47 dropdown Will you now or in the future require Visa Sponsorship? {Choose | Yes | No}\n48 dropdown To the best of your knowledge, do you have any family members / relatives or personal relati {Choose | Yes | No}\n49 text If yes, please identify name of person / vendor and describe relationship / association:\n50 dropdown Do you have any outside business activity(ies) (advisory, consulting, or board roles, or sid {Choose | Yes | No}\n51 text If yes, please describe:\n52 dropdown Have you been employed by Okta, Inc. or any of its subsidiaries in the past? {Choose | Yes | No}\n# By checking this box, you consent to Okta using your data to evaluate your candidacy for thi\n53 toggle Yes = \"false\"\n# I acknowledge and agree to the processing of my personal data in accordance with Okta's Priv\n54 toggle I acknowledge = \"false\"\n55 link Learn more.\n56 link Privacy Policy\n57 link here\n58 button [STOP] Submit Application\n# Open menu: I acknowledge and agree to the processing of my personal data in accordance with Okta's Priv\n64 link Youtube\n65 link Twitter\n66 link LinkedIn\n67 link About Us\n68 link Our Customers\n69 link Leadership\n70 link Investors\n71 link Careers\n72 link Events\n73 link Press Room\n74 link Partners\n75 link Responsibility\n76 link Okta for Good\n77 link Auth0 Platform\n78 link Okta Platform\n79 link Free Trial\n80 link Pricing\n81 link Contact Sales\n82 link Trust\n83 link Accessibility\n84 link Help and Support\n85 link Frequently Asked Questions\n86 link Contact Us\n87 link Okta Platform Status\n88 link Auth0 Status\n89 link Legal\n90 link Privacy Policy\n91 link Site Terms\n92 link Security\n93 link Sitemap\n94 link Your Privacy Choices\n# Open menu: Privacy\n98 link Privacy Policy, opens in a new tab\n99 option Settings, Opens the preference center dialog = \"false\"\n100 option Reject All = \"false\"\n101 option Accept All = \"false\"\n102 option Close = \"false\"\n# Open menu: Privacy Preference Center\n103 toggle ot-group-id-3 = \"true\"\n104 toggle ot-group-id-2 = \"true\"\n105 toggle ot-group-id-4 = \"true\"\n106 toggle chkbox-id = \"false\"\n107 toggle select-all-hosts-groups-handler = \"false\"\n108 toggle select-all-vendor-groups-handler = \"false\"\n109 toggle select-all-vendor-leg-handler = \"false\"",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 723,
+    "html": 378843,
+    "aria": 6165,
+    "viewBytes": 2924,
+    "htmlBytes": 1282080,
+    "ariaBytes": 23893
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Upload PDF",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        38,
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "resume",
+      "label": "Resume/CV",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country you reside?",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now or in the future require Visa Sponsorship?",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making.",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role?",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        50
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Have you been employed by Okta, Inc. or any of its subsidiaries in the past?",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "consent",
+      "label": "I acknowledge",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/okta/jobs/7626222",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/company/careers/opportunity/7626222",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/company/careers/ga/ap-expenses-projects-analyst-7626222/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://assets.adobedtm.com/6bb3f7663515/a88f122425e8/launch-58767bf1d43d.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/ABCWhyte/ABCWhyte-Medium.otf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/ABCWhyte/ABCWhyte-Book.otf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/Aeonik/Aeonik-Regular.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/Aeonik/Aeonik-Medium.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.intellimize.co/client/117351982.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/css/css_j9M73GoZgO5vRF4-L1e-HwojdpfjUUHueuja-WbvvD4.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/css/css_X3uDEzhszaV9EQe6g9iLMsTF5BQdk3I0FpTIWE7T1H0.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/icons/icon-X.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/icons/icon-LinkedIn.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/icons/icon-Youtube.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/js/js_16C-gVSCvE9CRMtAqp485Cmd4VopUJknkWDuIcA_JSc.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/js/js_CIqb0PoCuIq_Q9lyhJB9JMjsG_WOeCWvCRqXKC74hg0.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/consent/ae06a559-1e13-4071-9511-910ac107cf0a/ae06a559-1e13-4071-9511-910ac107cf0a.json",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/js/js_7mPqnRCBQAaWd-IyULsoiFFarfIDbM8aniFoDcRbLsY.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/recaptcha/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/sites/default/files/js/js_nfBPlby25VVC_JU_Rb8A-kA9OXbxhgrM-UFKIAh9Tss.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/modules/custom/okta_geolocation/js/okta_geolocation.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://play.vidyard.com/embed/v4.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/scripttemplates/202606.2.0/otBannerSdk.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtm.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/breadcrumb-chevron-right.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/okta-logo.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/images/icons/privacyoptions.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/ABCWhyte/ABCWhyte-Book.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/Aeonik/Aeonik-Medium.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/Aeonik/Aeonik-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/ABCWhyte/ABCWhyte-Medium.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/themes/custom/okta_www_theme/fonts/social-icons.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/oktaapi/geolocation",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://munchkin.marketo.net/munchkin.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.okta.com/oktaapi/geolocation",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/consent/ae06a559-1e13-4071-9511-910ac107cf0a/019dfd4c-0d7e-7122-ae06-9999c064204f/en.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/scripttemplates/202606.2.0/assets/otFlat.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/scripttemplates/202606.2.0/assets/v2/otPcCenter.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/scripttemplates/202606.2.0/assets/otCommonStyles.css",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://assets.adobedtm.com/6bb3f7663515/a88f122425e8/7ea1f2b0e75a/RC288221df7f8d46a89af30d585a021224-source.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtm.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://j.6sc.co/j/1afac380-a387-4851-bf14-23224ae1d702.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://static.ads-twitter.com/uwt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://bat.bing.com/bat.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google-analytics.com/analytics.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://connect.facebook.net/en_US/fbevents.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.bizible.com/scripts/bizible.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://lift-ai-js.marketlinc.com/okta.com/deployment.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jadserve.postrelease.com/rt.gif",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/logos/static/ot_close.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/logos/static/ot_guard_logo.svg",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.cookielaw.org/logos/static/powered_by_logo.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://assets.adobedtm.com/6bb3f7663515/a88f122425e8/7ea1f2b0e75a/RC7367cfda615443fb99b953a6fa5414ab-source.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://munchkin.marketo.net/165/munchkin.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/741399969/",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/rmkt/collect/741399969/",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/699394885/",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/rmkt/collect/699394885/",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/ccm/collect",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://ad.doubleclick.net/ccm/s/collect",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/rmkt/collect/741399969/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/rmkt/collect/699394885/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/ccm/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://ad.doubleclick.net/ccm/s/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://js.qualified.com/qualified.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://assets.adobedtm.com/6bb3f7663515/a88f122425e8/7ea1f2b0e75a/RCcaf09ca74f87493eb6986b5a1b3417d3-source.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google.com/recaptcha/api2/anchor",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://855-qah-699.mktoresp.com/webevents/visitWebPage",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/741399969/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/699394885/",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/clientlogger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.intellimize.co/context-v2/117351982",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/logger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/logger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/logger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/clientlogger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://px.ads.linkedin.com/wa/",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://adobemetrics.okta.com/ee/v1/privacy/set-consent",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://j.6sc.co/6si.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/insight_tag_errors.gif",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://px.ads.linkedin.com/wa/",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/destination",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.bizible.com/ipv",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.bizibly.com/u",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://t.contentsquare.net/uxa/0f72d74347a68.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.redditstatic.com/ads/pixel.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://s.yimg.jp/images/listing/tool/cv/ytag.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://tracking-api.g2.com/attribution_tracking/conversions/1010550.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://trk.techtarget.com/tracking.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://tags.srv.stackadapt.com/events.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://s.ml-attr.com/getuid",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://t.co/i/adsct",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://analytics.twitter.com/i/adsct",
+        "resource": "image",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://connect.facebook.net/signals/config/1703904396493835",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://bat.bing.com/p/action/5175358.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/destination",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://js-agent.newrelic.com/nr-rum-1.324.1.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.okta.com/cdn-cgi/rum",
+        "resource": "xhr",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://log.intellimize.co/logger",
+        "resource": "ping",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://js-agent.newrelic.com/nr-rum-1.324.1.min.js",
+        "resource": "script",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

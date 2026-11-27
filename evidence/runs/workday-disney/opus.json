@@ -1,0 +1,667 @@
+{
+  "entry": "workday-disney",
+  "mode": "opus",
+  "at": "2026-11-27T14:22:10.581Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6302.18,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 5/881 295461",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 23.57,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 1/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 118.24,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 1/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 4/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 3/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 3/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 144.26,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "total": {
+      "ms": 6447.05,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 3/881 295461",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 23.58,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 2/880 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 3/880 295553",
+        "ioAvg10": {
+          "some": 32.93,
+          "full": 31.01
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://disney.wd5.myworkdayjobs.com/en-US/disneycareer/job/Sr-Principal-Software-Engineer_10159602/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 175,
+    "listenerQueries": 57,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "41535151545d3841c36bcfe3",
+    "fields": 1,
+    "shape": [
+      [
+        "dropdown",
+        "button",
+        null,
+        null,
+        "accept cookies",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": "account gate",
+  "view": "# Page\n1 button Skip to main content\n2 button Skip to main content\n# About Cookies\n3 link clicking here\n4 link click here\n5 button Decline\n6 button Accept Cookies\n7 link (unlabeled)\n8 dropdown Accept Cookies = \"English\"\n9 button [STOP] Sign In\n10 button Careers Homepage\n11 button The page you are looking for doesn't exist.\n12 link Privacy Policy",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 84,
+    "html": 61012,
+    "aria": 267,
+    "viewBytes": 347,
+    "htmlBytes": 144146,
+    "ariaBytes": 971
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/en-US/disneycareer/job/Sr-Principal-Software-Engineer_10159602/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/2.373.0/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/disneycareer/approot",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/disneycareer/job/Sr-Principal-Software-Engineer_10159602",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/disneycareer/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/analytics.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/videoplayerlabels",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/disneycareer/sidebar",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/disneycareer/assets/logo",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/analytics.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/calypso/cxs/jobdetails/disney/job/Sr-Principal-Software-Engineer_10159602/info",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/disney/disneycareer/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://disney.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/disney/disneycareer/applications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 1,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

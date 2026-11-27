@@ -1,0 +1,719 @@
+{
+  "entry": "workday-nvidia",
+  "mode": "opus",
+  "at": "2026-11-27T14:20:29.026Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6211.37,
+      "start": {
+        "loadavg": "4.08 4.39 3.49 5/754 293530",
+        "ioAvg10": {
+          "some": 16.92,
+          "full": 16.56
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 1/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 28.89,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 2/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 77.46,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 109.26,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "total": {
+      "ms": 6321.28,
+      "start": {
+        "loadavg": "4.08 4.39 3.49 7/754 293530",
+        "ioAvg10": {
+          "some": 16.92,
+          "full": 16.56
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 28.9,
+      "start": {
+        "loadavg": "4.40 4.45 3.51 1/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      },
+      "end": {
+        "loadavg": "4.40 4.45 3.51 3/793 293725",
+        "ioAvg10": {
+          "some": 26.72,
+          "full": 26.07
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Germany-Remote/Senior-Software-Engineer---Parking-for-Autonomous-Vehicles_JR2028385-1/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 235,
+    "listenerQueries": 62,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "97335037ef57de22b67db21b",
+    "fields": 0,
+    "shape": []
+  },
+  "gate": "account gate",
+  "view": "# Page\n1 button Skip to main content Follow Us\n2 button Skip to main content\n3 link (unlabeled)\n# CAREERS AT NVIDIA\n4 button [STOP] Sign In\n5 button Home\n6 button Search for Jobs\n7 button CAREERS AT NVIDIA\n# Senior Software Engineer — Parking for Autonomous Vehicles\n8 link Autofill with Resume\n9 link [STOP] Apply Manually\n10 link Use My Last Application\n# Follow Us\n11 button (unlabeled)\n12 link X\n13 button Follow Us\n14 link Facebook\n15 button Follow Us\n16 link Glassdoor\n17 button Follow Us\n18 link LinkedIn\n19 button (unlabeled)\n20 link YouTube\n21 link Applicant Privacy Policy",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 151,
+    "html": 46257,
+    "aria": 388,
+    "viewBytes": 584,
+    "htmlBytes": 131300,
+    "ariaBytes": 1264
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/Germany-Remote/Senior-Software-Engineer---Parking-for-Autonomous-Vehicles_JR2028385-1/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkday.com/wday/asset/uic-shared-vendors/2.373.0/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/approot",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/job/Senior-Software-Engineer---Parking-for-Autonomous-Vehicles_JR2028385-1",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/videoplayerlabels",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/sidebar",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/assets/logo",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd5.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/calypso/cxs/jobdetails/nvidia/job/Senior-Software-Engineer---Parking-for-Autonomous-Vehicles_JR2028385-1/info",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/nvidia/NVIDIAExternalCareerSite/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/wday/calypso/cxs/candidatehome/nvidia/NVIDIAExternalCareerSite/applications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://applywithlinkedin.myworkdaygadgets.com/awli/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/mjobs/awli/awliWidget",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://platform.linkedin.com/in.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-script",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 303
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-v3",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 1,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 1,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 1,
+    "verified": false
+  }
+}

@@ -1,0 +1,1623 @@
+{
+  "entry": "lever-wealthfront",
+  "mode": "opus",
+  "at": "2026-11-27T14:17:36.791Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 1006.39,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 8/765 286518",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "6.02 4.71 3.37 6/773 286531",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 298.47,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 6/773 286531",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 2/775 286532",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 649.3,
+      "start": {
+        "loadavg": "5.86 4.70 3.38 3/775 286533",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 1002.01,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 6/773 286531",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      }
+    },
+    "total": {
+      "ms": 2009.09,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 4/765 286518",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 298.48,
+      "start": {
+        "loadavg": "6.02 4.71 3.37 6/773 286531",
+        "ioAvg10": {
+          "some": 47.87,
+          "full": 45.53
+        }
+      },
+      "end": {
+        "loadavg": "5.86 4.70 3.38 4/776 286534",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://jobs.lever.co/wealthfront/26d453d0-f9df-4396-a655-70f6dbceb328/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 4,
+    "playwrightFrames": 4,
+    "shadowRoots": 0,
+    "nodes": 6795,
+    "listenerQueries": 396,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "e02fbf175defae590dd231c5",
+    "fields": 68,
+    "shape": [
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "opportunitylocationid",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        null,
+        "resume/cv ✱ attach resume/cv",
+        [
+          "a",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "full name ✱",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "email",
+        null,
+        "email ✱",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "phone ✱",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "current location",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "current company",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "linkedin url",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "portfolio url",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "other website",
+        [
+          "div",
+          "label"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field0]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field1]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "linkedin job postings",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "linkedin advertising",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "glassdoor",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "indeed",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "working at wealthfront blog",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "social media (facebook, instagram, twitter, etc.)",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "youtube",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "podcast",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "from family or a friend",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "wealthfront employee",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "other",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "type your response",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "yes",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "no",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field5]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "type your response",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "type your response",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field8]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "span",
+        null,
+        null,
+        "select a university or college",
+        [
+          "span",
+          "span"
+        ]
+      ],
+      [
+        "dropdown",
+        "span",
+        null,
+        null,
+        "what university did you attend?",
+        [
+          "span",
+          "span"
+        ]
+      ],
+      [
+        "dropdown",
+        "span",
+        null,
+        null,
+        "what university did you attend?",
+        [
+          "span",
+          "span"
+        ]
+      ],
+      [
+        "dropdown",
+        "span",
+        null,
+        null,
+        "",
+        [
+          "span",
+          "span"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "cams (certified anti-money laundering specialist)",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "cfcs (certified financial crimes specialist)",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "cfe (certified fraud examiner)",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "i do not have any certifications at this time",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "other",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "cards[cc34b1be-aab0-411d-9753-da39b2275457][field1]",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "0%",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "1-25%",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "25%+",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "0 - 2 years",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "2- 4 years",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "4 - 6 years",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "6 - 8 years",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "8+",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "yes",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "no",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "i have very limited or no hands-on aml experience",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "i recently transitioned into aml and am exploring related career opportunities",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "my experience is focused on reviewing/dispositioning transaction monitoring alerts, conducting customer due diligence, and/or handling kyc-related reviews",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "my experience is focused on conducting investigations of varying complexity, ranging from transaction monitoring alerts and filing sars as needed to high-profile investigations with typologies like trade-based money laundering, terrorist financing, sanctions evasion, etc.",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "yes",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "no",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "high-volume transaction review and triage — quickly assessing alerts and making escalation decisions",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "deep investigative work — conducting full investigations and writing sars",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "a mix of both, with no strong preference",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "other",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "bay area",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "new york city",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "boston",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "open to relocation",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "not looking to relocate",
+        [
+          "label",
+          "li"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "gender",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "race",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "select",
+        null,
+        null,
+        "veteran status",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": "captcha",
+  "view": "# SUBMIT YOUR APPLICATION\n2 dropdown Which location are you applying for? {Select... | New York City, NY | Boston, MA | Palo Alto, CA | San Francisco, CA}\n3 button Loading...\n4 link Learn more\n5 link Resume/CV ✱ ATTACH RESUME/CV\n6 file Resume/CV ✱ ATTACH RESUME/CV\n7 text Full name ✱\n8 text Email ✱\n9 text Phone ✱\n10 text Current location\n11 text Current company\n# LINKS\n12 text LinkedIn URL\n13 text Portfolio URL\n14 text Other website\n# ADDITIONAL INFORMATION\n15 dropdown Are you currently a Wealthfront client? {Select... | Yes, I am! | Yes, I have opened an account but have not | No, I have not had a chance to use Wealthf}\n16 text Why are you interested in Wealthfront?\n17 choice LinkedIn Job Postings = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n18 choice LinkedIn Advertising = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n19 choice Glassdoor = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n20 choice Indeed = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n21 choice Working At Wealthfront Blog = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n22 choice Social Media (Facebook, Instagram, Twitter, etc.) = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n23 choice Youtube = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n24 choice Podcast = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n25 choice From family or a friend = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n26 choice Wealthfront Employee = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n27 choice Other = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n28 text Type your response\n29 choice Yes = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n30 choice No = \"false\" [set=cards[a1d93a51-fdfb-40d0-88b]\n31 dropdown Highest Education Completed? {Please indicate your highest level of educ | High School Diploma | Bachelor's Degree | Master's Degree | PhD | Other}\n32 text Type your response\n33 text Type your response\n34 dropdown What university did you attend? {Select a university or college | ACAP University College | Auckland University of Technology | Australian Catholic University | Australian National University | Bond University | Carnegie Mellon University - Australia | Central Queensland University (CQUniversit | Charles Darwin University | Charles Sturt University - Australia | Curtin University | Deakin University | Edith Cowan University | Federation University of Australia | Flinders University | Griffith University | James Cook University | La Trobe University | Macquarie University | Monash University | Murdoch University | Queensland University of Technology (QUT) | RMIT University | Royal Melbourne Institute of Technology | +2942 more}\n35 dropdown Select a university or college\n36 dropdown What university did you attend? = \"Select a university or college\"\n37 dropdown What university did you attend? = \"Select a university or college\"\n38 dropdown (unlabeled)\n# FINANCIAL CRIMES\n39 toggle CAMS (Certified Anti-Money Laundering Specialist) = \"false\"\n40 toggle CFCS (Certified Financial Crimes Specialist) = \"false\"\n41 toggle CFE (Certified Fraud Examiner) = \"false\"\n42 toggle I do not have any certifications at this time = \"false\"\n43 toggle Other = \"false\"\n44 text If other, please specificy\n# AML MONITORING/TRIAGE ANALYST (2026)\n45 choice 0% = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n46 choice 1-25% = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n47 choice 25%+ = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n48 choice 0 - 2 years = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n49 choice 2- 4 years = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n50 choice 4 - 6 years = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n51 choice 6 - 8 years = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n52 choice 8+ = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n53 choice Yes = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n54 choice No = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n55 choice I have very limited or no hands-on AML experience = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n56 choice I recently transitioned into AML and am exploring related career opportunities = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n57 choice My experience is focused on reviewing/dispositioning transaction monitoring alerts, conducti = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n58 choice My experience is focused on conducting investigations of varying complexity, ranging from tr = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n59 choice Yes = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n60 choice No = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n61 choice High-volume transaction review and triage — quickly assessing alerts and making escalation d = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n62 choice Deep investigative work — conducting full investigations and writing SARs = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n63 choice A mix of both, with no strong preference = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n64 choice Other = \"false\" [set=cards[0d9a4d40-374a-4a73-9e6]\n# OFFICE LOCATION\n65 choice Bay Area = \"false\" [set=cards[795233ac-6d00-4875-869]\n66 choice New York City = \"false\" [set=cards[795233ac-6d00-4875-869]\n67 choice Boston = \"false\" [set=cards[795233ac-6d00-4875-869]\n68 choice Open to relocation = \"false\" [set=cards[795233ac-6d00-4875-869]\n69 choice Not looking to relocate = \"false\" [set=cards[795233ac-6d00-4875-869]\n# U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION (Completion is voluntary and will not subject \n70 dropdown Gender {Select ... | Male | Female | Decline to self-identify}\n71 link Race\n72 dropdown Race {Select ... | Hispanic or Latino | White (Not Hispanic or Latino) | Black or African American (Not Hispanic or | Native Hawaiian or Other Pacific Islander  | Asian (Not Hispanic or Latino) | American Indian or Alaska Native (Not Hisp | Two or More Races (Not Hispanic or Latino) | Decline to self-identify}\n73 dropdown Veteran status {Select ... | I am a veteran | I am not a veteran | Decline to self-identify}\n74 button [STOP] SUBMIT APPLICATION",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 1917,
+    "html": 283602,
+    "aria": 2826,
+    "viewBytes": 5922,
+    "htmlBytes": 1010755,
+    "ariaBytes": 11352
+  },
+  "coverage": [
+    {
+      "key": "resume",
+      "label": "Resume/CV ✱ ATTACH RESUME/CV Couldn't auto-read resume. Analyzing resume... Success!",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "full",
+      "label": "Full name ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "phone",
+      "label": "Phone ✱",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Current location No location found. Try entering a different location",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "company",
+      "label": "Current company",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        12
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Portfolio URL",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        13
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "website",
+      "label": "Other website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field0]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        15
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field1]",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        16
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Job Postings",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Yes",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        29,
+        30
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field5]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        31
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "label": "Type your response",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "cards[a1d93a51-fdfb-40d0-88bc-10dabbf56636][field8]",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "CAMS (Certified Anti-Money Laundering Specialist)",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "CFCS (Certified Financial Crimes Specialist)",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "CFE (Certified Fraud Examiner)",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "I do not have any certifications at this time",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        42
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Other",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "0%",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        45,
+        46,
+        47
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "0 - 2 years",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Yes",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        53,
+        54
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "I have very limited or no hands-on AML experience",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        55,
+        56,
+        57,
+        58
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Yes",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        59,
+        60
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "High-volume transaction review and triage — quickly assessing alerts and making escalation decisions",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Bay Area",
+      "kind": "radio group",
+      "required": true,
+      "ids": [
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/wealthfront/26d453d0-f9df-4396-a655-70f6dbceb328/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/styles/select2.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/secure-api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://lever-client-logos.s3.us-west-2.amazonaws.com/4a7153de-6443-4d3c-9050-d51a09f18feb-1644605736633.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/img/lever-logo-refresh.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/bug-snag.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/jquery-3.6.1.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/select2.full.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliUtil.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/awliV3.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://platform.linkedin.com/xdoor/scripts/in.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/parseResume.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/application.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/requiredCheckboxGroups.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/debounce.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/js/retrieveLocations.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Regular.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.lever.co/fonts/Lato2/Lato-Bold.ttf",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha-enclave.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.lever.co/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.6088777056110393:1795785923:J6YFUfQ-sLovHDFsyDrFTS4JX4GGqBU-htqdBrA6ADo/a611c1e51ff5b058",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/talentwidgets/extensions/apply-with-linkedin-widget-v3",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://js.hcaptcha.com/1/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://0aea988a7a2c.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://7fd931cca1fa.w.hcaptcha.com/logo.png",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/hcaptcha.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 1,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 1,
+    "verified": false
+  }
+}

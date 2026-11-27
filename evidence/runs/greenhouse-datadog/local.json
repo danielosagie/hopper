@@ -1,0 +1,3205 @@
+{
+  "entry": "greenhouse-datadog",
+  "mode": "local",
+  "at": "2026-11-27T14:22:45.897Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 136,
+          "key": "Anorha"
+        },
+        {
+          "a": "fill",
+          "id": 137,
+          "key": "Test"
+        },
+        {
+          "a": "fill",
+          "id": 138,
+          "key": "Anorha"
+        },
+        {
+          "a": "fill",
+          "id": 139,
+          "key": "anorha.test@example.com"
+        },
+        {
+          "a": "fill",
+          "id": 144,
+          "key": "4155550143"
+        },
+        {
+          "a": "fill",
+          "id": 150,
+          "key": "https://example.com"
+        },
+        {
+          "a": "fill",
+          "id": 151,
+          "key": "Yes"
+        },
+        {
+          "a": "fill",
+          "id": 154,
+          "key": "Yes"
+        },
+        {
+          "a": "fill",
+          "id": 158,
+          "key": "Yes"
+        },
+        {
+          "a": "fill",
+          "id": 161,
+          "key": "San Francisco"
+        },
+        {
+          "a": "fill",
+          "id": 168,
+          "key": "English"
+        },
+        {
+          "a": "fill",
+          "id": 169,
+          "key": "Company website"
+        },
+        {
+          "a": "fill",
+          "id": 172,
+          "key": "Other"
+        },
+        {
+          "a": "check",
+          "id": 175,
+          "key": "true"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":136,\"key\":\"Anorha\"},{\"a\":\"fill\",\"id\":137,\"key\":\"Test\"},{\"a\":\"fill\",\"id\":138,\"key\":\"Anorha\"},{\"a\":\"fill\",\"id\":139,\"key\":\"anorha.test@example.com\"},{\"a\":\"fill\",\"id\":144,\"key\":\"4155550143\"},{\"a\":\"fill\",\"id\":150,\"key\":\"https://example.com\"},{\"a\":\"fill\",\"id\":151,\"key\":\"Yes\"},{\"a\":\"fill\",\"id\":154,\"key\":\"Yes\"},{\"a\":\"fill\",\"id\":158,\"key\":\"Yes\"},{\"a\":\"fill\",\"id\":161,\"key\":\"San Francisco\"},{\"a\":\"fill\",\"id\":168,\"key\":\"English\"},{\"a\":\"fill\",\"id\":169,\"key\":\"Company website\"},{\"a\":\"fill\",\"id\":172,\"key\":\"Other\"},{\"a\":\"check\",\"id\":175,\"key\":\"true\"}]",
+      "usage": {
+        "completion_tokens": 223,
+        "prompt_tokens": 1638,
+        "total_tokens": 1861,
+        "prompt_tokens_details": {
+          "cached_tokens": 374
+        }
+      },
+      "serverTiming": {
+        "cache_n": 374,
+        "prompt_n": 1264,
+        "prompt_ms": 1057.235,
+        "prompt_per_token_ms": 0.8364200949367088,
+        "prompt_per_second": 1195.5714670815855,
+        "predicted_n": 223,
+        "predicted_ms": 2338.092,
+        "predicted_per_token_ms": 10.531945945945946,
+        "predicted_per_second": 94.9492150009495
+      },
+      "timing": {
+        "ms": 3688.22,
+        "start": {
+          "loadavg": "4.00 3.99 3.45 3/844 296174",
+          "ioAvg10": {
+            "some": 22.91,
+            "full": 21.8
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 136,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 137,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 138,
+          "key": "full"
+        },
+        {
+          "a": "fill",
+          "id": 139,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 144,
+          "key": "phone"
+        },
+        {
+          "a": "fill",
+          "id": 150,
+          "key": "website"
+        },
+        {
+          "a": "fill",
+          "id": 151,
+          "key": "authorized"
+        },
+        {
+          "a": "fill",
+          "id": 154,
+          "key": "relocate"
+        },
+        {
+          "a": "fill",
+          "id": 158,
+          "key": "sponsor"
+        },
+        {
+          "a": "fill",
+          "id": 161,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 168,
+          "key": "language"
+        },
+        {
+          "a": "fill",
+          "id": 169,
+          "key": "source"
+        },
+        {
+          "a": "fill",
+          "id": 172,
+          "key": "years"
+        },
+        {
+          "a": "check",
+          "id": 175,
+          "key": "consent"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":136,\"key\":\"first\"},{\"a\":\"fill\",\"id\":137,\"key\":\"last\"},{\"a\":\"fill\",\"id\":138,\"key\":\"full\"},{\"a\":\"fill\",\"id\":139,\"key\":\"email\"},{\"a\":\"fill\",\"id\":144,\"key\":\"phone\"},{\"a\":\"fill\",\"id\":150,\"key\":\"website\"},{\"a\":\"fill\",\"id\":151,\"key\":\"authorized\"},{\"a\":\"fill\",\"id\":154,\"key\":\"relocate\"},{\"a\":\"fill\",\"id\":158,\"key\":\"sponsor\"},{\"a\":\"fill\",\"id\":161,\"key\":\"city\"},{\"a\":\"fill\",\"id\":168,\"key\":\"language\"},{\"a\":\"fill\",\"id\":169,\"key\":\"source\"},{\"a\":\"fill\",\"id\":172,\"key\":\"years\"},{\"a\":\"check\",\"id\":175,\"key\":\"consent\"}]",
+      "usage": {
+        "completion_tokens": 202,
+        "prompt_tokens": 766,
+        "total_tokens": 968,
+        "prompt_tokens_details": {
+          "cached_tokens": 393
+        }
+      },
+      "serverTiming": {
+        "cache_n": 393,
+        "prompt_n": 373,
+        "prompt_ms": 127.409,
+        "prompt_per_token_ms": 0.34157908847184987,
+        "prompt_per_second": 2927.579684323713,
+        "predicted_n": 202,
+        "predicted_ms": 1986.975,
+        "predicted_per_token_ms": 9.88544776119403,
+        "predicted_per_second": 101.15879666326954
+      },
+      "timing": {
+        "ms": 2459.29,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 3/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 123,
+          "key": "first"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":123,\"key\":\"first\"}]",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 1232,
+        "total_tokens": 1250,
+        "prompt_tokens_details": {
+          "cached_tokens": 436
+        }
+      },
+      "serverTiming": {
+        "cache_n": 436,
+        "prompt_n": 796,
+        "prompt_ms": 267.68,
+        "prompt_per_token_ms": 0.3362814070351759,
+        "prompt_per_second": 2973.6999402271367,
+        "predicted_n": 18,
+        "predicted_ms": 179.136,
+        "predicted_per_token_ms": 10.537411764705881,
+        "predicted_per_second": 94.89996427295463
+      },
+      "timing": {
+        "ms": 619.07,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/859 296289",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.42
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 136,
+        "key": "Anorha"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 63.94,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 137,
+        "key": "Test"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 64.22,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 138,
+        "key": "Anorha"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 57.55,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 4/843 296208",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 139,
+        "key": "anorha.test@example.com"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 59.32,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 144,
+        "key": "4155550143"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 81.97,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 150,
+        "key": "https://example.com"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 3/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 59.65,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/835 296209",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 151,
+        "key": "Yes"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 63.17,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 154,
+        "key": "Yes"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 71.4,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 158,
+        "key": "Yes"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 53.31,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 161,
+        "key": "San Francisco"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 3/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 62.82,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/835 296210",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/837 296211",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 168,
+        "key": "English"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.13,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/837 296211",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 3/837 296211",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 57.72,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/837 296211",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 169,
+        "key": "Company website"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 3/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 51.18,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 3/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 3/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 172,
+        "key": "Other"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 5/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 4/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 50.17,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 5/837 296212",
+          "ioAvg10": {
+            "some": 19.15,
+            "full": 18.26
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 175,
+        "key": "true"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 48.98,
+        "start": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        },
+        "end": {
+          "loadavg": "3.84 3.96 3.44 2/837 296212",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.49
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 136,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 18.94,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 3/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 6/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 136 text First Name * = \"Anorha\"",
+      "refresh": {
+        "ms": 68.8,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 6/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 137,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 12.74,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 137 text Last Name * = \"Test\"",
+      "refresh": {
+        "ms": 65.74,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 138,
+        "key": "full"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 12.7,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 138 text Preferred First Name * = \"Anorha Test\"",
+      "refresh": {
+        "ms": 57.64,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 139,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 9.24,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 139 text Email * = \"anorha.test@example.com\"",
+      "refresh": {
+        "ms": 51,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 144,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 14.66,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 4/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 144 text Phone * = \"4155550143\"",
+      "refresh": {
+        "ms": 62.66,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 4/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 150,
+        "key": "website"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 13.36,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 4/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 150 text Website = \"https://example.com\"",
+      "refresh": {
+        "ms": 59.8,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 4/842 296261",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 151,
+        "key": "authorized"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 8.06,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 4/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 151 dropdown I certify that the information provided in this application is true and correct to the best  = \"Yes\"\n~ 153 text option , selected.",
+      "refresh": {
+        "ms": 57.31,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 154,
+        "key": "relocate"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 6.22,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 5/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 151 dropdown I certify that the information provided in this application is true and correct to the best \n~ 153 text (unlabeled)\n~ 154 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy = \"Yes\"\n~ 156 text option , selected.",
+      "refresh": {
+        "ms": 52.82,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 6/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 3/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 158,
+        "key": "sponsor"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.61,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 3/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 154 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n~ 156 text I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n~ 158 dropdown Are you legally authorised to work full-time in the country where this job is based? * = \"No\"\n~ 160 text option , selected.",
+      "refresh": {
+        "ms": 62.32,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/842 296262",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 161,
+        "key": "city"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.11,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 158 dropdown Are you legally authorised to work full-time in the country where this job is based? *\n~ 160 text Are you legally authorised to work full-time in the country where this job is based?\n~ 161 dropdown In what cities are you available to work? * = \"San Francisco\"\n~ 163 text option , selected.",
+      "refresh": {
+        "ms": 59.58,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 168,
+        "key": "language"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 50.77,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 169,
+        "key": "source"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 54.05,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 1/846 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/844 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 172,
+        "key": "years"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.46,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/844 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 3/844 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 161 dropdown In what cities are you available to work? *\n~ 163 text In what cities are you available to work?\n~ 172 dropdown Voluntary Self-Identification of Gender: * = \"5\"\n~ 174 text option , selected.",
+      "refresh": {
+        "ms": 54.85,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 3/844 296267",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 175,
+        "key": "consent"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 13.08,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 3/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      },
+      "diff": "~ 174 text Voluntary Self-Identification of Gender:\n~ 175 toggle By checking this box, I consent to Datadog collecting, storing, and processing my responses  = \"true\"",
+      "refresh": {
+        "ms": 52.51,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/848 296271",
+          "ioAvg10": {
+            "some": 13.61,
+            "full": 12.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 123,
+        "key": "first"
+      },
+      "ok": false,
+      "error": "Error: Commit or navigation refused",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/859 296289",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.42
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 2/859 296289",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.42
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 66.29,
+        "start": {
+          "loadavg": "3.70 3.93 3.43 2/859 296289",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.42
+          }
+        },
+        "end": {
+          "loadavg": "3.70 3.93 3.43 1/859 296289",
+          "ioAvg10": {
+            "some": 16.4,
+            "full": 15.42
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 6289.08,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 4/866 296074",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "4.00 3.99 3.45 2/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 273.19,
+      "start": {
+        "loadavg": "4.00 3.99 3.45 2/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      },
+      "end": {
+        "loadavg": "4.00 3.99 3.45 2/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 148.18,
+      "start": {
+        "loadavg": "4.00 3.99 3.45 5/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      },
+      "end": {
+        "loadavg": "4.00 3.99 3.45 3/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 8671.05,
+      "start": {
+        "loadavg": "4.00 3.99 3.45 3/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    },
+    "fill": {
+      "ms": 1888.35,
+      "start": {
+        "loadavg": "3.84 3.96 3.44 2/843 296208",
+        "ioAvg10": {
+          "some": 19.15,
+          "full": 18.26
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    },
+    "modelMs": 6766.58,
+    "wallAfterReady": {
+      "ms": 9098.81,
+      "start": {
+        "loadavg": "4.00 3.99 3.45 2/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    },
+    "total": {
+      "ms": 15388.4,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 4/866 296074",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 8944.24,
+      "start": {
+        "loadavg": "4.00 3.99 3.45 2/844 296174",
+        "ioAvg10": {
+          "some": 22.91,
+          "full": 21.8
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://careers.datadoghq.com/detail/7194969/?gh_jid=7194969",
+    "code": 200
+  },
+  "capture": {
+    "frames": 6,
+    "playwrightFrames": 6,
+    "shadowRoots": 1,
+    "nodes": 3467,
+    "listenerQueries": 482,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "b8ff5a959380f5c4ff4d03c1",
+    "fields": 26,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "preferred first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "search",
+        null,
+        "search",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "tel",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "linkedin profile",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "website",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "i certify that the information provided in this application is true and correct to the best of my knowledge. i understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "i understand my application will be processed in accordance with datadog’s candidate privacy policy.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "i understand my application will be processed in accordance with datadog’s candidate privacy policy.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you legally authorised to work full-time in the country where this job is based?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "are you legally authorised to work full-time in the country where this job is based?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "in what cities are you available to work?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "in what cities are you available to work?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "please select all the languages you speak fluently.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "please select all the languages you speak fluently.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "how did you hear about this opportunity?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "how did you hear about this opportunity?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "voluntary self-identification of gender:",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "voluntary self-identification of gender",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "by checking this box, i consent to datadog collecting, storing, and processing my responses to the demographic data surveys above.",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Open menu: AI Research Engineer - Datadog AI Research\n16 link Infrastructure Monitoring\n17 link Custom Metrics\n18 link Network Monitoring\n19 link End User Device Monitoring\n20 link Container Monitoring\n21 link Kubernetes Autoscaling\n22 link Serverless Monitoring\n23 link Cloud Cost Management\n24 link Storage Management\n25 link GPU Monitoring\n26 link Application Performance Monitoring\n27 link Universal Service Monitoring\n28 link Continuous Profiler\n29 link Dynamic Instrumentation\n30 link Database Monitoring\n31 link Data Observability\n32 link Data Streams Monitoring\n33 link Log Management\n34 link Audit Trail\n35 link Observability Pipelines\n36 link Error Tracking\n37 link Bring Your Own Cloud Log Management\n38 link Code Security\n39 link Software Composition Analysis\n40 link Static Code Analysis\n41 link Runtime Code Analysis\n42 link IaC Security\n43 link Secret Scanning\n44 link Cloud Security\n45 link Cloud Security Posture Management\n46 link Cloud Infrastructure Entitlement Management\n47 link Vulnerability Management\n48 link Compliance\n49 link Cloud Workload Protection\n50 link App & API Protection\n51 link Cloud SIEM\n52 link AI Guard\n53 link Sensitive Data Scanner\n54 link Product Analytics\n55 link Experiments\n56 link Real User Monitoring\n57 link Session Replay\n58 link Synthetic Monitoring\n59 link Mobile App Testing\n60 link Continuous Testing\n61 link Internal Developer Portal (IDP)\n62 link CI Visibility\n63 link Test Optimization\n64 link Feature Flags\n65 link Code Coverage\n66 link DORA Metrics + AI Impact\n67 link Incident Management\n68 link Work Management\n69 link Workflow Automation\n70 link Datadog Apps\n71 link Event Management\n72 link Software Catalog\n73 link Bits Investigation\n74 link Bits AI\n75 link Bits Chat\n76 link Bits Agent Builder\n77 link Bits Code\n78 link Bits Security Analyst\n79 link Agent Observability\n80 link AI Guard\n81 link MCP Server\n82 link Pup CLI\n83 link Alerts\n84 link Dashboards\n85 link Notebooks\n86 link Mobile App\n87 link Fleet Automation\n88 link Access Control\n89 link Governance Console\n90 link Teams\n91 link OpenTelemetry\n92 link Integrations\n93 link IDE Plugins\n94 link Agent Directory\n95 link API\n96 link Marketplace\n97 link Service Level Objectives\n98 link Pricing\n99 link Events and Webinars\n100 link Product Preview Program\n101 link Documentation\n102 link Knowledge Center\n103 link Learning Resources\n104 link Support\n105 link Services & Enablement\n106 link Certification\n107 link Open Source\n108 link Architecture Center\n109 link The Monitor\n110 link Engineering\n111 link AI\n112 link Security Labs\n113 link Contact Us\n114 link Partners\n115 link Press\n116 link Leadership\n117 link Careers\n118 link Investor Relations\n119 link Analyst Reports\n120 link ESG Report\n121 link Vendor Help\n122 link Legal\n123 link Privacy Center\n124 link Trust Hub\n128 link Terms\n129 link Privacy\n130 option Your Privacy Choices = \"false\"\n131 option English = \"false\"\n132 link Twitter link\n133 link Instagram link\n134 link Youtube link\n135 link LinkedIn link\n# Apply for this job\n136 text First Name *\n137 text Last Name *\n138 text Preferred First Name *\n139 text Email *\n# Phone\n140 dropdown Country *\n141 button Toggle flyout\n142 text Country\n144 text Phone *\n145 button Attach\n146 file Attach\n147 button Dropbox\n148 button Enter manually\n149 text LinkedIn Profile\n150 text Website\n151 dropdown I certify that the information provided in this application is true and correct to the best \n152 button Toggle flyout\n153 text (unlabeled)\n154 dropdown I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n155 button Toggle flyout\n156 text I understand my application will be processed in accordance with Datadog’s Candidate Privacy\n157 link Applicant and Candidate Privacy Policy\n158 dropdown Are you legally authorised to work full-time in the country where this job is based? *\n159 button Toggle flyout\n160 text Are you legally authorised to work full-time in the country where this job is based?\n161 dropdown In what cities are you available to work? *\n162 button Toggle flyout\n163 text In what cities are you available to work?\n164 link here\n165 dropdown Please select all the languages you speak fluently. *\n166 button Toggle flyout\n167 text Please select all the languages you speak fluently.\n168 dropdown How did you hear about this opportunity? *\n169 button Toggle flyout\n170 text How did you hear about this opportunity?\n# Open menu: dialog\n143 dropdown Search [open]\n# Voluntary Self-Identification of Gender\n171 link Applicant and Candidate Privacy Policy\n172 dropdown Voluntary Self-Identification of Gender: *\n173 button Toggle flyout\n174 text Voluntary Self-Identification of Gender:\n175 toggle By checking this box, I consent to Datadog collecting, storing, and processing my responses  = \"false\"\n176 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 1027,
+    "html": 57950,
+    "aria": 6330,
+    "viewBytes": 4820,
+    "htmlBytes": 175103,
+    "ariaBytes": 29826
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        136
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        137
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Preferred First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        138
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        139
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        140
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        142
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        144
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        146
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        149
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        150
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        151
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        153
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        154
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        156
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorised to work full-time in the country where this job is based? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        158
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        160
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "In what cities are you available to work? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        161
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        163
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select all the languages you speak fluently. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        165
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        167
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this opportunity? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        168
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        170
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Voluntary Self-Identification of Gender: *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        172
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        174
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        175
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 12.3,
+      "start": {
+        "loadavg": "3.84 3.96 3.44 2/837 296212",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.49
+        }
+      },
+      "end": {
+        "loadavg": "3.84 3.96 3.44 2/837 296212",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.49
+        }
+      }
+    },
+    {
+      "ms": 14.27,
+      "start": {
+        "loadavg": "3.70 3.93 3.43 2/848 296271",
+        "ioAvg10": {
+          "some": 13.61,
+          "full": 12.86
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/848 296271",
+        "ioAvg10": {
+          "some": 13.61,
+          "full": 12.86
+        }
+      }
+    },
+    {
+      "ms": 14.77,
+      "start": {
+        "loadavg": "3.70 3.93 3.43 1/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      },
+      "end": {
+        "loadavg": "3.70 3.93 3.43 2/859 296289",
+        "ioAvg10": {
+          "some": 16.4,
+          "full": 15.42
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "label": "Preferred First Name *",
+      "required": true,
+      "kind": "text",
+      "onPage": "Anorha Test",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [],
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "required": false,
+      "kind": "text",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true
+    },
+    {
+      "label": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorised to work full-time in the country where this job is based? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "In what cities are you available to work? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select all the languages you speak fluently. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this opportunity? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Voluntary Self-Identification of Gender: *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "5",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "consent",
+      "label": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above. *",
+      "required": true,
+      "kind": "toggle",
+      "asked": true,
+      "onPage": true,
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 25,
+    "asked": 11,
+    "proven": 6,
+    "required": 22,
+    "requiredUnanswered": 17,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/datadog/jobs/7194969",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/detail/7194969/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/fonts/web-fonts/NationalWeb-Regular.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/fonts/web-fonts/NationalWeb-Light.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/fonts/web-fonts/NationalWeb-Semibold.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/styles/main-2JKSSHYF.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/styles/tailwind-OCPE3P5J.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/embed/job_board/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://corp.dd-static.net/img/dd_logos/png_logos/horizontal/dd_logo_h_white.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.dd-static.net/img/datadog_rbg_n_2x.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.dd-static.net/img/dd_logo_n_70x75.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.dd-static.net/img/svg-icons/menu-collapse.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/scripts/main-YDEOIWU5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/alpinejs@3.13.7/dist/cdn.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtm.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.datadoghq.com/assets/fonts/web-fonts/NationalWeb-Bold.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://transcend-cdn.com/cm/dc241cd4-6477-4f2b-86c0-6bcb51869e28/airgap.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://connect.facebook.net/en_US/fbevents.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://connect.facebook.net/signals/config/1102986351647239",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://transcend-cdn.com/cm/dc241cd4-6477-4f2b-86c0-6bcb51869e28/ui.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://transcend-cdn.com/cm/dc241cd4-6477-4f2b-86c0-6bcb51869e28/cm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://transcend-cdn.com/cm/dc241cd4-6477-4f2b-86c0-6bcb51869e28/translations/en.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://csp-report.browser-intake-datadoghq.com/api/v2/logs",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://www.linkedin.com/px/li_sync",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/collect",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://csp-report.browser-intake-datadoghq.com/api/v2/logs",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://csp-report.browser-intake-datadoghq.com/api/v2/logs",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://px.ads.linkedin.com/wa/",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://px.ads.linkedin.com/insight_tag_errors.gif",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://px.ads.linkedin.com/wa/",
+        "resource": "ping",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/anchor",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/styles__ltr.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/googleapis.proxy.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=googleapis_proxy/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.recaptcha.net/recaptcha/enterprise/webworker.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/discovery/v1/apis/drive/v3/rest",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,773 @@
+{
+  "before": {
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "usedMiB": 2979,
+    "totalMiB": 8192,
+    "host": {
+      "loadavg": "3.73 3.73 3.44 3/738 298929",
+      "ioAvg10": {
+        "some": 58.05,
+        "full": 57.69
+      }
+    }
+  },
+  "active": {
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "usedMiB": 6723,
+    "totalMiB": 8192,
+    "host": {
+      "loadavg": "4.03 3.79 3.47 3/788 299154",
+      "ioAvg10": {
+        "some": 69.49,
+        "full": 68.71
+      }
+    }
+  },
+  "after": {
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "usedMiB": 2991,
+    "totalMiB": 8192,
+    "host": {
+      "loadavg": "4.18 3.83 3.49 6/765 299314",
+      "ioAvg10": {
+        "some": 69.22,
+        "full": 68.4
+      }
+    }
+  },
+  "modelLoad": {
+    "timing": {
+      "ms": 29783.93,
+      "start": {
+        "loadavg": "3.73 3.73 3.44 4/738 298929",
+        "ioAvg10": {
+          "some": 58.05,
+          "full": 57.69
+        }
+      },
+      "end": {
+        "loadavg": "4.03 3.79 3.47 1/788 299152",
+        "ioAvg10": {
+          "some": 69.49,
+          "full": 68.71
+        }
+      }
+    }
+  },
+  "shutdown": {
+    "ms": 174.83,
+    "start": {
+      "loadavg": "4.18 3.83 3.49 1/792 299311",
+      "ioAvg10": {
+        "some": 69.22,
+        "full": 68.4
+      }
+    },
+    "end": {
+      "loadavg": "4.18 3.83 3.49 7/766 299312",
+      "ioAvg10": {
+        "some": 69.22,
+        "full": 68.4
+      }
+    }
+  },
+  "run": {
+    "entry": "local-runtime-smoke",
+    "mode": "local",
+    "at": "2026-11-27T14:27:36.131Z",
+    "rounds": [
+      {
+        "index": 1,
+        "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+        "actions": [
+          {
+            "a": "fill",
+            "id": 1,
+            "key": "full"
+          },
+          {
+            "a": "fill",
+            "id": 2,
+            "key": "email"
+          },
+          {
+            "a": "upload",
+            "id": 3,
+            "key": "resume"
+          }
+        ],
+        "output": "[\n  {\n    \"a\": \"fill\",\n    \"id\": 1,\n    \"key\": \"full\"\n  },\n  {\n    \"a\": \"fill\",\n    \"id\": 2,\n    \"key\": \"email\"\n  },\n  {\n    \"a\": \"upload\",\n    \"id\": 3,\n    \"key\": \"resume\"\n  }\n]",
+        "usage": {
+          "completion_tokens": 78,
+          "prompt_tokens": 265,
+          "total_tokens": 343,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "serverTiming": {
+          "cache_n": 0,
+          "prompt_n": 265,
+          "prompt_ms": 2047.634,
+          "prompt_per_token_ms": 7.726920754716981,
+          "prompt_per_second": 129.4176596012764,
+          "predicted_n": 78,
+          "predicted_ms": 807.001,
+          "predicted_per_token_ms": 10.480532467532468,
+          "predicted_per_second": 95.41499948575034
+        },
+        "timing": {
+          "ms": 2861.6,
+          "start": {
+            "loadavg": "4.03 3.79 3.47 1/855 299224",
+            "ioAvg10": {
+              "some": 69.49,
+              "full": 68.71
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 2/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "action": {
+          "a": "fill",
+          "id": 1,
+          "key": "full"
+        },
+        "ok": true,
+        "timing": {
+          "ms": 5.1,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 2/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 4/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        },
+        "diff": "~ 1 text Full name = \"Anorha Test\"",
+        "refresh": {
+          "ms": 1.54,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 3/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "a": "fill",
+          "id": 2,
+          "key": "email"
+        },
+        "ok": true,
+        "timing": {
+          "ms": 2.19,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        },
+        "diff": "~ 2 text Email = \"anorha.test@example.com\"",
+        "refresh": {
+          "ms": 1.4,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "a": "upload",
+          "id": 3,
+          "key": "resume"
+        },
+        "ok": true,
+        "timing": {
+          "ms": 3.69,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 2/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        },
+        "diff": "~ 3 file Resume = \"C:\\\\fakepath\\\\anorha-test.pdf\"",
+        "refresh": {
+          "ms": 8.18,
+          "start": {
+            "loadavg": "4.18 3.83 3.49 2/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          },
+          "end": {
+            "loadavg": "4.18 3.83 3.49 1/859 299311",
+            "ioAvg10": {
+              "some": 69.22,
+              "full": 68.4
+            }
+          }
+        }
+      }
+    ],
+    "timing": {
+      "pageLoad": {
+        "ms": 17.83,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        }
+      },
+      "observeInfer": {
+        "ms": 12.88,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.03 3.79 3.47 1/855 299224",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        }
+      },
+      "diagnostics": {
+        "ms": 25.99,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 1/855 299224",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.03 3.79 3.47 1/855 299224",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        }
+      },
+      "actionAndProof": {
+        "ms": 2889.37,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 1/855 299224",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      },
+      "fill": {
+        "ms": 26.46,
+        "start": {
+          "loadavg": "4.18 3.83 3.49 2/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      },
+      "modelMs": 2861.6,
+      "wallAfterReady": {
+        "ms": 2934.96,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      },
+      "total": {
+        "ms": 2953.03,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      },
+      "pageToProven": {
+        "ms": 2902.25,
+        "start": {
+          "loadavg": "4.03 3.79 3.47 2/852 299221",
+          "ioAvg10": {
+            "some": 69.49,
+            "full": 68.71
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      }
+    },
+    "navigation": {
+      "url": "https://fixture.invalid/local-runtime-smoke",
+      "code": 200
+    },
+    "capture": {
+      "frames": 1,
+      "playwrightFrames": 1,
+      "shadowRoots": 0,
+      "nodes": 16,
+      "listenerQueries": 9,
+      "listenerMisses": 0,
+      "failedSessions": 0
+    },
+    "fingerprint": {
+      "hash": "9084fb4f2ad866ec3f66df72",
+      "fields": 3,
+      "shape": [
+        [
+          "text",
+          "input",
+          null,
+          null,
+          "full name",
+          [
+            "label",
+            "form"
+          ]
+        ],
+        [
+          "text",
+          "input",
+          "email",
+          null,
+          "email",
+          [
+            "label",
+            "form"
+          ]
+        ],
+        [
+          "file",
+          "input",
+          "file",
+          "application/pdf",
+          "resume",
+          [
+            "label",
+            "form"
+          ]
+        ]
+      ]
+    },
+    "gate": null,
+    "view": "# Page\n1 text Full name\n2 text Email\n3 file Resume\n4 button [STOP] Submit",
+    "coverage": [
+      {
+        "key": "full",
+        "label": "Full name",
+        "kind": "text",
+        "required": true,
+        "ids": [
+          1
+        ],
+        "present": true,
+        "noRole": false,
+        "noName": false
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "kind": "text",
+        "required": true,
+        "ids": [
+          2
+        ],
+        "present": true,
+        "noRole": false,
+        "noName": false
+      },
+      {
+        "key": "resume",
+        "label": "Resume",
+        "kind": "file upload",
+        "required": true,
+        "ids": [
+          3
+        ],
+        "present": true,
+        "noRole": false,
+        "noName": false
+      }
+    ],
+    "proveTimings": [
+      {
+        "ms": 4.36,
+        "start": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        },
+        "end": {
+          "loadavg": "4.18 3.83 3.49 1/859 299311",
+          "ioAvg10": {
+            "some": 69.22,
+            "full": 68.4
+          }
+        }
+      }
+    ],
+    "fields": [
+      {
+        "key": "full",
+        "label": "Full name",
+        "required": true,
+        "kind": "text",
+        "asked": "Anorha Test",
+        "onPage": "Anorha Test",
+        "match": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "required": true,
+        "kind": "text",
+        "asked": "anorha.test@example.com",
+        "onPage": "anorha.test@example.com",
+        "match": true
+      },
+      {
+        "key": "resume",
+        "label": "Resume",
+        "required": true,
+        "kind": "file upload",
+        "asked": "anorha-test.pdf",
+        "onPage": [
+          "anorha-test.pdf"
+        ],
+        "match": true
+      }
+    ],
+    "result": {
+      "targets": 3,
+      "asked": 3,
+      "proven": 3,
+      "required": 3,
+      "requiredUnanswered": 0,
+      "complete": true,
+      "suppliedComplete": true
+    },
+    "plan": {
+      "source": "local-runtime-smoke",
+      "model": "local",
+      "fingerprint": "9084fb4f2ad866ec3f66df72",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": {
+            "kind": "text",
+            "tag": "input",
+            "attrs": [
+              [
+                "name",
+                "name"
+              ]
+            ],
+            "label": "full name",
+            "parents": [
+              [
+                "label",
+                []
+              ],
+              [
+                "form",
+                []
+              ],
+              [
+                "body",
+                []
+              ],
+              [
+                "html",
+                []
+              ]
+            ],
+            "frame": "0:0",
+            "legacyFrame": 0,
+            "position": [
+              [
+                "input",
+                0
+              ],
+              [
+                "label",
+                0
+              ],
+              [
+                "form",
+                0
+              ],
+              [
+                "body",
+                0
+              ],
+              [
+                "html",
+                0
+              ]
+            ]
+          },
+          "key": "full"
+        },
+        {
+          "action": "fill",
+          "selector": {
+            "kind": "text",
+            "tag": "input",
+            "attrs": [
+              [
+                "name",
+                "email"
+              ],
+              [
+                "type",
+                "email"
+              ]
+            ],
+            "label": "email",
+            "parents": [
+              [
+                "label",
+                []
+              ],
+              [
+                "form",
+                []
+              ],
+              [
+                "body",
+                []
+              ],
+              [
+                "html",
+                []
+              ]
+            ],
+            "frame": "0:0",
+            "legacyFrame": 0,
+            "position": [
+              [
+                "input",
+                0
+              ],
+              [
+                "label",
+                1
+              ],
+              [
+                "form",
+                0
+              ],
+              [
+                "body",
+                0
+              ],
+              [
+                "html",
+                0
+              ]
+            ]
+          },
+          "key": "email"
+        },
+        {
+          "action": "upload",
+          "selector": {
+            "kind": "file",
+            "tag": "input",
+            "attrs": [
+              [
+                "type",
+                "file"
+              ],
+              [
+                "accept",
+                "application/pdf"
+              ]
+            ],
+            "label": "resume",
+            "parents": [
+              [
+                "label",
+                []
+              ],
+              [
+                "form",
+                []
+              ],
+              [
+                "body",
+                []
+              ],
+              [
+                "html",
+                []
+              ]
+            ],
+            "frame": "0:0",
+            "legacyFrame": 0,
+            "position": [
+              [
+                "input",
+                0
+              ],
+              [
+                "label",
+                2
+              ],
+              [
+                "form",
+                0
+              ],
+              [
+                "body",
+                0
+              ],
+              [
+                "html",
+                0
+              ]
+            ]
+          },
+          "key": "resume"
+        }
+      ]
+    },
+    "safety": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://fixture.invalid/local-runtime-smoke",
+          "resource": "document",
+          "frozen": false,
+          "possibleSubmit": false,
+          "outcome": "fixture"
+        }
+      ],
+      "submitEndpointRequests": 0,
+      "submitEndpointBlocked": 0,
+      "writesReleased": 0,
+      "frozenRequestsReleased": 0,
+      "frames": [
+        {
+          "commitClicks": 0,
+          "submits": 0,
+          "blockedClicks": 0,
+          "fixtureCommitClicks": null
+        }
+      ],
+      "commitClicks": 0,
+      "formSubmitEvents": 0,
+      "verified": true
+    }
+  }
+}

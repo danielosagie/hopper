@@ -1,0 +1,637 @@
+{
+  "entry": "workday-mastercard",
+  "mode": "opus",
+  "at": "2026-11-27T14:17:46.923Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6265.32,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 7/784 286604",
+        "ioAvg10": {
+          "some": 40.77,
+          "full": 39.21
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 30.75,
+      "start": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 3/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 102.44,
+      "start": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0.01,
+      "start": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 135.96,
+      "start": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "total": {
+      "ms": 6401.91,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 6/784 286604",
+        "ioAvg10": {
+          "some": 40.77,
+          "full": 39.21
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 30.76,
+      "start": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      },
+      "end": {
+        "loadavg": "5.22 4.62 3.37 2/799 286672",
+        "ioAvg10": {
+          "some": 38.4,
+          "full": 36.35
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/London-England-Angel-Lane/Senior-Analyst--Strategy--Global-Markets_R-293170/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 183,
+    "listenerQueries": 51,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "97335037ef57de22b67db21b",
+    "fields": 0,
+    "shape": []
+  },
+  "gate": "account gate",
+  "view": "# Page\n1 button Skip to main content Follow Us\n2 button Skip to main content\n3 link (unlabeled)\n4 button [STOP] Sign In\n5 button Search for Jobs\n6 button mainContent\n# Senior Analyst, Strategy, Global Markets\n7 link Autofill with Resume\n8 link [STOP] Apply Manually\n9 link Use My Last Application\n# Follow Us\n10 button (unlabeled)\n11 link YouTube\n12 button Follow Us\n13 link X\n14 button Follow Us\n15 link Facebook\n16 button Follow Us\n17 link LinkedIn",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 120,
+    "html": 45332,
+    "aria": 266,
+    "viewBytes": 450,
+    "htmlBytes": 129147,
+    "ariaBytes": 903
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/London-England-Angel-Lane/Senior-Analyst--Strategy--Global-Markets_R-293170/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkday.com/wday/asset/uic-shared-vendors/2.373.0/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/approot",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/job/Senior-Analyst--Strategy--Global-Markets_R-293170",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/videoplayerlabels",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/sidebar",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/assets/logo",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/calypso/cxs/jobdetails/mastercard/job/Senior-Analyst--Strategy--Global-Markets_R-293170/info",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/calypso/cxs/candidatehome/mastercard/CorporateCareers/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mastercard.wd1.myworkdayjobs.com/wday/calypso/cxs/candidatehome/mastercard/CorporateCareers/applications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 1,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

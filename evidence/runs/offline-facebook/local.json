@@ -1,0 +1,1260 @@
+{
+  "entry": "offline-facebook",
+  "mode": "local",
+  "at": "2026-11-27T14:22:42.855Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 5,
+          "key": "Anorha test - Linen button-down shirt"
+        },
+        {
+          "a": "fill",
+          "id": 6,
+          "key": "45"
+        },
+        {
+          "a": "fill",
+          "id": 9,
+          "key": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws."
+        },
+        {
+          "a": "choose",
+          "id": 7,
+          "key": "Women's clothing & shoes"
+        },
+        {
+          "a": "choose",
+          "id": 8,
+          "key": "Used - Like New"
+        },
+        {
+          "a": "upload",
+          "id": 1,
+          "key": "anorha-test.png"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":5,\"key\":\"Anorha test - Linen button-down shirt\"},{\"a\":\"fill\",\"id\":6,\"key\":\"45\"},{\"a\":\"fill\",\"id\":9,\"key\":\"Anorha test listing. Relaxed linen button-down, worn twice, no flaws.\"},{\"a\":\"choose\",\"id\":7,\"key\":\"Women's clothing & shoes\"},{\"a\":\"choose\",\"id\":8,\"key\":\"Used - Like New\"},{\"a\":\"upload\",\"id\":1,\"key\":\"anorha-test.png\"}]",
+      "usage": {
+        "completion_tokens": 114,
+        "prompt_tokens": 368,
+        "total_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 34
+        }
+      },
+      "serverTiming": {
+        "cache_n": 34,
+        "prompt_n": 334,
+        "prompt_ms": 239.665,
+        "prompt_per_token_ms": 0.7175598802395209,
+        "prompt_per_second": 1393.6119166336343,
+        "predicted_n": 114,
+        "predicted_ms": 1093.011,
+        "predicted_per_token_ms": 9.672663716814158,
+        "predicted_per_second": 103.38413794554675
+      },
+      "timing": {
+        "ms": 1377.54,
+        "start": {
+          "loadavg": "3.42 3.89 3.41 2/888 296049",
+          "ioAvg10": {
+            "some": 27.54,
+            "full": 25.81
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 5,
+          "key": "title"
+        },
+        {
+          "a": "fill",
+          "id": 6,
+          "key": "price"
+        },
+        {
+          "a": "fill",
+          "id": 9,
+          "key": "description"
+        },
+        {
+          "a": "choose",
+          "id": 7,
+          "key": "category"
+        },
+        {
+          "a": "choose",
+          "id": 8,
+          "key": "condition"
+        },
+        {
+          "a": "upload",
+          "id": 1,
+          "key": "photo"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":5,\"key\":\"title\"},{\"a\":\"fill\",\"id\":6,\"key\":\"price\"},{\"a\":\"fill\",\"id\":9,\"key\":\"description\"},{\"a\":\"choose\",\"id\":7,\"key\":\"category\"},{\"a\":\"choose\",\"id\":8,\"key\":\"condition\"},{\"a\":\"upload\",\"id\":1,\"key\":\"photo\"}]",
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 476,
+        "total_tokens": 552,
+        "prompt_tokens_details": {
+          "cached_tokens": 187
+        }
+      },
+      "serverTiming": {
+        "cache_n": 187,
+        "prompt_n": 289,
+        "prompt_ms": 109.712,
+        "prompt_per_token_ms": 0.3796262975778547,
+        "prompt_per_second": 2634.169461863789,
+        "predicted_n": 76,
+        "predicted_ms": 760.252,
+        "predicted_per_token_ms": 10.136693333333334,
+        "predicted_per_second": 98.6514997658671
+      },
+      "timing": {
+        "ms": 965.59,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 123,
+          "key": "first"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":123,\"key\":\"first\"}]",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 592,
+        "total_tokens": 610,
+        "prompt_tokens_details": {
+          "cached_tokens": 290
+        }
+      },
+      "serverTiming": {
+        "cache_n": 290,
+        "prompt_n": 302,
+        "prompt_ms": 113.341,
+        "prompt_per_token_ms": 0.3753013245033112,
+        "prompt_per_second": 2664.5256350305713,
+        "predicted_n": 18,
+        "predicted_ms": 171.309,
+        "predicted_per_token_ms": 10.077,
+        "predicted_per_second": 99.23588369554432
+      },
+      "timing": {
+        "ms": 288.23,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 2/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 5,
+        "key": "Anorha test - Linen button-down shirt"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.97,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 6,
+        "key": "45"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.02,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.16,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 9,
+        "key": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws."
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.04,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.08,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 7,
+        "key": "Women's clothing & shoes"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.02,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 6.58,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 8,
+        "key": "Used - Like New"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 6.25,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "upload",
+        "id": 1,
+        "key": "anorha-test.png"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.02,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 6.3,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 2/874 296057",
+          "ioAvg10": {
+            "some": 24.73,
+            "full": 23.13
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 5,
+        "key": "title"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.68,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 3/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "~ 5 text Title = \"Anorha test - Linen button-down shirt\"",
+      "refresh": {
+        "ms": 1.42,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 3/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 6,
+        "key": "price"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 1.81,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "~ 6 text Price = \"45\"",
+      "refresh": {
+        "ms": 1.56,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 9,
+        "key": "description"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.62,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "~ 9 text Description = \"Anorha test listing. Relaxed linen button-down, worn twice, no flaws.\"",
+      "refresh": {
+        "ms": 1.64,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 7,
+        "key": "category"
+      },
+      "ok": false,
+      "error": "Error: Open the target dropdown first",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 6.38,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "choose",
+        "id": 8,
+        "key": "condition"
+      },
+      "ok": false,
+      "error": "Error: Open the target dropdown first",
+      "timing": {
+        "ms": 0.03,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 6.56,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 4/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "upload",
+        "id": 1,
+        "key": "photo"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 2/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "~ 1 file image/*,image/heif,image/heic = \"C:\\\\fakepath\\\\anorha-test.png\"",
+      "refresh": {
+        "ms": 6.49,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 2/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 123,
+        "key": "first"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 1.87,
+        "start": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        },
+        "end": {
+          "loadavg": "3.31 3.86 3.40 1/866 296062",
+          "ioAvg10": {
+            "some": 20.43,
+            "full": 18.94
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 56.32,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 6/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 3/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 8.84,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/888 296049",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 27.15,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 2/888 296049",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.42 3.89 3.41 2/888 296049",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 2707.49,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 2/888 296049",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    },
+    "fill": {
+      "ms": 73.16,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 1/874 296057",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    },
+    "modelMs": 2631.36,
+    "wallAfterReady": {
+      "ms": 2747.02,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    },
+    "total": {
+      "ms": 2803.84,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 6/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 2716.33,
+      "start": {
+        "loadavg": "3.42 3.89 3.41 3/885 296046",
+        "ioAvg10": {
+          "some": 27.54,
+          "full": 25.81
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://fixture.invalid/facebook",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 43,
+    "listenerQueries": 17,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "6f0ae7cf37de8c0999596c12",
+    "fields": 7,
+    "shape": [
+      [
+        "file",
+        "input",
+        "file",
+        "image/*,image/heif,image/heic",
+        "image/*,image/heif,image/heic",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        "video/*",
+        "video/",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "title",
+        [
+          "label",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "price",
+        [
+          "label",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "label",
+        null,
+        null,
+        "price",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "dropdown",
+        "label",
+        null,
+        null,
+        "category",
+        [
+          "div",
+          "main"
+        ]
+      ],
+      [
+        "text",
+        "textarea",
+        null,
+        null,
+        "description",
+        [
+          "label",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Marketplace\n1 file image/*,image/heif,image/heic\n2 file video/*\n3 button Add photos or drag and drop\n4 button Add video or drag and drop\n5 text Title\n6 text Price\n7 dropdown Price = \"Category\"\n8 dropdown Category = \"Condition\"\n9 text Description\n10 button More details Attract more interest by including more details.\n# Page\n11 button [STOP] Next\n12 button [STOP] Save draft",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 93,
+    "html": 1638,
+    "aria": 123,
+    "viewBytes": 376,
+    "htmlBytes": 6515,
+    "ariaBytes": 472
+  },
+  "coverage": [
+    {
+      "key": "title",
+      "label": "title",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        6
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        8
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": true
+    },
+    {
+      "key": "sku",
+      "label": "sku",
+      "kind": "other",
+      "required": true,
+      "ids": [],
+      "present": false,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "kind": "file upload",
+      "required": true,
+      "ids": [
+        1
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 3.76,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 2/874 296057",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/874 296057",
+        "ioAvg10": {
+          "some": 24.73,
+          "full": 23.13
+        }
+      }
+    },
+    {
+      "ms": 4.21,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 2/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 2/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    },
+    {
+      "ms": 3.45,
+      "start": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      },
+      "end": {
+        "loadavg": "3.31 3.86 3.40 1/866 296062",
+        "ioAvg10": {
+          "some": 20.43,
+          "full": 18.94
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "title",
+      "label": "title",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test - Linen button-down shirt",
+      "onPage": "Anorha test - Linen button-down shirt",
+      "match": true
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "required": true,
+      "kind": "text",
+      "asked": "45",
+      "onPage": "45",
+      "match": true
+    },
+    {
+      "key": "description",
+      "label": "description",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "match": true
+    },
+    {
+      "key": "category",
+      "label": "category",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Women's clothing & shoes",
+      "onPage": "Category",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "condition",
+      "label": "condition",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Used - Like New",
+      "onPage": "Condition",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "sku",
+      "label": "sku",
+      "required": true,
+      "kind": "other",
+      "asked": "ANR-TEST-001",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    },
+    {
+      "key": "photo",
+      "label": "photo",
+      "required": true,
+      "kind": "file upload",
+      "asked": "anorha-test.png",
+      "onPage": [
+        "anorha-test.png"
+      ],
+      "match": true
+    }
+  ],
+  "result": {
+    "targets": 7,
+    "asked": 7,
+    "proven": 4,
+    "required": 7,
+    "requiredUnanswered": 3,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/facebook",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": 0
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

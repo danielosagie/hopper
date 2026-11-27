@@ -1,0 +1,3452 @@
+{
+  "entry": "greenhouse-airbnb",
+  "mode": "local",
+  "at": "2026-11-27T14:22:27.433Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 48,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 49,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 50,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 54,
+          "key": "phone"
+        },
+        {
+          "a": "fill",
+          "id": 56,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 58,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 60,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 64,
+          "key": "linkedin"
+        },
+        {
+          "a": "fill",
+          "id": 66,
+          "key": "source"
+        },
+        {
+          "a": "check",
+          "id": 68,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 78,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 80,
+          "key": "consent"
+        },
+        {
+          "a": "fill",
+          "id": 86,
+          "key": "relocate"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":48,\"key\":\"first\"},{\"a\":\"fill\",\"id\":49,\"key\":\"last\"},{\"a\":\"fill\",\"id\":50,\"key\":\"email\"},{\"a\":\"fill\",\"id\":54,\"key\":\"phone\"},{\"a\":\"fill\",\"id\":56,\"key\":\"city\"},{\"a\":\"fill\",\"id\":58,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":60,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":64,\"key\":\"linkedin\"},{\"a\":\"fill\",\"id\":66,\"key\":\"source\"},{\"a\":\"check\",\"id\":68,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":78,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":80,\"key\":\"consent\"},{\"a\":\"fill\",\"id\":86,\"key\":\"relocate\"}]",
+      "usage": {
+        "completion_tokens": 175,
+        "prompt_tokens": 1266,
+        "total_tokens": 1441,
+        "prompt_tokens_details": {
+          "cached_tokens": 371
+        }
+      },
+      "serverTiming": {
+        "cache_n": 371,
+        "prompt_n": 895,
+        "prompt_ms": 531.292,
+        "prompt_per_token_ms": 0.5936223463687151,
+        "prompt_per_second": 1684.5727020169697,
+        "predicted_n": 175,
+        "predicted_ms": 1772.185,
+        "predicted_per_token_ms": 10.184971264367816,
+        "predicted_per_second": 98.18388035109201
+      },
+      "timing": {
+        "ms": 2474.15,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 3/915 295891",
+          "ioAvg10": {
+            "some": 33.93,
+            "full": 32.11
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 48,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 49,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 50,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 54,
+          "key": "phone"
+        },
+        {
+          "a": "fill",
+          "id": 56,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 58,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 60,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 64,
+          "key": "linkedin"
+        },
+        {
+          "a": "fill",
+          "id": 66,
+          "key": "source"
+        },
+        {
+          "a": "check",
+          "id": 68,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 78,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 80,
+          "key": "consent"
+        },
+        {
+          "a": "fill",
+          "id": 86,
+          "key": "relocate"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":48,\"key\":\"first\"},{\"a\":\"fill\",\"id\":49,\"key\":\"last\"},{\"a\":\"fill\",\"id\":50,\"key\":\"email\"},{\"a\":\"fill\",\"id\":54,\"key\":\"phone\"},{\"a\":\"fill\",\"id\":56,\"key\":\"city\"},{\"a\":\"fill\",\"id\":58,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":60,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":64,\"key\":\"linkedin\"},{\"a\":\"fill\",\"id\":66,\"key\":\"source\"},{\"a\":\"check\",\"id\":68,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":78,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":80,\"key\":\"consent\"},{\"a\":\"fill\",\"id\":86,\"key\":\"relocate\"}]",
+      "usage": {
+        "completion_tokens": 175,
+        "prompt_tokens": 765,
+        "total_tokens": 940,
+        "prompt_tokens_details": {
+          "cached_tokens": 423
+        }
+      },
+      "serverTiming": {
+        "cache_n": 423,
+        "prompt_n": 342,
+        "prompt_ms": 126.254,
+        "prompt_per_token_ms": 0.36916374269005847,
+        "prompt_per_second": 2708.8250669285726,
+        "predicted_n": 175,
+        "predicted_ms": 1740.495,
+        "predicted_per_token_ms": 10.002844827586205,
+        "predicted_per_second": 99.97155981488025
+      },
+      "timing": {
+        "ms": 2100.35,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 48,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 49,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 50,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 54,
+          "key": "phone"
+        },
+        {
+          "a": "fill",
+          "id": 56,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 58,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 60,
+          "key": "cover"
+        },
+        {
+          "a": "fill",
+          "id": 64,
+          "key": "linkedin"
+        },
+        {
+          "a": "fill",
+          "id": 66,
+          "key": "source"
+        },
+        {
+          "a": "check",
+          "id": 68,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 78,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 80,
+          "key": "consent"
+        },
+        {
+          "a": "fill",
+          "id": 86,
+          "key": "relocate"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":48,\"key\":\"first\"},{\"a\":\"fill\",\"id\":49,\"key\":\"last\"},{\"a\":\"fill\",\"id\":50,\"key\":\"email\"},{\"a\":\"fill\",\"id\":54,\"key\":\"phone\"},{\"a\":\"fill\",\"id\":56,\"key\":\"city\"},{\"a\":\"fill\",\"id\":58,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":60,\"key\":\"cover\"},{\"a\":\"fill\",\"id\":64,\"key\":\"linkedin\"},{\"a\":\"fill\",\"id\":66,\"key\":\"source\"},{\"a\":\"check\",\"id\":68,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":78,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":80,\"key\":\"consent\"},{\"a\":\"fill\",\"id\":86,\"key\":\"relocate\"}]",
+      "usage": {
+        "completion_tokens": 175,
+        "prompt_tokens": 761,
+        "total_tokens": 936,
+        "prompt_tokens_details": {
+          "cached_tokens": 576
+        }
+      },
+      "serverTiming": {
+        "cache_n": 576,
+        "prompt_n": 185,
+        "prompt_ms": 68.794,
+        "prompt_per_token_ms": 0.3718594594594594,
+        "prompt_per_second": 2689.1880105823184,
+        "predicted_n": 175,
+        "predicted_ms": 1757.911,
+        "predicted_per_token_ms": 10.102936781609197,
+        "predicted_per_second": 98.98112020460648
+      },
+      "timing": {
+        "ms": 1830.99,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/892 295945",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 48,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.13,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 48 text First Name * = \"Anorha\"",
+      "refresh": {
+        "ms": 29.98,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 49,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.59,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 49 text Last Name * = \"Test\"",
+      "refresh": {
+        "ms": 34.41,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 6/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 50,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.02,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 7/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 6/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 50 text Email * = \"anorha.test@example.com\"",
+      "refresh": {
+        "ms": 32.94,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 6/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 54,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.62,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 4/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 6/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 54 text Phone * = \"4155550143\"",
+      "refresh": {
+        "ms": 26.65,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 6/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 56,
+        "key": "city"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.82,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 56 text Location (City) = \"San Francisco\"",
+      "refresh": {
+        "ms": 28.42,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 58,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.12,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 26.79,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 2/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 60,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 34,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 64,
+        "key": "linkedin"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.29,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "~ 64 text LinkedIn Profile = \"https://www.linkedin.com/in/anorha-test-example\"",
+      "refresh": {
+        "ms": 27.51,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 66,
+        "key": "source"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 29.32,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 68,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.49,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 78,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.36,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 80,
+        "key": "consent"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.88,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 86,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.18,
+        "start": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        },
+        "end": {
+          "loadavg": "3.69 3.95 3.43 1/900 295897",
+          "ioAvg10": {
+            "some": 23.08,
+            "full": 21.86
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 48,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.81,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 28.17,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 49,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.28,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.07,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 50,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.15,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 28.13,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/890 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/877 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 54,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.07,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 4/877 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 4/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 29.14,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 4/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 56,
+        "key": "city"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.21,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 29,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 58,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 28.01,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 60,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 35.35,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 64,
+        "key": "linkedin"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.79,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 5/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 39.78,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 5/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 66,
+        "key": "source"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.1,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 32.56,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 68,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.19,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 78,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.13,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 80,
+        "key": "consent"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.42,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 86,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 28.35,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/875 295926",
+          "ioAvg10": {
+            "some": 19.26,
+            "full": 18.08
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 48,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/892 295945",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/892 295945",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 26.07,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/892 295945",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 4/893 295946",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 49,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.1,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 5/893 295946",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 4/894 295947",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.89,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 4/894 295947",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/899 295954",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 50,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.26,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/899 295954",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 7/899 295954",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 7/899 295954",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 54,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.56,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.05,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 56,
+        "key": "city"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.96,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 4/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 5/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 26.15,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 5/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 58,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.8,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 60,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.48,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 64,
+        "key": "linkedin"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.94,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.19,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/908 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 4/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 66,
+        "key": "source"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.77,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 68,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 26.9,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/895 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/882 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 78,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/882 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 3/882 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 26.35,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 3/882 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 80,
+        "key": "consent"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 2/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.96,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 2/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 86,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.83,
+        "start": {
+          "loadavg": "3.63 3.94 3.42 1/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        },
+        "end": {
+          "loadavg": "3.63 3.94 3.42 1/880 295980",
+          "ioAvg10": {
+            "some": 15.95,
+            "full": 14.98
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 1172.3,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 5/933 295878",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/910 295886",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 187.55,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 2/910 295886",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/915 295891",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 80.9,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 2/915 295891",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 3/915 295891",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 7605.61,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 3/915 295891",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 2/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    },
+    "fill": {
+      "ms": 1183.47,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 1/900 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 2/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    },
+    "modelMs": 6405.49,
+    "wallAfterReady": {
+      "ms": 7878.97,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 2/910 295886",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 1/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    },
+    "total": {
+      "ms": 9051.82,
+      "start": {
+        "loadavg": "3.58 3.94 3.42 5/933 295878",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 1/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 7793.16,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 2/910 295886",
+        "ioAvg10": {
+          "some": 33.93,
+          "full": 32.11
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 2/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://careers.airbnb.com/positions/8394382/?gh_jid=8394382",
+    "code": 200
+  },
+  "capture": {
+    "frames": 3,
+    "playwrightFrames": 3,
+    "shadowRoots": 0,
+    "nodes": 1368,
+    "listenerQueries": 372,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "a099d81b9485b4d3bedde9fc",
+    "fields": 29,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "tel",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "linkedin profile",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "how did you hear about this job?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "how did you hear about this job?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "i decline to answer the following questions.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "gender",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "race",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "veteran status",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you legally authorized to work in the country where the job is located?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "are you legally authorized to work in the country where the job is located?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "airbnb candidate privacy policy",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "airbnb candidate privacy policy",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at airbnb or prevent you from accepting a job offer from airbnb?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you currently or have you ever worked for airbnb in any capacity? this could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "candidate ai usage attestation:",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "candidate ai usage attestation",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Open menu: menu-item-5831717\n3 link Life at Airbnb\n# Open menu: menu-item-5831719\n4 dropdown Life at Airbnb = \"Job Search\"\n# Your Expertise:\n10 button [STOP] Switch to application form\n# Open menu: menu-item-5831678\n11 link Airbnb\n12 button Airbnb\n# Open menu: menu-item-5831680\n13 link Life at Airbnb\n14 button Life at Airbnb\n# Open menu: menu-item-5831888\n15 link FAQ\n16 button FAQ\n# Open menu: menu-item-5831893\n17 link Candidate Privacy\n18 button Candidate Privacy\n# Open menu: menu-item-5831681\n19 option Careers = \"false\"\n20 button Careers\n# Open menu: menu-item-5831682\n21 link Job Search\n22 button Job Search\n# Open menu: menu-item-5831683\n23 link Connect Engineering Apprenticeship\n24 button Connect Engineering Apprenticeship\n# Open menu: menu-item-5831685\n25 link Internship Programs\n26 button Internship Programs\n# Open menu: menu-item-5831686\n27 option Machine Readable Files = \"false\"\n28 button Machine Readable Files\n# Open menu: menu-item-5831689\n29 link HMSA\n30 button HMSA\n# Open menu: menu-item-5831690\n31 link Kaiser Permanente\n32 button Kaiser Permanente\n# Open menu: menu-item-5831691\n33 link Anthem\n34 button Anthem\n# Open menu: menu-item-5831709\n35 link Terms\n36 button Terms\n# Open menu: menu-item-5831710\n37 link Privacy\n38 button Privacy\n# Open menu: menu-item-5831712\n39 link Sitemap\n40 button Sitemap\n# Apply for this job\n48 text First Name *\n49 text Last Name *\n50 text Email *\n# Phone\n51 dropdown Country *\n52 button Toggle flyout\n53 text Country\n54 text Phone *\n55 dropdown Location (City) *\n56 text Location (City)\n57 button Locate me\n58 button Attach\n59 file Attach\n60 button Enter manually\n61 button Attach\n62 file Attach\n63 button Enter manually\n64 text LinkedIn Profile\n65 dropdown How did you hear about this job? *\n66 button Toggle flyout\n67 text How did you hear about this job?\n# U.S. Equal Opportunity Employment Information (Completion is voluntary)\n68 toggle I decline to answer the following questions. = \"false\"\n69 dropdown Gender:\n70 button Toggle flyout\n71 dropdown Race:\n72 button Toggle flyout\n73 dropdown Veteran Status:\n74 button Toggle flyout\n75 dropdown Are you legally authorized to work in the country where the job is located? *\n76 button Toggle flyout\n77 text Are you legally authorized to work in the country where the job is located?\n78 dropdown Will you now or in the future require company sponsorship to retain or extend your work auth\n79 button Toggle flyout\n80 text *\n81 dropdown Airbnb Candidate Privacy Policy *\n82 button Toggle flyout\n83 text Airbnb Candidate Privacy Policy\n84 link Airbnb Candidate Privacy Policy.\n85 dropdown Are you currently subject to any non-compete or non-solicitation agreement that would impact\n86 button Toggle flyout\n87 text *\n88 dropdown Are you currently or have you ever worked for Airbnb in any capacity? This could include, bu\n89 button Toggle flyout\n90 text *\n91 dropdown Candidate AI Usage Attestation: *\n92 button Toggle flyout\n93 text Candidate AI Usage Attestation:\n94 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 735,
+    "html": 29979,
+    "aria": 2365,
+    "viewBytes": 3009,
+    "htmlBytes": 102853,
+    "ariaBytes": 10964
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        50
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        53
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        55
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        56
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        59
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "kind": "text",
+      "required": false,
+      "ids": [
+        64
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this job? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        65
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        67
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country where the job is located? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        75
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        77
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        78
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        80
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Airbnb Candidate Privacy Policy *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        81
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        83
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        85
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        87
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        88
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        90
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Candidate AI Usage Attestation: *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        91
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        93
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 10.58,
+      "start": {
+        "loadavg": "3.69 3.95 3.43 1/900 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      },
+      "end": {
+        "loadavg": "3.69 3.95 3.43 2/900 295897",
+        "ioAvg10": {
+          "some": 23.08,
+          "full": 21.86
+        }
+      }
+    },
+    {
+      "ms": 12.38,
+      "start": {
+        "loadavg": "3.63 3.94 3.42 1/875 295926",
+        "ioAvg10": {
+          "some": 19.26,
+          "full": 18.08
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 1/875 295926",
+        "ioAvg10": {
+          "some": 19.26,
+          "full": 18.08
+        }
+      }
+    },
+    {
+      "ms": 12.69,
+      "start": {
+        "loadavg": "3.63 3.94 3.42 1/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      },
+      "end": {
+        "loadavg": "3.63 3.94 3.42 2/880 295980",
+        "ioAvg10": {
+          "some": 15.95,
+          "full": 14.98
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "4155550143",
+      "match": true
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "San Francisco",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [],
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "required": false,
+      "kind": "text",
+      "asked": "https://www.linkedin.com/in/anorha-test-example",
+      "onPage": "https://www.linkedin.com/in/anorha-test-example",
+      "match": true
+    },
+    {
+      "key": "source",
+      "label": "How did you hear about this job? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Company website",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "authorized",
+      "label": "Are you legally authorized to work in the country where the job is located? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Airbnb Candidate Privacy Policy *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Candidate AI Usage Attestation: *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    }
+  ],
+  "result": {
+    "targets": 24,
+    "asked": 11,
+    "proven": 5,
+    "required": 22,
+    "requiredUnanswered": 18,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/airbnb/jobs/8394382",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/positions/8394382",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 301
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/positions/8394382/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/dist/app.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/_static/",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/dist/app.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cmp.osano.com/16CVBaUTYtcu336kV/c7cc70a2-bc81-481a-8359-7de830ce3645/osano.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/uploads/sites/7/2024/03/logo-rausch.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/menu-close.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/icon-linkedin.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/icon-x.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/icon-instagram.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/embed/job_board/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://consent.api.osano.com/record",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/arrow-down.svg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/images/job-detail-banner.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/fonts/AirbnbCereal_W_Bk.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/fonts/AirbnbCereal_W_Md.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-content/themes/airbnb-careers/assets/fonts/AirbnbCereal_W_XBd.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://careers.airbnb.com/wp-includes/js/wp-emoji-release.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/000/000/115/original/airbnb.jpg",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Regular.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-Bold.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/fonts/UntitledSansWeb-RegularItalic.woff",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

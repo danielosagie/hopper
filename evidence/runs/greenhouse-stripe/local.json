@@ -1,0 +1,4073 @@
+{
+  "entry": "greenhouse-stripe",
+  "mode": "local",
+  "at": "2026-11-27T14:21:16.706Z",
+  "rounds": [
+    {
+      "index": 1,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 2,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 3,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 4,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 7,
+          "key": "phone"
+        },
+        {
+          "a": "fill",
+          "id": 10,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 11,
+          "key": "location"
+        },
+        {
+          "a": "fill",
+          "id": 14,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 18,
+          "key": "cover"
+        },
+        {
+          "a": "check",
+          "id": 61,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 64,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 67,
+          "key": "relocate"
+        },
+        {
+          "a": "fill",
+          "id": 73,
+          "key": "company"
+        },
+        {
+          "a": "fill",
+          "id": 74,
+          "key": "title"
+        },
+        {
+          "a": "check",
+          "id": 76,
+          "key": "consent"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":2,\"key\":\"first\"},{\"a\":\"fill\",\"id\":3,\"key\":\"last\"},{\"a\":\"fill\",\"id\":4,\"key\":\"email\"},{\"a\":\"fill\",\"id\":7,\"key\":\"phone\"},{\"a\":\"fill\",\"id\":10,\"key\":\"city\"},{\"a\":\"fill\",\"id\":11,\"key\":\"location\"},{\"a\":\"fill\",\"id\":14,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":18,\"key\":\"cover\"},{\"a\":\"check\",\"id\":61,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":64,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":67,\"key\":\"relocate\"},{\"a\":\"fill\",\"id\":73,\"key\":\"company\"},{\"a\":\"fill\",\"id\":74,\"key\":\"title\"},{\"a\":\"check\",\"id\":76,\"key\":\"consent\"}]",
+      "usage": {
+        "completion_tokens": 184,
+        "prompt_tokens": 1072,
+        "total_tokens": 1256,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "serverTiming": {
+        "cache_n": 0,
+        "prompt_n": 1072,
+        "prompt_ms": 51614.529,
+        "prompt_per_token_ms": 48.14788152985075,
+        "prompt_per_second": 20.769345778588814,
+        "predicted_n": 184,
+        "predicted_ms": 2025.423,
+        "predicted_per_token_ms": 11.067885245901639,
+        "predicted_per_second": 90.35149694656376
+      },
+      "timing": {
+        "ms": 53652.93,
+        "start": {
+          "loadavg": "2.71 4.00 3.40 6/860 294363",
+          "ioAvg10": {
+            "some": 5.36,
+            "full": 5.3
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 2,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 3,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 4,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 10,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 14,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 18,
+          "key": "cover"
+        },
+        {
+          "a": "check",
+          "id": 61,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 64,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 67,
+          "key": "relocate"
+        },
+        {
+          "a": "fill",
+          "id": 73,
+          "key": "company"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":2,\"key\":\"first\"},{\"a\":\"fill\",\"id\":3,\"key\":\"last\"},{\"a\":\"fill\",\"id\":4,\"key\":\"email\"},{\"a\":\"fill\",\"id\":10,\"key\":\"city\"},{\"a\":\"fill\",\"id\":14,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":18,\"key\":\"cover\"},{\"a\":\"check\",\"id\":61,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":64,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":67,\"key\":\"relocate\"},{\"a\":\"fill\",\"id\":73,\"key\":\"company\"}]",
+      "usage": {
+        "completion_tokens": 132,
+        "prompt_tokens": 733,
+        "total_tokens": 865,
+        "prompt_tokens_details": {
+          "cached_tokens": 190
+        }
+      },
+      "serverTiming": {
+        "cache_n": 190,
+        "prompt_n": 543,
+        "prompt_ms": 306.668,
+        "prompt_per_token_ms": 0.5647661141804788,
+        "prompt_per_second": 1770.6444754588024,
+        "predicted_n": 132,
+        "predicted_ms": 1321.97,
+        "predicted_per_token_ms": 10.091374045801526,
+        "predicted_per_second": 99.09453315884628
+      },
+      "timing": {
+        "ms": 1828.93,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "actions": [
+        {
+          "a": "fill",
+          "id": 2,
+          "key": "first"
+        },
+        {
+          "a": "fill",
+          "id": 3,
+          "key": "last"
+        },
+        {
+          "a": "fill",
+          "id": 4,
+          "key": "email"
+        },
+        {
+          "a": "fill",
+          "id": 10,
+          "key": "city"
+        },
+        {
+          "a": "fill",
+          "id": 11,
+          "key": "location"
+        },
+        {
+          "a": "fill",
+          "id": 14,
+          "key": "resume"
+        },
+        {
+          "a": "fill",
+          "id": 18,
+          "key": "cover"
+        },
+        {
+          "a": "check",
+          "id": 61,
+          "key": "authorized"
+        },
+        {
+          "a": "check",
+          "id": 64,
+          "key": "sponsor"
+        },
+        {
+          "a": "check",
+          "id": 67,
+          "key": "relocate"
+        },
+        {
+          "a": "fill",
+          "id": 73,
+          "key": "company"
+        }
+      ],
+      "output": "[{\"a\":\"fill\",\"id\":2,\"key\":\"first\"},{\"a\":\"fill\",\"id\":3,\"key\":\"last\"},{\"a\":\"fill\",\"id\":4,\"key\":\"email\"},{\"a\":\"fill\",\"id\":10,\"key\":\"city\"},{\"a\":\"fill\",\"id\":11,\"key\":\"location\"},{\"a\":\"fill\",\"id\":14,\"key\":\"resume\"},{\"a\":\"fill\",\"id\":18,\"key\":\"cover\"},{\"a\":\"check\",\"id\":61,\"key\":\"authorized\"},{\"a\":\"check\",\"id\":64,\"key\":\"sponsor\"},{\"a\":\"check\",\"id\":67,\"key\":\"relocate\"},{\"a\":\"fill\",\"id\":73,\"key\":\"company\"}]",
+      "usage": {
+        "completion_tokens": 145,
+        "prompt_tokens": 710,
+        "total_tokens": 855,
+        "prompt_tokens_details": {
+          "cached_tokens": 426
+        }
+      },
+      "serverTiming": {
+        "cache_n": 426,
+        "prompt_n": 284,
+        "prompt_ms": 99.291,
+        "prompt_per_token_ms": 0.34961619718309855,
+        "prompt_per_second": 2860.2793808099423,
+        "predicted_n": 145,
+        "predicted_ms": 1430.936,
+        "predicted_per_token_ms": 9.937055555555554,
+        "predicted_per_second": 100.63343154410819
+      },
+      "timing": {
+        "ms": 1618.96,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "a": "fill",
+        "id": 2,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 21,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 6/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 2 text First Name * = \"Anorha\"",
+      "refresh": {
+        "ms": 39.35,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 5/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 3,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 12.62,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 1/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 3 text Last Name * = \"Test\"",
+      "refresh": {
+        "ms": 44.29,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 1/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 4,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 16,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 4 text Email * = \"anorha.test@example.com\"",
+      "refresh": {
+        "ms": 31.13,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 6/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 7,
+        "key": "phone"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 13.75,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 7 text option , selected.",
+      "refresh": {
+        "ms": 35.58,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 10,
+        "key": "city"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 9.25,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 9/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 7 text Phone\n~ 10 dropdown Location (City) * = \"San Francisco\"",
+      "refresh": {
+        "ms": 39.24,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 8/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 11,
+        "key": "location"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.55,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 10 dropdown Location (City) *",
+      "refresh": {
+        "ms": 26.29,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 14,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 25.02,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 18,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 24.81,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 61,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.15,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.03,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 64,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.12,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 5/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 31.59,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 3/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 67,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 32.71,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 73,
+        "key": "company"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 11.31,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 4/880 295474",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 2/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "~ 73 text Who is your current or previous employer? * = \"Example Test Company\"",
+      "refresh": {
+        "ms": 31.16,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 2/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 74,
+        "key": "title"
+      },
+      "ok": false,
+      "error": "Error: Unknown data key",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 4/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 5/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 120.07,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 5/881 295475",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 6/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 76,
+        "key": "consent"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 6/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 5/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 34.36,
+        "start": {
+          "loadavg": "3.04 3.86 3.39 4/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        },
+        "end": {
+          "loadavg": "3.04 3.86 3.39 4/883 295477",
+          "ioAvg10": {
+            "some": 33.69,
+            "full": 32.56
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 2,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.39,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 3/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "- 10\n- 11\n- 12",
+      "refresh": {
+        "ms": 23.2,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 3/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 3,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.31,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.46,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 4,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.47,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 5/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.5,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/905 295535",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/905 295538",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 10,
+        "key": "city"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/905 295538",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/905 295538",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 30.32,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/905 295538",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 4/904 295543",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 14,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.09,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/905 295544",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 6/905 295544",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.39,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 8/905 295544",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295547",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 18,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 5/905 295547",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/905 295547",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.37,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/905 295547",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 4/905 295550",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 61,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/905 295550",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 5/905 295550",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.73,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/905 295550",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/907 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 64,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/907 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/907 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.27,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/907 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 67,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.55,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 73,
+        "key": "company"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 4.6,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 3/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.02,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 35.55,
+            "full": 33.19
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 2,
+        "key": "first"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 5.02,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 5/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.02,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 3,
+        "key": "last"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 3.61,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.64,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 4,
+        "key": "email"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 2.89,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 20.59,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 10,
+        "key": "city"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 40.63,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 2/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 11,
+        "key": "location"
+      },
+      "ok": false,
+      "error": "Error: Unknown or stale control ID",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 27.81,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 14,
+        "key": "resume"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 23.45,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 18,
+        "key": "cover"
+      },
+      "ok": false,
+      "error": "Error: Invalid fill target or value",
+      "timing": {
+        "ms": 0.05,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.61,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 61,
+        "key": "authorized"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.07,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 21.66,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 5/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 64,
+        "key": "sponsor"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.06,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 6/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 4/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.83,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 4/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "check",
+        "id": 67,
+        "key": "relocate"
+      },
+      "ok": false,
+      "error": "Error: Invalid check",
+      "timing": {
+        "ms": 0.08,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.94,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "a": "fill",
+        "id": 73,
+        "key": "company"
+      },
+      "ok": true,
+      "timing": {
+        "ms": 6.09,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 3/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      },
+      "diff": "",
+      "refresh": {
+        "ms": 22.7,
+        "start": {
+          "loadavg": "3.12 3.87 3.39 3/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        },
+        "end": {
+          "loadavg": "3.12 3.87 3.39 1/902 295553",
+          "ioAvg10": {
+            "some": 32.92,
+            "full": 30.8
+          }
+        }
+      }
+    }
+  ],
+  "timing": {
+    "pageLoad": {
+      "ms": 641.13,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 3/855 294356",
+        "ioAvg10": {
+          "some": 6.33,
+          "full": 6.26
+        }
+      },
+      "end": {
+        "loadavg": "2.71 4.00 3.40 3/860 294362",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 226.39,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 3/860 294362",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "2.71 4.00 3.40 3/860 294363",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 134.75,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 2/860 294363",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "2.71 4.00 3.40 6/860 294363",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 58403.77,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 6/860 294363",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 4/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "fill": {
+      "ms": 1285.37,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/880 295474",
+        "ioAvg10": {
+          "some": 33.69,
+          "full": 32.56
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 5/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "modelMs": 57100.82,
+    "wallAfterReady": {
+      "ms": 58778.12,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 3/860 294362",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "total": {
+      "ms": 59420.18,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 4/855 294356",
+        "ioAvg10": {
+          "some": 6.33,
+          "full": 6.26
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 58630.16,
+      "start": {
+        "loadavg": "2.71 4.00 3.40 3/860 294362",
+        "ioAvg10": {
+          "some": 5.36,
+          "full": 5.3
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 4/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://job-boards.greenhouse.io/embed/job_app?for=stripe&token=8188088",
+    "code": 200
+  },
+  "capture": {
+    "frames": 2,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 2167,
+    "listenerQueries": 382,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "21802a54e039daf954acd2b7",
+    "fields": 59,
+    "shape": [
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "first name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "last name",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "email",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "country",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "search",
+        null,
+        "search",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "tel",
+        null,
+        "phone",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "location (city)",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "file",
+        "input",
+        "file",
+        ".pdf,.doc,.docx,.txt,.rtf",
+        "attach",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "school",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "school",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "degree",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "degree",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "please select the country where you currently reside.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "please select the country where you currently reside.",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "australia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "belgium",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "brazil",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "canada",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "france",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "germany",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "india",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "indonesia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "ireland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "israel",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "italy",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "japan",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "luxembourg",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "malaysia",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "mexico",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "new zealand",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "poland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "portugal",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "romania",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "singapore",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "south korea",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "spain",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "sweden",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "switzerland",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "taiwan",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "thailand",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "the netherlands",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "uae",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "uk",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "toggle",
+        "input",
+        "checkbox",
+        null,
+        "us",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "are you authorized to work in the location(s) you selected in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "are you authorized to work in the location(s) you selected in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "will you require stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "if this role offers the option to work from a remote location, do you plan to work remotely?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "if this role offers the option to work from a remote location, do you plan to work remotely?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "have you ever been employed by stripe or a stripe affiliate?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "have you ever been employed by stripe or a stripe affiliate?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "who is your current or previous employer?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "what is your current or previous job title?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "dropdown",
+        "input",
+        "text",
+        null,
+        "do you opt-in to receive whatsapp messages from stripe recruiting?",
+        [
+          "div",
+          "div"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        null,
+        null,
+        "do you opt-in to receive whatsapp messages from stripe recruiting?",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Apply for this job\n2 text First Name *\n3 text Last Name *\n4 text Email *\n# Phone\n5 dropdown Country *\n6 button Toggle flyout\n7 text Phone\n9 text Phone *\n10 dropdown Location (City) *\n11 text Location (City)\n12 button Locate me\n13 button Attach\n14 file Attach\n15 button Dropbox\n16 button Enter manually\n17 button Attach\n18 file Attach\n19 button Dropbox\n20 button Enter manually\n21 dropdown School *\n22 button Toggle flyout\n23 text School\n24 dropdown Degree *\n25 button Toggle flyout\n26 text Degree\n27 button Add another\n28 dropdown Please select the country where you currently reside. *\n29 button Toggle flyout\n30 text Please select the country where you currently reside.\n# Open menu: dialog\n8 dropdown Search [open]\n# Please select the country or countries you anticipate working in for the role in which you a\n31 toggle Australia = \"false\"\n32 toggle Belgium = \"false\"\n33 toggle Brazil = \"false\"\n34 toggle Canada = \"false\"\n35 toggle France = \"false\"\n36 toggle Germany = \"false\"\n37 toggle India = \"false\"\n38 toggle Indonesia = \"false\"\n39 toggle Ireland = \"false\"\n40 toggle Israel = \"false\"\n41 toggle Italy = \"false\"\n42 toggle Japan = \"false\"\n43 toggle Luxembourg = \"false\"\n44 toggle Malaysia = \"false\"\n45 toggle Mexico = \"false\"\n46 toggle New Zealand = \"false\"\n47 toggle Poland = \"false\"\n48 toggle Portugal = \"false\"\n49 toggle Romania = \"false\"\n50 toggle Singapore = \"false\"\n51 toggle South Korea = \"false\"\n52 toggle Spain = \"false\"\n53 toggle Sweden = \"false\"\n54 toggle Switzerland = \"false\"\n55 toggle Taiwan = \"false\"\n56 toggle Thailand = \"false\"\n57 toggle The Netherlands = \"false\"\n58 toggle UAE = \"false\"\n59 toggle UK = \"false\"\n60 toggle US = \"false\"\n61 dropdown Are you authorized to work in the location(s) you selected in your previous response? *\n62 button Toggle flyout\n63 text Are you authorized to work in the location(s) you selected in your previous response?\n64 dropdown Will you require Stripe to sponsor you for a work permit now or in the future for the locati\n65 button Toggle flyout\n66 text *\n67 dropdown If this role offers the option to work from a remote location, do you plan to work remotely?\n68 button Toggle flyout\n69 text If this role offers the option to work from a remote location, do you plan to work remotely?\n70 dropdown Have you ever been employed by Stripe or a Stripe affiliate? *\n71 button Toggle flyout\n72 text Have you ever been employed by Stripe or a Stripe affiliate?\n73 text Who is your current or previous employer? *\n74 text What is your current or previous job title? *\n75 dropdown Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *\n76 button Toggle flyout\n77 text Do you opt-in to receive WhatsApp messages from Stripe Recruiting?\n78 button [STOP] Submit application",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 628,
+    "html": 61942,
+    "aria": 1510,
+    "viewBytes": 2733,
+    "htmlBytes": 170949,
+    "ariaBytes": 5873
+  },
+  "coverage": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        2
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        3
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        4
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        5
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        7
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        9
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        10
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        11
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "kind": "file upload",
+      "required": false,
+      "ids": [
+        14
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "School *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        21
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        23
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Degree *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        24
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        26
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select the country where you currently reside. *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        28
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        30
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        31
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        32
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        33
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        34
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        35
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        36
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        37
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        38
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        39
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        40
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        41
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        42
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        43
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        45
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        46
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        47
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        48
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        49
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        50
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        51
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        52
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        53
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        54
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        55
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        56
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        57
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        58
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        59
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "kind": "toggle",
+      "required": true,
+      "ids": [
+        60
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the location(s) you selected in your previous response? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        61
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        63
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        64
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        66
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        67
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        69
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Have you ever been employed by Stripe or a Stripe affiliate? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        70
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        72
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    },
+    {
+      "label": "Who is your current or previous employer? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        73
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "What is your current or previous job title? *",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        74
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+      "kind": "custom dropdown",
+      "required": true,
+      "ids": [
+        75
+      ],
+      "present": true,
+      "noRole": false,
+      "noName": false
+    },
+    {
+      "label": "",
+      "kind": "text",
+      "required": true,
+      "ids": [
+        77
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "proveTimings": [
+    {
+      "ms": 47.87,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 4/883 295477",
+        "ioAvg10": {
+          "some": 33.69,
+          "full": 32.56
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 4/883 295477",
+        "ioAvg10": {
+          "some": 33.69,
+          "full": 32.56
+        }
+      }
+    },
+    {
+      "ms": 31.4,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 1/902 295553",
+        "ioAvg10": {
+          "some": 35.55,
+          "full": 33.19
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 2/902 295553",
+        "ioAvg10": {
+          "some": 35.55,
+          "full": 33.19
+        }
+      }
+    },
+    {
+      "ms": 32.42,
+      "start": {
+        "loadavg": "3.12 3.87 3.39 1/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      },
+      "end": {
+        "loadavg": "3.12 3.87 3.39 5/902 295553",
+        "ioAvg10": {
+          "some": 32.92,
+          "full": 30.8
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "first",
+      "label": "First Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Anorha",
+      "onPage": "Anorha",
+      "match": true
+    },
+    {
+      "key": "last",
+      "label": "Last Name *",
+      "required": true,
+      "kind": "text",
+      "asked": "Test",
+      "onPage": "Test",
+      "match": true
+    },
+    {
+      "key": "email",
+      "label": "Email *",
+      "required": true,
+      "kind": "text",
+      "asked": "anorha.test@example.com",
+      "onPage": "anorha.test@example.com",
+      "match": true
+    },
+    {
+      "key": "country",
+      "label": "Country *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "United States",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "phone",
+      "label": "Phone *",
+      "required": true,
+      "kind": "text",
+      "asked": "4155550143",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "key": "resume",
+      "label": "Attach",
+      "required": false,
+      "kind": "file upload",
+      "asked": "anorha-test.pdf",
+      "onPage": [],
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "School *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Degree *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country where you currently reside. *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Please select the country or countries you anticipate working in for the role in which you are applying. *",
+      "required": true,
+      "kind": "toggle",
+      "onPage": false,
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "authorized",
+      "label": "Are you authorized to work in the location(s) you selected in your previous response? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "Yes",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "sponsor",
+      "label": "Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "No",
+      "onPage": "",
+      "match": false,
+      "reason": "value differs"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "If this role offers the option to work from a remote location, do you plan to work remotely? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Have you ever been employed by Stripe or a Stripe affiliate? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Who is your current or previous employer? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "Example Test Company",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "What is your current or previous job title? *",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "Do you opt-in to receive WhatsApp messages from Stripe Recruiting? *",
+      "required": true,
+      "kind": "custom dropdown",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "label": "",
+      "required": true,
+      "kind": "text",
+      "onPage": "",
+      "match": false,
+      "reason": "no supplied answer"
+    },
+    {
+      "key": "location",
+      "label": "Location (City) *",
+      "required": true,
+      "kind": "custom dropdown",
+      "asked": "San Francisco, California, United States",
+      "onPage": null,
+      "match": false,
+      "reason": "control missing"
+    }
+  ],
+  "result": {
+    "targets": 56,
+    "asked": 9,
+    "proven": 3,
+    "required": 55,
+    "requiredUnanswered": 52,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://job-boards.greenhouse.io/embed/job_app",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.googleapis.com/css2",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry-xL15sqFg.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-CKKDukwa.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/manifest-a77419c5.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/entry.client-DC94RlXZ.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/vendor-43TFuiWl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/root-CfgK_qbt.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/assets/embed.job_app-Dwtshvvl.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/inter/v20/UcC53FwrK3iLTcvneQg7Ca725JhhKnNqk6L5UUM.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/job_post.PGg1HA73YYPKxpqGMCUoZrhBMXeLcMv5BYWiJI3zZ84.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://job-boards.cdn.greenhouse.io/locales/en/common.JhgW1MtlxQMWLxqjNtT6nMMubUGRVw8hHuLsUmHD0-8.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.dropbox.com/static/api/2/dropins.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "url": "https://boards.greenhouse.io/uncacheable_attributes/presigned_fields",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://c.spl.greenhouse.io/com.snowplowanalytics.snowplow/tp2",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/js/api.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://accounts.google.com/gsi/client",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client,picker/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://content.googleapis.com/static/proxy.html",
+        "resource": "document",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://my.greenhouse.io/users/self",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://api-geocode-earth-proxy.greenhouse.io/v1/autocomplete",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://email-address-validator.us.greenhouse.io/address/validate",
+        "resource": "fetch",
+        "frozen": true,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      },
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

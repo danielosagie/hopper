@@ -1,0 +1,50 @@
+
+> form-compiler@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: proves values, refuses the commit target, and blocks POST and GET from input handlers
+ok 1 - proves values, refuses the commit target, and blocks POST and GET from input handlers
+  ---
+  duration_ms: 876.695055
+  type: 'test'
+  ...
+# Subtest: detects a click-only div, a shadow input and an iframe control
+ok 2 - detects a click-only div, a shadow input and an iframe control
+  ---
+  duration_ms: 557.084418
+  type: 'test'
+  ...
+# Subtest: resolves a cached upload and text fill after generated IDs and values change
+ok 3 - resolves a cached upload and text fill after generated IDs and values change
+  ---
+  duration_ms: 684.860315
+  type: 'test'
+  ...
+# Subtest: replays duplicate fields at their structural position
+ok 4 - replays duplicate fields at their structural position
+  ---
+  duration_ms: 767.092478
+  type: 'test'
+  ...
+# Subtest: preserves the literal label of a picker beside a changed value
+ok 5 - preserves the literal label of a picker beside a changed value
+  ---
+  duration_ms: 680.434513
+  type: 'test'
+  ...
+# Subtest: compiler-authored copy avoids indirect action prompts
+ok 6 - compiler-authored copy avoids indirect action prompts
+  ---
+  duration_ms: 8.824406
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4030.697326

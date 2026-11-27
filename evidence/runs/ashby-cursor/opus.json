@@ -1,0 +1,277 @@
+{
+  "entry": "ashby-cursor",
+  "mode": "opus",
+  "at": "2026-11-27T14:22:03.705Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 5911.37,
+      "start": {
+        "loadavg": "3.05 3.88 3.39 6/878 295396",
+        "ioAvg10": {
+          "some": 19.41,
+          "full": 17.59
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 7.56,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 3/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 16.42,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 26.64,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "total": {
+      "ms": 5938.56,
+      "start": {
+        "loadavg": "3.05 3.88 3.39 4/878 295396",
+        "ioAvg10": {
+          "some": 19.41,
+          "full": 17.59
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 7.56,
+      "start": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      },
+      "end": {
+        "loadavg": "3.04 3.86 3.39 2/886 295452",
+        "ioAvg10": {
+          "some": 28.09,
+          "full": 26.94
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/cursor/d02cb5cc-496f-4998-80a7-87c20312c82c/application",
+    "code": 404
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 90,
+    "listenerQueries": 7,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "f2d2abfd886acd88b16de6a3",
+    "fields": 0,
+    "shape": []
+  },
+  "gate": "HTTP 404",
+  "view": "# Page\n1 button Page not found The page you requested was not found Powered by Privacy Policy Security Vulne\n# Page not found\n2 link Learn more about Ashby\n3 link Privacy Policy\n4 link Security\n5 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 50,
+    "html": 4396,
+    "aria": 167,
+    "viewBytes": 225,
+    "htmlBytes": 12270,
+    "ariaBytes": 556
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/cursor/d02cb5cc-496f-4998-80a7-87c20312c82c/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-4rrcgQ-z.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-DCIRevMW.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Bold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 1,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

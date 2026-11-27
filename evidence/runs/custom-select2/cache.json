@@ -1,0 +1,502 @@
+{
+  "entry": "custom-select2",
+  "mode": "cache",
+  "at": "2026-11-27T14:24:56.915Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 615.95,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 5/833 297378",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 91.85,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 2/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 72.95,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 3/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 4.07,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "fill": {
+      "ms": 3.93,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 3/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 172.67,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "total": {
+      "ms": 789.12,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 4/833 297378",
+        "ioAvg10": {
+          "some": 81.14,
+          "full": 80.27
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 95.92,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://select2.org/getting-started/basic-usage/",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 1801,
+    "listenerQueries": 215,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "67f752a7aca4b8aca11867c7",
+    "fields": 4,
+    "shape": [
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "switch to light mode",
+        [
+          "form",
+          "nav"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "switch to dark mode",
+        [
+          "form",
+          "nav"
+        ]
+      ],
+      [
+        "choice",
+        "input",
+        "radio",
+        null,
+        "switch to system preference",
+        [
+          "form",
+          "nav"
+        ]
+      ],
+      [
+        "text",
+        "input",
+        "text",
+        null,
+        "search",
+        [
+          "form",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": null,
+  "view": "# Page\n1 toggle Select2 = \"false\"\n2 toggle __search = \"false\"\n3 link Skip to content\n4 link Select2\n5 choice Switch to light mode = \"false\" [set=__palette]\n6 button Switch to light mode\n7 choice Switch to dark mode = \"false\" [set=__palette]\n8 choice Switch to system preference = \"false\" [set=__palette]\n9 button (unlabeled)\n11 link Go to repository\n12 link Home\n13 toggle __nav_2 = \"true\"\n14 button Getting started\n15 link Installation\n16 toggle Table of contents = \"false\"\n17 link Basic usage\n18 link Builds and modules\n19 toggle __nav_3 = \"false\"\n20 button Troubleshooting\n21 toggle __nav_4 = \"false\"\n22 button Configuration\n23 link Appearance\n24 link Options\n25 toggle __nav_7 = \"false\"\n26 button Data sources\n27 link Dropdown\n28 link Selections\n29 link Dynamic option creation\n30 link Placeholders\n31 link Search\n32 toggle __nav_13 = \"false\"\n33 button Programmatic control\n34 link Internationalization\n35 toggle __nav_15 = \"false\"\n36 button Advanced\n37 toggle __nav_15_2 = \"false\"\n38 toggle __nav_16 = \"false\"\n39 button Upgrading\n40 link Single select boxes\n41 link Multi-select boxes (pillbox)\n# Open menu: dialog\n10 text Search\n# Single select boxes ¶\n42 link Permanent link\n43 dropdown Select2 can take a regular select box like this... {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n44 dropdown and turn it into this... {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n45 dropdown Alaska\n46 dropdown Alaska\n47 dropdown Dynamic option creation\n48 dropdown Alaska\n49 dropdown (unlabeled)\n50 button Copy to clipboard\n51 button Copy to clipboard\n52 link $(document).ready()\n# Multi-select boxes (pillbox) ¶\n53 link Permanent link\n54 dropdown attribute. {Alaska | Hawaii | California | Nevada | Oregon | Washington | Arizona | Colorado | Idaho | Montana | Nebraska | New Mexico | North Dakota | Utah | Wyoming | Alabama | Arkansas | Illinois | Iowa | Kansas | Kentucky | Louisiana | Minnesota | Mississippi | +26 more}\n55 dropdown attribute.\n56 text Search\n57 button Copy to clipboard\n58 button Copy to clipboard\n59 link @kevin-brown\n60 link @codingjoe\n61 link Material for MkDocs",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 607,
+    "html": 16485,
+    "aria": 1484,
+    "viewBytes": 2520,
+    "htmlBytes": 55593,
+    "ariaBytes": 5779
+  },
+  "coverage": [
+    {
+      "key": "state",
+      "label": "state",
+      "kind": "native dropdown",
+      "required": true,
+      "ids": [
+        44
+      ],
+      "present": true,
+      "noRole": true,
+      "noName": true
+    }
+  ],
+  "cache": {
+    "hit": false,
+    "crossCompany": false
+  },
+  "proveTimings": [
+    {
+      "ms": 3.93,
+      "start": {
+        "loadavg": "3.38 3.61 3.37 1/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      },
+      "end": {
+        "loadavg": "3.38 3.61 3.37 3/838 297386",
+        "ioAvg10": {
+          "some": 77.86,
+          "full": 76.42
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "state",
+      "label": "state",
+      "required": true,
+      "kind": "native dropdown",
+      "asked": "California",
+      "onPage": "Alaska",
+      "match": false,
+      "reason": "value differs"
+    }
+  ],
+  "result": {
+    "targets": 1,
+    "asked": 1,
+    "proven": 0,
+    "required": 1,
+    "requiredUnanswered": 1,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://select2.org/getting-started/basic-usage/",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/stylesheets/main.342714a4.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/stylesheets/palette.06af60db.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/gh/jquery/jquery@4.0.0/dist/jquery.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.googleapis.com/css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/overrides/custom.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/images/logo.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://avatars.githubusercontent.com/u/1991850",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://avatars.githubusercontent.com/u/1772890",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/javascripts/bundle.13a4f30d.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.full.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.googletagmanager.com/gtag/js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq38.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/assets/javascripts/workers/search.d50fe291.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://select2.org/search/search_index.json",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/select2/select2/releases/latest",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/select2/select2",
+        "resource": "xhr",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.google.com/g/collect",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

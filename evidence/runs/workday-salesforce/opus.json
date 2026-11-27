@@ -1,0 +1,676 @@
+{
+  "entry": "workday-salesforce",
+  "mode": "opus",
+  "at": "2026-11-27T14:20:50.375Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6076.91,
+      "start": {
+        "loadavg": "3.56 4.26 3.47 4/744 293898",
+        "ioAvg10": {
+          "some": 31.05,
+          "full": 30.31
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 5/800 293974",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 31.34,
+      "start": {
+        "loadavg": "3.36 4.20 3.45 5/800 293974",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 3/816 293990",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 85.34,
+      "start": {
+        "loadavg": "3.36 4.20 3.45 6/816 293990",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0,
+      "start": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 119.52,
+      "start": {
+        "loadavg": "3.36 4.20 3.45 5/800 293974",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "total": {
+      "ms": 6197.01,
+      "start": {
+        "loadavg": "3.56 4.26 3.47 3/744 293898",
+        "ioAvg10": {
+          "some": 31.05,
+          "full": 30.31
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 31.34,
+      "start": {
+        "loadavg": "3.36 4.20 3.45 5/800 293974",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      },
+      "end": {
+        "loadavg": "3.36 4.20 3.45 1/824 294011",
+        "ioAvg10": {
+          "some": 22.87,
+          "full": 22.32
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Norway---Oslo/Forward-Deployed-Engineer_JR349221-1/apply",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 192,
+    "listenerQueries": 57,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "e0de75a3bc8af4c4daafafb4",
+    "fields": 1,
+    "shape": [
+      [
+        "dropdown",
+        "button",
+        null,
+        null,
+        "english",
+        [
+          "div",
+          "div"
+        ]
+      ]
+    ]
+  },
+  "gate": "account gate",
+  "view": "# Page\n1 button Skip to main content Follow Us\n2 button Skip to main content\n3 link (unlabeled)\n4 dropdown English\n5 button [STOP] Sign In\n6 button Search for Jobs\n7 button mainContent\n# Forward Deployed Engineer\n8 link Autofill with Resume\n9 link [STOP] Apply Manually\n10 link Use My Last Application\n# Follow Us\n11 button (unlabeled)\n12 link Glassdoor\n13 button Follow Us\n14 link Facebook\n15 button Follow Us\n16 link X\n17 button Follow Us\n18 link LinkedIn",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 121,
+    "html": 47715,
+    "aria": 288,
+    "viewBytes": 457,
+    "htmlBytes": 138306,
+    "ariaBytes": 946
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Norway---Oslo/Forward-Deployed-Engineer_JR349221-1/apply",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://wd12.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://wd12.myworkday.com/wday/asset/uic-shared-vendors/2.373.0/shared-vendors.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/cx-jobs.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_search_labels/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/account_settings/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/external_references/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/single_sign_on/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/compiled-lang/cxs_job_posting_details/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/approot",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/job/Forward-Deployed-Engineer_JR349221-1",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/analytics.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/videoplayerlabels",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/sidebar",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/assets/logo",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/candidate-experience-apply-flow.min.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/analytics.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto700.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto400.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-jobs/2026.47.19/fonts/Roboto500.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://www.google-analytics.com/r/collect",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 307
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/generic/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_account_creation/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/cxs_apply_flow/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/sms_for_recruiting/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://prod-wd12.myworkdaycdn.com/wday/asset/candidate-experience-apply-flow/2026.47.19/compiled-lang/contact_information/en-US.json",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/calypso/cxs/jobdetails/salesforce/job/Forward-Deployed-Engineer_JR349221-1/info",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/calypso/cxs/candidatehome/salesforce/External_Career_Site/userprofile",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/wday/calypso/cxs/candidatehome/salesforce/External_Career_Site/applications",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 1,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "entry": "ashby-notion",
+  "mode": "opus",
+  "at": "2026-11-27T14:17:39.749Z",
+  "rounds": [],
+  "steps": [],
+  "timing": {
+    "pageLoad": {
+      "ms": 6157.97,
+      "start": {
+        "loadavg": "5.86 4.70 3.38 4/767 286542",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "observeInfer": {
+      "ms": 17.96,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 4/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "diagnostics": {
+      "ms": 49.51,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 5/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "actionAndProof": {
+      "ms": 0,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "modelMs": 0,
+    "wallAfterReady": {
+      "ms": 71.54,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "total": {
+      "ms": 6230.27,
+      "start": {
+        "loadavg": "5.86 4.70 3.38 3/767 286542",
+        "ioAvg10": {
+          "some": 44.45,
+          "full": 42.36
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    },
+    "pageToProven": {
+      "ms": 17.96,
+      "start": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      },
+      "end": {
+        "loadavg": "5.63 4.67 3.37 2/788 286592",
+        "ioAvg10": {
+          "some": 37.4,
+          "full": 35.94
+        }
+      }
+    }
+  },
+  "navigation": {
+    "url": "https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a/application",
+    "code": 200
+  },
+  "capture": {
+    "frames": 1,
+    "playwrightFrames": 1,
+    "shadowRoots": 0,
+    "nodes": 160,
+    "listenerQueries": 21,
+    "listenerMisses": 0,
+    "failedSessions": 0
+  },
+  "fingerprint": {
+    "hash": "f2d2abfd886acd88b16de6a3",
+    "fields": 0,
+    "shape": []
+  },
+  "gate": "form unavailable",
+  "view": "# Page\n1 button Software Engineer, AI Connections (Developer Platform) Powered by Privacy Policy Security Vu\n2 link (unlabeled)\n3 link Back to Notion’s Job Listings\n# Department\n4 link Overview\n5 link Application\n6 button Application\n# Error\n7 link Learn more about Ashby\n8 link Privacy Policy\n9 link Security\n10 link Vulnerability Disclosure",
+  "tokens": {
+    "tokenizer": "o200k_base",
+    "view": 78,
+    "html": 15059,
+    "aria": 323,
+    "viewBytes": 344,
+    "htmlBytes": 57695,
+    "ariaBytes": 1135
+  },
+  "coverage": [],
+  "fields": [],
+  "result": {
+    "targets": 0,
+    "asked": 0,
+    "proven": 0,
+    "required": 0,
+    "requiredUnanswered": 0,
+    "complete": false,
+    "suppliedComplete": false
+  },
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a/application",
+        "resource": "document",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-logo/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/4a71b03c-fa8a-4a82-b6cc-4c53aafefd2e.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://app.ashbyhq.com/api/images/org-theme-wordmark/0ac11447-a862-468b-95a0-40198c971382/9c301a0c-e540-490d-87bc-278619b8eaf2/ccfe1af7-26ca-4359-b300-2fafaa9a4dc6.png",
+        "resource": "image",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/.vite/manifest.json",
+        "resource": "other",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Book_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Medium_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/woff2/WhitneySSm-Semibold_Web.woff2",
+        "resource": "font",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/cdn_assets/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/fonts/WhitneySSm/WhitneySSm.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-4rrcgQ-z.js",
+        "resource": "script",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://cdn.ashbyprd.com/frontend_non_user/8dd7e8ac4dbbe44230de3e89307e4dadaf8aa3a1/assets/index-DCIRevMW.css",
+        "resource": "stylesheet",
+        "frozen": false,
+        "possibleSubmit": false,
+        "outcome": "response",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      },
+      {
+        "method": "POST",
+        "url": "https://jobs.ashbyhq.com/api/non-user-graphql",
+        "resource": "fetch",
+        "frozen": false,
+        "possibleSubmit": true,
+        "outcome": "blocked"
+      }
+    ],
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 2,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0,
+    "frames": [
+      {
+        "commitClicks": 0,
+        "submits": 0,
+        "blockedClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "commitClicks": 0,
+    "formSubmitEvents": 0,
+    "verified": true
+  }
+}
