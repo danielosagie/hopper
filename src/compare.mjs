@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
-import { local, opus, qwen35, startLocal } from './model.mjs';
+import { opus, qwen35, startLocal } from './model.mjs';
 import { measured, swapReady } from './timing.mjs';
 
 const dir = process.env.FC_EVIDENCE ?? 'evidence/f2';
@@ -35,14 +35,14 @@ receipt.load = server.timing;
 try {
   if (server.timing.error) throw Error(server.timing.error);
   receipt.gpuLoaded = await gpu();
-  receipt.warmup = await measured(() => local('Reply with {"ready":"skip"}.', server.url, {
+  receipt.warmup = await measured(() => server.ask('Reply with {"ready":"skip"}.', {
     type: 'object', properties: { ready: { const: 'skip' } }, required: ['ready'], additionalProperties: false,
-  }, qwen35));
+  }));
   if (receipt.warmup.error) throw Error(receipt.warmup.error);
   for (const run of rows) {
     await swapReady();
     const { input, schema } = run.bindingRequest;
-    const qwen35Result = await measured(() => local(input, server.url, schema, qwen35));
+    const qwen35Result = await measured(() => server.ask(input, schema));
     receipt.comparisons.push({ entry: run.entry, baseline: `runs/${run.entry}/local.json`, qwen35: qwen35Result });
   }
 } catch (error) {

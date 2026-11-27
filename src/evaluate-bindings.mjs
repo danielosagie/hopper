@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { compatible, validateBinding } from './bind.mjs';
-import { bindingRequest, local, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
+import { bindingRequest, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
 import { measured, swapReady } from './timing.mjs';
 
 const dir = 'evidence/f4';
@@ -42,9 +42,9 @@ async function localModels() {
     try {
       if (server.timing.error) throw Error(server.timing.error);
       receipt.gpuLoaded = gpu();
-      receipt.warmup = await measured(() => local('Reply with {"ready":"skip"}.', server.url, warmSchema, model));
+      receipt.warmup = await measured(() => server.ask('Reply with {"ready":"skip"}.', warmSchema));
       if (receipt.warmup.error) throw Error(receipt.warmup.error);
-      await evaluate(receipt, (input, schema) => local(input, server.url, schema, model));
+      await evaluate(receipt, (input, schema) => server.ask(input, schema));
     } catch (error) {
       receipt.error = String(error);
     } finally {

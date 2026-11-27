@@ -6,7 +6,7 @@ import { extractionSchema } from './extraction.mjs';
 import { maxGoalModelCalls, navigate } from './navigation.mjs';
 
 const maxFormSteps = 10;
-const terminalName = /^(?:(?:quick|easy) )?(?:submit|publish|apply|send|finish|complete|confirm|post|list this item|place order|pay)\b/i;
+const terminalName = /\b(?:submit|publish|apply|send|finish|done|complete|confirm|post|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
 const readFields = ['title', 'price', 'condition'];
 
 function declaredStep(compiled) {

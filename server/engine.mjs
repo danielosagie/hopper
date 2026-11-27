@@ -99,6 +99,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       controls: [], shape: { hash: null }, gate: null };
     session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
     session.actor.optionReads = target.optionReads;
+    session.actor.recordValue = target.recordValue;
     const compile = await measured(async () => {
       await refresh(session, true);
       const shape = fingerprint(entry.family, session.controls);
@@ -203,6 +204,6 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     },
     capture: session => session.target.screenshot(),
     audit: session => session.target.audit(),
-    close: (session, after) => session.release(after),
+    close: session => session.release(),
   };
 }

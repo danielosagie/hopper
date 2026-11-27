@@ -1,7 +1,7 @@
 import { appendFile, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { getEncoding } from 'js-tiktoken';
 import { emptyCache, launch, remember, run } from './browser.mjs';
-import { local, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
+import { opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
 import { measured, pause, swapReady } from './timing.mjs';
 
 const args = process.argv.slice(2);
@@ -85,9 +85,9 @@ try {
       runtime = await startLocal({ model: localModel, logPath: evidenceDir + '/runtime.log' });
       await save(evidenceDir + '/local-load.json', runtime.timing);
       if (runtime.timing.error) throw Error(runtime.timing.error);
-      const warm = await measured(() => local('Reply with {"ready":"skip"}.', runtime.url, {
+      const warm = await measured(() => runtime.ask('Reply with {"ready":"skip"}.', {
         type: 'object', properties: { ready: { const: 'skip' } }, required: ['ready'], additionalProperties: false,
-      }, localModel));
+      }));
       await save(evidenceDir + '/local-warmup.json', warm);
       if (warm.error) throw Error(warm.error);
     } else if (mode === 'opus') {
@@ -133,7 +133,7 @@ try {
       const abstain = (_, { properties }) => ({
         bindings: Object.fromEntries(Object.entries(properties).map(([id, { enum: [value] }]) => [id, value])),
       });
-      const ask = mode === 'local' ? (input, schema) => local(input, runtime.url, schema, localModel) :
+      const ask = mode === 'local' ? (input, schema) => runtime.ask(input, schema) :
         mode === 'probe' ? abstain : opus;
       const receipt = await run(browser, entry, data, { mode, tokenizer: state, reserveLoad, cache, recipes, ask });
       await mkdir(`${evidenceDir}/runs/${entry.id}`, { recursive: true });

@@ -38,7 +38,7 @@ export function localBinder(directory, { model = true, modelUrl } = {}) {
         startup = undefined;
         throw error;
       }
-      const result = await local(input, runtime.url, schema);
+      const result = await runtime.ask(input, schema);
       return cold ? { ...result, startupTiming: runtime.timing.timing } : result;
     },
     async stop() {

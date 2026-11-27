@@ -2,7 +2,8 @@ import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import { cdpTarget } from './cdp-target.mjs';
-import { fence, installClickFence, isolateDocument } from '../src/guard.mjs';
+import { clickOptions, installClickFence } from '../src/guard.mjs';
+import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
 import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
@@ -10,7 +11,9 @@ import { pause } from '../src/timing.mjs';
 
 export function launch() {
   return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
-    args: ['--disable-background-networking', '--disable-features=Prerender2,SpeculationRulesPrefetch'] });
+    args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
+      '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
+      '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache'] });
 }
 
 // Playwright exposes root CDP sessions. Nested CDP messages carry commands for child targets.
@@ -66,12 +69,19 @@ export async function playwrightBrowser() {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(isolateDocument);
-        await context.addInitScript(installClickFence, { continuationKey });
+        await context.addInitScript(channelSource(false));
+        await context.addInitScript(installClickFence, { ...clickOptions, continuationKey });
         if (continuations) await context.addInitScript(installFileProof);
         const page = await context.newPage();
+        const root = await context.newCDPSession(page);
+        await Promise.all([
+          root.send('Page.setPrerenderingAllowed', { isAllowed: false }),
+          root.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] }),
+          root.send('Network.setBypassServiceWorker', { bypass: true }),
+        ]);
         const sessions = new Map();
         let navigation;
+        let closing;
         async function readNavigation(url) {
           try {
             const landing = await navigation.load(url);
@@ -89,7 +99,7 @@ export async function playwrightBrowser() {
         }
         return {
           async startNavigation(options) {
-            navigation = await navigationFence(context, page, options);
+            navigation = await navigationFence(context, page, root, options);
           },
           readNavigation,
           async followNavigation(action, query) {
@@ -137,6 +147,7 @@ export async function playwrightBrowser() {
               page.locator('body').ariaSnapshot({ timeout: 2500 }).catch(() => undefined)]);
             return { html, ax };
           },
+          recordValue: value => navigation.recordValue(value),
           navigationAudit: () => navigation.audit(),
           audit: () => navigation.audit(),
           inspectGate: () => Promise.all(page.frames().map(frame => frame.evaluate(() => ({
@@ -146,7 +157,10 @@ export async function playwrightBrowser() {
             password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
           })).catch(() => ({})))),
           snapshot: listeners => observePlaywright(page, sessions, listeners),
-          close: () => context.close(),
+          close: () => closing ??= (async () => {
+            try { await navigation?.teardown(); }
+            finally { await context.close(); }
+          })(),
         };
       } catch (error) {
         await context.close();
@@ -186,34 +200,32 @@ async function observePlaywright(page, sessions, withListeners = true) {
 export async function benchmarkTarget(browser, entry) {
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
   try {
-    const network = await fence(context, entry);
-    await context.addInitScript(installClickFence);
-    await context.addInitScript(installFileProof);
+    await context.routeWebSocket('**/*', socket => socket.close());
     const page = await context.newPage();
-    const sessions = new Map();
+    const target = await cdpTarget(playwrightCdp(await context.newCDPSession(page)), { close: () => context.close() });
     return {
       async navigate() {
         const url = entry.family === 'workday' ? entry.url.replace(/\/$/, '') + '/apply' : entry.url;
-        try {
-          const response = await page.goto(url, { waitUntil: entry.fixture ? 'load' : 'domcontentloaded', timeout: 14000 });
-          const selector = entry.family === 'workday' ? '[data-automation-id="signInForm"],[data-automation-id="jobPostingHeader"],input[type=password]' :
-            entry.id === 'custom-flatpickr' ? '.flatpickr-input' : entry.id === 'custom-select2' ? '.js-example-basic-single' :
-            entry.id === 'custom-jqueryui' ? '#datepicker' : 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
-          if (!entry.fixture) {
-            await page.locator(selector).first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
-            if (entry.family === 'greenhouse') {
-              await page.waitForFunction(() => {
-                const field = document.querySelector('input.select__input, input[type=email]');
-                return field && Object.keys(field).some(key => key.startsWith('__reactProps$'));
+        const response = await target.navigate({ ...entry, url });
+
+        const selector = entry.family === 'workday' ? '[data-automation-id="signInForm"],[data-automation-id="jobPostingHeader"],input[type=password]' :
+          entry.id === 'custom-flatpickr' ? '.flatpickr-input' : entry.id === 'custom-select2' ? '.js-example-basic-single' :
+          entry.id === 'custom-jqueryui' ? '#datepicker' : 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
+        if (!entry.fixture) {
+          await page.locator(selector).first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
+          if (entry.family === 'greenhouse') {
+            await page.waitForFunction(() => {
+              const field = document.querySelector('input.select__input, input[type=email]');
+              return field && Object.keys(field).some(key => key.startsWith('__reactProps$'));
               }, null, { timeout: 2500 }).catch(() => {});
             }
             await pause(250);
           }
-          return { url: page.url(), code: response?.status() };
-        } finally { network.freeze(); }
+          return { url: page.url(), code: response?.status };
       },
-      optionReads: network.reads,
-      snapshot: listeners => observePlaywright(page, sessions, listeners),
+      optionReads: target.optionReads,
+      recordValue: target.recordValue,
+      snapshot: target.snapshot,
       inspectGate: () => page.evaluate(() => ({
         title: document.title,
         sample: document.body?.innerText.trim().slice(0, 1200) ?? '',
@@ -222,13 +234,8 @@ export async function benchmarkTarget(browser, entry) {
       })),
       diagnostics: observed => Promise.all([page.content(),
         page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]),
-      async audit() {
-        const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
-          ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null,
-        })).catch(() => ({ unreadable: true }))));
-        return { ...network.result(), frames };
-      },
-      close: () => context.close(),
+      audit: target.audit,
+      close: target.close,
     };
   } catch (error) {
     await context.close();

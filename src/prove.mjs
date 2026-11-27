@@ -53,9 +53,11 @@ export function cityLocation(city, data) {
   return clean(data?.location).toLowerCase().startsWith(clean(city).toLowerCase() + ',') ? data.location : undefined;
 }
 
-export async function onNode(node, fn, args = []) {
+export async function onNode(node, fn, args = [], { isolated = false } = {}) {
   const { session, backend } = node;
-  const { object } = await session.send('DOM.resolveNode', { backendNodeId: backend });
+  const world = isolated && await session.send('Page.createIsolatedWorld', { frameId: node.frame, worldName: 'fc-dispatch' });
+  const { object } = await session.send('DOM.resolveNode', { backendNodeId: backend,
+    ...(world ? { executionContextId: world.executionContextId } : {}) });
   try {
     const result = await session.send('Runtime.callFunctionOn', {
       objectId: object.objectId, functionDeclaration: fn.toString(),

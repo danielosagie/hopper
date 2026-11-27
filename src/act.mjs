@@ -1,15 +1,15 @@
-import { basename, resolve as pathResolve } from 'node:path';
+import { basename, join } from 'node:path';
+import { realpath } from 'node:fs/promises';
 import { cityLocation, matches, onNode, readControl, variants } from './prove.mjs';
 import { clean, parents, textOf } from './observe.mjs';
 import { selectDryFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
 
-import { challengeSelector } from './infer.mjs';
+import { challengeSelector, commitWords, commitAttrs } from './infer.mjs';
+const fixtures = new URL('../fixtures', import.meta.url);
 const word = value => clean(value).toLowerCase().replace(/[’]/g, "'");
-const clickPattern = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
-const attrPattern = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
 
-function mutate(command, value, labels, guard, challengeSelector) {
+function validateDispatch(command, value, guard, challengeSelector) {
   const el = this;
   const attrs = ['id', 'name', 'data-test', 'data-testid', 'data-et-name'];
   const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
@@ -18,7 +18,7 @@ function mutate(command, value, labels, guard, challengeSelector) {
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
     if (node !== el && !control.test(node.tagName) && !node.matches('[role=button],[onclick],[tabindex]')) return false;
     if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
-    const clickable = !node.matches('textarea,select,input:not([type=button]):not([type=reset]):not([type=image]):not([type=submit])');
+    const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
     return clickable && ([node.getAttribute('aria-label'), node.getAttribute('value'), node.innerText]
       .some(label => new RegExp(guard[0], 'i').test(label?.trim() ?? '')) ||
       attrs.some(name => new RegExp(guard[1], 'i').test(node.getAttribute(name) ?? '')));
@@ -39,8 +39,11 @@ function mutate(command, value, labels, guard, challengeSelector) {
       type === mime || type.endsWith('/*') && mime.startsWith(type.slice(0, -1)))) {
       throw Error('File type is outside the input accept list');
     }
-    return;
   }
+}
+
+function mutate(command, value, labels) {
+  const el = this;
   const events = () => {
     el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
@@ -132,8 +135,22 @@ const dropdownFamily = (entry, control, controls) => {
 };
 
 const read = target => onNode(target, readControl);
-const call = (node, operation, value, labels = []) =>
-  onNode(node, mutate, [operation, value ?? null, labels, [clickPattern.source, attrPattern.source], challengeSelector]);
+const guardedMutation = `function(command, value, labels, guard, challenge) {
+  (${validateDispatch.toString()}).call(this, command, value, guard, challenge);
+  return (${mutate.toString()}).call(this, command, value, labels);
+}`;
+
+async function call(node, operation, value, labels = [], recordValue) {
+  const args = [operation, value ?? null];
+  const guard = [[commitWords.source, commitAttrs.source], challengeSelector];
+  if (operation === 'date' || operation === 'validateUpload') {
+    await onNode(node, validateDispatch, [...args, ...guard], { isolated: true });
+    if (operation === 'validateUpload') return;
+    return onNode(node, mutate, [...args, labels]);
+  }
+  if (operation === 'search') recordValue?.(value);
+  return onNode(node, guardedMutation, [...args, labels, ...guard], { isolated: true });
+}
 
 async function openPicker(node, opener) {
   if (!['keyOpen', 'keyClose'].includes(opener)) return call(node, opener === 'flyout button' ? 'open' : opener);
@@ -212,12 +229,16 @@ export class Actor {
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
       kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
     const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
+    this.recordValue?.(applied);
     let proofTarget = target;
     let recipe;
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
-      const file = await selectDryFile(target, pathResolve('fixtures', value));
+      const root = await realpath(fixtures);
+      const path = join(root, value);
+      if (await realpath(path) !== path) throw Error('Select a synthetic fixture.');
+      const file = await selectDryFile(target, path);
       return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file };
     } else if (op === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');
@@ -337,12 +358,12 @@ export class Actor {
         const prefix = leverLocation ? searchValue.split(',')[0] : searchValue.slice(0, 8).trimEnd();
         const query = family === 'Select2' ? searchValue : prefix;
         trace.searches.push(query);
-        await call(search.node, 'search', query);
+        await call(search.node, 'search', query, [], this.recordValue);
         await wait(search.node, options);
         option = pick(options, part);
         if (!option && query !== searchValue && (options.length || leverLocation)) {
           trace.searches.push(searchValue);
-          await call(search.node, 'search', searchValue);
+          await call(search.node, 'search', searchValue, [], this.recordValue);
           await wait(search.node, options);
           option = pick(options, part);
         }

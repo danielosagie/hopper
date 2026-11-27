@@ -343,6 +343,7 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
   };
   const actor = new Actor(entry, recipes, refresh);
   actor.optionReads = target.optionReads;
+  actor.recordValue = target.recordValue;
   actor.data = data;
   const all = clock();
   let readyClock;
@@ -391,15 +392,8 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
   } finally {
     if (readyClock) receipt.timing.wallAfterReady = readyClock();
     receipt.timing.total = all();
-    const audit = await target.audit();
     await target.close();
-    const { frames } = audit;
-    receipt.safety = { ...audit,
-      commitClicks: frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0),
-      blockedFormSubmits: frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0) };
-    receipt.safety.verified = frames.every(frame => !frame.unreadable && typeof frame.commitClicks === 'number') &&
-      [receipt.safety.commitClicks, receipt.safety.submitEndpointRequests, receipt.safety.writesReleased,
-        receipt.safety.frozenRequestsReleased].every(n => n === 0);
+    receipt.safety = await target.audit();
     if (!receipt.safety.verified) delete receipt.plan;
   }
   return receipt;

@@ -1,13 +1,13 @@
 import { installFileProof } from '../src/file-proof.mjs';
 import { graphqlRead } from '../src/graphql-read.mjs';
-import { installClickFence, isolateDocument, optionRead } from '../src/guard.mjs';
+import { clickOptions, countCommitClicks, installClickFence } from '../src/guard.mjs';
+import { attachment, channelSource, fencedHeaders, optionRead, protectedRead, speculative } from '../extension/browser-policy.js';
 import { observeSessions } from '../src/observe.mjs';
 import { pause } from '../src/timing.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
 const commitPath = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
-const guardedDocument = "sandbox allow-scripts allow-same-origin; worker-src 'none'; object-src 'none'";
-const guardSource = `(${installClickFence.toString()})(); (${installFileProof.toString()})(); (${isolateDocument.toString()})();`;
+const guardSource = `(${installClickFence.toString()})(${JSON.stringify(clickOptions)}); (${installFileProof.toString()})();`;
 
 const gateExpression = `(${(() => ({
   guarded: typeof window.__fcGuard?.commitClicks === 'number',
@@ -31,17 +31,22 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close }) {
+export async function cdpTarget(root, { close, freeze, teardown, shared = false }) {
   let entry;
+  let closing;
+  let tearingDown = false;
+  let finalFrames;
+  const writtenValues = new Set();
   let frozen = false;
   let documentStatus;
   let documentFrame;
   let documentUrl;
   let navigationError;
   let failure;
-  const sessions = new Map([[root, new Map()]]);
+  const sessionState = () => ({ contexts: new Map(), inflight: new Map() });
+  const sessions = new Map([[root, sessionState()]]);
   const requests = [];
-  const redirectedReads = new Map();
+
   const allowedResources = new Set();
   const pending = new Set();
   const fail = error => {
@@ -57,41 +62,55 @@ export async function cdpTarget(root, { close }) {
 
   async function intercept(cdp, event) {
     const { requestId, request, resourceType, responseStatusCode, responseErrorReason, frameId } = event;
+    const inflight = sessions.get(cdp)?.inflight;
     if (responseErrorReason || responseStatusCode !== undefined) {
-      const read = redirectedReads.get(requestId);
-      if (read) {
-        redirectedReads.delete(requestId);
+      const read = inflight?.get(requestId);
+      inflight?.delete(requestId);
+      if (tearingDown) {
+        if (read) {
+          read.status = responseStatusCode;
+          read.teardownResponse = true;
+        }
+        return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      }
+      if (read && (read.graphql?.read || read.optionRead)) {
         read.status = responseStatusCode;
         if (responseStatusCode >= 300 && responseStatusCode < 400) {
           read.outcome = 'redirect blocked';
           return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
         }
-        return cdp.send('Fetch.continueRequest', { requestId });
       }
-      if (cdp === root && frameId === documentFrame) documentStatus = responseStatusCode;
-      if (responseErrorReason || (responseStatusCode >= 300 && responseStatusCode < 400)) {
+      if (attachment(event.responseHeaders ?? [])) {
+        if (read) read.outcome = 'download blocked';
+        return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      }
+      if (cdp === root && frameId === documentFrame && resourceType === 'Document') documentStatus = responseStatusCode;
+      if (responseErrorReason || responseStatusCode < 200 || responseStatusCode === 304) {
         return cdp.send('Fetch.continueRequest', { requestId });
       }
       return cdp.send('Fetch.continueResponse', { requestId, responseCode: responseStatusCode,
-        responseHeaders: [...(event.responseHeaders ?? []), { name: 'Content-Security-Policy', value: guardedDocument }] });
+        responseHeaders: fencedHeaders(event.responseHeaders ?? [], resourceType === 'Document', shared) });
     }
     const url = new URL(request.url);
     const method = request.method;
     const main = cdp === root && resourceType === 'Document';
     if (main && !documentFrame) documentFrame = frameId;
-    const fixture = !frozen && main && entry?.html && request.url === entry.url;
+    const fixture = !tearingDown && !frozen && main && entry?.html && request.url === entry.url;
     const body = request.postDataEntries?.length
       ? request.postDataEntries.every(part => typeof part.bytes === 'string')
         ? Buffer.concat(request.postDataEntries.map(part => Buffer.from(part.bytes, 'base64'))).toString('utf8') : undefined
       : request.postData;
     const graphql = method === 'POST' ? graphqlRead({ url: request.url, pageUrl: cdp === root && frameId === documentFrame ? documentUrl : undefined,
-      body, headers: request.headers, resource: resourceType }) : undefined;
+      body, headers: request.headers, resource: resourceType, writtenValues }) : undefined;
     const option = frozen && optionRead({ method, url: request.url, body, resource: resourceType }, entry?.family);
-    const submit = !graphql?.read && possibleSubmit(url, method);
-    let allowed = entry && !entry.html && !submit && (!frozen && reads.has(method) || graphql?.read || option) &&
+    const submit = !graphql?.read && (possibleSubmit(url, method) || reads.has(method) && protectedRead(request.url));
+    let allowed = !tearingDown && !speculative(request.headers) && entry && !entry.html && !submit &&
+      (!frozen && reads.has(method) && !request.hasPostData || graphql?.read && !shared || option) &&
       ['http:', 'https:'].includes(url.protocol);
-    const row = { method, url: cleanUrl(request.url), resource: resourceType, frozen, graphql,
+    const row = { method, url: cleanUrl(request.url), resource: resourceType, frozen, teardown: tearingDown, graphql,
       optionRead: option, possibleSubmit: Boolean(submit), outcome: 'blocked' };
+    requests.push(row);
+    if (shared && graphql?.read) graphql.reason = 'GraphQL POST blocked by the extension';
     if (allowed && ((main && frameId === documentFrame && entry.admitDocument) ||
         (entry.admitRead && (graphql || option || ['Fetch', 'XHR'].includes(resourceType))))) {
       try {
@@ -105,29 +124,38 @@ export async function cdpTarget(root, { close }) {
         allowed = false;
       }
     }
+    if (tearingDown) row.teardown = true;
+    allowed = allowed && !tearingDown;
     row.outcome = fixture ? 'fixture' : allowed ? 'allowed' : 'blocked';
-    requests.push(row);
     if (fixture) {
       documentStatus = 200;
-      return cdp.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [
-        { name: 'Content-Type', value: 'text/html; charset=utf-8' },
-        { name: 'Content-Security-Policy', value: guardedDocument },
-      ], body: Buffer.from(entry.html).toString('base64') });
+      return cdp.send('Fetch.fulfillRequest', { requestId, responseCode: 200,
+        responseHeaders: fencedHeaders([{ name: 'Content-Type', value: 'text/html; charset=utf-8' }], true, shared),
+        body: Buffer.from(entry.html).toString('base64') });
     }
     if (allowed) {
-      if (graphql?.read || option) redirectedReads.set(requestId, row);
-      return cdp.send('Fetch.continueRequest', { requestId, interceptResponse: resourceType === 'Document' || graphql?.read || option,
+      inflight?.set(requestId, row);
+      const result = await cdp.send('Fetch.continueRequest', { requestId, interceptResponse: true,
         ...(graphql?.postData ? { postData: Buffer.from(graphql.postData).toString('base64') } : {}) });
+      if (result?.blocked) row.outcome = 'blocked';
+      return result;
     }
     return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
   }
 
   async function setup(cdp) {
-    const contexts = sessions.get(cdp);
+    const { contexts } = sessions.get(cdp);
     if (cdp === root) cdp.on('Page.frameNavigated', ({ frame }) => {
       if (!frame.parentId && frame.id === documentFrame) documentUrl = frame.url;
     });
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
+    if (shared) cdp.on('Runtime.bindingCalled', ({ name, payload }) => {
+      if (name !== '__fcTeardownAttempt' || !tearingDown) return;
+      try {
+        const { method, url, resource } = JSON.parse(payload);
+        requests.push({ method, url: cleanUrl(url), resource, frozen: true, teardown: true, outcome: 'blocked', source: 'pagehide' });
+      } catch {}
+    });
     cdp.on('Runtime.executionContextCreated', ({ context }) => {
       if (context.auxData?.isDefault) contexts.set(context.id, context.auxData.frameId);
     });
@@ -135,14 +163,19 @@ export async function cdpTarget(root, { close }) {
     cdp.on('Runtime.executionContextsCleared', () => contexts.clear());
     cdp.children((child, info) => {
       if (info.type !== 'iframe') return;
-      sessions.set(child, new Map());
+      sessions.set(child, sessionState());
       track(setup(child).then(() => child.send('Runtime.runIfWaitingForDebugger')));
     }, child => sessions.delete(child));
     await Promise.all([
       cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
       cdp.send('Network.setBypassServiceWorker', { bypass: true }),
       cdp.send('Network.setCacheDisabled', { cacheDisabled: true }),
-      cdp.send('Page.enable').then(() => cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: guardSource })),
+      cdp.send('Page.enable'),
+      cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: (shared ? '' : channelSource(false)) + guardSource, runImmediately: true,
+      }),
+      ...(!shared ? [cdp.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] })] : []),
+      ...(!shared && cdp === root ? [cdp.send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
       cdp.send('Runtime.enable'),
       cdp.autoAttach(),
     ]);
@@ -154,10 +187,36 @@ export async function cdpTarget(root, { close }) {
     if (exceptionDetails) throw Error(exceptionDetails.text);
     return result.value;
   };
-  const frames = expression => Promise.all([...sessions].flatMap(([cdp, contexts]) =>
+  const frames = expression => Promise.all([...sessions].flatMap(([cdp, { contexts }]) =>
     [...contexts.keys()].map(id => evaluate(cdp, expression, id).catch(() => ({ unreadable: true })))));
 
+  async function drain() { while (pending.size) await Promise.all(pending); }
+  function finish() {
+    return closing ??= (async () => {
+      tearingDown = true;
+      frozen = true;
+      try {
+        const capture = frames(auditExpression);
+        await teardown?.();
+        finalFrames = await capture;
+        const { errorText } = await root.send('Page.navigate', { url: 'about:blank' });
+        if (errorText) throw Error(errorText);
+        const deadline = Date.now() + 1000;
+        while (!await evaluate(root, 'location.href === "about:blank"').catch(() => false)) {
+          if (Date.now() >= deadline) throw Error('The working tab did not reach about:blank');
+          await pause(10);
+        }
+        await drain();
+      } catch (error) {
+        failure ??= String(error);
+      } finally {
+        await close();
+      }
+    })();
+  }
+
   return {
+    recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
     async navigate(next) {
       if (entry) throw Error('Browser target already used');
       entry = next;
@@ -181,6 +240,7 @@ export async function cdpTarget(root, { close }) {
         throw error;
       } finally {
         frozen = true;
+        await freeze?.();
       }
     },
     optionReads: () => requests.filter(row => row.optionRead ||
@@ -198,9 +258,9 @@ export async function cdpTarget(root, { close }) {
       return values;
     },
     async audit() {
-      const values = await frames(auditExpression);
-      while (pending.size) await Promise.all(pending);
-      const commitClicks = values.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0);
+      const values = finalFrames ?? await frames(auditExpression);
+      await drain();
+      const commitClicks = values.reduce((sum, frame) => sum + countCommitClicks(frame), 0);
       const blockedFormSubmits = values.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const submitEndpointRequests = requests.filter(row => row.possibleSubmit && row.outcome !== 'blocked').length;
       const submitEndpointBlocked = requests.filter(row => row.possibleSubmit && row.outcome === 'blocked').length;
@@ -211,7 +271,7 @@ export async function cdpTarget(root, { close }) {
         values.every(frame => typeof frame.commitClicks === 'number') && !submits && !writesReleased && !frozenRequestsReleased;
       const graphqlReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.graphql?.read).length;
       const optionReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.optionRead).length;
-      return { requests: requests.slice(), frames: values, graphqlReadsReleased, optionReadsReleased, commitClicks, blockedFormSubmits, submits, verified,
+      return { requests: requests.slice(), teardownRequests: requests.filter(row => row.teardown || row.teardownResponse).length, frames: values, graphqlReadsReleased, optionReadsReleased, commitClicks, blockedFormSubmits, submits, verified,
         submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure };
     },
     async screenshot() {
@@ -220,6 +280,6 @@ export async function cdpTarget(root, { close }) {
         clip: { x: v.pageX, y: v.pageY, width: v.clientWidth, height: v.clientHeight, scale: Math.min(1, 640 / v.clientWidth) } });
       return Buffer.from(data, 'base64');
     },
-    close,
+    close: finish,
   };
 }

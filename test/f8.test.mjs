@@ -123,6 +123,8 @@ test('does a listing and a job application through declared steps, then records 
     assert.equal(run.safety.writesReleased, 0);
     assert.equal(run.safety.commitClicks, 0);
     assert.equal(run.safety.continuations, count);
+    assert.equal(run.safety.clicks.filter(click => click.continuation &&
+      click.targets.some(target => target.labels.some(label => /^(Next|Continue)$/.test(label)))).length, count);
     assert.ok(run.path.filter(step => step.op === 'continue').every(step => step.verified && !step.proof.networkAttempts));
     const saved = await client.runs.get(run.runId);
     assert.equal(saved.kind, 'do');

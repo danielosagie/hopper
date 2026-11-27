@@ -38,7 +38,6 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     const id = randomUUID();
     const startedAt = new Date().toISOString();
     const start = clock();
-    if (adapter === 'playwright') browserActivity();
     let started;
     const session = await engine.open(normalized, { request, runId: id, adapter, onAcquire: () => {
       started = traces.append({ create: { id, host, kind, startedAt, url: normalized } });
@@ -69,37 +68,6 @@ export function createService({ directory, pool, store, traces, ask, verify, res
   }
 
   const images = new Map();
-  const capturesWaiting = [];
-  let captureTimer;
-  let capturing = false;
-  let captureAfter = 0;
-
-  function scheduleCapture() {
-    clearTimeout(captureTimer);
-    if (capturing || !capturesWaiting.length) return;
-    const delay = capturesWaiting.length >= pool.maxRetiring - 1 ? 0 : Math.max(0, captureAfter - Date.now());
-    captureTimer = setTimeout(async () => {
-      capturing = true;
-      const { run, resolve } = capturesWaiting.shift();
-      resolve(await measured(() => engine.capture(run.session)));
-      capturing = false;
-      scheduleCapture();
-    }, delay);
-  }
-
-  function browserActivity() {
-    captureAfter = Date.now() + 200;
-    scheduleCapture();
-  }
-
-  function captureFinal(run) {
-    if (run.adapter === 'extension') return measured(() => engine.capture(run.session));
-    return new Promise(resolve => {
-      capturesWaiting.push({ run, resolve });
-      browserActivity();
-    });
-  }
-
   async function attachImage(id, sequence, capture) {
     const written = capture.value ? await measured(async () => {
       const path = `screenshots/${id}/${sequence}.jpg`;
@@ -111,17 +79,14 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     await traces.append({ image: { id, sequence, screenshot: written.value, screenshotError: capture.error ?? written.error } });
   }
 
-  function queueImages(run, captures, final) {
+  function queueImages(run, captures) {
     const prior = images.get(run.id);
-    const shot = final && captureFinal(run);
     const pending = (async () => {
       if (prior) await prior.catch(() => {});
-      if (shot) captures.push([run.sequence, await shot]);
       await Promise.all(captures.map(([sequence, capture]) => attachImage(run.id, sequence, capture)));
     })();
     images.set(run.id, pending);
     pending.finally(() => { if (images.get(run.id) === pending) images.delete(run.id); }).catch(() => {});
-    return shot;
   }
 
   async function save(run, status, trace, failure, result) {
@@ -156,10 +121,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     const run = sessions.get(id);
     if (!run) throw notFound('Session');
     clearTimeout(run.timer);
-    const next = run.pending.then(() => {
-      if (run.adapter === 'playwright') browserActivity();
-      return operation(run);
-    });
+    const next = run.pending.then(() => operation(run));
     const current = run.pending = next.catch(() => {});
     return next.finally(() => {
       if (sessions.has(id) && run.pending === current) touch(run);
@@ -167,14 +129,19 @@ export function createService({ directory, pool, store, traces, ask, verify, res
   }
 
   async function finish(run, persist) {
-    const audit = await measured(() => engine.audit(run.session));
+    const captures = run.failedImages.splice(0);
+    if (!captures.some(([sequence]) => sequence === run.sequence)) {
+      captures.push([run.sequence, await measured(() => engine.capture(run.session))]);
+    }
+    const audit = await measured(async () => {
+      await engine.close(run.session);
+      return engine.audit(run.session);
+    });
     const safety = audit.value ?? { verified: false, error: audit.error };
     try {
       return await persist(safety, audit.timing);
     } finally {
-      const captures = run.failedImages.splice(0);
-      const final = !captures.some(([sequence]) => sequence === run.sequence);
-      await engine.close(run.session, () => queueImages(run, captures, final));
+      queueImages(run, captures);
     }
   }
 
@@ -216,19 +183,20 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         await target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
         const load = await measured(() => target.readNavigation(site.url));
         const location = load.value?.url ?? site.url;
-        const safety = await target.navigationAudit();
         const compiled = !load.error && await measured(async () => {
           const observed = await target.snapshot(false);
           const page = compilePage(observed, location);
           const gate = navigationGate(await target.inspectGate(), load.value.status, page.view.heading);
           return { compiled: page, observed, gate };
         });
+        if (sampleExtraction && !compiled?.value?.gate && !load.error && !compiled?.error) await sampleExtraction(location, target);
+        await lease.release();
+        const safety = await target.navigationAudit();
         const gate = compiled?.value?.gate;
         const error = load.error ?? compiled?.error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
         const result = error || gate ? { url: location, gate, error, valid: false, data: null, proof: [], modelCalls: 0 } :
           await extractPage(compiled.value, plan);
         const response = { ...result, safety, timings: { ...result.timings, load: load.timing, compile: compiled?.timing, total: timer() } };
-        if (sampleExtraction && !gate && !error) await sampleExtraction(location, target);
         return response;
       } finally { await lease.release(); }
     },
@@ -246,6 +214,12 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
         const { response, steps, edges, terminal } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
           schema: extraction, extractPage, store, ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
+        await lease.release();
+        response.safety = await lease.target.navigationAudit();
+        if (!response.safety.verified) {
+          response.status = 'error';
+          response.error ??= 'Browser safety could not be verified';
+        }
         const reason = response.error ?? response.gate ?? response.needs[0]?.field ??
           response.proof.find(field => field.asked !== undefined && !field.match)?.reason;
         const failure = reason ? { runId: id, reason, kind: null } : null;
@@ -268,10 +242,10 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
         result = await navigate({ target: lease.target, url: site.url, goal, plan, store, ask,
           diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
-        audit = await lease.target.navigationAudit();
       } finally {
         await lease.release();
       }
+      audit = await lease.target.navigationAudit();
       const { edges, terminal, ...trace } = result;
       const reason = trace.error ?? trace.gate ?? (!audit.verified ? 'Browser safety could not be verified' : null);
       const status = trace.reached && audit.verified ? 'passed' : trace.gate ? 'gated' : 'error';
@@ -340,7 +314,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     act: (id, intents) => withSession(id, async run => {
       const { diff, receipts } = await engine.act(run.session, intents, entry => step(run, entry));
       await save(run, 'open', { safety: await engine.audit(run.session) }, null);
-      if (run.failedImages.length) queueImages(run, run.failedImages.splice(0), false);
+      if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
       return { diff, receipts };
     }),
     async closeSession(id) {

@@ -2,7 +2,10 @@ import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { createServer } from 'node:net';
+import { request } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { measured, pause, swapReady } from './timing.mjs';
 
 const model = 'claude-opus-5-5';
@@ -89,27 +92,38 @@ Check every field ID against the schema.`;
 
 export const opusProbe = () => opusRequest('Reply with exactly OK.');
 
-export async function local(input, url, schema, model = qwen3) {
-  const response = await fetch(url + '/v1/chat/completions', {
+function socketRequest(socketPath, path, { method = 'GET', headers = {}, body, signal } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = request({ socketPath, path, method, headers: {
+      ...headers, ...(body ? { 'Content-Length': Buffer.byteLength(body) } : {}),
+    }, signal }, res => {
+      const chunks = [];
+      res.on('data', chunk => chunks.push(chunk));
+      res.on('aborted', () => reject(Error('Local model response interrupted')));
+      res.on('error', reject);
+      res.on('end', () => resolve(new Response([204, 205, 304].includes(res.statusCode) ? null : Buffer.concat(chunks),
+        { status: res.statusCode, headers: res.headers })));
+    });
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+export async function local(input, endpoint, schema, model = qwen3) {
+  const options = {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(55000),
     body: JSON.stringify({
       model: model.name, messages: [{ role: 'user', content: input }], temperature: 0, max_tokens: 3000,
       chat_template_kwargs: { enable_thinking: false },
       response_format: { type: 'json_schema', json_schema: { name: 'bindings', schema } },
     }),
-  });
+  };
+  const path = '/v1/chat/completions';
+  const response = typeof endpoint === 'function' ? await endpoint(path, options) : await fetch(endpoint + path, options);
   if (!response.ok) throw Error(`Local model HTTP ${response.status}: ${(await response.text()).slice(0, 500)}`);
   const body = await response.json();
   const output = body.choices[0].message.content;
   return { model: model.name, bindings: parse(output), output, usage: body.usage, serverTiming: body.timings };
-}
-
-async function getPort() {
-  const socket = createServer();
-  try {
-    await new Promise((resolve, reject) => socket.once('error', reject).listen(0, '127.0.0.1', resolve));
-    return socket.address().port;
-  } finally { socket.close(); }
 }
 
 export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log' } = {}) {
@@ -118,35 +132,42 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   const build = 'b12814';
   const exe = join(root, 'bin', 'llama-' + build);
   const lib = join(root, 'bin', `cudart-llama-${build}-bin-ubuntu-cuda-12.8-x64`);
-  const port = await getPort();
-  const url = 'http://127.0.0.1:' + port;
+  const directory = await mkdtemp(join(tmpdir(), 'fc-model-'));
+  const socketPath = join(directory, 'llama.sock');
+  const apiKey = randomBytes(32).toString('hex');
   const log = createWriteStream(logPath);
   let child;
   let exit;
   const timing = await measured(async () => {
-    child = spawn(join(exe, 'llama-server'), ['-m', join(root, model.file), '--alias', model.name, '--host', '127.0.0.1',
-      '--port', String(port), '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '99', '--no-warmup', '--no-webui'],
-    { env: { ...process.env, LD_LIBRARY_PATH: [exe, lib, '/usr/lib/wsl/lib'].join(':') }, stdio: ['ignore', 'pipe', 'pipe'] });
-    child.stdout.pipe(log, { end: false });
-    child.stderr.pipe(log, { end: false });
+    child = spawn(join(exe, 'llama-server'), ['-m', join(root, model.file), '--alias', model.name, '--host', socketPath,
+      '--cors-origins', 'https://form-compiler.invalid', '--no-cors-credentials', '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '99', '--no-warmup', '--no-webui'],
+    // LLAMA_API_KEY sets --api-key without placing the key in argv or a file.
+    { env: { ...process.env, LLAMA_API_KEY: apiKey, LD_LIBRARY_PATH: [exe, lib, '/usr/lib/wsl/lib'].join(':') }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const writeLog = chunk => log.write(String(chunk).replaceAll(apiKey, '[redacted]'));
+    child.stdout.on('data', writeLog);
+    child.stderr.on('data', writeLog);
     exit = new Promise(resolve => {
       child.once('error', err => resolve(String(err)));
       child.once('exit', code => resolve(code));
     });
     for (let attempt = 0; attempt < 600; attempt++) {
       if (await Promise.race([exit.then(() => true), pause(0).then(() => false)])) throw Error('llama-server exited during model load');
-      const response = await fetch(url + '/health', { signal: AbortSignal.timeout(500) }).catch(() => null);
+      const response = await socketRequest(socketPath, '/health', { signal: AbortSignal.timeout(500) }).catch(() => null);
       if (response?.ok) return;
       await pause(250);
     }
     throw Error('llama-server did not become healthy');
   });
-  const stop = async () => {
+  let stopped;
+  const stop = () => stopped ??= (async () => {
     if (child?.exitCode == null && child?.signalCode == null) child?.kill('SIGTERM');
     if (await Promise.race([exit.then(() => false), pause(4000).then(() => true)])) child.kill('SIGKILL');
     await exit;
     log.end();
-  };
+    await rm(directory, { recursive: true, force: true });
+  })();
   if (timing.error) await stop();
-  return { url, timing, stop };
+  const endpoint = (path, options) => socketRequest(socketPath, path,
+    { ...options, headers: { ...options.headers, Authorization: 'Bearer ' + apiKey } });
+  return { ask: (input, schema) => local(input, endpoint, schema, model), socketPath, timing, stop };
 }

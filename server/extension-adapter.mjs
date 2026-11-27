@@ -1,10 +1,11 @@
 import { EventEmitter } from 'node:events';
 import { WebSocketServer } from 'ws';
-import { authorized } from './auth.mjs';
+import { realpathSync } from 'node:fs';
+import { frameCodec, nonce, protocol, sign, validNonce, verify } from '../extension/pairing.js';
 import { cdpTarget } from './cdp-target.mjs';
 import { HttpError } from './errors.mjs';
 
-function bridge(socket) {
+function bridge(socket, codec) {
   let sequence = 0;
   const pending = new Map();
   const events = new EventEmitter();
@@ -12,15 +13,13 @@ function bridge(socket) {
   socket.on('close', () => {
     for (const finish of pending.values()) finish(Error('Extension disconnected'));
   });
-  socket.on('message', bytes => {
-    let message;
-    try { message = JSON.parse(bytes); } catch { return socket.close(1003); }
-    if (!message || typeof message !== 'object') return socket.close(1003);
-    const { id, result, error, method, params, sessionId } = message;
-    if (method === 'ping') socket.send('{"method":"pong"}');
+  const send = (message, failed = () => socket.terminate()) =>
+    codec.send(message, frame => socket.send(frame, error => { if (error) failed(error); }), failed);
+  socket.on('message', bytes => codec.receive(bytes, ({ id, result, error, method, params, sessionId }) => {
+    if (method === 'ping') send({ method: 'pong' });
     else if (typeof method === 'string') events.emit(`${sessionId ?? ''}:${method}`, params);
     else pending.get(id)?.(error ? Error(error) : null, result);
-  });
+  }, () => socket.close(1003)));
   function call(op, details = {}) {
     if (socket.readyState !== socket.OPEN) return Promise.reject(Error('Extension disconnected'));
     const id = ++sequence;
@@ -36,7 +35,7 @@ function bridge(socket) {
         else resolve(result);
       }
       pending.set(id, finish);
-      socket.send(JSON.stringify({ id, op, ...details }), error => { if (error) finish(error); });
+      send({ id, op, ...details }, finish);
     });
   }
 
@@ -80,26 +79,54 @@ function bridge(socket) {
 
 export function extensionBrowser(server, token) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024 * 1024 });
+  const fixtureRoot = realpathSync(new URL('../fixtures', import.meta.url));
   let connection;
   let occupied = false;
-  let retiring;
   server.on('upgrade', (request, socket, head) => {
     const port = server.address().port;
     const protocols = request.headers['sec-websocket-protocol']?.split(/,\s*/);
     if (request.url !== '/v1/extension' || request.headers.host !== `127.0.0.1:${port}` ||
         !/^chrome-extension:\/\/[a-p]{32}$/.test(request.headers.origin ?? '') ||
-        protocols?.length !== 2 || protocols[0] !== 'fc-cdp-v1' || !authorized(`Bearer ${protocols[1]}`, token)) {
+        protocols?.length !== 1 || protocols[0] !== protocol) {
       return socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
     }
     if (connection) return socket.end('HTTP/1.1 409 Conflict\r\nConnection: close\r\n\r\n');
     wss.handleUpgrade(request, socket, head, ws => {
-      connection = bridge(ws);
-      ws.once('close', () => { connection = undefined; });
+      const service = nonce();
+      let client;
+      let state = 'hello';
+      const timer = setTimeout(() => ws.terminate(), 3000).unref();
+      ws.on('error', () => ws.terminate());
+      ws.once('close', () => {
+        clearTimeout(timer);
+        if (connection?.socket === ws) connection = undefined;
+      });
+      async function authenticate(bytes) {
+        try {
+          const message = JSON.parse(bytes);
+          if (state === 'hello' && message.method === 'hello' && validNonce(message.client)) {
+            state = 'signing';
+            client = message.client;
+            const proof = await sign(token, 'service', client, service, fixtureRoot);
+            state = 'authenticate';
+            ws.send(JSON.stringify({ method: 'challenge', service, fixtureRoot, proof }));
+          } else if (state === 'authenticate' && message.method === 'authenticate') {
+            state = 'verifying';
+            if (!await verify(token, message.proof, 'extension', client, service, fixtureRoot) ||
+                ws.readyState !== ws.OPEN || connection) return ws.close(1008);
+            clearTimeout(timer);
+            ws.off('message', authenticate);
+            const codec = frameCodec(token, client, service, fixtureRoot, 'service');
+            connection = bridge(ws, codec);
+            codec.send({ method: 'ready' }, frame => ws.send(frame), () => ws.terminate());
+          } else ws.close(1008);
+        } catch { ws.close(1008); }
+      }
+      ws.on('message', authenticate);
     });
   });
   return {
     async createTarget() {
-      await retiring?.catch(() => {});
       const peer = connection;
       if (!peer) throw new HttpError(503, 'extension_unpaired', 'Pair the browser extension with this service.');
       if (occupied) throw new HttpError(429, 'extension_busy', 'The browser extension has one working tab.');
@@ -112,19 +139,14 @@ export function extensionBrowser(server, token) {
       });
       try {
         await peer.call('open');
-        const target = await cdpTarget(root, { close });
-        target.retire = disposal => {
-          retiring = disposal;
-          disposal.finally(() => { if (retiring === disposal) retiring = undefined; }).catch(() => {});
-        };
-        return target;
+        return await cdpTarget(root, { close, freeze: () => peer.call('freeze'), teardown: () => peer.call('teardown'), shared: true });
       } catch (error) {
         await close().catch(() => {});
         throw error;
       }
     },
     close() {
-      connection?.socket.terminate();
+      for (const socket of wss.clients) socket.terminate();
       wss.close();
     },
   };

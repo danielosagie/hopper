@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { launch, run } from '../src/browser.mjs';
-import { local, startLocal } from '../src/model.mjs';
+import { startLocal } from '../src/model.mjs';
 import { load, measured } from '../src/timing.mjs';
 
 function gpu() {
@@ -29,7 +29,7 @@ try {
       '<label>Describe your experience with widgets <textarea required></textarea></label><button>Submit</button></form>' };
   result = await run(browser, entry, { full: 'Anorha Test', email: 'anorha.test@example.com', resume: 'anorha-test.pdf' }, {
     mode: 'local', reserveLoad: async () => {}, tokenizer: { encode: value => value.split(/\s+/) },
-    ask: (input, allowed) => local(input, runtime.url, allowed),
+    ask: (input, allowed) => runtime.ask(input, allowed),
   });
   delete result.tokens;
 } finally {

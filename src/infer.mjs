@@ -3,8 +3,8 @@ import { clean, parents, textOf } from './observe.mjs';
 const interactive = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'combobox',
   'listbox', 'textbox', 'searchbox', 'spinbutton', 'option', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'tab']);
 const popupNames = /listbox|menu|popover|calendar|datepicker|dropdown[_-]?menu|select2-results|autocomplete-popup|(?:^|[\s_-])(?:flyout(?:__content)?|select__menu|dropdown__content|dropdown-results)(?:$|[\s_-])/i;
-const commitWords = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
-const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
+export const commitWords = /\b(?:submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
+export const commitAttrs = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay)(?:$|[-_\s])/i;
 export const looksCommit = name => commitWords.test(clean(name));
 export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
 const challengeNode = node => /(?:recaptcha|hcaptcha|challenges\.cloudflare\.com|turnstile)/i.test(node.documentURL) ||
@@ -145,7 +145,7 @@ export function infer(observed, registry, { focus = false } = {}) {
     if (kind === 'button' && !a.role && node.children.some(c => /^(button|label|input|select|textarea)$/.test(c.tag))) continue;
     const info = describe(node, kind, tables);
     const commit = /^(submit|image)$/.test(a.type) ||
-      node.tag === 'button' && !a.type && Boolean(a.form || [...parents(node.parent)].find(p => p.tag === 'form')) ||
+      node.tag === 'button' && (!a.type || a.type === 'submit') && Boolean(a.form || [...parents(node.parent)].find(p => p.tag === 'form')) ||
       ['button', 'link', 'dropdown', 'option'].includes(kind) && (
         [info.label, info.own, a['aria-label'], a.value].some(looksCommit) ||
         [a.id, a.name, a['data-test'], a['data-testid'], a['data-et-name']].some(isCommitAttribute));

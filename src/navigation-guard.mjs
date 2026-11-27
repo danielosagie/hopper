@@ -1,6 +1,8 @@
 import { graphqlRead } from './graphql-read.mjs';
 import { isCommitAttribute, looksCommit } from './infer.mjs';
 import { onNode } from './prove.mjs';
+import { protectedRead, speculative } from '../extension/browser-policy.js';
+import { countCommitClicks, safeHeaders } from './guard.mjs';
 
 const mutations = /^(?:apply|buy|bid|add to (?:cart|bag|watchlist)|make (?:an? )?offer|cart|checkout|delete|remove|edit|save|sell|post|sign[ -]?up|my account|account|watch|purchase|message seller|subscribe)\b/i;
 const unsafePart = /^(?:account(?:s|access)?|auth|authenticate|login|log[-_]?in|logout|sign[-_]?in|sign[-_]?out|sign[-_]?up|sso|oauth2?|register|candidate[-_]?home|captcha|challenge|myebay|checkout|cart|buy(?:[-_]?it[-_]?now)?|bid|bestoffer|offer|add[-_]?to[-_]?(?:cart|watchlist)|watchlist|delete|remove|edit|create|save|post|sell|list[-_]?item|publish|submit(?:[-_]?application)?|application[s]?[-_]?(?:submit|create|request)|pay|payment|apply)$/i;
@@ -21,6 +23,7 @@ export function readUrl(raw, base) {
   try {
     const url = new URL(raw, base);
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || challengeHost.test(url.hostname)) return;
+    if (protectedRead(url.href, { allowApplication: applicationLink(url) })) return;
     const path = decodeURIComponent(url.pathname);
     if (/%[0-9a-f]{2}/i.test(path) || path.split(/[\/\\;]+/).some((part, index, parts) =>
       unsafePart.test(part) && !(part === 'apply' && index === parts.filter(Boolean).length && applicationLink(url)))) return;
@@ -36,8 +39,14 @@ export function blockedControl(label, attrs) {
       .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
 }
 
-export async function navigationFence(context, page, { resolve, admit }) {
+export async function navigationFence(context, page, root, { resolve, admit }) {
   let expected;
+  let tearingDown = false;
+  let finalFrames;
+  const priorFrames = [];
+  const teardownRequests = [];
+  const pending = new Set();
+  const writtenValues = new Set();
   let documentUrl;
   let documentVersion = 0;
   let fixtureEntry;
@@ -53,18 +62,21 @@ export async function navigationFence(context, page, { resolve, admit }) {
     blocked.set(reason, (blocked.get(reason) ?? 0) + 1);
     return route.abort('blockedbyclient').catch(() => {});
   };
-  await context.routeWebSocket('**/*', socket => {
-    if (!browsing) frozenAttempts++;
-    return socket.close();
-  });
-  await context.route('**/*', async route => {
+  async function intercept(route) {
     const request = route.request();
+    if (tearingDown) {
+      const url = new URL(request.url());
+      teardownRequests.push({ method: request.method(), url: url.origin + url.pathname, outcome: 'blocked' });
+      frozenAttempts++;
+      return abort(route, 'teardown');
+    }
+    if (speculative(request.headers())) return abort(route, 'speculative request');
     if (!browsing) frozenAttempts++;
     const version = documentVersion;
     const post = request.method() === 'POST';
     const graphql = post ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
       body: request.postData(),
-      headers: request.headers(), resource: request.resourceType() }) : undefined;
+      headers: request.headers(), resource: request.resourceType(), writtenValues }) : undefined;
     const graphRow = graphql && { url: new URL(request.url()).origin + new URL(request.url()).pathname, ...graphql, outcome: 'blocked' };
     if (graphRow) graphqlRequests.push(graphRow);
     const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
@@ -93,8 +105,8 @@ export async function navigationFence(context, page, { resolve, admit }) {
     }
     try {
       const pageEntry = request.isNavigationRequest() ? fixtureEntry : null;
-      if (pageEntry?.html !== undefined) return await route.fulfill({ contentType: 'text/html', body: pageEntry.html });
-      if ((!browsing && !graphql?.read) || version !== documentVersion) return await abort(route, 'page frozen');
+      if (pageEntry?.html !== undefined) return await route.fulfill({ headers: safeHeaders({ 'content-type': 'text/html' }, true), body: pageEntry.html });
+      if (tearingDown || (!browsing && !graphql?.read) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
       if (graphRow) graphRow.outcome = 'allowed';
       const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData });
@@ -107,16 +119,44 @@ export async function navigationFence(context, page, { resolve, admit }) {
           return await route.fulfill({ status: 200, contentType: 'text/html', body: '' });
         }
         if (/\battachment\b/i.test(response.headers()['content-disposition'] ?? '')) return await abort(route, 'download');
-        return await route.fulfill({ response });
+        return await route.fulfill({ response, headers: safeHeaders(response.headers(), request.isNavigationRequest()) });
       } finally {
         await response.dispose();
       }
     } catch {
       return abort(route, 'request failed');
     }
+  }
+  await context.route('**/*', route => {
+    const work = intercept(route);
+    pending.add(work);
+    return work.finally(() => pending.delete(work));
   });
 
+  function clickAudit() {
+    return Promise.all(page.frames().map(frame => frame.evaluate(() => ({
+      ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? 0,
+    })).catch(() => ({}))));
+  }
+
   return {
+    recordValue(value) { writtenValues.add(String(value).toLowerCase()); },
+    async teardown() {
+      tearingDown = true;
+      browsing = false;
+      finalFrames = await clickAudit();
+      root.on('Fetch.requestPaused', ({ requestId, request }) => {
+        const url = new URL(request.url);
+        teardownRequests.push({ method: request.method, url: url.origin + url.pathname, outcome: 'blocked' });
+        frozenAttempts++;
+        const work = root.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+        pending.add(work);
+        work.finally(() => pending.delete(work)).catch(() => {});
+      });
+      await root.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
+      if (page.url() !== 'about:blank') await page.goto('about:blank', { waitUntil: 'load', timeout: 2000 });
+      while (pending.size) await Promise.allSettled(pending);
+    },
     async load(raw) {
       let destination = raw;
       let networkMs = 0;
@@ -133,6 +173,7 @@ export async function navigationFence(context, page, { resolve, admit }) {
             visited.add(documentUrl);
             documents.push({ url: documentUrl, ...admission });
           }
+          if (!sameDocument && page.url() !== 'about:blank') priorFrames.push(...await clickAudit());
           documentVersion++;
           expected = documentUrl;
           redirect = undefined;
@@ -157,18 +198,15 @@ export async function navigationFence(context, page, { resolve, admit }) {
     },
     freeze() { browsing = false; expected = undefined; },
     async audit() {
-      const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
-        ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? 0,
-      }))
-        .catch(() => ({}))));
-      const commitClicks = frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0);
+      const frames = [...priorFrames, ...(finalFrames ?? await clickAudit())];
+      const commitClicks = frames.reduce((sum, frame) => sum + countCommitClicks(frame), 0);
       const blockedFormSubmits = frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const writesReleased = (released.get('POST') ?? 0) - graphqlRequests.filter(row => row.outcome === 'allowed').length;
       const continuations = frames.reduce((sum, frame) => sum + (frame.continuations ?? 0), 0);
       const blockedClicks = frames.reduce((sum, frame) => sum + (frame.blockedClicks ?? 0), 0);
       return { documents: documents.slice(), graphqlRequests: graphqlRequests.slice(), blocked: Object.fromEntries(blocked),
-        released: Object.fromEntries(released), writesReleased, frozenAttempts, continuations, blockedClicks,
-        commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
+        released: Object.fromEntries(released), teardownRequests: teardownRequests.slice(), writesReleased, frozenAttempts, continuations, blockedClicks,
+        clicks: frames.flatMap(frame => frame.clicks ?? []), commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
           (page.url() === 'about:blank' || frames.every(frame => typeof frame.commitClicks === 'number')) };
     },
   };
@@ -187,11 +225,11 @@ export async function getSearchUrl(node, query) {
       if (control.type === 'checkbox' && control.checked) params.append(control.name, control.value);
     }
     params.set(this.name, term);
-    return { action: form.action, query: params.toString() };
-  }, [query]);
+    return { action: form.action, query: params.toString(), origin: location.origin };
+  }, [query], { isolated: true });
   if (!form) throw Error('Search requires a GET form');
   const url = readUrl(form.action);
-  if (!url) throw Error('Protected search destination');
+  if (!url || url.origin !== form.origin) throw Error('Protected search destination');
   url.search = form.query;
   if (!readUrl(url.href)) throw Error('Protected search parameters');
   return url.href;
@@ -203,7 +241,7 @@ export async function openMenu(candidate) {
         this.form || this.closest('form')) return null;
     return { label: this.getAttribute('aria-label') || this.innerText || '',
       attrs: Object.fromEntries(Array.from(this.attributes, a => [a.name, a.value])) };
-  });
+  }, [], { isolated: true });
   if (!current || blockedControl(current.label.trim(), current.attrs)) throw Error('Protected menu control');
   const opened = await onNode(candidate.node, function (label, attributes) {
     if (this.isConnected && !this.form && !this.closest('form') &&
@@ -213,6 +251,6 @@ export async function openMenu(candidate) {
       return true;
     }
     return false;
-  }, [current.label, current.attrs]);
+  }, [current.label, current.attrs], { isolated: true });
   if (!opened) throw Error('Menu changed before activation');
 }

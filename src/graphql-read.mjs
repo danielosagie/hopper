@@ -4,14 +4,23 @@ const graphqlName = /^[_A-Za-z][_0-9A-Za-z]*$/;
 const blockedEndpoint = /(?:^|\/)(?:upload[^/]*|submit[^/]*|publish|save|delete|write|create|login|sign[-_]?in)(?:\/|$)/i;
 const override = /^(?:_?method|cmd|action|task|x-(?:http-)?method(?:-override)?|content-encoding|content-disposition)$/i;
 const writeField = /^(?:upload(?:File|Resume|Attachment)|submit(?:Form|Application)|(?:create|save|update|delete)Application)$/i;
+const persistedField = /^(?:persisted[_-]?query(?:[_-]?hash)?|(?:sha256|document|query)?hash|query[_-]?id|doc[_-]?id|document[_-]?id)$/i;
+const urlGraphqlField = /^(?:query|variables|extensions|id)$/i;
+const base64 = /[A-Za-z0-9+/_-]{80,}={0,2}/;
 const envelopeKeys = new Set(['query', 'operationName', 'variables']);
 
 // The HTTP body is classified before any request goes to the network.
-export function graphqlRead({ url, pageUrl, body, headers, resource }) {
+export function graphqlRead({ url, pageUrl, body, headers, resource, writtenValues }) {
   const operations = new Set();
   const decision = reason => ({ operationNames: [...operations], read: reason === undefined, reason });
   try {
     const destination = new URL(url);
+    if ([...destination.searchParams.keys()].some(key => {
+      const name = key.split('[', 1)[0];
+      return urlGraphqlField.test(name) || persistedField.test(name);
+    })) {
+      return decision('GraphQL document or metadata in URL');
+    }
     const type = Object.entries(headers).find(([key]) => key.toLowerCase() === 'content-type')?.[1]
       ?.split(';', 1)[0].trim().toLowerCase();
     if (typeof body !== 'string' || !body.length || Buffer.byteLength(body) > 262144 ||
@@ -21,6 +30,27 @@ export function graphqlRead({ url, pageUrl, body, headers, resource }) {
     const batch = Array.isArray(value) ? value : [value];
     let reason = batch.length && batch.length <= 20 ? undefined : 'invalid GraphQL batch';
     for (const item of batch.slice(0, 20)) {
+      const values = [item];
+      while (values.length) {
+        const current = values.pop();
+        if (!current || typeof current !== 'object') continue;
+        for (const [key, value] of Object.entries(current)) {
+          if (persistedField.test(key)) reason ??= 'persisted GraphQL document';
+          if (value && typeof value === 'object') values.push(value);
+        }
+      }
+      if (writtenValues?.size && item?.variables) {
+        const variables = [item.variables];
+        while (variables.length) {
+          const variable = variables.pop();
+          if (variable && typeof variable === 'object') variables.push(...Object.values(variable));
+          else if (variable != null) {
+            const text = String(variable).toLowerCase();
+            if (typeof variable === 'string' && base64.test(variable) ||
+                [...writtenValues].some(value => value && text.includes(value))) reason ??= 'GraphQL variables contain form data';
+          }
+        }
+      }
       if (typeof item?.operationName === 'string' && graphqlName.test(item.operationName)) operations.add(item.operationName);
       if (typeof item?.query !== 'string') {
         reason ??= 'missing GraphQL document';

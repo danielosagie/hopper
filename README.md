@@ -103,7 +103,7 @@ Session actions are `fill`, `choose`, `check`, `date`, and `upload`. File select
 
 Headless Chromium is the default. The extension in `extension/` forwards the same CDP commands to a dedicated tab. Pair it through its options using the service port and the local `pairing-token` file. Pass `adapter: 'extension'` on sessions or fills. A tray app can call the local HTTP API or SDK. The two browser drivers in this repo are headless Chromium and the extension.
 
-Dry mode changes fields in the browser. The guard blocks commit clicks and native form submits. The fence blocks writes and uploads. It can admit parsed same-origin, read-only GraphQL queries during page load. Navigation, URL extraction, and goal runs check robots.txt. Navigation allows at most one model call per document and three per goal. The same goal limit covers model calls for binding and extraction in `/v1/do`.
+Dry mode changes fields in the browser. The guard blocks commit clicks and native form submits. The fence blocks writes and uploads. Headless fill can admit same-origin GraphQL queries with a plain body document. The extension blocks HTTP writes at its debugger before they reach the network. Each adapter keeps interception active while closing the tab. Navigation, URL extraction, and goal runs check robots.txt. Navigation allows at most one model call per document and three per goal. The same goal limit covers model calls for binding and extraction in `/v1/do`.
 
 With model mode enabled, `/v1/fill` can queue a background Claude CLI check. The check receives the form questions and supplied values.
 

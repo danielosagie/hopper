@@ -2,9 +2,20 @@
   "manifest_version": 3,
   "name": "Form Compiler bridge",
   "version": "0.1.0",
-  "minimum_chrome_version": "125",
-  "permissions": ["debugger", "storage", "declarativeNetRequest"],
-  "host_permissions": ["http://127.0.0.1/*"],
-  "background": { "service_worker": "worker.js" },
+  "minimum_chrome_version": "128",
+  "permissions": [
+    "debugger",
+    "storage",
+    "declarativeNetRequest",
+    "tabs",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
   "options_page": "pair.html"
 }
