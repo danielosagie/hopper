@@ -29,8 +29,15 @@ async function jobSite(t) {
     '<label>Last name <input name="lastName" autocomplete="family-name"></label>' +
     '<label>Email <input type="email" name="email" required></label>' +
     '<label>Preferred pronouns <input name="pronouns" required></label>' +
+    '<div><label id="gender-label">Gender</label><div id="gender" role="combobox" tabindex="0" ' +
+    'aria-labelledby="gender-label" aria-controls="gender-options" aria-expanded="false">Select</div>' +
+    '<div id="gender-options" role="listbox" hidden><div role="option">I do not want to answer</div>' +
+    '<div role="option">Self describe</div></div></div>' +
     '<label>' + question + '<input name="preference"></label>' +
-    '<button type="submit">Submit application</button></form></main>';
+    '<button type="submit">Submit application</button></form></main>' +
+    '<script>const picker=document.querySelector("#gender"), menu=document.querySelector("#gender-options");' +
+    'picker.onclick=()=>{menu.hidden=!menu.hidden;picker.setAttribute("aria-expanded",String(!menu.hidden));};' +
+    'menu.onclick=event=>{picker.textContent=event.target.textContent;menu.hidden=true;picker.setAttribute("aria-expanded","false");};</script>';
   const pages = {
     '/board': '<title>Jobs at Example</title><main><h1>Careers</h1>' +
       '<a href="/jobs/alpha">Software Engineer Alpha<span class="location">New York</span></a>' +
@@ -94,7 +101,11 @@ test('resumes a killed task and proves shared answers from captured pages with n
   assert.equal(initial.applications[1].attempts.length, 1);
   const group = initial.answersNeeded.find(row => row.question === 'Preferred pronouns');
   assert.equal(group.occurrences.length, 2);
-  assert.equal((await second.client.tasks.answer(id, { [group.id]: 'they/them' })).status, 'refilling');
+  const gender = initial.answersNeeded.find(row => row.question === 'Gender');
+  assert.equal(gender.occurrences.length, 2);
+  assert.deepEqual(gender.options, ['I do not want to answer', 'Self describe']);
+  await assert.rejects(second.client.tasks.answer(id, { [gender.id]: 'Skip' }), { status: 400 });
+  assert.equal((await second.client.tasks.answer(id, { [group.id]: 'they/them', [gender.id]: gender.options[0] })).status, 'refilling');
   const final = await until(() => second.client.tasks.get(id), task => task.status === 'complete');
   assert.equal(final.progress.refillsDone, 2);
   assert.ok(!final.answersNeeded.some(row => row.id === group.id));
@@ -107,6 +118,9 @@ test('resumes a killed task and proves shared answers from captured pages with n
     assert.equal(proof.asked, 'they/them');
     assert.equal(proof.onPage, proof.asked);
     assert.equal(proof.match, true);
+    const choice = run.proof.find(row => row.label === gender.question);
+    assert.equal(choice.onPage, gender.options[0]);
+    assert.equal(choice.match, true);
     assert.equal(run.safety.submits, 0);
     assert.equal(run.safety.writesReleased, 0);
   }

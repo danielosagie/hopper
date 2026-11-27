@@ -64,7 +64,7 @@ function viewTask(task, full) {
     wallMs: (finishedAt ?? Date.now()) - createdAt, limits, modelCalls, recoveries, passes, progress: statusTotals(task, units) };
   return full ? { ...result, boards: task.boards.map(({ roles, ...board }) => ({ ...board, roleCount: roles?.length ?? 0 })),
     roles: task.roles ?? [], ranking: task.batches?.map(({ roles, scores, ...batch }) => ({ ...batch, size: roles.length })),
-    applications, answersNeeded: groupQuestions(applications) } : result;
+    applications, refills: task.refills ?? [], answersNeeded: groupQuestions(applications) } : result;
 }
 
 function resultFor(run) {
@@ -208,10 +208,15 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     const { id, url } = application.role;
     const prior = store.get(attempt.runId);
     const previouslySaved = prior?.proof && (prior.status !== 'error' || prior.error);
-    const answers = Object.values(task.answers).flatMap(({ occurrences, value }) =>
-      occurrences.filter(row => row.applicationId === id).map(row => ({ ...row, value })));
+    const answers = new Map();
+    for (const { occurrences, value } of Object.values(task.answers).sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0))) {
+      for (const row of occurrences) if (row.applicationId === id) {
+        answers.set(JSON.stringify([row.step, row.identity]), { ...row, value });
+      }
+    }
     const run = previouslySaved ? prior : await service.perform({ url, goal: 'Fill the job application', data: task.profile,
-      stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, ask: phase === 'refilling' ? undefined : model, answers });
+      stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, questionVersion: task.questionVersion,
+      ask: phase === 'refilling' ? undefined : model, answers: [...answers.values()] });
     const result = resultFor(run);
     if (!result.commitControl || run.error) return { error: run.error ?? run.gate ?? 'Submit control was unavailable', result };
     return { result };
@@ -310,7 +315,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     create(input) {
       const createdAt = Date.now();
       const task = { ...taskInput(input), id: randomUUID(), createdAt, status: 'discovering',
-        answers: {}, limits: { wallMs, modelCalls: modelLimit }, modelCalls: 0, recoveries: 0,
+        answers: {}, questionVersion: 2, limits: { wallMs, modelCalls: modelLimit }, modelCalls: 0, recoveries: 0,
         passes: [{ kind: 'initial', startedAt: createdAt }] };
       save(task);
       tasks.set(task.id, task);
@@ -331,7 +336,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         if (!group) throw badRequest('Unknown question ID ' + id);
         const occurrences = new Map([...(previous?.occurrences ?? []), ...group.occurrences].map(row =>
           [JSON.stringify([row.applicationId, row.step, row.identity]), row]));
-        return [id, { ...group, occurrences: [...occurrences.values()], value: answerValue(group, value) }];
+        return [id, { ...group, occurrences: [...occurrences.values()], value: answerValue(group, value), updatedAt: Date.now() }];
       });
       const affected = new Set();
       for (const [id, update] of updates) {

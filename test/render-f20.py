@@ -97,7 +97,7 @@ def build_pane(clips, directory):
             video_filter += ',tpad=stop_mode=clone:stop_duration=0.2'
         else:
             source = ['-f', 'lavfi', '-i', f'color=c=0x182326:s={PANE_W}x{PANE_H}:r={FPS}']
-            video_filter = draw('Application tabs appear during filling', '(w-tw)/2', '(h-th)/2', 23, '0xb2c3bf')
+            video_filter = f'fps={FPS},setsar=1'
         ffmpeg(*source, '-t', f'{duration:.3f}', '-vf', video_filter, *encode(24), destination)
         outputs.append(destination)
     pane = directory / 'application-panes.mp4'
@@ -109,7 +109,7 @@ def features(events):
     return {row['name']: row['at'] for row in events if not row.get('video')}
 
 
-def sections(anchors, begin, end, first_form):
+def sections(anchors, begin, end, first_form, speed):
     split = anchors.get('initial-complete', end)
     typed = anchors.get('refill-posted', split)
     refilled = anchors.get('refills-complete', end)
@@ -119,8 +119,7 @@ def sections(anchors, begin, end, first_form):
                  (typed, refilled, 'Refill from captured pages and check the answers'),
                  (refilled, proof, 'Review the updated approval queue'),
                  (proof, end, 'Compare answers with the page and check the audit')]
-    over = (end - begin) / 1000 > 230
-    speed = max(2, math.ceil((end - begin) / 180000)) if over else 1
+    over = speed > 1
     for first, last, label in intervals:
         if last <= first:
             continue
@@ -138,7 +137,7 @@ def sections(anchors, begin, end, first_form):
             yield first, last, 1, label
 
 
-def composite(path, pane, dashboard_begin, begin, end, intervals, output, directory):
+def composite(path, pane, dashboard_begin, begin, intervals, output, directory):
     renders = []
     for index, (start, stop, speed, label) in enumerate(intervals):
         duration = (stop - start) / 1000
@@ -147,15 +146,21 @@ def composite(path, pane, dashboard_begin, begin, end, intervals, output, direct
         browser = draw('Chromium on WSLg  /  Application', 964, 30, 24)
         note = draw(label, 22, 774, 30)
         rate = draw(f'{speed}× speed' if speed > 1 else 'Real time', 22, 823, 22, '0xb2c3bf')
-        filters = (
-            f'[0:v]scale={PANE_W}:{PANE_H},setsar=1,fps={FPS},tpad=stop_mode=clone:stop_duration=3[left];'
-            f'[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=4[right];'
-            f'[left][right]hstack=shortest=1,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:77:color=0x182326,'
-            f'{title},{browser},{note},{rate},setpts=PTS/{speed},fps={FPS}[video]'
-        )
-        ffmpeg('-ss', f'{(start-dashboard_begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', path,
-               '-ss', f'{(start-begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', pane,
-               '-filter_complex_threads', 2, '-filter_complex', filters, '-map', '[video]',
+        solo = label.startswith(('Review', 'Compare'))
+        dashboard_source = ['-ss', f'{(start-dashboard_begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', path]
+        if solo:
+            source = dashboard_source
+            filters = (f'[0:v]scale=1044:676,setsar=1,fps={FPS},tpad=stop_mode=clone:stop_duration=3,'
+                       f'pad={WIDTH}:{HEIGHT}:(ow-iw)/2:77:color=0x182326,{title},{note},{rate},setpts=PTS/{speed},fps={FPS}[video]')
+        else:
+            source = dashboard_source + ['-ss', f'{(start-begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', pane]
+            filters = (
+                f'[0:v]scale={PANE_W}:{PANE_H},setsar=1,fps={FPS},tpad=stop_mode=clone:stop_duration=3[left];'
+                f'[1:v]fps={FPS},tpad=stop_mode=clone:stop_duration=4[right];'
+                f'[left][right]hstack=shortest=1,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:77:color=0x182326,'
+                f'{title},{browser},{note},{rate},setpts=PTS/{speed},fps={FPS}[video]'
+            )
+        ffmpeg(*source, '-filter_complex_threads', 2, '-filter_complex', filters, '-map', '[video]',
                '-t', f'{duration/speed:.3f}', *encode(), result)
         renders.append(result)
     join(renders, output, directory)
@@ -170,47 +175,79 @@ def output_time(segments, at):
     return previous
 
 
+def session(scratch, followup=False):
+    file = 'video-followup.jsonl' if followup else 'video.jsonl'
+    events = [json.loads(line) for line in (scratch / file).read_text().splitlines()]
+    anchors = features(events)
+    start = next(row for row in events if row['name'] == 'dashboard-open')
+    dashboard = scratch / 'video' / start['video']
+    begin = max(anchors.get('start-task', anchors['initial-complete']) - 1700, start['at'] + 350)
+    end = min(anchors['dashboard-end'], start['at'] + int(probe(dashboard) * 1000))
+    return events, anchors, start['at'], dashboard, begin, end
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('scratch', type=Path)
     parser.add_argument('evidence', type=Path)
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
-    events = [json.loads(line) for line in (args.scratch / 'video.jsonl').read_text().splitlines()]
     runs = json.loads((args.evidence / 'runs.json').read_text())
-    anchors = features(events)
-    start = next(row for row in events if row['name'] == 'dashboard-open')
-    dashboard = args.scratch / 'video' / start['video']
-    begin = max(anchors['start-task'] - 1700, start['at'] + 350)
-    end = min(anchors['dashboard-end'], start['at'] + int(probe(dashboard)*1000))
+    events, anchors, started, dashboard, begin, end = session(args.scratch)
+    has_followup = (args.scratch / 'video-followup.jsonl').is_file()
+    duration = end - begin
+    if has_followup:
+        extra, extra_anchors, extra_started, extra_dashboard, extra_begin, extra_end = session(args.scratch, True)
+        end = min(end, anchors['proof-view'])
+        duration = end - begin + extra_end - extra_begin
+
+    speed = max(2, math.ceil(duration / 165000)) if duration > 230000 else 1
     clips = list(measured_panes(events, dashboard, runs, begin, end))
     first_form = next(first for first, _, row in clips if row)
-    intervals = list(sections(anchors, begin, end, first_form))
+    first_visible = next((last - min(1500, (last - first) // 3) for first, last, row in clips
+                          if row and last - first > 4500), first_form + 2600)
+    intervals = list(sections(anchors, begin, end, first_form, speed))
     output = args.evidence / 'long-task.mp4'
     with tempfile.TemporaryDirectory(prefix='fc-f20-render-') as work:
         directory = Path(work)
         pane = build_pane(clips, directory)
-        composite(dashboard, pane, start['at'], begin, end, intervals, output, directory)
+        main_cut = directory / 'initial.mp4' if has_followup else output
+        composite(dashboard, pane, started, begin, intervals, main_cut, directory)
+        if has_followup:
+            second_dir = directory / 'followup'
+            second_dir.mkdir()
+            extra_clips = list(measured_panes(extra, extra_dashboard, runs, extra_begin, extra_end))
+            extra_intervals = list(sections(extra_anchors, extra_begin, extra_end, extra_begin, speed))
+            extra_pane = build_pane(extra_clips, second_dir)
+            extra_cut = directory / 'followup.mp4'
+            composite(extra_dashboard, extra_pane, extra_started, extra_begin, extra_intervals, extra_cut, second_dir)
+            join([main_cut, extra_cut], output, directory)
+            proof_time = probe(main_cut) + output_time(extra_intervals, extra_anchors['proof-view'])
+        else:
+            extra_intervals = []
+            proof_time = output_time(intervals, anchors['proof-view'])
         chapters = [
-            (begin, 4), (first_form + 700, 5), (anchors['initial-complete'] + 500, 4),
-            (anchors.get('type-answers', anchors['initial-complete']) + 900, 5),
-            (anchors.get('refill-posted', anchors['initial-complete']) + 1500, 4),
-            (anchors['proof-view'] + 200, 5),
+            (output_time(intervals, begin), 4), (output_time(intervals, first_visible - 1800), 5),
+            (output_time(intervals, anchors['initial-complete'] + 500), 4),
+            (output_time(intervals, anchors.get('type-answers', anchors['initial-complete']) + 900), 5),
+            (output_time(intervals, anchors.get('refill-posted', anchors['initial-complete']) + 1500), 4),
+            (proof_time + .3, 5),
         ]
         highlights = []
-        for index, (at, duration) in enumerate(chapters):
+        for index, (at, clip_duration) in enumerate(chapters):
             destination = directory / f'highlight-{index}.mp4'
-            ffmpeg('-ss', f'{output_time(intervals, at):.3f}', '-i', output, '-t', duration, *encode(), destination)
+            ffmpeg('-ss', f'{at:.3f}', '-i', output, '-t', clip_duration, *encode(), destination)
             highlights.append(destination)
         join(highlights, args.evidence / 'highlight.mp4', directory)
-    stills = [('filling', first_form + 2600), ('approval-queue', anchors['initial-complete'] + 1100),
-              ('proof-audit', anchors['proof-view'] + 800)]
+    stills = [('filling', output_time(intervals, first_visible)),
+              ('approval-queue', output_time(intervals, anchors['initial-complete'] + 1100)),
+              ('proof-audit', proof_time + .8)]
     for name, at in stills:
-        ffmpeg('-ss', f'{output_time(intervals, at):.3f}', '-i', output, '-frames:v', 1, args.evidence / (name + '.png'))
+        ffmpeg('-ss', f'{at:.3f}', '-i', output, '-frames:v', 1, args.evidence / (name + '.png'))
     receipt = {'videoSeconds': probe(output), 'highlightSeconds': probe(args.evidence / 'highlight.mp4'),
-               'chapters': [{'from': start, 'to': stop, 'speed': speed, 'label': label}
-                            for start, stop, speed, label in intervals]}
-    (args.evidence / 'video-timeline.json').write_text(json.dumps(receipt, indent=2) + '\n')
+               'chapters': [{'from': start, 'to': stop, 'speed': rate, 'label': label}
+                            for start, stop, rate, label in intervals + extra_intervals]}
+    (args.evidence / 'video-timeline.json').write_text(json.dumps(receipt, indent=2) + chr(10))
 
 
 if __name__ == '__main__':

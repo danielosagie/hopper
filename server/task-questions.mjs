@@ -5,8 +5,9 @@ const relative = /\b(?:this|our|us|here|role|job|position|company|office|relocat
 // Phrasing shared across employers can still refer to a different role or policy.
 const common = /\b(?:first name|last name|full name|pronouns|preferred name|email address|phone number|linkedin|github|portfolio|website|gender|ethnicity|race|hispanic|latino|veteran status|disability status|start date|years of (?:professional |software (?:development|engineering) )?experience|legally authori[sz]ed to work in the united states|sponsorship.*(?:united states|u\.s\.))\b/i;
 
-export function questionIdentity(question, kind, type, options) {
-  return JSON.stringify([normalize(question), kind, type ?? '', (options ?? []).map(normalize).sort()]);
+function questionIdentity(question, kind, type, options, version) {
+  const shape = JSON.stringify([normalize(question), kind, type ?? '', (options ?? []).map(normalize).sort()]);
+  return version === 2 ? createHash('sha256').update(shape).digest('hex') : shape;
 }
 
 export function answerable(need) {
@@ -35,21 +36,22 @@ export function groupQuestions(applications) {
     a.question.localeCompare(b.question));
 }
 
-function controlQuestion(control) {
+function controlQuestion(control, version) {
   if (!control || control.kind === 'file' || control.kind === 'toggle' && normalize(control.label) !== normalize(control.question)) return {};
   const type = (control.backing ?? control.node)?.attrs.type;
   const options = control.kind === 'choice' ? control.choices.map(choice => choice.label) : control.options;
-  return { kind: control.kind, type, identity: questionIdentity(control.question, control.kind, type, options) };
+  return { kind: control.kind, type, identity: questionIdentity(control.question, control.kind, type, options, version) };
 }
 
-export function taskFieldAnswers(answers, step) {
+export function taskFieldAnswers(answers, step, version) {
   return {
-    explicitAnswer(control, fields) {
-      const identity = controlQuestion(control).identity;
-      const answer = answers?.find(answer => answer.step === step && answer.identity === identity);
-      if (answer && fields.filter(field => controlQuestion(field).identity === identity).length === 1) return answer.value;
-    },
-    questionDetails: (control, field) => ({ ...controlQuestion(control), asked: field.asked, explicit: field.key === 'task_question' || undefined }),
+    explicitAnswer: answers?.length ? (control, fields) => {
+      const identity = controlQuestion(control, version).identity;
+      const answer = answers.find(answer => answer.step === step && answer.identity === identity);
+      if (answer && fields.filter(field => controlQuestion(field, version).identity === identity).length === 1) return answer.value;
+    } : undefined,
+    questionDetails: (control, field) => ({ ...controlQuestion(control, version), asked: field.asked,
+      explicit: field.key === 'task_question' || undefined }),
     inspectOptions: control => control?.kind === 'dropdown' && common.test(control.question),
   };
 }

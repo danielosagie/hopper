@@ -587,7 +587,7 @@ function taskPage(first, request) {
     revision = key;
     const counts = element('dl', undefined, 'metrics');
     for (const [name, value] of [
-      ['Boards', p.boardsDone + ' / ' + p.boards], ['Roles found', p.rolesFound], ['Kept', p.rolesKept],
+      ['Boards checked', p.boardsDone + ' / ' + p.boards], ['Roles found', p.rolesFound], ['Kept', p.rolesKept],
       ['Applications done', p.applicationsDone + ' / ' + p.rolesKept], ['At submit control', p.atBoundary],
       ...(p.refills ? [['Refills', p.refillsDone + ' / ' + p.refills]] : []),
     ]) {

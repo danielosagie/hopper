@@ -12,6 +12,7 @@ import { pause, swapReady } from '../src/timing.mjs';
 if (process.env.DISPLAY !== ':0') throw Error('Use DISPLAY=:0 for the headed WSLg recording.');
 const scratch = process.env.FC_F20_SCRATCH ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
 const directory = resolve(process.env.FC_F20_EVIDENCE ?? 'evidence/f20');
+const followup = process.argv.includes('--followup');
 await mkdir(scratch, { recursive: true });
 const boardInput = join(directory, 'task.json');
 const record = resolve(scratch, 'video');
@@ -19,7 +20,7 @@ const state = resolve(scratch, 'state');
 const json = async name => JSON.parse(await readFile(join(directory, name), 'utf8'));
 const save = (name, data) => writeFile(join(directory, name), JSON.stringify(data, null, 2) + '\n');
 const append = (name, data) => appendFile(join(directory, name), JSON.stringify(data) + '\n');
-const event = (name, data = {}) => appendFile(join(scratch, 'video.jsonl'), JSON.stringify({ name, at: Date.now(), ...data }) + '\n');
+const event = (name, data = {}) => appendFile(join(scratch, followup ? 'video-followup.jsonl' : 'video.jsonl'), JSON.stringify({ name, at: Date.now(), ...data }) + '\n');
 await event('runner', { scratch });
 console.log('Scratch:', scratch);
 
@@ -85,7 +86,7 @@ const preparePage = async ({ page }) => {
 
 function fakeAnswer(group) {
   const options = group.options?.filter(option => !/^(?:select|choose)\b/i.test(option));
-  const decline = options?.find(option => /decline to (?:self.identify|answer|disclose)|prefer not to (?:say|answer|disclose|self.identify)|do not wish to (?:answer|self.identify|disclose)|don't wish to/i.test(option));
+  const decline = options?.find(option => /decline to (?:self.identify|answer|disclose)|prefer not to (?:say|answer|disclose|self.identify)|do not (?:wish|want) to (?:answer|self.identify|disclose)|don't wish to/i.test(option));
   const question = group.question.toLowerCase();
   if (group.kind === 'toggle') return;
   if (decline) return decline;
@@ -97,32 +98,35 @@ function fakeAnswer(group) {
 
 try {
   await swapReady();
-  service = await startServer({ directory: state, port: 0, cloudVerification: false, admitNavigation, reserveTaskDocument,
+  service = await startServer({ directory: state, port: 0, model: !followup, cloudVerification: false, admitNavigation, reserveTaskDocument,
     browser: () => playwrightBrowser({ headed: true, args, recordVideo, preparePage }) });
   await service.modelReady;
   const token = (await readFile(service.tokenPath, 'utf8')).trim();
   const client = createClient({ baseUrl: service.url, token });
   const modelDeadline = Date.now() + 360000;
   let health = (await client.health()).model;
-  while (health.status !== 'ready' && Date.now() < modelDeadline) {
+  while (!followup && health.status !== 'ready' && Date.now() < modelDeadline) {
     await pause(1000);
     health = (await client.health()).model;
   }
   console.log('Model:', health.status);
-  if (health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
+  if (!followup && health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
   dashboard = await launch(args, true);
   const context = await dashboard.newContext({ viewport: { width, height }, recordVideo });
   const started = Date.now();
   const page = await context.newPage();
   await event('dashboard-open', { at: started, video: basename(await page.video().path()) });
-  await page.goto(service.url + '/#tasks');
+  const initialTask = followup ? await json('initial.json') : undefined;
+  await page.goto(service.url + '/#tasks' + (followup ? '/' + initialTask.id : ''));
   await page.getByLabel('Local bearer token').fill(token);
   await page.getByRole('button', { name: 'Open', exact: true }).click();
-  await page.getByLabel('Task JSON file').setInputFiles(boardInput);
-  await pause(1000);
-  await event('start-task');
-  await page.getByRole('button', { name: 'Start task' }).click();
-  await page.waitForURL(/#tasks\/[a-f0-9-]+$/);
+  if (!followup) {
+    await page.getByLabel('Task JSON file').setInputFiles(boardInput);
+    await pause(1000);
+    await event('start-task');
+    await page.getByRole('button', { name: 'Start task' }).click();
+    await page.waitForURL(/#tasks\/[a-f0-9-]+$/);
+  }
   const id = page.url().split('/').at(-1);
   console.log('Task:', id);
   console.log('Dashboard:', service.url + '/#tasks/' + id);
@@ -139,16 +143,22 @@ try {
     }
   }
   const initial = await completed();
-  await save('initial.json', initial);
+  if (!followup) await save('initial.json', initial);
+  else await save('first-refill.json', initial);
   await event('initial-complete', { progress: initial.progress });
   await pause(2300);
-  const shared = initial.answersNeeded.filter(group => new Set(group.occurrences.map(row => row.applicationId)).size > 1);
-  const chosen = shared.flatMap(group => {
+  const previous = followup ? await json('typed-answers.json') : {};
+  const shared = (followup ? initialTask : initial).answersNeeded
+    .filter(group => new Set(group.occurrences.map(row => row.applicationId)).size > 1);
+  const visible = new Map(initial.answersNeeded.map(group => [group.id, group]));
+  const selectedGroups = followup ? shared.filter(group => fakeAnswer(group) !== undefined).slice(0, 5)
+    .filter(group => !Object.hasOwn(previous, group.id) && visible.has(group.id)) : shared;
+  const chosen = selectedGroups.flatMap(group => {
     const value = fakeAnswer(group);
     return value === undefined ? [] : [{ group, value }];
   }).slice(0, 5);
-  await save('typed-answers.json', Object.fromEntries(chosen.map(({ group, value }) => [group.id,
-    { question: group.question, options: group.options, value, occurrences: group.occurrences }])));
+  await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
+    { question: group.question, options: group.options, value, occurrences: group.occurrences }])) });
   console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
   if (chosen.length && initial.status === 'complete') {
     await event('type-answers');
@@ -170,9 +180,12 @@ try {
   await save('final.json', final);
   await event('refills-complete', { progress: final.progress });
   await pause(1800);
-  const ids = new Set([...initial.applications, ...final.applications].flatMap(app =>
-    [app.runId, ...app.attempts.map(attempt => attempt.runId)]).filter(Boolean));
-  const runs = [];
+  const ids = new Set([
+    ...[...initial.applications, ...final.applications].flatMap(app => [app.runId, ...app.attempts.map(attempt => attempt.runId)]),
+    ...(final.refills ?? []).flatMap(app => app.attempts.map(attempt => attempt.runId)),
+  ].filter(Boolean));
+  const runs = followup ? await json('runs.json') : [];
+  for (const run of runs) ids.delete(run.id);
   for (const runId of ids) {
     const run = await client.runs.get(runId).catch(() => undefined);
     if (!run) continue;
@@ -185,7 +198,7 @@ try {
   if (sample) {
     const link = page.locator('a[href="#runs/' + sample.runId + '"]');
     await link.click();
-    await page.getByRole('heading', { name: 'Submission audit' }).waitFor();
+    await page.getByRole('heading', { name: 'Submission audit' }).scrollIntoViewIfNeeded();
     await event('proof-view', { run: sample.runId });
     await page.screenshot({ path: join(directory, 'proof-dashboard.png'), fullPage: false });
     await pause(2500);
