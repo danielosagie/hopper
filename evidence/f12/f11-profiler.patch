@@ -1,0 +1,120 @@
+diff --git a/extension/worker.js b/extension/worker.js
+index cebcfa0..dec1995 100644
+--- a/extension/worker.js
++++ b/extension/worker.js
+@@ -29 +29 @@ function queue(operation) {
+-  const next = commands.then(operation);
++  const next = commands.then(() => operation());
+@@ -83 +83,9 @@ const targetKey = source => source.sessionId ?? '';
+-async function fence(target) {
++async function fence(target, profile) {
++  const send = (method, params) => {
++    const start = profile && performance.now();
++    const pending = debuggerCommand(target, method, params);
++    if (!profile) return pending;
++    return pending.finally(() => {
++      profile['Worker ' + method] = { calls: 1, ms: performance.now() - start };
++    });
++  };
+@@ -85,8 +93,8 @@ async function fence(target) {
+-    debuggerCommand(target, 'Network.enable'),
+-    debuggerCommand(target, 'Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
+-    debuggerCommand(target, 'Network.setBypassServiceWorker', { bypass: true }),
+-    debuggerCommand(target, 'Network.setCacheDisabled', { cacheDisabled: true }),
+-    ...(!target.sessionId ? [debuggerCommand(target, 'Page.setPrerenderingAllowed', { isAllowed: false })] : []),
+-    debuggerCommand(target, 'Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
+-      debuggerCommand(target, 'Page.addScriptToEvaluateOnNewDocument', { source: initSource, runImmediately: true })),
+-    debuggerCommand(target, 'Target.setAutoAttach', attachParams),
++    send('Network.enable'),
++    send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] }),
++    send('Network.setBypassServiceWorker', { bypass: true }),
++    send('Network.setCacheDisabled', { cacheDisabled: true }),
++    ...(!target.sessionId ? [send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
++    send('Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
++      send('Page.addScriptToEvaluateOnNewDocument', { source: initSource, runImmediately: true })),
++    send('Target.setAutoAttach', attachParams),
+@@ -121 +129 @@ function freezeTab(tab) {
+-async function openTab(settings) {
++async function openTab(settings, profile) {
+@@ -140 +148 @@ async function openTab(settings) {
+-      chrome.debugger.attach(target, '1.3').then(() => fence(target)),
++      chrome.debugger.attach(target, '1.3').then(() => fence(target, profile)),
+@@ -319 +327 @@ function connect(settings, attempt = 0) {
+-  async function handle({ id: commandId, op, method, params, sessionId, ping: pong }) {
++  async function handle({ id: commandId, op, method, params, sessionId, ping: pong, profile }) {
+@@ -330 +338 @@ function connect(settings, attempt = 0) {
+-      if (op === 'open') await queue(async () => {
++      if (op === 'open') result = await queue(async () => {
+@@ -332 +340,3 @@ function connect(settings, attempt = 0) {
+-        await openTab(settings);
++        const timings = profile === true ? {} : undefined;
++        await openTab(settings, timings);
++        return timings && { profile: timings };
+diff --git a/server/browser-profile.mjs b/server/browser-profile.mjs
+new file mode 100644
+index 0000000..584c9d8
+--- /dev/null
++++ b/server/browser-profile.mjs
+@@ -0,0 +1,15 @@
++export function browserProfile() {
++  if (process.env.FC_BROWSER_PROFILE !== '1') return;
++  const rows = {};
++  return {
++    rows,
++    measure(name, operation) {
++      const start = performance.now();
++      return operation().finally(() => {
++        const row = rows[name] ??= { calls: 0, ms: 0 };
++        row.calls++;
++        row.ms += performance.now() - start;
++      });
++    },
++  };
++}
+diff --git a/server/cdp-target.mjs b/server/cdp-target.mjs
+index b1c4e8b..254603c 100644
+--- a/server/cdp-target.mjs
++++ b/server/cdp-target.mjs
+@@ -9,0 +10 @@ import { pause } from '../src/timing.mjs';
++import { browserProfile } from './browser-profile.mjs';
+@@ -28 +29 @@ function possibleSubmit(url, method) {
+-export async function cdpTarget(root, { close, freeze, teardown, shared = false }) {
++export async function cdpTarget(root, { close, freeze, teardown, shared = false, profile = browserProfile() }) {
+@@ -167,0 +169,10 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false
++    if (profile) {
++      const send = cdp.send;
++      cdp.send = (method, params) => {
++        const name = method === 'Runtime.evaluate' && params?.expression === auditExpression ? 'Audit frame' :
++          method === 'Runtime.evaluate' && params?.expression === gateExpression ? 'Guard and gate check' :
++          method === 'Runtime.callFunctionOn' && params?.functionDeclaration?.includes('validateDispatch') ?
++            'Isolated dispatch check and action' : method;
++        return profile.measure(name, () => send(method, params));
++      };
++    }
+@@ -259,0 +271 @@ export async function cdpTarget(root, { close, freeze, teardown, shared = false
++    profile: profile?.rows,
+diff --git a/server/extension-adapter.mjs b/server/extension-adapter.mjs
+index d813e40..d9dcb38 100644
+--- a/server/extension-adapter.mjs
++++ b/server/extension-adapter.mjs
+@@ -6,0 +7 @@ import { HttpError } from './errors.mjs';
++import { browserProfile } from './browser-profile.mjs';
+@@ -134,0 +136,2 @@ export function extensionBrowser(server, token) {
++      const profile = browserProfile();
++      const call = (op, params) => profile ? profile.measure('Extension ' + op, () => peer.call(op, params)) : peer.call(op, params);
+@@ -136 +139 @@ export function extensionBrowser(server, token) {
+-      const close = () => closing ??= peer.call('close').finally(() => {
++      const close = () => closing ??= call('close').finally(() => {
+@@ -141,2 +144,3 @@ export function extensionBrowser(server, token) {
+-        await peer.call('open');
+-        return await cdpTarget(root, { close, freeze: () => peer.call('freeze'), teardown: () => peer.call('teardown'), shared: true });
++        const opened = await call('open', { profile: Boolean(profile) });
++        if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
++        return await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'), shared: true });
+diff --git a/server/service.mjs b/server/service.mjs
+index 5d50173..9ddfdcf 100644
+--- a/server/service.mjs
++++ b/server/service.mjs
+@@ -100 +100 @@ export function createService({ directory, pool, store, traces, ask, verify, res
+-      trace: { navigation: run.session.navigation, gate: run.session.gate, ...trace, timings },
++      trace: { navigation: run.session.navigation, gate: run.session.gate, ...trace, timings, browserProfile: run.session.target.profile },

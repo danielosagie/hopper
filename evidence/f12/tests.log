@@ -1,0 +1,536 @@
+
+> form-compiler@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: screening rules agree with the frozen labels for contact synonyms and distinct questions
+ok 1 - screening rules agree with the frozen labels for contact synonyms and distinct questions
+  ---
+  duration_ms: 24.419207
+  type: 'test'
+  ...
+# Subtest: proves values, refuses the commit target, and blocks POST and GET from input handlers
+ok 2 - proves values, refuses the commit target, and blocks POST and GET from input handlers
+  ---
+  duration_ms: 1015.049205
+  type: 'test'
+  ...
+# Subtest: detects a click-only div, a shadow input and an iframe control
+ok 3 - detects a click-only div, a shadow input and an iframe control
+  ---
+  duration_ms: 1109.014746
+  type: 'test'
+  ...
+# Subtest: resolves a cached upload and text fill after generated IDs and values change
+ok 4 - resolves a cached upload and text fill after generated IDs and values change
+  ---
+  duration_ms: 832.094364
+  type: 'test'
+  ...
+# Subtest: replays duplicate fields at their structural position
+ok 5 - replays duplicate fields at their structural position
+  ---
+  duration_ms: 855.808174
+  type: 'test'
+  ...
+# Subtest: preserves the literal label of a picker beside a changed value
+ok 6 - preserves the literal label of a picker beside a changed value
+  ---
+  duration_ms: 1140.950072
+  type: 'test'
+  ...
+# Subtest: ignores a verification widget beside a usable form and binds only the remaining question
+ok 7 - ignores a verification widget beside a usable form and binds only the remaining question
+  ---
+  duration_ms: 880.02789
+  type: 'test'
+  ...
+# Subtest: reuses applicant bindings across companies with different screening questions
+ok 8 - reuses applicant bindings across companies with different screening questions
+  ---
+  duration_ms: 2893.986182
+  type: 'test'
+  ...
+# Subtest: Select2 opens on mouse down, searches its new list, and reads the backing select
+ok 9 - Select2 opens on mouse down, searches its new list, and reads the backing select
+  ---
+  duration_ms: 2834.808882
+  type: 'test'
+  ...
+# Subtest: opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+ok 10 - opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+  ---
+  duration_ms: 1033.319783
+  type: 'test'
+  ...
+# Subtest: stops at an account form even when the email input is observable
+ok 11 - stops at an account form even when the email input is observable
+  ---
+  duration_ms: 1096.082299
+  type: 'test'
+  ...
+# Subtest: opens a react-select input with a verified ArrowDown and proves the selected label
+ok 12 - opens a react-select input with a verified ArrowDown and proves the selected label
+  ---
+  duration_ms: 797.169949
+  type: 'test'
+  ...
+# Subtest: proves a pending file selection after replacement and rejects a different file with the same name
+ok 13 - proves a pending file selection after replacement and rejects a different file with the same name
+  ---
+  duration_ms: 1099.714909
+  type: 'test'
+  ...
+# Subtest: waits for results from the search prefix, ignores a same-named city elsewhere, and proves the choice
+ok 14 - waits for results from the search prefix, ignores a same-named city elsewhere, and proves the choice
+  ---
+  duration_ms: 935.909684
+  type: 'test'
+  ...
+# Subtest: compiler-authored copy avoids indirect action prompts
+ok 15 - compiler-authored copy avoids indirect action prompts
+  ---
+  duration_ms: 38.945011
+  type: 'test'
+  ...
+# (node:624616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the two browser adapters compile and prove the same forms and block writes
+    # Subtest: compares the initial and final views, fingerprint, and field proof
+    ok 1 - compares the initial and final views, fingerprint, and field proof
+      ---
+      duration_ms: 4398.583538
+      type: 'test'
+      ...
+    # Subtest: blocks a submit and a synthetic file upload before they reach a real HTTP server
+    ok 2 - blocks a submit and a synthetic file upload before they reach a real HTTP server
+      ---
+      duration_ms: 2270.779188
+      type: 'test'
+      ...
+    1..2
+ok 16 - the two browser adapters compile and prove the same forms and block writes
+  ---
+  duration_ms: 12527.720547
+  type: 'test'
+  ...
+# (node:624621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the service warms one model, gates work during startup and replaces a crashed process
+ok 17 - the service warms one model, gates work during startup and replaces a crashed process
+  ---
+  duration_ms: 3241.152312
+  type: 'test'
+  ...
+# (node:624621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry goals rebind a replaced field, save proved plans, and replay them against the live controls
+ok 18 - dry goals rebind a replaced field, save proved plans, and replay them against the live controls
+  ---
+  duration_ms: 2088.466982
+  type: 'test'
+  ...
+# (node:624621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: extract returns and persists independent URL and session run receipts
+ok 19 - extract returns and persists independent URL and session run receipts
+  ---
+  duration_ms: 5619.185276
+  type: 'test'
+  ...
+# Subtest: a frozen navigation releases only a single recorded top-frame picker lookup
+ok 20 - a frozen navigation releases only a single recorded top-frame picker lookup
+  ---
+  duration_ms: 3.823001
+  type: 'test'
+  ...
+# Subtest: a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+ok 21 - a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+  ---
+  duration_ms: 3130.301369
+  type: 'test'
+  ...
+# Chromium 148.0.7778.96 returned ERR_BLOCKED_BY_CLIENT before Fetch.requestPaused in both cases.
+# (node:624633) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624633) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cloud bindings and the persisted verification prompt contain only profile keys and shapes
+ok 22 - cloud bindings and the persisted verification prompt contain only profile keys and shapes
+  ---
+  duration_ms: 4395.747782
+  type: 'test'
+  ...
+# Subtest: post-write GraphQL uses the declared endpoint, document and exact page identifiers
+ok 23 - post-write GraphQL uses the declared endpoint, document and exact page identifiers
+  ---
+  duration_ms: 39.585613
+  type: 'test'
+  ...
+# Subtest: location recipes require the exact page, one actor query and fixed metadata
+ok 24 - location recipes require the exact page, one actor query and fixed metadata
+  ---
+  duration_ms: 1.1402
+  type: 'test'
+  ...
+# (node:624633) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: submit returns 403 before checking Host, authentication or the body
+ok 25 - submit returns 403 before checking Host, authentication or the body
+  ---
+  duration_ms: 3174.10466
+  type: 'test'
+  ...
+# Subtest: reporting directives are stripped in every comma-separated CSP policy
+ok 26 - reporting directives are stripped in every comma-separated CSP policy
+  ---
+  duration_ms: 0.579701
+  type: 'test'
+  ...
+# Subtest: window capture stops labels and unnamed form-end icons before later window handlers
+ok 27 - window capture stops labels and unnamed form-end icons before later window handlers
+  ---
+  duration_ms: 3571.300976
+  type: 'test'
+  ...
+# Subtest: the actor sees a main-world capture denial after isolated dispatch
+ok 28 - the actor sees a main-world capture denial after isolated dispatch
+  ---
+  duration_ms: 867.206052
+  type: 'test'
+  ...
+# Subtest: fresh frames are fenced through CharacterData, Range, HTML, table and editing insertions
+ok 29 - fresh frames are fenced through CharacterData, Range, HTML, table and editing insertions
+  ---
+  duration_ms: 1170.086611
+  type: 'test'
+  ...
+# (node:624638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two-step listing and application proposals release exactly one proven POST per adapter
+ok 30 - two-step listing and application proposals release exactly one proven POST per adapter
+  ---
+  duration_ms: 11336.572953
+  type: 'test'
+  ...
+# (node:624638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route
+ok 31 - commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route
+  ---
+  duration_ms: 2138.305884
+  type: 'test'
+  ...
+# (node:624638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval
+ok 32 - page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval
+  ---
+  duration_ms: 3921.339406
+  type: 'test'
+  ...
+# (node:624638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a value changed by the approved click handler is refused before the write
+ok 33 - a value changed by the approved click handler is refused before the write
+  ---
+  duration_ms: 609.863636
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: extracts node proof, persists row selectors, and reads new values after restart
+ok 34 - extracts node proof, persists row selectors, and reads new values after restart
+  ---
+  duration_ms: 5048.122798
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: extracts all rows from a list template, including rows outside its compiled examples
+ok 35 - extracts all rows from a list template, including rows outside its compiled examples
+  ---
+  duration_ms: 4640.173971
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads a Greenhouse job title, location, and link from their own nodes
+ok 36 - reads a Greenhouse job title, location, and link from their own nodes
+  ---
+  duration_ms: 3185.795455
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: does a listing and a job application through declared steps, then records the stop
+ok 37 - does a listing and a job application through declared steps, then records the stop
+  ---
+  duration_ms: 1954.772264
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects a continuation that attempts a write, a submit, or a commit-named control
+ok 38 - rejects a continuation that attempts a write, a submit, or a commit-named control
+  ---
+  duration_ms: 1601.623311
+  type: 'test'
+  ...
+# (node:624641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stops at an empty result and names the per-goal model cap when it is reached
+ok 39 - stops at an empty result and names the per-goal model cap when it is reached
+  ---
+  duration_ms: 1010.465763
+  type: 'test'
+  ...
+# Subtest: pairing rejects a listener without the secret and authenticates each frame
+ok 40 - pairing rejects a listener without the secret and authenticates each frame
+  ---
+  duration_ms: 2828.149181
+  type: 'test'
+  ...
+# Subtest: service refuses a replayed extension proof on a new challenge
+ok 41 - service refuses a replayed extension proof on a new challenge
+  ---
+  duration_ms: 29.92191
+  type: 'test'
+  ...
+# Subtest: the worker owns interception and refuses a file path outside the paired fixtures
+ok 42 - the worker owns interception and refuses a file path outside the paired fixtures
+  ---
+  duration_ms: 21534.174378
+  type: 'test'
+  ...
+# The tab closed 4003 ms after the unanswered ping.
+# Subtest: startup closes a tab marked in local storage after session storage is empty
+ok 43 - startup closes a tab marked in local storage after session storage is empty
+  ---
+  duration_ms: 1582.296474
+  type: 'test'
+  ...
+# Subtest: managed inference uses a private socket and a random in-memory API key
+ok 44 - managed inference uses a private socket and a random in-memory API key
+  ---
+  duration_ms: 400.526017
+  type: 'test'
+  ...
+# (node:624700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: GraphQL accepts a plain document and refuses URL metadata and persisted fields
+ok 45 - GraphQL accepts a plain document and refuses URL metadata and persisted fields
+  ---
+  duration_ms: 5.176301
+  type: 'test'
+  ...
+# Subtest: bootstrap and teardown classify requests and GraphQL rejects typed data
+    # Subtest: fill
+    ok 1 - fill
+      ---
+      duration_ms: 450.630836
+      type: 'test'
+      ...
+    # Subtest: navigation
+    ok 2 - navigation
+      ---
+      duration_ms: 179.152655
+      type: 'test'
+      ...
+    1..2
+ok 46 - bootstrap and teardown classify requests and GraphQL rejects typed data
+  ---
+  duration_ms: 1159.466454
+  type: 'test'
+  ...
+# Subtest: fill, navigation and benchmark block channels in fresh iframe documents
+    # Subtest: fill
+    ok 1 - fill
+      ---
+      duration_ms: 642.833702
+      type: 'test'
+      ...
+    # Subtest: navigation
+    ok 2 - navigation
+      ---
+      duration_ms: 266.329285
+      type: 'test'
+      ...
+    # Subtest: benchmark
+    ok 3 - benchmark
+      ---
+      duration_ms: 873.094379
+      type: 'test'
+      ...
+    1..3
+ok 47 - fill, navigation and benchmark block channels in fresh iframe documents
+  ---
+  duration_ms: 2209.015701
+  type: 'test'
+  ...
+# (node:624700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the extension blocks prerender and shared drafts and counts teardown requests
+ok 48 - the extension blocks prerender and shared drafts and counts teardown requests
+  ---
+  duration_ms: 9989.241837
+  type: 'test'
+  ...
+# Subtest: commit labels are checked in an isolated world and recorded after a click
+ok 49 - commit labels are checked in an isolated world and recorded after a click
+  ---
+  duration_ms: 736.850938
+  type: 'test'
+  ...
+# Subtest: navigation refuses state-changing GET paths and cross-origin search actions
+ok 50 - navigation refuses state-changing GET paths and cross-origin search actions
+  ---
+  duration_ms: 979.712087
+  type: 'test'
+  ...
+# Subtest: the fill and navigation fences forward only same-origin parsed GraphQL queries
+ok 51 - the fill and navigation fences forward only same-origin parsed GraphQL queries
+  ---
+  duration_ms: 1300.675995
+  type: 'test'
+  ...
+# Subtest: the frozen fence releases only approved option GETs and refuses redirects
+ok 52 - the frozen fence releases only approved option GETs and refuses redirects
+  ---
+  duration_ms: 8.006803
+  type: 'test'
+  ...
+# (node:624736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:624736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: folds job rows and reuses a parameterized path for another company after restart
+ok 53 - folds job rows and reuses a parameterized path for another company after restart
+  ---
+  duration_ms: 4960.157689
+  type: 'test'
+  ...
+# (node:624736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only releases approved GET navigation and stops protected redirects
+ok 54 - only releases approved GET navigation and stops protected redirects
+  ---
+  duration_ms: 5638.79216
+  type: 'test'
+  ...
+# (node:624736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: opens a tab with the network frozen and remembers the changed page kind
+ok 55 - opens a tab with the network frozen and remembers the changed page kind
+  ---
+  duration_ms: 2140.554682
+  type: 'test'
+  ...
+# (node:625619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:625619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:625619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: HTTP returns the fast binding and the next visit uses the persisted correction
+ok 56 - HTTP returns the fast binding and the next visit uses the persisted correction
+  ---
+  duration_ms: 5106.040582
+  type: 'test'
+  ...
+# (node:625619) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: repairs a replay value mismatch in its own section and keeps the failed receipt
+ok 57 - repairs a replay value mismatch in its own section and keeps the failed receipt
+  ---
+  duration_ms: 4555.893849
+  type: 'test'
+  ...
+# Subtest: the health denominator uses the latest 50 completed fills
+ok 58 - the health denominator uses the latest 50 completed fills
+  ---
+  duration_ms: 1124.421103
+  type: 'test'
+  ...
+# (node:626221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:626221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry fill API, browser sessions, dashboard and durable traces
+    # Subtest: uses a private token and blocks submits and unauthenticated API reads
+    ok 1 - uses a private token and blocks submits and unauthenticated API reads
+      ---
+      duration_ms: 68.047322
+      type: 'test'
+      ...
+    # Subtest: proves all fixture fields and stores zero submits with a text trace and final JPEG
+    ok 2 - proves all fixture fields and stores zero submits with a text trace and final JPEG
+      ---
+      duration_ms: 2323.515881
+      type: 'test'
+      ...
+    # Subtest: enforces capacity, records intent diffs, and releases a closed session
+    ok 3 - enforces capacity, records intent diffs, and releases a closed session
+      ---
+      duration_ms: 229.458337
+      type: 'test'
+      ...
+    # Subtest: stops at an account gate and blocks page-triggered submits after input
+    ok 4 - stops at an account gate and blocks page-triggered submits after input
+      ---
+      duration_ms: 246.28574
+      type: 'test'
+      ...
+    # Subtest: binds an unresolved question and preserves the model round
+    ok 5 - binds an unresolved question and preserves the model round
+      ---
+      duration_ms: 115.382019
+      type: 'test'
+      ...
+    # Subtest: renders the persisted field proof and screenshot in a browser
+    ok 6 - renders the persisted field proof and screenshot in a browser
+      ---
+      duration_ms: 2141.598163
+      type: 'test'
+      ...
+    # Subtest: reloads runs, section bindings, and F2 recipes after restart
+    ok 7 - reloads runs, section bindings, and F2 recipes after restart
+      ---
+      duration_ms: 452.74728
+      type: 'test'
+      ...
+    1..7
+ok 59 - dry fill API, browser sessions, dashboard and durable traces
+  ---
+  duration_ms: 7716.076347
+  type: 'test'
+  ...
+# (node:628576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: replays a durable trace after the service dies before projecting the queue
+ok 60 - replays a durable trace after the service dies before projecting the queue
+  ---
+  duration_ms: 1316.977732
+  type: 'test'
+  ...
+1..60
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27239.378816
