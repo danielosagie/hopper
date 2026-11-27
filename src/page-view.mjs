@@ -51,14 +51,24 @@ function search(node, url) {
   }
 }
 
-function postingTitle(node, depth = 4) {
-  if (depth < 0) return '';
-  if (/^h[1-6]$/.test(node.tag) || node.attrs.role === 'heading') return visibleLabel(node);
+function postingHeading(node, depth = 4) {
+  if (depth < 0) return;
+  if (/^h[1-6]$/.test(node.tag) || node.attrs.role === 'heading') return node;
   for (const child of node.children) {
-    const found = postingTitle(child, depth - 1);
+    const found = postingHeading(child, depth - 1);
     if (found) return found;
   }
-  return '';
+}
+
+function postingTitle(node, family) {
+  const heading = postingHeading(node);
+  if (heading) return { titleNode: heading, titleText: textOf(heading, 8) };
+  if (family === 'greenhouse') {
+    const label = node.children.find(child => child.tag === 'p' &&
+      /(?:^|\s)body--medium(?:\s|$)/.test(child.attrs.class ?? ''));
+    if (label) return { titleNode: label,
+      titleText: clean(label.children.filter(child => child.type === 3).map(child => textOf(child)).join(' ')) || textOf(label, 8) };
+  }
 }
 
 function link(node, url) {
@@ -73,11 +83,13 @@ function link(node, url) {
   const family = hostFamily(target);
   const route = family + urlShape(target, family);
   const posting = ats.has(family) && /\/(?:jobs\/)?\d+\/?$|\/[0-9a-f-]{36}\/?$/i.test(target.pathname);
+  const title = posting ? postingTitle(node, family) : undefined;
   const listing = (family === 'www.ecrater.com' && /^\/p\/\d+\//.test(target.pathname)) ||
     (family === 'www.bonanza.com' && /^\/listings\/.+\/\d+/.test(target.pathname)) || /\/itm\/|\/\d+\.html$|\/item\/|\/listing\/|\/product\/|\/buysell\/\d+\/?$/i.test(target.pathname);
   const pagination = /^(?:prev(?:ious)?|older|newer|page\s*\d+|\d+)$/i.test(label) ||
     /\b(?:next|prev)\b/i.test(a.rel ?? '');
-  return { op: 'link', label: posting ? postingTitle(node) || label : label, route, href: target.href, application, posting, listing, pagination };
+  return { op: 'link', label: title?.titleText.slice(0, 120) || label,
+    ...title, route, href: target.href, application, posting, listing, pagination };
 }
 
 function menu(node) {
@@ -92,7 +104,8 @@ function menu(node) {
 }
 
 function rowPrice(node) {
-  const row = [...parents(node)].slice(1, 8).find(n => ['li', 'article', 'td', 'tr'].includes(n.tag) || n.attrs.role === 'listitem');
+  const row = [...parents(node)].slice(1, 8).find(n => ['li', 'article', 'td', 'tr'].includes(n.tag) ||
+    n.attrs.role === 'listitem' || /(?:^|\s)(?:product-card|product-listing|listing-card)(?:\s|$)/.test(n.attrs.class ?? ''));
   return row && pricePattern.exec(textOf(row, 10))?.[0];
 }
 
@@ -141,16 +154,17 @@ export function compilePage(observed, rawUrl, term) {
   }
   const groupsShown = [];
   const grouped = new Set();
-  for (const rows of groups.values()) {
+  for (const [key, rows] of groups) {
     if (rows.length < 3) continue;
     rows.forEach(row => grouped.add(row.id));
     const match = term && rows.find(row => row.label.toLowerCase().includes(term.toLowerCase()));
     const shown = [...new Set([...rows.slice(0, 4), ...(match ? [match] : [])])];
-    groupsShown.push({ rows, shown });
+    groupsShown.push({ key, rows, shown });
   }
   const path = urlShape(url, family);
   const fields = nodes.filter(n => /^(?:input|textarea|select)$/.test(n.tag) &&
-    !/^(?:password|hidden|submit|button|search)$/.test(n.attrs.type ?? '') && !search(n, url));
+    !/^(?:password|hidden|submit|button|search|image|reset)$/.test(n.attrs.type ?? '') && !search(n, url) &&
+    !('disabled' in n.attrs) && !('readonly' in n.attrs));
   const hasApplication = fields.some(n => n.attrs.type === 'file' || n.attrs.type === 'email') &&
     fields.some(n => /first|last|resume/i.test([n.attrs.name, n.attrs.id, n.attrs.autocomplete].join(' ')));
   const listingPage = /\/(?:itm|:listing)(?:\/|$)|\/(?:item|product|listing)\/(?:[^/]+)\/?$/.test(path);
@@ -189,7 +203,7 @@ export function compilePage(observed, rawUrl, term) {
     lines.push('list ' + rows.length + ' × [title, ' + (rows.some(a => a.price) ? 'price, ' : '') + 'link]', ...shown.map(row));
   }
   return {
-    actions, hasApplication, kind,
+    actions, hasApplication, kind, headings: heads, nodes, templates: groups, editable: fields.length > 0,
     view: { url: url.href, kind, heading: heads[0] ?? title, title, price, regions,
       text: lines.join('\n'), items: [...shortlist].filter(a => !grouped.has(a.id)).map(compact),
       lists: listed.map(({ rows, shown }) => ({ count: rows.length, columns: rows.some(a => a.price) ?

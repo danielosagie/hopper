@@ -93,7 +93,7 @@ test('only releases approved GET navigation and stops protected redirects', asyn
   const denied = await client.navigate(base + '/danger', 'Open the information page');
   assert.equal(denied.status, 'error');
   assert.match(denied.error, /Protected navigation destination/);
-  assert.deepEqual(requests, ['/', '/results?q=linen+shirt', '/item/111', '/danger', '/redirect'].map(path => ['GET', path]));
+  assert.deepEqual(requests, ['/robots.txt', '/', '/results?q=linen+shirt', '/item/111', '/danger', '/redirect'].map(path => ['GET', path]));
   const protectedGoal = await client.navigate(base, 'Buy this shirt');
   assert.equal(protectedGoal.safety.documents.length, 0);
 });
@@ -115,7 +115,7 @@ test('opens a tab with the network frozen and remembers the changed page kind', 
   const goal = 'Find the socket reference';
   const cold = await client.navigate(url, goal);
   assert.equal(cold.status, 'passed', cold.error);
-  assert.equal(cold.modelCalls, 2);
+  assert.equal(cold.modelCalls, 1);
   assert.ok(cold.safety.blocked['protected destination'] > 0);
   assert.ok(cold.safety.blocked['request method'] > 0);
   assert.notEqual(cold.pages[0].kind.id, cold.pages[1].kind.id);
@@ -123,5 +123,5 @@ test('opens a tab with the network frozen and remembers the changed page kind', 
   assert.equal(replay.status, 'passed', replay.error);
   assert.equal(replay.modelCalls, 0);
   assert.deepEqual(replay.map, { matched: 1, steps: 1 });
-  assert.equal(calls, 2);
+  assert.equal(calls, 1);
 });

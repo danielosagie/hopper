@@ -41,7 +41,7 @@ export async function browserPool(browser, maxSessions, extension) {
         await swapReady();
         let target;
         if (adapter === 'extension') target = await extension.createTarget();
-        else if (adapter === 'navigation') target = await browser.createNavigationTarget();
+        else if (adapter === 'navigation' || adapter === 'do') target = await browser.createNavigationTarget({ continuations: adapter === 'do' });
         else {
           // Bound the contexts retained by background captures during sustained load.
           while (retiring.size >= maxRetiring) await Promise.race(retiring).catch(() => {});
@@ -64,7 +64,7 @@ export async function browserPool(browser, maxSessions, extension) {
               if (!after) await target.close();
             } finally {
               occupied--;
-              if (!stopped && adapter !== 'extension' && adapter !== 'navigation') warm().catch(() => {});
+              if (!stopped && (adapter === undefined || adapter === 'playwright')) warm().catch(() => {});
             }
           },
         };

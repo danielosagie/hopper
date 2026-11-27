@@ -2,6 +2,12 @@ import { graphqlRead } from './graphql-read.mjs';
 
 const submitPaths = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
 const safeRead = /^(GET|HEAD|OPTIONS)$/;
+export function isolateDocument() {
+  Object.defineProperty(Navigator.prototype, 'serviceWorker', { get: () => undefined, configurable: false });
+  for (const name of ['WebSocket', 'WebTransport', 'RTCPeerConnection', 'webkitRTCPeerConnection']) {
+    Object.defineProperty(window, name, { value: undefined, configurable: false });
+  }
+}
 export function optionRead({ method, url, body, resource }, family) {
   if (method !== 'GET' || body || !['fetch', 'xhr'].includes(resource.toLowerCase())) return false;
   const { origin, pathname, searchParams } = new URL(url);
@@ -112,11 +118,29 @@ export async function fence(context, entry) {
 }
 
 // Runs before site scripts. Rechecks the actual element path, including a shadow host.
-export function installClickFence() {
-  const counts = { commitClicks: 0, submits: 0, blockedClicks: 0 };
+export function installClickFence({ continuationKey } = {}) {
+  const counts = { commitClicks: 0, submits: 0, blockedClicks: 0, continuations: 0 };
   Object.defineProperty(window, '__fcGuard', { value: counts });
   const label = /^(?:(?:quick|easy|one.click)\s+)?(?:submit|apply|send|post(?!al)|publish|next|continue|finish|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+this\s+item|place\s+order|pay)(?:\b|$)/i;
   const names = /(?:^|[-_\s])(?:submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save)(?:$|[-_\s])/i;
+  const next = /^(?:next|continue)$/i;
+  const commit = /\b(?:submit|apply|send|post|publish|finish|complete|confirm|save|sign[-_ ]?in|log[-_ ]?in|register|checkout|purchase|buy|order|pay|list[-_ ]this[-_ ]item)\b/i;
+  let continuation;
+  if (continuationKey) Object.defineProperty(window, '__fcContinue', { value(key, button, from, to) {
+    const attrs = ['id', 'name', 'aria-label', 'title', 'value', 'data-test', 'data-testid', 'data-et-name'];
+    if (key !== continuationKey || !from?.isConnected || !to?.isConnected || !from.hasAttribute('data-fc-step') ||
+        !to.hasAttribute('data-fc-step') || !to.hidden || !from.contains(button) || from === to ||
+        !button?.matches('button[type="button"][data-fc-continue]:enabled') || !button.getClientRects().length ||
+        button.getAttribute('data-fc-continue') !== to.id ||
+        !next.test(button.innerText.trim()) || attrs.some(name => commit.test((button.getAttribute(name) ?? '').replaceAll('_', ' '))) ||
+        ['aria-label', 'title', 'value'].some(name => button.hasAttribute(name) && !next.test(button.getAttribute(name).trim())) ||
+        ['formaction', 'formmethod', 'formtarget', 'formenctype'].some(name => button.hasAttribute(name))) return false;
+    continuation = button;
+    const click = counts.continuations;
+    try { HTMLElement.prototype.click.call(button); }
+    finally { continuation = undefined; }
+    return counts.continuations === click + 1;
+  } });
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   for (const method of ['submit', 'requestSubmit']) {
     Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
@@ -126,6 +150,11 @@ export function installClickFence() {
     for (const el of event.composedPath()) {
       if (!(el instanceof Element) || !el.matches('button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
         !event.composedPath().slice(0, 2).includes(el)) continue;
+      if (el === continuation && el === event.target) {
+        counts.continuations++;
+        continuation = undefined;
+        continue;
+      }
       if (el.matches('input[type=submit],input[type=image]') ||
         el.tagName === 'BUTTON' && el.type === 'submit' && el.form ||
         [el.getAttribute('aria-label'), el.getAttribute('value'), el.innerText].some(value => label.test(value?.trim() ?? '')) ||

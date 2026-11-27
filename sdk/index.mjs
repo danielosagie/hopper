@@ -24,6 +24,8 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
   return {
     fill: (url, data, { adapter } = {}) => request('/v1/fill', 'POST', { url, data, mode: 'dry', adapter }),
     navigate: (url, goal, data) => request('/v1/navigate', 'POST', { url, goal, data }),
+    extract: (source, schema) => request('/v1/extract', 'POST', { ...(typeof source === 'string' ? { url: source } : source), schema }),
+    do: (url, goal, data, { schema } = {}) => request('/v1/do', 'POST', { url, goal, data, stopAt: 'submit', schema }),
     siteMap: () => request('/v1/site-map'),
     async session(url, { adapter } = {}) {
       const { sessionId, view } = await request('/v1/sessions', 'POST', { url, adapter });
@@ -31,6 +33,7 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
       return {
         id: sessionId, initialView: view,
         view: () => request(path + '/view'),
+        extract: schema => request('/v1/extract', 'POST', { sessionId, schema }),
         act: intents => request(path + '/act', 'POST', { intents }),
         close: () => request(path, 'DELETE'),
       };

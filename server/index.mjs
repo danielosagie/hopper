@@ -14,6 +14,7 @@ import { browserPool } from './pool.mjs';
 import { createService } from './service.mjs';
 import { startTraceWriter } from './trace-writer.mjs';
 import { openStore } from './store.mjs';
+import { robotsAdmission } from '../src/robots.mjs';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -97,6 +98,12 @@ function routes({ service, store, directory, token, server, traces }) {
         const { url, goal, data } = await body(request);
         return send(response, 200, await service.navigate(url, goal, data, source));
       }
+      if (method === 'POST' && path === '/v1/extract') {
+        return send(response, 200, await service.extract(await body(request), source));
+      }
+      if (method === 'POST' && path === '/v1/do') {
+        return send(response, 200, await service.perform(await body(request), source));
+      }
       if (method === 'GET' && path === '/v1/site-map') {
         return send(response, 200, { edges: store.navigationEdges(), runs: store.navigationRuns() });
       }
@@ -158,7 +165,8 @@ function routes({ service, store, directory, token, server, traces }) {
 
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, ask, verify = model && !ask ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true, admitNavigation, navigationDiagnostics = false, navigationReplay,
+  model = true, modelUrl, ask, verify = model && !ask ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
+  admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -179,7 +187,8 @@ export async function startServer({
   try {
     store = openStore(directory, { migrate: false, recover: false });
     pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
-    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
+    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
+      admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction });
     const route = routes({ service, store, directory, token, server, traces });
     server.on('request', (request, response) => {
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });

@@ -40,6 +40,7 @@ export async function navigationFence(context, page, { resolve, admit }) {
   let expected;
   let documentUrl;
   let documentVersion = 0;
+  let fixtureEntry;
   const graphqlRequests = [];
   let browsing = false;
   let redirect;
@@ -47,13 +48,18 @@ export async function navigationFence(context, page, { resolve, admit }) {
   const visited = new Set();
   const blocked = new Map();
   const released = new Map();
+  let frozenAttempts = 0;
   const abort = (route, reason) => {
     blocked.set(reason, (blocked.get(reason) ?? 0) + 1);
     return route.abort('blockedbyclient').catch(() => {});
   };
-  await context.routeWebSocket('**/*', socket => socket.close());
+  await context.routeWebSocket('**/*', socket => {
+    if (!browsing) frozenAttempts++;
+    return socket.close();
+  });
   await context.route('**/*', async route => {
     const request = route.request();
+    if (!browsing) frozenAttempts++;
     const version = documentVersion;
     const post = request.method() === 'POST';
     const graphql = post ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
@@ -77,7 +83,8 @@ export async function navigationFence(context, page, { resolve, admit }) {
       return abort(route, 'resource type');
     }
 
-    if (['fetch', 'xhr'].includes(type) || ashbyManifest) {
+    if (!request.isNavigationRequest()) {
+      if (fixtureEntry?.html !== undefined) return abort(route, 'offline fixture');
       try { await admit?.(url.href, true); }
       catch {
         if (graphRow) graphRow.reason = 'resource policy';
@@ -85,7 +92,7 @@ export async function navigationFence(context, page, { resolve, admit }) {
       }
     }
     try {
-      const pageEntry = request.isNavigationRequest() ? await resolve?.(url.href) : null;
+      const pageEntry = request.isNavigationRequest() ? fixtureEntry : null;
       if (pageEntry?.html !== undefined) return await route.fulfill({ contentType: 'text/html', body: pageEntry.html });
       if ((!browsing && !graphql?.read) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
@@ -120,7 +127,8 @@ export async function navigationFence(context, page, { resolve, admit }) {
           documentUrl = url.href.split('#')[0];
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
-          const admission = sameDocument ? undefined : await admit?.(documentUrl);
+          fixtureEntry = await resolve?.(documentUrl);
+          const admission = sameDocument || fixtureEntry?.html !== undefined ? undefined : await admit?.(documentUrl);
           if (!sameDocument) {
             visited.add(documentUrl);
             documents.push({ url: documentUrl, ...admission });
@@ -149,12 +157,17 @@ export async function navigationFence(context, page, { resolve, admit }) {
     },
     freeze() { browsing = false; expected = undefined; },
     async audit() {
-      const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({ ...window.__fcGuard }))
+      const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
+        ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? 0,
+      }))
         .catch(() => ({}))));
-      const commitClicks = frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0), 0);
+      const commitClicks = frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0);
       const blockedFormSubmits = frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const writesReleased = (released.get('POST') ?? 0) - graphqlRequests.filter(row => row.outcome === 'allowed').length;
-      return { documents, graphqlRequests, blocked: Object.fromEntries(blocked), released: Object.fromEntries(released), writesReleased,
+      const continuations = frames.reduce((sum, frame) => sum + (frame.continuations ?? 0), 0);
+      const blockedClicks = frames.reduce((sum, frame) => sum + (frame.blockedClicks ?? 0), 0);
+      return { documents: documents.slice(), graphqlRequests: graphqlRequests.slice(), blocked: Object.fromEntries(blocked),
+        released: Object.fromEntries(released), writesReleased, frozenAttempts, continuations, blockedClicks,
         commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
           (page.url() === 'about:blank' || frames.every(frame => typeof frame.commitClicks === 'number')) };
     },

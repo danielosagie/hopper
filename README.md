@@ -1,102 +1,114 @@
-# Form compiler
+# Form Compiler
 
-The compiler takes a page URL and supplied values, exposes numbered controls, binds data keys and runs typed field operations, and returns a JSON receipt. The local service can run in a new headless Chromium context or in a tab owned by the test extension.
+Form Compiler reads web pages, follows public links, and fills forms in a guarded browser. It returns the fields it proved and stops before submission.
 
-```sh
-npm ci
-npx playwright install chromium
-npm test
-npm run bench -- --mode=local,cache,opus
-node src/summarize-f2.mjs
-```
+## Start
 
-The measured manifest is in `fixtures/corpus-f2.json`. `npm run discover` samples public postings and excludes the F1 posting IDs. The benchmark resumes from the receipts in `evidence/f2/runs` and counts visits in `evidence/f2/load-budget.jsonl`. Choose a subset with `--only=offline,custom`. `FC_EVIDENCE` changes the output directory. The load ledger remains shared. Chromium uses Playwright's headless shell. `FC_CHROMIUM` selects another local Chromium executable.
-
-The local backend expects llama.cpp build `b12814` and the Qwen3-4B-Instruct-2507 Q4_K_M GGUF under `~/.local/share/form-compiler-f1`. The layout is `bin/llama-b12814`, `bin/cudart-llama-b12814-bin-ubuntu-cuda-12.8-x64` and `model.gguf`. Set `FC_LLAMA_HOME` to change that location. The benchmark stops its loopback server after the local pass. The Opus backend uses the installed, authenticated Claude CLI with the exact `claude-opus-5-5` model ID. [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b12814), [GGUF weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)
-
-## Engine entry point
-
-`src/browser.mjs` exports `launch()` and `run(browser, entry, data, options)`. Pass an `ask(input, schema)` binder, a tokenizer with `encode(text)`, and a `reserveLoad` callback. Share the object returned by `emptyCache()` and a recipe map across runs. Call `remember(cache, receipt.plan)` to save bindings after a run. The receipt includes the view, binding sources, typed writes, timings, per-field proof, exact unanswered questions, and network audit.
-
-The rule binder runs before the model. A model receives only unresolved fields and returns a map of field IDs to data keys, skips, or unanswered questions. The runtime picks the operation from the control kind. For a custom dropdown it opens the widget, scopes the newly visible options to the popup, searches if needed, selects the best unique match, and reads the control back. Cache replay uses the current data against the saved binding and runs the same proof. Applicant, document, link, and screening sections have separate fingerprints.
-
-`observe.mjs` consumes public CDP commands on a session with a `send(method, args)` interface. The service uses Playwright CDP sessions or forwards the same commands through `chrome.debugger`. The observer counts candidate listener queries. Delegated and closed-source handlers may run without a listener on the eventual control.
-
-The runtime makes local DOM changes. A capture-phase guard blocks form and commit clicks, and the network fence closes before actions begin. Read-back records a selected file by name. For public applications, the fence blocks transfer to upload endpoints.
-
-## Local service
-
-Use Node 22.13 or newer with the Playwright Chromium headless shell installed.
+On Linux with Node.js 22.13 or later, install the dependencies once.
 
 ```sh
 npm ci
 npx playwright install chromium --only-shell
-npm exec -- fc serve
+npm link
 ```
 
-Open `http://127.0.0.1:4747/` and enter the local bearer token from the file named at startup. The default state directory is `~/.local/state/form-compiler`. The service keeps its SQLite database, browser screenshots, API token and extension pairing token there. Set `FC_HOME` to use another directory and `FC_URL` to point the CLI at a server on a different port. Both token files have mode 600.
+Start the service with one command.
 
 ```sh
-npm exec -- fc view https://example.com/form
-npm exec -- fc fill https://example.com/form --data fixtures/profile.json
-npm exec -- fc runs --limit 10
+fc serve
 ```
 
-The service starts the local Qwen runtime when a binder call is first needed. This uses the same `FC_LLAMA_HOME` layout described above. Use `fc serve --no-model` for rules and cached bindings or `fc serve --model-url http://127.0.0.1:8080` to use an existing Qwen-compatible llama.cpp server. File inputs accept the packaged synthetic resume and photo.
+Use `npm exec -- fc serve` to start from the checkout. Bash has an `fc` history builtin. To use the linked command in Bash, run `enable -n fc` first. Open `http://127.0.0.1:4747` and paste the token from the file printed at startup. The default state directory is `~/.local/state/form-compiler`. Set `FC_HOME` to change it.
 
-The SDK uses ESM and a caller-supplied bearer token.
+The service starts Qwen on its first model call. Use `fc serve --no-model` for rules and cached mappings or pass `--model-url http://127.0.0.1:8080` for a running llama.cpp server. For the built-in runtime, put `model.gguf`, `bin/llama-b12814`, and `bin/cudart-llama-b12814-bin-ubuntu-cuda-12.8-x64` under `FC_LLAMA_HOME`, which defaults to `~/.local/share/form-compiler-f1`. The same weights work for navigation, extraction, and field binding. [Qwen GGUF weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), [llama.cpp build b12814](https://github.com/ggml-org/llama.cpp/releases/tag/b12814)
+
+## HTTP API
+
+Set `FORM` to a public form URL you can visit and `BOARD` to its careers board. Set `SESSION` and `RUN` to IDs returned by the commands.
+
+```sh
+FC=http://127.0.0.1:4747
+TOKEN=$(cat "${FC_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/form-compiler}/token")
+FORM='https://example.org/form'
+BOARD='https://job-boards.greenhouse.io/vercel'
+auth=(-H "Authorization: Bearer $TOKEN")
+json=(-H 'Content-Type: application/json')
+
+# Dashboard
+curl "$FC/"
+
+# Open, inspect, change, and close a session. Pick the field ID from the view.
+curl "${auth[@]}" "${json[@]}" "$FC/v1/sessions" -d "{\"url\":\"$FORM\"}"
+curl "${auth[@]}" "$FC/v1/sessions/$SESSION/view"
+curl "${auth[@]}" "${json[@]}" "$FC/v1/sessions/$SESSION/act" \
+  -d '{"intents":[{"op":"fill","id":1,"value":"test@example.com"}]}'
+curl "${auth[@]}" -X DELETE "$FC/v1/sessions/$SESSION"
+
+# Fill a form or follow a public route.
+curl "${auth[@]}" "${json[@]}" "$FC/v1/fill" \
+  -d "{\"url\":\"$FORM\",\"mode\":\"dry\",\"data\":{\"email\":\"test@example.com\"}}"
+curl "${auth[@]}" "${json[@]}" "$FC/v1/navigate" \
+  -d "{\"url\":\"$BOARD\",\"goal\":\"Open the application for the first Engineer job.\"}"
+
+# Extract page data. You can send sessionId in place of url.
+curl "${auth[@]}" "${json[@]}" "$FC/v1/extract" \
+  -d '{"url":"https://example.org/","schema":{"type":"object","properties":{"title":{"type":"string"}},"required":["title"]}}'
+
+# Follow a goal and fill each declared step before stopping at submit.
+curl "${auth[@]}" "${json[@]}" "$FC/v1/do" \
+  -d "{\"url\":\"$BOARD\",\"goal\":\"Open the first Engineer job and fill the application.\",\"data\":{\"email\":\"test@example.com\"},\"stopAt\":\"submit\"}"
+
+# Inspect saved runs, screenshots, and site history.
+curl "${auth[@]}" "$FC/v1/runs?limit=10"
+curl "${auth[@]}" "$FC/v1/runs/$RUN"
+curl "${auth[@]}" "$FC/v1/runs/$RUN/screenshots/1" -o step.jpg
+curl "${auth[@]}" "$FC/v1/sites"
+curl "${auth[@]}" "$FC/v1/sites/example.org"
+curl "${auth[@]}" "$FC/v1/site-map"
+
+# Always returns HTTP 403.
+curl -i -X POST "$FC/v1/submit"
+```
+
+Extraction takes a JSON Schema with explicit scalar types and named properties. Arrays read repeated rows with one template, and can return records or scalar values. A proof gives a JSON Pointer, the browser node ID and frame, and the node's text. A URL proof also names the `href` attribute. Check `valid` and `missing` before using the result. A new page kind and schema can use one model call. SQLite stores the row selectors for later pages of the same kind. A goal accepts an optional `schema` to extract data at the destination.
+
+## JavaScript SDK
 
 ```js
 import { createClient } from './sdk/index.mjs';
 
 const fc = createClient({ token });
-const run = await fc.fill(url, { email: 'fake@example.com' });
+const run = await fc.do(boardUrl, 'Open the first Engineer job and fill the application.', {
+  first: 'Taylor', email: 'test@example.com',
+});
 const trace = await fc.runs.get(run.runId);
-const session = await fc.session(url);
+console.log(run.stop, run.needs, trace.steps);
+
+const session = await fc.session(formUrl);
 try {
   const field = session.initialView.json.find(control => control.label === 'Email');
-  if (field) await session.act([{ op: 'fill', id: field.id, value: 'fake@example.com' }]);
-  const { view, diff } = await session.view();
-  console.log(view.text, diff);
+  if (field) await session.act([{ op: 'fill', id: field.id, value: 'test@example.com' }]);
+  const result = await session.extract({
+    type: 'object', properties: { email: { type: 'string' } }, required: ['email'],
+  });
+  console.log(result.data, result.proof);
 } finally {
   await session.close();
 }
 ```
 
-Session actions use `fill`, `choose`, `check`, `date` and `upload`. An upload also takes `key: 'resume'` or `key: 'photo'`. Session IDs also identify their traces. A session releases its browser context when closed or after five idle minutes. The service accepts dry fills and blocks submissions.
+Session actions are `fill`, `choose`, `check`, `date`, and `upload`. File selection takes a `resume` or `photo` key and uses the packaged synthetic files.
 
-## Read-only navigation
+## Browser adapters and safety
 
-Send a URL and goal to `POST /v1/navigate` with the local bearer token. To specify a search term or title separately, use `data.query` or `data.title`.
+Headless Chromium is the default. The extension in `extension/` forwards the same CDP commands to a dedicated tab. Pair it through its options using the service port and the local `pairing-token` file. Pass `adapter: 'extension'` on sessions or fills. A tray app can call the local HTTP API or SDK. The two browser drivers in this repo are headless Chromium and the extension.
 
-```js
-const run = await fc.navigate(
-  'https://job-boards.greenhouse.io/reddit',
-  'Open the application for the first job whose title contains "Engineer".',
-);
-console.log(run.status, run.runId, run.view?.url, run.modelCalls, run.map);
-```
+Dry mode changes fields in the browser. The guard blocks commit clicks and native form submits. The fence blocks writes and uploads. It can admit parsed same-origin, read-only GraphQL queries during page load. Navigation, URL extraction, and goal runs check robots.txt. Navigation allows at most one model call per document and three per goal. The same goal limit covers model calls for binding and extraction in `/v1/do`.
 
-The response includes the final view, each visited page, the action path, model calls, timing and the browser audit. Each timing includes host load samples. Network time spans the browser's document loads through DOM readiness. The dashboard's **Site map** shows the learned transitions and navigation runs. `GET /v1/site-map` returns the same data. `GET /v1/runs/:id` returns a saved run.
+With model mode enabled, `/v1/fill` can queue a background Claude CLI check. The check receives the form questions and supplied values.
 
-Navigation follows observed public links and loads the URLs described by GET search forms. Menus and tabs open while the request fence is closed. An application can be the destination of a public link. Navigation blocks account pages, POST forms, and commit controls. The model can choose an eligible numbered action, and the runtime checks the resulting page before it counts a map step.
+For a client-side wizard, give each stage an ID and a `data-fc-step` attribute. Give an explicit `type="button"` labeled `Next` or `Continue` a `data-fc-continue` attribute set to the next stage's ID. That stage starts hidden. The guard checks the live button. The service advances only if the browser shows the declared next stage and the audit sees no network attempts or form submits during the transition. [Wizard example](fixtures/f8/listing-wizard.html)
 
-## Extension test adapter
+## Dashboard
 
-The standalone Manifest V3 extension in `extension/` pairs with the service over a loopback WebSocket. For test profiles, open the extension's options and enter the service port and the contents of `pairing-token` in the service state directory. The extension opens one working tab and closes it when the run ends or the service disconnects.
-
-Set `adapter: 'extension'` in the JSON body of `POST /v1/sessions` or `POST /v1/fill`. With the SDK, call `fc.session(url, { adapter: 'extension' })` or `fc.fill(url, data, { adapter: 'extension' })`. The default adapter is `playwright`. Both service adapters use the same CDP fence and submit guard. The extension allows read methods during page load and blocks network requests once the form is ready.
-
-The extension integration test launches Playwright's full Chromium in headless mode with a temporary persistent profile. Run it with `node --test test/extension.test.mjs` after installing Chromium without `--only-shell`. The extension allows one active tab at a time. File selection uses the service's packaged synthetic fixtures and assumes Chromium runs on the same machine.
-
-The trace keeps step views and diffs as text. Final captures and failed-step captures are small JPEGs. The writer thread queues text traces in SQLite before returning the corresponding API result and batches their application to the run store. `node test/measure-service.mjs --compare-transport evidence/f6/transport.json` measures traced HTTP fills and bare engine calls at one and three simultaneous fills.
-
-## Plan health and repair
-
-`GET /v1/sites/:host` returns the pass rate over up to 50 completed fills for the host and each form fingerprint. It includes binding states, the oldest fast binding, plan versions, and repair receipts. Open the host in the dashboard to see the same history.
-
-Dry fills use rules first and Qwen for the remaining bindings. After the HTTP response finishes, the local service checks fast bindings with Claude Opus. The job sends the same field questions and supplied profile values to Opus. The job survives a service restart. A correction records the Qwen and Opus bindings and becomes the answer on later visits to that page. Rules enter the cache as verified. A real submission would require verified or corrected bindings.
-
-When a saved locator or its proof fails, the service binds and proves that section against the open page. A successful repair adds a version. A failed repair records the section as broken and keeps the failed step and the prior version.
-
-The browser fence parses JSON GraphQL envelopes and raw GraphQL bodies. The destination must share the page's origin and every operation must be a query. The audit records operation names for permitted and refused POSTs. Uploads and GraphQL redirects stay fenced. A site admission policy can also refuse the read.
+Open a host under **Sites** and select a run. **Goal** runs show the stop control, field proof, unanswered questions, and step timeline. Open a step for the compiled view, the action result, and its timing. **Site map** shows saved navigation transitions and navigation runs. Open a host's form fingerprint to see binding versions and repairs.

@@ -1,7 +1,8 @@
 import { EventEmitter } from 'node:events';
+import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import { cdpTarget } from './cdp-target.mjs';
-import { fence, installClickFence } from '../src/guard.mjs';
+import { fence, installClickFence, isolateDocument } from '../src/guard.mjs';
 import { installFileProof } from '../src/file-proof.mjs';
 import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
@@ -61,10 +62,13 @@ export async function playwrightBrowser() {
   const browser = await launch();
   return {
     close: () => browser.close(),
-    async createNavigationTarget() {
+    async createNavigationTarget({ continuations = false } = {}) {
       const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
       try {
-        await context.addInitScript(installClickFence);
+        const continuationKey = continuations ? randomUUID() : undefined;
+        await context.addInitScript(isolateDocument);
+        await context.addInitScript(installClickFence, { continuationKey });
+        if (continuations) await context.addInitScript(installFileProof);
         const page = await context.newPage();
         const sessions = new Map();
         let navigation;
@@ -94,16 +98,51 @@ export async function playwrightBrowser() {
             await openMenu(action);
             return { url: page.url(), networkMs: 0 };
           },
+          async continueStep({ from, to, label }) {
+            const before = await navigation.audit();
+            if (!continuationKey || !before.verified) throw Error('The continuation guard could not be verified');
+            const advanced = await page.evaluate(({ from, to, label, key }) => {
+              const source = document.getElementById(from);
+              const destination = document.getElementById(to);
+              const buttons = [...(source?.querySelectorAll('button[data-fc-continue]') ?? [])]
+                .filter(button => button.dataset.fcContinue === to && button.innerText.trim() === label &&
+                  button.getClientRects().length);
+              return buttons.length === 1 && window.__fcContinue?.(key, buttons[0], source, destination);
+            }, { from, to, label, key: continuationKey });
+            if (advanced) {
+              await page.waitForFunction(({ from, to }) => {
+                const source = document.getElementById(from);
+                const destination = document.getElementById(to);
+                return !source?.getClientRects().length && destination?.getClientRects().length > 0;
+              }, { from, to }, { timeout: 1000 }).catch(() => {});
+              await pause(100);
+            }
+            const after = await navigation.audit();
+            const changed = advanced && await page.evaluate(({ from, to }) =>
+              !document.getElementById(from)?.getClientRects().length &&
+              document.getElementById(to)?.getClientRects().length > 0, { from, to });
+            const proof = { guardClicks: after.continuations - before.continuations,
+              blockedClicks: after.blockedClicks - before.blockedClicks,
+              blockedFormSubmits: after.blockedFormSubmits - before.blockedFormSubmits,
+              networkAttempts: after.frozenAttempts - before.frozenAttempts,
+              writesReleased: after.writesReleased - before.writesReleased, changed: Boolean(changed) };
+            const verified = after.verified && proof.guardClicks === 1 && !proof.blockedClicks &&
+              !proof.blockedFormSubmits && !proof.networkAttempts && !proof.writesReleased && Boolean(changed);
+            return { verified, proof, error: verified ? undefined : !advanced ? 'The guard refused this continuation' :
+              proof.networkAttempts || proof.blockedFormSubmits || proof.blockedClicks ? 'The continuation attempted a guarded action' :
+                'The declared next step did not open safely' };
+          },
           async navigationSizes() {
             const [html, ax] = await Promise.all([page.content(),
               page.locator('body').ariaSnapshot({ timeout: 2500 }).catch(() => undefined)]);
             return { html, ax };
           },
           navigationAudit: () => navigation.audit(),
+          audit: () => navigation.audit(),
           inspectGate: () => Promise.all(page.frames().map(frame => frame.evaluate(() => ({
             title: document.title,
             text: document.body?.innerText.trim().slice(0, 1200) ?? '',
-            challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form')),
+            challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form,iframe[src*="challenges.cloudflare.com"]')),
             password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
           })).catch(() => ({})))),
           snapshot: listeners => observePlaywright(page, sessions, listeners),

@@ -1,0 +1,152 @@
+import { compilePage } from '../src/page-view.mjs';
+import { clean, parents, textOf } from '../src/observe.mjs';
+import { clock, measured } from '../src/timing.mjs';
+import { describeUrl } from './engine.mjs';
+import { extractionSchema } from './extraction.mjs';
+import { maxGoalModelCalls, navigate } from './navigation.mjs';
+
+const maxFormSteps = 10;
+const terminalName = /^(?:(?:quick|easy) )?(?:submit|publish|apply|send|finish|complete|confirm|post|list this item|place order|pay)\b/i;
+const readFields = ['title', 'price', 'condition'];
+
+function declaredStep(compiled) {
+  const candidates = compiled.nodes.filter(node => node.tag === 'button' && 'data-fc-continue' in node.attrs);
+  if (candidates.length > 1) throw Error('More than one continuation is visible');
+  const node = candidates[0];
+  if (!node) return;
+  const from = [...parents(node.parent)].find(parent => 'data-fc-step' in parent.attrs)?.attrs.id;
+  const to = node.attrs['data-fc-continue'];
+  if (!from || !to || from === to) throw Error('The continuation must name a different declared step');
+  return { from, to, label: clean(textOf(node)), node: { backendNodeId: node.backend, frame: node.frame } };
+}
+
+function finalControl(controls) {
+  return controls.find(control => control.visible && control.commit &&
+    (terminalName.test(control.label) || terminalName.test(control.own) ||
+      (control.node.attrs.type === 'submit' &&
+        !/^(?:next|continue|save\b)/i.test(control.label))));
+}
+
+export function performSchema(schema, plan, goal) {
+  if (schema !== undefined) return extractionSchema(schema);
+  const fields = plan.price ? ['title', 'price'] : /\b(?:read|extract|report|return)\b/i.test(goal) ?
+    readFields.filter(field => new RegExp('\\b' + field + '\\b', 'i').test(goal)) : [];
+  if (fields.length) return extractionSchema({ type: 'object', required: fields, additionalProperties: false,
+    properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) });
+}
+
+export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, diagnostics, replay }) {
+  const total = clock();
+  const path = [];
+  const proof = [];
+  const needs = [];
+  const steps = [];
+  let modelCalls = 0;
+  let cap;
+  let nav;
+  let result;
+  let stop;
+  let gate;
+  let error;
+  let changedAt;
+  let partial = false;
+  const boundAsk = ask && (async (prompt, requested) => {
+    if (modelCalls >= maxGoalModelCalls) {
+      cap = `maxGoalModelCalls is ${maxGoalModelCalls} for goal ${JSON.stringify(goal)}`;
+      throw Error(cap);
+    }
+    modelCalls++;
+    return ask(prompt, requested);
+  });
+  const fillGoal = plan.key === 'job application' || /\b(?:fill|enter|complete)\b/i.test(goal);
+  try {
+    const directGoal = plan.general && (fillGoal || schema && !/\b(?:open|find|reach|navigate)\b/i.test(goal));
+    nav = await navigate({ target, url: site.url, goal, plan, store, ask: boundAsk, diagnostics, replay,
+      destination: directGoal ? compiled => !fillGoal || compiled.editable : undefined });
+    const firstPage = nav.pages[0];
+    if (firstPage?.view) path.push({ op: 'open', url: firstPage.url,
+      proof: { heading: firstPage.view.heading, httpStatus: firstPage.httpStatus, kind: firstPage.kind } });
+    for (const [index, page] of nav.pages.entries()) {
+      const leg = nav.path[index];
+      if (leg) {
+        const verified = Boolean(leg.to);
+        path.push({ op: 'navigate', from: leg.fromUrl, to: leg.toUrl, source: leg.source,
+          proof: { ...leg.action, verified } });
+      }
+      steps.push({ phase: 'navigate', view: page.view, timing: page.compile ?? page.load,
+        actions: leg ? [{ ...leg.action, source: leg.source, verified: Boolean(leg.to), onPage: leg.toUrl }] : [] });
+    }
+    if (!nav.reached) {
+      error = nav.error;
+      gate = nav.gate;
+    } else if (fillGoal) {
+      const url = nav.view.url;
+      const entry = describeUrl(url);
+      const visited = new Set();
+      for (let page = 1; page <= maxFormSteps; page++) {
+        const session = await engine.prepare(entry, target, id, { status: nav.pages.at(-1).httpStatus, url });
+        if (session.error || session.gate && session.gate !== 'form unavailable') {
+          error = session.error;
+          gate = session.gate;
+          break;
+        }
+        const before = compilePage(session.observed, url);
+        const step = before.nodes.find(node => 'data-fc-step' in node.attrs)?.attrs.id ?? page;
+        if (visited.has(step)) throw Error('The form repeated a declared step');
+        visited.add(step);
+        const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry) });
+        const fields = fill.proof.filter(field => field.asked !== undefined || field.required);
+        proof.push(...fields.map(field => ({ step, ...field })));
+        needs.push(...fill.needs.map(field => ({ step, field })));
+        partial ||= fields.some(field => field.asked !== undefined && !field.match);
+        if (fields.length) path.push({ op: 'fill', step, proof: fields });
+        if (fill.error || cap) { error = cap ?? fill.error; break; }
+        const compiled = compilePage(session.observed, url);
+        const continuation = declaredStep(compiled);
+        if (continuation) {
+          if (needs.length || partial) break;
+          if (page >= maxFormSteps || visited.has(continuation.to)) throw Error('The form reached its continuation limit');
+          changedAt ??= (await target.navigationAudit()).frozenAttempts;
+          const attempt = await measured(() => target.continueStep(continuation));
+          const action = { op: 'continue', id: continuation.node.backendNodeId, ...continuation, ...attempt.value,
+            error: attempt.error ?? attempt.value?.error };
+          path.push(action);
+          steps.push({ phase: 'continue', view: compiled.view, actions: [action], timing: attempt.timing });
+          if (!action.verified) { error = action.error; break; }
+          continue;
+        }
+        const control = finalControl(session.controls);
+        if (control) {
+          stop = { url, step, label: control.label, node: { backendNodeId: control.node.backend, frame: control.node.frame },
+            verified: true };
+          path.push({ op: 'stop', proof: stop });
+          steps.push({ phase: 'stop', view: compiled.view, actions: [{ op: 'stop', id: control.id, onPage: control.label, verified: true }] });
+          if (schema) result = await extractPage({ compiled, observed: session.observed, controls: session.controls }, schema, boundAsk);
+        } else if (!needs.length && !partial) {
+          error = 'No declared continuation or final submit control is visible';
+        }
+        break;
+      }
+    } else if (schema) {
+      const observed = await target.snapshot(false);
+      result = await extractPage({ compiled: compilePage(observed, nav.view.url), observed }, schema, boundAsk);
+    }
+    if (result) {
+      path.push({ op: 'extract', url: result.url, proof: result.proof });
+      steps.push({ phase: 'extract', view: { text: JSON.stringify(result.data, null, 2) }, timing: result.timings.extract,
+        actions: result.proof.map(row => ({ op: 'extract', id: row.node.backendNodeId, onPage: row.text, verified: true })) });
+      if (!result.valid) error = result.model?.error ?? 'The extracted values do not satisfy the schema';
+    }
+  } catch (cause) {
+    error = String(cause);
+  }
+  const safety = await target.navigationAudit().catch(error => ({ verified: false, error: String(error) }));
+  if (changedAt !== undefined && safety.frozenAttempts > changedAt && !error) {
+    error = 'The form attempted a network request after a continuation';
+  }
+  error = cap ?? error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
+  const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
+  const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
+  return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, result, timings,
+    safety, modelCalls, gate, error }, steps, edges: nav?.edges ?? [], terminal: nav?.terminal };
+}

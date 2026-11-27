@@ -1,19 +1,13 @@
 import { installFileProof } from '../src/file-proof.mjs';
 import { graphqlRead } from '../src/graphql-read.mjs';
-import { installClickFence, optionRead } from '../src/guard.mjs';
+import { installClickFence, isolateDocument, optionRead } from '../src/guard.mjs';
 import { observeSessions } from '../src/observe.mjs';
 import { pause } from '../src/timing.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
 const commitPath = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
 const guardedDocument = "sandbox allow-scripts allow-same-origin; worker-src 'none'; object-src 'none'";
-const guardSource = `(${installClickFence.toString()})(); (${installFileProof.toString()})(); (${function isolateDocument() {
-  // A document in a signed-in profile can otherwise message an existing service worker.
-  Object.defineProperty(Navigator.prototype, 'serviceWorker', { get: () => undefined, configurable: false });
-  for (const name of ['WebSocket', 'WebTransport', 'RTCPeerConnection', 'webkitRTCPeerConnection']) {
-    Object.defineProperty(window, name, { value: undefined, configurable: false });
-  }
-}.toString()})();`;
+const guardSource = `(${installClickFence.toString()})(); (${installFileProof.toString()})(); (${isolateDocument.toString()})();`;
 
 const gateExpression = `(${(() => ({
   guarded: typeof window.__fcGuard?.commitClicks === 'number',

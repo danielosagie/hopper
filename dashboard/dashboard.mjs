@@ -82,7 +82,7 @@ function failureText(failure) {
 
 function runsTable(runs) {
   return table(['Run', 'Type', 'Status', 'Time', 'Started'], runs.map(run =>
-    [runLink(run), ({ fill: 'Dry fill', navigate: 'Navigation', session: 'Session' })[run.kind] ?? run.kind, status(run.status),
+    [runLink(run), ({ fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal' })[run.kind] ?? run.kind, status(run.status),
       ms(run.totalMs), new Date(run.startedAt).toLocaleString()]));
 }
 
@@ -214,7 +214,8 @@ function navigationRun(run) {
   if (run.failure) screen.append(section('Failure', [element('p', failureText(run.failure))]));
 }
 
-const phaseLabel = { open: 'Open and compile', view: 'View', bind: 'Bind', act: 'Act', prove: 'Prove', repair: 'Repair' };
+const phaseLabel = { open: 'Open and compile', view: 'View', bind: 'Bind', act: 'Act', prove: 'Prove', repair: 'Repair',
+  navigate: 'Navigate', continue: 'Continue', stop: 'Stop before submit', extract: 'Extract' };
 function timingTable(timings) {
   const samples = Object.entries(timings).filter(([, timing]) => timing?.start);
   return table(['Timing', 'Elapsed', 'Start load', 'End load', 'Start / end I/O pressure'],
@@ -259,6 +260,9 @@ function timelineStep(step) {
   if (step.actions.length) blocks.push(element('h3', 'Actions'),
     table(['Field', 'Operation', 'Asked', 'On page', 'Result'], step.actions.map(action =>
       [action.id, action.op, action.asked ?? action.value, action.onPage, action.error ?? (action.verified ? 'Matched' : 'Unproven')])));
+  if (step.phase === 'continue' && first?.proof) blocks.push(element('h3', 'Continuation proof'),
+    table(['Guarded clicks', 'Network attempts', 'Blocked form submits', 'Next stage opened'],
+      [[first.proof.guardClicks, first.proof.networkAttempts, first.proof.blockedFormSubmits, first.proof.changed ? 'Yes' : 'No']]));
   if (step.bindings?.length) blocks.push(element('h3', 'Bindings'),
     table(['Question', 'Binding', 'Source', 'State'], step.bindings.map(binding => [binding.question, binding.binding, binding.source, binding.state ? status(binding.state) : null])));
   if (step.repair) blocks.push(element('h3', 'Repair'),
@@ -277,14 +281,24 @@ function runPage(run) {
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
   if (run.kind === 'navigate') return navigationRun(run);
+  if (run.kind === 'do') {
+    screen.append(element('p', run.goal));
+    if (run.stop) screen.append(element('p', 'Stopped before ' + run.stop.label));
+    screen.append(section('Path', [table(['Action', 'From', 'To', 'Proof'], run.path.map(step => [
+      step.op === 'fill' ? 'Fill' : phaseLabel[step.op] ?? step.op, step.from, step.to ?? step.url ?? step.step,
+      step.proof?.label ?? step.label ?? step.proof?.heading ?? (Array.isArray(step.proof) ? step.proof.length : null),
+    ]))]));
+    if (run.result?.proof.length) screen.append(section('Extracted values', [table(['Path', 'Node', 'Page text'],
+      run.result.proof.map(row => [row.path, row.node.backendNodeId, row.text]))]));
+  }
   const proof = run.proof ?? [];
   screen.append(section('Field proof', proof.length ? [table(['Question', 'Kind', 'Asked', 'On page', 'Match'], proof.map(field => [
     field.label || 'Field ' + field.id, field.kind, field.asked, field.onPage,
     field.match ? element('span', 'Yes', 'status-pass') : field.reason,
   ]))] : [], 'No field proof.'));
   const needs = element('ul');
-  needs.append(...(run.needs ?? []).map(question => element('li', question)));
-  screen.append(section('Needs', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
+  needs.append(...(run.needs ?? []).map(question => element('li', typeof question === 'string' ? question : question.field)));
+  screen.append(section('Unanswered fields', needs.childElementCount ? [needs] : [], 'No unanswered fields recorded.'));
   screen.append(section('Step timeline', run.steps.map(timelineStep), 'No steps recorded.'));
   const timings = { ...run.timings };
   const modelErrors = [];

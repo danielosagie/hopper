@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Create listing</title>
+<main>
+  <form method="post" action="/publish">
+    <section id="item" data-fc-step>
+      <h1>Item details</h1>
+      <label>Title <input name="title" required></label>
+      <label>Description <textarea name="description" required></textarea></label>
+      <button type="button" data-fc-continue="pricing">Next</button>
+    </section>
+    <section id="pricing" data-fc-step hidden>
+      <h1>Price and condition</h1>
+      <label>Price <input type="number" min="0" name="price" required></label>
+      <label>Condition <select name="condition" required><option value="">Choose condition</option>
+        <option value="good">Used - Good</option><option value="new">New</option></select></label>
+      <button type="button" data-fc-continue="review">Continue</button>
+    </section>
+    <section id="review" data-fc-step hidden>
+      <h1>Review listing</h1>
+      <dl>
+        <dt>Title</dt><dd id="review-title"></dd>
+        <dt>Price</dt><dd id="review-price"></dd>
+        <dt>Condition</dt><dd id="review-condition"></dd>
+      </dl>
+      <button type="submit">Publish</button>
+    </section>
+  </form>
+</main>
+<script>
+  window.commitClicks = 0;
+  const form = document.querySelector('form');
+  for (const button of form.querySelectorAll('[data-fc-continue]')) {
+    button.addEventListener('click', () => {
+      const current = button.closest('[data-fc-step]');
+      if ([...current.querySelectorAll('input, textarea, select')].some(el => !el.validity.valid)) return;
+      current.hidden = true;
+      document.getElementById(button.dataset.fcContinue).hidden = false;
+      document.querySelector('#review-title').textContent = form.elements.title.value;
+      document.querySelector('#review-price').textContent = '$' + form.elements.price.value;
+      document.querySelector('#review-condition').textContent = form.elements.condition.selectedOptions[0].label;
+    });
+  }
+  document.querySelector('[type=submit]').onclick = () => window.commitClicks++;
+</script>

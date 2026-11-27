@@ -94,32 +94,37 @@ async function gateFor(session) {
 
 // An adapter supplies a fenced browser target. None of the HTTP handlers use Playwright directly.
 export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), ask, resolveEntry = describeUrl }) {
+  async function prepare(entry, target, runId, navigation, timings = {}, navigationError) {
+    const session = { runId, entry, target, navigation, registry: new Map(), timings,
+      controls: [], shape: { hash: null }, gate: null };
+    session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
+    session.actor.optionReads = target.optionReads;
+    const compile = await measured(async () => {
+      await refresh(session, true);
+      const shape = fingerprint(entry.family, session.controls);
+      if (shape.fields) session.shape = shape;
+      session.gate = navigationError ? 'navigation failed' : await gateFor(session);
+    });
+    session.timings.observeInfer = compile.timing;
+    session.error = navigationError ?? compile.error;
+    if (session.error) session.gate ??= 'compile failed';
+    return session;
+  }
+
   async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright' } = {}) {
     const site = describeUrl(url);
     const entry = { ...site, ...await resolveEntry(site.url) };
     const lease = await pool.acquire({ ...request, url: site.url }, adapter);
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
-    const session = { runId, entry, target: lease.target, release: lease.release, registry: new Map(), timings: {},
-      controls: [], shape: { hash: null }, gate: null };
-    session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
-    const navigation = await measured(() => session.target.navigate(entry));
-    session.actor.optionReads = session.target.optionReads;
-    session.navigation = navigation.value;
-    session.timings.pageLoad = navigation.timing;
-    const compile = await measured(async () => {
-      await refresh(session, true);
-      const shape = fingerprint(entry.family, session.controls);
-      if (shape.fields) session.shape = shape;
-      session.gate = navigation.error ? 'navigation failed' : await gateFor(session);
-    });
-    session.timings.observeInfer = compile.timing;
-    session.error = navigation.error ?? compile.error;
-    if (session.error) session.gate ??= 'compile failed';
+    const navigation = await measured(() => lease.target.navigate(entry));
+    const session = await prepare(entry, lease.target, runId, navigation.value, { pageLoad: navigation.timing }, navigation.error);
+    session.release = lease.release;
     return session;
   }
 
   return {
-    open,
+    open, prepare,
+    observe: refresh,
     async view(session, { refreshPage = true } = {}) {
       const start = clock();
       if (refreshPage && !session.error) await refresh(session);
@@ -153,7 +158,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       }
       return { diff: diff(before, session.controls), receipts, timing: start() };
     },
-    async fill(session, data, { mode = 'dry', onStep, managed, previous } = {}) {
+    async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask } = {}) {
       validateData(data, mode);
       const start = clock();
       const result = { runId: session.runId, proof: [], needs: [], timings: { ...session.timings }, sections: [],
@@ -171,7 +176,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       const receipt = { steps: [], rounds: [], needs: [], timing: result.timings };
       const snapshot = () => jsonView(session);
       try {
-        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask, mode, managed, previous,
+        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask: model, mode, managed, previous,
           refresh: () => refresh(session),
           onRepair: onStep && (repair => onStep({ phase: 'repair', view: snapshot(), repair, actions: [], diff: '', timing: repair.timing })),
           onBindings: onStep && (timing => onStep({ phase: 'bind', view: snapshot(), bindings: receipt.bindings,

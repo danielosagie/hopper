@@ -62,6 +62,7 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
     CREATE TABLE IF NOT EXISTS navigation_goals (
       goal TEXT NOT NULL, destination TEXT NOT NULL, PRIMARY KEY (goal, destination)
     );
+    CREATE TABLE IF NOT EXISTS extraction_mappings (key TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS forms (
       host TEXT, fingerprint TEXT, sections TEXT NOT NULL, PRIMARY KEY (host, fingerprint)
     );
@@ -179,6 +180,11 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
 
   const store = {
     ...plans,
+    extractionMapping(key) {
+      const row = get('SELECT payload FROM extraction_mappings WHERE key = ?', key);
+      if (row) return parse(row.payload);
+    },
+    saveExtractionMapping: (key, mapping) => run('INSERT OR IGNORE INTO extraction_mappings VALUES (?, ?)', key, pack(mapping)),
     cache: {
       forms: new Map(all('SELECT hash, payload FROM plans').map(row => [row.hash, parse(row.payload)])),
       sections: new Map(all('SELECT hash, payload FROM section_bindings').map(row => [row.hash, parse(row.payload)])),

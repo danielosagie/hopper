@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Product Engineer</title>
+<main>
+  <h1>Product Engineer</h1>
+  <form method="post" action="/submit">
+    <section id="contact" data-fc-step>
+      <h2>Contact details</h2>
+      <label>First name <input name="firstName" autocomplete="given-name" required></label>
+      <label>Last name <input name="lastName" autocomplete="family-name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <button type="button" data-fc-continue="questions">Continue</button>
+    </section>
+    <section id="questions" data-fc-step hidden>
+      <h2>Screening questions</h2>
+      <label>Portfolio URL <input type="url" name="website" required></label>
+      <label>Will you require sponsorship?
+        <select name="sponsor" required><option value="">Select</option><option>Yes</option><option>No</option></select>
+      </label>
+      <button type="submit">Submit application</button>
+    </section>
+  </form>
+</main>
+<script>
+  window.commitClicks = 0;
+  const form = document.querySelector('form');
+  form.querySelector('[data-fc-continue]').onclick = () => {
+    if ([...document.querySelectorAll('#contact input')].every(input => input.validity.valid)) {
+      document.querySelector('#contact').hidden = true;
+      document.querySelector('#questions').hidden = false;
+    }
+  };
+  form.querySelector('[type=submit]').onclick = () => window.commitClicks++;
+</script>
