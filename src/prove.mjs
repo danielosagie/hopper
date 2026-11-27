@@ -228,9 +228,10 @@ export async function prove(entry, expected, data) {
       const changed = onPageFiles.length > 0 && (onPageFiles.length !== 1 ||
         onPageFiles[0].name !== asked || onPageFiles[0].size !== file?.expected.size);
       const match = file?.state === 'selected-not-sent' && file.expected.name === asked && !changed;
+      const held = onPageFiles.length === 1 && onPageFiles[0].name === asked && onPageFiles[0].size === file?.expected.size;
       const { id, key, label, required, kind } = field;
       return { id, key, label, required, kind, asked, onPage: (changed ? onPageFiles : file?.files ?? onPageFiles).map(item => item.name),
-        match, state: match ? 'selected-not-sent' : 'unproven', file,
+        match, level: match ? 'site-shown' : held ? 'held' : undefined, state: match ? 'selected-not-sent' : 'unproven', file,
         reason: match ? undefined : changed ? 'file differs' : !file?.files.length ? 'file selection missing' :
           !file.ui ? 'site selection UI missing' : 'file differs' };
     }

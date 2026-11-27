@@ -124,7 +124,7 @@ export async function compare({ target, transport: { page, root }, entry, profil
         typeof key === 'string' && key !== 'skip' && compatible(field, key, profile));
       if (key) bindings.set(field.key, { binding: key });
     }
-    return proofInventory(current.fields, current.expected, bindings, profile).filter(field => field.key);
+    return proofInventory(current.fields, current.expected, bindings).filter(field => field.key);
   }
   const fileProbes = await Promise.all(inventory(initial).filter(row => row.kind === 'file upload').map(async field => {
     const node = field.nodes[0];

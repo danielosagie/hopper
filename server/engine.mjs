@@ -99,6 +99,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       controls: [], shape: { hash: null }, gate: null };
     session.actor = new Actor(entry, recipes, async () => (await refresh(session)).controls);
     session.actor.optionReads = target.optionReads;
+    session.actor.nativePickerClicks = target.nativePickerClicks;
     session.actor.recordValue = target.recordValue;
     session.actor.recordOptionQuery = target.recordOptionQuery;
     const compile = await measured(async () => {
@@ -163,7 +164,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask } = {}) {
       validateData(data, mode);
       const start = clock();
-      const result = { runId: session.runId, proof: [], needs: [], timings: { ...session.timings }, sections: [],
+      const result = { runId: session.runId, proof: [], needs: [], needDetails: [], timings: { ...session.timings }, sections: [],
         gate: session.gate, error: session.error, actions: [], rounds: [] };
       if (session.gate || session.error) {
         result.timings.fill = start();
@@ -193,7 +194,9 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
         result.error = String(error);
       }
       result.proof = receipt.fields ?? [];
-      result.needs = [...receipt.needs, ...(receipt.unlabeledRequired ?? []).map(id => id ? 'Field ' + id : 'Unlabeled required field')];
+      result.needs = receipt.needs;
+      result.needDetails = receipt.needDetails ?? [];
+      result.bindings = receipt.bindings ?? [];
       result.actions = receipt.steps;
       result.rounds = receipt.rounds.map(({ timing, model, error, rejections, startupTiming, section }) => ({ timing, model, error, rejections, startupTiming, section }));
       result.plan = receipt.plan;

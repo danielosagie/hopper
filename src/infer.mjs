@@ -121,9 +121,13 @@ function describe(node, kind, tables) {
   if (mutable) value = node.children.flatMap(child => child.type === 1 ? [textOf(child)] : [])
     .filter(Boolean).join(' ') || own;
   const options = node.tag === 'select' ? [...(function* walk(n) {
-    for (const child of n.children) { if (child.tag === 'option' && !('disabled' in child.attrs)) yield child; else yield* walk(child); }
-  })(node)].map(option => clean(option.children.map(child => child.text).join(' '))) : [];
-  return { label, stable: stable || label, value, options, group, own, expanded: a['aria-expanded'] === 'true' };
+    for (const child of n.children) {
+      if ('disabled' in child.attrs) continue;
+      if (child.tag === 'option') yield child;
+      else yield* walk(child);
+    }
+  })(node)].map(option => clean(option.attrs.label || option.children.map(child => child.text).join(' '))) : [];
+  return { label, attribute, nearbyText, stable: stable || label, value, options, group, own, expanded: a['aria-expanded'] === 'true' };
 }
 
 export function infer(observed, registry, { focus = false } = {}) {

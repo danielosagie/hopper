@@ -66,8 +66,11 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       const photoWithoutUi = url === offline[0].url;
       assert.equal(run.status, photoWithoutUi ? 'partial' : 'passed', JSON.stringify({ url, gate: run.gate, failure: run.failure, proof: run.proof }));
       assert.equal(result.proof.filter(field => field.match).length, expected - Number(photoWithoutUi));
-      if (photoWithoutUi) assert.equal(result.proof.find(field => field.key === 'photo').state, 'unproven');
-      assert.deepEqual(result.needs, []);
+      if (photoWithoutUi) {
+        assert.equal(result.proof.find(field => field.key === 'photo').level, 'held');
+        assert.equal(result.needDetails[0].reason, 'site selection UI missing');
+      }
+      assert.equal(result.needs.length, Number(photoWithoutUi));
       assert.equal(run.safety.submits, 0);
       assert.equal(run.safety.verified, true);
       assert.equal(run.safety.writesReleased, 0);

@@ -46,20 +46,19 @@ const expectedKey = (field, data) => {
   return key && compatible(field, key, data) ? key : undefined;
 };
 
-export function proofInventory(fields, expected, bindings, data) {
+export function proofInventory(fields, expected, bindings) {
   const covered = new Set(fields.map(field => field.reference).filter(Boolean));
   return fields.flatMap(field => {
     const bound = bindings.get(field.key)?.binding;
-    const key = bound === undefined ? expectedKey(field, data) :
-      typeof bound === 'string' && bound !== 'skip' ? bound : undefined;
-    if (!key && !field.required) return [];
+    const key = typeof bound === 'string' && bound !== 'skip' ? bound : undefined;
     const node = field.backing ?? field.node;
     const kind = key === 'date' || node.attrs.type === 'date' ? 'date picker' :
       { file: 'file upload', dropdown: node.tag === 'select' && !field.backing ? 'native dropdown' : 'custom dropdown',
         choice: 'radio group', toggle: 'toggle', text: 'contenteditable' in node.attrs ? 'rich text' : 'text' }[field.kind];
     return [{ id: field.id, key, label: field.question, required: field.required, kind,
       nodes: field.choices.map(control => control.backing ?? control.node), group: field.kind === 'choice',
-      choiceLabels: field.choices.map(control => control.label), sourceDetail: key === 'source' ? field.sourceDetail : undefined }];
+      choiceLabels: field.choices.map(control => control.label), options: field.options,
+      sourceDetail: key === 'source' ? field.sourceDetail : undefined }];
   }).concat(expected.filter(field => !covered.has(field) && field.nodes.length === 0));
 }
 
@@ -188,7 +187,10 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
         const supplied = response.value.bindings[field.id];
         const binding = validateBinding(field, supplied, data);
         if (binding) bindings.set(field.key, { binding, source: 'model' });
-        else rejections.push({ id: field.id, supplied });
+        else {
+          rejections.push({ id: field.id, supplied });
+          bindings.set(field.key, { binding: { 'needs-answer': field.question }, source: 'model' });
+        }
       }
       for (const id of Object.keys(response.value.bindings)) {
         if (!unresolved.some(field => String(field.id) === id)) rejections.push({ id, reason: 'unknown field' });
@@ -207,6 +209,11 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   async function execute(field, key) {
     const before = controls;
     const action = await measured(() => actor.execute(field, key, data[key], controls));
+    if (key === 'source' && action.value?.verified && action.value.onPage?.detail !== undefined) {
+      const detail = current.fields.find(candidate => candidate.node.backend === field.sourceDetail?.backend &&
+        candidate.node.frame === field.sourceDetail.frame);
+      if (detail) bindings.set(detail.key, { binding: 'source', source: 'rule' });
+    }
     if (onStep) await update();
     const step = { id: field.id, key, ...action.value, error: action.error, timing: action.timing,
       picker: actor.pickers.get(field.id), diff: controls === before ? '' : diff(before, controls) };
@@ -226,7 +233,7 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
     if (!pending.length && iteration) break;
     for (const [previousField, key] of pending) {
       const field = liveField(previousField);
-      if (!field || attempted.has(field.key)) continue;
+      if (!field || attempted.has(field.key) || validateBinding(field, key, data) !== key) continue;
       attempted.add(field.key);
       await execute(field, key);
     }
@@ -234,10 +241,10 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   }
 
   const readProof = () => measured(() => {
-    const inventory = proofInventory(current.fields, current.expected, bindings, data);
+    const inventory = proofInventory(current.fields, current.expected, bindings);
     const finalIds = new Set(inventory.map(field => field.id));
     const replacedIds = new Set(initial.fields.filter(field => replacements.has(field.key) && liveField(field)).map(field => field.id));
-    const missing = proofInventory(initial.fields, initial.expected, bindings, data)
+    const missing = proofInventory(initial.fields, initial.expected, bindings)
       .filter(field => field.id != null && !finalIds.has(field.id) && !replacedIds.has(field.id)).map(field => ({ ...field, nodes: [] }));
     const files = new Map(receipt.steps.map(step => [step.id, step.file]));
     return prove(entry, [...inventory, ...missing].map(field => ({ ...field, file: files.get(field.id) })), data);
@@ -290,8 +297,7 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
         for (const field of pending) {
           repairedFields.set(field.key, field);
           const key = bindings.get(field.key)?.binding;
-          if (!key) throw Error('No binding for ' + field.question);
-          if (typeof key === 'string' && key !== 'skip') await execute(field, key);
+          if (typeof key === 'string' && key !== 'skip' && validateBinding(field, key, data) === key) await execute(field, key);
         }
         await update();
         live = sections(entry.family, current.fields, data).find(part => part.name === name);
@@ -322,9 +328,19 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
 
   if (proof.error) throw Error(proof.error);
   const fields = receipt.fields = proof.value;
-  const unanswered = fields.filter(field => field.required && field.asked === undefined);
-  receipt.needs = unanswered.filter(field => /[\p{L}\p{N}]/u.test(field.label)).map(field => field.label);
-  receipt.unlabeledRequired = unanswered.filter(field => !/[\p{L}\p{N}]/u.test(field.label)).map(field => field.id);
+  const actions = new Map(receipt.steps.map(step => [step.id, step]));
+  const live = new Map([...initial.fields, ...current.fields].map(field => [field.id, field]));
+  receipt.needDetails = fields.filter(field => !field.match).map(field => {
+    const step = actions.get(field.id);
+    const control = live.get(field.id);
+    const known = control?.kind === 'choice' ? control.choices.map(choice => choice.label) : control?.options ?? [];
+    const options = [...new Set([...(step || known.length <= 24 ? known : []),
+      ...(step?.picker?.visibleOptions ?? [])])].filter(option => option && !/^(?:(?:please )?select|choose)(?: an? option|\.{3}|…)?$/i.test(option));
+    const reason = step?.error?.split('\n', 1)[0].replace(/^(?:Error:\s*)+/, '') ?? field.reason;
+    return { id: field.id, question: /[\p{L}\p{N}]/u.test(field.label) ? field.label : 'Field ' + (field.id ?? 'without a label'),
+      required: field.required, reason, ...(options.length ? { options } : {}) };
+  });
+  receipt.needs = receipt.needDetails.map(({ question, options }) => options ? `${question} Options: ${options.join(' | ')}` : question);
   const asked = fields.filter(field => field.asked !== undefined).length;
   const proven = fields.filter(field => field.match).length;
   receipt.result = { targets: fields.length, asked, proven, needs: receipt.needs.length,
@@ -368,6 +384,7 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
   };
   const actor = new Actor(entry, recipes, refresh);
   actor.optionReads = target.optionReads;
+  actor.nativePickerClicks = target.nativePickerClicks;
   actor.recordValue = target.recordValue;
   actor.data = data;
   const all = clock();

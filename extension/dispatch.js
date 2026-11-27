@@ -13,7 +13,7 @@ function validateDispatch(command, value, guard, challengeSelector, describe) {
       node.tagName === 'BUTTON' && node.type === 'submit' && node.form) return true;
     if (node !== el && !control.test(node.tagName) &&
       !node.matches(nonClick ? '[role=button],[onclick]' : '[role=button],[onclick],[tabindex]')) return false;
-    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check'].includes(command)) return true;
+    if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check', 'hitOption'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
     if (!clickable) return false;
     const target = describe(node);
@@ -74,8 +74,7 @@ export function mutate(command, value, labels) {
   } else if (command === 'choose' && el.tagName === 'SELECT') {
     const normalized = text => String(text ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
     const candidate = [...el.options].filter(option => !option.disabled &&
-      (labels.some(label => normalized(label) === normalized(option.textContent)) ||
-        labels.some(label => normalized(label) === normalized(option.value))));
+      !option.closest('optgroup[disabled]') && labels.some(label => normalized(label) === normalized(option.label)));
     if (candidate.length !== 1) throw Error('Native option is missing or ambiguous');
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, candidate[0].value);
     events();
@@ -87,6 +86,14 @@ export function mutate(command, value, labels) {
     el.focus();
     if (el.getRootNode().activeElement !== el) throw Error('Combobox focus could not be verified');
     return window === window.top;
+  } else if (command === 'hitOption') {
+    if (window !== window.top || !el.matches('[role=option],[role^=menuitem],.select__option,.dropdown-location')) return;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const rect = el.getBoundingClientRect();
+    const x = rect.x + rect.width / 2;
+    const y = rect.y + rect.height / 2;
+    const hit = el.getRootNode().elementFromPoint(x, y);
+    if (hit && (hit === el || el.contains(hit)) && !hit.closest('a[href]:not([href="#"]),button,input,select,textarea,[role=button]')) return { x, y };
   } else if (command === 'mouseOpen' || command === 'mouseChoose') {
     const event = new MouseEvent(command === 'mouseOpen' ? 'mousedown' : 'mouseup',
       { bubbles: true, cancelable: true, button: 0, buttons: command === 'mouseOpen' ? 1 : 0, view: window });
@@ -146,7 +153,7 @@ export function readControl() {
   if (el.type === 'checkbox' || el.getAttribute('role') === 'checkbox' || el.getAttribute('role') === 'switch') {
     return el.checked ?? el.getAttribute('aria-checked') === 'true';
   }
-  if (el.tagName === 'SELECT') return [...el.selectedOptions].map(option => option.textContent.trim()).join(' | ');
+  if (el.tagName === 'SELECT') return [...el.selectedOptions].map(option => option.label.trim()).join(' | ');
   if (el.type === 'radio' || el.getAttribute('role') === 'radio') {
     if (!(el.checked ?? el.getAttribute('aria-checked') === 'true')) return null;
     return [...(el.labels ?? [])].map(label => label.innerText).join(' ').trim() ||

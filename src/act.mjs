@@ -65,6 +65,17 @@ async function openPicker(node, opener) {
   await node.session.send('Input.dispatchKeyEvent', { type: 'keyUp', ...input });
 }
 
+async function clickOwnedOption(node) {
+  const before = await onNode(node, readClickCount);
+  const point = await call(node, 'hitOption');
+  if (!point) return false;
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await node.session.send('Input.dispatchMouseEvent', { ...point, type, button: 'left', clickCount: 1 });
+  }
+  if (await onNode(node, readClickCount) !== before) throw Error('Click refused by capture guard');
+  return true;
+}
+
 function score(option, key, value, { family, company }) {
   const labels = [option.label, option.own, option.node.attrs.value].filter(Boolean);
   if (labels.some(label => word(label) === word(value))) return 3;
@@ -120,8 +131,8 @@ export class Actor {
       const root = await realpath(fixtures);
       const path = join(root, value);
       if (await realpath(path) !== path) throw Error('Select a synthetic fixture.');
-      const file = await selectDryFile(target, path);
-      return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file };
+      const { events: fileEvents, ...file } = await selectDryFile(target, path);
+      return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file, fileEvents };
     } else if (op === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');
       const widget = /flatpickr/.test(cssClass(target)) ? 'flatpickr' :
@@ -196,6 +207,8 @@ export class Actor {
         (!leverLocation || /\bdropdown-location\b/.test(cssClass(c.node))));
       const owned = visible.filter(c => owns(current, c));
       if (owned.length) return owned;
+      const owner = current.find(c => c.key === field.key) ?? field;
+      if (owner.node.attrs['aria-controls'] || owner.node.attrs['aria-owns']) return [];
       return new Set(visible.map(c => c.popup)).size === 1 ? visible : [];
     };
     const searchBox = current => current.find(c => (c.popup || /select2-search__field/.test(cssClass(c.node))) && c.visible &&
@@ -226,9 +239,19 @@ export class Actor {
       current = await live();
       options = fresh(current);
     }
+    if (!leverLocation && !options.length && opener !== 'keyOpen' &&
+        current.find(c => c.key === field.key)?.node.attrs.role === 'combobox' &&
+        current.find(c => c.key === field.key)?.expanded !== true) {
+      opener = 'keyOpen';
+      openerNode = current.find(c => c.key === field.key).node;
+      await openPicker(openerNode, opener);
+      current = await live();
+      options = fresh(current);
+    }
     trace.opener = opener;
     trace.openOptions = options.length;
     trace.openLabels = options.slice(0, key === 'source' ? 40 : 8).map(option => option.label);
+    trace.visibleOptions = options.map(option => option.label);
     const wait = async (node, priorOptions) => {
       await onNode(node, waitForOptions, [trace.timeoutMs, priorOptions.length > 0,
         priorOptions.map(option => option.own).join('|')]);
@@ -251,10 +274,9 @@ export class Actor {
     };
     let recipe;
     for (const part of path) {
-      const preferred = previous ? options.filter(option => optionStyle(option) === previous.options) : options;
-      let option = pick(preferred, part) ?? pick(options, part);
+      let option = pick(options, part);
       const search = searchBox(current);
-      if (search && (!option || family === 'Select2')) {
+      if (search && (!option || family === 'Select2') && (key !== 'source' || !options.length)) {
         const searchValue = String(key === 'consent' ? variants(key, value)[1] ?? part : part);
         const prefix = leverLocation ? searchValue.split(',')[0] : searchValue.slice(0, 8).trimEnd();
         const query = family === 'Select2' ? searchValue : prefix;
@@ -276,6 +298,7 @@ export class Actor {
         trace.openOptions ? 'on-open' : trace.searches.length && options.length ? 'after-typing-dom' : options.length ? 'on-open' : 'unobserved';
       trace.options = options.length;
       trace.labels = options.slice(0, 8).map(item => item.label);
+      trace.visibleOptions = [...new Set([...trace.visibleOptions, ...options.map(item => item.label)])];
       trace.ms = Math.round(performance.now() - started);
       if (options.length) recipe = this.remember(family, opener, optionStyle(option ?? options[0]), trace.searches.length > 0, trace.arrival);
       if (!option) {
@@ -294,6 +317,12 @@ export class Actor {
         throw Error(`${family} option is missing or ambiguous`);
       }
       await call(option.node, leverLocation ? 'mouseOpen' : family === 'Select2' ? 'mouseChoose' : 'choose');
+      if (this.nativePickerClicks && part === path.at(-1) && !['Select2', 'Lever', 'Poshmark'].includes(family) &&
+          !matches(key, value, await read(field.backing ?? field.node), this.entry.family, this.entry.company)) {
+        current = await live();
+        const liveOption = pick(fresh(current), part);
+        if (liveOption?.key === option.key) trace.nativeClick = await clickOwnedOption(liveOption.node);
+      }
       if (part !== path.at(-1)) {
         current = await live();
         options = fresh(current);

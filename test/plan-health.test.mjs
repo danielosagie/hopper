@@ -10,7 +10,7 @@ import { openStore } from '../server/store.mjs';
 test('HTTP returns the fast binding and the next visit uses the persisted correction', { timeout: 25000 }, async t => {
   const directory = await mkdtemp(join(tmpdir(), 'fc-verify-test-'));
   const url = 'https://health.fixture.test/verify';
-  const data = { company: 'Example Company', website: 'https://example.com/portfolio' };
+  const data = { github: 'https://example.com/code', website: 'https://example.com/portfolio' };
   const html = '<form><label>Where can we see what you built?<input required></label></form>';
   let app;
   let checks = 0;
@@ -20,7 +20,7 @@ test('HTTP returns the fast binding and the next visit uses the persisted correc
   const answer = (schema, key) => ({ bindings: Object.fromEntries(Object.keys(schema.properties).map(id => [id, key])) });
   const start = async () => {
     app = await startServer({ directory, port: 0, migrate: false, model: false, resolveEntry: () => ({ html }),
-      ask: async (_input, schema) => { calls++; return answer(schema, 'company'); },
+      ask: async (_input, schema) => { calls++; return answer(schema, 'github'); },
       verify: async (_input, schema) => { checks++; await release; return answer(schema, 'website'); } });
     return createClient({ baseUrl: app.url, token: (await readFile(app.tokenPath, 'utf8')).trim() });
   };
@@ -28,14 +28,14 @@ test('HTTP returns the fast binding and the next visit uses the persisted correc
 
   let client = await start();
   const first = await client.fill(url, data);
-  assert.equal(first.proof[0].onPage, data.company);
+  assert.equal(first.proof[0].onPage, data.github);
   assert.equal((await client.sites.get('health.fixture.test')).oldestUnverified.question, 'Where can we see what you built?');
   allow();
   await app.service.waitForVerification();
   const health = await client.sites.get('health.fixture.test');
   assert.deepEqual(health.states, { fast: 0, verified: 0, corrected: 1 });
   assert.equal(health.oldestUnverified, null);
-  assert.equal(health.bindings[0].verification.fast, 'company');
+  assert.equal(health.bindings[0].verification.fast, 'github');
   assert.equal(health.bindings[0].verification.opus, 'website');
   assert.ok(health.bindings[0].verification.reason);
   assert.equal(health.planVersions.length, 2);

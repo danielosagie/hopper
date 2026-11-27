@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { compatible, validateBinding } from './bind.mjs';
+import { compatible } from './bind.mjs';
 import { locator } from './locators.mjs';
 import { bindingRequest, profileLabelRedactor } from './model.mjs';
 
@@ -56,10 +56,8 @@ export function verifiedSections(sections, job, result, at) {
       if (field.state !== 'fast') continue;
       const output = result.bindings[target.id];
       const allowed = job.schema.properties[target.id].enum;
-      const data = Object.fromEntries(allowed.filter(key => !['skip', 'needs-answer'].includes(key))
-        .map(key => [key, target.kind === 'toggle' ? true : key]));
-      const answer = validateBinding(target, output, data);
-      if (answer === undefined) continue;
+      if (!allowed.includes(output)) continue;
+      const answer = ['skip', 'needs-answer'].includes(output) ? { 'needs-answer': field.question } : output;
       const agreed = same(field.answer, answer);
       const reason = agreed ? 'Opus chose the same binding.' :
         typeof answer !== 'string' || answer === 'skip' ? 'Opus found no supplied answer for this question.' :

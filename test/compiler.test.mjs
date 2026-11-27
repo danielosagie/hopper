@@ -229,7 +229,7 @@ test('opens a Greenhouse flyout and groups a screening checkbox list into one ex
   try {
     const question = 'Please select the countries where you have held a role. *';
     const html = `<style>[role=combobox]{min-height:20px}</style><form><label>Email <input type="email" required></label>
-      <label id="authorization">Are you authorized to work in the country for which you applied? *</label>
+      <label id="authorization">Are you authorized to work in the United States? *</label>
       <div><div><div role="combobox" aria-labelledby="authorization" aria-expanded="false"><span></span></div></div>
         <div><button type=button>Toggle flyout</button></div></div>
       <fieldset><legend>${question}</legend>
@@ -250,7 +250,7 @@ test('opens a Greenhouse flyout and groups a screening checkbox list into one ex
       };
       </script>`;
     const result = await run(browser, entry('greenhouse-flyout', html, 'greenhouse'),
-      { email: 'test@example.com', authorized: 'Yes' }, {
+      { email: 'test@example.com', authorized: 'Yes', country: 'United States' }, {
         mode: 'local', tokenizer, reserveLoad: load, ask: async (input, { required: [id] }) => {
           assert.match(input, /Please select the countries where you have held a role/);
           return { bindings: { [id]: 'needs-answer: ' + question } };
@@ -258,7 +258,8 @@ test('opens a Greenhouse flyout and groups a screening checkbox list into one ex
       });
     assert.equal(result.result?.proven, 2, JSON.stringify({ error: result.error, gate: result.gate,
       view: result.view, steps: result.steps, fields: result.fields }));
-    assert.deepEqual(result.needs, [question]);
+    assert.equal(result.needDetails[0].question, question);
+    assert.deepEqual(result.needDetails[0].options, ['Australia', 'Canada']);
     assert.equal(result.steps[1].recipe.family, 'Greenhouse');
     assert.equal(result.safety.verified, true);
   } finally { await browser.close(); }

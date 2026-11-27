@@ -107,6 +107,12 @@ export async function playwrightBrowser({ preparePage } = {}) {
               await page.locator('input[type=email],input[autocomplete=email],input[type=file]').first()
                 .waitFor({ state: 'attached', timeout: 3500 }).catch(() => {});
             }
+            if (!landing.fixture && continuations && landing.status < 400 &&
+                (parsed.hostname === 'ats.rippling.com' || /^\/o\/[^/]+\/c\/new\/?$/.test(parsed.pathname))) {
+              await page.waitForFunction(() => [...document.querySelectorAll('input[type=file]')]
+                .some(input => Object.keys(input).some(key => key.startsWith('__reactProps$'))),
+              null, { timeout: 3000 }).catch(() => {});
+            }
             return landing;
           } finally {
             navigation.freeze();
@@ -166,6 +172,7 @@ export async function playwrightBrowser({ preparePage } = {}) {
           recordValue: value => navigation.recordValue(value),
           recordOptionQuery: query => navigation.recordOptionQuery(query),
           optionReads: () => navigation.optionReads(),
+          nativePickerClicks: true,
           navigationAudit: () => navigation.audit(),
           audit: () => navigation.audit(),
           inspectGate: () => Promise.all(page.frames().map(frame => frame.evaluate(() => ({
@@ -248,6 +255,7 @@ export async function benchmarkTarget(browser, entry) {
           return { url: page.url(), code: response?.status };
       },
       optionReads: target.optionReads,
+      nativePickerClicks: true,
       recordValue: target.recordValue,
       recordOptionQuery: target.recordOptionQuery,
       snapshot: target.snapshot,

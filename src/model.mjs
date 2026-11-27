@@ -32,7 +32,7 @@ export function bindingRequest(fields, data, compatible, { cloud = true } = {}) 
     return [field.id, { enum: [field.required ? 'needs-answer' : 'skip', ...keys] }];
   }));
   const rows = fields.map(field => [field.id, field.kind, redact(field.question), field.required ? 'required' : 'optional',
-    field.choices.length > 1 ? field.choices.map(c => redact(c.label)) : field.options.slice(0, 12).map(redact)]);
+    field.choices?.length > 1 ? field.choices.map(c => redact(c.label)) : (field.options ?? []).slice(0, 12).map(redact)]);
   const input = `Bind each numbered form field to exactly one DATA property, as a JSON object keyed by field number.
 DATA lists supplied keys and their types. Bind by meaning and type. Use a key only when it answers the question as asked. An experience count does not answer a question about a specific skill or company.
 Use "skip" for an optional question without a supplied answer, or "needs-answer" if required.

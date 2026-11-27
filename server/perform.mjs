@@ -50,6 +50,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const path = [];
   const proof = [];
   const needs = [];
+  const needDetails = [];
   const steps = [];
   const plans = [];
   const cache = [];
@@ -112,13 +113,14 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         if (fill.plan && fill.result?.suppliedComplete) plans.push(fill.plan);
         proof.push(...fields.map(field => ({ step, ...field })));
         needs.push(...fill.needs.map(field => ({ step, field })));
+        needDetails.push(...fill.needDetails.map(need => ({ step, ...need })));
         partial ||= fields.some(field => field.asked !== undefined && !field.match);
         if (fields.length) path.push({ op: 'fill', step, proof: fields });
         if (fill.error || cap) { error = cap ?? fill.error; break; }
         const compiled = compilePage(session.observed, url);
         const continuation = declaredStep(compiled);
         if (continuation) {
-          if (needs.length || partial) break;
+          if (needDetails.some(need => need.required) || partial) break;
           if (page >= maxFormSteps || visited.has(continuation.to)) throw Error('The form reached its continuation limit');
           changedAt ??= (await target.navigationAudit()).frozenAttempts;
           const attempt = await measured(() => target.continueStep(continuation));
@@ -161,6 +163,6 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   error = cap ?? error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
-  return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, result, timings,
+  return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, needDetails, result, timings,
     safety, modelCalls, cache, gate, error }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }

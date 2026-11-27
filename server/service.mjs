@@ -178,8 +178,8 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     let discard;
     async function fillStage(current, stage) {
       const filled = await engine.fill(current, data, { onStep: entry => step(run, entry) });
-      terminal.proof.push(...filled.proof.map(row => ({ ...row, step: stage })));
-      terminal.needs.push(...filled.needs);
+      terminal.proof.push(...filled.proof.filter(row => row.asked !== undefined || row.required).map(row => ({ ...row, step: stage })));
+      terminal.needs.push(...filled.needDetails.filter(need => need.required).map(need => need.question));
       terminal.path.push({ op: 'fill', step: stage, proof: filled.proof });
       terminal.error ??= filled.error ?? filled.gate ?? undefined;
       return filled;
@@ -427,7 +427,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       } catch (error) {
         result = { proof: [], needs: [], timings: {}, error: String(error) };
       }
-      const { proof, needs, error, sections, rounds, cache, managed } = result;
+      const { proof, needs, needDetails, error, sections, rounds, cache, managed } = result;
       const repairs = managed?.repairs ?? [];
       const boundary = !error && !result.gate && finalControl(run.session.controls);
       const refusal = boundary ? proposalRefusal : undefined;
@@ -437,10 +437,10 @@ export function createService({ directory, pool, store, traces, ask, verify, res
           store.commitPlan({ ...managed, scope, previous, host: run.host, fingerprint: run.fingerprint,
             runId: run.id, job: verify ? managed.job : undefined });
         }
-        return save(run, status, { proof, needs, error, sections, rounds, cache, repairs, safety, proposalRefusal: refusal,
+        return save(run, status, { proof, needs, needDetails, error, sections, rounds, cache, repairs, safety, proposalRefusal: refusal,
           timings: { ...result.timings, audit } }, failure, result);
       });
-      return { runId: run.id, proof, needs, timings, cache, repairs, proposalRefusal: refusal };
+      return { runId: run.id, proof, needs, needDetails, timings, cache, repairs, proposalRefusal: refusal };
     },
     async session(url, request, adapter) {
       const { run, view } = await open(url, 'session', request, adapter);

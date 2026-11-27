@@ -53,12 +53,13 @@ test('cloud bindings and the persisted verification prompt contain only profile 
   await chmod(stub, 0o700);
   process.env.PATH = directory + ':' + path;
 
-  const data = { company: 'Synthetic Org 4795', website: 'https://example.com/portfolio-3947', years: 718496 };
+  const data = { company: 'Synthetic Org 4795', website: 'https://example.com/portfolio-3947', years: 718496,
+    github: 'https://example.com/code-8641' };
   let fastInput;
   app = await startServer({ directory, port: 0, model: false, cloudVerification: true, migrate: false,
     ask: async (input, schema) => {
       fastInput = input;
-      return { bindings: Object.fromEntries(Object.keys(schema.properties).map(id => [id, 'company'])) };
+      return { bindings: Object.fromEntries(Object.keys(schema.properties).map(id => [id, 'github'])) };
     },
     resolveEntry: () => ({ html: '<form><label>Where is your work? ' + data.company + '<input required></label></form>' }),
   });
@@ -78,7 +79,7 @@ test('cloud bindings and the persisted verification prompt contain only profile 
   for (const input of [fastInput, cloud, JSON.parse(stored[0].payload).input]) {
     assert.equal(typeof input, 'string');
     for (const value of Object.values(data)) assert.ok(!input.includes(String(value)), input);
-    assert.match(input, /DATA \{"company":"string","website":"string","years":"number"\}/);
+    assert.match(input, /DATA \{"company":"string","website":"string","years":"number","github":"string"\}/);
     assert.match(input, /Where is your work/);
   }
   await writeFile(release, '');

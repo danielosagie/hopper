@@ -10,6 +10,7 @@ export function installFileProof() {
     if (!seen) return;
     const files = readFiles(input);
     if (files.length) seen.files ??= files;
+    seen.events.add(event.type);
     seen.sample?.();
   };
   window.addEventListener('input', capture, true);
@@ -21,31 +22,44 @@ export function installFileProof() {
   Object.defineProperty(window, '__fcFileProof', { value: {
     arm(input, name, size) {
       const token = ++next;
-      const scope = input.closest('.file-upload__wrapper,.ashby-application-form-input-file,.field,.application-field,.application-question,.application-file,fieldset,section') ??
-        input.parentElement?.parentElement ?? input.parentNode;
-      const container = scope.parentElement ?? scope;
-      const seen = { input, name, size };
-      const evidence = () => {
-        const nodes = [container, ...container.querySelectorAll('label,span,p,div,[role=progressbar],[aria-busy]')];
+      const scopes = [];
+      for (let node = input.parentElement; node && scopes.length < 6 && node.tagName !== 'BODY'; node = node.parentElement) {
+        if ([...node.querySelectorAll('input[type=file]')].some(other => other !== input)) break;
+        scopes.push(node);
+        if (node.tagName === 'FORM') break;
+      }
+      const scope = scopes.find(node => node.matches('.file-upload__wrapper,.field,.application-field,.application-question,.application-file,[class*=dropzone]')) ?? scopes[0];
+      const container = scopes.at(-1) ?? input.parentNode;
+      const seen = { input, name, size, events: new Set(), dropZone: scopes.some(node =>
+        node.matches('[class*=dropzone i],[data-dropzone]') || node.querySelector('[class*=dropzone i],[data-dropzone]') ||
+        [...node.querySelectorAll('button')].some(button => /\bdrop (?:or select|files?)\b/i.test(button.innerText))) };
+      const evidence = connected => {
+        const nodes = [connected, ...connected.querySelectorAll('label,span,p,div,li,output,[role=status],[role=progressbar],[aria-busy]')];
         return nodes.flatMap(node => {
           if (!visible(node)) return [];
           const text = node.innerText?.trim().replace(/\s+/g, ' ') || '';
           if (text.length > 260 || failed.test(text)) return [];
-          if (text.toLowerCase().includes(name.toLowerCase())) return [{ kind: 'filename', text }];
-          if (scope.contains(node) && (node.getAttribute('aria-busy') === 'true' ||
+          const index = text.toLowerCase().indexOf(name.toLowerCase());
+          const delimiter = character => character === undefined || !/[\p{L}\p{N}_.-]/u.test(character);
+          if (index >= 0 && delimiter(text[index - 1]) && delimiter(text[index + name.length])) return [{ kind: 'filename', text }];
+          if (/^(?:total\s+)?1\s+file\s+selected\.?$/i.test(text)) return [{ kind: 'selection-count', text }];
+          if (scope?.contains(node) && (node.getAttribute('aria-busy') === 'true' ||
               node.getAttribute('role') === 'progressbar' || pendingText.test(text))) {
             return [{ kind: 'pending', text }];
           }
           return [];
         });
       };
-      const before = new Set(evidence().map(row => JSON.stringify(row)));
+      const baseline = new Map(scopes.map(node => [node, new Set(evidence(node).map(row => JSON.stringify(row)))]));
       const exact = files => files?.length === 1 && files[0].name === name && files[0].size === size;
       const sample = () => {
         const current = readFiles(input);
         if (current.length) seen.files ??= current;
         if (!exact(seen.files)) return;
-        const after = evidence().find(row => !before.has(JSON.stringify(row)));
+        const after = scopes.filter(node => node.isConnected &&
+          [...node.querySelectorAll('input[type=file]')].length <= 1)
+          .flatMap(node => evidence(node).filter(row => !baseline.get(node).has(JSON.stringify(row))))
+          .sort((a, b) => Number(b.kind === 'filename') - Number(a.kind === 'filename'))[0];
         if (after?.kind === 'filename' || after && !seen.ui) seen.ui = after;
         if (seen.ui) seen.done?.();
       };
@@ -68,8 +82,11 @@ export function installFileProof() {
           seen.done = () => { clearTimeout(timeout); resolve(); };
         });
         const verified = exact(seen.files) && Boolean(seen.ui);
+        const held = seen.input.isConnected && exact(readFiles(seen.input));
         return { state: verified ? 'selected-not-sent' : 'unproven',
-          expected: { name: seen.name, size: seen.size }, files: seen.files ?? [], ui: seen.ui };
+          level: verified ? 'site-shown' : held ? 'held' : undefined,
+          expected: { name: seen.name, size: seen.size }, files: seen.files ?? [], ui: seen.ui,
+          inputRetained: held, replaced: !seen.input.isConnected, events: [...seen.events], dropZone: seen.dropZone };
       } finally {
         observer.disconnect();
         seen.input.removeEventListener('input', capture, true);
