@@ -26,7 +26,7 @@ function health(runs) {
   };
 }
 
-export function openStore(directory, { migrate = true } = {}) {
+export function openStore(directory, { migrate = true, recover = true } = {}) {
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const filename = join(directory, 'runs.sqlite');
   closeSync(openSync(filename, 'a', 0o600));
@@ -35,6 +35,8 @@ export function openStore(directory, { migrate = true } = {}) {
   db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA busy_timeout = 5000;
+    PRAGMA synchronous = NORMAL;
+    CREATE TABLE IF NOT EXISTS trace_queue (sequence INTEGER PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS runs (
       id TEXT PRIMARY KEY, host TEXT NOT NULL, fingerprint TEXT, kind TEXT NOT NULL, status TEXT NOT NULL,
@@ -69,7 +71,11 @@ export function openStore(directory, { migrate = true } = {}) {
       host TEXT, fingerprint TEXT, family TEXT REFERENCES recipes(family), PRIMARY KEY (host, fingerprint, family)
     );
   `);
-  const statement = sql => db.prepare(sql);
+  const statements = new Map();
+  const statement = sql => {
+    if (!statements.has(sql)) statements.set(sql, db.prepare(sql));
+    return statements.get(sql);
+  };
   const run = (sql, ...args) => statement(sql).run(...args);
   const all = (sql, ...args) => statement(sql).all(...args);
   const get = (sql, ...args) => statement(sql).get(...args);
@@ -84,7 +90,7 @@ export function openStore(directory, { migrate = true } = {}) {
     }
   };
   function insertStep(id, sequence, { screenshot, ...step }) {
-    run('INSERT INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
+    run('INSERT OR REPLACE INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
   }
   const insertSection = section => run('INSERT OR IGNORE INTO section_bindings VALUES (?, ?)', section.hash, pack(section));
   const insertPlan = (plan, hosts) => {
@@ -140,19 +146,6 @@ export function openStore(directory, { migrate = true } = {}) {
     });
   }
 
-  // Browser targets disappear with the process that opened them.
-  for (const row of all("SELECT id, metadata, trace FROM runs WHERE status IN ('running', 'open')")) {
-    const metadata = parse(row.metadata);
-    if (metadata.ownerPid) {
-      try { process.kill(metadata.ownerPid, 0); continue; }
-      catch (error) { if (error.code !== 'ESRCH') continue; }
-    }
-    const failure = { reason: 'Service stopped before closing the run.', kind: null, runId: row.id };
-    run('UPDATE runs SET status = ?, metadata = ?, trace = ? WHERE id = ?',
-      'interrupted', pack({ ...metadata, failure }),
-      pack({ ...parse(row.trace), error: failure.reason }), row.id);
-  }
-
   const summary = ({ metadata, ...row }) => {
     const { ownerPid, ...visible } = parse(metadata);
     return { ...row, ...visible };
@@ -181,21 +174,21 @@ export function openStore(directory, { migrate = true } = {}) {
       recipes: recipesFor('recipe_sites', 'host = ?', host), runs: runs.slice(0, 20) };
   }
 
-  return {
+  const store = {
     cache: {
       forms: new Map(all('SELECT hash, payload FROM plans').map(row => [row.hash, parse(row.payload)])),
       sections: new Map(all('SELECT hash, payload FROM section_bindings').map(row => [row.hash, parse(row.payload)])),
     },
     recipes: new Map(all('SELECT family, payload FROM recipes').map(row => [row.family, parse(row.payload)])),
-    create({ id, host, kind, startedAt, url }) {
-      run('INSERT INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid: process.pid, url }), pack({ url }));
+    create({ id, host, kind, startedAt, url, ownerPid = process.pid }) {
+      run('INSERT OR IGNORE INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid, url }), pack({ url }));
     },
     step: insertStep,
     save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, cacheHash,
-      recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [] }) {
-      atomic(() => {
+      recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [], ownerPid = process.pid }) {
+      const save = () => {
         run('UPDATE runs SET fingerprint = ?, status = ?, totalMs = ?, metadata = ?, trace = ? WHERE id = ?',
-          fingerprint, status, totalMs, pack({ ...metadata, ownerPid: process.pid }), pack(trace), id);
+          fingerprint, status, totalMs, pack({ ...metadata, ownerPid }), pack(trace), id);
         for (const [index, step] of steps.entries()) insertStep(id, index + 1, step);
         for (const edge of edges) {
           run(`INSERT INTO navigation_edges VALUES (?, ?, ?, ?, ?, ?, 1)
@@ -218,7 +211,9 @@ export function openStore(directory, { migrate = true } = {}) {
           run('INSERT OR IGNORE INTO recipe_sites VALUES (?, ?)', host, family);
           if (fingerprint) run('INSERT OR IGNORE INTO form_recipes VALUES (?, ?, ?)', host, fingerprint, family);
         }
-      });
+      };
+      if (db.isTransaction) save();
+      else atomic(save);
     },
     navigationEdges(goal) {
       const rows = goal === undefined ?
@@ -246,6 +241,48 @@ export function openStore(directory, { migrate = true } = {}) {
     site(host) {
       if (get('SELECT 1 FROM runs WHERE host = ? UNION SELECT 1 FROM plan_sites WHERE host = ?', host, host)) return site(host, true);
     },
+    enqueue(records) {
+      atomic(() => {
+        for (const record of records) run('INSERT INTO trace_queue (payload) VALUES (?)', pack(record));
+      });
+    },
+    drain() {
+      if (!get('SELECT 1 FROM trace_queue LIMIT 1')) return;
+      atomic(() => {
+        const rows = all('SELECT sequence, payload FROM trace_queue ORDER BY sequence');
+        for (const { payload } of rows) {
+          const { create, steps, save, image, ownerPid } = parse(payload);
+          if (create) store.create({ ...create, ownerPid });
+          for (const [id, number, step] of steps ?? []) store.step(id, number, step);
+          if (save) {
+            const { id, recipes, ...trace } = save;
+            store.save(id, { ...trace, ownerPid, recipes: new Map(recipes) });
+          }
+          if (image) {
+            const { id, sequence, screenshot, screenshotError } = image;
+            const step = get('SELECT payload FROM steps WHERE run_id = ? AND sequence = ?', id, sequence);
+            if (step) store.step(id, sequence, { ...parse(step.payload), screenshot, screenshotError });
+          }
+        }
+        if (rows.length) run('DELETE FROM trace_queue WHERE sequence <= ?', rows.at(-1).sequence);
+      });
+    },
     close: () => db.close(),
   };
+  if (recover) {
+    store.drain();
+    // Browser targets disappear with the process that opened them.
+    for (const row of all("SELECT id, metadata, trace FROM runs WHERE status IN ('running', 'open')")) {
+      const metadata = parse(row.metadata);
+      if (metadata.ownerPid) {
+        try { process.kill(metadata.ownerPid, 0); continue; }
+        catch (error) { if (error.code !== 'ESRCH') continue; }
+      }
+      const failure = { reason: 'Service stopped before closing the run.', kind: null, runId: row.id };
+      run('UPDATE runs SET status = ?, metadata = ?, trace = ? WHERE id = ?',
+        'interrupted', pack({ ...metadata, failure }),
+        pack({ ...parse(row.trace), error: failure.reason }), row.id);
+    }
+  }
+  return store;
 }

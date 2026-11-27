@@ -8,8 +8,10 @@ import { playwrightBrowser } from './browser-adapter.mjs';
 import { defaultDirectory, maxSessions as defaultMaxSessions, port as defaultPort } from './config.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
 import { localBinder } from './model.mjs';
+import { extensionBrowser } from './extension-adapter.mjs';
 import { browserPool } from './pool.mjs';
 import { createService } from './service.mjs';
+import { startTraceWriter } from './trace-writer.mjs';
 import { openStore } from './store.mjs';
 
 const assets = new Map([
@@ -48,7 +50,7 @@ async function body(request) {
   throw badRequest('Provide a JSON object.');
 }
 
-function routes({ service, store, directory, token, server }) {
+function routes({ service, store, directory, token, server, traces }) {
   return async (request, response) => {
     try {
       const port = server.address().port;
@@ -77,12 +79,12 @@ function routes({ service, store, directory, token, server }) {
       catch { throw badRequest('Invalid path encoding.'); }
       const source = { method, path };
       if (method === 'POST' && path === '/v1/sessions') {
-        const { url } = await body(request);
-        return send(response, 201, await service.session(url, source));
+        const { url, adapter } = await body(request);
+        return send(response, 201, await service.session(url, source, adapter));
       }
       if (method === 'POST' && path === '/v1/fill') {
-        const { url, data, mode } = await body(request);
-        return send(response, 200, await service.fill(url, data, mode, source));
+        const { url, data, mode, adapter } = await body(request);
+        return send(response, 200, await service.fill(url, data, mode, source, adapter));
       }
       if (method === 'POST' && path === '/v1/navigate') {
         const { url, goal, data } = await body(request);
@@ -105,6 +107,8 @@ function routes({ service, store, directory, token, server }) {
         }
       }
       if (method === 'GET' && name === 'runs') {
+        if (id) await service.waitForImages(id);
+        await traces.flush();
         if (parts.length === 2) {
           const limit = Number(url.searchParams.get('limit') ?? 50);
           if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw badRequest('Set limit between 1 and 200.');
@@ -122,10 +126,11 @@ function routes({ service, store, directory, token, server }) {
             if (error.code === 'ENOENT') throw notFound('Screenshot');
             throw error;
           });
-          return send(response, 200, data, 'image/png');
+          return send(response, 200, data, screenshot.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
         }
       }
       if (method === 'GET' && name === 'sites') {
+        await traces.flush();
         if (parts.length === 2) return send(response, 200, { sites: store.sites() });
         if (id && parts.length === 3) {
           const site = store.site(id.toLowerCase());
@@ -153,34 +158,58 @@ export async function startServer({
   await swapReady();
   const tokenPath = join(directory, 'token');
   const token = await readOrCreateToken(tokenPath);
+  const pairingTokenPath = join(directory, 'pairing-token');
+  const pairingToken = await readOrCreateToken(pairingTokenPath);
   const binder = localBinder(directory, { model, modelUrl });
-  const store = openStore(directory, { migrate });
+  const traces = await startTraceWriter(directory, migrate);
+  let store;
   let pool;
   let service;
   const server = createServer();
+  const extension = extensionBrowser(server, pairingToken);
+  const active = new Set();
+  let stopping = false;
   try {
-    pool = await browserPool(await playwrightBrowser(), maxSessions);
-    service = createService({ directory, pool, store, ask: ask ?? binder.ask, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
-    server.on('request', routes({ service, store, directory, token, server }));
+    store = openStore(directory, { migrate: false, recover: false });
+    pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
+    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
+    const route = routes({ service, store, directory, token, server, traces });
+    server.on('request', (request, response) => {
+      if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
+      const running = route(request, response);
+      active.add(running);
+      running.finally(() => active.delete(running)).catch(() => {});
+    });
     await new Promise((resolve, reject) => {
       server.once('error', reject);
       server.listen(port, '127.0.0.1', resolve);
     });
   } catch (error) {
+    extension.close();
     await pool?.close();
-    store.close();
+    store?.close();
+    await traces.close();
     throw error;
   }
   let closing;
   return {
     url: `http://127.0.0.1:${server.address().port}`,
     tokenPath,
+    pairingTokenPath,
     service,
     close() {
       closing ??= (async () => {
-        await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
-        await service.close();
-        await Promise.all([pool.close(), binder.stop?.()]);
+        stopping = true;
+        const stopped = new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+        try {
+          await Promise.allSettled(active);
+          await service.close();
+          await Promise.all([pool.close(), binder.stop?.()]);
+          await service.flushImages();
+        } finally {
+          extension.close();
+          await Promise.all([stopped, traces.close()]);
+        }
       })().finally(() => store.close());
       return closing;
     },

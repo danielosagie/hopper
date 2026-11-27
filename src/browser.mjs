@@ -1,45 +1,16 @@
-import { chromium } from 'playwright';
+import { benchmarkTarget } from '../server/browser-adapter.mjs';
+export { launch } from '../server/browser-adapter.mjs';
 import { Actor } from './act.mjs';
-import { installFileProof } from './file-proof.mjs';
-import { observe, accessibility, parents, textOf } from './observe.mjs';
+import { parents, textOf } from './observe.mjs';
 import { infer } from './infer.mjs';
 import { diff, emit } from './emit.mjs';
 import { formHash, sections } from './locators.mjs';
-import { fence, installClickFence } from './guard.mjs';
 import { coverage, prove } from './prove.mjs';
-import { clock, measured, pause, swapReady } from './timing.mjs';
+import { clock, measured, swapReady } from './timing.mjs';
 import { bindingRequest } from './model.mjs';
 import { bindingFields, compatible, validateBinding } from './bind.mjs';
 
-export function launch() {
-  return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
-    args: ['--disable-background-networking', '--disable-features=Prerender2,SpeculationRulesPrefetch'] });
-}
-
-async function loadPage(page, entry) {
-  const publicApply = entry.family === 'workday' ? entry.url.replace(/\/$/, '') + '/apply' : entry.url;
-  const response = await page.goto(publicApply, { waitUntil: entry.fixture ? 'load' : 'domcontentloaded', timeout: 14000 });
-  const selector = entry.family === 'workday' ? '[data-automation-id="signInForm"],[data-automation-id="jobPostingHeader"],input[type=password]' :
-    entry.id === 'custom-flatpickr' ? '.flatpickr-input' : entry.id === 'custom-select2' ? '.js-example-basic-single' :
-    entry.id === 'custom-jqueryui' ? '#datepicker' : 'input:not([type=hidden]):not([type=search]),textarea,[contenteditable=true]';
-  if (!entry.fixture) await page.locator(selector).first().waitFor({ state: 'attached', timeout: 5500 }).catch(() => {});
-  if (!entry.fixture && entry.family === 'greenhouse') {
-    await page.waitForFunction(() => {
-      const field = document.querySelector('input.select__input, input[type=email]');
-      return field && Object.keys(field).some(key => key.startsWith('__reactProps$'));
-    }, null, { timeout: 2500 }).catch(() => {});
-  }
-  if (!entry.fixture) await pause(250);
-  return { url: page.url(), code: response?.status() };
-}
-
-async function gate(page, status, fields) {
-  const info = await page.evaluate(() => ({
-    title: document.title,
-    sample: document.body?.innerText.trim().slice(0, 1200) ?? '',
-    challenge: Boolean(document.querySelector('#challenge-stage,#challenge-form,iframe[src*="challenges.cloudflare.com"]')),
-    password: [...document.querySelectorAll('input[type=password]')].some(el => el.getBoundingClientRect().height > 0),
-  }));
+function gate(info, status, fields) {
   const text = info.title + ' ' + info.sample;
   const controls = fields.filter(field => field.visible);
   const account = info.password || /sign in to (?:apply|continue)|already have an account|candidate home|create an account to apply/i.test(text);
@@ -195,33 +166,27 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
 export async function run(browser, entry, data, { mode, ask, tokenizer, reserveLoad,
   cache = emptyCache(), recipes = new Map() }) {
   await swapReady();
-  const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
-  const network = await fence(context, entry);
-  await context.addInitScript(installClickFence);
-  await context.addInitScript(installFileProof);
-  const page = await context.newPage();
-  const sessions = new Map();
+  const target = await benchmarkTarget(browser, entry);
   const registry = new Map();
   const focus = ['greenhouse', 'lever', 'ashby'].includes(entry.family);
   const receipt = { entry: entry.id, url: entry.url, mode, at: new Date().toISOString(), rounds: [], steps: [], timing: {}, needs: [] };
   let observed;
   let controls;
   const refresh = async (listeners = false) => {
-    observed = await observe(page, sessions, listeners);
+    observed = await target.snapshot(listeners);
     controls = infer(observed, registry, { focus });
     return controls;
   };
   const actor = new Actor(entry, recipes, refresh);
-  actor.optionReads = network.reads;
+  actor.optionReads = target.optionReads;
   actor.data = data;
   const all = clock();
   let readyClock;
   try {
     receipt.load = await reserveLoad();
-    const boot = await measured(() => loadPage(page, entry));
+    const boot = await measured(() => target.navigate());
     receipt.timing.pageLoad = boot.timing;
     readyClock = clock();
-    network.freeze();
     if (boot.error) throw Error(boot.error);
     receipt.navigation = boot.value;
     const compiled = await measured(() => refresh(true));
@@ -239,11 +204,10 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
         })),
       }));
     }
-    receipt.gate = await gate(page, boot.value, initial.fields);
+    receipt.gate = gate(await target.inspectGate(), boot.value, initial.fields);
     receipt.view = emit(controls);
     const diagnostic = await measured(async () => {
-      const [html, aria, ax] = await Promise.all([page.content(),
-        page.locator('body').ariaSnapshot({ timeout: 4000 }).catch(() => undefined), accessibility(observed)]);
+      const [html, aria, ax] = await target.diagnostics(observed);
       return {
         tokens: { tokenizer: 'o200k_base', view: tokenizer.encode(receipt.view).length,
           html: tokenizer.encode(html).length, aria: aria === undefined ? null : tokenizer.encode(aria).length,
@@ -263,11 +227,10 @@ export async function run(browser, entry, data, { mode, ask, tokenizer, reserveL
   } finally {
     if (readyClock) receipt.timing.wallAfterReady = readyClock();
     receipt.timing.total = all();
-    const frames = await Promise.all(page.frames().map(frame => frame.evaluate(() => ({
-      ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? null,
-    })).catch(() => ({ unreadable: true }))));
-    await context.close();
-    receipt.safety = { ...network.result(), frames,
+    const audit = await target.audit();
+    await target.close();
+    const { frames } = audit;
+    receipt.safety = { ...audit,
       commitClicks: frames.reduce((sum, frame) => sum + (frame.commitClicks ?? 0) + (frame.fixtureCommitClicks ?? 0), 0),
       blockedFormSubmits: frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0) };
     receipt.safety.verified = frames.every(frame => !frame.unreadable && typeof frame.commitClicks === 'number') &&

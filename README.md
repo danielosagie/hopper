@@ -1,10 +1,10 @@
 # Form compiler
 
-The compiler takes a page URL and supplied values, exposes numbered controls, binds data keys and runs typed field operations, and returns a JSON receipt. It uses a new headless Chromium context for each run.
+The compiler takes a page URL and supplied values, exposes numbered controls, binds data keys and runs typed field operations, and returns a JSON receipt. The local service can run in a new headless Chromium context or in a tab owned by the test extension.
 
 ```sh
 npm ci
-npx playwright install chromium --only-shell
+npx playwright install chromium
 npm test
 npm run bench -- --mode=local,cache,opus
 node src/summarize-f2.mjs
@@ -20,7 +20,7 @@ The local backend expects llama.cpp build `b12814` and the Qwen3-4B-Instruct-250
 
 The rule binder runs before the model. A model receives only unresolved fields and returns a map of field IDs to data keys, skips, or unanswered questions. The runtime picks the operation from the control kind. For a custom dropdown it opens the widget, scopes the newly visible options to the popup, searches if needed, selects the best unique match, and reads the control back. Cache replay uses the current data against the saved binding and runs the same proof. Applicant, document, link, and screening sections have separate fingerprints.
 
-`observe.mjs` consumes public CDP commands on a session with a `send(method, args)` interface. Playwright opens those sessions. An extension port can send the same commands through `chrome.debugger` and supply its own target attachment. The observer counts candidate listener queries. Delegated and closed-source handlers may run without a listener on the eventual control.
+`observe.mjs` consumes public CDP commands on a session with a `send(method, args)` interface. The service uses Playwright CDP sessions or forwards the same commands through `chrome.debugger`. The observer counts candidate listener queries. Delegated and closed-source handlers may run without a listener on the eventual control.
 
 The runtime makes local DOM changes. A capture-phase guard blocks form and commit clicks, and the network fence closes before actions begin. Read-back records a selected file by name. For public applications, the fence blocks transfer to upload endpoints.
 
@@ -34,7 +34,7 @@ npx playwright install chromium --only-shell
 npm exec -- fc serve
 ```
 
-Open `http://127.0.0.1:4747/` and enter the local bearer token from the file named at startup. The default state directory is `~/.local/state/form-compiler`. The service keeps its SQLite database, browser screenshots and token there. Set `FC_HOME` to use another directory and `FC_URL` to point the CLI at a server on a different port. The token file has mode 600.
+Open `http://127.0.0.1:4747/` and enter the local bearer token from the file named at startup. The default state directory is `~/.local/state/form-compiler`. The service keeps its SQLite database, browser screenshots, API token and extension pairing token there. Set `FC_HOME` to use another directory and `FC_URL` to point the CLI at a server on a different port. Both token files have mode 600.
 
 ```sh
 npm exec -- fc view https://example.com/form
@@ -80,3 +80,13 @@ console.log(run.status, run.runId, run.view?.url, run.modelCalls, run.map);
 The response includes the final view, each visited page, the action path, model calls, timing and the browser audit. Each timing includes host load samples. Network time spans the browser's document loads through DOM readiness. The dashboard's **Site map** shows the learned transitions and navigation runs. `GET /v1/site-map` returns the same data. `GET /v1/runs/:id` returns a saved run.
 
 Navigation follows observed public links and loads the URLs described by GET search forms. Menus and tabs open while the request fence is closed. An application can be the destination of a public link. Navigation blocks account pages, POST forms, and commit controls. The model can choose an eligible numbered action, and the runtime checks the resulting page before it counts a map step.
+
+## Extension test adapter
+
+The standalone Manifest V3 extension in `extension/` pairs with the service over a loopback WebSocket. For test profiles, open the extension's options and enter the service port and the contents of `pairing-token` in the service state directory. The extension opens one working tab and closes it when the run ends or the service disconnects.
+
+Set `adapter: 'extension'` in the JSON body of `POST /v1/sessions` or `POST /v1/fill`. With the SDK, call `fc.session(url, { adapter: 'extension' })` or `fc.fill(url, data, { adapter: 'extension' })`. The default adapter is `playwright`. Both service adapters use the same CDP fence and submit guard. The extension allows read methods during page load and blocks network requests once the form is ready.
+
+The extension integration test launches Playwright's full Chromium in headless mode with a temporary persistent profile. Run it with `node --test test/extension.test.mjs` after installing Chromium without `--only-shell`. The extension allows one active tab at a time. File selection uses the service's packaged synthetic fixtures and assumes Chromium runs on the same machine.
+
+The trace keeps step views and diffs as text. Final captures and failed-step captures are small JPEGs. The writer thread queues text traces in SQLite before returning the corresponding API result and batches their application to the run store. `node test/measure-service.mjs --compare-transport evidence/f6/transport.json` measures traced HTTP fills and bare engine calls at one and three simultaneous fills.

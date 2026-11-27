@@ -315,10 +315,12 @@ test('proves a pending file selection after replacement and rejects a different 
       <input id="resume" type="file"><span></span></div></form>
       <script>document.querySelector('#resume').onchange = e => {
         const input = e.target;
-        input.nextElementSibling.textContent = 'Uploading resume';
         fetch('/upload', {method: 'PUT', body: input.files[0]}).catch(() => {
-          ${action}
-          document.querySelector('span').textContent = 'Could not upload';
+          input.nextElementSibling.textContent = 'Uploading resume';
+          queueMicrotask(() => {
+            ${action}
+            document.querySelector('span').textContent = 'Could not upload';
+          });
         });
       };</script>`;
     const contents = [

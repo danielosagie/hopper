@@ -59,7 +59,7 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
     assert.equal(invalid.status, 400);
   });
 
-  await t.test('proves all fixture fields and stores zero submits with trace and PNG', async () => {
+  await t.test('proves all fixture fields and stores zero submits with a text trace and final JPEG', async () => {
     for (const { url, data, expected } of [...offline, jqueryui]) {
       const result = await fc.fill(url, data);
       const run = await fc.runs.get(result.runId);
@@ -73,13 +73,14 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       assert.equal(run.safety.writesReleased, 0);
       assert.ok(run.timings.total.start.loadavg);
       assert.equal(run.steps.at(-1).phase, 'prove');
-      assert.ok(run.steps.every(step => step.view?.text && step.screenshot));
+      assert.ok(run.steps.every(step => step.view?.text));
+      assert.deepEqual(run.steps.filter(step => step.screenshot).map(step => step.phase), photoWithoutUi ? ['act', 'prove'] : ['prove']);
       assert.ok(run.steps.some(step => step.actions.length && step.diff));
-      const path = run.steps[0].screenshot.url;
+      const path = run.steps.at(-1).screenshot.url;
       assert.equal((await call(path)).status, 401);
       const screenshot = await call(path, { headers: auth });
-      assert.equal(screenshot.headers.get('content-type'), 'image/png');
-      assert.equal(Buffer.from(await screenshot.arrayBuffer()).subarray(1, 4).toString(), 'PNG');
+      assert.equal(screenshot.headers.get('content-type'), 'image/jpeg');
+      assert.deepEqual(Buffer.from(await screenshot.arrayBuffer()).subarray(0, 3), Buffer.from([0xff, 0xd8, 0xff]));
       completed.push(run);
     }
     const site = await fc.sites.get('fixture.invalid');
@@ -116,7 +117,9 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       await run.close();
     }
     assert.equal((await fc.runs.get(run.id)).safety.submits, 0);
-    assert.equal((await fc.runs.get(run.id)).status, 'closed');
+    const trace = await fc.runs.get(run.id);
+    assert.equal(trace.status, 'closed');
+    assert.ok(trace.steps.find(step => step.actions.some(action => action.error)).screenshot);
     await assert.rejects(() => run.view(), { status: 404 });
   });
 
@@ -163,9 +166,10 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       await page.getByRole('link', { name: completed[0].id.slice(0, 8), exact: true }).last().click();
       await page.getByRole('heading', { name: 'Run ' + completed[0].id.slice(0, 8) }).waitFor();
       await page.getByRole('cell', { name: offline[0].data.title, exact: true }).first().waitFor();
-      await page.getByText('1. Open and compile').click();
-      await page.getByRole('button', { name: 'Show screenshot' }).click();
-      await page.getByRole('img', { name: 'Browser viewport after step 1' }).waitFor();
+      const final = completed[0].steps.at(-1);
+      await page.getByText(`${final.sequence}. Prove`, { exact: false }).click();
+      await page.getByRole('button', { name: 'Show screenshot' }).filter({ visible: true }).click();
+      await page.getByRole('img', { name: `Browser viewport after step ${final.sequence}` }).waitFor();
       await page.waitForFunction(() => document.querySelector('img.capture')?.naturalWidth > 0);
       assert.deepEqual(errors, []);
     } finally {

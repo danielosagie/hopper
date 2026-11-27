@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { remember } from '../src/browser.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { createEngine, describeUrl, validateData } from './engine.mjs';
 import { navigate, navigationGoal } from './navigation.mjs';
-import { notFound } from './errors.mjs';
+import { badRequest, notFound } from './errors.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
@@ -19,18 +19,25 @@ function disposition(result, safety, id) {
     field: (field ?? missing)?.label ?? null } : null };
 }
 
-export function createService({ directory, pool, store, ask, resolveEntry, admitNavigation, navigationDiagnostics, navigationReplay, sessionIdleMs = 300000 }) {
+export function createService({ directory, pool, store, traces, ask, resolveEntry, admitNavigation, navigationDiagnostics, navigationReplay, sessionIdleMs = 300000 }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
   const sessions = new Map();
+  const closingSessions = new Set();
 
-  async function open(url, kind, request) {
+  async function open(url, kind, request, adapter = 'playwright') {
+    if (adapter !== 'playwright' && adapter !== 'extension') throw badRequest('Set adapter to playwright or extension.');
     const { host, url: normalized } = describeUrl(url);
     const id = randomUUID();
     const startedAt = new Date().toISOString();
     const start = clock();
-    const session = await engine.open(normalized, { request, runId: id, onAcquire: () =>
-      store.create({ id, host, kind, startedAt, url: normalized }) });
-    const run = { id, host, session, start, sequence: 0, pending: Promise.resolve(), recipes: new Set() };
+    if (adapter === 'playwright') browserActivity();
+    let started;
+    const session = await engine.open(normalized, { request, runId: id, adapter, onAcquire: () => {
+      started = traces.append({ create: { id, host, kind, startedAt, url: normalized } });
+      started.catch(() => {});
+    } });
+    const run = { id, host, session, start, started, adapter, sequence: 0, steps: [], failedImages: [],
+      pending: Promise.resolve(), recipes: new Set() };
     try {
       const { view } = await engine.view(session, { refreshPage: false });
       run.fingerprint = view.fingerprint;
@@ -46,34 +53,83 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
     const sequence = ++run.sequence;
     const actions = entry.actions ?? [];
     for (const action of actions) if (action.recipe) run.recipes.add(action.recipe.family);
-    let screenshot = entry.phase === 'bind' ? run.screenshot : null;
-    let screenshotError;
-    if (!screenshot) {
-      const capture = await measured(async () => {
-        const bytes = await engine.capture(run.session);
-        const path = `screenshots/${run.id}/${sequence}.png`;
-        await mkdir(join(directory, 'screenshots', run.id), { recursive: true, mode: 0o700 });
-        await writeFile(join(directory, path), bytes, { mode: 0o600 });
-        return { path, url: `/v1/runs/${run.id}/screenshots/${sequence}` };
-      });
-      screenshotError = capture.error;
-      if (capture.value) screenshot = { ...capture.value, timing: capture.timing };
+    run.steps.push([run.id, sequence, { ...entry, actions }]);
+    if (actions.some(action => action.error || action.verified === false || action.ok === false)) {
+      // Capture this state before the next action can change the document.
+      run.failedImages.push([sequence, await measured(() => engine.capture(run.session))]);
     }
-    run.screenshot = screenshot;
-    store.step(run.id, sequence, { ...entry, screenshot, screenshotError, actions });
   }
 
-  function save(run, status, trace, failure, result) {
+  const images = new Map();
+  const capturesWaiting = [];
+  let captureTimer;
+  let capturing = false;
+  let captureAfter = 0;
+
+  function scheduleCapture() {
+    clearTimeout(captureTimer);
+    if (capturing || !capturesWaiting.length) return;
+    const delay = capturesWaiting.length >= pool.maxRetiring - 1 ? 0 : Math.max(0, captureAfter - Date.now());
+    captureTimer = setTimeout(async () => {
+      capturing = true;
+      const { run, resolve } = capturesWaiting.shift();
+      resolve(await measured(() => engine.capture(run.session)));
+      capturing = false;
+      scheduleCapture();
+    }, delay);
+  }
+
+  function browserActivity() {
+    captureAfter = Date.now() + 200;
+    scheduleCapture();
+  }
+
+  function captureFinal(run) {
+    if (run.adapter === 'extension') return measured(() => engine.capture(run.session));
+    return new Promise(resolve => {
+      capturesWaiting.push({ run, resolve });
+      browserActivity();
+    });
+  }
+
+  async function attachImage(id, sequence, capture) {
+    const written = capture.value ? await measured(async () => {
+      const path = `screenshots/${id}/${sequence}.jpg`;
+      await mkdir(join(directory, 'screenshots', id), { recursive: true, mode: 0o700 });
+      await writeFile(join(directory, path + '.tmp'), capture.value, { mode: 0o600 });
+      await rename(join(directory, path + '.tmp'), join(directory, path));
+      return { path, url: `/v1/runs/${id}/screenshots/${sequence}`, timing: capture.timing };
+    }) : {};
+    await traces.append({ image: { id, sequence, screenshot: written.value, screenshotError: capture.error ?? written.error } });
+  }
+
+  function queueImages(run, captures, final) {
+    const prior = images.get(run.id);
+    const shot = final && captureFinal(run);
+    const pending = (async () => {
+      if (prior) await prior.catch(() => {});
+      if (shot) captures.push([run.sequence, await shot]);
+      await Promise.all(captures.map(([sequence, capture]) => attachImage(run.id, sequence, capture)));
+    })();
+    images.set(run.id, pending);
+    pending.finally(() => { if (images.get(run.id) === pending) images.delete(run.id); }).catch(() => {});
+    return shot;
+  }
+
+  async function save(run, status, trace, failure, result) {
     const timing = run.start();
     const timings = { ...run.session.timings, ...trace.timings, total: timing };
     const plan = trace.safety?.verified ? result?.plan : undefined;
-    store.save(run.id, { host: run.host, fingerprint: run.fingerprint, status, totalMs: timing.ms,
-      metadata: { failure, url: run.session.entry.url },
+    const recipeFamilies = trace.safety?.verified ? [...run.recipes] : [];
+    const written = traces.append({ steps: run.steps, save: {
+      id: run.id, host: run.host, fingerprint: run.fingerprint, status, totalMs: timing.ms,
+      metadata: { failure, url: run.session.entry.url, adapter: run.adapter },
       trace: { navigation: run.session.navigation, gate: run.session.gate, ...trace, timings },
       plan, cacheHash: trace.safety?.verified ? result?.cache?.hash : undefined,
-      recipeFamilies: trace.safety?.verified ? run.recipes : [],
-      recipes: store.recipes,
-    });
+      recipeFamilies, recipes: recipeFamilies.map(family => [family, store.recipes.get(family)]).filter(([, recipe]) => recipe),
+    } });
+    await Promise.all([run.started, written]);
+    run.steps = [];
     const cached = plan && store.cache.forms.get(plan.hash);
     remember(store.cache, plan);
     if (cached) store.cache.forms.set(cached.hash, cached);
@@ -92,28 +148,37 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
     const run = sessions.get(id);
     if (!run) throw notFound('Session');
     clearTimeout(run.timer);
-    const next = run.pending.then(() => operation(run));
+    const next = run.pending.then(() => {
+      if (run.adapter === 'playwright') browserActivity();
+      return operation(run);
+    });
     const current = run.pending = next.catch(() => {});
     return next.finally(() => {
       if (sessions.has(id) && run.pending === current) touch(run);
     });
   }
 
-  async function safetyAndClose(run) {
+  async function finish(run, persist) {
     const audit = await measured(() => engine.audit(run.session));
-    const close = await measured(() => engine.close(run.session));
     const safety = audit.value ?? { verified: false, error: audit.error };
-    if (close.error) Object.assign(safety, { verified: false, closeError: close.error });
-    return { safety, audit: audit.timing, close: close.timing };
+    try {
+      return await persist(safety, audit.timing);
+    } finally {
+      const captures = run.failedImages.splice(0);
+      const final = !captures.some(([sequence]) => sequence === run.sequence);
+      await engine.close(run.session, () => queueImages(run, captures, final));
+    }
   }
 
-  async function remove(run) {
+  function remove(run) {
     clearTimeout(run.timer);
     sessions.delete(run.id);
-    await run.pending;
-    const { safety, audit, close } = await safetyAndClose(run);
-    save(run, safety.verified ? 'closed' : 'error', { safety, timings: { audit, close } },
-      safety.verified ? null : { runId: run.id, reason: 'Browser safety could not be verified', kind: null });
+    const closing = run.pending.then(() => finish(run, (safety, audit) =>
+      save(run, safety.verified ? 'closed' : 'error', { safety, timings: { audit } },
+        safety.verified ? null : { runId: run.id, reason: 'Browser safety could not be verified', kind: null })));
+    closingSessions.add(closing);
+    closing.finally(() => closingSessions.delete(closing)).catch(() => {});
+    return closing;
   }
 
   return {
@@ -122,7 +187,7 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
       const plan = navigationGoal(goal, data);
       const id = randomUUID();
       const startedAt = new Date().toISOString();
-      const lease = await pool.acquire({ ...request, url: site.url });
+      const lease = await pool.acquire({ ...request, url: site.url }, 'navigation');
       let result;
       let audit;
       try {
@@ -151,32 +216,32 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
         terminal: audit.verified ? terminal : null });
       return response;
     },
-    async fill(url, data, mode, request) {
+    async fill(url, data, mode, request, adapter) {
       validateData(data, mode);
-      const { run } = await open(url, 'fill', request);
+      const { run } = await open(url, 'fill', request, adapter);
       let result;
       try {
         result = await engine.fill(run.session, data, { mode, onStep: entry => step(run, entry) });
       } catch (error) {
         result = { proof: [], needs: [], timings: {}, error: String(error) };
       }
-      const { safety, audit, close } = await safetyAndClose(run);
-      const { status, failure } = disposition(result, safety, run.id);
       const { proof, needs, error, sections, rounds, cache } = result;
-      const timings = save(run, status, { proof, needs, error, sections, rounds, cache, safety,
-        timings: { ...result.timings, audit, close } }, failure, result);
+      const timings = await finish(run, (safety, audit) => {
+        const { status, failure } = disposition(result, safety, run.id);
+        return save(run, status, { proof, needs, error, sections, rounds, cache, safety,
+          timings: { ...result.timings, audit } }, failure, result);
+      });
       return { runId: run.id, proof, needs, timings };
     },
-    async session(url, request) {
-      const { run, view } = await open(url, 'session', request);
+    async session(url, request, adapter) {
+      const { run, view } = await open(url, 'session', request, adapter);
       if (run.session.error) {
-        const { safety, audit, close } = await safetyAndClose(run);
         const failure = { runId: run.id, reason: run.session.error, kind: null };
-        save(run, 'error', { safety, error: run.session.error, timings: { audit, close } }, failure);
+        await finish(run, (safety, audit) => save(run, 'error', { safety, error: run.session.error, timings: { audit } }, failure));
         return { sessionId: run.id, view };
       }
       try {
-        save(run, 'open', { safety: await engine.audit(run.session) }, null);
+        await save(run, 'open', { safety: await engine.audit(run.session) }, null);
       } catch (error) {
         await engine.close(run.session);
         throw error;
@@ -188,11 +253,14 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
     view: id => withSession(id, async run => {
       const response = await engine.view(run.session);
       await step(run, { phase: 'view', ...response, actions: [], timing: response.view.timings.view });
+      await traces.append({ steps: run.steps });
+      run.steps = [];
       return response;
     }),
     act: (id, intents) => withSession(id, async run => {
       const { diff, receipts } = await engine.act(run.session, intents, entry => step(run, entry));
-      save(run, 'open', { safety: await engine.audit(run.session) }, null);
+      await save(run, 'open', { safety: await engine.audit(run.session) }, null);
+      if (run.failedImages.length) queueImages(run, run.failedImages.splice(0), false);
       return { diff, receipts };
     }),
     async closeSession(id) {
@@ -200,6 +268,11 @@ export function createService({ directory, pool, store, ask, resolveEntry, admit
       if (!run) throw notFound('Session');
       await remove(run);
     },
-    close: () => Promise.allSettled([...sessions.values()].map(remove)),
+    waitForImages: id => images.get(id)?.catch(() => {}),
+    close() {
+      for (const run of sessions.values()) remove(run);
+      return Promise.allSettled(closingSessions);
+    },
+    flushImages: () => Promise.allSettled(images.values()),
   };
 }

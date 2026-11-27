@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pair Form Compiler</title>
+<form>
+  <p><label>Service port <input name="port" type="number" min="1" max="65535" value="4747" required></label></p>
+  <p><label>Pairing token <input name="token" type="password" pattern="[a-f0-9]{64}" required></label></p>
+  <button>Pair</button>
+  <p role="status"></p>
+</form>
+<script src="pair.js"></script>
+</html>

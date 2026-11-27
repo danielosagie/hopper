@@ -76,17 +76,8 @@ async function listeners(node) {
   node.events = [...new Set(result.listeners.map(item => item.type).filter(type => eventTypes.test(type)))];
 }
 
-export async function observe(page, sessions, withListeners = true) {
-  const frames = page.frames();
-  for (const frame of frames) {
-    if (sessions.has(frame)) continue;
-    try { sessions.set(frame, await page.context().newCDPSession(frame)); }
-    catch (error) {
-      if (frame === page.mainFrame()) throw error;
-    }
-  }
+export async function observeSessions(active, withListeners = true, frameCount) {
   const frameSet = new Set();
-  const active = [...new Set(frames.map(frame => sessions.get(frame)).filter(Boolean))];
   const captured = await Promise.allSettled(active.map(session => session.send('DOMSnapshot.captureSnapshot', {
     computedStyles: styles, includePaintOrder: true, includeDOMRects: true,
   })));
@@ -104,7 +95,7 @@ export async function observe(page, sessions, withListeners = true) {
   if (candidates.length) await Promise.allSettled(active.map(session =>
     session.send('Runtime.releaseObjectGroup', { objectGroup: 'fc-observe' })));
   return { nodes, capture: {
-    frames: frameSet.size, playwrightFrames: frames.length, shadowRoots: nodes.filter(node => node.shadow && !node.parent?.shadow).length,
+    frames: frameSet.size, playwrightFrames: frameCount ?? frameSet.size, shadowRoots: nodes.filter(node => node.shadow && !node.parent?.shadow).length,
     nodes: nodes.length, listenerQueries: candidates.length, listenerMisses,
     failedSessions: captured.filter(result => result.status === 'rejected').length,
   } };

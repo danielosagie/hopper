@@ -22,11 +22,11 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     return result;
   }
   return {
-    fill: (url, data) => request('/v1/fill', 'POST', { url, data, mode: 'dry' }),
+    fill: (url, data, { adapter } = {}) => request('/v1/fill', 'POST', { url, data, mode: 'dry', adapter }),
     navigate: (url, goal, data) => request('/v1/navigate', 'POST', { url, goal, data }),
     siteMap: () => request('/v1/site-map'),
-    async session(url) {
-      const { sessionId, view } = await request('/v1/sessions', 'POST', { url });
+    async session(url, { adapter } = {}) {
+      const { sessionId, view } = await request('/v1/sessions', 'POST', { url, adapter });
       const path = '/v1/sessions/' + encodeURIComponent(sessionId);
       return {
         id: sessionId, initialView: view,

@@ -1,0 +1,170 @@
+
+> form-compiler@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: proves values, refuses the commit target, and blocks POST and GET from input handlers
+ok 1 - proves values, refuses the commit target, and blocks POST and GET from input handlers
+  ---
+  duration_ms: 5636.218444
+  type: 'test'
+  ...
+# Subtest: detects a click-only div, a shadow input and an iframe control
+ok 2 - detects a click-only div, a shadow input and an iframe control
+  ---
+  duration_ms: 5424.881655
+  type: 'test'
+  ...
+# Subtest: resolves a cached upload and text fill after generated IDs and values change
+ok 3 - resolves a cached upload and text fill after generated IDs and values change
+  ---
+  duration_ms: 7886.903774
+  type: 'test'
+  ...
+# Subtest: replays duplicate fields at their structural position
+ok 4 - replays duplicate fields at their structural position
+  ---
+  duration_ms: 5291.73067
+  type: 'test'
+  ...
+# Subtest: preserves the literal label of a picker beside a changed value
+ok 5 - preserves the literal label of a picker beside a changed value
+  ---
+  duration_ms: 7338.796414
+  type: 'test'
+  ...
+# Subtest: ignores a verification widget beside a usable form and binds only the remaining question
+ok 6 - ignores a verification widget beside a usable form and binds only the remaining question
+  ---
+  duration_ms: 4198.755118
+  type: 'test'
+  ...
+# Subtest: reuses applicant bindings across companies with different screening questions
+ok 7 - reuses applicant bindings across companies with different screening questions
+  ---
+  duration_ms: 2635.155401
+  type: 'test'
+  ...
+# Subtest: Select2 opens on mouse down, searches its new list, and reads the backing select
+ok 8 - Select2 opens on mouse down, searches its new list, and reads the backing select
+  ---
+  duration_ms: 2265.854049
+  type: 'test'
+  ...
+# Subtest: opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+ok 9 - opens a Greenhouse flyout and groups a screening checkbox list into one exact question
+  ---
+  duration_ms: 2551.340316
+  type: 'test'
+  ...
+# Subtest: stops at an account form even when the email input is observable
+ok 10 - stops at an account form even when the email input is observable
+  ---
+  duration_ms: 1804.489467
+  type: 'test'
+  ...
+# Subtest: opens a react-select input with a verified ArrowDown and proves the selected label
+ok 11 - opens a react-select input with a verified ArrowDown and proves the selected label
+  ---
+  duration_ms: 2823.660444
+  type: 'test'
+  ...
+# Subtest: compiler-authored copy avoids indirect action prompts
+ok 12 - compiler-authored copy avoids indirect action prompts
+  ---
+  duration_ms: 113.335309
+  type: 'test'
+  ...
+# (node:420059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:420059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the two browser adapters compile and prove the same forms and block writes
+    # Subtest: compares the initial and final views, fingerprint, and field proof
+    ok 1 - compares the initial and final views, fingerprint, and field proof
+      ---
+      duration_ms: 6448.953916
+      type: 'test'
+      ...
+    # Subtest: blocks a submit and a synthetic file upload before they reach a real HTTP server
+    ok 2 - blocks a submit and a synthetic file upload before they reach a real HTTP server
+      ---
+      duration_ms: 2980.291507
+      type: 'test'
+      ...
+    1..2
+ok 13 - the two browser adapters compile and prove the same forms and block writes
+  ---
+  duration_ms: 27946.216688
+  type: 'test'
+  ...
+# (node:420060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:420060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry fill API, browser sessions, dashboard and durable traces
+    # Subtest: uses a private token and blocks submits and unauthenticated API reads
+    ok 1 - uses a private token and blocks submits and unauthenticated API reads
+      ---
+      duration_ms: 35.716946
+      type: 'test'
+      ...
+    # Subtest: proves all fixture fields and stores zero submits with a text trace and final JPEG
+    ok 2 - proves all fixture fields and stores zero submits with a text trace and final JPEG
+      ---
+      duration_ms: 1679.761583
+      type: 'test'
+      ...
+    # Subtest: enforces capacity, records intent diffs, and releases a closed session
+    ok 3 - enforces capacity, records intent diffs, and releases a closed session
+      ---
+      duration_ms: 316.086032
+      type: 'test'
+      ...
+    # Subtest: stops at an account gate and blocks page-triggered submits after input
+    ok 4 - stops at an account gate and blocks page-triggered submits after input
+      ---
+      duration_ms: 580.14148
+      type: 'test'
+      ...
+    # Subtest: binds an unresolved question and preserves the model round
+    ok 5 - binds an unresolved question and preserves the model round
+      ---
+      duration_ms: 281.128841
+      type: 'test'
+      ...
+    # Subtest: renders the persisted field proof and screenshot in a browser
+    ok 6 - renders the persisted field proof and screenshot in a browser
+      ---
+      duration_ms: 5721.204694
+      type: 'test'
+      ...
+    # Subtest: reloads runs, section bindings, and F2 recipes after restart
+    ok 7 - reloads runs, section bindings, and F2 recipes after restart
+      ---
+      duration_ms: 2095.157946
+      type: 'test'
+      ...
+    1..7
+ok 14 - dry fill API, browser sessions, dashboard and durable traces
+  ---
+  duration_ms: 14403.108202
+  type: 'test'
+  ...
+# (node:420066) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: replays a durable trace after the service dies before projecting the queue
+ok 15 - replays a durable trace after the service dies before projecting the queue
+  ---
+  duration_ms: 4810.102991
+  type: 'test'
+  ...
+1..15
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48415.822631

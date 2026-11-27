@@ -2,9 +2,11 @@ import { swapReady } from '../src/timing.mjs';
 import { HttpError } from './errors.mjs';
 
 // Checked-out contexts are never reused. Warm targets have never loaded a URL.
-export async function browserPool(browser, maxSessions) {
+export async function browserPool(browser, maxSessions, extension) {
   const ready = [];
   const warming = new Set();
+  const retiring = new Set();
+  const maxRetiring = Math.max(16, maxSessions * 2);
   let occupied = 0;
   let stopped = false;
 
@@ -27,7 +29,8 @@ export async function browserPool(browser, maxSessions) {
   }
 
   return {
-    async acquire(request) {
+    maxRetiring,
+    async acquire(request, adapter) {
       if (stopped) throw new HttpError(503, 'pool_closed', 'Browser pool is closed.');
       if (occupied >= maxSessions) {
         throw new HttpError(429, 'pool_limit', `maxSessions is ${maxSessions}. ${request.method} ${request.path} requested another browser session for ${request.url}.`,
@@ -36,20 +39,32 @@ export async function browserPool(browser, maxSessions) {
       occupied++;
       try {
         await swapReady();
-        while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
-        const target = ready.pop() ?? await browser.createTarget();
+        let target;
+        if (adapter === 'extension') target = await extension.createTarget();
+        else if (adapter === 'navigation') target = await browser.createNavigationTarget();
+        else {
+          // Bound the contexts retained by background captures during sustained load.
+          while (retiring.size >= maxRetiring) await Promise.race(retiring).catch(() => {});
+          while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
+          target = ready.pop() ?? await browser.createTarget();
+        }
         let released = false;
         return {
           target,
-          async release() {
+          async release(after) {
             if (released) return;
             released = true;
+            if (after) {
+              const disposal = Promise.resolve().then(() => after()).finally(() => target.close());
+              retiring.add(disposal);
+              target.retire?.(disposal);
+              disposal.finally(() => retiring.delete(disposal)).catch(() => {});
+            }
             try {
-              await target.close();
+              if (!after) await target.close();
             } finally {
-              // Start replacing the target before making the slot available again.
-              if (!stopped) warm().catch(() => {});
               occupied--;
+              if (!stopped && adapter !== 'extension' && adapter !== 'navigation') warm().catch(() => {});
             }
           },
         };
@@ -60,6 +75,7 @@ export async function browserPool(browser, maxSessions) {
     },
     async close() {
       stopped = true;
+      await Promise.allSettled(retiring);
       await browser.close();
       await Promise.allSettled(warming);
     },
