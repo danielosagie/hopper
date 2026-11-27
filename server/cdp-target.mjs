@@ -279,6 +279,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
 
   return {
     profile: profile?.rows,
+    nativePickerClicks: !shared,
     fixtureAction: fixtureAction ?? (fixtureKey ? command => evaluate(root, fixtureExpression(fixtureKey, command)) : undefined),
     recordValue(value) {
       const first = !written;

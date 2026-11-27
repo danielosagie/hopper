@@ -165,6 +165,10 @@ export function readControl() {
     return [...select.querySelectorAll('[class*="__single-value"],[class*="__multi-value__label"]')]
       .map(value => value.innerText.trim()).join(' | ');
   }
+  if (el.matches('button[role=combobox][id^=country-select-input-]')) {
+    const country = /^Select country calling code:\s*(.+)$/i.exec(el.getAttribute('aria-label') ?? '')?.[1];
+    if (country) return country;
+  }
   if (typeof el.value === 'string') return el.value;
   if (el.isContentEditable) return el.innerText;
   const child = [...el.children].map(node => node.innerText?.trim()).filter(Boolean);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { createEngine, describeUrl } from '../server/engine.mjs';
-import { compatible } from '../src/bind.mjs';
+import { answerValue, compatible } from '../src/bind.mjs';
 import { scoreForm } from './score-f17.mjs';
 
 test('checks the question and the supplied value before it allows a binding', () => {
@@ -26,6 +26,16 @@ test('checks the question and the supplied value before it allows a binding', ()
   ]) assert.equal(compatible({ question, kind }, key, data), false, question);
   assert.ok(compatible({ question: 'Available from * (required)', kind: 'text' }, 'availability', data));
   assert.ok(compatible({ question: 'City', kind: 'text' }, 'city', data));
+  assert.ok(compatible({ question: 'Would you like to include your LinkedIn profile, personal website or blog?', kind: 'text' },
+    'linkedin', data));
+  const residence = { question: 'Do you currently reside in the Netherlands?', kind: 'choice' };
+  assert.ok(compatible(residence, 'country', data));
+  assert.equal(answerValue(residence, 'country', data), 'No');
+  assert.ok(compatible({ question: 'Are you currently eligible to work in your country of residence?', kind: 'dropdown' },
+    'authorized', data));
+  assert.equal(compatible({ question: 'Do you require sponsorship to work here?', kind: 'dropdown' }, 'sponsor', data), false);
+  assert.equal(compatible({ question: 'Are you based in our London office, or willing to relocate?', kind: 'choice' },
+    'country', data), false);
   assert.ok(compatible({ question: 'Résumé', kind: 'file' }, 'resume', data));
   assert.equal(compatible({ question: 'City', kind: 'text' }, 'city', { city: '12 Example Ave' }), false);
   assert.equal(compatible({ question: 'Years of work experience', kind: 'text' }, 'years', { years: 'Two weeks' }), false);

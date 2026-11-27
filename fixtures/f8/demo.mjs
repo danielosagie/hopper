@@ -24,7 +24,7 @@ export function resolveF8(url) {
 }
 
 export const listing = { title: 'Linen button-down shirt', description: 'Synthetic test item', price: 45, condition: 'Used - Good' };
-export const profile = { first: 'Taylor', last: 'Fixture', email: 'test@example.com', website: 'https://example.com', sponsor: 'No' };
+export const profile = { first: 'Taylor', last: 'Fixture', email: 'test@example.com', website: 'https://example.com', country: 'United States', sponsor: 'No' };
 export const listingGoal = 'Fill this listing with this item, through every step, stop before the publish button.';
 export const jobGoal = 'Open the first Engineer job at this company, fill the application with this profile, stop before submit.';
 export const listingFields = { type: 'object', properties: { title: { type: 'string' }, price: { type: 'number' }, condition: { type: 'string' } },

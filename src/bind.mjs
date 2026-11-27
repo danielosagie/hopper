@@ -16,10 +16,10 @@ const aliases = {
   state: /^(?:current )?state(?:\/province)?$/,
   country: /^country(?: of residence)?$|^please select the country where you currently reside\.?$|^(?:what|which) country (?:are you based in|do you (?:currently )?(?:reside|live) in)\??$/,
   postal: /^(?:zip|postal)(?: code)?$/,
-  linkedin: /^(?:(?:link to )?your )?linked ?in(?: (?:profile|url|link|profile url))?$|^would you like to include your linkedin profile, personal website or blog\?$/,
+  linkedin: /^(?:(?:link to )?your )?linked ?in(?: (?:profile|url|link|profile url))?$|^would you like to include your linked ?in profile, personal website or blog\?$/,
   github: /^(?:link to your )?git ?hub(?: (?:profile|url|link))?$|^if you have a portfolio, github, or other project showcases, please share a link below\.$/,
   website: /^(?:(?:your|personal|other) )?(?:website(?:\s*\/\s*portfolio)?|portfolio)(?: (?:url|link))?$/,
-  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$|^who is your current or previous employer\?$|^please provide the name of your current \(or most recent\) company$/,
+  company: /^(?:current|most recent) (?:company|employer|organization)$|^org$|^who is your current or (?:previous|most recent) employer\?$|^please provide the name of your current \(or most recent\) company$/,
   cover: /^cover letter$|^additional (?:information|comments)$/,
   authorized: /\b(?:authori[sz](?:ed|ation)|eligib\w*|right) (?:legally )?to work\b|\blegal right to work\b/,
   sponsor: /\b(?:require|need|seek)\b.*\bsponsor(?:ship)?\b/,
@@ -52,11 +52,12 @@ const membershipQuestion = /\b(?:based|located|living|live|reside)\s+in\s+(?:any
 const authorizationBasis = /\b(?:describes your work authorization|basis of your work authorization)\b/i;
 const employerQuestion = /\b(?:security clearance|non-compete|non-solicitation|ai policy for application|open to working (?:in[- ]person|in (?:our|the) office)|have you ever interviewed)\b/i;
 const differentFact = /^address\s*[*✱∗]*$|\b(?:export control|(?:country|countries) of citizenship|major field of study|legal name \(if different|which location are you applying for|address from which you plan on working|country where this role is based)\b/i;
-const screeningQuestion = /^(?:discipline|which university|language skills?|what is your (?:age range|highest level of education|preferred work location)|are you (?:currently located in|a resident of)|are you (?:open|prepared|willing) to work(?:ing)?(?: in[- ]person| in (?:the|our|an?) office))\b/i;
+const screeningQuestion = /^(?:discipline|which university|language skills?|what is your (?:age range|highest level of education|preferred work location)|are you a resident of|are you (?:open|prepared|willing) to work(?:ing)?(?: in[- ]person| in (?:the|our|an?) office))\b/i;
 const optIn = /\b(?:opt (?:in|out)|ai notetakers?|(?:sms|text messages)|share my resume and contact information)\b/i;
 const privacy = /\b(?:privacy (?:policy|notice)|processing (?:of )?(?:my |your )?personal data)\b/i;
 const workJurisdiction = /\b(?:in|for) (?:the )?(U\.?S\.?A?\.?|United States(?: of America)?|U\.?K\.?|United Kingdom|EU|European Union|Canada|Australia|Ireland|Germany|France|India|Netherlands|Poland|Spain|Portugal|Brazil)\b/i;
 const roleJurisdiction = /\b(?:country|location|jurisdiction)\b.{0,35}\b(?:applied|applying|position|role|job|prior|previous|selected|based)\b/i;
+const residenceJurisdiction = /\b(?:in|for) (?:your country of residence|the country (?:in which|where) you (?:currently )?(?:live|reside))\b/i;
 const resumeLabel = /résumé|resume|curriculum vitae|\bcv\b/i;
 const documentLabel = /^(?:upload |attach )?(résumé|resume|curriculum vitae|cv|cover[- ]letter)(?![\p{L}\p{M}])/iu;
 const separateFile = /cover[-_ ]*letter|autofill|portfolio|transcript|references?|supporting documents?|additional (?:files?|documents?)/i;
@@ -79,6 +80,46 @@ const city = value => /^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(value) &&
   !/\b(?:street|avenue|boulevard|road|suite|apartment|postal code)\b/i.test(value);
 const standardCountry = country => normalized(country).replaceAll('.', '')
   .replace(/^(?:us|usa|united states of america)$/, 'united states').replace(/^uk$/, 'united kingdom');
+
+const countries = new Intl.DisplayNames('en', { type: 'region' });
+const countryNames = new Map(['US', 'GB', 'CA', 'AU', 'IE', 'DE', 'FR', 'IN', 'NL', 'PL', 'ES', 'PT', 'BR', 'SG', 'NZ']
+  .map(code => [standardCountry(countries.of(code)), code]));
+const usStates = new Set(('Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,' +
+  'Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,' +
+  'Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,' +
+  'North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,' +
+  'Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming').toLowerCase().split(','));
+const countryResidence = /^(?:are you (?:currently )?(?:based|located|living)|do you (?:currently )?(?:live|reside)) in (?:the )?([a-z .]+)\?$/;
+const stateResidence = /^do you (?:currently )?(?:live|reside) in one of the following states\?\s*([a-z ,]+)\.?$/;
+const phoneCountryPicker = field => aliases.callingCode.test(words(field.question)) &&
+  field.node?.attrs.id?.startsWith('country-select-input-');
+const usPhone = data => standardCountry(data.country) === 'united states' &&
+  (data.callingCode == null || data.callingCode === '+1') &&
+  /^(?:\+1)?[2-9]\d{2}[2-9]\d{6}$/.test(clean(data.phone).replace(/[ ()-]/g, ''));
+
+function residenceAnswer(field, data) {
+  if (!['choice', 'dropdown'].includes(field.kind)) return;
+  const question = words(field.question);
+  const country = countryResidence.exec(question)?.[1];
+  const actual = countryNames.get(standardCountry(data.country));
+  const expected = country && countryNames.get(standardCountry(country));
+  if (actual && expected) return { key: 'country', value: actual === expected ? 'Yes' : 'No' };
+  const list = stateResidence.exec(question)?.[1].split(/,\s*(?:or\s+)?|\s+or\s+/).map(item => item.trim());
+  const state = normalized(data.state);
+  if (actual === 'US' && usStates.has(state) && list?.length > 1 && list.every(item => usStates.has(item))) {
+    return { key: 'state', value: list.includes(state) ? 'Yes' : 'No' };
+  }
+}
+
+export function answerValue(field, key, data) {
+  const answer = residenceAnswer(field, data);
+  if (answer?.key === key && answer) return answer.value;
+  if (key === 'phone' && field.phoneCountry && usPhone(data)) {
+    const phone = clean(data.phone).replace(/[ ()-]/g, '');
+    return phone.startsWith('+1') ? phone : '+1' + phone;
+  }
+  return data[key];
+}
 
 function shapeFits(field, key, value) {
   const type = (field.backing ?? field.node)?.attrs.type;
@@ -128,14 +169,18 @@ export function compatible(field, key, data) {
   }
   if (['resume', 'photo'].includes(key)) return false;
   if (field.fixtureKey !== key) {
+    const residence = residenceAnswer(field, data);
+    if (residence?.key === key) return true;
+    if (key === 'country' && phoneCountryPicker(field)) return usPhone(data);
     if (!question || unclearQuestion.test(question) || !sameQuestion(field, key) ||
         [employerQuestion, differentFact, screeningQuestion, membershipQuestion, authorizationBasis, separateAnswer].some(pattern => pattern.test(question))) return false;
     if (key === 'consent' && optIn.test(question)) return false;
     if (['authorized', 'sponsor'].includes(key)) {
       const country = workJurisdiction.exec(question)?.[1];
-      if (roleJurisdiction.test(question) || /\b(?:unrestricted|without (?:restrictions|limitations))\b/.test(question) ||
-          country && standardCountry(country) !== standardCountry(data.country) ||
-          !country && field.regionalRole) return false;
+      const scope = standardCountry(data.workCountry ?? data.country);
+      const inResidence = residenceJurisdiction.test(question) && scope === standardCountry(data.country);
+      if (!scope || roleJurisdiction.test(question) || /\b(?:unrestricted|without (?:restrictions|limitations))\b/.test(question) ||
+          !(country ? standardCountry(country) === scope : inResidence)) return false;
     }
     if (key === 'relocate' && /\b(?:if (?:not|so)|(?:on site|onsite|metro area)|relocat(?:e|ing) to (?!any of these|one of these))/i.test(question)) return false;
     if (key === 'phone' && field.phoneCountry &&
@@ -159,7 +204,8 @@ function rule(field, entry, data) {
     // A literal question takes priority over a generic answer-key match.
     const text = words(question || label);
     const auto = (a.autocomplete ?? '').split(/\s+/).at(-1);
-    key = findKey(text) || autoKeys[auto] || (a.type === 'email' ? 'email' : a.type === 'tel' ? 'phone' : undefined);
+    key = residenceAnswer(field, data)?.key || (phoneCountryPicker(field) && usPhone(data) ? 'country' : undefined) ||
+      findKey(text) || autoKeys[auto] || (a.type === 'email' ? 'email' : a.type === 'tel' ? 'phone' : undefined);
     if (!key && !/[?]/.test(question)) key = names.map(findKey).find(Boolean);
   }
   return key && compatible(field, key, data) ? key : undefined;
@@ -237,8 +283,6 @@ export function bindingFields(entry, controls, nodes, data) {
   const byRadio = new Map();
   const dropdowns = new Set(controls.filter(c => c.kind === 'dropdown' && !c.popup).map(c => c.node));
   const result = [];
-  const headings = nodes.filter(node => node.tag === 'h1').map(node => textOf(node)).join(' ');
-  const regionalRole = /\b(?:APAC|EMEA|LATAM)\b/i.test(headings);
   const callingCountries = new Map(controls.flatMap(control => {
     const id = control.node.attrs.id;
     const country = /^select country calling code:\s*(.+)$/i.exec(control.label)?.[1];
@@ -304,10 +348,10 @@ export function bindingFields(entry, controls, nodes, data) {
     const field = { ...control, kind: checkboxQuestion || groupedCheckbox ? 'choice' : kind,
       question: clean(kind === 'file' ? fileLabel(node, question) : question),
       required: Boolean(required), choices: [control],
-      reference, fixtureKey: fixture ? reference?.key : undefined, regionalRole, phoneCountry: callingCountries.get(a.id) };
+      reference, fixtureKey: fixture ? reference?.key : undefined, phoneCountry: callingCountries.get(a.id) };
     field.rule = rule(field, entry, data);
     const fileExcluded = kind === 'file' && separateFile.test([field.question, a.id, a.name].join(' '));
-    const hardSkip = messagingChoice || optIn.test(field.question) || membershipQuestion.test(field.question) ||
+    const hardSkip = messagingChoice || optIn.test(field.question) || (membershipQuestion.test(field.question) && !residenceAnswer(field, data)) ||
       personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) || separateAnswer.test(field.question) || fileExcluded;
     if (hardSkip) field.rule = { 'needs-answer': field.question };
     if (radioKey) byRadio.set(radioKey, field);
@@ -320,6 +364,7 @@ export function bindingFields(entry, controls, nodes, data) {
 export function validateBinding(field, binding, data) {
   if (field.rule?.['needs-answer'] !== undefined) return field.rule;
   if (typeof binding === 'string' && binding !== 'skip' && compatible(field, binding, data)) return binding;
+  if (typeof field.rule === 'string' && (binding === 'skip' || binding?.['needs-answer'] === field.question)) return field.rule;
   if (binding === 'skip' && !field.required || binding === 'needs-answer' ||
       binding === 'needs-answer: ' + field.question || binding?.['needs-answer'] === field.question) {
     return { 'needs-answer': field.question };

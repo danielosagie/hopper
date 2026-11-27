@@ -5,6 +5,7 @@ import { cityLocation, matches, onNode, readControl, variants } from './prove.mj
 import { clean, parents, textOf } from './observe.mjs';
 import { selectDryFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
+import { pause } from './timing.mjs';
 
 const fixtures = new URL('../fixtures', import.meta.url);
 const word = value => clean(value).toLowerCase().replace(/[’]/g, "'");
@@ -76,8 +77,28 @@ async function clickOwnedOption(node) {
   return true;
 }
 
+// A supported country picker only renders the options near its scroll position.
+function scrollCallingOptions(pickerId, toEnd) {
+  if (!this.isConnected) return false;
+  const picker = this.ownerDocument.getElementById(pickerId);
+  const list = this.closest('[role=listbox]');
+  if (!picker?.matches('[role=combobox][aria-expanded=true]') ||
+      !/^Select country calling code:/i.test(picker.getAttribute('aria-label') ?? '') ||
+      !list?.id || picker.getAttribute('aria-controls') !== list.id) return false;
+  for (let node = this.parentElement; node && node !== list; node = node.parentElement) {
+    if (!/^(auto|scroll)$/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+    const before = node.scrollTop;
+    node.scrollTo({ top: toEnd ? node.scrollHeight : before - node.clientHeight * 0.8, behavior: 'instant' });
+    return [before, node.scrollTop];
+  }
+  return false;
+}
+
 function score(option, key, value, { family, company }) {
-  const labels = [option.label, option.own, option.node.attrs.value].filter(Boolean);
+  const labels = [option.label, option.own].filter(Boolean);
+  if (!(['country', 'state'].includes(key) && /^(?:yes|no)$/i.test(value))) {
+    if (option.node.attrs.value) labels.push(option.node.attrs.value);
+  }
   if (labels.some(label => word(label) === word(value))) return 3;
   if (labels.some(label => matches(key, value, label, family, company))) return 2;
   return labels.some(label => {
@@ -291,6 +312,22 @@ export class Actor {
       } else if (!option && !options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
         await wait(field.node, options);
         option = pick(options, part);
+      }
+      if (!option && this.nativePickerClicks && key === 'country' &&
+          /^country-select-input-/.test(field.node.attrs.id ?? '') && options.length) {
+        trace.scroll = [];
+        for (let attempt = 0; attempt < 12 && options.length && !option; attempt++) {
+          const moved = await onNode(options[0].node, scrollCallingOptions,
+            [field.node.attrs.id, trace.scroll.length === 0], { isolated: true }).catch(() => false);
+          if (moved) {
+            if (moved[0] === moved[1] && trace.scroll.length) break;
+            trace.scroll.push(moved);
+          }
+          await pause(75);
+          current = await live();
+          options = fresh(current);
+          option = pick(options, part);
+        }
       }
       trace.reads = this.optionReads?.().slice(readStart) ?? [];
       trace.arrival = trace.reads.some(read => read.method === 'GET') ? 'after-typing-get' :

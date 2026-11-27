@@ -220,7 +220,7 @@ export function coverage(fields, controls, ax) {
 
 export async function prove(entry, expected, data) {
   return Promise.all(expected.map(async field => {
-    const asked = field.key ? data[field.key] : undefined;
+    const asked = field.asked ?? (field.key ? data[field.key] : undefined);
     if (field.kind === 'file upload' && asked !== undefined) {
       const live = await Promise.all(field.nodes.map(node => onNode(node, readFiles).catch(() => null)));
       const file = field.file;

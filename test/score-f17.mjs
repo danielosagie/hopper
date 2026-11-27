@@ -26,7 +26,7 @@ export function scoreForm(run, key, profile) {
     if (label) used.add(label.id);
     const chosen = row.asked !== undefined;
     const action = actions.get(row.id);
-    const correct = label?.answer != null && row.key === label.answer && row.asked === profile[label.answer];
+    const correct = label?.answer != null && row.key === label.answer && row.asked === (label.value ?? profile[label.answer]);
     const raw = chosen && row.match === true;
     const edited = chosen && (Boolean(action?.op) || raw);
     const reviewed = raw && correct;
