@@ -1,3 +1,4 @@
+import { bankOptions } from '../server/task-answer-bank.mjs';
 import { guardedFill, guardedMutation, mutate, readClickCount, validateMutation, waitForOptions } from '../extension/dispatch.js';
 import { basename, join } from 'node:path';
 import { realpath } from 'node:fs/promises';
@@ -39,6 +40,11 @@ const dropdownFamily = (entry, control, controls) => {
   if (entry.id === 'offline-poshmark') return 'Poshmark';
   if (entry.id === 'offline-facebook') return 'Facebook';
   return 'custom combobox';
+};
+
+const samePickerOptions = (saved, visible) => {
+  const normalized = options => bankOptions(options).map(label => label.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase()).sort();
+  return JSON.stringify(normalized(saved)) === JSON.stringify(normalized(visible));
 };
 
 const read = target => onNode(target, readControl);
@@ -277,6 +283,9 @@ export class Actor {
         else await openPicker(openerNode, opener);
       }
       return [...new Set(options.map(option => option.label))];
+    }
+    if (field.taskOptions && !samePickerOptions(field.taskOptions, options.map(option => option.label))) {
+      throw Error('Saved answer choices differ from the visible choices');
     }
     trace.opener = opener;
     trace.openOptions = options.length;

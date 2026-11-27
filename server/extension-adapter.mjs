@@ -90,7 +90,7 @@ function bridge(socket, codec) {
   return { call, channel, socket };
 }
 
-export function extensionBrowser(server, token) {
+export function extensionBrowser(server, token, offlineLocations) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024 * 1024 });
   const fixtureRoot = realpathSync(new URL('../fixtures', import.meta.url));
   let connection;
@@ -160,7 +160,7 @@ export function extensionBrowser(server, token) {
         const opened = await call('open', { profile: Boolean(profile) });
         if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
         return await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
-          clear: () => call('clear'), shared: true,
+          clear: () => call('clear'), shared: true, offlineLocations,
           fixtureAction: fixture && (params => call('fixture', { params })) });
       } catch (error) {
         await close().catch(() => {});

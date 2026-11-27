@@ -28,7 +28,7 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, fixtureKey, fixtureAction, profile = browserProfile() }) {
+export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, offlineLocations, fixtureKey, fixtureAction, profile = browserProfile() }) {
   let entry;
   let closing;
   let tearingDown = false;
@@ -301,7 +301,8 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       entry = next;
       try {
         if (!entry.html) await egress?.browse(entry.url);
-        const { errorText } = await root.send('Page.navigate', { url: entry.url });
+        const { errorText } = await root.send('Page.navigate', { url: entry.url,
+          offlineLocations: !entry.html && offlineLocations?.(entry.url) });
         const deadline = Date.now() + (entry.html ? 3000 : 5500);
         if (errorText) throw Error(errorText);
         const location = readyExpression(Boolean(entry.html));

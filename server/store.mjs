@@ -41,6 +41,10 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
     CREATE TABLE IF NOT EXISTS tasks (
       id TEXT PRIMARY KEY, createdAt INTEGER NOT NULL, payload TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS profile_answers (
+      profile TEXT NOT NULL, question TEXT NOT NULL, payload TEXT NOT NULL,
+      PRIMARY KEY (profile, question)
+    );
     CREATE TABLE IF NOT EXISTS task_documents (
       task_id TEXT NOT NULL REFERENCES tasks(id), document TEXT NOT NULL, url TEXT NOT NULL,
       PRIMARY KEY (task_id, document)
@@ -198,8 +202,20 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
   const store = {
     ...plans,
     tasks: () => all('SELECT payload FROM tasks ORDER BY createdAt DESC').map(row => parse(row.payload)),
-    saveTask: task => run('INSERT INTO tasks VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload',
-      task.id, task.createdAt, pack(task)),
+    profileAnswers: profile => profile ? all('SELECT question, payload FROM profile_answers WHERE profile = ?', profile)
+      .map(row => [row.question, parse(row.payload)]) : [],
+    saveTask(task, entries = []) {
+      const save = () => run('INSERT INTO tasks VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload',
+        task.id, task.createdAt, pack(task));
+      if (!entries.length || !task.profileKey) return save();
+      atomic(() => {
+        for (const [question, payload] of entries) {
+          run('INSERT INTO profile_answers VALUES (?, ?, ?) ON CONFLICT(profile, question) DO UPDATE SET payload = excluded.payload',
+            task.profileKey, question, pack(payload));
+        }
+        save();
+      });
+    },
     reserveTaskDocument: (id, key, url) => Boolean(run(
       'INSERT OR IGNORE INTO task_documents VALUES (?, ?, ?)', id, key, url).changes),
     taskDocumentReserved: (id, key) => Boolean(get('SELECT 1 FROM task_documents WHERE task_id = ? AND document = ?', id, key)),

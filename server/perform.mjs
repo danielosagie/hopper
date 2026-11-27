@@ -111,7 +111,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         visited.add(step);
         task?.signal.throwIfAborted();
         const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry),
-          ...(task && taskFieldAnswers(task.answers, step, task.questionVersion)) });
+          ...(task && taskFieldAnswers(task.answers, step, task.questionVersion, task.answerBank, { role: task.role, profile: data })) });
         const fields = task ? fill.proof : fill.proof.filter(field => field.asked !== undefined || field.required);
         if (fill.cache) cache.push({ step, ...fill.cache });
         if (fill.plan && fill.result?.suppliedComplete) plans.push(fill.plan);

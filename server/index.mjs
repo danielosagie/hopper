@@ -1,3 +1,4 @@
+import { locationResponses } from '../extension/offline-location.js';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -211,7 +212,7 @@ export async function startServer({
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
-  browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, reserveTaskDocument,
+  browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, reserveTaskDocument, offlineLocationResponses,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -232,7 +233,9 @@ export async function startServer({
   let fixtures;
   const fixtureRegistry = () => fixtures;
   const server = createServer();
-  const extension = hosted ? undefined : extensionBrowser(server, pairingToken);
+  const offlineLocations = offlineLocationResponses && (url => locationResponses(url, offlineLocationResponses)
+    .map(([url, body]) => ({ url, body })));
+  const extension = hosted ? undefined : extensionBrowser(server, pairingToken, offlineLocations);
   const listenPort = () => socketPath ? port : server.address().port;
   const active = new Set();
   let stopping = false;

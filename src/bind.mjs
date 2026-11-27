@@ -11,7 +11,7 @@ const aliases = {
   email: /^(?:your |primary )?e ?mail(?: address)?$/,
   phone: /^(?:(?:your|cell|mobile|contact) )?(?:phone|mobile|telephone)(?: number)?$/,
   callingCode: /^(?:select )?(?:phone |dialing |dialling )?(?:calling |country |dial |country calling )code(?:\s*:.+)?$/,
-  location: /^(?:(?:current|your|candidate) )?location$|^where (?:are you (?:currently )?(?:located|based)|do you (?:currently )?live)\??$/,
+  location: /^(?:(?:current|your|candidate) )?location$|^what is your (?:current )?location\??$|^where (?:are you (?:currently )?(?:located|based)|do you (?:currently )?live)\??$/,
   city: /^(?:(?:your|current) )?city(?: of residence)?$|^location \(city\)$/,
   state: /^(?:current )?state(?:\/province)?$/,
   country: /^country(?: of residence)?$|^please select the country where you currently reside\.?$|^(?:what|which) country (?:are you based in|do you (?:currently )?(?:reside|live) in)\??$/,
@@ -373,7 +373,9 @@ export function bindingFields(entry, controls, nodes, data, explicitAnswer) {
   }
   if (entry.family === 'lever') attachSourceDetails(result);
   if (explicitAnswer) for (const field of result) {
-    field.taskAnswer = explicitAnswer(field, result);
+    const answer = explicitAnswer(field, result);
+    field.taskAnswer = answer?.value;
+    if (answer?.options?.length) field.taskOptions = answer.options;
     if (compatible(field, taskAnswerKey, data)) field.rule = taskAnswerKey;
   }
   return { fields: result, expected };

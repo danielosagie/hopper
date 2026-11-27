@@ -4,10 +4,12 @@ import { readUrl } from '../src/navigation-guard.mjs';
 import { proposalRefusal } from './approvals.mjs';
 import { validateData } from './engine.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
+import { bankEntry, profileKey } from './task-answer-bank.mjs';
 import { taskArchive } from './task-archive.mjs';
 import { documentKey } from './task-boards.mjs';
+import { enrichPostings } from './task-postings.mjs';
 import { groupQuestions } from './task-questions.mjs';
-import { rankBatch, rankBatches, scoreRoles, selectRoles } from './task-ranking.mjs';
+import { defaultCompanyCap, rankBatch, rankBatches, scoreRoles, selectRoles } from './task-ranking.mjs';
 
 const stages = { discovering: 'boards', ranking: 'batches', applying: 'applications', refilling: 'refills' };
 const terminal = task => !Object.hasOwn(stages, task.status);
@@ -21,13 +23,34 @@ function strings(value) {
     value.every(item => typeof item === 'string' && item.trim() && item.length <= 120);
 }
 
-function taskInput({ goal, profile, sources, criteria = {}, limit }) {
+function taskInput({ goal, profile, sources, criteria = {}, limit, perCompanyCap = defaultCompanyCap, profileId, answerBank = [] }) {
   validateData(profile, 'dry');
   if (typeof goal !== 'string' || !goal.trim() || goal.length > 500) throw badRequest('Provide a task goal up to 500 characters.');
   if (!Array.isArray(sources) || !sources.length || sources.length > 30 ||
       sources.some(url => typeof url !== 'string' || url.length > 2048 || !readUrl(url))) {
     throw badRequest('Provide 1 to 30 permitted job board URLs.');
   }
+  if (!Number.isInteger(perCompanyCap) || perCompanyCap < 1 || perCompanyCap > 40) {
+    throw badRequest('Set perCompanyCap between 1 and 40.');
+  }
+  if (profileId !== undefined && (typeof profileId !== 'string' || !/^[a-zA-Z0-9_:-]{1,100}$/.test(profileId))) {
+    throw badRequest('Set profileId to a stable local identifier.');
+  }
+  const owner = profileKey(profileId, profile.email);
+  if (!Array.isArray(answerBank) || answerBank.length > 100 || answerBank.length && !owner) {
+    throw badRequest('Provide up to 100 saved answers with a profile ID or email.');
+  }
+  const seeds = answerBank.map(group => {
+    if (!group || typeof group.question !== 'string' || group.question.length > 500 ||
+        group.type !== undefined && typeof group.type !== 'string' ||
+        group.options !== undefined && (!Array.isArray(group.options) || group.options.length > 100 ||
+          group.options.some(option => typeof option !== 'string' || !option.trim() || option.length > 500))) {
+      throw badRequest('Provide a saved question, control kind, displayed choices, and answer.');
+    }
+    const entry = bankEntry(group, answerValue(group, group.value));
+    if (!entry) throw badRequest('This question or its choices cannot be saved for reuse.');
+    return entry;
+  });
   if (!Number.isInteger(limit) || limit < 1 || limit > 40) throw badRequest('Set limit between 1 and 40 applications.');
   if (!criteria || Array.isArray(criteria) || typeof criteria !== 'object' || Object.keys(criteria).some(key =>
     !['titles', 'locations', 'requireLocation', 'excludeTitles'].includes(key)) ||
@@ -41,7 +64,7 @@ function taskInput({ goal, profile, sources, criteria = {}, limit }) {
   }
   const boards = [...new Map(sources.map(url => [documentKey(url), readUrl(url).href])).values()]
     .map(url => ({ url, status: 'pending', attempts: [] }));
-  return { goal: goal.trim(), profile, criteria, boards, limit };
+  return { goal: goal.trim(), profile, profileKey: owner, criteria, boards, limit, perCompanyCap, seeds };
 }
 
 const statusTotals = (task, units) => ({
@@ -57,13 +80,13 @@ const statusTotals = (task, units) => ({
 
 function viewTask(task, full) {
   const units = task.applications ?? [];
-  const applications = units.map(({ role, status, attempts, result }) => ({ ...role, status, attempts, ...result,
+  const applications = units.map(({ role: { requirements, ...role }, status, attempts, result }) => ({ ...role, status, attempts, ...result,
     refill: task.refills?.find(unit => unit.applicationId === role.id)?.status }));
-  const { id, goal, criteria, limit, status, error, createdAt, updatedAt, finishedAt, limits, modelCalls, recoveries, passes } = task;
-  const result = { id, goal, criteria, limit, status, error, createdAt, updatedAt, finishedAt,
+  const { id, goal, criteria, limit, perCompanyCap, status, error, createdAt, updatedAt, finishedAt, limits, modelCalls, recoveries, passes } = task;
+  const result = { id, goal, criteria, limit, perCompanyCap, status, error, createdAt, updatedAt, finishedAt,
     wallMs: (finishedAt ?? Date.now()) - createdAt, limits, modelCalls, recoveries, passes, progress: statusTotals(task, units) };
-  return full ? { ...result, boards: task.boards.map(({ roles, ...board }) => ({ ...board, roleCount: roles?.length ?? 0 })),
-    roles: task.roles ?? [], ranking: task.batches?.map(({ roles, scores, ...batch }) => ({ ...batch, size: roles.length })),
+  return full ? { ...result, boards: task.boards.map(({ roles, ...board }) => ({ ...board, roleCount: roles?.length ?? board.roleCount ?? 0 })),
+    roles: (task.roles ?? []).map(({ requirements, ...role }) => role), ranking: task.batches?.map(({ roles, scores, ...batch }) => ({ ...batch, size: roles.length })),
     applications, refills: task.refills ?? [], answersNeeded: groupQuestions(applications) } : result;
 }
 
@@ -104,9 +127,9 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   let waking;
   let closing = false;
 
-  function save(task) {
+  function save(task, entries) {
     task.updatedAt = Date.now();
-    store.saveTask(task);
+    store.saveTask(task, entries);
   }
 
   function finish(task, status, error) {
@@ -134,11 +157,20 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     if (units.some(pending)) return false;
     if (task.status === 'discovering') {
       const roles = new Map(task.boards.flatMap(board => (board.roles ?? []).map(role => [role.id, role])));
-      task.roles = scoreRoles([...roles.values()], task.profile, task.criteria);
+      task.roles = scoreRoles([...roles.values()], task.profile, task.criteria).map(role => {
+        if (role.eligible) return role;
+        const { requirements, ...summary } = role;
+        return summary;
+      });
+      for (const board of task.boards) {
+        board.roleCount = board.roles?.length ?? 0;
+        delete board.roles;
+      }
       task.batches = rankBatches(task.roles).map(roles => ({ roles: roles.map(role => role.id), status: 'pending', attempts: [] }));
       task.status = 'ranking';
     } else if (task.status === 'ranking') {
-      task.roles = selectRoles(task.roles, task.batches, task.limit);
+      task.roles = selectRoles(task.roles, task.batches, task.limit, task.perCompanyCap)
+        .map(({ requirements, ...role }) => role);
       task.applications = task.roles.filter(role => role.kept).sort((a, b) => a.rank - b.rank)
         .map(role => ({ role, status: 'pending', attempts: [] }));
       task.status = 'applying';
@@ -199,11 +231,15 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       const byId = new Map(task.roles.map(role => [role.id, role]));
       const criteria = { ...task.criteria, titles: task.criteria.titles?.length ? task.criteria.titles :
         [task.profile.title ?? 'software engineer'] };
-      return { scores: await rankBatch(unit.roles.map(id => byId.get(id)), criteria, model) };
+      return { scores: await rankBatch(unit.roles.map(id => byId.get(id)), criteria, model, task.profile) };
     }
     const request = { method: 'POST', path: '/v1/tasks/' + task.id };
     const page = pageOptions(task, signal, phase === 'refilling');
-    if (phase === 'discovering') return service.discoverTaskBoard(unit.url, request, page);
+    if (phase === 'discovering') {
+      const board = await service.discoverTaskBoard(unit.url, request, page);
+      if (board.error) return board;
+      return { ...board, ...await enrichPostings(unit.url, board.roles, page) };
+    }
     const application = phase === 'applying' ? unit : task.applications.find(app => app.role.id === unit.applicationId);
     const { id, url } = application.role;
     const prior = store.get(attempt.runId);
@@ -215,7 +251,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       }
     }
     const run = previouslySaved ? prior : await service.perform({ url, goal: 'Fill the job application', data: task.profile,
-      stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, questionVersion: task.questionVersion,
+      stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, questionVersion: task.questionVersion, answerBank: task.answerBank, role: application.role,
       ask: phase === 'refilling' ? undefined : model, answers: [...answers.values()] });
     const result = resultFor(run);
     if (!result.commitControl || run.error) return { error: run.error ?? run.gate ?? 'Submit control was unavailable', result };
@@ -314,10 +350,12 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   return {
     create(input) {
       const createdAt = Date.now();
-      const task = { ...taskInput(input), id: randomUUID(), createdAt, status: 'discovering',
+      const { seeds, ...fields } = taskInput(input);
+      const answerBank = [...new Map([...store.profileAnswers(fields.profileKey), ...seeds])];
+      const task = { ...fields, answerBank, id: randomUUID(), createdAt, status: 'discovering',
         answers: {}, questionVersion: 2, limits: { wallMs, modelCalls: modelLimit }, modelCalls: 0, recoveries: 0,
         passes: [{ kind: 'initial', startedAt: createdAt }] };
-      save(task);
+      save(task, seeds);
       tasks.set(task.id, task);
       schedule();
       return viewTask(task, false);
@@ -339,8 +377,11 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         return [id, { ...group, occurrences: [...occurrences.values()], value: answerValue(group, value), updatedAt: Date.now() }];
       });
       const affected = new Set();
+      const entries = [];
       for (const [id, update] of updates) {
-        if (task.answers[id]?.value === update.value) continue;
+        if (task.answers[id]?.value === update.value && task.answers[id].occurrences.length === update.occurrences.length) continue;
+        const entry = bankEntry(update, update.value);
+        if (entry) entries.push(entry);
         task.answers[id] = update;
         for (const occurrence of update.occurrences) affected.add(occurrence.applicationId);
       }
@@ -349,7 +390,8 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         task.status = 'refilling';
         delete task.finishedAt;
         task.passes.push({ kind: 'answers', startedAt: Date.now(), applications: affected.size });
-        save(task);
+        task.answerBank = [...new Map([...(task.answerBank ?? []), ...entries])];
+        save(task, entries);
         schedule();
       }
       return viewTask(task, false);

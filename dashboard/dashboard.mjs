@@ -510,6 +510,7 @@ function answersForm(task, refresh) {
   if (task.status === 'refilling') return empty('Refilling applications with your answers…');
   if (task.status !== 'complete') return empty('Answers open after the current pass.');
   if (!groups.length) return empty('No unanswered questions.');
+  const occurrences = groups.reduce((count, group) => count + group.occurrences.length, 0);
   const form = element('form', undefined, 'task-answers');
   form.autocomplete = 'off';
   const initial = element('div');
@@ -532,7 +533,7 @@ function answersForm(task, refresh) {
   const fields = () => Object.fromEntries([...rows].filter(([, input]) => input.value.trim()).map(([group, input]) =>
     [group.id, group.kind === 'toggle' ? input.value === 'Yes' : input.value.trim()]));
   form.addEventListener('input', () => { button.disabled = !Object.keys(fields()).length; });
-  form.append(initial);
+  form.append(empty(countLabel(occurrences, 'unanswered field') + ' across ' + countLabel(groups.length, 'question')), initial);
   if (more.childElementCount) form.append(details(element('span', countLabel(more.childElementCount, 'more question')), [more]));
   form.append(button, notice);
   form.addEventListener('submit', async event => {
@@ -553,7 +554,10 @@ function applicationQueue(task) {
   return task.applications.length ? table(['Role', 'Proof', 'Unanswered'], task.applications.map(app => {
     const name = element('div');
     name.append(app.runId ? link(app.title, '#runs/' + app.runId) : element('span', app.title),
-      element('div', app.company, 'muted'));
+      element('div', [app.company, app.location].filter(Boolean).join(' · '), 'muted'));
+    if (app.fitReasons?.length) name.append(details(element('span', 'Why this role'), [
+      element('p', app.fitReasons.join('. ') + '.', 'muted'),
+    ]));
     const state = app.refill === 'running' ? 'Refilling' : app.refill === 'pending' ? 'Refill queued' :
       ['failed', 'skipped'].includes(app.refill) ? 'Refill skipped' : ['failed', 'skipped'].includes(app.status) ? 'Skipped' :
       app.runId ? (app.proof.asked === app.proof.matched && app.proof.asked > 0 ? 'Proved' : 'Partial proof') :
@@ -588,6 +592,7 @@ function taskPage(first, request) {
     const counts = element('dl', undefined, 'metrics');
     for (const [name, value] of [
       ['Boards checked', p.boardsDone + ' / ' + p.boards], ['Roles found', p.rolesFound], ['Kept', p.rolesKept],
+      ...(task.applications.length ? [['Companies in queue', new Set(task.applications.map(app => app.company)).size]] : []),
       ['Applications done', p.applicationsDone + ' / ' + p.rolesKept], ['At submit control', p.atBoundary],
       ...(p.refills ? [['Refills', p.refillsDone + ' / ' + p.refills]] : []),
     ]) {

@@ -12,6 +12,19 @@ const formats = {
 };
 const normalized = value => clean(value).toLowerCase().replace(/[’]/g, "'").replace(/\s*\*\s*$/, '');
 
+const usRegions = Object.fromEntries(('AL:Alabama|AK:Alaska|AZ:Arizona|AR:Arkansas|CA:California|CO:Colorado|' +
+  'CT:Connecticut|DE:Delaware|DC:District of Columbia|FL:Florida|GA:Georgia|HI:Hawaii|ID:Idaho|IL:Illinois|' +
+  'IN:Indiana|IA:Iowa|KS:Kansas|KY:Kentucky|LA:Louisiana|ME:Maine|MD:Maryland|MA:Massachusetts|MI:Michigan|' +
+  'MN:Minnesota|MS:Mississippi|MO:Missouri|MT:Montana|NE:Nebraska|NV:Nevada|NH:New Hampshire|NJ:New Jersey|' +
+  'NM:New Mexico|NY:New York|NC:North Carolina|ND:North Dakota|OH:Ohio|OK:Oklahoma|OR:Oregon|PA:Pennsylvania|' +
+  'RI:Rhode Island|SC:South Carolina|SD:South Dakota|TN:Tennessee|TX:Texas|UT:Utah|VT:Vermont|VA:Virginia|' +
+  'WA:Washington|WV:West Virginia|WI:Wisconsin|WY:Wyoming').toLowerCase().split('|').map(row => row.split(':')));
+const fullUsLocation = value => {
+  const parts = normalized(value).split(/,\s*/);
+  if (parts.length !== 3 || !/^(?:us|usa|united states(?: of america)?)$/.test(parts[2])) return;
+  return parts[0] + ',' + (usRegions[parts[1]] ?? parts[1]);
+};
+
 export function variants(key, value, company) {
   if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
     const [y, m, d] = value.split('-');
@@ -50,6 +63,10 @@ export function matches(key, asked, actual, family, company) {
       key === 'authorized' && /^i am (?:legally )?authorized(?: to work)?$/.test(text) && /^yes$/i.test(asked) ||
       key === 'relocate' && /^(?:i am )?(?:open to relocating|willing to relocate)$/.test(text) && /^yes$/i.test(asked) ||
       key === 'sponsor' && /^(?:no sponsorship required|i do not require sponsorship)$/.test(text) && /^no$/i.test(asked);
+  }
+  if (key === 'location') {
+    const expected = fullUsLocation(asked);
+    if (expected !== undefined && expected === fullUsLocation(actual)) return true;
   }
   if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;
   if (key === 'source' && normalized(asked) === 'company website' &&

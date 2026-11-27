@@ -32,14 +32,17 @@ async function main() {
   if (command === 'serve') {
     const { values } = parseArgs({ args, options: {
       adapter: { type: 'string' }, port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },
-      'model-url': { type: 'string' }, 'no-cloud-verification': { type: 'boolean' },
+      'model-url': { type: 'string' }, 'no-cloud-verification': { type: 'boolean' }, 'offline-locations': { type: 'string' },
     } });
     if (values['no-model'] && values['model-url']) throw Error('Choose either --no-model or --model-url.');
     if (values.adapter && !['playwright', 'hosted'].includes(values.adapter)) throw Error('Set adapter to playwright or hosted.');
+    if (values.adapter === 'hosted' && values['offline-locations']) throw Error('Offline locations are for the extension adapter.');
+    const offlineLocationResponses = values['offline-locations'] && JSON.parse(await readFile(values['offline-locations'], 'utf8'));
     const { startServer } = values.adapter === 'hosted' ? await import('../hosted/serve.mjs') : await import('../server/index.mjs');
     const starting = startServer({
       port: values.port === undefined ? port : Number(values.port),
       maxSessions: values['max-sessions'] === undefined ? undefined : Number(values['max-sessions']),
+      offlineLocationResponses,
       model: !values['no-model'], cloudVerification: !values['no-model'] && !values['no-cloud-verification'], modelUrl: values['model-url'],
     });
     let stopping = false;

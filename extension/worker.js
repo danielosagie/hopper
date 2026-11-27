@@ -1,5 +1,6 @@
 import { attachment, channelSource, fencedHeaders, protectedRead, speculative } from './browser-policy.js';
 import { clickFenceSource, clickOptions } from './click-policy.js';
+import { locationReplaySource } from './offline-location.js';
 import { fixtureEndpoint, fixtureExpression } from './fixture-policy.js';
 import { installFileProof } from './file-policy.js';
 import { mutate } from './dispatch.js';
@@ -248,6 +249,8 @@ async function command(tab, method, params = {}, sessionId) {
       return {};
     }
     tab.entry = url.href.split('#')[0];
+    const local = !tab.fixtureKey && locationReplaySource(url.href, params.offlineLocations);
+    if (local) await debuggerCommand(target, 'Page.addScriptToEvaluateOnNewDocument', { source: local });
     await setTabRules(tab, slots[tab.slot].ruleIds, true);
     if (tab.removing || tab.frozen) throw Error('The working tab is closing.');
     return debuggerCommand(target, method, { url: url.href });

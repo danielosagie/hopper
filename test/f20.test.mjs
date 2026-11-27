@@ -127,6 +127,24 @@ test('resumes a killed task and proves shared answers from captured pages with n
   assert.deepEqual(site.reads, { '/robots.txt': 1, '/board': 1, '/jobs/alpha': 1, '/jobs/beta': 1 });
   assert.deepEqual(site.writes, []);
   assert.equal((await second.client.tasks.answer(id, { [group.id]: 'they/them' })).status, 'complete');
+  const next = await second.client.tasks.start(input(site.base));
+  const reused = await until(() => second.client.tasks.get(next.id), task => task.status === 'complete');
+  assert.equal(reused.progress.atBoundary, 2);
+  assert.ok(!reused.answersNeeded.some(row => [group.question, gender.question].includes(row.question)));
+  for (const app of reused.applications) {
+    const run = await second.client.runs.get(app.runId);
+    assert.equal(run.proof.find(row => row.label === group.question).onPage, 'they/them');
+    assert.equal(run.proof.find(row => row.label === gender.question).onPage, gender.options[0]);
+    assert.equal(run.safety.submits, 0);
+  }
+
+  const other = input(site.base);
+  other.profile.email = 'other-owner@example.com';
+  const separate = await second.client.tasks.start(other);
+  const isolated = await until(() => second.client.tasks.get(separate.id), task => task.status === 'complete');
+  assert.ok(isolated.answersNeeded.some(row => row.question === group.question));
+  assert.ok(isolated.answersNeeded.some(row => row.question === gender.question));
+  assert.deepEqual(site.writes, []);
 });
 
 test('names wall and model limits and retries a denied board once', { timeout: 35000 }, async t => {

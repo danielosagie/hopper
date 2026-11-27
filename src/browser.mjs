@@ -100,7 +100,7 @@ function sectionDrift(old, group) {
 
 // Run the binder and proof against a compiled session without owning its browser lifecycle.
 export async function fillCompiled({ entry, data, initial, controls, actor, refresh, receipt,
-  cache, mode, ask, onBindings, onStep, managed, previous, onRepair, explicitAnswer, questionDetails, inspectOptions }) {
+  cache, mode, ask, onBindings, onStep, managed, previous, onRepair, explicitAnswer, questionDetails, inspectOptions, observeAnswerOptions }) {
   let current = initial;
   let currentByKey = new Map(initial.fields.map(field => [field.key, field]));
   const attempted = new Set();
@@ -108,7 +108,11 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   const update = async () => {
     const snapshot = await refresh();
     controls = snapshot.controls;
-    const live = bindingFields(entry, controls, snapshot.nodes, data, explicitAnswer);
+    let live = bindingFields(entry, controls, snapshot.nodes, data, explicitAnswer);
+    if (observeAnswerOptions) {
+      await observeAnswerOptions(live.fields, actor);
+      live = bindingFields(entry, controls, snapshot.nodes, data, explicitAnswer);
+    }
     const byKey = new Map(live.fields.map(field => [field.key, field]));
     const added = live.fields.filter(field => !currentByKey.has(field.key));
     if (added.length) {

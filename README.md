@@ -44,11 +44,15 @@ Send the local API token as a bearer credential. The API opens sessions at `/v1/
 
 ## Application tasks
 
-Start a background task with `fc task start task.json`, or load the JSON file in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, an array of board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. The task ranks publicly visible role titles and locations and keeps a reason for each decision.
+Start a background task with `fc task start task.json`, or load the JSON file in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Set `perCompanyCap` to 1 through 40. It defaults to 3. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. Supply `profile.years` and comma-separated `profile.skills` to compare the profile with posting requirements. The service reads public Greenhouse and Lever posting feeds when robots.txt permits, and explains each kept role in the queue.
 
-`GET /v1/tasks/:id` reports board and application progress, ranking decisions, proof links, screenshots, and the submit controls. `POST /v1/tasks/:id/answers` accepts `{"answers":{"<question ID>":"Exact answer"}}`. The dashboard groups matching questions and offers observed choice labels when available. Answers refill the affected forms from locally captured page responses and create new proof.
+`GET /v1/tasks/:id` reports board and application progress, ranking decisions, proof links, screenshots, and submit controls. `POST /v1/tasks/:id/answers` accepts `{"answers":{"<question ID>":"Exact answer"}}`. The dashboard groups matching questions and offers observed choice labels. Answers refill affected forms from locally captured page responses and create new proof.
+
+The service saves reusable answers in its local SQLite database by `profileId` or the supplied profile email. Use a stable `profileId` if the email can change. An optional `answerBank` on task creation accepts previously supplied entries with `question`, `kind`, `value`, and displayed `options` for choice controls. The form must ask the same question and offer matching choices. Employer agreements stay scoped to the application.
 
 The local Playwright service saves checkpoints in SQLite and resumes interrupted work on restart. A task loads each public document at most once and checks robots.txt before external reads. Each pass has a ten-minute wall limit. Each task has a 96-call model budget. The named terminal errors are `task_wall_time_limit` and `task_model_limit`. The task queue holds dry results for review. Public commits stay disabled.
+
+For extension location pickers, `fc serve --offline-locations public-locations.json` accepts up to 16 public lookup responses. Each entry has an exact recipe `url` and a JSON string in `body`. Use public location data captured from the supported Greenhouse or Lever lookup route. The extension uses those responses inside its sealed working page. A cache miss leaves the location question open.
 
 ## Fixture approvals
 
