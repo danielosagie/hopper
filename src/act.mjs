@@ -140,7 +140,9 @@ async function openPicker(node, opener) {
 function waitForOptions(milliseconds, hadOptions, priorText) {
   const el = this;
   const root = el.getRootNode();
-  const selector = '[role=option],.select__option,.select2-results__option--selectable,[data-option-index],.dropdown-location,.ashby-application-form-input-autocomplete-popup-result';
+  const leverLocation = el.matches('input#location-input.location-input');
+  const selector = leverLocation ? '.dropdown-location' :
+    '[role=option],.select__option,.select2-results__option--selectable,[data-option-index],.ashby-application-form-input-autocomplete-popup-result';
   const changed = () => {
     const ids = [el.getAttribute('aria-controls'), el.getAttribute('aria-owns')].filter(Boolean).join(' ').split(/\s+/);
     const popup = ids.map(id => root.getElementById(id)).find(Boolean) ?? root;
@@ -245,7 +247,7 @@ export class Actor {
   remember(family, opener, options, search = false, arrival = 'on-open') {
     const previous = this.recipes.get(family);
     const recipe = { family, opener, options, search, arrival };
-    const known = previous ? [previous, ...previous.alternates ?? []] : [];
+    const known = previous ? [previous, ...(previous.alternates ?? [])] : [];
     const reused = known.some(item => item.opener === opener && item.options === options && item.arrival === arrival && item.search === search);
     if (!previous) this.recipes.set(family, recipe);
     if (previous && !reused) this.recipes.set(family, { ...previous, alternates: [...known.slice(1), recipe] });
@@ -271,7 +273,8 @@ export class Actor {
     };
     const fresh = current => {
       const visible = current.filter(c => c.kind === 'option' && c.popup && c.visible &&
-        c.node.frame === field.node.frame && !c.commit && !before.has(c.key));
+        c.node.frame === field.node.frame && !c.commit && !before.has(c.key) &&
+        (!leverLocation || /\bdropdown-location\b/.test(cssClass(c.node))));
       const owned = visible.filter(c => owns(current, c));
       if (owned.length) return owned;
       return new Set(visible.map(c => c.popup)).size === 1 ? visible : [];
@@ -324,13 +327,13 @@ export class Actor {
       const search = searchBox(current);
       if (search && (!option || family === 'Select2')) {
         const searchValue = String(key === 'consent' ? variants(key, value)[1] ?? part : part);
-        const prefix = searchValue.slice(0, 8).trimEnd();
+        const prefix = leverLocation ? searchValue.split(',')[0] : searchValue.slice(0, 8).trimEnd();
         const query = family === 'Select2' ? searchValue : prefix;
         trace.searches.push(query);
         await call(search.node, 'search', query);
         await wait(search.node, options);
         option = pick(options, part);
-        if (!option && query !== searchValue && options.length) {
+        if (!option && query !== searchValue && (options.length || leverLocation)) {
           trace.searches.push(searchValue);
           await call(search.node, 'search', searchValue);
           await wait(search.node, options);

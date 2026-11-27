@@ -176,7 +176,7 @@ if (f4) {
       suppliedKeys: { correct: labels('key').filter(row => row.correct).length, total: labels('key').length },
       needsAnswer: { correct: labels('needs-answer').filter(row => row.correct).length, total: labels('needs-answer').length },
       call: stats(receipt.batches.map(batch => batch.timing.ms)),
-      modelLoadMs: receipt.load?.ms, warmupMs: receipt.warmup?.timing.ms, gpuBefore: receipt.gpuBefore, gpuLoaded: receipt.gpuLoaded,
+      modelLoadMs: receipt.load?.timing.ms, warmupMs: receipt.warmup?.timing.ms, gpuBefore: receipt.gpuBefore, gpuLoaded: receipt.gpuLoaded,
       gpuAfter: receipt.gpuAfter }];
   })));
 }

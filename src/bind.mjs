@@ -45,7 +45,7 @@ const autoKeys = {
 const accountField = /^search$|^search (?:jobs|site)|verification code|captcha|password|passcode|honeypot|\btrap\b/i;
 const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)|explain (?:in a paragraph|how)|highest education|what (?:experience do you|makes you|is your (?:current or previous|current|previous|preferred) (?:job |position )?title|university did you)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
 const personalDisclosure = /\b(?:gender|ethnicity|ethnicities|ethnic group|veteran|disability|latino|transgender|sexual orientation|race|pronouns?|demographic data|military status|lgbtq)\b/i;
-const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b/i;
+const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b|^(?:i acknowledge|acknowledge\/confirm|i confirm i have read the above\.)$/i;
 const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
 
 export function compatible(field, key, data) {
@@ -102,6 +102,7 @@ export function bindingFields(entry, controls, nodes, data) {
     const reference = references.get(backing ?? node);
     if (fixture && !reference || inForm && !control.form && !reference) continue;
     if (accountField.test(label) || accountField.test(a.name ?? '')) continue;
+    if (kind === 'text' && a.contenteditable === 'false') continue;
     if (kind === 'file' && [...parents(node)].some(n => /ashby-application-form-autofill/.test(n.attrs.class ?? ''))) continue;
     if (kind !== 'file' && [...parents(node.parent)].some(parent => dropdowns.has(parent))) continue;
     if (entry.family === 'greenhouse') {
@@ -123,7 +124,8 @@ export function bindingFields(entry, controls, nodes, data) {
       p.attrs.role === 'group' && p.attrs['aria-labelledby']);
     const listTitle = listQuestion?.attrs?.['aria-labelledby'];
     const groupLabel = listTitle && textOf(nodes.find(n => n.frame === node.frame && n.attrs.id === listTitle));
-    const question = radio ? title || (checkboxQuestion ? group : reference?.label) || label :
+    const messagingChoice = entry.family === 'ashby' && /^(?:smsConsent|whatsAppConsent)$/.test(a.name ?? '');
+    const question = messagingChoice ? label : radio ? title || (checkboxQuestion ? group : reference?.label) || label :
       title && ['lever', 'ashby'].includes(entry.family) ? title :
       label && !/^(?:type your response|start typing\.{3}|attach|input|form__text)$/i.test(label) ? label : title || reference?.label || label;
     if (entry.family === 'greenhouse' && kind === 'toggle' && /^[a-z]{2,3}$/i.test(a.value ?? '') && title) continue;
@@ -148,7 +150,7 @@ export function bindingFields(entry, controls, nodes, data) {
       required: Boolean(required), choices: [control],
       reference, fixtureKey: fixture ? reference?.key : undefined };
     field.rule = rule(field, entry, data);
-    const hardSkip = personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
+    const hardSkip = messagingChoice || personalDisclosure.test(field.question) || unansweredQuestion.test(field.question) ||
       separateAnswer.test(field.question) || kind === 'file' && /cover letter|autofill/i.test(field.question);
     if (hardSkip) field.rule = field.required ? { 'needs-answer': field.question } : 'skip';
     if (radioKey) byRadio.set(radioKey, field);

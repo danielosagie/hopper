@@ -1,7 +1,8 @@
 import { clean, parents } from './observe.mjs';
 
 const formats = {
-  location: { 'San Francisco, California, United States': ['San Francisco, CA', 'San Francisco', 'San Francisco, California', 'San Francisco, CA, United States'] },
+  location: { 'San Francisco, California, United States': ['San Francisco, CA', 'San Francisco', 'San Francisco, California',
+    'San Francisco, CA, United States', 'San Francisco, CA, USA'] },
   state: { California: ['CA'] },
   country: { 'United States': ['US', 'USA', 'United States of America'] },
   source: { 'Company website': ['Company careers page', 'Careers website', 'Company Website / Careers Page', 'Career Site', 'Company Careers Site'] },
@@ -71,6 +72,9 @@ export function readControl() {
   const el = this;
   if (!el.isConnected) return null;
   if (el.type === 'file') return [...el.files].map(file => file.name);
+  if (el.matches('input#location-input.location-input')) {
+    return el.getRootNode().getElementById('selected-location')?.value ? el.value : null;
+  }
   if (el.type === 'checkbox' || el.getAttribute('role') === 'checkbox' || el.getAttribute('role') === 'switch') {
     return el.checked ?? el.getAttribute('aria-checked') === 'true';
   }

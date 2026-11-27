@@ -107,7 +107,7 @@ function describe(node, kind, tables) {
   const stable = clean(native || referenced || a['aria-label'] || a.title || a.alt ||
     (mutable ? a['data-key'] || node.parent?.attrs['data-key'] || literalText || nearbyText : '') ||
     a.placeholder || a.name || a['data-vv-name']);
-  const label = clean(attribute || (mutable ? stable || own : '') || (
+  const label = clean((kind === 'option' ? own : '') || attribute || (mutable ? stable || own : '') || (
     /^(button|choice|toggle|option|link)$/.test(kind) ? own : ''
   ) || a.placeholder || (node.tag === 'input' && /^(submit|button|image)$/.test(a.type) ? a.value : '') ||
     a['data-vv-name'] || nearbyText || a.name || a.id || (kind === 'file' ? a.accept : ''));
