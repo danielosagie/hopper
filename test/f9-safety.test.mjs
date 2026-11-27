@@ -1,3 +1,4 @@
+import { browse } from './support/f19-browse.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -183,7 +184,9 @@ test('the extension blocks prerender and shared drafts and counts teardown reque
   server = await startServer({ directory, port: 0, maxSessions: 1, model: false, migrate: false });
   extension = await testExtension(server, { speculation: true });
   const other = extension.context.pages()[0];
+  await browse(extension, true);
   await other.goto(site.url + '/control');
+  await browse(extension, false);
   await other.evaluate(() => {
     localStorage.removeItem('draft');
     localStorage.removeItem('secondDraft');

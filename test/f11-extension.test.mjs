@@ -33,15 +33,17 @@ test('a tab-wide DNR block prevents Fetch from both continuing and fulfilling th
       await chrome.debugger.attach(target, '1.3');
       await chrome.debugger.sendCommand(target, 'Fetch.enable', { patterns: [{ urlPattern: '*' }] });
       const navigate = path => chrome.debugger.sendCommand(target, 'Page.navigate', { url: origin + path });
+      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 730, priority: 2, action: { type: 'allow' },
+        condition: { tabIds: [tab.id], regexFilter: '^' + origin.replaceAll('.', '\\.') + '/(control/continue|blocked/(fulfill|continue))$', resourceTypes: ['main_frame'] } }] });
       const positive = await navigate('/control/continue');
-      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 731, action: { type: 'block' },
+      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 731, priority: 3, action: { type: 'block' },
         condition: { tabIds: [tab.id], resourceTypes: Object.values(chrome.declarativeNetRequest.ResourceType) } }] });
       const fulfill = await navigate('/blocked/fulfill');
       const forward = await navigate('/blocked/continue');
       return { positive: positive.errorText ?? null, blocked: [fulfill.errorText, forward.errorText], events };
     } finally {
       await chrome.tabs.remove(tab.id);
-      await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [731] });
+      await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [730, 731] });
       chrome.debugger.onEvent.removeListener(listener);
     }
   }, url);

@@ -1,3 +1,4 @@
+import { browse } from './support/f19-browse.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -101,6 +102,7 @@ test('two-step listing and application proposals release exactly one proven POST
       evidence.push({ adapter, name, proposal, dry: proposalRun.safety, proof: proposalRun.proof, events, arrivals });
     }
   }
+  await browse(extension, true);
   const dashboard = await extension.context.newPage();
   await dashboard.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
   await dashboard.goto(server.url + '/#runs/' + evidence.at(-1).proposal.runId);
@@ -113,6 +115,7 @@ test('two-step listing and application proposals release exactly one proven POST
     await writeFile(filename, JSON.stringify({ chromium: extension.browser, evidence }, null, 2) + '\n');
   }
   await dashboard.close();
+  await browse(extension, false);
 });
 
 test('commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route', { timeout: 25000 }, async t => {

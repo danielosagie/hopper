@@ -137,6 +137,8 @@ test('the worker owns interception and refuses a file path outside the paired fi
             else command?.resolve(message.result);
           } else if (message.method === 'ping') {
             pingAt = performance.now();
+          } else if (message.method === 'FC.networkBlocked' && message.params.url.endsWith('/blocked-write')) {
+            releaseWrite(message.params);
           } else if (message.method === 'Fetch.requestPaused') {
             const { requestId, request } = message.params;
             const decision = call('cdp', 'Fetch.continueRequest', { requestId });
@@ -157,7 +159,11 @@ test('the worker owns interception and refuses a file path outside the paired fi
   await assert.rejects(() => call('cdp', 'Runtime.evaluate', { expression: 'location.href = "https://unapproved.invalid"' }), /Unsupported browser expression/);
   await assert.rejects(() => call('cdp', 'Runtime.callFunctionOn', { functionDeclaration: 'function () { this.click(); }' }), /Unsupported browser function/);
   await call('cdp', 'Page.navigate', { url: 'http://127.0.0.1:' + port + '/form' });
-  assert.deepEqual(await blockedWrite, { blocked: true });
+  const blocked = await blockedWrite;
+  assert.equal(blocked.method, 'POST');
+  assert.equal(blocked.frozen, false);
+  assert.equal(blocked.source, 'dnr');
+  await assert.rejects(() => call('cdp', 'Fetch.continueRequest', { requestId: 'unpaused' }), /Request is not paused/);
   assert.equal(arrivals.includes('/blocked-write'), false);
   await assert.rejects(() => call('cdp', 'DOM.setFileInputFiles', { files: [fixtureRoot + '/../synthetic.txt'] }), /Select a synthetic fixture/);
   await assert.rejects(() => call('cdp', 'Fetch.disable'), /Unsupported debugger command/);
