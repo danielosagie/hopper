@@ -10,11 +10,11 @@ import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
-export function launch() {
+export function launch(args = []) {
   return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
-      '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache'] });
+      '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });
 }
 
 // Playwright exposes root CDP sessions. Nested CDP messages carry commands for child targets.
@@ -62,12 +62,33 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser() {
-  const browser = await launch();
+export async function playwrightBrowser({ network, args } = {}) {
+  const browser = await launch(args);
+  const leases = new Set();
+  async function openContext() {
+    const egress = await network?.();
+    try {
+      const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, proxy: egress?.proxy });
+      let closing;
+      const close = () => closing ??= (async () => {
+        try { await context.close(); } finally {
+          leases.delete(close);
+          await egress?.close();
+        }
+      })();
+      if (egress) leases.add(close);
+      return { context, egress, close };
+    } catch (error) {
+      await egress?.close();
+      throw error;
+    }
+  }
   return {
-    close: () => browser.close(),
+    async close() {
+      try { await browser.close(); } finally { await Promise.all([...leases].map(close => close())); }
+    },
     async createNavigationTarget({ continuations = false } = {}) {
-      const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
+      const { context, egress, close } = await openContext();
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
         await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey }) +
@@ -101,12 +122,12 @@ export async function playwrightBrowser() {
             }
             return landing;
           } finally {
-            navigation.freeze();
+            await navigation.freeze();
           }
         }
         return {
           async startNavigation(options) {
-            navigation = await navigationFence(context, page, root, options);
+            navigation = await navigationFence(context, page, root, { ...options, egress });
           },
           readNavigation,
           async followNavigation(action, query) {
@@ -169,24 +190,24 @@ export async function playwrightBrowser() {
           screenshot: () => page.screenshot({ type: 'jpeg', quality: 42, timeout: 2000 }),
           close: () => closing ??= (async () => {
             try { await navigation?.teardown(); }
-            finally { await context.close(); }
+            finally { await close(); }
           })(),
         };
       } catch (error) {
-        await context.close();
+        await close();
         throw error;
       }
     },
     async createTarget({ fixture } = {}) {
-      const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
+      const { context, egress, close } = await openContext();
       try {
         await context.routeWebSocket('**/*', socket => socket.close());
         const page = await context.newPage();
         return await cdpTarget(playwrightCdp(await context.newCDPSession(page)), {
-          close: () => context.close(), fixtureKey: fixture ? randomUUID() : undefined,
+          close, egress, fixtureKey: fixture ? randomUUID() : undefined,
         });
       } catch (error) {
-        await context.close();
+        await close();
         throw error;
       }
     },

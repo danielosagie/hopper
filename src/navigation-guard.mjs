@@ -40,7 +40,7 @@ export function blockedControl(label, attrs) {
       .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
 }
 
-export async function navigationFence(context, page, root, { resolve, admit }) {
+export async function navigationFence(context, page, root, { resolve, admit, egress }) {
   let expected;
   let tearingDown = false;
   let finalFrames;
@@ -126,6 +126,10 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
       if (tearingDown || (!browsing && !graphql?.read && !option) || version !== documentVersion) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
       if (graphRow) graphRow.outcome = 'allowed';
+      if (egress) {
+        const headers = option ? { origin: new URL(documentUrl).origin, cookie: '' } : undefined;
+        return await route.continue({ url: option ? lookup.safeUrl : undefined, headers });
+      }
       const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData,
         ...(option ? { url: lookup.safeUrl, headers: { origin: new URL(documentUrl).origin, cookie: '' } } : {}),
         ...(graphql?.headers ? { headers: graphql.headers } : {}) });
@@ -161,16 +165,26 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
   }
 
   return {
-    recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
-    recordOptionQuery(query) {
+    recordValue(value) {
+      const first = !written;
+      written = true;
+      writtenValues.add(String(value).toLowerCase());
+      return first && egress?.write();
+    },
+    async recordOptionQuery(query) {
       if (!locationRecipe || !validOptionQuery(query)) return;
+      if (egress && !await egress.grant(query)) return;
       optionQueries.add(query);
-      return () => optionQueries.delete(query);
+      return () => {
+        optionQueries.delete(query);
+        return egress?.revoke();
+      };
     },
     optionReads() { return optionRequests.slice(); },
     async teardown() {
       tearingDown = true;
       browsing = false;
+      await egress?.freeze();
       finalFrames = await clickAudit();
       root.on('Fetch.requestPaused', ({ requestId, request }) => {
         countBlock(recordTeardown(request.url, request.method));
@@ -195,7 +209,8 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
           fixtureEntry = await resolve?.(documentUrl);
-          const admission = sameDocument || fixtureEntry?.html !== undefined ? undefined : await admit?.(documentUrl);
+          const admission = sameDocument || fixtureEntry?.html !== undefined ? undefined :
+            egress ? await egress.browse(documentUrl) : await admit?.(documentUrl);
           if (!sameDocument) {
             visited.add(documentUrl);
             documents.push({ url: documentUrl, ...admission });
@@ -224,7 +239,7 @@ export async function navigationFence(context, page, root, { resolve, admit }) {
         expected = undefined;
       }
     },
-    freeze() { browsing = false; expected = undefined; },
+    freeze() { browsing = false; expected = undefined; return egress?.freeze(); },
     async audit() {
       const frames = [...priorFrames, ...(finalFrames ?? await clickAudit())];
       const commitClicks = frames.reduce((sum, frame) => sum + countCommitClicks(frame), 0);

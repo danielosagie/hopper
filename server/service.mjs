@@ -26,7 +26,8 @@ function disposition(result, safety, id) {
 }
 
 export function createService({ directory, pool, store, traces, ask, verify, resolveEntry, admitNavigation, navigationDiagnostics,
-  navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs, proposalHoldMs, proposalLimit }) {
+  navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs, proposalHoldMs, proposalLimit,
+  hosted = false }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
   const extractPage = createExtractor(store, ask);
   const checks = verificationQueue(store, verify);
@@ -35,7 +36,9 @@ export function createService({ directory, pool, store, traces, ask, verify, res
   const closingSessions = new Set();
 
   async function open(url, kind, request, adapter = 'playwright', fixture) {
-    if (adapter !== 'playwright' && adapter !== 'extension') throw badRequest('Set adapter to playwright or extension.');
+    if (!(hosted ? ['playwright', 'hosted'] : ['playwright', 'extension']).includes(adapter)) {
+      throw badRequest(hosted ? 'Set adapter to hosted.' : 'Set adapter to playwright or extension.');
+    }
     const { host, url: normalized } = describeUrl(url);
     const id = randomUUID();
     const startedAt = new Date().toISOString();
@@ -45,7 +48,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       started = traces.append({ create: { id, host, kind, startedAt, url: normalized } });
       started.catch(() => {});
     } });
-    const run = { id, host, session, start, started, adapter, sequence: 0, steps: [], failedImages: [],
+    const run = { id, host, session, start, started, adapter: hosted ? 'hosted' : adapter, sequence: 0, steps: [], failedImages: [],
       pending: Promise.resolve(), recipes: new Set() };
     try {
       const { view } = await engine.view(session, { refreshPage: false });
@@ -348,7 +351,9 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       const extraction = performSchema(schema, plan, goal);
       const fixture = fixtureRegistry()?.page(site.url);
       if (fixture && !plan.refused && fillsGoal(plan, goal)) return fixtureRun(fixture, data, request, adapter, 'do', goal, extraction);
-      if (adapter !== undefined && adapter !== 'playwright') throw badRequest('The do adapter requires a registered approval fixture.');
+      if (adapter !== undefined && adapter !== 'playwright' && !(hosted && adapter === 'hosted')) {
+        throw badRequest('The do adapter requires a registered approval fixture.');
+      }
       const id = randomUUID();
       const startedAt = new Date().toISOString();
       const lease = await pool.acquire({ ...request, url: site.url }, 'do');

@@ -56,12 +56,12 @@ async function body(request) {
 
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
-function routes({ service, store, directory, token, approverToken, server, traces, binder, fixtureRegistry }) {
+function routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry }) {
   return async (request, response, url, path) => {
     try {
       const { method } = request;
       if (!url) throw badRequest('Invalid request URL.');
-      const port = server.address().port;
+      const port = listenPort();
       const host = request.headers.host;
       if (host !== `127.0.0.1:${port}` && !(port === 80 && host === '127.0.0.1')) {
         throw badRequest('Use the 127.0.0.1 service address.');
@@ -202,6 +202,7 @@ export async function startServer({
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
+  browser = playwrightBrowser, socketPath, hosted = false,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -221,17 +222,18 @@ export async function startServer({
   let fixtures;
   const fixtureRegistry = () => fixtures;
   const server = createServer();
-  const extension = extensionBrowser(server, pairingToken);
+  const extension = hosted ? undefined : extensionBrowser(server, pairingToken);
+  const listenPort = () => socketPath ? port : server.address().port;
   const active = new Set();
   let stopping = false;
   try {
     store = openStore(directory, { migrate: false, recover: false });
-    pool = await browserPool(await playwrightBrowser(), maxSessions, extension);
+    pool = await browserPool(await browser(), maxSessions, extension);
     service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
       admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs, proposalHoldMs,
-      proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
+      hosted, proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
     warmNavigation();
-    const route = routes({ service, store, directory, token, approverToken, server, traces, binder, fixtureRegistry });
+    const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry });
     server.on('request', (request, response) => {
       let url;
       try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
@@ -248,11 +250,12 @@ export async function startServer({
     });
     await new Promise((resolve, reject) => {
       server.once('error', reject);
-      server.listen(port, '127.0.0.1', resolve);
+      if (socketPath) server.listen(socketPath, resolve);
+      else server.listen(port, '127.0.0.1', resolve);
     });
     if (approvalFixtures) fixtures = approvalFixtureRoutes(`http://127.0.0.1:${server.address().port}`, approvalFixtures);
   } catch (error) {
-    extension.close();
+    extension?.close();
     await pool?.close();
     store?.close();
     await traces.close();
@@ -261,7 +264,7 @@ export async function startServer({
   let closing;
   const modelReady = binder.warm?.() ?? Promise.resolve();
   return {
-    url: `http://127.0.0.1:${server.address().port}`,
+    url: `http://127.0.0.1:${listenPort()}`,
     tokenPath,
     pairingTokenPath,
     approverTokenPath,
@@ -278,7 +281,7 @@ export async function startServer({
           await Promise.all([pool.close(), binder.stop?.()]);
           await Promise.all([service.flushImages(), service.waitForVerification()]);
         } finally {
-          extension.close();
+          extension?.close();
           await Promise.all([stopped, traces.close()]);
         }
       })().finally(() => store.close());

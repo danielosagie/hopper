@@ -54,7 +54,7 @@ export async function browserPool(browser, maxSessions, extension) {
               await target.close();
             } finally {
               occupied--;
-              if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright')) warm().catch(() => {});
+              if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright' || adapter === 'hosted')) warm().catch(() => {});
             }
           },
         };

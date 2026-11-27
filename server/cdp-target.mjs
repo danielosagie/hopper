@@ -28,7 +28,7 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close, freeze, teardown, clear, shared = false, fixtureKey, fixtureAction, profile = browserProfile() }) {
+export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, fixtureKey, fixtureAction, profile = browserProfile() }) {
   let entry;
   let closing;
   let tearingDown = false;
@@ -254,6 +254,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, shared =
       frozen = true;
       try {
         const capture = frames(auditExpression);
+        await egress?.freeze();
         await teardown?.();
         finalFrames = await capture;
         if (clear) await clear();
@@ -278,16 +279,26 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, shared =
   return {
     profile: profile?.rows,
     fixtureAction: fixtureAction ?? (fixtureKey ? command => evaluate(root, fixtureExpression(fixtureKey, command)) : undefined),
-    recordValue(value) { written = true; writtenValues.add(String(value).toLowerCase()); },
-    recordOptionQuery(query) {
+    recordValue(value) {
+      const first = !written;
+      written = true;
+      writtenValues.add(String(value).toLowerCase());
+      return first && egress?.write();
+    },
+    async recordOptionQuery(query) {
       if (shared || !optionRecipe(documentUrl) || !validOptionQuery(query)) return;
+      if (egress && !await egress.grant(query)) return;
       optionQueries.add(query);
-      return () => optionQueries.delete(query);
+      return () => {
+        optionQueries.delete(query);
+        return egress?.revoke();
+      };
     },
     async navigate(next) {
       if (entry) throw Error('Browser target already used');
       entry = next;
       try {
+        if (!entry.html) await egress?.browse(entry.url);
         const { errorText } = await root.send('Page.navigate', { url: entry.url });
         const deadline = Date.now() + (entry.html ? 3000 : 5500);
         if (errorText) throw Error(errorText);
@@ -306,6 +317,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, shared =
         throw error;
       } finally {
         frozen = true;
+        await egress?.freeze();
         await freeze?.();
       }
     },
