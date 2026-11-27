@@ -1,0 +1,41 @@
+{
+  "build": "b12814",
+  "timing": {
+    "ms": 1856.04,
+    "start": {
+      "loadavg": "1.53 0.95 1.44 3/611 500607",
+      "ioAvg10": {
+        "some": 1.68,
+        "full": 1.58
+      }
+    },
+    "end": {
+      "loadavg": "1.53 0.95 1.44 4/806 500909",
+      "ioAvg10": {
+        "some": 3.19,
+        "full": 2.92
+      }
+    }
+  },
+  "socketDirectoryMode": 448,
+  "origin": "https://example.com",
+  "health": {
+    "status": 403,
+    "cors": "https://form-compiler.invalid",
+    "credentials": null
+  },
+  "inference": {
+    "status": 403,
+    "cors": "https://form-compiler.invalid",
+    "credentials": null
+  },
+  "preflight": {
+    "status": 200,
+    "cors": "https://form-compiler.invalid",
+    "credentials": "false"
+  },
+  "authenticated": {
+    "ready": "yes"
+  },
+  "processesRemaining": 0
+}

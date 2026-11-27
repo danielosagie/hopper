@@ -1,0 +1,46 @@
+F8 baseline (579dd9c) regression runs
+3:not ok 1 - pairing rejects a listener without the secret and authenticates each frame
+8:  failureType: 'testCodeFailure'
+25:not ok 2 - service refuses a replayed extension proof on a new challenge
+30:  failureType: 'testCodeFailure'
+46:not ok 3 - startup closes a tab marked in local storage after session storage is empty
+51:  failureType: 'testCodeFailure'
+72:not ok 5 - GraphQL accepts a plain document and refuses URL metadata and persisted fields
+77:  failureType: 'testCodeFailure'
+97:    not ok 1 - fill
+102:      failureType: 'testCodeFailure'
+121:    not ok 2 - navigation
+126:      failureType: 'testCodeFailure'
+145:not ok 6 - bootstrap and teardown classify requests and GraphQL rejects typed data
+150:  failureType: 'subtestsFailed'
+156:    not ok 1 - fill
+161:      failureType: 'testCodeFailure'
+182:    not ok 2 - navigation
+187:      failureType: 'testCodeFailure'
+209:    not ok 3 - benchmark
+214:      failureType: 'testCodeFailure'
+235:not ok 7 - fill, navigation and benchmark block channels in fresh iframe documents
+240:  failureType: 'subtestsFailed'
+247:not ok 8 - the extension blocks prerender and shared drafts and counts teardown requests
+252:  failureType: 'testCodeFailure'
+271:not ok 9 - commit labels are checked in an isolated world and recorded after a click
+276:  failureType: 'testCodeFailure'
+297:not ok 10 - navigation refuses state-changing GET paths and cross-origin search actions
+302:  failureType: 'testCodeFailure'
+327:# fail 14
+
+F8 ownership recovery with session storage cleared
+3:not ok 1 - startup closes a tab marked in local storage after session storage is empty
+12:    true !== false
+28:# fail 1
+
+F8 managed model socket and authentication
+3:not ok 1 - managed inference uses a private socket and a random in-memory API key
+13:    + 'Error: llama-server exited during model load'
+18:  actual: 'Error: llama-server exited during model load'
+29:# fail 1
+
+F8 speculation rules regression
+7:not ok 1 - the extension blocks prerender and shared drafts and counts teardown requests
+14:    {"prerenders":[{"key":{"loaderId":"59969926A389A7E449EFB38DC5595054","action":"Prerender","url":"http://127.0.0.1:44199/prerender-target"},"pipelineId":"A1542D4D0B31F80A5016BC34F4383F69","status":"Failure","prerenderStatus":"PrerenderingDisabledByDevTools"},{"key":{"loaderId":"59969926A389A7E449EFB38DC5595054","action":"Prerender","url":"http://127.0.0.1:44199/prerender-dynamic"},"pipelineId":"FBD3745945B2308554E5594C73996D63","status":"Failure","prerenderStatus":"PrerenderingDisabledByDevTools"}],"arrivals":[{"url":"/control","method":"GET"},{"url":"/favicon.ico","method":"GET"},{"url":"/form","method":"GET"},{"url":"/rules.json","method":"GET"},{"url":"/graphql?query=mutation%20Noop%20%7Bnoop%7D","method":"GET"},{"url":"/favicon.ico","method":"GET"}]}
+32:# fail 1
