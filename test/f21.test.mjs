@@ -4,6 +4,7 @@ import { bankEntry } from '../server/task-answer-bank.mjs';
 import { taskFieldAnswers } from '../server/task-questions.mjs';
 import { scoreRoles, selectRoles } from '../server/task-ranking.mjs';
 import { locationResponses } from '../extension/offline-location.js';
+import { compatible } from '../src/bind.mjs';
 import { matches } from '../src/prove.mjs';
 
 test('rank caps company aliases and ranks similar titles below a distinct role', () => {
@@ -34,6 +35,8 @@ test('reuse matching options and keep role-specific facts scoped', () => {
   const same = controlFor('Gender *', [...gender.options].reverse());
   const changed = controlFor('Gender *', [...gender.options, 'Self describe']);
   assert.equal(bankAnswer(same, [same]).value, 'Decline to self-identify');
+  const spelling = controlFor('Gender', ['Female', 'Male', 'Decline To Self Identify']);
+  assert.equal(bankAnswer(spelling, [spelling]).value, 'Decline To Self Identify');
   assert.equal(bankAnswer(changed, [changed]), undefined);
   assert.equal(bankAnswer(same, [same, same]), undefined);
   assert.equal(bankEntry({ question: 'I consent to future contact', kind: 'toggle' }, true), undefined);
@@ -92,4 +95,15 @@ test('a sealed document can read a cached location with no browser request', { t
     assert.deepEqual(result, [{ status: 200, data }, { status: 0 }, { status: 0 }]);
     assert.deepEqual(external, []);
   } finally { await browser.close(); }
+});
+
+
+test('a preferred name and future sponsorship use the corresponding profile facts', () => {
+  const data = { first: 'Morgan', authorized: 'Yes', sponsor: 'No', country: 'United States' };
+  const name = { kind: 'text', question: 'Preferred Name *', node: { attrs: { type: 'text' } } };
+  assert.equal(compatible(name, 'first', data), false);
+  assert.equal(compatible(name, 'preferredName', { ...data, preferredName: 'Mo' }), true);
+  const future = controlFor('Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States? *', ['Yes', 'No']);
+  assert.equal(compatible(future, 'authorized', data), false);
+  assert.equal(compatible(future, 'sponsor', data), true);
 });

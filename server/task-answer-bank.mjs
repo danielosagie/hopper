@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 const text = value => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+const optionText = value => text(value).replace(/^decline to self[- ]identify$/, 'decline to self identify');
 const plain = value => text(value).replace(/[\s?*:✱∗]+$/u, '').trim();
 const questions = [
   ['gender', /^(?:gender|gender identity|what (?:is your gender(?: identity)?|gender do you identify as))$/],
@@ -30,7 +31,7 @@ export function bankOptions(options = []) {
 
 export function bankKey({ question, kind, type, options }) {
   const name = bankQuestion(question);
-  const choices = bankOptions(options).map(text).sort();
+  const choices = bankOptions(options).map(optionText).sort();
   if (!name || !['text', 'dropdown', 'choice', 'toggle'].includes(kind) ||
       ((kind === 'choice' || kind === 'dropdown') && (!choices.length || new Set(choices).size !== choices.length))) return;
   const shape = kind === 'choice' && type === 'checkbox' ? 'multi-choice' :
@@ -57,6 +58,6 @@ export function bankAnswer(bank, control, options) {
   const answer = key && bank.get(key);
   if (!answer) return;
   if (!options.length) return { value: answer.value, options };
-  const selected = options.find(option => text(option) === text(answer.value));
+  const selected = options.find(option => optionText(option) === optionText(answer.value));
   if (selected !== undefined) return { value: selected, options };
 }

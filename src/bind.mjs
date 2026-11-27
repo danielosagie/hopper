@@ -5,7 +5,8 @@ const kinds = new Set(['text', 'dropdown', 'toggle', 'choice', 'file']);
 const normalized = value => clean(value).toLowerCase().replace(/\s*\(required\)\s*$/i, '').replace(/[*✱∗]+\s*$/, '').trim();
 const words = value => normalized(String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' '));
 const aliases = {
-  first: /^(?:(?:legal|preferred) )?(?:first|given)(?: name)?$|^preferred name$/,
+  first: /^(?:(?:legal|preferred) )?(?:first|given)(?: name)?$/,
+  preferredName: /^preferred name$/,
   last: /^(?:(?:legal|preferred) )?(?:last|family|sur)(?: name)?$/,
   full: /^(?:your |legal )?(?:full )?name$/,
   email: /^(?:your |primary )?e ?mail(?: address)?$/,
@@ -14,7 +15,7 @@ const aliases = {
   location: /^(?:(?:current|your|candidate) )?location$|^what is your (?:current )?location\??$|^where (?:are you (?:currently )?(?:located|based)|do you (?:currently )?live)\??$/,
   city: /^(?:(?:your|current) )?city(?: of residence)?$|^location \(city\)$/,
   state: /^(?:current )?state(?:\/province)?$/,
-  country: /^country(?: of residence)?$|^please select the country where you currently reside\.?$|^(?:what|which) country (?:are you based in|do you (?:currently )?(?:reside|live) in)\??$/,
+  country: /^country(?: of residence)?$|^what is your (?:current )?country of residence\??$|^please select the country where you currently reside\.?$|^(?:what|which) country (?:are you based in|do you (?:currently )?(?:reside|live) in)\??$/,
   postal: /^(?:zip|postal)(?: code)?$/,
   linkedin: /^(?:(?:link to )?your )?linked ?in(?: (?:profile|url|link|profile url))?$|^would you like to include your linked ?in profile, personal website or blog\?$/,
   github: /^(?:link to your )?git ?hub(?: (?:profile|url|link))?$|^if you have a portfolio, github, or other project showcases, please share a link below\.$/,
@@ -47,7 +48,8 @@ const accountField = /^search$|^search (?:jobs|site)|verification code|captcha|p
 const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)|explain (?:in a paragraph|how)|highest education|what (?:experience do you|makes you|is your (?:current or previous|current|previous|preferred) (?:job |position )?title|university did you)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
 const personalDisclosure = /\b(?:gender|ethnicity|ethnicities|ethnic group|veteran|disability|latino|transgender|sexual orientation|race|pronouns?|demographic data|military status|lgbtq)\b/i;
 const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b|^(?:i acknowledge|acknowledge\/confirm|i confirm i have read the above\.)$/i;
-const findKey = label => Object.keys(aliases).find(key => aliases[key].test(label));
+const findKey = label => aliases.sponsor.test(label) ? 'sponsor' :
+  Object.keys(aliases).find(key => aliases[key].test(label));
 const membershipQuestion = /\b(?:based|located|living|live|reside)\s+in\s+(?:any|one)\s+of\s+(?:the\s+)?(?:following|these)\s+(?:countries|states|cities|locations)\b/i;
 const authorizationBasis = /\b(?:describes your work authorization|basis of your work authorization)\b/i;
 const employerQuestion = /\b(?:security clearance|non-compete|non-solicitation|ai policy for application|open to working (?:in[- ]person|in (?:our|the) office)|have you ever interviewed)\b/i;
@@ -189,6 +191,7 @@ export function compatible(field, key, data) {
     if (!question || unclearQuestion.test(question) || !sameQuestion(field, key) ||
         [employerQuestion, differentFact, screeningQuestion, membershipQuestion, authorizationBasis, separateAnswer].some(pattern => pattern.test(question))) return false;
     if (key === 'consent' && optIn.test(question)) return false;
+    if (key === 'authorized' && aliases.sponsor.test(question)) return false;
     if (['authorized', 'sponsor'].includes(key)) {
       const country = workJurisdiction.exec(question)?.[1];
       const scope = standardCountry(data.workCountry ?? data.country);
