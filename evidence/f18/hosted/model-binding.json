@@ -1,0 +1,121 @@
+{
+  "health": {
+    "model": {
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "starts": 1,
+      "restarts": 0,
+      "startedAt": "2026-11-27T21:59:57.358Z",
+      "status": "ready",
+      "startup": {
+        "ms": 1651.49,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 1/878 916867",
+          "ioAvg10": {
+            "some": 15.78,
+            "full": 15.5
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 1/943 916962",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "readyAt": "2026-11-27T21:59:59.009Z"
+    }
+  },
+  "network": "none",
+  "mounts": [
+    "/run/fc",
+    "/run/fc-browser"
+  ],
+  "timing": {
+    "ms": 316.51,
+    "start": {
+      "loadavg": "1.65 6.04 6.90 1/943 916971",
+      "ioAvg10": {
+        "some": 13.46,
+        "full": 13.23
+      }
+    },
+    "end": {
+      "loadavg": "1.65 6.04 6.90 5/941 916980",
+      "ioAvg10": {
+        "some": 13.46,
+        "full": 13.23
+      }
+    }
+  },
+  "rounds": [
+    {
+      "timing": {
+        "ms": 210.65,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 2/945 916973",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 2/950 916978",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "rejections": []
+    }
+  ],
+  "proof": [
+    {
+      "id": 1,
+      "key": "company",
+      "label": "Employer name",
+      "required": true,
+      "kind": "text",
+      "asked": "Example Test Company",
+      "onPage": "Example Test Company",
+      "match": true
+    }
+  ],
+  "safety": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://fixture.invalid/model-binding",
+        "resource": "Document",
+        "frozen": false,
+        "teardown": false,
+        "optionRead": false,
+        "possibleSubmit": false,
+        "outcome": "fixture"
+      }
+    ],
+    "teardownRequests": 0,
+    "frames": [
+      {
+        "submits": 0,
+        "blockedClicks": 0,
+        "continuations": 0,
+        "clicks": [],
+        "commitClicks": 0,
+        "fixtureCommitClicks": null
+      }
+    ],
+    "graphqlReadsReleased": 0,
+    "optionReadsReleased": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "submits": 0,
+    "verified": true,
+    "submitEndpointRequests": 0,
+    "submitEndpointBlocked": 0,
+    "writesReleased": 0,
+    "frozenRequestsReleased": 0
+  }
+}

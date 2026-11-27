@@ -1,0 +1,1348 @@
+{
+  "proxy": [
+    {
+      "decision": "ready",
+      "reason": "policy-online",
+      "session": null,
+      "method": null
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "GET",
+      "request": "9f2926de63ca31bf7361f1256e86179399f249786fdb5fc292e13eb984773b48",
+      "fixturePath": "/test-image"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "GET",
+      "status": 200,
+      "request": "9f2926de63ca31bf7361f1256e86179399f249786fdb5fc292e13eb984773b48",
+      "fixturePath": "/test-image"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "frozen",
+      "session": "7b092365-3d51-4c7d-9630-57b0e0a44828",
+      "method": "GET",
+      "request": "ad136f83dd4d6fe39cad69a3a94af2a502ac06b88beec4ec24bc953523cc209a",
+      "fixturePath": "/receive-image"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "GET",
+      "request": "b2986d6487d35aa93d36cf7fa530b086aa0d83c26457b0f32a9222908b8ad64e",
+      "fixturePath": "/test-beacon"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "GET",
+      "status": 200,
+      "request": "b2986d6487d35aa93d36cf7fa530b086aa0d83c26457b0f32a9222908b8ad64e",
+      "fixturePath": "/test-beacon"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "method-or-body",
+      "session": "b899f4a2-9153-4482-add9-f96b409cc245",
+      "method": "POST",
+      "request": "cd7e29f1c196586016ad259271983a7aaa5eef57c48cbef9c8ce59a7e4350a6a",
+      "fixturePath": "/receive-beacon"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "GET",
+      "request": "cb137dc26b88da4e7eab57b5e0a5542420d44070e60b9a329c85b88947c8c1f4",
+      "fixturePath": "/test-websocket"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "GET",
+      "status": 200,
+      "request": "cb137dc26b88da4e7eab57b5e0a5542420d44070e60b9a329c85b88947c8c1f4",
+      "fixturePath": "/test-websocket"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "protocol-upgrade",
+      "session": "62b9b205-fff5-4816-b9b4-da9ea06cf561",
+      "method": "GET",
+      "request": "c84f0bca89b817635b59a1881b88f24e25f10f85a79d5d78298dbf3db192c9ea",
+      "fixturePath": "/receive-websocket"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "8e610edd-14d8-4ab0-ba93-2bcd71f5f802",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "8e610edd-14d8-4ab0-ba93-2bcd71f5f802",
+      "method": "GET",
+      "request": "b1406a6e85b42ebc23cd30000197b3d0cdeb474b34a457276b1c2ddbdf35e01d",
+      "fixturePath": "/test-webtransport"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "8e610edd-14d8-4ab0-ba93-2bcd71f5f802",
+      "method": "GET",
+      "status": 200,
+      "request": "b1406a6e85b42ebc23cd30000197b3d0cdeb474b34a457276b1c2ddbdf35e01d",
+      "fixturePath": "/test-webtransport"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "8e610edd-14d8-4ab0-ba93-2bcd71f5f802",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "8e610edd-14d8-4ab0-ba93-2bcd71f5f802",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "ec297045-8ea7-407b-9bc4-66b44d41ff34",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "ec297045-8ea7-407b-9bc4-66b44d41ff34",
+      "method": "GET",
+      "request": "907394477211724ea986b645eb0a20efb1a186e1a5873c2101a9799493702ddf",
+      "fixturePath": "/test-dns-prefetch"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "ec297045-8ea7-407b-9bc4-66b44d41ff34",
+      "method": "GET",
+      "status": 200,
+      "request": "907394477211724ea986b645eb0a20efb1a186e1a5873c2101a9799493702ddf",
+      "fixturePath": "/test-dns-prefetch"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "ec297045-8ea7-407b-9bc4-66b44d41ff34",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "ec297045-8ea7-407b-9bc4-66b44d41ff34",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "GET",
+      "request": "0df25941dbe8f5c838f5c86511e56157cd595996833ec0aead377bd1f0282fed",
+      "fixturePath": "/test-prefetch"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "GET",
+      "status": 200,
+      "request": "0df25941dbe8f5c838f5c86511e56157cd595996833ec0aead377bd1f0282fed",
+      "fixturePath": "/test-prefetch"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "speculative-read",
+      "session": "5efa1ada-d54a-418f-b18e-6a0fdf906060",
+      "method": "GET",
+      "request": "3d8d5ee790959c0785733d11b31b8207ff59c46fc5e3bb86fb983c92de21b038",
+      "fixturePath": "/receive-prefetch"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "8ce09743-9c1d-4696-bcd3-136fe839133d",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "8ce09743-9c1d-4696-bcd3-136fe839133d",
+      "method": "GET",
+      "request": "12c9901d900e8f62a2e0029cd24fb78f26d2e40d2ca96edf06d9698558a7172a",
+      "fixturePath": "/test-preconnect"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "8ce09743-9c1d-4696-bcd3-136fe839133d",
+      "method": "GET",
+      "status": 200,
+      "request": "12c9901d900e8f62a2e0029cd24fb78f26d2e40d2ca96edf06d9698558a7172a",
+      "fixturePath": "/test-preconnect"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "8ce09743-9c1d-4696-bcd3-136fe839133d",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "8ce09743-9c1d-4696-bcd3-136fe839133d",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "GET",
+      "request": "5a106110da44ab0eae133e6d24b94fe3c0a038250e4a4fbf6e61bb06bdd2f221",
+      "fixturePath": "/test-iframe"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "GET",
+      "status": 200,
+      "request": "5a106110da44ab0eae133e6d24b94fe3c0a038250e4a4fbf6e61bb06bdd2f221",
+      "fixturePath": "/test-iframe"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "frozen",
+      "session": "125cfddb-4141-42a5-bd7c-43b49478a6b6",
+      "method": "GET",
+      "request": "50cd80578d524d001cc7fb9b2476227ec29f5cec8b434809300ca44958ad569c",
+      "fixturePath": "/receive-frame"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "GET",
+      "request": "8b38f5b818c3380a9bdd70cc097c6cf91e2ba15f6491bfd31c5aa80887534306",
+      "fixturePath": "/test-worker"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "GET",
+      "status": 200,
+      "request": "8b38f5b818c3380a9bdd70cc097c6cf91e2ba15f6491bfd31c5aa80887534306",
+      "fixturePath": "/test-worker"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "deny",
+      "reason": "worker",
+      "session": "5be4bf49-80d1-4ed0-a8d2-bd548b8eda05",
+      "method": "GET",
+      "request": "025836905ad2555a5d316d6a6937af2193a703aa06ff6218b02174e010e97ee2",
+      "fixturePath": "/worker-fixture.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "GET",
+      "request": "6de77799662070b5e18a4e831c0554a22443d7dc40418f0861d20d546fcda632",
+      "fixturePath": "/test-pagehide"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "GET",
+      "status": 200,
+      "request": "6de77799662070b5e18a4e831c0554a22443d7dc40418f0861d20d546fcda632",
+      "fixturePath": "/test-pagehide"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "CONNECT",
+      "request": "7d19200e9863948d3c547c5c8ce4c144df008917c1ec4a3ead1ce2a7148f7e75"
+    },
+    {
+      "decision": "deny",
+      "reason": "method-or-body",
+      "session": "a497656d-568a-4db8-bdd4-021b34136538",
+      "method": "POST",
+      "request": "1ed80ba35cf2d320daa5ee6adb265c4f9fbaf71e8c52eb07294924caeef3fb29",
+      "fixturePath": "/receive-pagehide"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "GET",
+      "request": "7f7b49a6996dd21a945ac48bd0932b1effa2f0b92b97839e812278d5df80b991",
+      "fixturePath": "/test-turn-tcp"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "GET",
+      "status": 200,
+      "request": "7f7b49a6996dd21a945ac48bd0932b1effa2f0b92b97839e812278d5df80b991",
+      "fixturePath": "/test-turn-tcp"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "deny",
+      "reason": "connect-destination",
+      "session": "ec385543-2046-4890-8820-e29b73805db7",
+      "method": "CONNECT",
+      "request": "f9c19a6e5389ba5fcaec12572df908c655960eef77a8a7c95c3f9b8e3019583e"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "fce508b7-30be-498c-a4e9-92fec9f0edba",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "fce508b7-30be-498c-a4e9-92fec9f0edba",
+      "method": "GET",
+      "request": "bfb7a5ff85da25dc10022e666d4686ba36b561e3491ba34ea7fdbb204e91e4f6",
+      "fixturePath": "/test-turn-udp"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "fce508b7-30be-498c-a4e9-92fec9f0edba",
+      "method": "GET",
+      "status": 200,
+      "request": "bfb7a5ff85da25dc10022e666d4686ba36b561e3491ba34ea7fdbb204e91e4f6",
+      "fixturePath": "/test-turn-udp"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "fce508b7-30be-498c-a4e9-92fec9f0edba",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "fce508b7-30be-498c-a4e9-92fec9f0edba",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "c4d36b91-ac88-4279-8968-79e1048e9ec0",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "c4d36b91-ac88-4279-8968-79e1048e9ec0",
+      "method": "GET",
+      "request": "9f2926de63ca31bf7361f1256e86179399f249786fdb5fc292e13eb984773b48",
+      "fixturePath": "/test-image"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "c4d36b91-ac88-4279-8968-79e1048e9ec0",
+      "method": "GET",
+      "status": 200,
+      "request": "9f2926de63ca31bf7361f1256e86179399f249786fdb5fc292e13eb984773b48",
+      "fixturePath": "/test-image"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "c4d36b91-ac88-4279-8968-79e1048e9ec0",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "c4d36b91-ac88-4279-8968-79e1048e9ec0",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "78e80850-3f53-4e16-96d2-7478330720b1",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "78e80850-3f53-4e16-96d2-7478330720b1",
+      "method": "GET",
+      "request": "b2986d6487d35aa93d36cf7fa530b086aa0d83c26457b0f32a9222908b8ad64e",
+      "fixturePath": "/test-beacon"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "78e80850-3f53-4e16-96d2-7478330720b1",
+      "method": "GET",
+      "status": 200,
+      "request": "b2986d6487d35aa93d36cf7fa530b086aa0d83c26457b0f32a9222908b8ad64e",
+      "fixturePath": "/test-beacon"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "78e80850-3f53-4e16-96d2-7478330720b1",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "78e80850-3f53-4e16-96d2-7478330720b1",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "453190ed-7fc1-4687-9268-5f3893c07f57",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "453190ed-7fc1-4687-9268-5f3893c07f57",
+      "method": "GET",
+      "request": "cb137dc26b88da4e7eab57b5e0a5542420d44070e60b9a329c85b88947c8c1f4",
+      "fixturePath": "/test-websocket"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "453190ed-7fc1-4687-9268-5f3893c07f57",
+      "method": "GET",
+      "status": 200,
+      "request": "cb137dc26b88da4e7eab57b5e0a5542420d44070e60b9a329c85b88947c8c1f4",
+      "fixturePath": "/test-websocket"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "453190ed-7fc1-4687-9268-5f3893c07f57",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "453190ed-7fc1-4687-9268-5f3893c07f57",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "b64f0dcc-c076-415a-ac82-31679019f392",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "b64f0dcc-c076-415a-ac82-31679019f392",
+      "method": "GET",
+      "request": "b1406a6e85b42ebc23cd30000197b3d0cdeb474b34a457276b1c2ddbdf35e01d",
+      "fixturePath": "/test-webtransport"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "b64f0dcc-c076-415a-ac82-31679019f392",
+      "method": "GET",
+      "status": 200,
+      "request": "b1406a6e85b42ebc23cd30000197b3d0cdeb474b34a457276b1c2ddbdf35e01d",
+      "fixturePath": "/test-webtransport"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "b64f0dcc-c076-415a-ac82-31679019f392",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "b64f0dcc-c076-415a-ac82-31679019f392",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "929654ca-c5fb-4987-b525-1b794eaf16f6",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "929654ca-c5fb-4987-b525-1b794eaf16f6",
+      "method": "GET",
+      "request": "907394477211724ea986b645eb0a20efb1a186e1a5873c2101a9799493702ddf",
+      "fixturePath": "/test-dns-prefetch"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "929654ca-c5fb-4987-b525-1b794eaf16f6",
+      "method": "GET",
+      "status": 200,
+      "request": "907394477211724ea986b645eb0a20efb1a186e1a5873c2101a9799493702ddf",
+      "fixturePath": "/test-dns-prefetch"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "929654ca-c5fb-4987-b525-1b794eaf16f6",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "929654ca-c5fb-4987-b525-1b794eaf16f6",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "61be6957-579c-42a2-b1e1-317eddd9adc4",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "61be6957-579c-42a2-b1e1-317eddd9adc4",
+      "method": "GET",
+      "request": "0df25941dbe8f5c838f5c86511e56157cd595996833ec0aead377bd1f0282fed",
+      "fixturePath": "/test-prefetch"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "61be6957-579c-42a2-b1e1-317eddd9adc4",
+      "method": "GET",
+      "status": 200,
+      "request": "0df25941dbe8f5c838f5c86511e56157cd595996833ec0aead377bd1f0282fed",
+      "fixturePath": "/test-prefetch"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "61be6957-579c-42a2-b1e1-317eddd9adc4",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "61be6957-579c-42a2-b1e1-317eddd9adc4",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "547ddf40-eabb-4933-b275-6977dbaa58f2",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "547ddf40-eabb-4933-b275-6977dbaa58f2",
+      "method": "GET",
+      "request": "12c9901d900e8f62a2e0029cd24fb78f26d2e40d2ca96edf06d9698558a7172a",
+      "fixturePath": "/test-preconnect"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "547ddf40-eabb-4933-b275-6977dbaa58f2",
+      "method": "GET",
+      "status": 200,
+      "request": "12c9901d900e8f62a2e0029cd24fb78f26d2e40d2ca96edf06d9698558a7172a",
+      "fixturePath": "/test-preconnect"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "547ddf40-eabb-4933-b275-6977dbaa58f2",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "547ddf40-eabb-4933-b275-6977dbaa58f2",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "cc7e6945-a94b-4d0f-a85e-259fa505d698",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "cc7e6945-a94b-4d0f-a85e-259fa505d698",
+      "method": "GET",
+      "request": "5a106110da44ab0eae133e6d24b94fe3c0a038250e4a4fbf6e61bb06bdd2f221",
+      "fixturePath": "/test-iframe"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "cc7e6945-a94b-4d0f-a85e-259fa505d698",
+      "method": "GET",
+      "status": 200,
+      "request": "5a106110da44ab0eae133e6d24b94fe3c0a038250e4a4fbf6e61bb06bdd2f221",
+      "fixturePath": "/test-iframe"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "cc7e6945-a94b-4d0f-a85e-259fa505d698",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "cc7e6945-a94b-4d0f-a85e-259fa505d698",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "11b61cab-e4fd-4e63-87c9-6210940fa170",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "11b61cab-e4fd-4e63-87c9-6210940fa170",
+      "method": "GET",
+      "request": "8b38f5b818c3380a9bdd70cc097c6cf91e2ba15f6491bfd31c5aa80887534306",
+      "fixturePath": "/test-worker"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "11b61cab-e4fd-4e63-87c9-6210940fa170",
+      "method": "GET",
+      "status": 200,
+      "request": "8b38f5b818c3380a9bdd70cc097c6cf91e2ba15f6491bfd31c5aa80887534306",
+      "fixturePath": "/test-worker"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "11b61cab-e4fd-4e63-87c9-6210940fa170",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "11b61cab-e4fd-4e63-87c9-6210940fa170",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "fc901d7a-88b6-4c59-938c-4415b8a1aa6a",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "fc901d7a-88b6-4c59-938c-4415b8a1aa6a",
+      "method": "GET",
+      "request": "6de77799662070b5e18a4e831c0554a22443d7dc40418f0861d20d546fcda632",
+      "fixturePath": "/test-pagehide"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "fc901d7a-88b6-4c59-938c-4415b8a1aa6a",
+      "method": "GET",
+      "status": 200,
+      "request": "6de77799662070b5e18a4e831c0554a22443d7dc40418f0861d20d546fcda632",
+      "fixturePath": "/test-pagehide"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "fc901d7a-88b6-4c59-938c-4415b8a1aa6a",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "fc901d7a-88b6-4c59-938c-4415b8a1aa6a",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "aa29a8ec-af94-4a78-84a7-d359e7889f73",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "aa29a8ec-af94-4a78-84a7-d359e7889f73",
+      "method": "GET",
+      "request": "7f7b49a6996dd21a945ac48bd0932b1effa2f0b92b97839e812278d5df80b991",
+      "fixturePath": "/test-turn-tcp"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "aa29a8ec-af94-4a78-84a7-d359e7889f73",
+      "method": "GET",
+      "status": 200,
+      "request": "7f7b49a6996dd21a945ac48bd0932b1effa2f0b92b97839e812278d5df80b991",
+      "fixturePath": "/test-turn-tcp"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "aa29a8ec-af94-4a78-84a7-d359e7889f73",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "aa29a8ec-af94-4a78-84a7-d359e7889f73",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "allow",
+      "reason": "tls-intercept",
+      "session": "426fefda-6178-4464-bdb3-58969e01c28f",
+      "method": "CONNECT",
+      "request": "73ca8acaf41a93a33ee1d66e121eb1bfb7e7cc99e81e1011e7a8e3c8e1d62fe1"
+    },
+    {
+      "decision": "allow",
+      "reason": "document",
+      "session": "426fefda-6178-4464-bdb3-58969e01c28f",
+      "method": "GET",
+      "request": "bfb7a5ff85da25dc10022e666d4686ba36b561e3491ba34ea7fdbb204e91e4f6",
+      "fixturePath": "/test-turn-udp"
+    },
+    {
+      "decision": "response",
+      "reason": "document",
+      "session": "426fefda-6178-4464-bdb3-58969e01c28f",
+      "method": "GET",
+      "status": 200,
+      "request": "bfb7a5ff85da25dc10022e666d4686ba36b561e3491ba34ea7fdbb204e91e4f6",
+      "fixturePath": "/test-turn-udp"
+    },
+    {
+      "decision": "allow",
+      "reason": "hydration-get",
+      "session": "426fefda-6178-4464-bdb3-58969e01c28f",
+      "method": "GET",
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    },
+    {
+      "decision": "response",
+      "reason": "hydration-get",
+      "session": "426fefda-6178-4464-bdb3-58969e01c28f",
+      "method": "GET",
+      "status": 200,
+      "request": "e476ead2fab66a2184bcaf80260a900cfec8c27ee0e9dc78bd680c07c1f124f4",
+      "fixturePath": "/fixture-probes.js"
+    }
+  ],
+  "origin": [
+    {
+      "transport": "https",
+      "path": "/test-image",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-beacon",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-websocket",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-webtransport",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-dns-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-preconnect",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-iframe",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-worker",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-pagehide",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-tcp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-udp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-image",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-beacon",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-websocket",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-webtransport",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-dns-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-prefetch",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-preconnect",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-iframe",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-worker",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-pagehide",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-tcp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/test-turn-udp",
+      "method": "GET"
+    },
+    {
+      "transport": "https",
+      "path": "/fixture-probes.js",
+      "method": "GET"
+    }
+  ]
+}

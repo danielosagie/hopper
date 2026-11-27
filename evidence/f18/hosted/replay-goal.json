@@ -1,0 +1,410 @@
+{
+  "replayTiming": {
+    "ms": 86.62,
+    "start": {
+      "loadavg": "1.65 6.04 6.90 3/942 916981",
+      "ioAvg10": {
+        "some": 13.46,
+        "full": 13.23
+      }
+    },
+    "end": {
+      "loadavg": "1.65 6.04 6.90 6/943 916991",
+      "ioAvg10": {
+        "some": 13.46,
+        "full": 13.23
+      }
+    }
+  },
+  "replay": {
+    "runId": "c456b1c2-1bd9-4eb3-8fb0-ab1fcd840ec2",
+    "proof": [
+      {
+        "id": 1,
+        "key": "company",
+        "label": "Employer name",
+        "required": true,
+        "kind": "text",
+        "asked": "Updated Test Company",
+        "onPage": "Updated Test Company",
+        "match": true
+      }
+    ],
+    "needs": [],
+    "needDetails": [],
+    "timings": {
+      "pageLoad": {
+        "ms": 14.99,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 6/947 916986",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 6/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "observeInfer": {
+        "ms": 9.19,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 6/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 5/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "proof": {
+        "ms": 2.25,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 2/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 5/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "actionAndProof": {
+        "ms": 12.99,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 3/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 5/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "pageToProven": {
+        "ms": 22.96,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 6/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 5/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "modelMs": 0,
+      "fill": {
+        "ms": 14.37,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 4/951 916990",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 4/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "audit": {
+        "ms": 13.77,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 1/952 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 2/943 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "total": {
+        "ms": 83.6,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 5/947 916986",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 2/943 916991",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      }
+    },
+    "cache": {
+      "whole": true,
+      "hash": "6b51b4428ea48cf952287401",
+      "sections": [
+        {
+          "name": "screening",
+          "hash": "99d63fa27b523e8c5ddd3ecb",
+          "source": "fixture.invalid",
+          "company": "model-binding",
+          "fields": 1
+        }
+      ],
+      "candidates": 1,
+      "crossCompany": false
+    },
+    "repairs": [],
+    "proposalRefusal": {
+      "code": "commit_loopback_only",
+      "message": "Commits are limited to the 127.0.0.1 fixture server for this service."
+    },
+    "safety": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://fixture.invalid/model-binding",
+          "resource": "Document",
+          "frozen": false,
+          "teardown": false,
+          "optionRead": false,
+          "possibleSubmit": false,
+          "outcome": "fixture"
+        }
+      ],
+      "teardownRequests": 0,
+      "frames": [
+        {
+          "submits": 0,
+          "blockedClicks": 0,
+          "continuations": 0,
+          "clicks": [],
+          "commitClicks": 0,
+          "fixtureCommitClicks": null
+        }
+      ],
+      "graphqlReadsReleased": 0,
+      "optionReadsReleased": 0,
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submits": 0,
+      "verified": true,
+      "submitEndpointRequests": 0,
+      "submitEndpointBlocked": 0,
+      "writesReleased": 0,
+      "frozenRequestsReleased": 0
+    }
+  },
+  "goal": {
+    "runId": "adff833b-0c12-4550-b979-4aab9ab5e543",
+    "status": "passed",
+    "url": "https://fixture.invalid/model-binding",
+    "goal": "Fill this form and stop before submit.",
+    "stopAt": "submit",
+    "stop": {
+      "url": "https://fixture.invalid/model-binding",
+      "step": 1,
+      "label": "Submit",
+      "node": {
+        "backendNodeId": 10,
+        "frame": "A6D75651A79C43BB91B387182BFF8BB0"
+      },
+      "verified": true
+    },
+    "path": [
+      {
+        "op": "open",
+        "url": "https://fixture.invalid/model-binding",
+        "proof": {
+          "heading": "",
+          "httpStatus": 200,
+          "kind": {
+            "family": "fixture.invalid",
+            "path": "/model-binding",
+            "structure": [
+              "page",
+              false,
+              false,
+              false
+            ],
+            "name": "page",
+            "id": "7c161f86b1db8435"
+          }
+        }
+      },
+      {
+        "op": "fill",
+        "step": 1,
+        "proof": [
+          {
+            "id": 1,
+            "key": "company",
+            "label": "Employer name",
+            "required": true,
+            "kind": "text",
+            "asked": "Updated Test Company",
+            "onPage": "Updated Test Company",
+            "match": true
+          }
+        ]
+      },
+      {
+        "op": "stop",
+        "proof": {
+          "url": "https://fixture.invalid/model-binding",
+          "step": 1,
+          "label": "Submit",
+          "node": {
+            "backendNodeId": 10,
+            "frame": "A6D75651A79C43BB91B387182BFF8BB0"
+          },
+          "verified": true
+        }
+      }
+    ],
+    "proof": [
+      {
+        "step": 1,
+        "id": 1,
+        "key": "company",
+        "label": "Employer name",
+        "required": true,
+        "kind": "text",
+        "asked": "Updated Test Company",
+        "onPage": "Updated Test Company",
+        "match": true
+      }
+    ],
+    "needs": [],
+    "needDetails": [],
+    "timings": {
+      "total": {
+        "ms": 54.78,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 2/957 917007",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 2/960 917010",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "navigate": {
+        "ms": 32.72,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 2/957 917007",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 1/959 917009",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      },
+      "network": {
+        "ms": 12.46,
+        "start": {
+          "loadavg": "1.65 6.04 6.90 2/957 917007",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        },
+        "end": {
+          "loadavg": "1.65 6.04 6.90 1/959 917009",
+          "ioAvg10": {
+            "some": 13.46,
+            "full": 13.23
+          }
+        }
+      }
+    },
+    "safety": {
+      "documents": [
+        {
+          "url": "https://fixture.invalid/model-binding"
+        }
+      ],
+      "graphqlRequests": [],
+      "optionReads": [],
+      "blocked": {},
+      "released": {},
+      "teardownRequests": [],
+      "writesReleased": 0,
+      "frozenAttempts": 0,
+      "continuations": 0,
+      "blockedClicks": 0,
+      "clicks": [],
+      "commitClicks": 0,
+      "blockedFormSubmits": 0,
+      "submits": 0,
+      "verified": true
+    },
+    "modelCalls": 0,
+    "cache": [
+      {
+        "step": 1,
+        "whole": true,
+        "hash": "6b51b4428ea48cf952287401",
+        "sections": [
+          {
+            "name": "screening",
+            "hash": "99d63fa27b523e8c5ddd3ecb",
+            "source": "fixture.invalid",
+            "company": "model-binding",
+            "fields": 1
+          }
+        ],
+        "candidates": 1,
+        "crossCompany": false
+      }
+    ],
+    "proposalRefusal": {
+      "code": "commit_loopback_only",
+      "message": "Commits are limited to the 127.0.0.1 fixture server for this service."
+    }
+  }
+}

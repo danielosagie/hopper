@@ -165,6 +165,7 @@ async function measure(client, { url, id, data = profile }, kind, fixture = fals
   await reserve(fixture ? 'offline' : kind, row);
   audit(safety, fixture ? undefined : url);
   console.log('Filled', kind, id ?? url, proof.filter(field => field.match).length, needs.length, boundary);
+  return row;
 }
 
 async function matrix() {
@@ -192,9 +193,13 @@ async function matrix() {
         } else {
           const remote = await getClient(server);
           for (const fixture of offline) {
-            await measure(client, fixture, 'headless', true);
-            await measure(client, fixture, 'extension', true);
-            await measure(remote, fixture, 'hosted', true);
+            const headless = await measure(client, fixture, 'headless', true);
+            const headed = await measure(client, fixture, 'extension', true);
+            const boxed = await measure(remote, fixture, 'hosted', true);
+            for (const comparison of [headed, boxed]) {
+              assert.deepEqual(comparison.views, headless.views, fixture.url);
+              assert.deepEqual(comparison.proof, headless.proof, fixture.url);
+            }
           }
         }
       } finally {

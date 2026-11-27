@@ -25,7 +25,7 @@ Run `node cli/fc.mjs demo --keep-open` to open the dashboard for an offline extr
 | Hosted Chromium | Run `node cli/fc.mjs serve --adapter hosted`. Docker runs Chromium and its egress proxy. The API, Qwen, cache and dashboard stay on the host. |
 | Anorha tray | Run `node cli/fc.mjs emit-tray replay.html --item item.json` to write `post.ts` and `post.json` for the tray's dry task runner. |
 
-The [Scout mapper](integrations/scout/index.mjs) converts candidate profiles to compiler data and sends unanswered required questions back in Scout's input format. The [tray emitter](integrations/tray/emit.mjs) accepts a saved listing fixture or a public single-page listing and declares independent read-backs and the final control.
+The [Scout mapper](integrations/scout/index.mjs) converts candidate profiles to compiler data and formats unanswered required questions for Scout. The [tray emitter](integrations/tray/emit.mjs) accepts a saved listing fixture or a public single-page listing and declares independent read-backs and the final control.
 
 The hosted browser has only loopback networking. Its per-run CA stays in the disposable Chromium profile. The proxy checks public GETs and freezes before field actions. A declared location recipe can receive a one-use GET. The host sends approved field intents over a Unix socket without mounting the model socket or state directory in Docker. [Architecture](docs/ARCHITECTURE.md) · [Threat model](THREAT-MODEL.md)
 
@@ -49,3 +49,5 @@ Only registered loopback fixtures can create a commit proposal. Open the run in 
 `POST /v1/approvals` and `DELETE /v1/approvals` take `proposalId` and the approver credential. `POST /v1/commit` takes the single-use token with the API credential. Public runs and hosted runs stay dry. `/v1/submit` returns HTTP 403.
 
 Run `node --test --test-concurrency=1 test/*.test.mjs` to check the adapters and approval fixtures.
+
+See the [latest system measurements](REPORT-F18.md#final-system-table).

@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: product copy states the question or next step directly
+ok 1 - product copy states the question or next step directly
+  ---
+  duration_ms: 86.970372
+  type: 'test'
+  ...
+# Subtest: checks the question and the supplied value before it allows a binding
+ok 2 - checks the question and the supplied value before it allows a binding
+  ---
+  duration_ms: 10.328083
+  type: 'test'
+  ...
+# Subtest: reads the question beside an anonymous picker and uses guarded native input for its owned option
+ok 3 - reads the question beside an anonymous picker and uses guarded native input for its owned option
+  ---
+  duration_ms: 427.063145
+  type: 'test'
+  ...
+# Subtest: the answer key rejects matching read-back for the wrong question
+ok 4 - the answer key rejects matching read-back for the wrong question
+  ---
+  duration_ms: 0.844782
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: extracts node proof, persists row selectors, and reads new values after restart
+ok 5 - extracts node proof, persists row selectors, and reads new values after restart
+  ---
+  duration_ms: 1974.472346
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: extracts all rows from a list template, including rows outside its compiled examples
+ok 6 - extracts all rows from a list template, including rows outside its compiled examples
+  ---
+  duration_ms: 688.983641
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads a Greenhouse job title, location, and link from their own nodes
+ok 7 - reads a Greenhouse job title, location, and link from their own nodes
+  ---
+  duration_ms: 623.613427
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: does a listing and a job application through declared steps, then records the stop
+ok 8 - does a listing and a job application through declared steps, then records the stop
+  ---
+  duration_ms: 1116.796044
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects a continuation that attempts a write, a submit, or a commit-named control
+ok 9 - rejects a continuation that attempts a write, a submit, or a commit-named control
+  ---
+  duration_ms: 958.930522
+  type: 'test'
+  ...
+# (node:913221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stops at an empty result and names the per-goal model cap when it is reached
+ok 10 - stops at an empty result and names the per-goal model cap when it is reached
+  ---
+  duration_ms: 644.651287
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7644.298143
