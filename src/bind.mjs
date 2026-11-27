@@ -111,7 +111,10 @@ function residenceAnswer(field, data) {
   }
 }
 
+export const taskAnswerKey = 'task_question';
+
 export function answerValue(field, key, data) {
+  if (key === taskAnswerKey) return field.taskAnswer;
   const answer = residenceAnswer(field, data);
   if (answer?.key === key && answer) return answer.value;
   if (key === 'phone' && field.phoneCountry && usPhone(data)) {
@@ -159,6 +162,17 @@ function sameQuestion(field, key) {
 }
 
 export function compatible(field, key, data) {
+  if (key === taskAnswerKey) {
+    const value = field.taskAnswer;
+    const type = (field.backing ?? field.node)?.attrs.type;
+    if (value === undefined || field.kind === 'file' || clean(value) === '') return false;
+    if (field.kind === 'toggle') return yesNo(value);
+    if (type === 'number') return /^-?\d+(?:\.\d+)?$/.test(String(value));
+    if (type === 'date') return date(value);
+    if (type === 'email' || type === 'tel') return shapeFits(field, type === 'tel' ? 'phone' : 'email', value);
+    if (type === 'url') return shapeFits(field, 'website', value);
+    return true;
+  }
   if (!Object.hasOwn(data, key) || data[key] == null || !['boolean', 'number', 'string'].includes(typeof data[key]) ||
       typeof data[key] === 'number' && !Number.isFinite(data[key]) || clean(data[key]) === '') return false;
   const question = words(field.question);
@@ -275,7 +289,7 @@ function nearbyQuestion(node, { attribute, nearbyText, label }) {
   return nearbyText && !unclearQuestion.test(words(nearbyText)) ? nearbyText : label;
 }
 
-export function bindingFields(entry, controls, nodes, data) {
+export function bindingFields(entry, controls, nodes, data, explicitAnswer) {
   const expected = inventory(entry, nodes);
   const references = new Map(expected.flatMap(field => field.nodes.map(node => [node, field])));
   const fixture = Boolean(entry.fixture && entry.family === 'offline' || entry.family === 'custom');
@@ -358,10 +372,15 @@ export function bindingFields(entry, controls, nodes, data) {
     result.push(field);
   }
   if (entry.family === 'lever') attachSourceDetails(result);
+  if (explicitAnswer) for (const field of result) {
+    field.taskAnswer = explicitAnswer(field, result);
+    if (compatible(field, taskAnswerKey, data)) field.rule = taskAnswerKey;
+  }
   return { fields: result, expected };
 }
 
 export function validateBinding(field, binding, data) {
+  if (field.rule === taskAnswerKey) return taskAnswerKey;
   if (field.rule?.['needs-answer'] !== undefined) return field.rule;
   if (typeof binding === 'string' && binding !== 'skip' && compatible(field, binding, data)) return binding;
   if (typeof field.rule === 'string' && (binding === 'skip' || binding?.['needs-answer'] === field.question)) return field.rule;

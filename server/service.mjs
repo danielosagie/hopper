@@ -10,6 +10,7 @@ import { navigate, navigationGate, navigationGoal } from './navigation.mjs';
 import { createExtractor, extractionSchema } from './extraction.mjs';
 import { fillsGoal, finalControl, perform, performSchema } from './perform.mjs';
 import { verificationQueue } from './verification.mjs';
+import { discoverBoard } from './task-boards.mjs';
 import { badRequest, notFound } from './errors.mjs';
 import { approvals, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
 
@@ -343,26 +344,41 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         return record(response, site, compiled?.value?.compiled.view);
       } finally { await lease.release(); }
     },
-    async perform({ url, goal, data = {}, stopAt, schema, adapter }, request) {
+    async discoverTaskBoard(url, request, task) {
+      const lease = await pool.acquire({ ...request, url }, 'navigation', { signal: task.signal });
+      const { target } = lease;
+      let result;
+      let failure;
+      try {
+        await target.startNavigation(task);
+        result = await discoverBoard({ target, url, store, signal: task.signal });
+      } catch (error) { failure = error; }
+      finally { await lease.release(); }
+      const safety = await target.navigationAudit();
+      if (!safety.verified || failure) return { error: failure?.message ?? 'Browser safety could not be verified', safety };
+      return { ...result, safety };
+    },
+    async perform({ url, goal, data = {}, stopAt, schema, adapter }, request, task) {
       if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
       validateData(data, 'dry');
       const site = describeUrl(url);
       const plan = navigationGoal(goal, data);
       const extraction = performSchema(schema, plan, goal);
-      const fixture = fixtureRegistry()?.page(site.url);
+      const fixture = !task && fixtureRegistry()?.page(site.url);
       if (fixture && !plan.refused && fillsGoal(plan, goal)) return fixtureRun(fixture, data, request, adapter, 'do', goal, extraction);
       if (adapter !== undefined && adapter !== 'playwright' && !(hosted && adapter === 'hosted')) {
         throw badRequest('The do adapter requires a registered approval fixture.');
       }
-      const id = randomUUID();
+      const id = task?.runId ?? randomUUID();
       const startedAt = new Date().toISOString();
-      const lease = await pool.acquire({ ...request, url: site.url }, 'do');
+      const lease = await pool.acquire({ ...request, url: site.url }, 'do', { signal: task?.signal });
       try {
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
-        await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
+        await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation });
         const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
-          schema: extraction, extractPage, store, ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
-        const capture = response.stop && await measured(() => lease.target.screenshot());
+          schema: extraction, extractPage, store, ask: task ? task.ask : ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task });
+        let capture = response.stop && await measured(() => lease.target.screenshot(task ? { fullPage: true, timeout: 5000 } : undefined));
+        if (task && capture?.error) capture = await measured(() => lease.target.screenshot({ timeout: 4000 }));
         await lease.release();
         response.safety = await lease.target.navigationAudit();
         if (!response.safety.verified) {
@@ -372,13 +388,19 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         const reason = response.error ?? response.gate ?? response.needs[0]?.field ??
           response.proof.find(field => field.asked !== undefined && !field.match)?.reason;
         const failure = reason ? { runId: id, reason, kind: null } : null;
-        const provedPlans = response.status === 'passed' ? plans : [];
+        const provedPlans = !task && response.status === 'passed' ? plans : [];
         if (response.stop) response.proposalRefusal = proposalRefusal;
+        if (task) response.taskId = task.id;
+        if (task && capture) {
+          const image = await writeImage(id, steps.length, capture);
+          response.screenshot = image.screenshot;
+          Object.assign(steps.at(-1), image);
+        }
         store.save(id, { host: site.host, status: response.status, totalMs: response.timings.total.ms,
           metadata: { url: site.url, goal, modelCalls: response.modelCalls, failure }, trace: response, steps,
           edges: response.safety.verified ? edges : [], navigationGoal: plan.key, terminal: response.safety.verified ? terminal : null,
           plans: provedPlans });
-        if (capture) queueImages({ id }, [[steps.length, capture]]);
+        if (!task && capture) queueImages({ id }, [[steps.length, capture]]);
         for (const plan of provedPlans) {
           if (!store.cache.forms.has(plan.hash)) remember(store.cache, plan);
         }

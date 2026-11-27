@@ -80,3 +80,21 @@ pre { background: var(--soft); overflow: auto; padding: .9rem; white-space: pre-
 .approval-form button { margin: .25rem .5rem 0 0; }
 .approval-form button:first-of-type { color: white; background: var(--link); border-color: var(--link); }
 .approval-form button:disabled { opacity: .55; cursor: default; }
+
+.task-columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 2.5rem; }
+.task-columns > section { min-width: 0; }
+.task-columns table, .task-columns td { min-width: 0; }
+.task-answers .answer-row { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.task-answers label { display: block; font-weight: 550; }
+.task-answers p { font-size: .88rem; margin: .25rem 0 .5rem; }
+.task-answers :is(select, textarea, input) {
+  width: 100%; font: inherit; padding: .35rem .55rem; background: #fff; color: var(--ink);
+  border: 1px solid #a7bcb4; border-radius: 4px;
+}
+.task-answers textarea { display: block; resize: vertical; }
+.task-answers button { margin-top: .85rem; }
+.task-answers button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 810px) {
+  .task-columns { grid-template-columns: 1fr; gap: .5rem; }
+}
+.task-start { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }

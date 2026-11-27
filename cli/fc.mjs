@@ -11,6 +11,9 @@ const usage = `Usage
   fc view <url>
   fc fill <url> --data file.json
   fc emit-tray <url | fixture> --item item.json
+  fc task start <task.json>
+  fc task get <id>
+  fc task answer <id> <answers.json>
   fc runs [--limit N]
 
 FC_HOME sets the state directory. FC_URL sets the client address.`;
@@ -74,6 +77,20 @@ async function main() {
     } finally {
       if (!complete || !values['keep-open']) await server.close();
     }
+    return;
+  }
+
+  if (command === 'task') {
+    const [operation, id, file] = args;
+    if (!id || !['start', 'get', 'answer'].includes(operation) || (operation === 'answer') !== Boolean(file) ||
+        args.length !== (file ? 3 : 2)) throw Error(usage);
+    const token = (await readFile(join(defaultDirectory(), 'token'), 'utf8')).trim();
+    const baseUrl = process.env.FC_URL;
+    const { tasks } = createClient({ baseUrl, token });
+    const json = async path => JSON.parse(await readFile(path, 'utf8'));
+    const result = operation === 'start' ? await tasks.start(await json(id)) :
+      operation === 'get' ? await tasks.get(id) : await tasks.answer(id, await json(file));
+    console.log(JSON.stringify(result, null, 2));
     return;
   }
 

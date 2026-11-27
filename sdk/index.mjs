@@ -40,6 +40,12 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
         close: () => request(path, 'DELETE'),
       };
     },
+    tasks: {
+      start: input => request('/v1/tasks', 'POST', input),
+      list: () => request('/v1/tasks'),
+      get: id => request('/v1/tasks/' + encodeURIComponent(id)),
+      answer: (id, answers) => request('/v1/tasks/' + encodeURIComponent(id) + '/answers', 'POST', { answers }),
+    },
     runs: {
       get: id => request('/v1/runs/' + encodeURIComponent(id)),
       list: ({ limit = 50, kind } = {}) => request('/v1/runs?' + new URLSearchParams({ limit, ...(kind ? { kind } : {}) })),

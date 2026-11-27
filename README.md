@@ -42,6 +42,14 @@ console.log(fill.proof, fill.needs, trace.safety);
 
 Send the local API token as a bearer credential. The API opens sessions at `/v1/sessions`, applies typed intents at `/v1/sessions/:id/act` and closes sessions with DELETE. Use `/v1/fill` for a dry fill, `/v1/navigate` for read-only navigation, `/v1/extract` for schema-based extraction or `/v1/do` for a goal with `stopAt: "submit"`. The dashboard links run steps, screenshots, audits and the binding history. `/v1/health` reports model state.
 
+## Application tasks
+
+Start a background task with `fc task start task.json`, or load the JSON file in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, an array of board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. The task ranks publicly visible role titles and locations and keeps a reason for each decision.
+
+`GET /v1/tasks/:id` reports board and application progress, ranking decisions, proof links, screenshots, and the submit controls. `POST /v1/tasks/:id/answers` accepts `{"answers":{"<question ID>":"Exact answer"}}`. The dashboard groups matching questions and offers observed choice labels when available. Answers refill the affected forms from locally captured page responses and create new proof.
+
+The local Playwright service saves checkpoints in SQLite and resumes interrupted work on restart. A task loads each public document at most once and checks robots.txt before external reads. Each pass has a ten-minute wall limit. Each task has a 96-call model budget. The named terminal errors are `task_wall_time_limit` and `task_model_limit`. The task queue holds dry results for review. Public commits stay disabled.
+
 ## Fixture approvals
 
 Only registered loopback fixtures can create a commit proposal. Open the run in the dashboard to check the target, screenshot and field proof. Use the separate `approver-token` credential to approve or reject. A proposal holds the fixture for up to 60 seconds. An approval expires within 15 seconds and permits one click and one registered POST. The fixture guard rechecks the page and fields before commit. Restarting the service invalidates approvals.

@@ -129,7 +129,7 @@ function socketRequest(socketPath, path, { method = 'GET', headers = {}, body, s
   });
 }
 
-export async function local(input, endpoint, schema, model = qwen3) {
+export async function local(input, endpoint, schema, model = qwen3, signal) {
   const options = {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(55000),
     body: JSON.stringify({
@@ -138,6 +138,7 @@ export async function local(input, endpoint, schema, model = qwen3) {
       response_format: { type: 'json_schema', json_schema: { name: 'bindings', schema } },
     }),
   };
+  if (signal) options.signal = AbortSignal.any([signal, options.signal]);
   const path = '/v1/chat/completions';
   const response = typeof endpoint === 'function' ? await endpoint(path, options) : await fetch(endpoint + path, options);
   if (!response.ok) throw Error(`Local model HTTP ${response.status}: ${(await response.text()).slice(0, 500)}`);
@@ -192,5 +193,5 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   if (timing.error) await stop();
   const endpoint = (path, options) => socketRequest(socketPath, path,
     { ...options, headers: { ...options.headers, Authorization: 'Bearer ' + apiKey } });
-  return { ask: (input, schema) => local(input, endpoint, schema, model), socketPath, timing, exited: exit, stop };
+  return { ask: (input, schema, signal) => local(input, endpoint, schema, model, signal), socketPath, timing, exited: exit, stop };
 }

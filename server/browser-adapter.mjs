@@ -10,8 +10,8 @@ import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
-export function launch(args = []) {
-  return chromium.launch({ headless: true, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
+export function launch(args = [], headed = false) {
+  return chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
       '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });
@@ -62,13 +62,13 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser({ preparePage, network, args } = {}) {
-  const browser = await launch(args);
+export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo } = {}) {
+  const browser = await launch(args, headed);
   const leases = new Set();
-  async function openContext() {
+  async function openContext(record = false) {
     const egress = await network?.();
     try {
-      const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, proxy: egress?.proxy });
+      const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, proxy: egress?.proxy, recordVideo: record ? recordVideo : undefined });
       let closing;
       const close = () => closing ??= (async () => {
         try { await context.close(); } finally {
@@ -88,7 +88,7 @@ export async function playwrightBrowser({ preparePage, network, args } = {}) {
       try { await browser.close(); } finally { await Promise.all([...leases].map(close => close())); }
     },
     async createNavigationTarget({ continuations = false } = {}) {
-      const { context, egress, close } = await openContext();
+      const { context, egress, close } = await openContext(true);
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
         await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey }) +
@@ -203,7 +203,7 @@ export async function playwrightBrowser({ preparePage, network, args } = {}) {
             password: [...document.querySelectorAll('input[type=password]')].some(el => el.getClientRects().length),
           })).catch(() => ({})))),
           snapshot: listeners => observePlaywright(page, sessions, listeners),
-          screenshot: () => page.screenshot({ type: 'jpeg', quality: 42, timeout: 2000 }),
+          screenshot: options => page.screenshot({ type: 'jpeg', quality: 42, timeout: 3000, ...options }),
           close: () => closing ??= (async () => {
             try { await navigation?.teardown(); }
             finally { await close(); }

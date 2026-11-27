@@ -162,7 +162,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       }
       return { diff: diff(before, session.controls), receipts, timing: start() };
     },
-    async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask } = {}) {
+    async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask, explicitAnswer, questionDetails, inspectOptions } = {}) {
       validateData(data, mode);
       const start = clock();
       const result = { runId: session.runId, proof: [], needs: [], needDetails: [], timings: { ...session.timings }, sections: [],
@@ -173,14 +173,14 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       }
       const { entry, controls, observed, actor } = session;
       actor.data = data;
-      const initial = bindingFields(entry, controls, observed.nodes, data);
+      const initial = bindingFields(entry, controls, observed.nodes, data, explicitAnswer);
       result.sections = sections(entry.family, initial.fields, data).map(({ name, hash, fields }) => ({
         name, hash, fields: fields.map(({ id, kind, question, required }) => ({ id, kind, question, required })),
       }));
       const receipt = { steps: [], rounds: [], needs: [], timing: result.timings };
       const snapshot = () => jsonView(session);
       try {
-        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask: model, mode, managed, previous,
+        await fillCompiled({ entry, data, initial, controls, actor, receipt, cache, ask: model, mode, managed, previous, explicitAnswer, questionDetails, inspectOptions,
           refresh: () => refresh(session),
           onRepair: onStep && (repair => onStep({ phase: 'repair', view: snapshot(), repair, actions: [], diff: '', timing: repair.timing })),
           onBindings: onStep && (timing => onStep({ phase: 'bind', view: snapshot(), bindings: receipt.bindings,

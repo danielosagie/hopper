@@ -50,7 +50,7 @@ export function blockedControl(label, attrs) {
       .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
 }
 
-export async function navigationFence(context, page, root, { resolve, admit, egress }) {
+export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal }) {
   let expected;
   let tearingDown = false;
   let finalFrames;
@@ -93,7 +93,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (!browsing) frozenAttempts++;
     const version = documentVersion;
     const post = request.method() === 'POST';
-    const graphql = post ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
+    const graphql = post && !archive ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
       body: request.postData(),
       headers: request.headers(), resource: request.resourceType(), written, writtenValues,
       recipes: fixtureEntry?.readRecipes ?? graphqlRecipe(documentUrl) }) : undefined;
@@ -121,6 +121,20 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
         !(type === 'other' && (/\.m?js$/i.test(url.pathname) || ashbyManifest))) {
       return abort(route, 'resource type');
     }
+
+    const archiveUrl = option ? lookup.safeUrl : url.href;
+    try {
+      signal?.throwIfAborted();
+      const saved = await archive?.read(request.method(), archiveUrl);
+      if (tearingDown || version !== documentVersion || signal?.aborted) return abort(route, 'page frozen');
+      if (saved) {
+        if (saved.redirect && request.isNavigationRequest()) redirect = saved.redirect;
+        await route.fulfill({ status: saved.status, headers: saved.headers, body: saved.body });
+        if (optionRow) { optionRow.status = saved.status; optionRow.outcome = 'replay'; }
+        return;
+      }
+      if (archive?.replayOnly) return abort(route, 'task replay missing response');
+    } catch { return abort(route, 'task archive unavailable'); }
 
     if (!request.isNavigationRequest()) {
       if (fixtureEntry?.html !== undefined) return abort(route, 'offline fixture');
@@ -150,10 +164,18 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
           if (graphRow) graphRow.reason = 'resource redirect';
           if (!request.isNavigationRequest() || !location) return await abort(route, 'resource redirect');
           redirect = new URL(location, url).href;
-          return await route.fulfill({ status: 200, contentType: 'text/html', body: '' });
+          const landing = { status: 200, headers: { 'content-type': 'text/html' }, body: Buffer.alloc(0) };
+          await archive?.write(request.method(), archiveUrl, { ...landing, redirect });
+          return await route.fulfill(landing);
         }
         if (/\battachment\b/i.test(response.headers()['content-disposition'] ?? '')) return await abort(route, 'download');
-        await route.fulfill({ response, headers: safeHeaders(response.headers(), request.isNavigationRequest()) });
+        const headers = safeHeaders(response.headers(), request.isNavigationRequest());
+        if (archive) {
+          for (const header of ['content-encoding', 'content-length', 'transfer-encoding', 'set-cookie', 'set-cookie2']) delete headers[header];
+          const captured = { status: response.status(), headers, body: await response.body() };
+          await archive.write(request.method(), archiveUrl, captured);
+          await route.fulfill(captured);
+        } else await route.fulfill({ response, headers });
         if (optionRow) optionRow.outcome = 'response';
       } finally {
         await response.dispose();
@@ -218,8 +240,11 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
           locationRecipe = optionRecipe(documentUrl);
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
+          signal?.throwIfAborted();
           fixtureEntry = await resolve?.(documentUrl);
-          const admission = sameDocument || fixtureEntry?.html !== undefined ? undefined :
+          const replay = !sameDocument && Boolean(await archive?.read('GET', documentUrl));
+          if (!sameDocument && archive?.replayOnly && !replay) throw Error('task_replay_missing_document');
+          const admission = replay ? { replay: true } : sameDocument || fixtureEntry?.html !== undefined ? undefined :
             egress ? await egress.browse(documentUrl) : await admit?.(documentUrl);
           if (!sameDocument) {
             visited.add(documentUrl);

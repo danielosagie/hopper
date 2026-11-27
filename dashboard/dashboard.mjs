@@ -422,6 +422,10 @@ function runPage(run) {
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
   if (run.proposal) screen.append(approvalTrace(run));
+  const audit = run.safety && section('Submission audit', [table(['Submits', 'Commit clicks', 'Blocked form submits', 'Released writes'],
+    [[run.safety.submits, run.safety.commitClicks, run.safety.blockedFormSubmits, run.safety.writesReleased]])]);
+  const isTask = run.taskId || run.screenshot;
+  if (isTask && audit) screen.append(audit);
   if (run.proposalRefusal) screen.append(empty(run.proposalRefusal.message));
   if (run.kind === 'navigate' && run.path) return navigationRun(run);
   if (run.kind === 'do') {
@@ -456,9 +460,175 @@ function runPage(run) {
     if (round.error) modelErrors.push(element('p', 'Model call ' + (index + 1) + ' · ' + errorText(round.error)));
   }
   screen.append(section('Timings and load', [timingTable(timings), ...modelErrors]));
-  if (run.safety) screen.append(section('Submission audit', [table(['Submits', 'Commit clicks', 'Blocked form submits', 'Released writes'],
-    [[run.safety.submits, run.safety.commitClicks, run.safety.blockedFormSubmits, run.safety.writesReleased]])]));
+  if (audit && !isTask) screen.append(audit);
   if (run.failure) screen.append(section('Failure', [element('p', failureText(run.failure))]));
+}
+
+const taskNames = { discovering: 'Reading boards', ranking: 'Ranking roles', applying: 'Filling applications',
+  refilling: 'Refilling applications', complete: 'Complete', limited: 'Stopped at limit' };
+const taskLink = task => '#tasks/' + encodeURIComponent(task.id);
+
+function tasksPage({ tasks }) {
+  screen.append(element('h1', 'Tasks'));
+  screen.append(tasks.length ? table(['Task', 'State', 'Boards read', 'At submit control'], tasks.map(task => [
+    link(task.goal, taskLink(task)), taskNames[task.status], task.progress.boardsRead, task.progress.atBoundary,
+  ])) : empty('No tasks yet.'));
+  const form = element('form', undefined, 'task-start');
+  const input = Object.assign(element('input'), { id: 'task-file', type: 'file', accept: 'application/json,.json', required: true });
+  const button = Object.assign(element('button', 'Start task'), { type: 'submit' });
+  form.append(Object.assign(element('label', 'Task JSON file'), { htmlFor: input.id }), input, button);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      const data = JSON.parse(await input.files[0].text());
+      const task = await api('/v1/tasks', false, { method: 'POST', body: data });
+      location.hash = taskLink(task);
+    } catch (error) {
+      button.disabled = false;
+      showMessage(error.message);
+    }
+  });
+  screen.append(form);
+}
+
+function answerInput(group) {
+  if (group.options?.length || group.kind === 'toggle') {
+    const input = element('select');
+    input.append(Object.assign(element('option', 'Choose an answer'), { value: '' }));
+    for (const option of group.options?.length ? group.options : ['Yes', 'No']) {
+      input.append(Object.assign(element('option', option), { value: option }));
+    }
+    return input;
+  }
+  if (group.type === 'date') return Object.assign(element('input'), { type: 'date' });
+  return Object.assign(element('textarea'), { rows: 2, maxLength: 2000 });
+}
+
+function answersForm(task, refresh) {
+  const groups = task.answersNeeded;
+  if (task.status === 'refilling') return empty('Refilling applications with your answers…');
+  if (task.status !== 'complete') return empty('Answers open after the current pass.');
+  if (!groups.length) return empty('No unanswered questions.');
+  const form = element('form', undefined, 'task-answers');
+  form.autocomplete = 'off';
+  const initial = element('div');
+  const more = element('div');
+  const rows = new Map();
+  groups.forEach((group, index) => {
+    const row = element('div', undefined, 'answer-row');
+    const input = answerInput(group);
+    input.id = 'answer-' + group.id;
+    const label = Object.assign(element('label', group.question), { htmlFor: input.id });
+    const names = [...new Set(group.occurrences.map(occurrence => occurrence.company))];
+    const count = new Set(group.occurrences.map(occurrence => occurrence.applicationId)).size;
+    row.append(label, empty(countLabel(count, 'application') + ' · ' + names.join(', ')), input);
+    rows.set(group, input);
+    (index < 5 ? initial : more).append(row);
+  });
+  const button = Object.assign(element('button', 'Save answers and refill'), { type: 'submit', disabled: true });
+  const notice = element('p', undefined, 'muted');
+  notice.setAttribute('role', 'status');
+  const fields = () => Object.fromEntries([...rows].filter(([, input]) => input.value.trim()).map(([group, input]) =>
+    [group.id, group.kind === 'toggle' ? input.value === 'Yes' : input.value.trim()]));
+  form.addEventListener('input', () => { button.disabled = !Object.keys(fields()).length; });
+  form.append(initial);
+  if (more.childElementCount) form.append(details(element('span', countLabel(more.childElementCount, 'more question')), [more]));
+  form.append(button, notice);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      await api('/v1/tasks/' + task.id + '/answers', false, { method: 'POST', body: { answers: fields() } });
+      await refresh();
+    } catch (error) {
+      notice.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+  return form;
+}
+
+function applicationQueue(task) {
+  return task.applications.length ? table(['Role', 'Proof', 'Unanswered'], task.applications.map(app => {
+    const name = element('div');
+    name.append(app.runId ? link(app.title, '#runs/' + app.runId) : element('span', app.title),
+      element('div', app.company, 'muted'));
+    const state = app.refill === 'running' ? 'Refilling' : app.refill === 'pending' ? 'Refill queued' :
+      ['failed', 'skipped'].includes(app.refill) ? 'Refill skipped' : ['failed', 'skipped'].includes(app.status) ? 'Skipped' :
+      app.runId ? (app.proof.asked === app.proof.matched && app.proof.asked > 0 ? 'Proved' : 'Partial proof') :
+      app.status === 'running' ? 'Filling' : 'Queued';
+    return [name, state, app.needs ? app.needs.length : null];
+  })) : empty('Applications appear after ranking.');
+}
+
+function taskPage(first, request) {
+  const crumb = element('p', undefined, 'crumb');
+  crumb.append(link('Tasks', '#tasks'));
+  screen.append(crumb, element('h1', first.goal));
+  const progress = element('div');
+  progress.setAttribute('aria-live', 'polite');
+  screen.append(progress);
+  const columns = element('div', undefined, 'task-columns');
+  const queue = element('div');
+  const answers = element('div');
+  const results = element('div');
+  columns.append(section('Approval queue', [queue]), section('Answers needed', [answers]));
+  screen.append(columns, results);
+
+  let revision;
+  let formRevision;
+  let outcome;
+  let refreshCount = 0;
+  function draw(task) {
+    const p = task.progress;
+    const key = JSON.stringify([task.updatedAt, task.status, p]);
+    if (revision === key) return;
+    revision = key;
+    const counts = element('dl', undefined, 'metrics');
+    for (const [name, value] of [
+      ['Boards', p.boardsDone + ' / ' + p.boards], ['Roles found', p.rolesFound], ['Kept', p.rolesKept],
+      ['Applications done', p.applicationsDone + ' / ' + p.rolesKept], ['At submit control', p.atBoundary],
+      ...(p.refills ? [['Refills', p.refillsDone + ' / ' + p.refills]] : []),
+    ]) {
+      const item = element('div');
+      item.append(element('dt', name), element('dd', value));
+      counts.append(item);
+    }
+    progress.replaceChildren(element('p', taskNames[task.status], 'meta'), counts);
+    if (task.error) progress.append(empty(task.error.message));
+    queue.replaceChildren(applicationQueue(task));
+    const formKey = task.status + ':' + task.answersNeeded.map(group => group.id).join(',');
+    if (formKey !== formRevision) {
+      formRevision = formKey;
+      answers.replaceChildren(answersForm(task, refresh));
+    }
+    if (outcome !== task.status) {
+      outcome = task.status;
+      results.replaceChildren();
+      if (task.status === 'complete' || task.status === 'limited') {
+        results.append(details(element('span', 'Board results'), [table(['Board', 'Roles', 'Result'],
+          task.boards.map(board => [board.url, board.roleCount, board.error ?? 'Read']))]));
+      }
+    }
+  }
+
+  async function refresh() {
+    const sequence = ++refreshCount;
+    clearTimeout(healthTimer);
+    try {
+      const task = await api('/v1/tasks/' + first.id);
+      if (request !== generation || sequence !== refreshCount) return;
+      draw(task);
+      showMessage();
+    } catch (error) {
+      if (request !== generation || sequence !== refreshCount) return;
+      showMessage(error.message);
+    }
+    if (request === generation && sequence === refreshCount) healthTimer = setTimeout(refresh, 850);
+  }
+  draw(first);
+  healthTimer = setTimeout(refresh, 850);
 }
 
 function showMessage(text = '') {
@@ -484,13 +654,15 @@ async function render() {
       if (link.hash === '#' + (page || 'sites')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    const paths = page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
+    const paths = page === 'tasks' ? [id ? '/v1/tasks/' + id : '/v1/tasks'] : page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
       id ? ['/v1/runs/' + id] : ['/v1/runs?kind=do', '/v1/runs?kind=extract'] :
       page === 'sites' && id ? ['/v1/sites/' + id] : ['/v1/sites', '/v1/health'];
     const [result, secondary] = await Promise.all(paths.map(path => api(path)));
     if (request !== generation) return;
     showMessage();
-    if (page === 'site-map') siteMapPage(result);
+    if (page === 'tasks' && id) taskPage(result, request);
+    else if (page === 'tasks') tasksPage(result);
+    else if (page === 'site-map') siteMapPage(result);
     else if (page === 'runs' && id) runPage(result);
     else if (page === 'runs') goalRunsPage(result, secondary);
     else if (page === 'sites' && id) sitePage(result);

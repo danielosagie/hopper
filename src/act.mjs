@@ -205,7 +205,7 @@ export class Actor {
     return { ...recipe, reused };
   }
 
-  async choose(field, key, value, controls) {
+  async choose(field, key, value, controls, { listOnly = false } = {}) {
     const detected = dropdownFamily(this.entry, field, controls);
     const family = this.entry.family === 'greenhouse' && detected === 'react-select' ? 'Greenhouse' : detected;
     const previous = this.recipes.get(family);
@@ -237,6 +237,7 @@ export class Actor {
       (c.node.attrs.type === 'search' || /select2-search__field|select__input/.test(cssClass(c.node))) &&
       (owns(current, c) || family === 'Select2' && /select2-search__field/.test(cssClass(c.node)))) ??
       current.find(c => c.key === field.key && c.node.tag === 'input' && !('readonly' in c.node.attrs));
+    if (listOnly && leverLocation) return [];
     if (field.expanded) throw Error('Dropdown was already open');
     if (matches(key, value, await read(field.backing ?? field.node), this.entry.family, this.entry.company)) {
       trace.arrival = 'already-selected';
@@ -268,6 +269,14 @@ export class Actor {
       await openPicker(openerNode, opener);
       current = await live();
       options = fresh(current);
+    }
+    if (listOnly) {
+      const owner = current.find(c => c.key === field.key);
+      if (options.length || owner?.expanded) {
+        if (opener === 'keyOpen') await openPicker(owner?.node ?? openerNode, 'keyClose');
+        else await openPicker(openerNode, opener);
+      }
+      return [...new Set(options.map(option => option.label))];
     }
     trace.opener = opener;
     trace.openOptions = options.length;

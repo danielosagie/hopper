@@ -15,6 +15,7 @@ import { browserPool } from './pool.mjs';
 import { createService } from './service.mjs';
 import { startTraceWriter } from './trace-writer.mjs';
 import { openStore } from './store.mjs';
+import { createTasks } from './tasks.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { approvalFixtureRoutes } from './approval-fixtures.mjs';
 
@@ -56,7 +57,7 @@ async function body(request) {
 
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
-function routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry }) {
+function routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks }) {
   return async (request, response, url, path) => {
     try {
       const { method } = request;
@@ -140,6 +141,14 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
         return send(response, 200, { edges: store.navigationEdges(), runs: store.navigationRuns() });
       }
       if (parts[0] !== 'v1') throw notFound('Route');
+      if (name === 'tasks' && tasks) {
+        if (parts.length === 2 && method === 'POST') return send(response, 202, tasks.create(await body(request)));
+        if (parts.length === 2 && method === 'GET') return send(response, 200, { tasks: tasks.list() });
+        if (id && parts.length === 3 && method === 'GET') return send(response, 200, tasks.get(id));
+        if (id && parts.length === 4 && operation === 'answers' && method === 'POST') {
+          return send(response, 202, tasks.answer(id, await body(request)));
+        }
+      }
       if (name === 'sessions' && id) {
         if (method === 'GET' && operation === 'view' && parts.length === 4) return send(response, 200, await service.view(id));
         if (method === 'POST' && operation === 'act' && parts.length === 4) {
@@ -202,7 +211,7 @@ export async function startServer({
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
-  browser = playwrightBrowser, socketPath, hosted = false,
+  browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, reserveTaskDocument,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -219,6 +228,7 @@ export async function startServer({
   let store;
   let pool;
   let service;
+  let tasks;
   let fixtures;
   const fixtureRegistry = () => fixtures;
   const server = createServer();
@@ -233,7 +243,13 @@ export async function startServer({
       admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs, proposalHoldMs,
       hosted, proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
     warmNavigation();
-    const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry });
+    if (!hosted) tasks = createTasks({ directory, store, service, admit: admitNavigation, reserveDocument: reserveTaskDocument,
+      ask: ask ?? (binder.ask && (async (prompt, schema, signal) => {
+        await binder.warm?.();
+        signal?.throwIfAborted();
+        return binder.ask(prompt, schema, signal);
+      })), concurrency: maxSessions, wallMs: taskWallMs, modelLimit: taskModelLimit });
+    const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks });
     server.on('request', (request, response) => {
       let url;
       try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
@@ -256,6 +272,7 @@ export async function startServer({
     if (approvalFixtures) fixtures = approvalFixtureRoutes(`http://127.0.0.1:${server.address().port}`, approvalFixtures);
   } catch (error) {
     extension?.close();
+    await tasks?.close();
     await pool?.close();
     store?.close();
     await traces.close();
@@ -277,6 +294,7 @@ export async function startServer({
         const stopped = new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
         try {
           await Promise.allSettled(active);
+          await tasks?.close();
           await service.close();
           await Promise.all([pool.close(), binder.stop?.()]);
           await Promise.all([service.flushImages(), service.waitForVerification()]);

@@ -38,6 +38,13 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
     PRAGMA busy_timeout = 5000;
     PRAGMA synchronous = NORMAL;
     CREATE TABLE IF NOT EXISTS trace_queue (sequence INTEGER PRIMARY KEY, payload TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS tasks (
+      id TEXT PRIMARY KEY, createdAt INTEGER NOT NULL, payload TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS task_documents (
+      task_id TEXT NOT NULL REFERENCES tasks(id), document TEXT NOT NULL, url TEXT NOT NULL,
+      PRIMARY KEY (task_id, document)
+    );
     CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS runs (
       id TEXT PRIMARY KEY, host TEXT NOT NULL, fingerprint TEXT, kind TEXT NOT NULL, status TEXT NOT NULL,
@@ -190,6 +197,12 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
 
   const store = {
     ...plans,
+    tasks: () => all('SELECT payload FROM tasks ORDER BY createdAt DESC').map(row => parse(row.payload)),
+    saveTask: task => run('INSERT INTO tasks VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET payload = excluded.payload',
+      task.id, task.createdAt, pack(task)),
+    reserveTaskDocument: (id, key, url) => Boolean(run(
+      'INSERT OR IGNORE INTO task_documents VALUES (?, ?, ?)', id, key, url).changes),
+    taskDocumentReserved: (id, key) => Boolean(get('SELECT 1 FROM task_documents WHERE task_id = ? AND document = ?', id, key)),
     extractionMapping(key) {
       const row = get('SELECT payload FROM extraction_mappings WHERE key = ?', key);
       if (row) return parse(row.payload);

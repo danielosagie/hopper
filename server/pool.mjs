@@ -1,3 +1,4 @@
+import { addAbortListener } from 'node:events';
 import { swapReady } from '../src/timing.mjs';
 import { HttpError } from './errors.mjs';
 
@@ -27,7 +28,8 @@ export async function browserPool(browser, maxSessions, extension) {
   }
 
   return {
-    async acquire(request, adapter, { fixture } = {}) {
+    async acquire(request, adapter, { fixture, signal } = {}) {
+      signal?.throwIfAborted();
       if (stopped) throw new HttpError(503, 'pool_closed', 'Browser pool is closed.');
       if (occupied >= maxSessions) {
         throw new HttpError(429, 'pool_limit', `maxSessions is ${maxSessions}. ${request.method} ${request.path} requested another browser session for ${request.url}.`,
@@ -35,7 +37,7 @@ export async function browserPool(browser, maxSessions, extension) {
       }
       occupied++;
       try {
-        await swapReady();
+        await swapReady(signal);
         let target;
         if (adapter === 'extension') target = await extension.createTarget({ fixture });
         else if (fixture) target = await browser.createTarget({ fixture });
@@ -44,20 +46,19 @@ export async function browserPool(browser, maxSessions, extension) {
           while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
           target = ready.pop() ?? await browser.createTarget();
         }
-        let released = false;
-        return {
-          target,
-          async release() {
-            if (released) return;
-            released = true;
-            try {
-              await target.close();
-            } finally {
-              occupied--;
-              if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright' || adapter === 'hosted')) warm().catch(() => {});
-            }
-          },
-        };
+        let released;
+        let abort;
+        const release = () => released ??= (async () => {
+          abort?.[Symbol.dispose]();
+          try {
+            await target.close();
+          } finally {
+            occupied--;
+            if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright' || adapter === 'hosted')) warm().catch(() => {});
+          }
+        })();
+        if (signal) abort = addAbortListener(signal, () => release().catch(() => {}));
+        return { target, release };
       } catch (error) {
         occupied--;
         throw error;

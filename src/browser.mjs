@@ -100,7 +100,7 @@ function sectionDrift(old, group) {
 
 // Run the binder and proof against a compiled session without owning its browser lifecycle.
 export async function fillCompiled({ entry, data, initial, controls, actor, refresh, receipt,
-  cache, mode, ask, onBindings, onStep, managed, previous, onRepair }) {
+  cache, mode, ask, onBindings, onStep, managed, previous, onRepair, explicitAnswer, questionDetails, inspectOptions }) {
   let current = initial;
   let currentByKey = new Map(initial.fields.map(field => [field.key, field]));
   const attempted = new Set();
@@ -108,7 +108,7 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   const update = async () => {
     const snapshot = await refresh();
     controls = snapshot.controls;
-    const live = bindingFields(entry, controls, snapshot.nodes, data);
+    const live = bindingFields(entry, controls, snapshot.nodes, data, explicitAnswer);
     const byKey = new Map(live.fields.map(field => [field.key, field]));
     const added = live.fields.filter(field => !currentByKey.has(field.key));
     if (added.length) {
@@ -335,16 +335,23 @@ export async function fillCompiled({ entry, data, initial, controls, actor, refr
   const fields = receipt.fields = proof.value;
   const actions = new Map(receipt.steps.map(step => [step.id, step]));
   const live = new Map([...initial.fields, ...current.fields].map(field => [field.id, field]));
-  receipt.needDetails = fields.filter(field => !field.match).map(field => {
+  receipt.needDetails = [];
+  for (const field of fields.filter(field => !field.match)) {
     const step = actions.get(field.id);
     const control = live.get(field.id);
     const known = control?.kind === 'choice' ? control.choices.map(choice => choice.label) : control?.options ?? [];
+    let inspected = [];
+    if (!known.length && !step?.picker?.visibleOptions?.length && inspectOptions?.(control, field)) {
+      const currentControls = await actor.refresh();
+      const liveControl = currentControls.find(candidate => candidate.key === control.key);
+      if (liveControl) inspected = await actor.choose(liveControl, undefined, undefined, currentControls, { listOnly: true }).catch(() => []);
+    }
     const options = [...new Set([...(step || known.length <= 24 ? known : []),
-      ...(step?.picker?.visibleOptions ?? [])])].filter(option => option && !/^(?:(?:please )?select|choose)(?: an? option|\.{3}|…)?$/i.test(option));
+      ...(step?.picker?.visibleOptions ?? []), ...inspected])].filter(option => option && !/^(?:(?:please )?select|choose)(?: an? option|\s*\.{3}|…)?$/i.test(option));
     const reason = step?.error?.split('\n', 1)[0].replace(/^(?:Error:\s*)+/, '') ?? field.reason;
-    return { id: field.id, question: /[\p{L}\p{N}]/u.test(field.label) ? field.label : 'Field ' + (field.id ?? 'without a label'),
-      required: field.required, reason, ...(options.length ? { options } : {}) };
-  });
+    receipt.needDetails.push({ id: field.id, question: /[\p{L}\p{N}]/u.test(field.label) ? field.label : 'Field ' + (field.id ?? 'without a label'),
+      required: field.required, reason, ...(options.length ? { options } : {}), ...questionDetails?.(control, field) });
+  }
   receipt.needs = receipt.needDetails.map(({ question, options }) => options ? `${question} Options: ${options.join(' | ')}` : question);
   const asked = fields.filter(field => field.asked !== undefined).length;
   const proven = fields.filter(field => field.match).length;

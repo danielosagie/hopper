@@ -3,6 +3,7 @@ import { clean, parents, textOf } from '../src/observe.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl } from './engine.mjs';
 import { extractionSchema } from './extraction.mjs';
+import { taskFieldAnswers } from './task-questions.mjs';
 import { maxGoalModelCalls, navigate } from './navigation.mjs';
 
 const maxFormSteps = 10;
@@ -45,7 +46,7 @@ export function performSchema(schema, plan, goal) {
     properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) });
 }
 
-export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, diagnostics, replay }) {
+export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, diagnostics, replay, task }) {
   const total = clock();
   const path = [];
   const proof = [];
@@ -74,8 +75,9 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const fillGoal = fillsGoal(plan, goal);
   try {
     const directGoal = plan.general && (fillGoal || schema && !/\b(?:open|find|reach|navigate)\b/i.test(goal));
-    nav = await navigate({ target, url: site.url, goal, plan, store, ask: boundAsk, diagnostics, replay,
-      destination: directGoal ? compiled => !fillGoal || compiled.editable : undefined });
+    nav = await navigate({ target, url: site.url, goal, plan, store, ask: boundAsk, diagnostics, replay, signal: task?.signal,
+      destination: task ? compiled => compiled.hasApplication || compiled.editable && Boolean(finalControl(
+        [], compiled.nodes)) : directGoal ? compiled => !fillGoal || compiled.editable : undefined });
     const firstPage = nav.pages[0];
     if (firstPage?.view) path.push({ op: 'open', url: firstPage.url,
       proof: { heading: firstPage.view.heading, httpStatus: firstPage.httpStatus, kind: firstPage.kind } });
@@ -107,8 +109,10 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         const step = before.nodes.find(node => 'data-fc-step' in node.attrs)?.attrs.id ?? page;
         if (visited.has(step)) throw Error('The form repeated a declared step');
         visited.add(step);
-        const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry) });
-        const fields = fill.proof.filter(field => field.asked !== undefined || field.required);
+        task?.signal.throwIfAborted();
+        const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry),
+          ...(task && taskFieldAnswers(task.answers, step)) });
+        const fields = task ? fill.proof : fill.proof.filter(field => field.asked !== undefined || field.required);
         if (fill.cache) cache.push({ step, ...fill.cache });
         if (fill.plan && fill.result?.suppliedComplete) plans.push(fill.plan);
         proof.push(...fields.map(field => ({ step, ...field })));
@@ -133,7 +137,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         }
         const control = finalControl(session.controls, session.observed.nodes);
         if (control) {
-          stop = { url, step, label: control.label, node: { backendNodeId: control.node.backend, frame: control.node.frame },
+          stop = { url, step, label: control.label, id: control.id, node: { backendNodeId: control.node.backend, frame: control.node.frame },
             verified: true };
           path.push({ op: 'stop', proof: stop });
           steps.push({ phase: 'stop', view: compiled.view, actions: [{ op: 'stop', id: control.id, onPage: control.label, verified: true }] });

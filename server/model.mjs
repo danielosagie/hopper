@@ -13,7 +13,7 @@ export function localBinder(directory, { model = true, modelUrl, start = startLo
       throw Error('The model URL must be an HTTP origin on 127.0.0.1.');
     }
     return { health: () => ({ status: 'external', source: 'url' }),
-      ask: (input, schema) => local(input, url.origin, schema) };
+      ask: (input, schema, signal) => local(input, url.origin, schema, undefined, signal) };
   }
   if (!model) return { health: () => ({ status: 'disabled' }) };
 
@@ -77,9 +77,9 @@ export function localBinder(directory, { model = true, modelUrl, start = startLo
   return {
     warm,
     health: () => health,
-    async ask(input, schema) {
+    async ask(input, schema, signal) {
       if (!runtime) throw Error(health.error ?? 'The local model is loading.');
-      return runtime.ask(input, schema);
+      return runtime.ask(input, schema, signal);
     },
     async stop() {
       stopped = true;

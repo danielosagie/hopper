@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
@@ -23,12 +24,13 @@ export async function measured(operation) {
   catch (error) { return { error: String(error), timing: stop() }; }
 }
 
-export async function swapReady() {
+export async function swapReady(signal) {
   while (true) {
+    signal?.throwIfAborted();
     const mem = readFileSync('/proc/meminfo', 'utf8');
     const total = Number(mem.match(/^SwapTotal:\s+(\d+)/m)?.[1] ?? 0);
     const free = Number(mem.match(/^SwapFree:\s+(\d+)/m)?.[1] ?? 0);
     if (!total || (total - free) / total <= 0.9) return;
-    await pause(15000);
+    await sleep(15000, undefined, { signal });
   }
 }

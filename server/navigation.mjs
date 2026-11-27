@@ -148,7 +148,7 @@ export function navigationGate(signals, status, heading) {
   if (signals.some(frame => frame.password)) return 'Account gate';
 }
 
-export async function navigate({ target, url, goal, plan, store, ask, diagnostics, replay = true, destination }) {
+export async function navigate({ target, url, goal, plan, store, ask, diagnostics, replay = true, destination, signal }) {
   const runClock = clock();
   const state = { listing: false, searched: false, section: false };
   const seen = new Set();
@@ -174,7 +174,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
     if (plan.refused) throw Error('This goal asks for a protected action');
     warmNavigation();
     for (let step = 0; step < 10; step++) {
-      await swapReady();
+      await swapReady(signal);
       const transfer = await measured(async () => {
         try {
           const landing = await loadPage();
