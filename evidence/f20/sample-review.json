@@ -1,0 +1,58 @@
+{
+  "keySha256": "c51479e8aa80275664b955f0860021f1c70d5513addb99c072acd8c5bbc71e21",
+  "selection": "First ten initial applications in rank order with verified submit boundaries.",
+  "frozenKey": {
+    "wrong assignment": 0,
+    "uncovered": 3,
+    "proved": 77,
+    "unproved": 9
+  },
+  "manual": [
+    {
+      "label": "Current location",
+      "key": "location",
+      "asked": "New York, New York, United States",
+      "onPage": null,
+      "match": false,
+      "status": "unproved",
+      "company": "intenseye",
+      "rank": 1,
+      "expectedKey": "location",
+      "expected": "New York, New York, United States",
+      "note": "The employer asks for current residence. The widget showed no selected city."
+    },
+    {
+      "label": "Current company",
+      "key": "company",
+      "asked": "Example Test Company",
+      "onPage": "Example Test Company",
+      "match": true,
+      "status": "proved",
+      "company": "intenseye",
+      "rank": 1,
+      "expectedKey": "company",
+      "expected": "Example Test Company",
+      "note": "The employer asks for current employer. The synthetic company matched the page."
+    },
+    {
+      "label": "Other website URL",
+      "key": "website",
+      "asked": "https://example.com",
+      "onPage": "https://example.com",
+      "match": true,
+      "status": "proved",
+      "company": "intenseye",
+      "rank": 1,
+      "expectedKey": "website",
+      "expected": "https://example.com",
+      "note": "The label names the candidate website. The synthetic URL matched the page."
+    }
+  ],
+  "totals": {
+    "applications": 10,
+    "asked": 89,
+    "proved": 79,
+    "unproved": 10,
+    "wrongAnswers": 0
+  }
+}

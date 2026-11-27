@@ -181,9 +181,12 @@ def session(scratch, followup=False):
     anchors = features(events)
     start = next(row for row in events if row['name'] == 'dashboard-open')
     dashboard = scratch / 'video' / start['video']
-    begin = max(anchors.get('start-task', anchors['initial-complete']) - 1700, start['at'] + 350)
-    end = min(anchors['dashboard-end'], start['at'] + int(probe(dashboard) * 1000))
-    return events, anchors, start['at'], dashboard, begin, end
+    duration = int(probe(dashboard) * 1000)
+    # Chromium starts encoding after the target opens. Align the capture's end with the final recorded frame.
+    started = max(start['at'], anchors['dashboard-end'] - duration)
+    begin = max(anchors.get('start-task', anchors['initial-complete']) - 1700, started + 80)
+    end = min(anchors['dashboard-end'], started + duration)
+    return events, anchors, started, dashboard, begin, end
 
 
 def main():
