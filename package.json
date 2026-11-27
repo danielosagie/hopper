@@ -1,0 +1,20 @@
+{
+  "name": "form-compiler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "discover": "node src/corpus.mjs",
+    "bench": "node src/bench.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "js-tiktoken": "^1.0.21",
+    "playwright": "^1.60.0"
+  },
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

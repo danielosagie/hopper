@@ -1,0 +1,197 @@
+import { clean, parents } from './observe.mjs';
+
+const formats = {
+  location: ['San Francisco, CA', 'San Francisco', 'San Francisco, California'],
+  state: ['CA'], country: ['US', 'USA', 'United States of America'],
+  source: ['Company careers page', 'Careers website', 'Company Website / Careers Page'],
+  authorized: ['I am authorized', 'Yes, I am authorized to work'],
+  sponsor: ['No sponsorship required', 'I do not require sponsorship'],
+};
+const normalized = value => clean(value).toLowerCase().replace(/[’]/g, "'").replace(/\s*\*\s*$/, '');
+
+export function variants(key, value) {
+  if (key === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const [y, m, d] = value.split('-');
+    return [value, `${m}/${d}/${y}`, `${+m}/${+d}/${y}`];
+  }
+  return [value, ...(formats[key] ?? [])];
+}
+
+export function matches(key, asked, actual, family) {
+  if (asked === undefined || actual == null) return false;
+  if (key === 'resume' || key === 'photo') return Array.isArray(actual) && actual.length === 1 && actual[0] === asked;
+  if (key === 'phone') {
+    const digits = String(actual).replace(/\D/g, '');
+    return digits === asked || digits === '1' + asked;
+  }
+  if (key === 'price' || key === 'salary') {
+    return clean(actual) !== '' && /^[$€£\d.,\s]+$/.test(actual) && Number(actual.replace(/[$€£,\s]/g, '')) === Number(asked);
+  }
+  if (key === 'condition' && family === 'offline') {
+    const short = asked.replace(/^Used\s*-\s*/, '');
+    if (normalized(actual) === normalized(short)) return true;
+  }
+  if (typeof asked === 'boolean') return actual === asked;
+  return variants(key, asked).some(value => normalized(value) === normalized(actual));
+}
+
+export async function onNode(node, fn, args = []) {
+  const { session, backend } = node;
+  const { object } = await session.send('DOM.resolveNode', { backendNodeId: backend });
+  try {
+    const result = await session.send('Runtime.callFunctionOn', {
+      objectId: object.objectId, functionDeclaration: fn.toString(),
+      arguments: args.map(value => ({ value })), returnByValue: true, awaitPromise: true,
+    });
+    if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description ?? 'Browser evaluation failed');
+    return result.result.value;
+  } finally {
+    await session.send('Runtime.releaseObject', { objectId: object.objectId }).catch(() => {});
+  }
+}
+
+function readControl() {
+  const el = this;
+  if (!el.isConnected) return null;
+  if (el.type === 'file') return [...el.files].map(file => file.name);
+  if (el.type === 'checkbox' || el.getAttribute('role') === 'checkbox' || el.getAttribute('role') === 'switch') {
+    return el.checked ?? el.getAttribute('aria-checked') === 'true';
+  }
+  if (el.tagName === 'SELECT') return [...el.selectedOptions].map(option => option.textContent.trim()).join(' | ');
+  if (el.type === 'radio' || el.getAttribute('role') === 'radio') {
+    if (!(el.checked ?? el.getAttribute('aria-checked') === 'true')) return null;
+    return [...(el.labels ?? [])].map(label => label.innerText).join(' ').trim() ||
+      el.getAttribute('aria-label') || (el.parentElement.innerText.length < 60 ? el.parentElement.innerText.trim() : '') ||
+      el.getAttribute('value') || el.innerText;
+  }
+  if (typeof el.value === 'string') return el.value;
+  if (el.isContentEditable) return el.innerText;
+  const child = [...el.children].map(node => node.innerText?.trim()).filter(Boolean);
+  return child.join(' ') || el.innerText?.trim() || el.getAttribute('aria-valuetext');
+}
+
+const patterns = [
+  ['first', /^(?:first|given)\s*name\b/], ['last', /^(?:last|family|sur)\s*name\b/],
+  ['full', /^(?:full\s*)?name$|^your (?:full )?name|^full name/], ['email', /\be-?mail\b/],
+  ['phone', /\b(?:phone|mobile)(?: number)?\b/], ['linkedin', /linked\s*in/], ['github', /github/],
+  ['company', /^(?:current|most recent)\s*(?:company|employer|organization)|^org$/],
+  ['resume', /\b(?:résumé|resume|curriculum vitae|cv)\b/], ['cover', /cover letter|additional information|additional comments/],
+  ['authorized', /authori[sz](?:ed|ation)\s+to\s+work|right to work|legal(?:ly)?\s+eligib|legal right/],
+  ['sponsor', /\bsponsor(?:ship)?\b/], ['relocate', /\brelocat/], ['source', /how did you (?:hear|find)|^source$/],
+  ['city', /^city\b/], ['state', /^state\b/], ['country', /^country\b/], ['postal', /^(?:postal|zip)\b/],
+  ['location', /^(?:current |your )?location\b|(?:where are you|where do you)\s+(?:currently )?(?:located|based|live)/],
+  ['website', /portfolio|^website|^personal (?:site|url)|other website/],
+  ['salary', /salary expectation|expected annual salary|expected compensation|desired salary/],
+  ['availability', /when can you (?:start|begin)|notice period/], ['years', /how many years|^years of experience/],
+];
+
+const rawText = (node, depth = 4) => !node || depth < 0 || /^(input|select|option|textarea)$/.test(node.tag) ? '' :
+  node.type === 3 ? node.text : node.children.map(child => rawText(child, depth - 1)).join(' ');
+
+function targets(entry, nodes) {
+  const by = predicate => nodes.filter(predicate);
+  const attr = (name, value) => node => node.attrs[name] === value;
+  const nativeUpload = type => node => node.tag === 'input' && node.attrs.type === 'file' && (node.attrs.accept || '').startsWith(type);
+  const byLabel = value => node => node.tag === 'label' && clean(rawText(node)) === value;
+  if (entry.id === 'offline-facebook') return [
+    ['title', by(node => node.tag === 'input' && byLabel('Title')(node.parent ?? { attrs: {} }))],
+    ['price', by(node => node.tag === 'input' && byLabel('Price')(node.parent ?? { attrs: {} }))],
+    ['description', by(node => node.tag === 'textarea')], ['category', by(attr('id', '_r_2a_'))],
+    ['condition', by(attr('id', '_r_2g_'))], ['sku', by(node => node.tag === 'input' && byLabel('SKU')(node.parent ?? { attrs: {} }))],
+    ['photo', by(nativeUpload('image/'))],
+  ];
+  if (entry.id === 'offline-poshmark') return [
+    ['title', by(attr('data-vv-name', 'title'))], ['price', by(attr('data-vv-name', 'listingPrice'))],
+    ['description', by(attr('data-vv-name', 'description'))],
+    ...['category', 'condition'].map(key => [key, by(node => node.attrs.class === 'dropdown__selector' && node.parent?.attrs['data-key'] === key)]),
+    ['photo', by(attr('id', 'img-file-input'))],
+  ];
+  if (entry.id === 'custom-select2') return [['state', by(node => node.tag === 'select' && node.attrs.class?.includes('js-example-basic-single'))]];
+  if (entry.id === 'custom-jqueryui') return [['date', by(attr('id', 'datepicker'))]];
+  if (entry.id === 'custom-flatpickr') return [['date', by(node => node.tag === 'input' && /(?:^|\s)flatpickr-input(?:\s|$)/.test(node.attrs.class ?? '')).slice(0, 1)]];
+  return null;
+}
+
+function jobTargets(nodes) {
+  const result = [];
+  const index = new Map(nodes.filter(n => n.attrs.id).map(n => [n.frame + ':' + n.attrs.id, n]));
+  const labels = new Map(nodes.filter(n => n.tag === 'label' && n.attrs.for).map(n => [n.frame + ':' + n.attrs.for, n]));
+  for (const n of nodes) {
+    const a = n.attrs;
+    if (!(/^(input|select|textarea)$/.test(n.tag) || 'contenteditable' in a || ['combobox', 'radiogroup'].includes(a.role)) ||
+      ['hidden', 'password', 'button', 'submit', 'reset', 'image'].includes(a.type) ||
+      'disabled' in a || 'readonly' in a && !/date|combobox/i.test(a.role ?? a.class ?? '')) continue;
+    if (!n.visible && !['file', 'checkbox', 'radio'].includes(a.type) && n.tag !== 'select') continue;
+    const wrap = [...parents(n.parent)].find(p => p.tag === 'label');
+    const fieldset = [...parents(n.parent)].find(p => p.tag === 'fieldset');
+    const legend = fieldset?.children.find(p => p.tag === 'legend');
+    const linked = (a['aria-labelledby'] ?? '').split(/\s+/).map(part => rawText(index.get(n.frame + ':' + part))).join(' ');
+    const question = n.tag === 'input' && ['radio', 'checkbox'].includes(a.type) ? rawText(legend) : '';
+    const adjacent = n.parent?.children.find(p => p !== n && /(?:label|question|field-title)/i.test(p.tag + ' ' + (p.attrs.class ?? '')));
+    const label = clean(question || rawText(labels.get(n.frame + ':' + a.id)) || rawText(wrap) ||
+      clean(linked) || a['aria-label'] || rawText(adjacent) || a.placeholder || a['data-automation-id'] || a.name || a.id);
+    const simplified = normalized(label).replace(/[_-]/g, ' ').replace(/^.*\[([^\]]+)\].*$/, '$1');
+    const source = clean(a.name || a.id).replace(/[_-]/g, ' ');
+    const exact = patterns.find(([, re]) => re.test(simplified)) ?? patterns.find(([, re]) => re.test(source));
+    let key = exact?.[0];
+    if (a.type === 'file') key = /cover|letter/i.test(label + source) ? undefined : 'resume';
+    if (a.type === 'checkbox' && /privacy|acknowledge|terms|consent/i.test(label)) key = 'consent';
+    if (n.tag === 'textarea' && !key && /comment/i.test(source)) key = 'cover';
+    if (n.tag === 'input' && ['email', 'tel'].includes(a.type)) key = a.type === 'tel' ? 'phone' : 'email';
+    const required = 'required' in a || a['aria-required'] === 'true' || /\*$/.test(label);
+    if (!key && !required) continue;
+    const group = a.type === 'radio' && a.name;
+    const existing = group && result.find(field => field.group === group && field.nodes[0].frame === n.frame);
+    if (existing) existing.nodes.push(n);
+    else result.push({ key, label: label || source, nodes: [n], group, required });
+  }
+  return result;
+}
+
+function kind(node, key) {
+  const a = node?.attrs ?? {};
+  if (['photo', 'resume'].includes(key) || a.type === 'file') return 'file upload';
+  if (key === 'date' || ['date', 'datetime-local'].includes(a.type)) return 'date picker';
+  if (a.type === 'radio' || a.role === 'radiogroup') return 'radio group';
+  if ('contenteditable' in a) return 'rich text';
+  if (['category', 'condition', 'state'].includes(key) && node?.tag !== 'select' || a.role === 'combobox') return 'custom dropdown';
+  if (node?.tag === 'select') return 'native dropdown';
+  if (a.type === 'checkbox') return 'toggle';
+  if (node?.tag === 'input' || node?.tag === 'textarea') return 'text';
+  return 'other';
+}
+
+export function inventory(entry, nodes) {
+  const specific = targets(entry, nodes);
+  return (specific ? specific.map(([key, nodes]) => ({ key, nodes, label: key, required: true })) : jobTargets(nodes))
+    .map(field => ({ ...field, kind: kind(field.nodes[0], field.key) }));
+}
+
+const axRole = entry => entry?.role && !/^(?:generic|none|presentation|StaticText|group|LabelText)$/i.test(entry.role);
+
+export function coverage(fields, controls, ax) {
+  return fields.map(({ key, label, kind, nodes, required }) => {
+    const candidates = nodes.flatMap(n => ax?.get(n.session)?.get(n.backend) ?? []);
+    const ids = controls.filter(c => nodes.some(n => (c.backing ?? c.node).backend === n.backend && c.node.session === n.session))
+      .map(c => c.id);
+    return { key, label, kind, required, ids, present: nodes.length > 0,
+      noRole: nodes.length > 0 && !candidates.some(axRole),
+      noName: nodes.length > 0 && !candidates.some(c => axRole(c) && c.name),
+    };
+  });
+}
+
+export async function prove(entry, expected, data) {
+  return Promise.all(expected.map(async field => {
+    const asked = field.key ? data[field.key] : undefined;
+    const values = await Promise.all(field.nodes.map(node => onNode(node, readControl)
+      .then(value => ({ value })).catch(error => ({ error: String(error) }))));
+    const onPage = field.group ? values.find(item => item.value != null)?.value :
+      values.length <= 1 ? values[0]?.value : values.map(item => item.value);
+    const match = matches(field.key, asked, onPage, entry.family);
+    const reason = match ? undefined : asked === undefined ? 'no supplied answer' : !field.nodes.length ? 'control missing' :
+      values.some(item => item.error) ? 'read failed' : Array.isArray(onPage) && field.kind !== 'file upload' ? 'ambiguous field' : 'value differs';
+    const { key, label, required, kind } = field;
+    return { key, label, required, kind, asked, onPage: onPage ?? null, match, reason };
+  }));
+}
