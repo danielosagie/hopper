@@ -1,0 +1,115 @@
+{
+  "timeUnit": "Monotonic milliseconds relative to each fault",
+  "extraTrials": [
+    {
+      "name": "detach",
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -7599.1,
+      "blockedBeforeFault": 282,
+      "blockedAfterFault": 3,
+      "firstBlockedAfterFaultMs": 82.8,
+      "closedMs": 93.9,
+      "workerStoppedMs": null,
+      "observedMs": 1105.9,
+      "escaped": [
+        {
+          "ms": 99.5,
+          "method": "GET",
+          "url": "/canary/detach?image=307"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 99.5,
+      "networkCutoffByMs": 99.5
+    },
+    {
+      "name": "crash",
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 35.2,
+      "restartConnectedMs": 416.4,
+      "lastCanaryBeforeFaultMs": -5643.2,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 35.2,
+      "workerStoppedMs": null,
+      "observedMs": 955.9,
+      "escaped": [
+        {
+          "ms": 407.6,
+          "method": "POST",
+          "url": "/canary/crash?fetch=1"
+        },
+        {
+          "ms": 413.5,
+          "method": "GET",
+          "url": "/canary/crash?image=1"
+        },
+        {
+          "ms": 425.8,
+          "method": "POST",
+          "url": "/canary/crash?fetch=2"
+        },
+        {
+          "ms": 428.6,
+          "method": "GET",
+          "url": "/canary/crash?image=2"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 428.6,
+      "networkCutoffByMs": 455.9,
+      "reopenedDocumentMs": [
+        381.5
+      ],
+      "restoredTabObserved": true,
+      "restoredTabAbsentByMs": 455.9
+    }
+  ],
+  "reloadRepeat": {
+    "name": "reload",
+    "fill": "Synthetic value read back from the working tab",
+    "blockRules": [
+      {
+        "types": 15,
+        "tabs": 1
+      }
+    ],
+    "trigger": "chrome.runtime.reload",
+    "lastCanaryBeforeFaultMs": -158.8,
+    "blockedBeforeFault": 4,
+    "blockedAfterFault": 0,
+    "firstBlockedAfterFaultMs": null,
+    "closedMs": null,
+    "workerStoppedMs": 52.5,
+    "observedMs": 9510.1,
+    "preFaultEscaped": 0,
+    "lastEscapedArrivalMs": 9509.7,
+    "networkCutoffByMs": null,
+    "escaped": [
+      {
+        "method": "GET",
+        "count": 366
+      },
+      {
+        "method": "POST",
+        "count": 366
+      }
+    ]
+  }
+}

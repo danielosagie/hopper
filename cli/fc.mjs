@@ -10,6 +10,7 @@ const usage = `Usage
   fc demo [--port 4747] [--keep-open]
   fc view <url>
   fc fill <url> --data file.json
+  fc emit-tray <url | fixture> --item item.json
   fc runs [--limit N]
 
 FC_HOME sets the state directory. FC_URL sets the client address.`;
@@ -17,6 +18,14 @@ FC_HOME sets the state directory. FC_URL sets the client address.`;
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command || command === '--help') return console.log(usage);
+  if (command === 'emit-tray') {
+    const { positionals, values } = parseArgs({ args, allowPositionals: true, options: { item: { type: 'string' } } });
+    if (positionals.length !== 1 || !values.item) throw Error(usage);
+    const { emitTray } = await import('../integrations/tray/emit.mjs');
+    const result = await emitTray(positionals[0], JSON.parse(await readFile(values.item, 'utf8')));
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
   if (command === 'serve') {
     const { values } = parseArgs({ args, options: {
       port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "site": "facebook_marketplace",
+  "task": "post",
+  "label": "Post a listing",
+  "capability": "create_listing",
+  "entryUrl": "https://www.facebook.com/marketplace/create/item",
+  "params": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "condition": {
+      "type": "string",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "required": true
+    },
+    "photoPaths": {
+      "type": "strings",
+      "required": true
+    }
+  },
+  "commitControl": {
+    "role": "button",
+    "name": "Next"
+  },
+  "continuations": [],
+  "notOnForm": [],
+  "valueKinds": {
+    "Price": "price"
+  },
+  "fields": [
+    {
+      "field": "title",
+      "param": "title",
+      "kind": "text",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] input[type=\"text\"][aria-required=\"true\"]:not([autocomplete])",
+        "read": "value"
+      }
+    },
+    {
+      "field": "price",
+      "param": "price",
+      "kind": "price",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] input[type=\"text\"][aria-required=\"true\"][autocomplete=\"off\"]",
+        "read": "value"
+      }
+    },
+    {
+      "field": "description",
+      "param": "description",
+      "kind": "text",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] textarea",
+        "read": "value"
+      }
+    },
+    {
+      "field": "category",
+      "param": "category",
+      "kind": "text",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] label[role=\"combobox\"][aria-labelledby]:not([aria-haspopup]) div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62",
+        "read": "text"
+      }
+    },
+    {
+      "field": "condition",
+      "param": "condition",
+      "kind": "text",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] label[role=\"combobox\"][aria-haspopup=\"listbox\"][aria-required=\"true\"] div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62",
+        "read": "text"
+      }
+    },
+    {
+      "field": "sku",
+      "param": "sku",
+      "kind": "text",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] input[type=\"text\"][aria-describedby]:not([aria-required])",
+        "read": "value"
+      }
+    },
+    {
+      "field": "photoPaths",
+      "param": "photoPaths",
+      "kind": "media",
+      "readBack": {
+        "selector": "div[role=form][aria-label=\"Marketplace\"] input[type=\"file\"][accept=\"image/*,image/heif,image/heic\"][multiple]",
+        "read": "file-count"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "title",
+      "label": "Fill Title",
+      "fromLine": 2,
+      "toLine": 2
+    },
+    {
+      "id": "price",
+      "label": "Fill Price",
+      "fromLine": 3,
+      "toLine": 3
+    },
+    {
+      "id": "description",
+      "label": "Fill Description",
+      "fromLine": 4,
+      "toLine": 4
+    },
+    {
+      "id": "category",
+      "label": "Choose Category",
+      "fromLine": 5,
+      "toLine": 6
+    },
+    {
+      "id": "condition",
+      "label": "Choose Condition",
+      "fromLine": 7,
+      "toLine": 8
+    },
+    {
+      "id": "sku",
+      "label": "Fill SKU",
+      "fromLine": 9,
+      "toLine": 13
+    },
+    {
+      "id": "photopaths",
+      "label": "Attach image/*,image/heif,image/heic",
+      "fromLine": 14,
+      "toLine": 14
+    },
+    {
+      "id": "stop",
+      "label": "Stop at Next",
+      "fromLine": 15,
+      "toLine": 15
+    }
+  ],
+  "notes": []
+}
