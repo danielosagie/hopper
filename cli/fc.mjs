@@ -6,7 +6,7 @@ import { createClient } from '../sdk/index.mjs';
 import { defaultDirectory, port } from '../server/config.mjs';
 
 const usage = `Usage
-  fc serve [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
+  fc serve [--adapter playwright|hosted] [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
   fc demo [--port 4747] [--keep-open]
   fc view <url>
   fc fill <url> --data file.json
@@ -19,20 +19,27 @@ async function main() {
   if (!command || command === '--help') return console.log(usage);
   if (command === 'serve') {
     const { values } = parseArgs({ args, options: {
-      port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },
+      adapter: { type: 'string' }, port: { type: 'string' }, 'max-sessions': { type: 'string' }, 'no-model': { type: 'boolean' },
       'model-url': { type: 'string' }, 'no-cloud-verification': { type: 'boolean' },
     } });
     if (values['no-model'] && values['model-url']) throw Error('Choose either --no-model or --model-url.');
-    const { startServer } = await import('../server/index.mjs');
-    const server = await startServer({
+    if (values.adapter && !['playwright', 'hosted'].includes(values.adapter)) throw Error('Set adapter to playwright or hosted.');
+    const { startServer } = values.adapter === 'hosted' ? await import('../hosted/serve.mjs') : await import('../server/index.mjs');
+    const starting = startServer({
       port: values.port === undefined ? port : Number(values.port),
       maxSessions: values['max-sessions'] === undefined ? undefined : Number(values['max-sessions']),
       model: !values['no-model'], cloudVerification: !values['no-model'] && !values['no-cloud-verification'], modelUrl: values['model-url'],
     });
-    const stop = () => server.close().catch(error => { console.error(error.message); process.exitCode = 1; });
+    let stopping = false;
+    const stop = () => {
+      stopping = true;
+      starting.then(server => server.close()).catch(error => { console.error(error.message); process.exitCode = 1; });
+    };
     process.once('SIGTERM', stop);
     process.once('SIGINT', stop);
+    const server = await starting;
     await server.modelReady;
+    if (stopping) return;
     console.log('Form Compiler is listening at ' + server.url);
     console.log('Token file ' + server.tokenPath);
     console.log('Approver credential file ' + server.approverTokenPath);

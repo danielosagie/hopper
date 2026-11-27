@@ -48,7 +48,7 @@ async function call(node, operation, value, labels = [], recordValue) {
     if (operation === 'validateUpload') return;
     return onNode(node, mutate, [...args, labels]);
   }
-  if (operation === 'search') recordValue?.(value);
+  if (operation === 'search') await recordValue?.(value);
   const actsOnClick = ['choose', 'check', 'open'].includes(operation) && node.tag !== 'select';
   const before = actsOnClick && await onNode(node, readClickCount);
   const result = await onNode(node, operation === 'fill' ? guardedFill : guardedMutation, [...args, labels], { isolated: true });
@@ -120,7 +120,7 @@ export class Actor {
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
       kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
     const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
-    this.recordValue?.(applied);
+    await this.recordValue?.(applied);
     let proofTarget = target;
     let recipe;
     let filled;
@@ -264,12 +264,12 @@ export class Actor {
       (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';
-      const clear = geoPicker && this.recordOptionQuery?.(query);
+      const clear = geoPicker && await this.recordOptionQuery?.(query);
       try {
         await call(node, 'search', query, [], this.recordValue);
         await wait(node, options);
       } finally {
-        if (clear) clear();
+        if (clear) await clear();
       }
     };
     let recipe;
