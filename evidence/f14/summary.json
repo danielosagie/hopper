@@ -1,0 +1,1414 @@
+{
+  "kinds": {
+    "file upload": {
+      "f10": {
+        "supplied": 8,
+        "rawProof": 4,
+        "proven": 4
+      },
+      "f14": {
+        "supplied": 16,
+        "rawProof": 9,
+        "proven": 8
+      }
+    },
+    "text": {
+      "f10": {
+        "supplied": 65,
+        "rawProof": 65,
+        "proven": 65
+      },
+      "f14": {
+        "supplied": 120,
+        "rawProof": 119,
+        "proven": 105
+      }
+    },
+    "custom dropdown": {
+      "f10": {
+        "supplied": 19,
+        "rawProof": 18,
+        "proven": 18
+      },
+      "f14": {
+        "supplied": 37,
+        "rawProof": 25,
+        "proven": 24
+      }
+    },
+    "radio group": {
+      "f10": {
+        "supplied": 6,
+        "rawProof": 3,
+        "proven": 3
+      },
+      "f14": {
+        "supplied": 8,
+        "rawProof": 6,
+        "proven": 6
+      }
+    },
+    "native dropdown": {
+      "f10": {
+        "supplied": 3,
+        "rawProof": 2,
+        "proven": 2
+      },
+      "f14": {
+        "supplied": 6,
+        "rawProof": 5,
+        "proven": 4
+      }
+    }
+  },
+  "total": {
+    "fc": {
+      "filled": 172,
+      "proven": 147,
+      "rawProof": 164,
+      "supplied": 187,
+      "modelCalls": 13
+    },
+    "scout": {
+      "filled": 128,
+      "proven": 104,
+      "rawProof": 117,
+      "supplied": 205,
+      "modelCalls": 24
+    }
+  },
+  "matchedTiming": {
+    "forms": 15,
+    "fcMs": 2630.85,
+    "scoutMs": 4617.99
+  },
+  "pairs": [
+    {
+      "name": "Vercel",
+      "url": "https://job-boards.greenhouse.io/vercel/jobs/5752956004",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 5457.38,
+        "filled": 11,
+        "rawProof": 10,
+        "proven": 10,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 12,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 22165.16,
+        "filled": 9,
+        "rawProof": 9,
+        "proven": 9,
+        "modelCalls": 2,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 15,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "Location (City) *",
+          "key": "city",
+          "kind": "custom dropdown"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Figma",
+      "url": "https://job-boards.greenhouse.io/figma/jobs/5458801004",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 1747.04,
+        "filled": 12,
+        "rawProof": 11,
+        "proven": 10,
+        "modelCalls": 0,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 12,
+        "corrected": [
+          {
+            "id": 33,
+            "key": "authorized",
+            "label": "Are you authorized to work in the country for which you applied? *",
+            "onPage": "Yes"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 8508.59,
+        "filled": 9,
+        "rawProof": 9,
+        "proven": 7,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 14,
+        "corrected": [
+          {
+            "id": 31,
+            "key": "location",
+            "label": "From where do you intend to work? *",
+            "onPage": "San Francisco, California, United States"
+          },
+          {
+            "id": 33,
+            "key": "authorized",
+            "label": "Are you authorized to work in the country for which you applied? *",
+            "onPage": "Yes"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Location (City) *",
+          "key": "city",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Additional Information",
+          "key": "cover",
+          "kind": "text"
+        },
+        {
+          "label": "Preferred First Name",
+          "key": "first",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Discord",
+      "url": "https://job-boards.greenhouse.io/discord/jobs/8927168002",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2368.46,
+        "filled": 12,
+        "rawProof": 11,
+        "proven": 11,
+        "modelCalls": 0,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 12,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 9078.27,
+        "filled": 9,
+        "rawProof": 9,
+        "proven": 9,
+        "modelCalls": 2,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 14,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "Location (City) *",
+          "key": "city",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Are you currently based in or willing to relocate to the Bay Area for this position? *",
+          "key": "relocate",
+          "kind": "custom dropdown"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Scale AI",
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4753839005",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 3532.81,
+        "filled": 11,
+        "rawProof": 10,
+        "proven": 10,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 13,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 16842.4,
+        "filled": 10,
+        "rawProof": 10,
+        "proven": 9,
+        "modelCalls": 2,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 16,
+        "corrected": [
+          {
+            "id": 36,
+            "key": "sponsor",
+            "label": "If yes, please provide further explanation below.",
+            "onPage": "No"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Location (City) *",
+          "key": "city",
+          "kind": "custom dropdown"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Anthropic",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/4461450008",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 3207.17,
+        "filled": 12,
+        "rawProof": 11,
+        "proven": 8,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 15,
+        "corrected": [
+          {
+            "id": 27,
+            "key": "years",
+            "label": "When is the earliest you would want to start working with us?",
+            "onPage": "5"
+          },
+          {
+            "id": 29,
+            "key": "years",
+            "label": "Do you have experience selling API or technical products to engineering teams? If yes, please describe in a few sentences. *",
+            "onPage": "5"
+          },
+          {
+            "id": 30,
+            "key": "cover",
+            "label": "Why Anthropic? *",
+            "onPage": "This is synthetic application data for a form compiler test."
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 25123.61,
+        "filled": 11,
+        "rawProof": 8,
+        "proven": 7,
+        "modelCalls": 2,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 15,
+        "corrected": [
+          {
+            "id": 29,
+            "key": "years",
+            "label": "Do you have experience selling API or technical products to engineering teams? If yes, please describe in a few sentences. *",
+            "onPage": "5"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Additional Information",
+          "key": "cover",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://job-boards.greenhouse.io/cloudflare/jobs/8287256",
+      "family": "greenhouse",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2241.6,
+        "filled": 11,
+        "rawProof": 10,
+        "proven": 9,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 11,
+        "corrected": [
+          {
+            "id": 30,
+            "key": "full",
+            "label": "Legal Name (if different than above) *",
+            "onPage": "Taylor Fixture"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 7629.22,
+        "filled": 9,
+        "rawProof": 10,
+        "proven": 8,
+        "modelCalls": 1,
+        "boundary": "Submit application",
+        "status": null,
+        "supplied": 13,
+        "corrected": [
+          {
+            "id": 30,
+            "key": "full",
+            "label": "Legal Name (if different than above) *",
+            "onPage": "Taylor Fixture"
+          },
+          {
+            "id": 36,
+            "key": "sponsor",
+            "label": "Acknowledge/Confirm",
+            "onPage": false
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Location (City) *",
+          "key": "city",
+          "kind": "custom dropdown"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Wealthfront",
+      "url": "https://jobs.lever.co/wealthfront/5ced49b7-c2e6-4e6d-86bd-41c7033e7c3e/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 3881.1,
+        "filled": 13,
+        "rawProof": 13,
+        "proven": 11,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 13,
+        "corrected": [
+          {
+            "id": 2,
+            "key": "location",
+            "label": "Which location are you applying for?",
+            "onPage": "San Francisco, CA"
+          },
+          {
+            "id": 33,
+            "key": "years",
+            "label": "What was your major field of study? ✱",
+            "onPage": "5"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 4325.08,
+        "filled": 9,
+        "rawProof": 9,
+        "proven": 7,
+        "modelCalls": 2,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 15,
+        "corrected": [
+          {
+            "id": 28,
+            "key": "sponsor",
+            "label": "If other, please specify:",
+            "onPage": "No"
+          },
+          {
+            "id": 32,
+            "key": "sponsor",
+            "label": "If other, please specify:",
+            "onPage": "No"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Current location",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "Portfolio URL",
+          "key": "website",
+          "kind": "text"
+        },
+        {
+          "label": "How did you hear about us? ✱",
+          "key": "source",
+          "kind": "radio group"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Palantir",
+      "url": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 4444.97,
+        "filled": 14,
+        "rawProof": 14,
+        "proven": 14,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 14,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 1034.67,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": "SUBMIT APPLICATION",
+        "status": "Error: UserError: “Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed.✱”: 300-choice limit exceeded. Choose on the form.\n    at buildField (<anonymous>:1546:13)\n    at readDocumentFields (<anonymous>:1610:19)\n    at readFieldsInSnapshot (<anonymous>:1646:7)\n    at readFields (<anonymous>:1113:14)\n    at buildSnapshot (<anonymous>:1659:20)\n    at prepareApply (<anonymous>:5195:49)\n    at async globalThis.__f14Fill (<anonymous>:5318:20)",
+        "supplied": 14,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "Resume/CV ✱",
+          "key": "resume",
+          "kind": "file upload"
+        },
+        {
+          "label": "Full name ✱",
+          "key": "full",
+          "kind": "text"
+        },
+        {
+          "label": "Email ✱",
+          "key": "email",
+          "kind": "text"
+        },
+        {
+          "label": "Phone",
+          "key": "phone",
+          "kind": "text"
+        },
+        {
+          "label": "Current location ✱",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "kind": "text"
+        },
+        {
+          "label": "GitHub URL",
+          "key": "github",
+          "kind": "text"
+        },
+        {
+          "label": "Portfolio URL",
+          "key": "website",
+          "kind": "text"
+        },
+        {
+          "label": "Preferred Name | What would you like us to call you?",
+          "key": "first",
+          "kind": "text"
+        },
+        {
+          "label": "Are you legally authorized to work in the country for which you are applying? ✱",
+          "key": "authorized",
+          "kind": "radio group"
+        },
+        {
+          "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, etc.)? ✱",
+          "key": "sponsor",
+          "kind": "radio group"
+        },
+        {
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "key": "source",
+          "kind": "native dropdown"
+        },
+        {
+          "label": "ADDITIONAL INFORMATION",
+          "key": "cover",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Zoox",
+      "url": "https://jobs.lever.co/zoox/85ac55ee-0fdf-4b17-b57f-b09ce0defebe/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2371.63,
+        "filled": 11,
+        "rawProof": 11,
+        "proven": 10,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 12,
+        "corrected": [
+          {
+            "id": 22,
+            "key": "location",
+            "label": "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you obtained such status. ✱",
+            "onPage": "San Francisco, California, United States"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 4004.28,
+        "filled": 7,
+        "rawProof": 7,
+        "proven": 7,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 12,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "Current location",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "What is your preferred first name and last name? If your legal first and last name is your preferred name, you do not need to respond.",
+          "key": "full",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "CMG",
+      "url": "https://jobs.lever.co/cmgx/ef5163da-e1a0-4c70-be08-d6110975f038/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 1677.04,
+        "filled": 11,
+        "rawProof": 11,
+        "proven": 11,
+        "modelCalls": 0,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 11,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 1956.61,
+        "filled": 6,
+        "rawProof": 6,
+        "proven": 6,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 11,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "Current location ✱",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "Portfolio URL",
+          "key": "website",
+          "kind": "text"
+        },
+        {
+          "label": "Other website",
+          "key": "website",
+          "kind": "text"
+        },
+        {
+          "label": "ADDITIONAL INFORMATION",
+          "key": "cover",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Coupa",
+      "url": "https://jobs.lever.co/coupa/71edf131-6098-4b60-b750-2096e29d0c60/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2630.85,
+        "filled": 12,
+        "rawProof": 12,
+        "proven": 12,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 12,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 4617.99,
+        "filled": 12,
+        "rawProof": 12,
+        "proven": 9,
+        "modelCalls": 2,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 15,
+        "corrected": [
+          {
+            "id": 28,
+            "key": "sponsor",
+            "label": "If your role requires it, would you be prepared to work in the office for 2-3 days per week? ✱",
+            "onPage": "No"
+          },
+          {
+            "id": 31,
+            "key": "sponsor",
+            "label": "If yes, please provide their name(s) and department(s) so we can ensure there are no potential conflicts of interest or reporting-line conflicts during the interview process.",
+            "onPage": "No"
+          },
+          {
+            "id": 33,
+            "key": "company",
+            "label": "If yes, please specify the company.",
+            "onPage": "Example Test Company"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Current location",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "Portfolio URL",
+          "key": "website",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Veeva",
+      "url": "https://jobs.lever.co/veeva/83c7b3b4-a840-4452-8478-aaf9a9dd7c1e/apply",
+      "family": "lever",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2304.28,
+        "filled": 9,
+        "rawProof": 9,
+        "proven": 9,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 9,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2427.01,
+        "filled": 8,
+        "rawProof": 8,
+        "proven": 7,
+        "modelCalls": 2,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 12,
+        "corrected": [
+          {
+            "id": 16,
+            "key": "sponsor",
+            "label": "Do you have experience selling within Life Sciences? ✱",
+            "onPage": "No"
+          }
+        ]
+      },
+      "fcOnly": [
+        {
+          "label": "Current location",
+          "key": "location",
+          "kind": "custom dropdown"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Ramp Research",
+      "url": "https://jobs.ashbyhq.com/ramp/f90d32c1-7c10-4161-8913-075e1b423697/application",
+      "family": "ashby",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2799.03,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2787.09,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Ramp Procurement",
+      "url": "https://jobs.ashbyhq.com/ramp/8101bdeb-69ff-4797-838b-7344842b85a4/application",
+      "family": "ashby",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2257.32,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2261.77,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Linear Product",
+      "url": "https://jobs.ashbyhq.com/Linear/0c7c2e26-0a98-42cf-a47c-9a3999fb513b/application",
+      "family": "ashby",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2200.11,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2274.69,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Linear Relations",
+      "url": "https://jobs.ashbyhq.com/Linear/1d652292-04d9-405c-8101-578efd020e94/application",
+      "family": "ashby",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2181.16,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2184.77,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "NanoTemper",
+      "url": "https://nanotemper.jobs.personio.de/job/2745313/apply",
+      "family": "personio",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2916.74,
+        "filled": 7,
+        "rawProof": 6,
+        "proven": 5,
+        "modelCalls": 1,
+        "boundary": "Submit Application",
+        "status": null,
+        "supplied": 8,
+        "corrected": [
+          {
+            "id": 11,
+            "key": "years",
+            "label": "Available from * (required)",
+            "onPage": "5"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 3161.38,
+        "filled": 7,
+        "rawProof": 5,
+        "proven": 5,
+        "modelCalls": 1,
+        "boundary": "Submit Application",
+        "status": null,
+        "supplied": 8,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Pinpoint",
+      "url": "https://workwithus.pinpointhq.com/en/postings/fa79e602-e5a1-4ee7-9cee-3bb2a13eb20a/applications/new",
+      "family": "pinpoint",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 2420.35,
+        "filled": 4,
+        "rawProof": 4,
+        "proven": 4,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 4,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2609.26,
+        "filled": 4,
+        "rawProof": 4,
+        "proven": 4,
+        "modelCalls": 1,
+        "boundary": "SUBMIT APPLICATION",
+        "status": null,
+        "supplied": 4,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Tellent Customer Success",
+      "url": "https://careers.tellent.com/o/customer-success-manager-benelux-4/c/new",
+      "family": "recruitee",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 3862.55,
+        "filled": 5,
+        "rawProof": 4,
+        "proven": 4,
+        "modelCalls": 1,
+        "boundary": "Send",
+        "status": null,
+        "supplied": 7,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 3590.72,
+        "filled": 5,
+        "rawProof": 5,
+        "proven": 4,
+        "modelCalls": 2,
+        "boundary": "Send",
+        "status": null,
+        "supplied": 7,
+        "corrected": [
+          {
+            "id": 24,
+            "key": "authorized",
+            "label": "Do you have legal right to work in the country where this role is based? (e.g., EU citizenship, HSM, orientation visa, valid permit)? *",
+            "onPage": "Yes"
+          }
+        ]
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Torus",
+      "url": "https://ats.rippling.com/torus/jobs/fb60fc4c-a49e-42cd-9e00-af931fd90e8a/apply",
+      "family": "rippling",
+      "inSample": true,
+      "fc": {
+        "elapsedMs": 12962.07,
+        "filled": 17,
+        "rawProof": 17,
+        "proven": 9,
+        "modelCalls": 1,
+        "boundary": "Apply",
+        "status": null,
+        "supplied": 22,
+        "corrected": [
+          {
+            "id": 19,
+            "key": "resume",
+            "label": "remove",
+            "onPage": [
+              "anorha-test.pdf"
+            ]
+          },
+          {
+            "id": 21,
+            "key": "first",
+            "label": "Preferred name (if different from your legal name)?",
+            "onPage": "Taylor"
+          },
+          {
+            "id": 22,
+            "key": "salary",
+            "label": "What is your desired pay range?",
+            "onPage": "100000"
+          },
+          {
+            "id": 24,
+            "key": "github",
+            "label": "Learn more about our mission.",
+            "onPage": "https://github.com/anorha-test-example"
+          },
+          {
+            "id": 26,
+            "key": "linkedin",
+            "label": "Learn more about our values and guiding principles on our career page",
+            "onPage": "https://www.linkedin.com/in/anorha-test-example"
+          },
+          {
+            "id": 27,
+            "key": "city",
+            "label": "Your address",
+            "onPage": "San Francisco"
+          },
+          {
+            "id": 28,
+            "key": "state",
+            "label": "field-83",
+            "onPage": "California"
+          },
+          {
+            "id": 60,
+            "key": "email",
+            "label": "No",
+            "onPage": "form-compiler@example.com"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 31425.06,
+        "filled": 13,
+        "rawProof": 6,
+        "proven": 6,
+        "modelCalls": 2,
+        "boundary": "Apply",
+        "status": null,
+        "supplied": 20,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "remove",
+          "key": "resume",
+          "kind": "file upload"
+        },
+        {
+          "label": "Current company",
+          "key": "company",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "key": "location",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "LearnWorlds",
+      "url": "https://apply.workable.com/learnworlds/j/F36A3D8DAB/apply/",
+      "family": "workable",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 4103.5,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 4246.64,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Tellent Careers",
+      "url": "https://careers.tellent.com/o/people-operations-specialist-2/c/new",
+      "family": "recruitee",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 2691.65,
+        "filled": 5,
+        "rawProof": 5,
+        "proven": 4,
+        "modelCalls": 1,
+        "boundary": "Write it here instead",
+        "status": null,
+        "supplied": 7,
+        "corrected": [
+          {
+            "id": 16,
+            "key": "phone",
+            "label": "Phone number *",
+            "onPage": "+41 55 550 14 3"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 3306.82,
+        "filled": 4,
+        "rawProof": 4,
+        "proven": 4,
+        "modelCalls": 1,
+        "boundary": "Write it here instead",
+        "status": null,
+        "supplied": 6,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Teamtailor",
+      "url": "https://career.teamtailor.com/jobs/8786914-integration-success-specialist/applications/new",
+      "family": "teamtailor",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 2643.7,
+        "filled": 7,
+        "rawProof": 7,
+        "proven": 7,
+        "modelCalls": 1,
+        "boundary": null,
+        "status": null,
+        "supplied": 7,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 3214.58,
+        "filled": 9,
+        "rawProof": 5,
+        "proven": 5,
+        "modelCalls": 1,
+        "boundary": null,
+        "status": null,
+        "supplied": 7,
+        "corrected": []
+      },
+      "fcOnly": [
+        {
+          "label": "How many years of experience do you have in this or in a similar role? * Required",
+          "key": "years",
+          "kind": "text"
+        },
+        {
+          "label": "Cover letter",
+          "key": "cover",
+          "kind": "text"
+        }
+      ],
+      "scoutOnly": []
+    },
+    {
+      "name": "Nexthink",
+      "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Nexthink/publication/761606f1-c53e-4552-9cdf-4e20c58e0790?dcr_ci=Nexthink",
+      "family": "smartrecruiters",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 7532.66,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "HTTP 403",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 7487.42,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "HTTP 403",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "SUBSCRIBE",
+      "url": "https://subscribe.breezy.hr/p/f86d94a45ae0-senior-software-engineer/apply",
+      "family": "breezy",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 702.45,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 702.28,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "ReThink",
+      "url": "https://rethink.applytojob.com/apply/jobs/details/c7rqyUqXKa",
+      "family": "jazzhr",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 2121.11,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 1,
+        "boundary": null,
+        "status": "Error: No relevant navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 1098.95,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "Luciq",
+      "url": "https://instabug.bamboohr.com/careers/33",
+      "family": "bamboohr",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 3336.57,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: No eligible navigation action",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": 2365.22,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "form unavailable",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "RethinkFirst",
+      "url": "https://rethink.applytojob.com/apply/c7rqyUqXKa/Accounts-Payable-Specialist",
+      "family": "jazzhr",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 4119.62,
+        "filled": 11,
+        "rawProof": 10,
+        "proven": 9,
+        "modelCalls": 1,
+        "boundary": null,
+        "status": null,
+        "supplied": 12,
+        "corrected": [
+          {
+            "id": 14,
+            "key": "postal",
+            "label": "Address *",
+            "onPage": "94103"
+          }
+        ]
+      },
+      "scout": {
+        "elapsedMs": 3472.36,
+        "filled": 10,
+        "rawProof": 10,
+        "proven": 9,
+        "modelCalls": 1,
+        "boundary": null,
+        "status": null,
+        "supplied": 13,
+        "corrected": [
+          {
+            "id": 21,
+            "key": "last",
+            "label": "Who referred you to this position? Enter their first and last name here.",
+            "onPage": "Fixture"
+          }
+        ]
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    },
+    {
+      "name": "CoVet",
+      "url": "https://ats.rippling.com/covetcareers/jobs/ea24bbfe-4282-4e52-bc13-d8da19f3a6d6/apply",
+      "family": "rippling",
+      "inSample": false,
+      "fc": {
+        "elapsedMs": 1295.2,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: Error: Document outside this run's load reservation at https://ats.rippling.com/covetcareers/jobs",
+        "supplied": 0,
+        "corrected": []
+      },
+      "scout": {
+        "elapsedMs": null,
+        "filled": 0,
+        "rawProof": 0,
+        "proven": 0,
+        "modelCalls": 0,
+        "boundary": null,
+        "status": "Error: Document outside this run's load reservation at https://ats.rippling.com/covetcareers/jobs",
+        "supplied": 0,
+        "corrected": []
+      },
+      "fcOnly": [],
+      "scoutOnly": []
+    }
+  ]
+}
