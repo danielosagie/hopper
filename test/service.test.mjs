@@ -14,6 +14,10 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
   const account = 'https://fixture.invalid/account';
   const submit = 'https://fixture.invalid/dispatched-submit';
   const unresolved = 'https://fixture.invalid/unresolved';
+  const jqueryui = {
+    url: 'https://fixture.invalid/jqueryui', data: { date: '2026-12-08' }, expected: 1,
+  };
+  const calendar = await readFile(new URL('../fixtures/jqueryui-offline.html', import.meta.url), 'utf8');
   const resolveEntry = url => url === account ? { fixture: 'account',
     html: '<h1>Sign in to apply</h1><label>Email <input type=email></label><label>Password <input type=password></label>' } :
     url === submit ? { fixture: 'guard', html: `<form action="/submit"><label>Email<input type="email" required></label>
@@ -21,6 +25,8 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       fetch('/submit',{method:'POST'}).catch(()=>{}); fetch('/submit').catch(()=>{}); document.forms[0].requestSubmit();
     };</script>` } : url === unresolved ? {
       fixture: 'unresolved', html: '<form><label>Favorite fruit<input required></label><button>Submit</button></form>',
+    } : url === jqueryui.url ? {
+      id: 'custom-jqueryui', family: 'custom', company: 'jQuery UI', fixture: 'jqueryui', html: calendar,
     } : resolveOffline(url);
   let server;
   t.after(async () => {
@@ -54,7 +60,7 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
   });
 
   await t.test('proves all fixture fields and stores zero submits with trace and PNG', async () => {
-    for (const { url, data, expected } of offline) {
+    for (const { url, data, expected } of [...offline, jqueryui]) {
       const result = await fc.fill(url, data);
       const run = await fc.runs.get(result.runId);
       assert.equal(run.status, 'passed', JSON.stringify({ url, gate: run.gate, failure: run.failure, proof: run.proof }));
@@ -75,7 +81,9 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       completed.push(run);
     }
     const site = await fc.sites.get('fixture.invalid');
-    assert.equal(site.forms.length, 4);
+    assert.equal(completed.at(-1).proof[0].onPage, '12/08/2026');
+    assert.equal(completed.at(-1).steps.find(step => step.phase === 'act').actions[0].recipe.family, 'jQuery UI');
+    assert.equal(site.forms.length, 5);
     assert.equal(site.passRate, 1);
     assert.ok(site.plans.length);
     assert.ok(site.recipes.some(recipe => recipe.family === 'Select2'));
@@ -173,7 +181,7 @@ test('dry fill API, browser sessions, dashboard and durable traces', async t => 
       assert.ok(store.cache.forms.size > 28);
       assert.ok(store.cache.sections.size > 0);
       assert.ok(store.recipes.has('jQuery UI'));
-      assert.equal(store.site('fixture.invalid').forms.length, 7);
+      assert.equal(store.site('fixture.invalid').forms.length, 8);
     } finally {
       store.close();
     }
