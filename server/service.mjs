@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { remember } from '../src/browser.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { createEngine, describeUrl, validateData } from './engine.mjs';
+import { navigate, navigationGoal } from './navigation.mjs';
 import { notFound } from './errors.mjs';
 
 function disposition(result, safety, id) {
@@ -18,7 +19,7 @@ function disposition(result, safety, id) {
     field: (field ?? missing)?.label ?? null } : null };
 }
 
-export function createService({ directory, pool, store, ask, resolveEntry, sessionIdleMs = 300000 }) {
+export function createService({ directory, pool, store, ask, resolveEntry, admitNavigation, navigationDiagnostics, navigationReplay, sessionIdleMs = 300000 }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
   const sessions = new Map();
 
@@ -116,6 +117,40 @@ export function createService({ directory, pool, store, ask, resolveEntry, sessi
   }
 
   return {
+    async navigate(url, goal, data = {}, request) {
+      const site = describeUrl(url);
+      const plan = navigationGoal(goal, data);
+      const id = randomUUID();
+      const startedAt = new Date().toISOString();
+      const lease = await pool.acquire({ ...request, url: site.url });
+      let result;
+      let audit;
+      try {
+        store.create({ id, host: site.host, kind: 'navigate', startedAt, url: site.url });
+        await lease.target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
+        result = await navigate({ target: lease.target, url: site.url, goal, data, plan, store, ask,
+          diagnostics: navigationDiagnostics, replay: navigationReplay?.() });
+        audit = await lease.target.navigationAudit();
+      } finally {
+        await lease.release();
+      }
+      const { edges, terminal, ...trace } = result;
+      const reason = trace.error ?? trace.gate ?? (!audit.verified ? 'Browser safety could not be verified' : null);
+      const status = trace.reached && audit.verified ? 'passed' : trace.gate ? 'gated' : 'error';
+      const failure = reason ? { runId: id, reason, kind: null } : null;
+      const steps = trace.pages.map((page, index) => {
+        const action = trace.path[index];
+        return { phase: 'navigate', view: page.view,
+          actions: action ? [{ ...action.action, source: action.source }] : [],
+          timing: page.compile ?? page.load, tokens: page.tokens };
+      });
+      const response = { runId: id, status, ...trace, safety: audit };
+      store.save(id, { status, totalMs: trace.timings.total.ms,
+        metadata: { url: site.url, goal, modelCalls: trace.modelCalls, map: trace.map, failure },
+        trace: response, steps, edges: audit.verified ? edges : [], navigationGoal: plan.key,
+        terminal: audit.verified ? terminal : null });
+      return response;
+    },
     async fill(url, data, mode, request) {
       validateData(data, mode);
       const { run } = await open(url, 'fill', request);

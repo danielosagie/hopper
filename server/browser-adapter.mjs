@@ -2,6 +2,7 @@ import { launch } from '../src/browser.mjs';
 import { observe } from '../src/observe.mjs';
 import { fence, installClickFence } from '../src/guard.mjs';
 import { installFileProof } from '../src/file-proof.mjs';
+import { getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
 import { pause } from '../src/timing.mjs';
 
 // A checkout owns one clean browser target. The compiler consumes snapshots with
@@ -18,6 +19,19 @@ export async function playwrightBrowser() {
         const page = await context.newPage();
         const sessions = new Map();
         let network;
+        let navigation;
+        async function readNavigation(url) {
+          try {
+            const landing = await navigation.load(url);
+            if (new URL(landing.url).hostname === 'jobs.ashbyhq.com' && landing.status < 400) {
+              await page.locator('main a, main form, [class*="ashby-job-posting"]').first()
+                .waitFor({ state: 'attached', timeout: 2000 }).catch(() => {});
+            }
+            return landing;
+          } finally {
+            navigation.freeze();
+          }
+        }
         return {
           async navigate(entry) {
             network = await fence(context, entry);
@@ -35,6 +49,22 @@ export async function playwrightBrowser() {
               network.freeze();
             }
           },
+          async startNavigation(options) {
+            navigation = await navigationFence(context, page, options);
+          },
+          readNavigation,
+          async followNavigation(action, query) {
+            if (action.op === 'link') return readNavigation(action.href);
+            if (action.op === 'search') return readNavigation(await getSearchUrl(action.node, query));
+            await openMenu(action);
+            return { url: page.url(), networkMs: 0 };
+          },
+          async navigationSizes() {
+            const [html, ax] = await Promise.all([page.content(),
+              page.locator('body').ariaSnapshot({ timeout: 2500 }).catch(() => undefined)]);
+            return { html, ax };
+          },
+          navigationAudit: () => navigation.audit(),
           get optionReads() { return network?.reads; },
           snapshot: listeners => observe(page, sessions, listeners),
           screenshot: () => page.screenshot({ timeout: 4000 }),

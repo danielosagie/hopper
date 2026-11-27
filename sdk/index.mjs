@@ -23,6 +23,8 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
   }
   return {
     fill: (url, data) => request('/v1/fill', 'POST', { url, data, mode: 'dry' }),
+    navigate: (url, goal, data) => request('/v1/navigate', 'POST', { url, goal, data }),
+    siteMap: () => request('/v1/site-map'),
     async session(url) {
       const { sessionId, view } = await request('/v1/sessions', 'POST', { url });
       const path = '/v1/sessions/' + encodeURIComponent(sessionId);

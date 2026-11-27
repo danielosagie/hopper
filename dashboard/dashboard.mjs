@@ -81,7 +81,7 @@ function failureText(failure) {
 
 function runsTable(runs) {
   return table(['Run', 'Type', 'Status', 'Time', 'Started'], runs.map(run =>
-    [runLink(run), run.kind === 'fill' ? 'Dry fill' : 'Session', status(run.status),
+    [runLink(run), ({ fill: 'Dry fill', navigate: 'Navigation', session: 'Session' })[run.kind] ?? run.kind, status(run.status),
       ms(run.totalMs), new Date(run.startedAt).toLocaleString()]));
 }
 
@@ -134,6 +134,40 @@ function sitePage(site) {
     section('Site plans', site.plans.length ? [plansTable(site.plans)] : [], 'No cached plans.'),
     section('Site recipes', site.recipes.length ? [recipesTable(site.recipes)] : [], 'No widget recipes.'),
     section('Recent runs', site.runs.length ? [runsTable(site.runs)] : [], 'No runs yet.'));
+}
+
+function siteMapPage({ edges, runs }) {
+  screen.append(element('h1', 'Site map'));
+  const groups = Map.groupBy(edges, edge => edge.family);
+  const families = [...groups].map(([family, transitions]) => {
+    const content = table(['From', 'Action', 'Selection', 'To', 'Observations'], transitions.map(edge => [
+      edge.from.name + ' ' + edge.from.path, edge.locator.op,
+      edge.locator.application ? 'Application form' : edge.locator.label ?? edge.locator.name ??
+        ({ title: 'First title match', first: 'First result', 'exact title': 'Requested title' })[edge.locator.choice] ?? edge.locator.choice,
+      edge.to.name + ' ' + edge.to.path, edge.observations,
+    ]));
+    const group = details(family + ' · ' + countLabel(transitions.length, 'edge'), [content]);
+    group.open = true;
+    return group;
+  });
+  screen.append(...(families.length ? families : [empty('No navigation paths recorded.')]),
+    section('Navigation runs', runs.length ? [table(['Run', 'Goal', 'Status', 'Map steps', 'Model calls', 'Time'], runs.map(run => [
+      runLink(run), run.goal, status(run.status), run.map && run.map.matched + ' / ' + run.map.steps, run.modelCalls, ms(run.totalMs),
+    ]))] : [], 'No navigation runs yet.'));
+}
+
+function navigationRun(run) {
+  screen.append(element('p', run.goal), section('Path', run.path.length ? [table(
+    ['From', 'Action', 'Source', 'To'], run.path.map(step => [
+      step.fromUrl, step.action.label, step.source, step.toUrl,
+    ]))] : [], 'No steps taken.'));
+  screen.append(section('Final page', run.view ? [element('pre', run.view.text)] : [], 'No page compiled.'));
+  screen.append(section('Visited pages', run.pages.length ? [table(
+    ['URL', 'View tokens', 'Load time', 'Compile time', 'Start load', 'End load'], run.pages.map(page => [
+      page.url, page.tokens?.view, ms(page.load?.ms), ms(page.compile?.ms), page.load?.start.loadavg, page.load?.end.loadavg,
+    ]))] : [], 'No pages visited.'));
+  screen.append(section('Timings and load', [timingTable(run.timings)]));
+  if (run.failure) screen.append(section('Failure', [element('p', failureText(run.failure))]));
 }
 
 const phaseLabel = { open: 'Open and compile', view: 'View', bind: 'Bind', act: 'Act', prove: 'Prove' };
@@ -195,6 +229,7 @@ function runPage(run) {
   const meta = element('p', undefined, 'meta');
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
+  if (run.kind === 'navigate') return navigationRun(run);
   const proof = run.proof ?? [];
   screen.append(section('Field proof', proof.length ? [table(['Question', 'Kind', 'Asked', 'On page', 'Match'], proof.map(field => [
     field.label || 'Field ' + field.id, field.kind, field.asked, field.onPage,
@@ -235,11 +270,12 @@ async function render() {
   showMessage('Loading…');
   try {
     const [page, id] = location.hash.slice(1).split('/');
-    const path = page === 'runs' && id ? '/v1/runs/' + id : page === 'sites' && id ? '/v1/sites/' + id : '/v1/sites';
+    const path = page === 'site-map' ? '/v1/site-map' : page === 'runs' && id ? '/v1/runs/' + id : page === 'sites' && id ? '/v1/sites/' + id : '/v1/sites';
     const result = await api(path);
     if (request !== generation) return;
     showMessage();
-    if (page === 'runs' && id) runPage(result);
+    if (page === 'site-map') siteMapPage(result);
+    else if (page === 'runs' && id) runPage(result);
     else if (page === 'sites' && id) sitePage(result);
     else sitesPage(result);
   } catch (error) {

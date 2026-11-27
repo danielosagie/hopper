@@ -84,6 +84,13 @@ function routes({ service, store, directory, token, server }) {
         const { url, data, mode } = await body(request);
         return send(response, 200, await service.fill(url, data, mode, source));
       }
+      if (method === 'POST' && path === '/v1/navigate') {
+        const { url, goal, data } = await body(request);
+        return send(response, 200, await service.navigate(url, goal, data, source));
+      }
+      if (method === 'GET' && path === '/v1/site-map') {
+        return send(response, 200, { edges: store.navigationEdges(), runs: store.navigationRuns() });
+      }
       if (parts[0] !== 'v1') throw notFound('Route');
       if (name === 'sessions' && id) {
         if (method === 'GET' && operation === 'view' && parts.length === 4) return send(response, 200, await service.view(id));
@@ -139,7 +146,7 @@ function routes({ service, store, directory, token, server }) {
 
 export async function startServer({
   directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, ask, resolveEntry, sessionIdleMs, migrate = true,
+  model = true, modelUrl, ask, resolveEntry, sessionIdleMs, migrate = true, admitNavigation, navigationDiagnostics = false, navigationReplay,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -153,7 +160,7 @@ export async function startServer({
   const server = createServer();
   try {
     pool = await browserPool(await playwrightBrowser(), maxSessions);
-    service = createService({ directory, pool, store, ask: ask ?? binder.ask, resolveEntry, sessionIdleMs });
+    service = createService({ directory, pool, store, ask: ask ?? binder.ask, resolveEntry, sessionIdleMs, admitNavigation, navigationDiagnostics, navigationReplay });
     server.on('request', routes({ service, store, directory, token, server }));
     await new Promise((resolve, reject) => {
       server.once('error', reject);

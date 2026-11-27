@@ -51,6 +51,14 @@ export function openStore(directory, { migrate = true } = {}) {
     CREATE TABLE IF NOT EXISTS recipes (family TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS plan_sites (host TEXT, hash TEXT REFERENCES plans(hash), PRIMARY KEY (host, hash));
     CREATE TABLE IF NOT EXISTS recipe_sites (host TEXT, family TEXT REFERENCES recipes(family), PRIMARY KEY (host, family));
+    CREATE TABLE IF NOT EXISTS navigation_edges (
+      family TEXT NOT NULL, goal TEXT NOT NULL, origin TEXT NOT NULL, locator TEXT NOT NULL,
+      destination TEXT NOT NULL, payload TEXT NOT NULL, observations INTEGER NOT NULL,
+      PRIMARY KEY (family, goal, origin, locator, destination)
+    );
+    CREATE TABLE IF NOT EXISTS navigation_goals (
+      goal TEXT NOT NULL, destination TEXT NOT NULL, PRIMARY KEY (goal, destination)
+    );
     CREATE TABLE IF NOT EXISTS forms (
       host TEXT, fingerprint TEXT, sections TEXT NOT NULL, PRIMARY KEY (host, fingerprint)
     );
@@ -75,6 +83,9 @@ export function openStore(directory, { migrate = true } = {}) {
       throw error;
     }
   };
+  function insertStep(id, sequence, { screenshot, ...step }) {
+    run('INSERT INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
+  }
   const insertSection = section => run('INSERT OR IGNORE INTO section_bindings VALUES (?, ?)', section.hash, pack(section));
   const insertPlan = (plan, hosts) => {
     for (const section of plan.sections) if (section.bindings?.every(Boolean)) insertSection(section);
@@ -179,13 +190,19 @@ export function openStore(directory, { migrate = true } = {}) {
     create({ id, host, kind, startedAt, url }) {
       run('INSERT INTO runs VALUES (?, ?, NULL, ?, ?, ?, NULL, ?, ?)', id, host, kind, 'running', startedAt, pack({ ownerPid: process.pid, url }), pack({ url }));
     },
-    step(id, sequence, { screenshot, ...step }) {
-      run('INSERT INTO steps VALUES (?, ?, ?, ?, ?)', id, sequence, step.phase, screenshot?.path ?? null, pack({ ...step, screenshot }));
-    },
-    save(id, { host, fingerprint, status, totalMs, metadata, trace, plan, cacheHash, recipeFamilies, recipes }) {
+    step: insertStep,
+    save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, cacheHash,
+      recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [] }) {
       atomic(() => {
         run('UPDATE runs SET fingerprint = ?, status = ?, totalMs = ?, metadata = ?, trace = ? WHERE id = ?',
           fingerprint, status, totalMs, pack({ ...metadata, ownerPid: process.pid }), pack(trace), id);
+        for (const [index, step] of steps.entries()) insertStep(id, index + 1, step);
+        for (const edge of edges) {
+          run(`INSERT INTO navigation_edges VALUES (?, ?, ?, ?, ?, ?, 1)
+            ON CONFLICT (family, goal, origin, locator, destination) DO UPDATE SET observations = observations + 1`,
+          edge.family, edge.goal, edge.from.id, pack(edge.locator), edge.to.id, pack(edge));
+        }
+        if (terminal) run('INSERT OR IGNORE INTO navigation_goals VALUES (?, ?)', navigationGoal, terminal.id);
         if (fingerprint) {
           run('INSERT INTO forms VALUES (?, ?, ?) ON CONFLICT (host, fingerprint) DO UPDATE SET sections = excluded.sections WHERE excluded.sections <> ?',
             host, fingerprint, pack(trace.sections ?? []), '[]');
@@ -203,6 +220,14 @@ export function openStore(directory, { migrate = true } = {}) {
         }
       });
     },
+    navigationEdges(goal) {
+      const rows = goal === undefined ?
+        all('SELECT payload, observations FROM navigation_edges ORDER BY family, goal, origin, locator') :
+        all('SELECT payload, observations FROM navigation_edges WHERE goal = ? ORDER BY observations DESC, rowid', goal);
+      return rows.map(row => ({ ...parse(row.payload), observations: row.observations }));
+    },
+    navigationTerminals: goal => all('SELECT destination FROM navigation_goals WHERE goal = ?', goal).map(row => row.destination),
+    navigationRuns: () => summaries("WHERE kind = 'navigate' ORDER BY startedAt DESC, rowid DESC LIMIT 50"),
     get(id) {
       const row = get('SELECT * FROM runs WHERE id = ?', id);
       if (!row) return;

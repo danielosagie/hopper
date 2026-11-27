@@ -64,3 +64,19 @@ try {
 ```
 
 Session actions use `fill`, `choose`, `check`, `date` and `upload`. An upload also takes `key: 'resume'` or `key: 'photo'`. Session IDs also identify their traces. A session releases its browser context when closed or after five idle minutes. The service accepts dry fills and blocks submissions.
+
+## Read-only navigation
+
+Send a URL and goal to `POST /v1/navigate` with the local bearer token. To specify a search term or title separately, use `data.query` or `data.title`.
+
+```js
+const run = await fc.navigate(
+  'https://job-boards.greenhouse.io/reddit',
+  'Open the application for the first job whose title contains "Engineer".',
+);
+console.log(run.status, run.runId, run.view?.url, run.modelCalls, run.map);
+```
+
+The response includes the final view, each visited page, the action path, model calls, timing and the browser audit. Each timing includes host load samples. Network time spans the browser's document loads through DOM readiness. The dashboard's **Site map** shows the learned transitions and navigation runs. `GET /v1/site-map` returns the same data. `GET /v1/runs/:id` returns a saved run.
+
+Navigation follows observed public links and loads the URLs described by GET search forms. Menus and tabs open while the request fence is closed. An application can be the destination of a public link. Navigation blocks account pages, POST forms, and commit controls. The model can choose an eligible numbered action, and the runtime checks the resulting page before it counts a map step.

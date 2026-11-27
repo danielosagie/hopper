@@ -23,6 +23,7 @@ button:hover, summary:hover { background: var(--soft); }
   min-height: 63px; padding: 0 clamp(1rem, 4vw, 3rem); display: flex; align-items: center;
   gap: 2rem; border-bottom: 1px solid var(--line);
 }
+.top nav { display: flex; gap: 1rem; }
 .top a { text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 .brand { font-weight: 700; color: var(--ink); }
