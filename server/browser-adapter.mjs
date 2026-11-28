@@ -208,9 +208,9 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             if (!continuationKey || !before.verified) throw Error('The continuation guard could not be verified');
             if (plain) {
               if (control.frameSlot !== '0:0') throw Error('Select a continuation in the main document');
-              const signature = `() => JSON.stringify([location.href, [...document.querySelectorAll('button,input,textarea,select,[role=button],[role=combobox]')]
+              const signature = () => JSON.stringify([location.href, [...document.querySelectorAll('button,input,textarea,select,[role=button],[role=combobox]')]
                 .filter(el => el.getClientRects().length && !el.matches(':disabled,[type=hidden]'))
-                .map(el => [el.localName, el.type, el.name, el.id, el.getAttribute('aria-label'), el.innerText?.trim()])])`;
+                .map(el => [el.localName, el.type, el.name, el.id, el.getAttribute('aria-label'), el.innerText?.trim()])]);
               const initial = await page.evaluate(signature);
               const url = page.url();
               const { advanced, changed } = await navigation.advance(async record => {
@@ -230,14 +230,13 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
                 blockedClicks: after.blockedClicks - before.blockedClicks,
                 blockedFormSubmits: after.blockedFormSubmits - before.blockedFormSubmits,
                 writeAttempts: after.writeAttempts - before.writeAttempts,
-                frozenAttempts: after.frozenAttempts - before.frozenAttempts,
                 writesReleased: after.writesReleased - before.writesReleased };
               const postForm = proof.blockedFormSubmits && await onNode(control, function () {
                 return this.form?.method === 'post';
               }, [], { isolated: true }).catch(() => false);
               const need = proof.writeAttempts || postForm && proof.blockedFormSubmits ? stepSaveNeed : undefined;
               const verified = after.verified && advanced && proof.guardClicks === 1 && changed && !need && !proof.blockedClicks &&
-                !proof.blockedFormSubmits && !proof.writesReleased && !(navigation.hasWritten() && proof.frozenAttempts);
+                !proof.blockedFormSubmits && !proof.writesReleased;
               return { verified, proof, need, ...(url !== page.url() && { url: page.url() }),
                 error: verified || need ? undefined : 'The next step did not open safely' };
             }
