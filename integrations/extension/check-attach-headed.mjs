@@ -185,11 +185,11 @@ async function pairFromPopup(app, extensionId) {
   const base = `chrome-extension://${extensionId}/`;
   const port = new URL(service.url).port;
   await clickIcon(app, [99, 113, 122]);
-  // Chromium exposes the native toolbar popup as a CDP target, outside Playwright's pages.
+  // The native popup is outside Playwright's pages. CDP reports its URL before the document loads.
   const target = await eventually(async () => {
     const { targetInfos } = await app.cdp.send('Target.getTargets');
-    return targetInfos.find(row => row.url === base + 'popup.html');
-  }, 'Hopper toolbar popup');
+    return targetInfos.find(row => row.url === base + 'popup.html' && row.title === 'Hopper');
+  }, 'Hopper toolbar popup document');
   const { sessionId } = await app.cdp.send('Target.attachToTarget', { targetId: target.targetId, flatten: false });
   const replies = on(app.cdp, 'Target.receivedMessageFromTarget', { signal: AbortSignal.timeout(20000) });
   const expression = `new Promise((resolve, reject) => {
