@@ -57,14 +57,20 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       response.setHeader('Content-Type', 'text/html');
       return response.end('<title>Directory</title><h1>Directory</h1><p>More fixture prose.</p><a href="/directory?page=2" rel="next">Next</a>');
     }
+    if (request.url === '/guide' || request.url === '/store' || request.url === '/contact') {
+      const title = { '/guide': 'API guide', '/store': 'Studio', '/contact': 'Contact' }[request.url];
+      response.setHeader('Content-Type', 'text/html');
+      return response.end(`<title>${title}</title><h1>${title}</h1><a href="/contact">Contact</a>`);
+    }
     response.setHeader('Content-Type', 'text/html');
     response.end(`<!doctype html><title>Fixture</title><main><h1>Demo</h1>
       <p>Visible fixture prose.</p><p hidden>Hidden text.</p>
       <div tabindex="0" role="application"><canvas width="80" height="50"></canvas><p>Press Escape to finish editing.</p></div>
-      <ul><li><a href="/directory">Directory</a></li><li><a href="/private">Private</a></li></ul>
+      <ul><li><a href="/directory">Directory</a></li><li><a href="/private">Private</a></li>
+      <li><a href="/guide">Guide</a></li><li><a href="/store">Website</a></li></ul><h2>Guide</h2>
       <table><tr><th>Service</th><th>Time</th></tr><tr><td>Cinder</td><td>15</td></tr></table>
       <form method="post" action="/commit"><label>Full name <input name="name"></label>
-      <label>Resume <input type="file" name="resume"></label><button type="submit">Submit form</button></form>
+      <label>Resume <input type="file" name="resume" required></label><button type="submit">Submit form</button></form>
       <button id="fetch-test">Test fetch</button><button id="beacon-test">Test beacon</button>
       <button id="native-test">Test form path</button><button>Commit</button>
       <script>
@@ -114,7 +120,11 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const call = (name, args) => rpc('tools/call', { name: 'hopper_' + name, arguments: args });
   const text = result => result.content[0].text;
   await rpc('initialize', { protocolVersion: '2025-11-25' });
-  const initial = text(await call('see', { url }));
+  const opening = await call('see', { url });
+  const initial = text(opening);
+  const fixture = { url: url + '/', title: 'Fixture' };
+  const directoryVisit = { url: url + '/directory', title: 'Directory' };
+  assert.deepEqual(opening.structuredContent.visited, [fixture]);
   assert.match(initial, /Demo/);
   assert.match(initial, /Visible fixture prose/);
   assert.doesNotMatch(initial, /Hidden text/);
@@ -140,12 +150,14 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const follow = await call('act', { sessionId, op: 'follow', ref: link });
   assert.equal(follow.isError, undefined, text(follow));
   assert.equal(JSON.parse(text(follow)).url, url + '/directory');
+  assert.deepEqual(JSON.parse(text(follow)).visited, [fixture, directoryVisit]);
   assert.match(JSON.parse(text(follow)).view, /More fixture prose/);
   assert.ok(requests.some(([method, path, destination]) => method === 'GET' && path === '/directory' && destination === 'document'));
   const script = code => call('code', { sessionId, code });
   const pageTwo = await script("await page.getByRole('link', {name: /next/i}).click(); await page.waitForLoadState(); return page.url();");
   assert.equal(pageTwo.isError, undefined, text(pageTwo));
   assert.equal(JSON.parse(text(pageTwo)).result, url + '/directory?page=2');
+  assert.equal(JSON.parse(text(pageTwo)).visited.at(-1).url, url + '/directory?page=2');
   assert.equal(JSON.parse(text(await call('act', { sessionId, op: 'back' }))).url, url + '/directory');
   const back = await call('act', { sessionId, op: 'back' });
   assert.equal(JSON.parse(text(back)).url, url + '/');
@@ -206,9 +218,15 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
 
   const extracted = await call('extract', { sessionId, schema: { type: 'object', required: ['fileField'],
     properties: { fileField: { type: 'string' } } } });
-  assert.deepEqual(JSON.parse(text(extracted)), { fileField: 'Resume' });
+  assert.deepEqual(JSON.parse(text(extracted)), { answer: { fileField: 'Resume' } });
   assert.equal(extracted.structuredContent.proof[0].name, 'resume');
   assert.equal(extracted.structuredContent.proof[0].text, 'Resume');
+  const fileRead = JSON.parse(text(await call('act', { sessionId, op: 'read', label: 'Resume' }))).proof[0];
+  assert.equal(fileRead.label, 'Resume');
+  assert.equal(fileRead.name, undefined);
+  assert.equal(fileRead.required, true);
+  const scriptField = await script(`return await page.locator('input[type=file]').field();`);
+  assert.deepEqual(JSON.parse(text(scriptField)).result, { label: 'Resume', required: true, type: 'file' });
   const close = async id => {
     const token = (await readFile(service.tokenPath, 'utf8')).trim();
     const response = await fetch(service.url + '/v1/sessions/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
@@ -228,11 +246,41 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
     const schema = flavor === 'navigating' ? { type: 'object', required: ['title'], properties: { title: { type: 'string' } } } : undefined;
     const result = await run('/wizard/' + flavor, { steps: [{ op: 'click', label }], ...(schema && { schema }) });
     assert.equal(result.isError, undefined, text(result));
-    const data = JSON.parse(text(result)).data;
+    const data = schema ? result.structuredContent.data : JSON.parse(text(result)).data;
     assert.match(data.view, expected);
-    if (schema) assert.deepEqual(data.values, { title: 'Wizard landing' });
+    if (schema) {
+      assert.deepEqual(data.values, { title: 'Wizard landing' });
+      assert.deepEqual(JSON.parse(text(result)).answer, data.values);
+      const visited = JSON.parse(text(result)).visited;
+      assert.equal(visited.at(-1).url, url + '/wizard/landing');
+    }
     await close(data.sessionId);
   }
+  const schema = { type: 'object', required: ['title'], properties: { title: { type: 'string' } } };
+  const guide = await run('/', { goal: 'Follow the Guide link to the API guide', schema,
+    steps: [{ op: 'follow', label: 'Guide' }] });
+  const guideData = JSON.parse(text(guide));
+  assert.deepEqual(guideData.answer, { title: 'API guide' });
+  assert.deepEqual(guideData.visited, [fixture, { url: url + '/guide', title: 'API guide' }]);
+  await close(guideData.sessionId);
+  for (const args of [
+    { goal: 'Visit the guide', steps: [{ op: 'follow', label: 'Directory' }] },
+    { goal: 'Visit the business home page, then open Contact', steps: [{ op: 'follow', label: 'Directory' }] },
+    { goal: 'Read the title', requiredVisits: ['/guide', '/store'], steps: [{ op: 'follow', label: 'Website' }] },
+  ]) {
+    const result = await run('/', { ...args, schema });
+    assert.equal(result.isError, true, text(result));
+    const report = JSON.parse(text(result));
+    assert.equal(report.error.code, 'required_page_unvisited');
+    assert.equal(report.answer, undefined);
+    await close(report.data.sessionId);
+  }
+  const website = await run('/', { goal: 'Follow its website, then open Contact', requiredVisits: ['/store', '/contact'],
+    steps: [{ op: 'follow', label: 'Website' }, { op: 'follow', label: 'Contact' }], schema });
+  const websiteData = JSON.parse(text(website));
+  assert.deepEqual(websiteData.answer, { title: 'Contact' });
+  assert.deepEqual(websiteData.visited.map(visit => visit.url), [url + '/', url + '/store', url + '/contact']);
+  await close(websiteData.sessionId);
   for (const [flavor, options] of [['private', {}], ['native', {}], ['native-script', {}], ['deceptive', {}], ['after-edit', { edit: true }]]) {
     const steps = [...(options.edit ? [{ op: 'fill', label: 'First name', value: 'Taylor' }] : []), { op: 'click', label: 'Next' }];
     const result = await run('/wizard/' + flavor, { steps });

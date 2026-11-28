@@ -37,10 +37,12 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     let entry;
     if (field) {
       const value = field.kind === 'password' ? undefined : field.value;
+      const required = 'required' in attrs || attrs['aria-required'] === 'true';
       const options = field.options?.map(option => typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
-      entry = { kind: 'control', label: field.label, name: attrs.name, text: [field.id + ' ' +
+      entry = { kind: 'control', label: field.label, required, text: [field.id + ' ' +
         (continuation ? 'step ' : field.commit ? 'guarded ' : '') + field.kind, field.label,
+        field.kind === 'file' && required ? '(required)' : '',
         value !== undefined && value !== '' ? '= ' + String(value) : '', options?.length ? '[' + options.slice(0, 12).join(', ') + ']' : ''].filter(Boolean).join(' ') };
     } else if (tag === 'a' && attrs.href) {
       let href;
@@ -111,9 +113,9 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     const row = rows.get(refOf(tableOf(node) ?? node))?.find(row => row.ref === ref);
     if (row) return row;
     const entry = entries.get(ref);
-    if (entry?.kind === 'control') return { ref, label: entry.label, name: entry.name,
+    if (entry?.kind === 'control') return { ref, label: entry.label,
       ...(node.attrs.type && { type: node.attrs.type }),
-      required: 'required' in node.attrs || node.attrs['aria-required'] === 'true' };
+      required: entry.required };
     return { ref, text: textOf(node, 120), ...(entry?.href && { href: entry.href }) };
   };
 

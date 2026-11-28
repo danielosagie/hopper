@@ -24,15 +24,16 @@ Each `POST /v2` route accepts JSON and the service's bearer token. The default l
 | `run` | `RunLink \| null` |
 | `timings` | `Timings` |
 | `error` | `ErrorInfo \| null` |
+| `visited?` | `VisitedPage[]` |
 <!-- api-types:end -->
 
 - `see` takes a `url` or `sessionId`. For a URL, set `keepOpen: false` for a one-off read or choose an `adapter`.
 - `act` takes `sessionId` and `intents`, using the numbered controls from `see`.
 - `interact` calls `act`, `code`, `point` or `screenshot` by verb. Browser actions return the updated view of changed regions.
-- `run` takes a `goal`. Supply `url` and `data` to fill a form, `url` and `steps` for labeled browser actions, or `sources` and `limit` for a background task. The only supported `stopAt` is `submit`.
+- `run` takes a `goal`. Supply `url` and `data` to fill a form, `url` or `sessionId` with `steps` for labeled browser actions, or `sources` and `limit` for a background task. The only supported `stopAt` is `submit`.
 - `extract` takes a `url` or `sessionId` and a JSON `schema` with explicit types and named properties.
 
-A single-URL `run` returns navigation and field proof, its stop control, and any missing answers. A background `run` with `sources` and `limit` returns HTTP 202 and a task link. Set the limit to 1 through 40. A successful extraction can return values with per-value sources. An incomplete extraction can return HTTP 200 with `ok: false` and the missing paths.
+A single-URL `run` returns navigation and field proof, its stop control, and any missing answers. Pass ordered page URLs, paths or titles in `requiredVisits` to check that each document appears in `visited`. A background `run` with `sources` and `limit` returns HTTP 202 and a task link. Set the limit to 1 through 40. Successful schema-backed runs and extractions include `answer`, the proved JSON value. An incomplete extraction can return HTTP 200 with `ok: false` and the missing paths.
 
 `run` is null when the request did not create or access a trace. `error` contains `code`, `message`, and `fix`. Check the envelope's `ok` even for HTTP 200. The SDK throws for transport errors and returns API errors in the envelope. Use `close` to release a session's browser slot. Idle sessions expire after five minutes.
 

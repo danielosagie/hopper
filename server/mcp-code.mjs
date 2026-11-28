@@ -17,8 +17,8 @@ const page = (() => {
     getByText: value => locator([...spec, { by: 'text', value }]),
     first: () => locator([...spec, { by: 'nth', value: 0 }]),
     nth: value => locator([...spec, { by: 'nth', value }]),
-    ...Object.fromEntries(['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents',
-      'getAttribute', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption',
+    ...Object.fromEntries(['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents', 'allInnerTexts',
+      'getAttribute', 'field', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption',
       'check', 'uncheck'].map(method => [method, arg => call('locator', spec, method, arg)])),
   });
   return Object.freeze({

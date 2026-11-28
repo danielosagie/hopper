@@ -5,6 +5,8 @@ import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 
 const timeout = 4500;
+const shapeKey = new Map([['rectangle', 'r'], ['ellipse', 'o'], ['diamond', 'd']]);
+const canvasProof = alreadyPresent => ({ verified: true, alreadyPresent, by: 'excalidraw scene' });
 const text = (value, limit = 1200) => {
   if (typeof value !== 'string' || !value.trim() || value.length > limit) throw Error('Invalid text argument');
   return value;
@@ -20,14 +22,25 @@ const describe = node => onNode(node, function () {
 
 export function interactiveBrowser({ page, root, load, navigation }) {
   const history = [];
+  const visits = [];
+  const pendingCanvasEdits = new Set();
   let index = -1;
 
-  async function goto(raw, offset = 0) {
+  async function recordVisit(landing, label) {
+    if (landing.status >= 400) return;
+    const url = new URL(landing.url);
+    url.hash = '';
+    if (visits.at(-1)?.url !== url.href) visits.push({ url: url.href, title: await page.title(), label });
+  }
+
+  async function goto(raw, offset = 0, label) {
     const href = offset ? history[index + offset] : readUrl(text(raw, 3000), page.url())?.href;
     if (!href) throw Error(offset ? 'No page in that direction' : 'Protected navigation destination');
     const landing = await load(href);
+    if (history[index]?.split('#')[0] !== landing.url.split('#')[0]) pendingCanvasEdits.clear();
     if (offset) index += offset;
     else if (history[index] !== landing.url) history.splice(++index, Infinity, landing.url);
+    await recordVisit(landing, label);
     return landing;
   }
 
@@ -110,13 +123,13 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     const target = node && await describe(node);
     if (node && !target) throw Error('Target is no longer visible');
     if (['click', 'follow'].includes(action.op) && target?.tag === 'a' && paginationLink(target.label, target.attrs, target.href, page.url())) {
-      return { landing: await goto(target.href) };
+      return { landing: await goto(target.href, 0, target.label) };
     }
     if (target && (target.submit || blockedControl(target.label, target.attrs))) throw Error('Protected control');
     if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
     if (action.op === 'follow' || action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
       if (!target?.href || 'download' in target.attrs) throw Error('Select a read-only link');
-      return { landing: await goto(target.href) };
+      return { landing: await goto(target.href, 0, target.label) };
     }
     if (node && (node.tag === 'input' || node.tag === 'textarea' || node.tag === 'select') &&
         !['click', 'hover', 'scroll', 'select_text', 'wait_for', 'press', 'type'].includes(action.op)) throw Error('Use a typed field edit');
@@ -169,8 +182,79 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     await page.keyboard.press(key);
   }
 
+  async function canvasContains(request) {
+    return page.evaluate(({ value, shape, at, to }) => {
+      const stored = JSON.parse(localStorage.getItem('excalidraw') ?? '[]');
+      if (!Array.isArray(stored)) throw Error('Excalidraw scene is unavailable');
+      const elements = stored.filter(el => !el.isDeleted);
+      if (!shape) return elements.some(el => el.type === 'text' && el.text === value);
+      const canvas = document.querySelector('.excalidraw canvas');
+      if (!canvas) throw Error('Excalidraw canvas is unavailable');
+      const { left, top } = canvas.getBoundingClientRect();
+      const { scrollX = 0, scrollY = 0, zoom } = JSON.parse(localStorage.getItem('excalidraw-state') ?? '{}');
+      const scale = zoom?.value ?? 1;
+      const x = (Math.min(at.x, to.x) - left) / scale - scrollX;
+      const y = (Math.min(at.y, to.y) - top) / scale - scrollY;
+      const width = Math.abs(at.x - to.x) / scale;
+      const height = Math.abs(at.y - to.y) / scale;
+      const near = (a, b) => Math.abs(a - b) <= 3 / scale;
+      return elements.some(el => el.type === value && el.angle === 0 && near(el.x, x) && near(el.y, y) &&
+        near(el.width, width) && near(el.height, height));
+    }, request);
+  }
+
+  async function ensureCanvas({ op, value, at, to }) {
+    const shape = op === 'canvas_shape';
+    const key = shape ? shapeKey.get(value) : 't';
+    if (!key) throw Error('Choose rectangle, ellipse or diamond');
+    text(value);
+    if (shape && (!at || !to || Math.abs(to.x - at.x) < 8 || Math.abs(to.y - at.y) < 8)) {
+      throw Error('Provide two corners at least eight pixels apart in each direction');
+    }
+    const { width, height } = page.viewportSize();
+    at ??= { x: Math.floor(width / 2), y: Math.floor(height / 2) };
+    await page.locator('.excalidraw canvas').first().waitFor({ state: 'visible', timeout });
+    const editing = page.locator('.excalidraw textarea[data-type="wysiwyg"]');
+    if (await editing.count()) throw Error('Finish the active Excalidraw text edit first');
+    const request = { value, shape, at, to };
+    const edit = JSON.stringify(shape ? request : { value });
+    if (await canvasContains(request)) {
+      pendingCanvasEdits.delete(edit);
+      return canvasProof(true);
+    }
+    if (pendingCanvasEdits.has(edit)) throw Error('Excalidraw has not confirmed the earlier edit. Check the scene.');
+    for (const point of shape ? [at, to] : [at]) {
+      await checkPoint(point.x, point.y);
+      const canvas = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.matches('.excalidraw canvas'), point);
+      if (!canvas) throw Error('Choose an unobstructed point on the Excalidraw canvas');
+    }
+    await guardedKey(key);
+    if (shape) {
+      pendingCanvasEdits.add(edit);
+      await vision().act({ op: 'drag', at, dx: to.x - at.x, dy: to.y - at.y });
+    } else {
+      await page.mouse.click(at.x, at.y);
+      await editing.waitFor({ state: 'visible', timeout: 1500 });
+      if (await editing.inputValue({ timeout: 1000 })) throw Error('Choose an empty point for the new text');
+      await navigation.recordValue(value);
+      pendingCanvasEdits.add(edit);
+      await page.keyboard.insertText(value);
+      await guardedKey('Escape');
+      await editing.waitFor({ state: 'detached', timeout: 1500 });
+    }
+    for (let attempt = 0; attempt < 20; attempt++) {
+      if (await canvasContains(request)) {
+        pendingCanvasEdits.delete(edit);
+        return canvasProof(false);
+      }
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    throw Error('Excalidraw has not confirmed the edit. Check the scene before retrying.');
+  }
+
   async function primitive(action, node) {
     const { op, value, at, to } = action;
+    if (op === 'canvas_text' || op === 'canvas_shape') return ensureCanvas(action);
     if (op === 'goto' || op === 'back' || op === 'forward') {
       return { landing: await goto(action.url, op === 'back' ? -1 : op === 'forward' ? 1 : 0) };
     }
@@ -206,6 +290,14 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
       if (await page.evaluate(() => document.activeElement?.matches('input[type=password],input[type=file]'))) {
         throw Error('Protected field');
+      }
+      const emptyCanvasEditor = await page.evaluate(() => {
+        const input = document.activeElement;
+        return input?.matches('.excalidraw textarea[data-type="wysiwyg"]') && input.value === '';
+      });
+      if (emptyCanvasEditor && await canvasContains({ value })) {
+        await guardedKey('Escape');
+        return canvasProof(true);
       }
       await navigation.recordValue(value);
       await page.keyboard.insertText(value);
@@ -270,11 +362,20 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     const found = locator(spec);
     if (method === 'count') return found.filter({ visible: true }).count();
     if (method === 'waitFor') return found.waitFor({ state: 'visible', timeout });
-    if (method === 'allTextContents') return found.evaluateAll(elements => elements.filter(el =>
+    if (method === 'allTextContents' || method === 'allInnerTexts') return found.evaluateAll(elements => elements.filter(el =>
       el.getClientRects().length && getComputedStyle(el).visibility === 'visible' && !el.closest('script,style'))
       .slice(0, 80).map(el => (el.innerText || '').slice(0, 300)));
     if (method === 'isVisible') return found.isVisible();
     if (!await found.isVisible()) throw Error('Locator does not match a visible element');
+    if (method === 'field') return found.evaluate(el => {
+      if (!el.matches('input:not([type=hidden],[type=password]),select,textarea')) throw Error('Select a visible form field');
+      const labels = [...(el.labels ?? [])].map(label => label.innerText);
+      const refs = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
+        .map(id => el.getRootNode().getElementById?.(id)?.innerText ?? '');
+      const label = [labels.join(' '), refs.join(' '), el.getAttribute('aria-label'), el.title]
+        .find(value => value?.trim())?.trim().replace(/\s+/g, ' ');
+      return { label: label ?? null, required: el.required || el.getAttribute('aria-required') === 'true', type: el.type };
+    }, undefined, { timeout });
     if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);
     if (method === 'getAttribute') {
       if (!/^(id|name|href|role|type|required|title|alt|aria-[\w-]+)$/.test(arg)) throw Error('Attribute is unavailable');
@@ -329,13 +430,15 @@ export function interactiveBrowser({ page, root, load, navigation }) {
         attrs: Object.fromEntries(Array.from(el.attributes, a => [a.name, a.value])),
       }));
       if (method === 'click' && paginationLink(match.label, match.attrs, match.href, page.url())) {
-        return { landing: await goto(match.href) };
+        return { landing: await goto(match.href, 0, match.label) };
       }
       if (blockedControl(match.label, match.attrs) || match.download ||
           match.activeForm && ['submit', 'image'].includes(match.type) || ['file', 'password'].includes(match.type)) {
         throw Error('Protected control');
       }
-      if (method === 'click' && match.href && !['', '#'].includes(match.rawHref)) return { landing: await goto(match.href) };
+      if (method === 'click' && match.href && !['', '#'].includes(match.rawHref)) {
+        return { landing: await goto(match.href, 0, match.label) };
+      }
       await checkPoint(x, y);
       await found[method]({ timeout });
       return {};
@@ -343,7 +446,8 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     throw Error('Unsupported locator operation');
   }
 
-  return { goto, primitive, screenshot, point, locatorOperation, url: () => page.url(), title: () => page.title(),
+  return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
+    url: () => page.url(), title: () => page.title(),
     viewport: () => page.viewportSize(),
     waitForLoad: state => page.waitForLoadState(['load', 'networkidle'].includes(state) ? state : 'domcontentloaded', { timeout }),
   };

@@ -10,6 +10,8 @@ const string = { type: 'string' };
 const object = { type: 'object' };
 const source = { url: string, sessionId: string };
 const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: 'number' }, y: { type: 'number' } }, additionalProperties: false };
+const jsonAnswer = 'For a JSON request, copy answer as-is into your final reply. Output only its JSON value, with no Markdown fence or surrounding prose.';
+const requiredPages = 'Load every page named in the task in order, including intermediate pages such as a guide or business home page. Check visited before answering.';
 const actions = { op: { enum: actionOps }, label: string, ref: string, id: { type: 'integer', minimum: 1 },
   url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point,
   dx: { type: 'number' }, dy: { type: 'number' } };
@@ -23,9 +25,10 @@ const tool = (name, description, properties, required = []) => ({
   name: 'hopper_' + name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
 });
 const tools = [
-  tool('see', 'Read links, text and visible field labels from a URL or session. Expand with full or focus.',
+  tool('see', 'Open a URL or read an existing session. Shows links, text and visible field labels. Expand with full or focus.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string }),
-  tool('act', 'Batch actions by visible label, ref or ID. Returns the changed view. Search: follow a search field with value.',
+  tool('act', 'Batch actions in a session from hopper_see. Use visible labels, refs or IDs. Search: follow a search field with value. ' +
+    'In Excalidraw, use canvas_text with value and optional at, or canvas_shape with value rectangle, ellipse or diamond and at/to. These verify existing edits on retry. ' + requiredPages,
     { sessionId: string, ...actions, actions: { type: 'array', minItems: 1, maxItems: 24,
       items: { type: 'object', required: ['op'], properties: actions, additionalProperties: false } }, intents }, ['sessionId']),
   tool('screenshot', 'View an editor or canvas as an image. Coordinates use this viewport.',
@@ -33,15 +36,19 @@ const tools = [
       height: { type: 'integer', minimum: 240, maximum: 1800 }, format: { enum: ['jpeg', 'png'] } }, ['sessionId']),
   tool('point', 'Find a visible label by DOM or OCR for coordinate actions.',
     { sessionId: string, target: string, cloud: { type: 'boolean' } }, ['sessionId', 'target']),
-  tool('code', 'Batch async Playwright-style locators, actions and visible reads. Return JSON. Use url or sessionId.',
+  tool('code', "Batch async Playwright-style actions and reads from a URL or sessionId. Use locator.field() for a field's visible label and required flag. " +
+    requiredPages + ' For JSON questions, return the requested keys from the script and copy the result as bare JSON into your final reply.',
     { ...source, code: string }, ['code']),
-  tool('run', 'Use first for forms. Fill data keyed by visible label and stop before submit. Or batch labeled steps from a URL, with optional schema for the final page.',
-    { url: string, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
+  tool('run', 'Use first for forms and multi-page tasks. Fill data keyed by visible label and stop before submit. ' +
+    'For navigation, give a starting URL and labeled steps such as follow Guide or follow Website, then follow Contact. ' +
+    requiredPages + ' Pass requiredVisits for the ordered page URLs, paths or titles. Pass schema for the final page. ' + jsonAnswer,
+    { ...source, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
+      requiredVisits: { type: 'array', maxItems: 24, items: string },
       steps: { type: 'array', items: { type: 'object', required: ['op', 'label'], properties: {
-        op: { enum: ['click', 'follow', 'fill', 'choose', 'check', 'date', 'upload'] }, label: string, value: actions.value,
+        op: { enum: ['click', 'follow', 'read', 'fill', 'choose', 'check', 'date', 'upload'] }, label: string, value: actions.value,
       } } },
       sources: { type: 'array', items: string }, limit: { type: 'integer', minimum: 1, maximum: 40 }, criteria: object }, ['goal']),
-  tool('extract', 'Read bare JSON and proof from a URL or session. For JSON answers, return only the JSON value.',
+  tool('extract', 'Read JSON and proof from a URL or session using a JSON Schema. Use the visible label for field names. ' + jsonAnswer,
     { ...source, schema: object }, ['schema']),
   tool('runs', 'List runs or read a run by ID. Set task for background runs.',
     { id: string, limit: { type: 'integer', minimum: 1, maximum: 20 }, task: { type: 'boolean' } }),
@@ -53,7 +60,7 @@ function clip(text, limit) {
 }
 
 function render(verb, result) {
-  const { ok, data, proof, needs, run, error } = result;
+  const { ok, data, proof, needs, run, error, visited } = result;
   const info = { ok, run, error: error ?? undefined };
   if (needs.length) {
     info.needs = needs.slice(0, 12).map(need => clip(typeof need === 'string' ? need : need.question ?? need.field ?? '', 160));
@@ -65,13 +72,14 @@ function render(verb, result) {
   }
   if (verb === 'act' && data) {
     return JSON.stringify({ url: data.url, view: data.view && clip(data.view, 2400), diff: data.view ? undefined : clip(data.diff, 2400), proof,
-      guard: data.guard, needs: info.needs, error: info.error });
+      visited, guard: data.guard, needs: info.needs, error: info.error });
   }
   if (verb === 'code' || verb === 'point') {
     return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result, diff: data?.diff,
-      guard: data?.guard, proof, needs: info.needs, error: info.error });
+      visited: verb === 'code' ? visited : undefined, guard: data?.guard, proof, needs: info.needs, error: info.error });
   }
   if (verb === 'run') {
+    info.visited = visited;
     info.data = data && { sessionId: data.sessionId, status: data.status, url: data.url, stop: data.stop?.label,
       step: data.stop?.step, values: data.values, view: data.view && clip(data.view, 2400),
       ...(data.cache && { cache: data.cache }) };
@@ -86,7 +94,7 @@ function render(verb, result) {
   }
   const serialized = JSON.stringify(info);
   if (serialized.length <= 8000) return serialized;
-  return JSON.stringify({ ok, run, error: info.error, summary: 'Open the run trace for the full result.' });
+  return JSON.stringify({ ok, run, visited: info.visited, error: info.error, summary: 'Open the run trace for the full result.' });
 }
 
 const content = (text, isError = false) => ({ content: [{ type: 'text', text }], ...(isError && { isError }) });
@@ -138,10 +146,13 @@ export async function mcp(flags) {
           { type: 'text', text: JSON.stringify({ url: result.data.url, width, height }) },
         ] };
       }
-      if (verb === 'extract') {
-        const { data, proof, needs, run, error } = result;
-        return { ...content(JSON.stringify(data), !result.ok), structuredContent: { proof, needs, run, error } };
+      if (Object.hasOwn(result, 'answer')) {
+        const { answer, visited } = result;
+        const sessionId = verb === 'run' ? result.data?.sessionId : undefined;
+        return { ...content(JSON.stringify({ answer, visited, sessionId })), structuredContent: result };
       }
+      if (verb === 'extract') return { ...content(JSON.stringify({ error: result.error, missing: result.needs }), true), structuredContent: result };
+      if (verb === 'see' && result.visited) return { ...content(render(verb, result), !result.ok), structuredContent: { visited: result.visited } };
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }
   }

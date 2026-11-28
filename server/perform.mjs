@@ -7,6 +7,8 @@ import { taskFieldAnswers } from './task-questions.mjs';
 import { maxGoalModelCalls, navigate } from './navigation.mjs';
 import { continuationLabel } from '../extension/click-policy.js';
 import { stepSaveNeed } from '../src/navigation-guard.mjs';
+import { infer } from '../src/infer.mjs';
+import { checkVisits } from './required-visits.mjs';
 
 const maxFormSteps = 10;
 const terminalName = /\b(?:submit|publish|apply|send|finish|done|complete|confirm|post|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
@@ -56,7 +58,7 @@ export function performSchema(schema, plan, goal) {
     properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) });
 }
 
-export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, bindingAsk = ask, diagnostics, replay, task, labels }) {
+export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, bindingAsk = ask, diagnostics, replay, task, labels, required }) {
   const total = clock();
   const path = [];
   const proof = [];
@@ -168,6 +170,10 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
             break;
           }
           if (!action.verified) { error = action.error; break; }
+          if (action.url && action.url.split('#')[0] !== url.split('#')[0]) {
+            const compiled = compilePage(await target.snapshot(false), action.url);
+            nav.visits.push({ url: action.url.split('#')[0], title: compiled.view.title ?? '', label: continuation.label });
+          }
           url = action.url ?? url;
           continue;
         }
@@ -184,7 +190,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
       }
     } else if (schema) {
       const observed = await target.snapshot(false);
-      result = await extractPage({ compiled: compilePage(observed, nav.view.url), observed }, schema, boundAsk);
+      result = await extractPage({ compiled: compilePage(observed, nav.view.url), observed, controls: infer(observed, new Map()) }, schema, boundAsk);
     }
     if (result) {
       path.push({ op: 'extract', url: result.url, proof: result.proof });
@@ -208,9 +214,14 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
     error = 'The form attempted a network request after a continuation';
   }
   error = cap ?? error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
+  if (required && !error && !gate && !needs.length && !partial) {
+    const missed = checkVisits(required, nav?.visits ?? []);
+    if (missed) { error = missed.message; errorCode = missed.code; }
+  }
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
   return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, needDetails, result, timings,
+    visits: nav?.visits ?? [],
     safety, modelCalls, cache, navigationCache: nav?.map?.matched ?? 0,
     extractionCache: result?.cache === 'hit', gate, error, errorCode }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }

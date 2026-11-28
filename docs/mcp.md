@@ -4,14 +4,16 @@ Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper
 
 | Tool | Use |
 | --- | --- |
-| `hopper_run` | Fill a form from a URL, goal, and values keyed by visible field label. Stops at submit and reports cache use and read-back proof. Pass `steps` for a batch of labeled actions and `schema` to read the final page. |
+| `hopper_run` | Fill a form from a URL, goal, and values keyed by visible field label. Stops at submit and reports cache use and read-back proof. Pass `steps` for a batch of labeled actions and `schema` to read the final page. Pass `requiredVisits` for pages the task asks you to open in order. |
 | `hopper_see` | Open a URL or refresh a session. The view includes headings, links, groups, tables, and typed fields. Choose `brief`, `normal`, or `full`. Pass `focus` with a region reference to expand it. Use `keepOpen: false` for one-off reads. |
 | `hopper_act` | Take one action or pass up to 24 in `actions`. Use a unique visible label, a page reference such as `n42`, or a numeric field ID. Results include the URL, the updated view of changed regions and read-back proof. |
 | `hopper_screenshot` | Return an image block. Set viewport dimensions between 240 and 1,800 pixels. Coordinates use that viewport until you resize it. |
 | `hopper_point` | Find a visible label's viewport coordinates. Hopper tries DOM labels, OCR, then configured vision models. |
 | `hopper_code` | Run a short async JavaScript body against a guarded Playwright-style API. Use this to batch locators and visible reads. Start at a URL or pass a session ID. |
-| `hopper_extract` | Read a bare JSON value shaped by JSON Schema. The response's `structuredContent` contains DOM proof. Accepts a URL or session ID. |
+| `hopper_extract` | Read a JSON value shaped by JSON Schema. Accepts a URL or session ID. |
 | `hopper_runs` | List recent runs or read one run. Set `task: true` to read a background job-board run. |
+
+For structured replies, copy the `answer` value from a successful `hopper_extract` or `hopper_run` response as bare JSON. The response also includes DOM proof in `structuredContent`. Use `visited` to check document URLs and titles in order. A fragment change stays on the same document.
 
 ## Browser actions
 
@@ -19,11 +21,15 @@ Use `follow` for links, `click` for menus and buttons, and `read` for a region, 
 
 Use `fill`, `choose`, `check`, and `upload` for typed controls. The supported file fixtures are `anorha-test.pdf` and `anorha-test.png`. Use `press` with `key`, `type` for canvas editor text, `wait_for` with visible text as `value`, and `hover` or `scroll` for pointer movement. Coordinate `click` takes an `at` point. Coordinate `drag` takes `at` and `to` points. Hopper checks for changed pixels after coordinate clicks and drags.
 
+In Excalidraw, use `canvas_text` with the label as `value` and an optional `at` point. Use `canvas_shape` with `rectangle`, `ellipse` or `diamond` as `value` and the two viewport corners as `at` and `to`. Hopper reads the scene before editing and verifies it afterward. The receipt reports `alreadyPresent: true` when the same label or shape is already in the drawing.
+
 Click a plain Next, Continue or Review button to advance a wizard. Hopper checks the new step and reports an approval prompt if it blocks a server write. Before a field edit, it can follow same-origin GET navigation during the continuation and checks robots policy on the destination. After a field edit, the network remains frozen under the form's existing read rules.
 
 ## Scripts
 
 In `hopper_code`, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
+
+`locator.field()` returns a form field's visible label, type and required flag.
 
 ```js
 const heading = await page.getByRole('heading').first().innerText();

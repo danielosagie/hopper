@@ -155,6 +155,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
   const visitedDocuments = new Set();
   const plannedDocuments = new Set();
   const pages = [];
+  const visits = [];
   const path = [];
   const edges = [];
   let compiled;
@@ -216,6 +217,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
       }
       gate = navigationGate(observed.value.info, transfer.value.status, compiled.view.heading);
       if (gate) break;
+      if (visits.at(-1)?.url !== document) visits.push({ url: document, title: row.view.title ?? '', label: pending?.action.label });
       if (pending) {
         pending.row.to = compiled.kind;
         pending.row.toUrl = location;
@@ -284,7 +286,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
     errorCode = cause.code;
   }
   const total = runClock();
-  return { view: compiled?.view ?? null, path, pages, goal, reached, gate, error, errorCode, modelCalls: rounds,
+  return { view: compiled?.view ?? null, path, pages, visits, goal, reached, gate, error, errorCode, modelCalls: rounds,
     map: { matched: mapped, steps: path.length },
     timings: { total, network: { ...total, ms: +networkMs.toFixed(2) },
       processing: { ...total, ms: +Math.max(0, total.ms - networkMs - diagnosticMs).toFixed(2) } },

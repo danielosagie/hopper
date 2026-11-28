@@ -20,6 +20,7 @@ export interface JsonSchema {
 
 export interface ErrorInfo { code: string; message: string; fix: string }
 export interface RunLink { id: string; url: string }
+export interface VisitedPage { url: string; title: string }
 export interface Timing { ms: number }
 export type Timings = { requestMs: number } & Record<string, number | Timing | undefined>;
 export interface Result<Data, Proof, Need = never> {
@@ -30,6 +31,7 @@ export interface Result<Data, Proof, Need = never> {
   run: RunLink | null;
   timings: Timings;
   error: ErrorInfo | null;
+  visited?: VisitedPage[];
 }
 
 export interface Control {
@@ -97,6 +99,7 @@ export type RunNeed = string | { field?: string; question?: string; kind?: strin
 export interface RunOptions {
   url: string;
   data?: FormData;
+  requiredVisits?: string[];
   stopAt?: 'submit';
   schema?: JsonSchema;
   adapter?: Adapter;
@@ -116,14 +119,14 @@ export interface BackgroundOptions {
   url?: never;
 }
 
-export interface GuidedRunOptions {
-  url: string;
-  steps: Array<{ op: 'click' | 'follow' | Intent['op']; label: string; value?: Exclude<Scalar, null> }>;
+export type GuidedRunOptions = ({ url: string; sessionId?: never } | { sessionId: string; url?: never }) & {
+  steps: Array<{ op: 'click' | 'follow' | 'read' | Intent['op']; label: string; value?: Exclude<Scalar, null> }>;
+  requiredVisits?: string[];
   schema?: JsonSchema;
   data?: never;
   sources?: never;
   limit?: never;
-}
+};
 
 export interface RunData<T = unknown> {
   status: 'passed' | 'partial' | 'needs' | 'error' | 'gated';
@@ -145,12 +148,12 @@ export interface BrowserActionData {
   guard: Record<string, unknown>;
 }
 export type BrowserActionResult = Result<BrowserActionData, Record<string, unknown>, RunNeed>;
-export type GuidedRunResult<T = unknown> = Result<BrowserActionData & { values?: T }, Record<string, unknown>, RunNeed>;
+export type GuidedRunResult<T = unknown> = Result<BrowserActionData & { values?: T }, Record<string, unknown>, RunNeed> & { answer?: T };
 export type SeeResult = Result<CompiledView, SafetyProof>;
 export type ActResult = Result<{ diff: string; url: string; view?: string }, ActionProof>;
-export type RunResult<T = unknown> = Result<RunData<T>, RunProof, RunNeed>;
+export type RunResult<T = unknown> = Result<RunData<T>, RunProof, RunNeed> & { answer?: T };
 export type BackgroundResult = Result<BackgroundData, never>;
-export type ExtractResult<T = unknown> = Result<T, ValueProof, string>;
+export type ExtractResult<T = unknown> = Result<T, ValueProof, string> & { answer?: T };
 
 export interface ClientOptions { baseUrl?: string; token?: string; fetch?: typeof globalThis.fetch }
 export interface Hopper {

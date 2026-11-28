@@ -468,7 +468,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       if (!safety.verified || failure) return { error: failure?.message ?? 'Browser safety could not be verified', errorCode: failure?.code, safety };
       return { ...result, safety };
     },
-    async perform({ url, goal, data = {}, stopAt, schema, adapter, labels }, request, task) {
+    async perform({ url, goal, data = {}, stopAt, schema, adapter, labels, required }, request, task) {
       if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
       validateData(data, 'dry', true);
       const site = describeUrl(url);
@@ -492,7 +492,8 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
         await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation });
         const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
-          schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task, labels });
+          schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask,
+          diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task, labels, required });
         let capture = response.stop && await measured(() => lease.target.screenshot(task ? { fullPage: true, timeout: 5000 } : undefined));
         if (task && capture?.error) capture = await measured(() => lease.target.screenshot({ timeout: 4000 }));
         await lease.release();
@@ -540,7 +541,8 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         await lease.release();
       }
       audit = await lease.target.navigationAudit();
-      const { edges, terminal, ...trace } = result;
+      const { edges, terminal, visits, ...navigation } = result;
+      const trace = { ...navigation, visited: visits.map(({ url, title }) => ({ url, title })) };
       const reason = trace.error ?? trace.gate ?? (!audit.verified ? 'Browser safety could not be verified' : null);
       const status = trace.reached && audit.verified ? 'passed' : trace.gate ? 'gated' : 'error';
       const failure = reason ? { runId: id, reason, kind: null } : null;
@@ -609,14 +611,14 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       }
       sessions.set(run.id, run);
       touch(run);
-      return { sessionId: run.id, view, ...(page && { safety }) };
+      return { sessionId: run.id, view, ...(page && { safety, visits: run.session.target.browser?.visits() }) };
     },
     view: (id, page) => withSession(id, async run => {
       const response = await engine.view(run.session, { page });
       await step(run, { phase: 'view', ...response, actions: [], timing: response.view.timings.view });
       await traces.append({ steps: run.steps });
       run.steps = [];
-      return page ? { ...response, safety: await engine.audit(run.session) } : response;
+      return page ? { ...response, safety: await engine.audit(run.session), visits: run.session.target.browser?.visits() } : response;
     }),
     act: (id, intents, details) => withSession(id, async run => {
       const { diff, receipts, view } = await engine.act(run.session, intents, entry => step(run, entry), { changedView: details });

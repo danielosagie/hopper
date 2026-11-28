@@ -45,14 +45,18 @@ export async function interact(session, engine, verb, input, trace) {
         throw Error('Provide one visible label or reference');
       }
       const wanted = label.trim().toLowerCase();
-      const matching = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted);
+      const matching = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted &&
+        (op !== 'follow' || entry.kind === (value === undefined ? 'link' : 'control')));
+      const fields = matching.filter(([, entry]) => entry.kind === 'control');
+      if (op === 'read' && fields.length === 1) matching.splice(0, matching.length, fields[0]);
       if (matching.length !== 1) throw Error('Select a unique visible label: ' + label);
       ref = matching[0][0];
     }
     const control = session.controls.find(c => c.visible && (id === c.id || ref === 'n' + c.node.backend));
     const node = ref === undefined ? control?.node : view.nodes.get(ref);
     if ((ref !== undefined || id !== undefined) && !node) throw Error('Target is unavailable. Refresh the page view.');
-    if (op === 'read') return view.read(ref);
+    if (op === 'read' && ref === undefined && !control) return { text: view.text };
+    if (op === 'read') return view.read(ref ?? 'n' + control.node.backend);
     if (typed.has(op) || op === 'type' && control && ['text', 'textarea', 'textbox'].includes(control.kind)) {
       if (!control || control.commit || control.node !== node) throw Error('Select an editable control');
       const resolved = ['fill', 'type'].includes(op) && control.node.attrs.type === 'date' ? 'date' : op === 'type' ? 'fill' : op;
@@ -74,7 +78,11 @@ export async function interact(session, engine, verb, input, trace) {
         if (continuation.node.backendNodeId !== node.backend) throw Error('Invalid continuation control');
         const result = await session.target.continueStep(continuation);
         if (result.need) needs.push({ field: continuation.label, question: result.need, kind: 'step_approval' });
-        if (result.url) await landed({ url: result.url });
+        if (result.url) {
+          const landing = { url: result.url };
+          await landed(landing);
+          if (result.verified) await browser.recordVisit(landing, continuation.label);
+        }
         return result;
       }
     }
@@ -139,11 +147,14 @@ export async function interact(session, engine, verb, input, trace) {
     blockedFormSubmits: safety.blockedFormSubmits - auditBefore.blockedFormSubmits,
     blockedRequests: Object.fromEntries(Object.entries(safety.blocked).filter(([key, count]) => count > (auditBefore.blocked[key] ?? 0))
       .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
+  const visits = browser.visits();
   const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before), url: after.url, result: data,
+    visits,
     failed: !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || receipts.some(r => r.verified === false),
     timing: start() };
   if (verb === 'act' || verb === 'code') {
-    await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts, diff: result.diff, timing: result.timing });
+    await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts,
+      visited: visits.map(({ url, title }) => ({ url, title })), diff: result.diff, timing: result.timing });
   }
   return { ...result, safety };
 }
