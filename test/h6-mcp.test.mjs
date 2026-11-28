@@ -30,7 +30,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
     if (request.url === '/shop/checkout' || request.url === '/shop/cart') {
       response.setHeader('Content-Type', 'text/html');
       return response.end(`<h1>Order preview</h1><form action="/commit" method="post">
-        <button type="button" id="apply-code"><span>Apply code</span></button>
+        <button type="button" id="apply"><span>Apply code</span></button>
         <button type="button" id="apply-coupon">Apply coupon</button>
         <button type="button" id="increase">Increase quantity</button>
         <button type="button" id="place-order">Place order</button>
@@ -39,7 +39,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
         <button type="button" id="publish">Apply discount</button>
         <output id="preview">Quantity 1</output></form>
         <script>
-        document.querySelector('#apply-code').onclick = () => { preview.textContent = 'Code applied locally'; };
+        document.querySelector('#apply').onclick = () => { preview.textContent = 'Code applied locally'; };
         document.querySelector('#apply-coupon').onclick = () => fetch('/denied', {method:'POST',body:'coupon'}).catch(() => {});
         document.querySelector('#increase').onclick = () => { preview.textContent = 'Quantity 2'; };
         document.querySelector('#place-order').onclick = () => fetch('/commit', {method:'POST',body:'order'}).catch(() => {});

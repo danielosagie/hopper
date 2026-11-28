@@ -3,7 +3,7 @@ import { installFixtureAction } from './fixture-policy.js';
 export const commitWords = /\b(?:commit|submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|purchase|delete|remove|discard|withdraw)\b|^buy\b/i;
 export const commitAttrs = /(?:^|[-_\s])(?:commit|submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay|purchase|buy)(?:$|[-_\s])/i;
 export const codeAdjustment = /^apply\s+(?:code|(?:coupon|discount|promo|voucher)(?:\s+code)?)$/i;
-export const codeAdjustmentAttribute = /^apply[-_\s]*(?:code|(?:coupon|discount|promo|voucher)(?:[-_\s]*code)?)$/i;
+export const codeAdjustmentAttribute = /^apply(?:[-_\s]*(?:code|(?:coupon|discount|promo|voucher)(?:[-_\s]*code)?))?$/i;
 export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
 
 // Used in the first page listener and again with native DOM APIs in the isolated world.
