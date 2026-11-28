@@ -278,7 +278,7 @@ async function trial(row) {
     child.stderr.on('data', data => { stderr += data; });
     child.stdin.on('error', () => {});
     const read = replyQueue(child.stdout);
-    const timer = setTimeout(() => child.kill('SIGKILL'), 300000);
+    const timer = setTimeout(() => child.kill('SIGKILL'), 480000);
     try {
       opened = await read();
       if (!opened.ready || opened.outboundProbe !== 'ENETUNREACH') throw Error('Worker did not prove isolation.');

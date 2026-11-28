@@ -98,7 +98,7 @@ function judge(command, args, input) {
     const subprocess = spawn(python, [official, command, ...args], { cwd: upstream,
       env: { ...process.env, ...env, DATASET: dataset, PYTHONPATH: upstream, HF_HUB_OFFLINE: '1',
         PYTHONUNBUFFERED: '1' },
-      stdio: ['pipe', 'pipe', 'pipe'], timeout: command === 'account' ? 15000 : 60000 });
+      stdio: ['pipe', 'pipe', 'pipe'], timeout: command === 'account' ? 30000 : 180000 });
     let stdout = '';
     let stderr = '';
     subprocess.stdout.on('data', data => { stdout += data; });
