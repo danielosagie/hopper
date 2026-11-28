@@ -1,6 +1,6 @@
 # Safety and threat model
 
-Hopper runs public forms with synthetic data and stops before submit. The local service, browser build, extension package, pairing screen, recipes and files under the paired fixture folder are trusted. The bridge enforces its network rules independently of remote pages and incoming debugger messages. The local service receives the profile from its HTTP client. Someone who can read that process, its files, or its bearer token is outside the browser fence.
+Hopper dry runs public forms and stops before submit. The local service, browser build, extension package, pairing screen, recipes and files under the paired fixture folder are trusted. The bridge enforces its network rules independently of remote pages and incoming debugger messages. The local service receives the profile from its HTTP client. Someone who can read that process, its files, or its bearer token is outside the browser fence.
 
 Robots rules apply to agent-selected documents and their redirects, and to bulk reads such as APIs, feeds, sitemaps and list traversal. Page-initiated scripts, styles, fonts, images, tiles and XHR GETs load under the applicable browser fence. The vision browser treats one same-origin handoff from the admitted Google Earth launcher to its versioned renderer as part of loading that page. An agent that opens a renderer URL directly still goes through robots admission. Vision blocks submissions, requests with bodies, other HTTP methods, and unapproved document navigations. The form service freezes its document after hydration. Before the first field write, a guarded Next, Continue or Review action can open a same-origin GET destination after robots admission. Interactive pages can load a direct child frame during initial hydration after robots admission. The child receives the same document guards.
 
@@ -17,13 +17,27 @@ Local run traces, screenshots and proof contain the values used to review a run.
 
 ## Approval fixtures
 
-The integration tests enable two fixture routes on the service's own 127.0.0.1 listener. The service matches the origin, port and full page path against its in-process registry. The worker independently matches the fixture URLs against the paired service port. The public commit flag is a code constant with no HTTP, CLI or environment override.
+The integration tests enable two fixture routes on the service's own 127.0.0.1 listener. The service matches the origin, port and full page path against its in-process registry. The worker independently matches the fixture URLs against the paired service port. The fixture registry and its relay stay separate from posting approvals.
 
 The service generates a separate mode `0600` approver credential. The dashboard accepts it in a password field and uses it from tab memory. The API and pairing tokens cannot authorize an approval. This separates the HTTP roles. A process running as the same OS user can still read the state directory, so grant agent callers the API token without access to the approver file.
 
 The fixture tab stays frozen after dry proof. Monotonic deadlines in memory cap each proposal at 60 seconds and each approval at 15 seconds. SQLite stores the token hash and records consumption before any commit click. Restarting the service loses all pending browser sessions and deadlines. Rejection or expiry closes the fixture tab. The default service caps pending proposals at one across both adapters. The extension isolates fixture and ordinary tabs with separate debugger channels, ownership records and network rules.
 
 At commit time the service rehashes the saved document and field proof and checks that the saved proposal matches its original digest. The document-start guard re-reads the retained control and every fixture form value using captured native methods and getters. It captures the native submit event, prevents the default action and checks the values again before returning the payload. The tab stays fenced through teardown. After the audit, one direct HTTP POST carries the proven values to the registered handler. The fixture handler checks a private per-service header. The relay uses a fixed URL and sends one request.
+
+## Application approvals
+
+Put the exact HTTPS application URLs in a JSON array. Run `hopper allow-postings urls.json`. Review the URLs it prints and type the number of URLs to save the list. The command replaces `$HOPPER_HOME/approved-postings.json`. Pass an empty array to clear the list. For a form that declares an external ATS endpoint, use an entry with `url` and `submitEndpoint`. Hopper checks both URLs against the form and the local list.
+
+Open the application with the local Playwright service using a dry fill. Open the run in the dashboard. Review the posting, submit endpoint, field values and screenshot before entering the separate approver credential. Keep the state directory and the approver credential outside the agent's filesystem access. The browser has up to 60 seconds to hold a proposal. Approval is valid for up to 15 seconds. Hopper consumes it before any click and checks the current allowlist again. A fresh browser check compares the form, values, control and document against the saved proof.
+
+To use a resume or photo, save it in `$HOPPER_HOME/approved-files` and supply its basename as `resume` or `photo`. Set the directory to mode `0700` and the file to `0600`. Hopper takes a private copy for the run. The proof includes the SHA-256 of each selected file. The browser retains the same file objects through the click and can send them in the one multipart POST.
+
+Hopper allows one application POST carrying the approved form data. It supports native forms and guarded fetch or XHR calls that submit matching data during the click or in a promise callback the click registered. A native POST can follow one 302 or 303 to a permitted confirmation page. The browser can release one token request from a matching invisible reCAPTCHA provider frame. If an interactive challenge appears, finish it on the posting site. [Google reCAPTCHA versions](https://developers.google.com/recaptcha/docs/versions)
+
+A successful response and a new visible confirmation message produce a receipt with the page URL, confirmation text and screenshot. The dashboard shows the receipt, approval ID, proof hash, released requests and timing. When a write may have reached the site without a receipt, the run shows **Finish manually**. Check the site for an existing application before submitting. Hopper does not retry the write.
+
+Approval covers a single top-level POST form. Multi-step application navigation, extension tabs, separate attachment uploads, async handlers outside the supported promise chain and unrecognized confirmations can still require manual completion. Background tasks continue to stop at the dry boundary.
 
 ## Extension attach mode
 

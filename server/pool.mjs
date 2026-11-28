@@ -28,7 +28,7 @@ export async function browserPool(browser, maxSessions, extension) {
   }
 
   return {
-    async acquire(request, adapter, { fixture, signal } = {}) {
+    async acquire(request, adapter, { fixture, posting, signal } = {}) {
       signal?.throwIfAborted();
       if (stopped) throw new HttpError(503, 'pool_closed', 'Browser pool is closed.');
       if (occupied >= maxSessions) {
@@ -40,7 +40,7 @@ export async function browserPool(browser, maxSessions, extension) {
         await swapReady(signal);
         let target;
         if (adapter === 'extension') target = await extension.createTarget({ fixture, url: request.url });
-        else if (fixture) target = await browser.createTarget({ fixture });
+        else if (fixture || posting) target = await browser.createTarget({ fixture, posting });
         else if (['navigation', 'do', 'interactive'].includes(adapter)) {
           target = await browser.createNavigationTarget({ continuations: adapter !== 'navigation', interactive: adapter === 'interactive' });
         }
@@ -56,7 +56,7 @@ export async function browserPool(browser, maxSessions, extension) {
             await target.close();
           } finally {
             occupied--;
-            if (!stopped && !fixture && (adapter === undefined || adapter === 'playwright' || adapter === 'hosted')) warm().catch(() => {});
+            if (!stopped && !fixture && !posting && (adapter === undefined || adapter === 'playwright' || adapter === 'hosted')) warm().catch(() => {});
           }
         })();
         if (signal) abort = addAbortListener(signal, () => release().catch(() => {}));

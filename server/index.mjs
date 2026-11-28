@@ -21,6 +21,7 @@ import { describeUrl } from './engine.mjs';
 import { readUrl } from '../src/navigation-guard.mjs';
 import { callVerb, envelope, isV2, isVerb } from './v2.mjs';
 import { approvalFixtureRoutes } from './approval-fixtures.mjs';
+import { postingAllowlist } from './posting-allowlist.mjs';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -265,7 +266,7 @@ export async function startServer({
     pool = await browserPool(await browser(), maxSessions, extension);
     service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, bindingAsk, verify, resolveEntry, sessionIdleMs,
       admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs, proposalHoldMs,
-      hosted, proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
+      allowPosting: hosted ? undefined : postingAllowlist(directory), hosted, proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
     if (!hosted) tasks = createTasks({ directory, store, service, admit: admitNavigation, reserveDocument: reserveTaskDocument,
       ask: ask ?? (binder.ask && (async (prompt, schema, signal) => {
         await binder.warm?.();

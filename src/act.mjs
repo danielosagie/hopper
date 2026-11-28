@@ -155,9 +155,10 @@ export class Actor {
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
-      const root = await realpath(fixtures);
-      const path = join(root, value);
-      if (await realpath(path) !== path) throw Error('Select a synthetic fixture.');
+      const staged = this.entry.postingFiles?.get(value);
+      const root = staged ? undefined : await realpath(fixtures);
+      const path = staged?.path ?? join(root, value);
+      if (await realpath(path) !== path) throw Error('Select an approved file.');
       const { events: fileEvents, ...file } = await selectDryFile(target, path);
       return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file, fileEvents };
     } else if (op === 'date') {

@@ -253,6 +253,17 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
         Date.now(), hash).changes);
     },
     appendStep,
+    postingCommit(id, sequence, step) {
+      atomic(() => {
+        insertStep(id, sequence, step);
+        const { commit } = step;
+        if (commit.status !== 'submitted' && commit.status !== 'finish_manually' &&
+            !commit.requests.some(request => request.kind === 'application')) return;
+        const status = commit.status === 'submitted' ? 'submitted' : 'finish_manually';
+        const trace = parse(get('SELECT trace FROM runs WHERE id = ?', id).trace);
+        run('UPDATE runs SET status = ?, trace = ? WHERE id = ?', status, pack({ ...trace, status }), id);
+      });
+    },
     save(id, { host, fingerprint = null, status, totalMs, metadata, trace, plan, plans = [], cacheHash,
       recipeFamilies = [], recipes, edges = [], navigationGoal, terminal, steps = [], ownerPid = process.pid }) {
       const save = () => {

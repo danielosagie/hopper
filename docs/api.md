@@ -72,7 +72,7 @@ console.log(result.data.price, result.proof[0].path);
 JS
 ```
 
-`createHopperClient` provides the v1 compatibility API for managed fills, tasks, traces, and fixture approvals. Poll `tasks.get(id)` for progress, send exact answers with `tasks.answer(id, answers)`, and use `runs.get(id)` for the full trace. The HTTP counterparts are `GET /v1/tasks/:id`, `POST /v1/tasks/:id/answers` with an `answers` object keyed by question ID, and `GET /v1/runs/:id`.
+`createHopperClient` provides the v1 compatibility API for managed fills, tasks, traces, and commit receipts. Poll `tasks.get(id)` for progress, send exact answers with `tasks.answer(id, answers)`, and use `runs.get(id)` for the full trace. The HTTP counterparts are `GET /v1/tasks/:id`, `POST /v1/tasks/:id/answers` with an `answers` object keyed by question ID, and `GET /v1/runs/:id`.
 
 ## Python
 
@@ -81,3 +81,6 @@ Use Python 3.11 or later. Install with `python3 -m pip install ./sdk/python` fro
 ```bash
 python3 examples/python-sdk.py
 ```
+
+
+An allowlisted local Playwright dry fill can return a proposal. Open its run in the dashboard to review and approve it with the separate approver credential. The `/v1/submit` route returns `403`. An approved proposal goes through `/v1/commit`, and the run records the receipt when the site confirms the submission. [Application approvals](safety.md#application-approvals)

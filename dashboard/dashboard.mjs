@@ -15,6 +15,7 @@ const statusNames = {
   error: 'Error', running: 'Running', open: 'Open', closed: 'Closed', interrupted: 'Interrupted',
   ready: 'Ready', starting: 'Starting', reloading: 'Reloading', unavailable: 'Unavailable',
   external: 'External', disabled: 'Disabled', matched: 'Yes',
+  submitted: 'Submitted', finish_manually: 'Finish manually', checking: 'Checking the proposal',
 };
 const kindNames = { fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal', extract: 'Extraction' };
 const images = new Set();
@@ -42,8 +43,8 @@ const hostHash = host => '#sites/' + encodeURIComponent(host);
 const runLink = run => Object.assign(link(run.id.slice(0, 8), '#runs/' + encodeURIComponent(run.id)), { className: 'run-link' });
 const status = name => {
   const node = element('span', statusNames[name] ?? name, 'status');
-  if (['passed', 'verified', 'repaired', 'ready', 'matched'].includes(name)) node.classList.add('status-pass');
-  if (['needs', 'gated', 'partial', 'error', 'interrupted', 'broken', 'unavailable'].includes(name)) node.classList.add('status-warn');
+  if (['passed', 'verified', 'repaired', 'ready', 'matched', 'submitted'].includes(name)) node.classList.add('status-pass');
+  if (['needs', 'gated', 'partial', 'error', 'interrupted', 'broken', 'unavailable', 'finish_manually'].includes(name)) node.classList.add('status-warn');
   return node;
 };
 const errorText = value => typeof value === 'string' ? value.replace(/^(?:\s*(?:[\w]+Error|Error):\s*)+/i, '') : value;
@@ -357,7 +358,9 @@ function approvalForm(proposal, image) {
     } catch (error) {
       if (!form.isConnected) return;
       feedback.textContent = error.message;
-      if (issued || ['page_changed', 'proposal_expired', 'commit_loopback_only', 'approval_exists'].includes(error.code)) return;
+      if (issued) { render(); return; }
+      if (['page_changed', 'proposal_expired', 'commit_loopback_only', 'approval_exists',
+        'commit_host_not_allowlisted', 'commit_url_not_allowlisted', 'commit_allowlist_invalid'].includes(error.code)) return;
       approve.disabled = !loaded;
       reject.disabled = false;
       input.focus();
@@ -375,11 +378,16 @@ function approvalTrace(run) {
   panel.append(heading, table(['Target URL', 'Commit control', 'Locator'], [[
     link(proposal.url, proposal.url), control.label, code(typeof control.locator === 'string' ? control.locator : JSON.stringify(control.locator)),
   ]]));
+  if (proposal.mode === 'dry') panel.append(table(['Submit endpoint', 'Method'], [[proposal.document.endpoint, 'POST']]));
   if (proposal.proof) {
     const rows = new Map(proposal.proof.rows.map(row => [row.key, row]));
-    panel.append(element('h3', 'Fields to be written'), table(['Field', 'Asked', 'On page'], proposal.proof.values.map(([name, , , value]) => {
+    panel.append(element('h3', 'Fields to be written'), table(['Field', 'Asked', 'On page'], proposal.proof.values.map(([name, , type, value]) => {
       const row = rows.get(name);
       const display = value => value === '' ? 'Empty' : value;
+      if (proposal.mode === 'dry') {
+        if (type === 'file') return [row?.label ?? name, row?.asked ?? null,
+          value.map(([filename, bytes]) => filename + ' (' + bytes + ' bytes)').join(', ') || 'Empty'];
+      }
       return [row?.label ?? name, row?.asked === undefined ? 'Not supplied' : display(row.asked), display(value)];
     })));
   }
@@ -409,12 +417,29 @@ function approvalTrace(run) {
       [['Approved', step.approval.issuedAt, 'Expires ' + step.approval.expiresAt, null]];
     if (step.commit) {
       const { status: result, at, error, network } = step.commit;
-      return [['Commit', at, error ?? result, network && [network.method, network.url, network.status ?? network.outcome].join(' ')]];
+      return [['Commit', at, result === 'finish_manually' || result === 'submitted' ? status(result) : error ?? result,
+        network && [network.method, network.url, network.status ?? network.outcome].join(' ')]];
     }
     return [];
   });
   if (events.length) panel.append(table(['Event', 'Time', 'Result', 'Network'], events));
   else if (proposal.proof) panel.append(approvalForm(proposal, image));
+  for (const step of run.steps.filter(step => step.commit?.postingUrl)) {
+    const commit = step.commit;
+    const blocks = [table(['Approval ID', 'Proof hash', 'Outcome', 'Elapsed'], [[code(commit.approvalId), code(commit.proofHash),
+      status(commit.status), ms(commit.total?.ms)]])];
+    if (commit.status === 'finish_manually' || run.status === 'finish_manually' && commit.status === 'checking') {
+      blocks.push(empty(commit.error === 'captcha_interactive' ? 'Complete the verification on the posting site.' :
+        'Check the posting site for an existing application before submitting.'));
+    }
+    if (commit.requests.length) blocks.push(table(['Method', 'URL', 'Kind', 'Response', 'Elapsed'],
+      commit.requests.map(request => [request.method, request.url, request.kind, request.status ?? request.outcome, ms(request.elapsedMs)])));
+    if (commit.receipt) {
+      blocks.push(element('h3', 'Confirmation'), link(commit.receipt.url, commit.receipt.url),
+        element('p', commit.receipt.text), screenshotStep(step));
+    }
+    panel.append(...blocks);
+  }
   panel.append(details(element('span', 'Proposal hashes and control structure'), [element('pre', JSON.stringify({
     id: proposal.id, fingerprint: proposal.fingerprint, proofHash: proposal.proofHash, structuralKey: control.structuralKey,
   }, null, 2))]));

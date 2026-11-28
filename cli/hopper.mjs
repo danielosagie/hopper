@@ -22,6 +22,7 @@ const usage = `Usage
   hopper vision <url> [--steps file.json] [--learn skill.json] [--evidence dir] [--model-url URL] [--headed]
   hopper vision --replay skill.json [--evidence dir] [--model-url URL] [--headed]
   hopper fill <url> --data file.json
+  hopper allow-postings <urls.json>
   hopper emit-tray <url | fixture> --item item.json
   hopper task start <task.json>
   hopper task get <id>
@@ -106,6 +107,26 @@ async function main() {
     const { emitTray } = await import('../integrations/tray/emit.mjs');
     const result = await emitTray(positionals[0], await jsonFile(values.item));
     console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+  if (command === 'allow-postings') {
+    if (args.length !== 1) throw Error(usage);
+    if (!process.stdin.isTTY || !process.stdout.isTTY) throw Error('Open a terminal to confirm the posting list.');
+    const { postingEntries, writePostings } = await import('../server/posting-allowlist.mjs');
+    const { createInterface } = await import('node:readline/promises');
+    const input = await jsonFile(args[0]);
+    const postings = postingEntries(input);
+    for (const { url, submitEndpoint } of postings) {
+      console.log(url);
+      if (submitEndpoint) console.log('  Submit to ' + submitEndpoint);
+    }
+    const terminal = createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      const typed = await terminal.question('Type the URL count to replace the posting allowlist. ');
+      if (typed !== String(postings.length)) throw Error('The URL count did not match. The posting list was not saved.');
+      await writePostings(await defaultDirectory(), input);
+      console.log('Saved the posting allowlist.');
+    } finally { terminal.close(); }
     return;
   }
   if (command === 'serve') {

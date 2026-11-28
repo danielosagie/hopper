@@ -1,19 +1,28 @@
+import { randomUUID } from 'node:crypto';
 import { auditExpression, gateExpression, hasControls, readyExpression } from '../extension/protocol-commands.js';
 import { installFileProof } from '../src/file-proof.mjs';
 import { graphqlRecipe } from '../src/page-recipes.mjs';
 import { graphqlRead } from '../src/graphql-read.mjs';
 import { clickFenceSource, clickOptions, countCommitClicks } from '../src/guard.mjs';
 import { fixtureExpression } from '../extension/fixture-policy.js';
-import { attachment, channelSource, fencedHeaders, optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
+import { attachment, channelSource, fencedHeaders, guardedDocument, optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
 import { observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 import { browserProfile } from './browser-profile.mjs';
+import { captchaRequest, commitMarker, commitHeader, confirmationState, invisibleCaptchaFrame, installPostingAction, postingChallengeReader } from './posting-browser.mjs';
+import { readUrl } from '../src/navigation-guard.mjs';
 
 const reads = new Set(['GET', 'HEAD', 'OPTIONS']);
 const commitPath = /\/(?:submit(?:-application)?|publish|applications?(?:\/submit)?|api\/listings|createAccount|signIn)(?:\/|$)/i;
 const policySource = '(' + installFileProof + ')();' + channelSource(false);
 const guardSource = clickFenceSource() + policySource;
+
+function postingSource(key) {
+  return clickFenceSource({ ...clickOptions, postingKey: key },
+    `(key, stop, counts) => (${installPostingAction})(key, counts, (${postingChallengeReader})(),
+      ${JSON.stringify(commitMarker)}, ${JSON.stringify(commitHeader)})`) + policySource;
+}
 
 
 function cleanUrl(raw) {
@@ -28,7 +37,7 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, offlineLocations, fixtureKey, fixtureAction, profile = browserProfile() }) {
+export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, offlineLocations, fixtureKey, fixtureAction, postingKey, profile = browserProfile() }) {
   let entry;
   let closing;
   let tearingDown = false;
@@ -44,6 +53,8 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
   let wake;
   let navigationError;
   let failure;
+  let commit;
+  const frameUrls = new Map();
   const sessionState = () => ({ contexts: new Map(), inflight: new Map() });
   const sessions = new Map([[root, sessionState()]]);
   const requests = [];
@@ -77,6 +88,55 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
     });
   }
 
+  const receiptOrigin = raw => {
+    const { origin } = new URL(raw);
+    return origin === new URL(commit.posting).origin || origin === new URL(commit.endpoint).origin;
+  };
+
+  function releaseCommit(cdp, event, url) {
+    if (!commit || tearingDown || failure) return;
+    const { request, requestId, resourceType, redirectedRequestId } = event;
+    const { method, headers } = request;
+    const captcha = captchaRequest(url);
+    const topFrame = cdp === root && event.frameId === documentFrame;
+    if (captcha === 'challenge' || commit.challenge) return;
+    const ref = Object.entries(headers).find(([name]) => name.toLowerCase() === commitHeader)?.[1];
+    const marked = url.searchParams.get(commitMarker) === commit.nonce;
+    const destination = marked ? commit.endpoint : request.url;
+    // Compare the complete original target, including its query. URLSearchParams can re-encode it.
+    const expectedMarked = new URL(commit.endpoint);
+    expectedMarked.searchParams.set(commitMarker, commit.nonce);
+    const fromClick = performance.now() < commit.deadline && !redirectedRequestId && !speculative(headers);
+    let kind;
+    if (topFrame && fromClick && method === 'POST' && !commit.write && destination === commit.endpoint &&
+        (['Document', 'XHR', 'Fetch'].includes(resourceType) && request.url === expectedMarked.href ||
+          ['XHR', 'Fetch'].includes(resourceType) && ref === commit.nonce && !marked)) kind = 'application';
+    if (!topFrame && fromClick && method === 'POST' && ['XHR', 'Fetch'].includes(resourceType) && !commit.token && !commit.write &&
+        captcha === 'token' && commit.clicked && invisibleCaptchaFrame(frameUrls.get(event.frameId), url)) kind = 'captcha_token';
+    if (topFrame && !commit.read && commit.redirect && performance.now() < commit.timeout &&
+        redirectedRequestId === commit.write?.requestId && request.url === commit.redirect &&
+        resourceType === 'Document' && method === 'GET' && !request.hasPostData) kind = 'confirmation';
+    if (!kind) return;
+
+    const row = { method, url: kind === 'captcha_token' ? url.origin + url.pathname : destination,
+      resource: resourceType, kind, elapsedMs: performance.now() - commit.started, outcome: 'released' };
+    if (kind === 'application') commit.write = { requestId, row };
+    if (kind === 'confirmation') commit.read = row;
+    if (kind === 'captcha_token') commit.token = row;
+    commit.record(row);
+    sessions.get(cdp).inflight.set(requestId, row);
+    const outgoing = Object.entries(headers).filter(([name]) =>
+      /^(?:content-type|accept|accept-language|cookie|origin|user-agent|sec-fetch-[a-z-]+)$/i.test(name))
+      .map(([name, value]) => ({ name, value }));
+    return cdp.send('Fetch.continueRequest', { requestId, interceptResponse: true, headers: outgoing,
+      ...(marked && { url: destination }) }).catch(error => {
+      row.outcome = 'network_error';
+      throw error;
+    });
+  }
+
+  const mainPostingFrame = (frameId, resourceType) => frameId === documentFrame && resourceType === 'Document';
+
   async function intercept(cdp, event) {
     const { requestId, request, resourceType, responseStatusCode, responseErrorReason, frameId } = event;
     const inflight = sessions.get(cdp)?.inflight;
@@ -90,6 +150,22 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
         }
         return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
       }
+      if (read?.kind) {
+        read.status = responseStatusCode;
+        if (responseErrorReason) read.outcome = 'network_error';
+        if (responseStatusCode >= 300 && responseStatusCode < 400) {
+          const location = event.responseHeaders?.find(header => /^location$/i.test(header.name))?.value;
+          let to;
+          try { to = location && readUrl(new URL(location, read.url).href); } catch {}
+          const allowed = read.kind === 'application' && resourceType === 'Document' &&
+            [302, 303].includes(responseStatusCode) && to && receiptOrigin(to) && !to.searchParams.has(commitMarker);
+          if (allowed) commit.redirect = to.href.split('#')[0];
+          else {
+            read.outcome = 'redirect_blocked';
+            return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+          }
+        }
+      }
       if (read && (read.graphql?.read || read.optionRead)) {
         read.status = responseStatusCode;
         if (responseStatusCode >= 300 && responseStatusCode < 400) {
@@ -102,14 +178,27 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
         return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
       }
       if (cdp === root && frameId === documentFrame && resourceType === 'Document') documentStatus = responseStatusCode;
+      if (postingKey && resourceType === 'Document' && responseStatusCode >= 200 && responseStatusCode < 300) {
+        frameUrls.set(frameId, request.url);
+      }
       if (responseErrorReason || responseStatusCode < 200 || responseStatusCode === 304) {
         return cdp.send('Fetch.continueRequest', { requestId });
       }
       return cdp.send('Fetch.continueResponse', { requestId, responseCode: responseStatusCode,
-        responseHeaders: fencedHeaders(event.responseHeaders ?? [], resourceType === 'Document', shared) });
+        responseHeaders: fencedHeaders(event.responseHeaders ?? [], resourceType === 'Document', shared).map(header =>
+          postingKey && !commit && cdp === root && mainPostingFrame(frameId, resourceType) &&
+            /^content-security-policy$/i.test(header.name) && header.value === guardedDocument
+            ? { ...header, value: header.value.replace('allow-scripts', 'allow-scripts allow-forms') } : header) });
     }
     const url = new URL(request.url);
     const method = request.method;
+    const captcha = postingKey && captchaRequest(url);
+    if (commit) {
+      if (captcha === 'challenge') commit.challenge = true;
+      if (captcha === 'token') await commit.clickOutcome;
+      const released = releaseCommit(cdp, event, url);
+      if (released) return released;
+    }
     const main = cdp === root && resourceType === 'Document';
     if (main && !documentFrame) documentFrame = frameId;
     const fixture = !tearingDown && !frozen && main && entry?.html && request.url === entry.url;
@@ -128,6 +217,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
     const submit = !graphql?.read && (possibleSubmit(url, method) || reads.has(method) && protectedRead(request.url));
     let allowed = !tearingDown && !speculative(request.headers) && entry && !entry.html && !submit &&
       (!entry.approvalFixture || main && request.url === entry.url) &&
+      (!postingKey || !main || frameId !== documentFrame || request.url === entry.url.split('#')[0]) && !commit &&
       (!frozen && reads.has(method) && !request.hasPostData || graphql?.read && !shared || option) &&
       ['http:', 'https:'].includes(url.protocol);
     const row = { method, url: cleanUrl(request.url), resource: resourceType, frozen, teardown: tearingDown, graphql,
@@ -181,6 +271,10 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
     }
     const { contexts } = sessions.get(cdp);
     trackDispatchWorlds(cdp);
+    if (postingKey) {
+      cdp.on('Page.frameNavigated', ({ frame }) => frameUrls.set(frame.id, frame.url));
+      cdp.on('Page.frameDetached', ({ frameId }) => frameUrls.delete(frameId));
+    }
     if (cdp === root) {
       cdp.on('Page.frameNavigated', ({ frame }) => {
         if (!frame.parentId && frame.id === documentFrame) documentUrl = frame.url;
@@ -221,7 +315,8 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       ] : []),
       cdp.send('Page.enable'),
       ...(!shared ? [cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-        source: fixtureKey && cdp === root ? clickFenceSource({ ...clickOptions, fixtureKey }) + policySource : guardSource,
+        source: fixtureKey && cdp === root ? clickFenceSource({ ...clickOptions, fixtureKey }) + policySource :
+          postingKey && cdp === root ? postingSource(postingKey) : guardSource,
         runImmediately: true,
       })] : []),
       ...(!shared ? [cdp.send('Network.setBlockedURLs', { urls: ['ws://*', 'wss://*'] })] : []),
@@ -231,11 +326,20 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
   }
 
   await setup(root);
-  const evaluate = async (cdp, expression, contextId) => {
-    const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', { expression, contextId, returnByValue: true });
+  const evaluate = async (cdp, expression, contextId, timeout) => {
+    const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', { expression, contextId, timeout, returnByValue: true });
     if (exceptionDetails) throw Error(exceptionDetails.text);
     return result.value;
   };
+  const inspectPosting = async () => {
+    const { executionContextId } = await root.send('Page.createIsolatedWorld', { frameId: documentFrame, worldName: 'hopper-receipt' });
+    const state = await evaluate(root, `(${confirmationState})((${postingChallengeReader})())`, executionContextId, 2000);
+    const url = new URL(state.url);
+    if (commit && url.searchParams.get(commitMarker) === commit.nonce) state.url = commit.endpoint;
+    return state;
+  };
+  const postingCommand = (op, args) => 'window.__fcPostingAction(' + JSON.stringify(postingKey) + ',' +
+    JSON.stringify({ op, ...args }) + ')';
   const frames = expression => Promise.all([...sessions].flatMap(([cdp, { contexts }]) =>
     [...contexts.keys()].map(id => evaluate(cdp, expression, id).catch(() => ({ unreadable: true })))));
 
@@ -281,6 +385,68 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
     profile: profile?.rows,
     nativePickerClicks: !shared,
     fixtureAction: fixtureAction ?? (fixtureKey ? command => evaluate(root, fixtureExpression(fixtureKey, command)) : undefined),
+    ...(postingKey && {
+      async postingChallenge() {
+        return (await inspectPosting()).challenge;
+      },
+      async proposePosting(node) {
+        if (!node || node.session !== root || node.frame !== documentFrame) return { error: 'commit_form_unsupported' };
+        const group = 'hopper-posting';
+        const { object } = await root.send('DOM.resolveNode', { backendNodeId: node.backend, objectGroup: group });
+        try {
+          const { result, exceptionDetails } = await root.send('Runtime.callFunctionOn', {
+            objectId: object.objectId, returnByValue: true, awaitPromise: true,
+            functionDeclaration: 'function(key) { return window.__fcPostingAction(key, {op:"propose"}, this); }',
+            arguments: [{ value: postingKey }],
+          });
+          if (exceptionDetails) throw Error(exceptionDetails.text);
+          return result.value;
+        } finally { await root.send('Runtime.releaseObjectGroup', { objectGroup: group }); }
+      },
+      async commitPosting(expected, clock, timing, record, capture) {
+        if (entry?.html || commit || !frozen || tearingDown || failure) return { error: 'page_changed' };
+        const before = await inspectPosting();
+        if (before.url !== expected.url) return { error: 'page_changed' };
+        if (before.challenge) return { error: 'captcha_interactive' };
+        if (performance.now() >= timing) return { error: 'approval_expired' };
+        const started = performance.now();
+        let clickComplete;
+        const clickOutcome = new Promise(resolve => { clickComplete = resolve; });
+        commit = { posting: expected.url, endpoint: expected.endpoint, nonce: randomUUID(), clickOutcome,
+          deadline: timing, timeout: started + 8000, record, started };
+        let result;
+        try {
+          result = await evaluate(root, postingCommand('commit', { expected, deadline: clock, nonce: commit.nonce }),
+            undefined, Math.min(timing - started, 3000));
+          commit.clicked = Boolean(result?.clicked && !result.error);
+        } catch {
+          commit.deadline = 0;
+          return { clicked: true, error: commit.write ? 'commit_unconfirmed' : 'commit_blocked' };
+        } finally { clickComplete(); }
+        if (result?.error) return { error: result.error, clicked: Boolean(result.clicked) };
+        if (!result?.clicked || !result.initiated) return { error: 'commit_blocked', clicked: Boolean(result?.clicked) };
+        do {
+          const previous = pageSignal;
+          if (commit.challenge || failure) break;
+          const response = commit.read ?? commit.write?.row;
+          if (response && (response.outcome !== 'released' || response.status >= 400)) break;
+          const page = await inspectPosting().catch(() => undefined);
+          if (page?.challenge) { commit.challenge = true; break; }
+          const messages = page?.messages.filter(text => !before.messages.includes(text));
+          if (response?.status >= 200 && response.status < 300 && messages?.length &&
+              receiptOrigin(page.url)) {
+            const image = await capture().catch(() => undefined);
+            const fresh = await inspectPosting().catch(() => undefined);
+            if (fresh?.challenge) { commit.challenge = true; break; }
+            if (image && fresh?.url === page.url && messages.every(text => fresh.messages.includes(text))) {
+              return { clicked: true, receipt: { url: page.url, text: messages.join('\n'), screenshot: image.url } };
+            }
+          }
+          await nextPageSignal(previous, 100);
+        } while (!tearingDown && performance.now() < commit.timeout);
+        return { clicked: true, error: commit.challenge ? 'captcha_interactive' : commit.write ? 'commit_unconfirmed' : 'commit_blocked' };
+      },
+    }),
     recordValue(value) {
       const first = !written;
       written = true;

@@ -46,10 +46,10 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
 // Runs before site scripts. Rechecks the actual element path, including a shadow host.
 export const clickOptions = { labelPattern: commitWords.source, attrPattern: commitAttrs.source };
 export const continuationLabel = /^(?:next(?: step)?|continue(?: to (?:the )?(?:next step|review))?|review(?: (?:answers|details|application|order))?)\s*[»→]?$/i;
-export const clickFenceSource = options =>
+export const clickFenceSource = (options, postingInstaller) =>
   '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick +
-  (options?.fixtureKey ? ', ' + installFixtureAction : '') + ');';
-export function installClickFence({ continuationKey, plainSteps, fixtureKey, labelPattern, attrPattern }, describe, installFixture) {
+  (options?.fixtureKey ? ', ' + installFixtureAction : postingInstaller ? ', undefined, ' + postingInstaller : '') + ');';
+export function installClickFence({ continuationKey, plainSteps, fixtureKey, postingKey, labelPattern, attrPattern }, describe, installFixture, installPosting) {
   const bind = method => Function.prototype.call.bind(method);
   const some = bind(Array.prototype.some);
   const push = bind(Array.prototype.push);
@@ -116,12 +116,12 @@ export function installClickFence({ continuationKey, plainSteps, fixtureKey, lab
   const preventDefault = bind(Event.prototype.preventDefault);
   const stopImmediate = bind(Event.prototype.stopImmediatePropagation);
   const stop = event => { preventDefault(event); stopImmediate(event); };
-  const fixture = fixtureKey && installFixture(fixtureKey, stop, counts);
+  const guardedAction = fixtureKey ? installFixture(fixtureKey, stop, counts) : postingKey && installPosting(postingKey, stop, counts);
   for (const method of ['submit', 'requestSubmit']) {
     Object.defineProperty(HTMLFormElement.prototype, method, { value() { counts.submits++; } });
   }
   window.addEventListener('submit', event => {
-    if (fixture?.submit(event)) return;
+    if (guardedAction?.submit(event)) return;
     counts.submits++;
     stop(event);
   }, true);
@@ -143,7 +143,7 @@ export function installClickFence({ continuationKey, plainSteps, fixtureKey, lab
       try { target = describe(el, matches, attribute, css, i > 0 && elements[0]?.localName === 'canvas'); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
       push(click.targets, target);
-      const admitted = fixture?.allowClick(el, event);
+      const admitted = guardedAction?.allowClick(el, event);
       if (admitted) {
         click[admitted] = true;
         continue;

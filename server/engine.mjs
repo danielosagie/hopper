@@ -9,6 +9,7 @@ import { infer } from '../src/infer.mjs';
 import { fingerprint, sections } from '../src/locators.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { badRequest } from './errors.mjs';
+import { fixtureUploads, validPostingFile } from './posting-files.mjs';
 
 export function describeUrl(url) {
   let parsed;
@@ -25,15 +26,14 @@ export function describeUrl(url) {
 
 const inputs = new Set(['fill', 'choose', 'check', 'upload', 'date']);
 const scalar = value => typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value);
-const fixtureUploads = new Set(['anorha-test.pdf', 'anorha-test.png']);
 
-export function validateData(data, mode) {
+export function validateData(data, mode, posting = false) {
   if (mode !== 'dry') throw badRequest('Set mode to "dry".');
   if (!data || typeof data !== 'object' || Array.isArray(data) || Object.values(data).some(value => !scalar(value) && value !== null)) {
     throw badRequest('Provide data as an object with string, number, boolean or null values.');
   }
   for (const key of ['resume', 'photo']) {
-    if (data[key] != null && !fixtureUploads.has(data[key])) throw badRequest('Select a synthetic fixture for ' + key + '.');
+    if (data[key] != null && !(posting ? validPostingFile(data[key]) : fixtureUploads.has(data[key]))) throw badRequest('Select a synthetic fixture for ' + key + '.');
   }
 }
 
@@ -117,11 +117,12 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     return session;
   }
 
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, admitDocument } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, posting, postingFiles, admitDocument } = {}) {
     const site = describeUrl(url);
     const entry = fixture ? { ...site, approvalFixture: true } : { ...site, ...await resolveEntry(site.url) };
+    if (postingFiles) entry.postingFiles = postingFiles;
     if (admitDocument && !entry.html) entry.admitDocument = admitDocument;
-    const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture });
+    const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture, posting });
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
     const navigation = await measured(async () => {
       if (!lease.target.browser) return lease.target.navigate(entry);
@@ -189,7 +190,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       return { diff: diff(before, session.controls), receipts, view: page ? compact().changed(page) : undefined, timing: start() };
     },
     async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask, explicitAnswer, questionDetails, inspectOptions, observeAnswerOptions } = {}) {
-      validateData(data, mode);
+      validateData(data, mode, Boolean(session.entry.postingFiles));
       const start = clock();
       const result = { runId: session.runId, proof: [], needs: [], needDetails: [], timings: { ...session.timings }, sections: [],
         gate: session.gate, error: session.error, actions: [], rounds: [] };
