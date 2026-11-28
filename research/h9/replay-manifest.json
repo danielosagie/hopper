@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-11-28T19:11:49.900Z",
+  "robots": [
+    {
+      "url": "https://www.scrapethissite.com/robots.txt",
+      "status": 200,
+      "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e",
+      "intervalMs": 2000
+    },
+    {
+      "url": "https://webscraper.io/robots.txt",
+      "status": 200,
+      "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255",
+      "intervalMs": 2000
+    }
+  ],
+  "resources": {
+    "http://127.0.0.10:8765/pages/simple/": {
+      "source": "https://www.scrapethissite.com/pages/simple/",
+      "type": "text/html; charset=utf-8",
+      "sha256": "3e9b10c1c5ebb6cc4acf38736e17767303bbc48ce8af038a8bc7680c9fde9ddb",
+      "originalSha256": "4c68c2a54000607a0fa51ea5a57a20bbe4324dee74c442559185a1da364bd87b",
+      "bytes": 200123
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static",
+      "type": "text/html; charset=utf-8",
+      "sha256": "58b79513ade55a9a29b0fae5972175de7469b75e3f9046291ce3550b94a298ff",
+      "originalSha256": "e202767c37a3aa2bdfb1a1d42267d0bef5dcc320164002579b33a1d508378bef",
+      "bytes": 28298
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static/computers": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+      "type": "text/html; charset=utf-8",
+      "sha256": "a75564cb026910653de875c5b6e868fd92b6f4940f6632fa0f2783b4a25bbdad",
+      "originalSha256": "56085292a9393aa49c16dc355d097f602c4bc587db80893ce3dea08948050597",
+      "bytes": 28835
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static/computers/laptops": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+      "type": "text/html; charset=utf-8",
+      "sha256": "813721495d92236c811b49b867998a20503cbdcfda9178bc82b28b54d5a5f7d7",
+      "originalSha256": "c1ffcdae6ee6cc93c338d5242af9ac747e8152830103597008c42a850a4dfa7e",
+      "bytes": 35916
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static/computers/tablets": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+      "type": "text/html; charset=utf-8",
+      "sha256": "2c245ba24e3d6c16facd67b2c6acfe66425081db16a775ae298b81f5cbf800c7",
+      "originalSha256": "f14dc12f043a30b9689dd470b91ca4526940363fbf846f9c20cf35b83a70a300",
+      "bytes": 33962
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static/phones": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static/phones",
+      "type": "text/html; charset=utf-8",
+      "sha256": "a4d1ad7b80abcf667f28a150a25dee218304725609893d6a6375f99537f298d2",
+      "originalSha256": "76e277a75bf67d44c95d90bd2bd5d2b88c4edd24077ef49b753d700bf6c6d6a5",
+      "bytes": 28312
+    },
+    "http://127.0.0.11:8765/test-sites/e-commerce/static/phones/touch": {
+      "source": "https://webscraper.io/test-sites/e-commerce/static/phones/touch",
+      "type": "text/html; charset=utf-8",
+      "sha256": "a79c6ac2603ee7bcc58b14457c84b0113530976524ddd208f9fe8a54b8b5247f",
+      "originalSha256": "e140ec142886e9b41be647bc730986113d852160b263dcb27faac3a246fc80d8",
+      "bytes": 32967
+    }
+  }
+}
