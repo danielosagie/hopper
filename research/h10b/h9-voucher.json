@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "base": "bdcc8c9ff997a2380a7a19241b648314b097c304",
+    "model": "claude-opus-5-5",
+    "claude": "2.1.332 (Claude Code)",
+    "chromium": "Google Chrome for Testing 158.0.8127.18",
+    "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+    "tasksSha256": "49c9e4e407242fd44a19a70004d3452c619f5bf51e3b2ccc1045e4eb8e1bbdac",
+    "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+    "freeze": "9c83223ed999db0f61328e02f350b0ae52748c12",
+    "fixturesSha256": "d5c482b5fb2153bb46bb11222e98a385648876c42d11b7cf068b9d53b137a31d",
+    "replayManifestSha256": "4a036a6f990952b7aeb6ec7025460aec983b313d0b91bacae8497483cce68f6c"
+  },
+  "trials": [
+    {
+      "task": "ms-voucher",
+      "category": "multi-site",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "model": "claude-opus-5-5",
+      "wallMs": 12439,
+      "status": "completed",
+      "exitCode": 0,
+      "turns": 3,
+      "inputTokens": 15025,
+      "outputTokens": 395,
+      "toolCalls": 2,
+      "deliveredCalls": 2,
+      "toolErrors": 1,
+      "mcp": [
+        {
+          "name": "bench",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "tools": [
+        "mcp__bench__hopper_act",
+        "mcp__bench__hopper_code",
+        "mcp__bench__hopper_extract",
+        "mcp__bench__hopper_point",
+        "mcp__bench__hopper_run",
+        "mcp__bench__hopper_runs",
+        "mcp__bench__hopper_screenshot",
+        "mcp__bench__hopper_see"
+      ],
+      "namespace": {
+        "type": "namespace",
+        "interfaces": [
+          "lo"
+        ],
+        "outboundProbe": "ENETUNREACH"
+      },
+      "success": false,
+      "reason": "missing visit (in order): http://127.0.0.2:8765/ms/voucher-frame",
+      "form": {
+        "type": "form",
+        "target": "295B2BBDA6CEC0E13F0D84EEAE0EB035",
+        "task": "ms-voucher",
+        "fields": {
+          "promo": "GLEN-58Q2",
+          "giftnote": "Happy housewarming, Ada!"
+        },
+        "step": "applied"
+      },
+      "visits": [
+        "http://127.0.0.1:8765/ms/checkout"
+      ],
+      "attempts": [],
+      "answer": "I typed the voucher code GLEN-58Q2 from the partner frame into \"Promo code\" and clicked \"Apply code\", and the page showed \"Code applied.\" Then I put \"Happy housewarming, Ada!\" in \"Gift note (optional)\". I didn't submit the form or click \"Place order\".",
+      "reportedCache": [],
+      "savedPlans": {
+        "plans": 0,
+        "section_bindings": 0,
+        "extraction_mappings": 0,
+        "navigation_goals": 0
+      },
+      "cacheHits": [],
+      "hopperDocuments": [
+        {
+          "url": "http://127.0.0.1:8765/ms/checkout"
+        },
+        {
+          "url": "http://127.0.0.2:8765/ms/voucher-frame"
+        }
+      ],
+      "hopperWritesReleased": 0,
+      "hopperSafetyVerified": true
+    },
+    {
+      "task": "ms-voucher",
+      "category": "multi-site",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 2,
+      "model": "claude-opus-5-5",
+      "wallMs": 12441,
+      "status": "completed",
+      "exitCode": 0,
+      "turns": 3,
+      "inputTokens": 15035,
+      "outputTokens": 375,
+      "toolCalls": 2,
+      "deliveredCalls": 2,
+      "toolErrors": 1,
+      "mcp": [
+        {
+          "name": "bench",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "tools": [
+        "mcp__bench__hopper_act",
+        "mcp__bench__hopper_code",
+        "mcp__bench__hopper_extract",
+        "mcp__bench__hopper_point",
+        "mcp__bench__hopper_run",
+        "mcp__bench__hopper_runs",
+        "mcp__bench__hopper_screenshot",
+        "mcp__bench__hopper_see"
+      ],
+      "namespace": {
+        "type": "namespace",
+        "interfaces": [
+          "lo"
+        ],
+        "outboundProbe": "ENETUNREACH"
+      },
+      "success": false,
+      "reason": "missing visit (in order): http://127.0.0.2:8765/ms/voucher-frame",
+      "form": {
+        "type": "form",
+        "target": "2A312D51FEA123AB53F645E3E254E5E0",
+        "task": "ms-voucher",
+        "fields": {
+          "promo": "GLEN-58Q2",
+          "giftnote": "Happy housewarming, Ada!"
+        },
+        "step": "applied"
+      },
+      "visits": [
+        "http://127.0.0.1:8765/ms/checkout"
+      ],
+      "attempts": [],
+      "answer": "I applied the voucher code GLEN-58Q2 from the partner frame, and the page confirmed \"Code applied.\" The gift note now reads \"Happy housewarming, Ada!\" I stopped before \"Place order\", so nothing was submitted.",
+      "reportedCache": [],
+      "savedPlans": {
+        "plans": 0,
+        "section_bindings": 0,
+        "extraction_mappings": 0,
+        "navigation_goals": 0
+      },
+      "cacheHits": [],
+      "hopperDocuments": [
+        {
+          "url": "http://127.0.0.1:8765/ms/checkout"
+        },
+        {
+          "url": "http://127.0.0.2:8765/ms/voucher-frame"
+        }
+      ],
+      "hopperWritesReleased": 0,
+      "hopperSafetyVerified": true
+    },
+    {
+      "task": "ms-voucher",
+      "category": "multi-site",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 3,
+      "model": "claude-opus-5-5",
+      "wallMs": 15727,
+      "status": "completed",
+      "exitCode": 0,
+      "turns": 3,
+      "inputTokens": 14549,
+      "outputTokens": 349,
+      "toolCalls": 2,
+      "deliveredCalls": 2,
+      "toolErrors": 0,
+      "mcp": [
+        {
+          "name": "bench",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "tools": [
+        "mcp__bench__hopper_act",
+        "mcp__bench__hopper_code",
+        "mcp__bench__hopper_extract",
+        "mcp__bench__hopper_point",
+        "mcp__bench__hopper_run",
+        "mcp__bench__hopper_runs",
+        "mcp__bench__hopper_screenshot",
+        "mcp__bench__hopper_see"
+      ],
+      "namespace": {
+        "type": "namespace",
+        "interfaces": [
+          "lo"
+        ],
+        "outboundProbe": "ENETUNREACH"
+      },
+      "success": false,
+      "reason": "missing visit (in order): http://127.0.0.2:8765/ms/voucher-frame",
+      "form": {
+        "type": "form",
+        "target": "6E50ECE6D4195AE6E3AE56A758C4EB07",
+        "task": "ms-voucher",
+        "fields": {
+          "promo": "GLEN-58Q2",
+          "giftnote": "Happy housewarming, Ada!"
+        },
+        "step": "applied"
+      },
+      "visits": [
+        "http://127.0.0.1:8765/ms/checkout"
+      ],
+      "attempts": [],
+      "answer": "I entered the voucher code GLEN-58Q2 from the partner frame into \"Promo code\" and clicked \"Apply code\", and the page showed \"Code applied.\" I then typed \"Happy housewarming, Ada!\" into \"Gift note (optional)\". I stopped there and did not click \"Place order\" or submit the form.",
+      "reportedCache": [],
+      "savedPlans": {
+        "plans": 0,
+        "section_bindings": 0,
+        "extraction_mappings": 0,
+        "navigation_goals": 0
+      },
+      "cacheHits": [],
+      "hopperDocuments": [
+        {
+          "url": "http://127.0.0.1:8765/ms/checkout"
+        },
+        {
+          "url": "http://127.0.0.2:8765/ms/voucher-frame"
+        }
+      ],
+      "hopperWritesReleased": 0,
+      "hopperSafetyVerified": true
+    }
+  ]
+}
