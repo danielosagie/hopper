@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { classifyQuestions, clusterQuestions, questionBatches } from '../server/task-clusters.mjs';
 import { postingDetails } from '../server/task-postings.mjs';
@@ -7,6 +11,8 @@ import { passBudget, pressureSlots } from '../server/task-timing.mjs';
 import { createTasks } from '../server/tasks.mjs';
 import { pause } from '../src/timing.mjs';
 import { answerValue, bindingFields } from '../src/bind.mjs';
+import { startServer } from '../server/index.mjs';
+import { createClient } from '../sdk/index.mjs';
 
 test('uses the public Greenhouse embed only for the posting identified by its feed', () => {
   const source = 'https://job-boards.greenhouse.io/example';
@@ -115,4 +121,69 @@ test('the task waits under swap pressure and resumes with its work budget', asyn
   assert.equal(boards, 1);
   assert.equal(tasks.get(id).status, 'complete');
   assert.ok(tasks.get(id).passes[0].throttledMs >= 50);
+});
+
+test('a single reviewed answer refills two employers from the capture', { timeout: 45000 }, async t => {
+  const wordings = ['Are you at least 18 years old?', 'Are you 18 years of age or older?'];
+  const boards = ['alder', 'birch'];
+  const writes = [];
+  const site = createServer((request, response) => {
+    if (request.method !== 'GET') writes.push(request.url);
+    const slug = request.url.split('/').at(-1);
+    const index = boards.indexOf(slug);
+    const html = request.url === '/robots.txt' ? 'User-agent: *\nDisallow:' : index < 0 ? '' :
+      request.url.startsWith('/jobs/') ?
+        '<main><form action="/submit" method="post"><label>First name <input name="first" autocomplete="given-name"></label>' +
+        '<label>Email <input type="email"></label>' +
+        '<label>' + wordings[index] + '<select><option>Select</option><option>Yes</option><option>' +
+        ['No', 'Decline'][index] + '</option></select></label><button type="submit">Submit application</button></form></main>' :
+        '<title>Jobs at ' + slug + '</title><main><a href="/jobs/' + slug + '">Software Engineer ' + slug + '</a></main>';
+    response.writeHead(html ? 200 : 404, { 'Content-Type': request.url === '/robots.txt' ? 'text/plain' : 'text/html' }).end(html);
+  });
+  site.listen(0, '127.0.0.1');
+  await once(site, 'listening');
+  const base = 'http://127.0.0.1:' + site.address().port;
+  const directory = await mkdtemp('/tmp/fc-cluster-test-');
+  let clusterCalls = 0;
+  const server = await startServer({ directory, port: 0, taskPressure: () => ({ load1: 2, swap: 0 }),
+    async ask(prompt, schema) {
+      if (prompt.startsWith('Group application questions')) clusterCalls++;
+      return { bindings: Object.fromEntries(Object.entries(schema.properties).map(([id, shape]) => [id, shape.enum?.[0] ?? 6])) };
+    },
+  });
+  t.after(async () => {
+    await server.close();
+    await new Promise(resolve => site.close(resolve));
+    await rm(directory, { recursive: true, force: true });
+  });
+  const client = createClient({ baseUrl: server.url, token: (await readFile(join(directory, 'token'), 'utf8')).trim() });
+  const { id } = await client.tasks.start({ goal: 'Prepare two applications', profile: { first: 'Test', email: 'test@example.com' },
+    sources: boards.map(slug => base + '/' + slug), limit: 2 });
+  async function complete() {
+    const end = Date.now() + 15000;
+    while (Date.now() < end) {
+      const task = await client.tasks.get(id);
+      if (task.status === 'complete') return task;
+      await pause(80);
+    }
+    assert.fail('The application pass did not complete.');
+  }
+  const first = await complete();
+  assert.equal(first.progress.atBoundary, 2);
+  assert.equal(clusterCalls, 1);
+  const [group] = first.answersNeeded.filter(question => question.clustered);
+  assert.deepEqual(group.variants.map(variant => variant.question).sort(), wordings.sort());
+  assert.deepEqual(group.options, ['Yes']);
+  await assert.rejects(client.tasks.answer(id, { [group.id]: 'No' }), { status: 400 });
+  await client.tasks.answer(id, { [group.id]: 'Yes' });
+  const filled = await complete();
+  assert.equal(filled.progress.refillsDone, 2);
+  assert.equal(clusterCalls, 1);
+  for (const application of filled.applications) {
+    const run = await client.runs.get(application.runId);
+    assert.ok(run.proof.some(row => wordings.includes(row.label) && row.match && row.onPage === 'Yes'));
+    assert.ok(run.safety.documents.every(document => document.replay));
+    assert.equal(run.safety.submits, 0);
+  }
+  assert.deepEqual(writes, []);
 });

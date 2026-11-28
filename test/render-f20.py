@@ -29,8 +29,8 @@ def encode(crf=21):
 
 
 def draw(text, x, y, size, color='white'):
-    safe = text.replace('\\', r'\\').replace(':', r'\:').replace("'", r"\'").replace('%', r'\%')
-    return f"drawtext=fontfile={FONT}:text='{safe}':x={x}:y={y}:fontsize={size}:fontcolor={color}"
+    safe = text.replace('\\', r'\\').replace(':', r'\:').replace("'", r"\'")
+    return f"drawtext=fontfile={FONT}:text='{safe}':expansion=none:x={x}:y={y}:fontsize={size}:fontcolor={color}"
 
 
 def join(outputs, destination, directory):
@@ -116,7 +116,8 @@ def sections(anchors, begin, end, first_form, speed):
     refilled = anchors.get('refills-complete', end)
     proof = anchors.get('proof-view', end)
     if 'queue-review' in anchors:
-        label = 'Continue filling the saved queue' if anchors.get('continuation') else 'Read job boards, rank roles and fill applications'
+        label = 'Refill the six country menus from captured forms' if anchors.get('proof-replay') else (
+            'Continue filling the saved queue' if anchors.get('continuation') else 'Read job boards, rank roles and fill applications')
         return_intervals = [(begin, split, label),
                             (split, proof, 'Review companies, ranking reasons and unanswered questions'),
                             (proof, end, 'Compare answers with the page and check the audit')]
@@ -233,6 +234,8 @@ def main():
     if has_followup:
         extra, extra_anchors, extra_started, extra_dashboard, extra_begin, extra_end = session(args.scratch, True)
         extra_samples = sorted((row for row in extra if row['name'] == 'load-sample'), key=lambda row: row['at'])
+        if (args.evidence / 'proof-replay-key.json').is_file():
+            extra_anchors['proof-replay'] = True
         if 'queue-review' in extra_anchors:
             extra_anchors['continuation'] = extra_begin
         end = min(end, anchors['proof-view'])
@@ -271,7 +274,12 @@ def main():
             (output_time(intervals, anchors.get('refill-posted', anchors['initial-complete']) + 1500), 4),
             (proof_time + .3, 5),
         ]
-        if 'queue-review' in anchors:
+        if has_followup and extra_anchors.get('proof-replay'):
+            queue_time = output_time(intervals, anchors['initial-complete'] + 500)
+            replay_time = probe(main_cut) + output_time(extra_intervals, extra_anchors['queue-review'])
+            chapters = [(output_time(intervals, begin), 4), (output_time(intervals, first_visible - 1800), 6),
+                        (queue_time, 5), (replay_time, 6), (proof_time + .3, 6)]
+        elif 'queue-review' in anchors:
             queue_time = probe(main_cut) + output_time(extra_intervals, extra_anchors['queue-review']) if has_followup else output_time(intervals, anchors['queue-review'])
             chapters = [(output_time(intervals, begin), 4),
                         (output_time(intervals, first_visible - 1800), 7),
