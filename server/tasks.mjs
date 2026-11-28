@@ -258,7 +258,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   async function execute(task, phase, unit, attempt, signal) {
     const model = modelFor(task, signal);
     if (phase === 'clustering') {
-      return { labels: await classifyQuestions(unit.rows, task.questionBatches.slice(0, task.questionBatches.indexOf(unit)), model) };
+      return { labels: await classifyQuestions(unit.rows, model) };
     }
     if (phase === 'ranking') {
       const byId = new Map(task.roles.map(role => [role.id, role]));

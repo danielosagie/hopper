@@ -32,7 +32,7 @@ test('only shared displayed options are offered for a semantic cluster', async (
   const consent = question('Maple', 'Do you agree to the privacy policy?', ['Yes', 'No']);
   const groups = groupQuestions([a, b, c, consent]);
   const [batch] = questionBatches(groups);
-  const labels = await classifyQuestions(batch, [], (prompt, schema) => {
+  const labels = await classifyQuestions(batch, (prompt, schema) => {
     assert.ok(!prompt.includes('Decline'));
     assert.ok(!prompt.includes('Alder'));
     assert.ok(!prompt.includes('privacy policy'));
@@ -51,8 +51,8 @@ test('the same intent spans batches and rejects a conflicting qualifier', async 
   const a = { id: 'a', question: 'Are you willing to relocate?', format: 'choice' };
   const b = { id: 'b', question: 'Would you be open to relocating if needed?', format: 'choice' };
   const c = { id: 'c', question: 'Are you willing to relocate to our London office?', format: 'choice' };
-  const prior = await classifyQuestions([a], [], () => ({ bindings: { q0: 'relocation' } }));
-  const later = await classifyQuestions([b, c], [{ labels: prior }], (prompt, schema) => {
+  const prior = await classifyQuestions([a], () => ({ bindings: { q0: 'relocation' } }));
+  const later = await classifyQuestions([b, c], (prompt, schema) => {
     assert.ok(prompt.includes(b.question));
     assert.ok(schema.properties.q0.enum.includes('relocation'));
     assert.ok(!schema.properties.q1.enum.includes('relocation'));

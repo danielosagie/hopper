@@ -117,13 +117,12 @@ function recordedAnswers(task, key) {
   }).slice(0, 5);
 }
 
-async function waitForRecording() {
-  const deadline = Date.now() + 2 * 60 * 60 * 1000;
+async function waitForRecording(deadline, stage) {
   for (;;) {
     const pressure = hostPressure();
     const ready = pressure.load1 < 6 && pressure.swap < 0.5;
     const expired = Date.now() >= deadline;
-    await append('start-gate.jsonl', { at: new Date().toISOString(), ...pressure, ready, expired });
+    await append('start-gate.jsonl', { at: new Date().toISOString(), stage, ...pressure, ready, expired });
     if (ready || expired) return;
     console.log('Recording starts when load is below 6 and swap is below 50%:', JSON.stringify(pressure));
     await pause(Math.min(60000, deadline - Date.now()));
@@ -131,10 +130,11 @@ async function waitForRecording() {
 }
 
 try {
+  const gateDeadline = Date.now() + 2 * 60 * 60 * 1000;
   if (clustered) {
     const input = await json('task.json');
     if (input.sources.length !== 15 || input.sources.some(url => campaign.used(url))) throw Error('Expected 15 fresh board URLs.');
-    await waitForRecording();
+    await waitForRecording(gateDeadline, 'launch');
   }
   await swapReady();
   if (continued) {
@@ -193,6 +193,7 @@ try {
   if (!revisit) {
     await page.getByLabel('Task JSON file').setInputFiles(boardInput);
     await pause(1000);
+    if (clustered) await waitForRecording(gateDeadline, 'task');
     await event('start-task');
     await page.getByRole('button', { name: 'Start task' }).click();
     await page.waitForURL(/#tasks\/[a-f0-9-]+$/);
