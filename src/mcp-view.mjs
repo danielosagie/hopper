@@ -1,0 +1,173 @@
+import { clean, textOf } from './observe.mjs';
+import { readUrl } from './navigation-guard.mjs';
+
+const headings = /^h[1-6]$/;
+const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
+const landmarkRoles = new Set(['main', 'navigation', 'region', 'banner', 'complementary', 'contentinfo', 'search']);
+const prose = new Set(['p', 'blockquote', 'pre', 'dt', 'dd', 'figcaption', 'address', 'output', 'time']);
+const buttons = new Set(['button', 'summary', 'tab', 'menuitem', 'option', 'treeitem']);
+const refOf = node => 'n' + node.backend;
+const label = node => clean(node.attrs['aria-label'] || textOf(node, 8) || node.attrs.title || node.attrs.alt);
+const clip = (text, limit) => text.length > limit ? text.slice(0, limit - 1) + '…' : text;
+const parent = (node, predicate) => {
+  for (let current = node.parent; current; current = current.parent) if (predicate(current)) return current;
+};
+
+export function mcpView(observed, controls, url, title, { detail = 'normal', focus } = {}) {
+  const limits = {
+    brief: { length: 420, lines: 12, text: 72, rows: 2, list: 2 },
+    normal: { length: 1900, lines: 38, text: 140, rows: 6, list: 5 },
+    full: { length: 13500, lines: 220, text: 850, rows: 60, list: 50 },
+  }[detail];
+  const nodes = new Map(observed.nodes.filter(n => n.visible && n.type === 1).map(n => [refOf(n), n]));
+  const fields = new Map(controls.filter(c => c.visible && c.kind !== 'link').map(c => [c.node.backend, c]));
+  const entries = new Map();
+  const rows = new Map();
+  const lists = new Map();
+  const itemLinks = new Map();
+  const tableOf = node => parent(node, n => n.tag === 'table' || n.attrs.role === 'table');
+  const listOf = node => parent(node, n => ['ul', 'ol'].includes(n.tag) || n.attrs.role === 'list');
+
+  for (const [ref, node] of nodes) {
+    const { tag, attrs } = node;
+    const role = attrs.role;
+    const field = fields.get(node.backend);
+    const text = () => label(node);
+    let entry;
+    if (field) {
+      const value = field.kind === 'password' ? undefined : field.value;
+      const options = field.options?.map(option => typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
+      entry = { kind: 'control', text: [field.id + ' ' + (field.commit ? 'guarded ' : '') + field.kind, field.label,
+        value !== undefined && value !== '' ? '= ' + String(value) : '', options?.length ? '[' + options.slice(0, 12).join(', ') + ']' : ''].filter(Boolean).join(' ') };
+    } else if (tag === 'a' && attrs.href) {
+      let href;
+      try { href = new URL(attrs.href, node.documentURL || url); } catch {}
+      const target = href && readUrl(href.href);
+      const display = href && ['http:', 'https:'].includes(href.protocol) && !href.username && !href.password ? href.href : undefined;
+      if (text() || display) {
+        entry = { kind: 'link', text: text(), href: display, guarded: !target || 'download' in attrs };
+        const item = parent(node, n => n.tag === 'li' || n.attrs.role === 'listitem');
+        if (item && listOf(item)) {
+          if (!itemLinks.has(item)) itemLinks.set(item, []);
+          itemLinks.get(item).push(ref);
+        }
+      }
+    } else if (headings.test(tag) || role === 'heading') {
+      entry = { kind: 'heading', text: text(), prefix: headings.test(tag) ? tag : 'heading' };
+    } else if (tag === 'table' || role === 'table') {
+      entry = { kind: 'table', text: attrs['aria-label'] || textOf(node.children.find(n => n.tag === 'caption')) };
+    } else if (tag === 'tr' || role === 'row') {
+      const table = tableOf(node);
+      const cells = node.children.filter(n => n.visible && (['th', 'td'].includes(n.tag) ||
+        ['cell', 'rowheader', 'columnheader'].includes(n.attrs.role)));
+      if (table && cells.length) {
+        const tableRef = refOf(table);
+        if (!rows.has(tableRef)) rows.set(tableRef, []);
+        const values = cells.map(cell => {
+          const ref = refOf(cell);
+          const text = label(cell);
+          entries.set(ref, { kind: 'cell', node: cell, text });
+          return { ref, text };
+        });
+        rows.get(tableRef).push({ ref, cells: values });
+        continue;
+      }
+    } else if (['ul', 'ol'].includes(tag) || role === 'list') {
+      entry = { kind: 'list', text: attrs['aria-label'] || '' };
+    } else if (tag === 'li' || role === 'listitem') {
+      const list = listOf(node);
+      if (list) {
+        const listRef = refOf(list);
+        if (!lists.has(listRef)) lists.set(listRef, []);
+        lists.get(listRef).push({ ref, node });
+        continue;
+      }
+    } else if (landmarks.has(tag) || landmarkRoles.has(role)) {
+      entry = { kind: 'landmark', text: attrs['aria-label'] || '', prefix: role || tag };
+    } else if (buttons.has(tag) || buttons.has(role)) {
+      entry = { kind: 'button', text: text(), prefix: role || tag };
+    } else if (tag === 'canvas') {
+      entry = { kind: 'canvas', text: text(), prefix: 'canvas' };
+    } else if (prose.has(tag) && !parent(node, n => prose.has(n.tag) || headings.test(n.tag))) {
+      entry = { kind: 'prose', text: text() };
+    } else if (!parent(node, n => prose.has(n.tag) || headings.test(n.tag) || ['a', 'button', 'label', 'td', 'th', 'li'].includes(n.tag)) &&
+      node.children.some(child => child.type === 3 && child.visible && clean(child.text))) {
+      entry = { kind: 'prose', text: clean(node.children.filter(child => child.type === 3 && child.visible)
+        .map(child => child.renderedText || child.text).join(' ')) };
+    }
+    if (entry && (entry.text || ['link', 'table', 'list', 'landmark', 'canvas'].includes(entry.kind))) {
+      entries.set(ref, { ...entry, node });
+    }
+  }
+
+  const read = ref => {
+    const node = nodes.get(ref);
+    if (!node) throw Error('Reference is unavailable. Refresh the page view.');
+    if (rows.has(ref)) return { ref, rows: rows.get(ref) };
+    const row = rows.get(refOf(tableOf(node) ?? node))?.find(row => row.ref === ref);
+    if (row) return row;
+    return { ref, text: textOf(node, 120), ...(entries.get(ref)?.href && { href: entries.get(ref).href }) };
+  };
+
+  function line(ref, entry) {
+    return ref + ' ' + (entry.prefix ? entry.prefix + ' ' : '') + clip(entry.text, limits.text) +
+      (entry.href ? ' → ' + clip(entry.href.startsWith(new URL(url).origin + '/') ?
+        entry.href.slice(new URL(url).origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '');
+  }
+  function render(ref, entry) {
+    if (entry.kind === 'table') {
+      const all = rows.get(ref) ?? [];
+      return [ref + ' table ' + all.length + ' rows' + (entry.text ? ' ' + clip(entry.text, limits.text) : ''),
+        ...all.slice(0, limits.rows).map(row => row.ref + ' ' + row.cells.map(cell => cell.ref + ' ' + clip(cell.text, limits.text)).join(' | '))];
+    }
+    if (entry.kind === 'list') {
+      const all = lists.get(ref) ?? [];
+      return [ref + ' list ' + all.length + ' × [item' + (all.some(({ node }) => itemLinks.has(node)) ? ', link' : '') + ']',
+        ...all.slice(0, limits.list).map(({ ref: itemRef, node }) => {
+          const links = (itemLinks.get(node) ?? []).map(id => [id, entries.get(id)]);
+          return itemRef + ' ' + (links.length ? links.map(([id, item]) => line(id, item)).join(' | ') : clip(label(node), limits.text));
+        })];
+    }
+    return [line(ref, entry)];
+  }
+  const included = ([, entry]) => !parent(entry.node, node => node.tag === 'li' || node.attrs.role === 'listitem') ||
+    !['link', 'prose'].includes(entry.kind) || !listOf(entry.node);
+  const ranked = [...entries].filter(row => row[1].kind !== 'cell' && included(row));
+  const priorities = { heading: 0, control: 1, button: 2, canvas: 2, table: 3, prose: 4, link: 5, list: 6, landmark: 7 };
+  const choices = (detail === 'full' ? ranked : ranked.toSorted((a, b) => priorities[a[1].kind] - priorities[b[1].kind]));
+  const display = new Map();
+  let size = 0;
+  let count = 0;
+  for (const [ref, entry] of choices) {
+    const lines = render(ref, entry);
+    if (size + lines.join('\n').length > limits.length || count + lines.length > limits.lines) continue;
+    display.set(ref, lines);
+    size += lines.join('\n').length + 1;
+    count += lines.length;
+  }
+  const allLines = ranked.flatMap(([ref]) => display.get(ref) ?? []);
+  if (display.size < ranked.length) allLines.push('Use full detail for more regions.');
+  if (focus !== undefined) {
+    const value = read(focus);
+    allLines.splice(0, allLines.length, JSON.stringify(value));
+  }
+  const text = [(title && title !== url ? title + ' · ' : '') + url, ...allLines].join('\n');
+  return { text, nodes, entries, read, url, title };
+}
+
+export function mcpDiff(before, after) {
+  const lines = [];
+  if (before.url !== after.url) lines.push(after.url);
+  for (const [ref, entry] of after.entries) {
+    const prior = before.entries.get(ref);
+    if (!prior || prior.text !== entry.text || prior.href !== entry.href) {
+      lines.push('+ ' + ref + ' ' + clip(entry.text || entry.kind, 120) + (entry.href ? ' → ' + clip(entry.href, 150) : ''));
+    }
+    if (lines.length >= 9) break;
+  }
+  for (const [ref, entry] of before.entries) {
+    if (lines.length >= 12) break;
+    if (!after.entries.has(ref)) lines.push('- ' + ref + ' ' + clip(entry.text || entry.kind, 90));
+  }
+  return lines.join('\n');
+}

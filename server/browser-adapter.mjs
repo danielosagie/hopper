@@ -14,6 +14,7 @@ import { applicationLink, getSearchUrl, navigationFence, openMenu } from '../src
 import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
+import { interactiveBrowser } from './mcp-browser.mjs';
 
 const exec = promisify(execFile);
 const downloads = new Map();
@@ -29,10 +30,10 @@ async function installChromium(headed) {
   await downloads.get(headed);
 }
 
-export async function launch(args = [], headed = false) {
+export async function launch(args = [], headed = false, timeout) {
   const { chromium } = await import('playwright');
   const executablePath = hopperEnv('HOPPER_CHROMIUM');
-  const launch = () => chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath,
+  const launch = () => chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath, timeout,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
       '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });
@@ -99,8 +100,8 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo } = {}) {
-  const browser = await launch(args, headed);
+export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout } = {}) {
+  const browser = await launch(args, headed, startupTimeout);
   const leases = new Set();
   async function openContext(record = false) {
     const egress = await network?.();
@@ -124,13 +125,14 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
     async close() {
       try { await browser.close(); } finally { await Promise.all([...leases].map(close => close())); }
     },
-    async createNavigationTarget({ continuations = false } = {}) {
+    async createNavigationTarget({ continuations = false, interactive = false } = {}) {
       const { context, egress, close } = await openContext(true);
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
         await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey }) +
           (continuations ? `(${installFileProof})();` : '') + channelSource(false));
         const page = await context.newPage();
+        if (interactive) await context.routeWebSocket('**/*', socket => socket.close());
         const root = await context.newCDPSession(page);
         await Promise.all([
           root.send('Page.setPrerenderingAllowed', { isAllowed: false }),
@@ -176,9 +178,13 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             await navigation.freeze();
           }
         }
+        const browser = interactive && interactiveBrowser({ page, root, load: readNavigation,
+          navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
+            hasWritten: () => navigation.hasWritten() } });
         return {
+          browser,
           async startNavigation(options) {
-            navigation = await navigationFence(context, page, root, { ...options, egress });
+            navigation = await navigationFence(context, page, root, { ...options, egress, interactive });
             await preparePage?.({ page, context, root });
           },
           readNavigation,

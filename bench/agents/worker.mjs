@@ -126,7 +126,7 @@ async function main() {
   });
   const photopeaArgs = [];
   let https;
-  if (task === 'photopea') {
+  if (task === 'photopea' || task === 'views') {
     const [cert, key] = await Promise.all([readFile(join(replayDirectory, 'photopea.crt')), readFile(join(replayDirectory, 'photopea.key'))]);
     https = createSecureServer({ cert, key }, serve);
     guardUpgrades(https);
@@ -145,10 +145,16 @@ async function main() {
   let args;
   let env = {};
   if (tool === 'hopper') {
+    process.env.TMPDIR = directory;
+    process.env.XDG_CONFIG_HOME = directory;
+    process.env.XDG_CACHE_HOME = join(directory, 'cache');
     process.env.HOPPER_CHROMIUM = chromium;
     process.env.H4_CHROMIUM = chrome;
-    const { startServer } = await import('../../server/index.mjs');
-    server = await startServer({ directory: stateDirectory, port: 0, migrate: false });
+    const [{ startServer }, { playwrightBrowser }] = await Promise.all([
+      import('../../server/index.mjs'), import('../../server/browser-adapter.mjs'),
+    ]);
+    server = await startServer({ directory: stateDirectory, port: 0, migrate: false,
+      browser: () => playwrightBrowser({ startupTimeout: 150000 }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
     env = { HOPPER_URL: server.url, HOPPER_HOME: stateDirectory };
@@ -244,7 +250,10 @@ async function main() {
     const name = pending.get(response.id);
     if (name) {
       pending.delete(response.id);
-      record({ type: 'tool-result', name, error: Boolean(response.error || response.result?.isError) });
+      const cache = name === 'hopper_run' && (() => {
+        try { return JSON.parse(response.result.content[0].text).data?.cache; } catch { return undefined; }
+      })();
+      record({ type: 'tool-result', name, error: Boolean(response.error || response.result?.isError), ...(cache && { cache }) });
       if (task === 'excalidraw' || task === 'photopea') {
         if (task === 'excalidraw') await delay(450); // Let the editor persist its debounced scene.
         await browserAudit.appState(task);

@@ -1,7 +1,7 @@
 import { performance } from 'node:perf_hooks';
 import { badRequest, HttpError, issue } from './errors.mjs';
 
-const verbs = new Set(['see', 'act', 'run', 'extract']);
+const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code']);
 export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
 export const isVerb = path => verbs.has(path.slice(4));
 
@@ -18,13 +18,16 @@ function pageError(result, fallback, message) {
 
 export async function callVerb(verb, input, { service, tasks, source, admit }) {
   if (verb === 'see') {
-    const { url, sessionId, adapter, keepOpen = true } = input;
+    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false } = input;
     if ((url === undefined) === (sessionId === undefined) || typeof keepOpen !== 'boolean' ||
         sessionId !== undefined && (typeof sessionId !== 'string' || !sessionId || !keepOpen || adapter !== undefined)) {
       throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
     }
+    if (typeof interactive !== 'boolean' || detail !== undefined && !['brief', 'normal', 'full'].includes(detail) ||
+        focus !== undefined && (typeof focus !== 'string' || !/^n\d+$/.test(focus))) throw badRequest('Invalid view options.');
     if (url !== undefined) await admit(url);
-    const result = url === undefined ? await service.view(sessionId, true) : await service.session(url, source, adapter, true);
+    const page = interactive ? { interactive, detail, focus } : true;
+    const result = url === undefined ? await service.view(sessionId, page) : await service.session(url, source, adapter, page);
     const { view, safety, error, diff, sessionId: id = sessionId } = result;
     const gate = view.gate !== 'form unavailable' && view.gate;
     const failed = error || gate || !safety?.verified;
@@ -34,12 +37,31 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       proof: [{ safetyVerified: safety?.verified ?? false }],
       error: failed ? pageError({ safety, gate }, 'page_read_failed', 'Hopper could not read the page.') : null };
   }
+  if (['screenshot', 'point', 'code'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
+    const { sessionId, url } = input;
+    if (verb === 'code' && sessionId !== undefined && url !== undefined) throw badRequest('Provide one URL or sessionId.');
+    if (verb === 'code' && url !== undefined && sessionId === undefined) {
+      const opened = await callVerb('see', { url, interactive: true }, { service, tasks, source, admit });
+      if (opened.error) return opened;
+      return callVerb(verb, { ...input, url: undefined, sessionId: opened.id }, { service, tasks, source, admit });
+    }
+    if (typeof sessionId !== 'string' || !sessionId) throw badRequest('Provide the sessionId returned by see.');
+    const actions = input.actions ?? (input.op !== undefined ? [input] : undefined);
+    if (verb === 'act' && (input.intents !== undefined || input.actions !== undefined && input.op !== undefined ||
+        !Array.isArray(actions) || !actions.length || actions.length > 24)) {
+      throw badRequest('Provide 1 to 24 browser actions.');
+    }
+    const result = await service.interact(sessionId, verb, { ...input, actions });
+    return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, result: result.result, guard: result.guard },
+      proof: result.receipts, timings: { action: result.timing },
+      error: result.failed ? issue('browser_action_failed', result.receipts.find(r => r.error)?.error ?? 'Hopper could not verify the action.') : null };
+  }
   if (verb === 'act') {
     const { sessionId, intents } = input;
     if (typeof sessionId !== 'string' || !sessionId) throw badRequest('Provide the sessionId returned by see.');
-    const { diff, receipts, safety, timings } = await service.act(sessionId, intents, true);
+    const { diff, receipts, safety, timings, url } = await service.act(sessionId, intents, true);
     const failed = receipts.some(action => action.verified !== true || action.error);
-    return { id: sessionId, data: { diff }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
+    return { id: sessionId, data: { diff, url }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
       error: failed || !safety.verified ? pageError({ safety }, 'intent_failed', 'Hopper could not prove every action.') : null };
   }
   if (verb === 'extract') {
@@ -58,7 +80,10 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
   }
   const result = await service.perform({ url, goal, data, stopAt, schema, adapter }, source);
   return { id: result.runId, data: { status: result.status, url: result.path?.filter(step => step.op === 'navigate').at(-1)?.to ?? result.url,
-    stop: result.stop, values: result.result?.data, proposal: result.proposal, proposalRefusal: result.proposalRefusal },
+    stop: result.stop, values: result.result?.data, proposal: result.proposal, proposalRefusal: result.proposalRefusal,
+    cache: { plan: [result.cache].flat().filter(Boolean).some(hit => hit.whole),
+      sections: [result.cache].flat().filter(Boolean).reduce((total, hit) => total + (hit.sections?.length ?? 0), 0),
+      navigation: result.navigationCache ?? 0, extraction: Boolean(result.extractionCache) } },
     proof: [...result.proof, ...(result.result?.proof ?? []),
       ...result.path.filter(step => step.op === 'navigate' || step.op === 'continue').map(({ op, from, to, proof, verified }) =>
         ({ op, from, to, proof, verified })), { safetyVerified: result.safety?.verified ?? false }],

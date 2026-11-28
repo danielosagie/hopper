@@ -83,8 +83,7 @@ for (const category of new Set(tasks.map(task => task.category))) {
   for (const task of tasks.filter(task => task.category === category)) {
     for (const tool of tools) {
       const selection = cold.filter(row => row.task === task.id && row.tool === tool);
-      const detail = category === 'canvas' && tool === 'hopper' ? 'Hopper, no canvas MCP tools' : labels[tool];
-      table.push('| ' + task.title + ' | ' + detail + ' | ' + stats(selection) + ' |');
+      table.push('| ' + task.title + ' | ' + labels[tool] + ' | ' + stats(selection) + ' |');
     }
   }
   sections.push(table.join('\n'));

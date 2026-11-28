@@ -11,7 +11,7 @@ const terminalName = /\b(?:submit|publish|apply|send|finish|done|complete|confir
 const readFields = ['title', 'price', 'condition'];
 export const fillsGoal = (plan, goal) => plan.key === 'job application' || /\b(?:fill|enter|complete)\b/i.test(goal);
 
-function declaredStep(compiled) {
+export function declaredStep(compiled) {
   const candidates = compiled.nodes.filter(node => node.tag === 'button' && 'data-fc-continue' in node.attrs);
   if (candidates.length > 1) throw Error('More than one continuation is visible');
   const node = candidates[0];
@@ -173,5 +173,6 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
   return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, needDetails, result, timings,
-    safety, modelCalls, cache, gate, error, errorCode }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
+    safety, modelCalls, cache, navigationCache: nav?.map?.matched ?? 0,
+    extractionCache: result?.cache === 'hit', gate, error, errorCode }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }

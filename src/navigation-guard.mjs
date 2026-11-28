@@ -7,7 +7,7 @@ import { countCommitClicks, safeHeaders } from './guard.mjs';
 
 const mutations = /^(?:apply|buy|bid|add to (?:cart|bag|watchlist)|make (?:an? )?offer|cart|checkout|delete|remove|edit|save|sell|post|sign[ -]?up|my account|account|watch|purchase|message seller|subscribe)\b/i;
 const unsafePart = /^(?:account(?:s|access)?|auth|authenticate|login|log[-_]?in|logout|sign[-_]?in|sign[-_]?out|sign[-_]?up|sso|oauth2?|register|candidate[-_]?home|captcha|challenge|myebay|checkout|cart|buy(?:[-_]?it[-_]?now)?|bid|bestoffer|offer|add[-_]?to[-_]?(?:cart|watchlist)|watchlist|delete|remove|edit|create|save|post|sell|list[-_]?item|publish|submit(?:[-_]?application)?|application[s]?[-_]?(?:submit|create|request)|pay|payment|apply)$/i;
-const unsafeKey = /^(?:_?method|action|op|cmd|operation|do|task|mutation|submit|checkout|addToCart|delete|remove|save|purchase|buy|apply|publish|post|bid|offer)$/i;
+const unsafeKey = /^(?:_?method|action|op|cmd|operation|do|task|mutation|commit|submit|checkout|addToCart|delete|remove|save|purchase|buy|apply|publish|post|bid|offer)$/i;
 const challengeHost = /(^|[.-])(?:captcha|recaptcha|hcaptcha|challenges|turnstile|auth|login|signin|accounts)([.-]|$)/i;
 const atsJobId = '[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}';
 
@@ -60,7 +60,7 @@ export function isEarthRenderer(launcher, destination) {
     !target.search && !target.username && !target.password;
 }
 
-export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal }) {
+export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal, interactive = false }) {
   let expected;
   let tearingDown = false;
   let finalFrames;
@@ -166,7 +166,10 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
         const headers = option ? { origin: new URL(documentUrl).origin, cookie: '' } : undefined;
         return await route.continue({ url: option ? lookup.safeUrl : undefined, headers });
       }
+      const documentHeaders = request.isNavigationRequest() ?
+        { ...await request.allHeaders(), 'sec-fetch-dest': 'document' } : undefined;
       const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData,
+        ...(documentHeaders ? { headers: documentHeaders } : {}),
         ...(option ? { url: lookup.safeUrl, headers: { origin: new URL(documentUrl).origin, cookie: '' } } : {}),
         ...(graphql?.headers ? { headers: graphql.headers } : {}) });
       try {
@@ -251,7 +254,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
           documentUrl = url.href.split('#')[0];
           locationRecipe = optionRecipe(documentUrl);
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
-          if (!sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
+          if (!interactive && !sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
           signal?.throwIfAborted();
           fixtureEntry = await resolve?.(documentUrl);
           const replay = !sameDocument && Boolean(await archive?.read('GET', documentUrl));
@@ -286,6 +289,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
         expected = undefined;
       }
     },
+    hasWritten: () => written,
     freeze() { browsing = false; expected = undefined; return egress?.freeze(); },
     async audit() {
       const frames = [...priorFrames, ...(finalFrames ?? await clickAudit())];

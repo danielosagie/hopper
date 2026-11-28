@@ -11,6 +11,7 @@ import { check } from './check.mjs';
 import { apps } from './replay.mjs';
 import { poll } from './audit.mjs';
 import { origin, tasks, data } from './tasks.mjs';
+import { swapReady } from '../../src/timing.mjs';
 
 const { values } = parseArgs({ options: {
   directory: { type: 'string' }, chromium: { type: 'string' }, jobs: { type: 'string', default: String(Math.min(6, availableParallelism())) },
@@ -95,6 +96,7 @@ async function trial(row) {
   }
   const socketDir = await mkdtemp(join(tmpdir(), 'h4-mcp-'));
   const socket = join(socketDir, 'mcp.sock');
+  await swapReady();
   await rm(join(path, 'worker-ready'), { force: true });
   await rm(join(path, 'worker-done'), { force: true });
   await rm(join(path, 'mcp-ready'), { force: true });
@@ -181,6 +183,7 @@ async function trial(row) {
     };
     if (tool === 'hopper') {
       const dbPath = join(path, 'hopper', 'runs.sqlite');
+      result.reportedCache = events.filter(event => event.cache).map(event => event.cache);
       result.savedPlans = savedPlans(dbPath);
       if (result.savedPlans) {
         const db = new DatabaseSync(dbPath, { readOnly: true });

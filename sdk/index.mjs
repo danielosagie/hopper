@@ -42,6 +42,7 @@ export function createHopper(options) {
   return {
     see: (source, options) => call('see', { ...asSource(source), ...options }),
     act: (session, intents) => call('act', { sessionId: asSession(session), intents }),
+    interact: (verb, options) => call(verb, options),
     run: (goal, options) => call('run', { ...options, goal }),
     extract: (source, schema) => call('extract', { ...asSource(source), schema }),
     close: session => request('/v1/sessions/' + encodeURIComponent(asSession(session)), 'DELETE'),

@@ -4,10 +4,15 @@ import { issue, publicError } from '../server/errors.mjs';
 import { defaultDirectory } from '../server/config.mjs';
 import { hopperEnv } from '../src/env.mjs';
 import { connect, modelOptions, openService } from './runtime.mjs';
+import { actionOps } from '../src/mcp-ops.mjs';
 
 const string = { type: 'string' };
 const object = { type: 'object' };
 const source = { url: string, sessionId: string };
+const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: 'number' }, y: { type: 'number' } }, additionalProperties: false };
+const actions = { op: { enum: actionOps }, ref: string, id: { type: 'integer', minimum: 1 },
+  url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point,
+  dx: { type: 'number' }, dy: { type: 'number' } };
 const intents = { type: 'array', minItems: 1, maxItems: 100, items: {
   type: 'object', required: ['op', 'id', 'value'], properties: {
     op: { enum: ['fill', 'choose', 'check', 'date', 'upload'] }, id: { type: 'integer', minimum: 1 },
@@ -18,11 +23,19 @@ const tool = (name, description, properties, required = []) => ({
   name: 'hopper_' + name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
 });
 const tools = [
-  tool('see', 'Read a page or refresh a session. Use the numbered field IDs with hopper_act. Set keepOpen to false for a one-off read.',
-    { ...source, keepOpen: { type: 'boolean', default: true } }),
-  tool('act', 'Apply typed field edits in a session from hopper_see. Returns a diff and browser read-back. Form submission requires separate human approval.',
-    { sessionId: string, intents }, ['sessionId', 'intents']),
-  tool('run', 'Follow a goal from a URL and stop at the submit boundary. Use sources and limit instead of url to start a background job-board run.',
+  tool('see', 'Open a URL or refresh a session. Read text, links, tables and controls. Use detail full or focus a reference for more.',
+    { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string }),
+  tool('act', 'Use a page reference or field ID. Follow links, open menus, edit fields or read a region. For a GET search, follow the search field with value. Drag uses at and to viewport points.',
+    { sessionId: string, ...actions, actions: { type: 'array', minItems: 1, maxItems: 24,
+      items: { type: 'object', required: ['op'], properties: actions, additionalProperties: false } }, intents }, ['sessionId']),
+  tool('screenshot', 'See the active viewport as an image. Optional width and height set viewport pixels. Use for canvas and visual controls.',
+    { sessionId: string, width: { type: 'integer', minimum: 240, maximum: 1800 },
+      height: { type: 'integer', minimum: 240, maximum: 1800 }, format: { enum: ['jpeg', 'png'] } }, ['sessionId']),
+  tool('point', 'Find the viewport coordinates of a visible target by label. Then pass the point to hopper_act.',
+    { sessionId: string, target: string, cloud: { type: 'boolean' } }, ['sessionId', 'target']),
+  tool('code', 'Batch guarded Playwright-style locator actions and visible reads in a short async JavaScript body. Return a JSON value. Supports page.goto, locator/getByRole/getByLabel/getByText, mouse and keyboard. Use url or sessionId.',
+    { ...source, code: string }, ['code']),
+  tool('run', 'Complete a dry form from URL, goal and data. Stops at submit and reports cache reuse and read-back proof. Use sources and limit for background job-board runs.',
     { url: string, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
       sources: { type: 'array', items: string }, limit: { type: 'integer', minimum: 1, maximum: 40 }, criteria: object }, ['goal']),
   tool('extract', 'Read structured values from a URL or session with JSON Schema and cite a page node for each value.',
@@ -44,15 +57,20 @@ function render(verb, result) {
     if (needs.length > 12) info.totalNeeds = needs.length;
   }
   if (verb === 'see' && data) {
-    return clip(data.text, 6400) + '\n' + JSON.stringify({ ...info, sessionId: data.sessionId, url: data.url });
+    return clip(data.text, 18000) + '\n' + (data.sessionId ? 'Session ' + data.sessionId : '') +
+      (info.error ? '\n' + JSON.stringify(info.error) : '');
   }
   if (verb === 'act' && data) {
-    info.diff = clip(data.diff, 2400);
-    info.proof = proof.slice(0, 12).map(row => ({ id: row.id, verified: row.verified ?? false, error: row.error }));
-    if (proof.length > 12) info.totalActions = proof.length;
+    return JSON.stringify({ url: data.url, diff: clip(data.diff, 2400), proof,
+      guard: data.guard, error: info.error });
+  }
+  if (verb === 'code' || verb === 'point') {
+    return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result, diff: data?.diff,
+      guard: data?.guard, proof, error: info.error });
   }
   if (verb === 'extract' || verb === 'run') {
-    info.data = verb === 'extract' ? data : data && { status: data.status, stop: data.stop?.label, step: data.stop?.step, values: data.values };
+    info.data = verb === 'extract' ? data : data && { status: data.status, url: data.url, stop: data.stop?.label,
+      step: data.stop?.step, values: data.values, cache: data.cache ?? { plan: false, sections: 0, navigation: 0, extraction: false } };
     const extracts = proof.filter(row => row.path !== undefined);
     if (extracts.length) info.sources = extracts.slice(0, 18).map(row => ({
       path: row.path, text: clip(row.text ?? '', 160), node: row.node?.backendNodeId,
@@ -107,9 +125,17 @@ export async function mcp(flags) {
       const { api, advanced } = await start();
       const verb = name.slice(7);
       if (verb === 'runs') return runs(args, advanced).catch(toolError);
-      const result = verb === 'see' ? await api.see(args) :
-        verb === 'act' ? await api.act(args.sessionId, args.intents) :
+      const result = verb === 'see' ? await api.see({ ...args, interactive: true }) :
+        verb === 'act' && args.intents && args.actions === undefined && args.op === undefined ? await api.act(args.sessionId, args.intents) :
+        ['act', 'code', 'screenshot', 'point'].includes(verb) ? await api.interact(verb, args) :
         verb === 'run' ? await api.run(args.goal, args) : await api.extract(args, args.schema);
+      if (verb === 'screenshot' && result.ok) {
+        const { image, mimeType, width, height } = result.data.result;
+        return { content: [
+          { type: 'image', data: image, mimeType },
+          { type: 'text', text: JSON.stringify({ url: result.data.url, width, height }) },
+        ] };
+      }
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }
   }

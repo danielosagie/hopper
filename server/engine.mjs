@@ -4,6 +4,7 @@ import { bindingFields } from '../src/bind.mjs';
 import { emptyCache, fillCompiled } from '../src/browser.mjs';
 import { diff, emit } from '../src/emit.mjs';
 import { compilePage } from '../src/page-view.mjs';
+import { mcpView } from '../src/mcp-view.mjs';
 import { infer } from '../src/infer.mjs';
 import { fingerprint, sections } from '../src/locators.mjs';
 import { clock, measured } from '../src/timing.mjs';
@@ -122,7 +123,11 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     if (admitDocument && !entry.html) entry.admitDocument = admitDocument;
     const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture });
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
-    const navigation = await measured(() => lease.target.navigate(entry));
+    const navigation = await measured(async () => {
+      if (!lease.target.browser) return lease.target.navigate(entry);
+      await lease.target.startNavigation({ resolve: resolveEntry, admit: admitDocument });
+      return lease.target.browser.goto(entry.url);
+    });
     const session = await prepare(entry, lease.target, runId, navigation.value, { pageLoad: navigation.timing }, navigation.error);
     session.release = lease.release;
     return session;
@@ -136,18 +141,25 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       if (refreshPage && !session.error) await refresh(session);
       const view = jsonView(session);
       if (page && session.observed) {
-        const url = session.navigation?.url ?? session.entry.url;
+        const browser = session.target.browser;
+        const url = browser?.url() ?? session.navigation?.url ?? session.entry.url;
         const { view: compiled } = compilePage(session.observed, url);
         const heading = compiled.heading && '# ' + compiled.heading;
         const shown = view.text === heading || view.text.startsWith(heading + '\n');
         Object.assign(view, { url, heading: compiled.heading, price: compiled.price,
           text: [shown ? undefined : heading, compiled.price && 'Price ' + compiled.price, view.text].filter(Boolean).join('\n') });
+        if (browser && url !== 'about:blank') {
+          const title = await browser.title();
+          const rich = mcpView(session.observed, session.controls, url, title, typeof page === 'object' ? page : undefined);
+          Object.assign(view, { title, text: rich.text });
+        }
       }
       if (refreshPage) view.timings = { ...view.timings, view: start() };
       const changed = session.lastView ? diff(session.lastView, session.controls) : '';
       session.lastView = session.controls;
       return { view, diff: changed };
     },
+    gate: gateFor,
     async act(session, intents, onStep) {
       validateIntents(intents);
       const start = clock();

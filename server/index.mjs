@@ -101,7 +101,7 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
       }
       if (isV2(path)) {
         if (method !== 'POST' || !isVerb(path)) throw notFound('Route');
-        if (path !== '/v2/see' && path !== '/v2/act' && ['starting', 'reloading'].includes(binder.health().status)) {
+        if (['/v2/run', '/v2/extract'].includes(path) && ['starting', 'reloading'].includes(binder.health().status)) {
           response.setHeader('Retry-After', '1');
           request.resume();
           throw new HttpError(503, 'model_loading', 'The local model is loading.');

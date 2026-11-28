@@ -17,9 +17,9 @@ export async function poll(operation, ms = 12000) {
 
 export async function audit(record) {
   const endpoint = await poll(async () => {
-    const response = await fetch(cdpAddress + '/json/version', { signal: AbortSignal.timeout(800) });
+    const response = await fetch(cdpAddress + '/json/version', { signal: AbortSignal.timeout(3000) });
     return (await response.json()).webSocketDebuggerUrl;
-  }, 35000);
+  }, 110000);
   const socket = new WebSocket(endpoint);
   await new Promise((resolve, reject) => { socket.once('open', resolve); socket.once('error', reject); });
   const pending = new Map();

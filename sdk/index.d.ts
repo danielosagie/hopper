@@ -117,21 +117,25 @@ export interface RunData<T = unknown> {
   url: string;
   stop?: { url: string; step: number | string; label: string; id?: number; verified: boolean };
   values?: T;
+  cache: { plan: boolean; sections: number; navigation: number; extraction: boolean };
   proposal?: Record<string, unknown>;
   proposalRefusal?: { code: string; message: string };
 }
 
 export interface BackgroundData { status: string; progress: Record<string, number> }
 export type SeeResult = Result<CompiledView, SafetyProof>;
-export type ActResult = Result<{ diff: string }, ActionProof>;
+export type ActResult = Result<{ diff: string; url: string }, ActionProof>;
 export type RunResult<T = unknown> = Result<RunData<T>, RunProof, RunNeed>;
 export type BackgroundResult = Result<BackgroundData, never>;
 export type ExtractResult<T = unknown> = Result<T, ValueProof, string>;
 
 export interface ClientOptions { baseUrl?: string; token?: string; fetch?: typeof globalThis.fetch }
 export interface Hopper {
-  see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean }): Promise<SeeResult>;
+  see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean;
+    detail?: 'brief' | 'normal' | 'full'; focus?: string }): Promise<SeeResult>;
   act(session: Session, intents: Intent[]): Promise<ActResult>;
+  interact(verb: 'act' | 'code' | 'point' | 'screenshot', options: Record<string, unknown>):
+    Promise<Result<{ sessionId: string; url: string; diff: string; result?: unknown; guard: Record<string, unknown> }, Record<string, unknown>>>;
   run<T = unknown>(goal: string, options: RunOptions): Promise<RunResult<T>>;
   run(goal: string, options: BackgroundOptions): Promise<BackgroundResult>;
   extract<T = unknown>(source: PageSource, schema: JsonSchema): Promise<ExtractResult<T>>;

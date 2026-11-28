@@ -1,0 +1,305 @@
+import { blockedControl, getSearchUrl, readUrl } from '../src/navigation-guard.mjs';
+import { onNode } from '../src/prove.mjs';
+import { hopperEnv } from '../src/env.mjs';
+import { screenshotOcr, visionSession } from '../src/vision.mjs';
+import { localVision, opusVision } from '../src/vision-model.mjs';
+
+const timeout = 4500;
+const text = (value, limit = 1200) => {
+  if (typeof value !== 'string' || !value.trim() || value.length > limit) throw Error('Invalid text argument');
+  return value;
+};
+
+const describe = node => onNode(node, function () {
+  if (!this.isConnected || !this.getClientRects().length) return;
+  return { tag: this.localName, attrs: Object.fromEntries(Array.from(this.attributes, a => [a.name, a.value])),
+    label: (this.getAttribute('aria-label') || this.innerText || this.value || '').trim(),
+    inForm: Boolean(this.form || this.closest('form')), submit: Boolean(this.form && ['submit', 'image'].includes(this.type)),
+    href: this.closest('a[href]')?.href };
+}, [], { isolated: true });
+
+export function interactiveBrowser({ page, root, load, navigation }) {
+  const history = [];
+  let index = -1;
+
+  async function goto(raw, offset = 0) {
+    const href = offset ? history[index + offset] : readUrl(text(raw, 3000), page.url())?.href;
+    if (!href) throw Error(offset ? 'No page in that direction' : 'Protected navigation destination');
+    const landing = await load(href);
+    if (offset) index += offset;
+    else if (history[index] !== landing.url) history.splice(++index, Infinity, landing.url);
+    return landing;
+  }
+
+  async function checkPoint(x, y) {
+    const size = page.viewportSize();
+    if (![x, y].every(Number.isFinite) || x < 0 || y < 0 || x >= size.width || y >= size.height) {
+      throw Error('Point outside the viewport');
+    }
+    // Native input still passes through the document-start click guard.
+    const blocked = await page.evaluate(({ x, y }) => {
+      let el = document.elementFromPoint(x, y);
+      while (el?.shadowRoot?.elementFromPoint(x, y) && el.shadowRoot.elementFromPoint(x, y) !== el) {
+        el = el.shadowRoot.elementFromPoint(x, y);
+      }
+      return Boolean(el?.closest('iframe,frame,object,embed,input[type=file],input[type=password],[data-sitekey]'));
+    }, { x, y });
+    if (blocked) throw Error('Protected pointer target');
+  }
+
+  function vision(options) {
+    return visionSession({ page, cdp: root, viewport: page.viewportSize(), checkPoint,
+      healthy: async () => {
+        if (!(await navigation.audit()).verified) throw Error('Browser guard could not be verified');
+      }, publicRead: options?.publicRead && !navigation.hasWritten() }, {
+      ...options, settleMs: 230,
+    });
+  }
+
+  async function point({ target, cloud = false }) {
+    const publicRead = cloud === true && hopperEnv('HOPPER_VISION_CLOUD') === '1' && !navigation.hasWritten() &&
+      !await page.locator('input, textarea, [contenteditable]').count();
+    const endpoint = hopperEnv('HOPPER_VISION_URL');
+    return vision({ model: endpoint ? localVision(endpoint) : undefined, ocr: image => screenshotOcr(image).catch(() => []),
+      fallback: publicRead ? opusVision : undefined, publicRead }).point(text(target, 200), { useOcr: true });
+  }
+
+  async function screenshot({ width, height, format = 'jpeg' } = {}) {
+    const viewport = page.viewportSize();
+    const derived = width && !height ? { width, height: Math.round(width * viewport.height / viewport.width) } :
+      height && !width ? { height, width: Math.round(height * viewport.width / viewport.height) } : viewport;
+    const next = { width: width ?? derived.width, height: height ?? derived.height };
+    if (!['jpeg', 'png'].includes(format) || Object.values(next).some(n => !Number.isInteger(n) || n < 240 || n > 1800)) {
+      throw Error('Screenshot dimensions must be between 240 and 1800 pixels');
+    }
+    if (next.width !== viewport.width || next.height !== viewport.height) await page.setViewportSize(next);
+    const { data: image } = await root.send('Page.captureScreenshot', {
+      format, ...(format === 'jpeg' && { quality: 70 }), captureBeyondViewport: false,
+    });
+    return { image, mimeType: 'image/' + format, ...next };
+  }
+
+  async function inspectAction(action, node) {
+    const target = node && await describe(node);
+    if (node && !target) throw Error('Target is no longer visible');
+    if (target && (target.submit || blockedControl(target.label, target.attrs))) throw Error('Protected control');
+    if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
+    if (action.op === 'follow' || action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
+      if (!target?.href || 'download' in target.attrs) throw Error('Select a read-only link');
+      return { landing: await goto(target.href) };
+    }
+    if (node && (node.tag === 'input' || node.tag === 'textarea' || node.tag === 'select') &&
+        !['click', 'hover', 'scroll', 'select_text', 'wait_for', 'press', 'type'].includes(action.op)) throw Error('Use a typed field edit');
+    return { target };
+  }
+
+  async function box(node) {
+    const { quads } = await node.session.send('DOM.getContentQuads', { backendNodeId: node.backend });
+    if (!quads?.length) throw Error('Target has no visible box');
+    const [x1, y1, x2, y2, x3, y3, x4, y4] = quads[0];
+    return { x: (x1 + x2 + x3 + x4) / 4, y: (y1 + y2 + y3 + y4) / 4 };
+  }
+
+  async function select(node, value) {
+    return onNode(node, function (query) {
+      const walker = document.createTreeWalker(this, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const item = walker.currentNode;
+        const start = query ? item.data.indexOf(query) : 0;
+        if (start < 0) continue;
+        const range = document.createRange();
+        range.setStart(item, start);
+        range.setEnd(item, query ? start + query.length : item.length);
+        if (!range.getBoundingClientRect().width) continue;
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        return selection.toString();
+      }
+    }, [value ?? ''], { isolated: true });
+  }
+
+  async function guardedKey(key, node) {
+    if (!/^(?:(?:Shift|Control|Meta|Alt|ControlOrMeta)\+){0,2}(?:Arrow(?:Up|Down|Left|Right)|Backspace|Delete|Escape|Tab|Enter|Space|Home|End|PageUp|PageDown|[a-z0-9])$/i.test(key)) {
+      throw Error('Unsupported key');
+    }
+    if (/\+/.test(key) && !/^(?:Shift\+|(?:Control|Meta|ControlOrMeta)\+(?:Shift\+)?[ayz]$)/i.test(key)) {
+      throw Error('Unsupported keyboard shortcut');
+    }
+    if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
+    const blocked = await page.evaluate(key => {
+      let el = document.activeElement;
+      while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+      if (!el) return false;
+      if (el.matches('iframe,input[type=password],input[type=file]')) return true;
+      if (!/(?:^|\+)(?:Enter|Space)$/i.test(key)) return false;
+      return Boolean(el.form || el.closest('form,button,input,a,[role=button],[role=menuitem]'));
+    }, key);
+    if (blocked) throw Error('Protected key target');
+    await page.keyboard.press(key);
+  }
+
+  async function primitive(action, node) {
+    const { op, value, at, to } = action;
+    if (op === 'goto' || op === 'back' || op === 'forward') {
+      return { landing: await goto(action.url, op === 'back' ? -1 : op === 'forward' ? 1 : 0) };
+    }
+    if (op === 'follow' && value !== undefined && node) return { landing: await goto(await getSearchUrl(node, text(value, 200))) };
+    if (op === 'wait_for') {
+      if (node && value === undefined) {
+        if (!await describe(node)) throw Error('Target is no longer visible');
+        return {};
+      }
+      const query = text(value);
+      await page.getByText(query, { exact: false }).first().waitFor({ state: 'visible', timeout });
+      return { text: query };
+    }
+    if (op === 'select_text') {
+      if (!node) throw Error('Select a text or region reference');
+      const result = await select(node, value === undefined ? undefined : text(value));
+      if (result === undefined) throw Error('Visible text did not match');
+      return { text: result };
+    }
+    const { target, landing } = await inspectAction(action, node);
+    if (landing) return { landing };
+    if (op === 'press') {
+      await guardedKey(action.key, node);
+      return {};
+    }
+    if (op === 'type') {
+      const value = text(action.value);
+      if (target?.inForm || target && !Object.hasOwn(node.attrs, 'contenteditable') && !['input', 'textarea'].includes(node.tag)) {
+        throw Error('Use fill for form fields or select an editor');
+      }
+      const inForm = await page.evaluate(() => Boolean(document.activeElement?.form || document.activeElement?.closest('form')));
+      if (!node && inForm) throw Error('Use fill for form fields');
+      if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
+      if (await page.evaluate(() => document.activeElement?.matches('input[type=password],input[type=file]'))) {
+        throw Error('Protected field');
+      }
+      await navigation.recordValue(value);
+      await page.keyboard.insertText(value);
+      return {};
+    }
+    if (op === 'scroll') {
+      const dx = action.dx ?? 0;
+      const dy = action.dy ?? 500;
+      if (![dx, dy].every(n => Number.isFinite(n) && Math.abs(n) <= 3000)) throw Error('Invalid scroll distance');
+      if (node) await onNode(node, function () { this.scrollIntoView({ block: 'center' }); }, [], { isolated: true });
+      if (at) {
+        await checkPoint(at.x, at.y);
+        await page.mouse.move(at.x, at.y);
+      }
+      if (!node || action.dx !== undefined || action.dy !== undefined) await page.mouse.wheel(dx, dy);
+      return {};
+    }
+    if (node) await onNode(node, function () { this.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, [], { isolated: true });
+    const start = at ?? (node && await box(node));
+    if (!start) throw Error('Provide a reference or viewport coordinates');
+    await checkPoint(start.x, start.y);
+    if (op === 'hover') {
+      await page.mouse.move(start.x, start.y);
+      return {};
+    }
+    if (op === 'click' && node && node.tag !== 'canvas') {
+      await page.mouse.click(start.x, start.y);
+      return {};
+    }
+    if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
+    if (op === 'drag' && !to) throw Error('Provide drag destination coordinates');
+    const result = await vision().act({ op, at: start, ...(to && { dx: to.x - start.x, dy: to.y - start.y }),
+      check: { minChange: 1 / (64 * 48) } });
+    return { pixels: result.check.change, verified: result.check.pass, unchanged: result.unchanged };
+  }
+
+  function locator(spec) {
+    let current = page;
+    for (const { by, value, name } of spec) {
+      if (by === 'css') current = current.locator('css=' + text(value, 350));
+      else if (by === 'role') current = current.getByRole(text(value, 40), name === undefined ? {} : { name: text(name, 250), exact: true });
+      else if (by === 'label') current = current.getByLabel(text(value, 250), { exact: true });
+      else if (by === 'text') current = current.getByText(text(value, 250), { exact: true });
+      else if (by === 'nth' && Number.isInteger(value) && value >= 0 && value < 1000 && current !== page) current = current.nth(value);
+      else throw Error('Unsupported locator');
+    }
+    if (current === page) throw Error('Provide a locator');
+    return current;
+  }
+
+  async function locatorOperation(spec, method, arg) {
+    if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
+    const found = locator(spec);
+    if (method === 'count') return found.filter({ visible: true }).count();
+    if (method === 'waitFor') return found.waitFor({ state: 'visible', timeout });
+    if (method === 'allTextContents') return found.evaluateAll(elements => elements.filter(el =>
+      el.getClientRects().length && getComputedStyle(el).visibility === 'visible' && !el.closest('script,style'))
+      .slice(0, 80).map(el => (el.innerText || '').slice(0, 300)));
+    if (method === 'isVisible') return found.isVisible();
+    if (!await found.isVisible()) throw Error('Locator does not match a visible element');
+    if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);
+    if (method === 'getAttribute') {
+      if (!/^(id|name|href|role|type|required|title|alt|aria-[\w-]+)$/.test(arg)) throw Error('Attribute is unavailable');
+      return found.getAttribute(arg, { timeout });
+    }
+    if (method === 'inputValue') {
+      if (await found.evaluate(el => el.matches('input[type=password],input[type=file],input[type=hidden]'))) throw Error('Protected field');
+      return (await found.inputValue({ timeout })).slice(0, 2000);
+    }
+    if (method === 'boundingBox') return found.boundingBox({ timeout });
+    if (['fill', 'selectOption', 'check', 'uncheck'].includes(method)) {
+      const type = await found.evaluate(el => ({
+        disabled: el.matches(':disabled,input[type=password],input[type=file],input[type=hidden]'),
+        tag: el.localName, contentEditable: el.isContentEditable,
+        type: el.getAttribute('type')?.toLowerCase(),
+      }), undefined, { timeout });
+      if (type.disabled) throw Error('Protected field');
+      if (method === 'fill' && (type.tag === 'textarea' || type.contentEditable ||
+          type.tag === 'input' && [undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search'].includes(type.type))) {
+        if (typeof arg !== 'string' || arg.length > 1200) throw Error('Invalid field value');
+        await navigation.recordValue(arg);
+        await found.fill(arg, { timeout });
+        const onPage = type.contentEditable ? await found.innerText({ timeout }) : await found.inputValue({ timeout });
+        if (onPage !== arg) throw Error('Field value did not match');
+        return { verified: true, onPage };
+      }
+      if (method === 'selectOption' && type.tag === 'select') {
+        const value = typeof arg === 'string' ? arg : arg?.label ?? arg?.value;
+        await navigation.recordValue(text(value, 300));
+        const selected = await found.selectOption(typeof arg === 'string' ? arg : arg.label ? { label: value } : { value }, { timeout });
+        return { verified: selected.length === 1 && selected[0] === await found.inputValue({ timeout }), onPage: selected };
+      }
+      if (['check', 'uncheck'].includes(method) && type.tag === 'input' && ['checkbox', 'radio'].includes(type.type)) {
+        const checked = method === 'check';
+        await navigation.recordValue(checked);
+        await found.setChecked(checked, { timeout });
+        return { verified: await found.isChecked({ timeout }) === checked, onPage: checked };
+      }
+      throw Error('Operation does not match the field');
+    }
+    await found.scrollIntoViewIfNeeded({ timeout });
+    const screen = await found.boundingBox({ timeout });
+    if (!screen) throw Error('Locator has no visible bounds');
+    const x = screen.x + screen.width / 2;
+    const y = screen.y + screen.height / 2;
+    if (method === 'click' || method === 'hover') {
+      const match = await found.evaluate(el => ({
+        href: el.closest('a[href]')?.href, rawHref: el.closest('a[href]')?.getAttribute('href'),
+        download: el.closest('a')?.hasAttribute('download'),
+        type: el.type, activeForm: Boolean(el.form || el.closest('form')),
+        label: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || '').trim(),
+        attrs: Object.fromEntries(Array.from(el.attributes, a => [a.name, a.value])),
+      }));
+      if (blockedControl(match.label, match.attrs) || match.download ||
+          match.activeForm && ['submit', 'image'].includes(match.type) || ['file', 'password'].includes(match.type)) {
+        throw Error('Protected control');
+      }
+      if (method === 'click' && match.href && !['', '#'].includes(match.rawHref)) return { landing: await goto(match.href) };
+      await checkPoint(x, y);
+      await found[method]({ timeout });
+      return {};
+    }
+    throw Error('Unsupported locator operation');
+  }
+
+  return { goto, primitive, screenshot, point, locatorOperation, url: () => page.url(), title: () => page.title() };
+}

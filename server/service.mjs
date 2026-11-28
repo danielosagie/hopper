@@ -14,6 +14,7 @@ import { verificationQueue } from './verification.mjs';
 import { discoverBoard } from './task-boards.mjs';
 import { badRequest, notFound } from './errors.mjs';
 import { approvals, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
+import { interact } from './mcp-session.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
@@ -46,7 +47,8 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     const startedAt = new Date().toISOString();
     const start = clock();
     let started;
-    const session = await engine.open(normalized, { request, runId: id, adapter, fixture,
+    const browserAdapter = page?.interactive && adapter === 'playwright' && !hosted ? 'interactive' : adapter;
+    const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture,
       admitDocument: page && adapter === 'playwright' && !hosted && admitNavigation ? url => {
         if (!readUrl(url)) throw badRequest('Provide a permitted read-only page URL.');
         return admitNavigation(url);
@@ -316,7 +318,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       if (sessionId !== undefined) return withSession(sessionId, async run => {
         const { session } = run;
         if (!session.error) await engine.observe(session);
-        const location = session.navigation?.url ?? session.entry.url;
+        const location = session.target.browser?.url() ?? session.navigation?.url ?? session.entry.url;
         const safety = await engine.audit(session);
         const gate = session.gate === 'form unavailable' ? undefined : session.gate;
         if (!safety.verified || session.error || gate) return record({ url: location, gate,
@@ -506,7 +508,16 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       const safety = await engine.audit(run.session);
       const timings = await save(run, 'open', { safety }, null);
       if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
-      return { diff, receipts, ...(details && { safety, timings }) };
+      return { diff, receipts, ...(details && { safety, timings,
+        url: run.session.target.browser?.url() ?? run.session.navigation?.url ?? run.session.entry.url }) };
+    }),
+    interact: (id, verb, input) => withSession(id, async run => {
+      const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));
+      if (verb === 'act' || verb === 'code') {
+        await save(run, 'open', { safety }, null);
+        if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
+      }
+      return result;
     }),
     async closeSession(id) {
       const run = sessions.get(id);

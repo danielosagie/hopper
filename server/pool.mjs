@@ -41,7 +41,9 @@ export async function browserPool(browser, maxSessions, extension) {
         let target;
         if (adapter === 'extension') target = await extension.createTarget({ fixture, url: request.url });
         else if (fixture) target = await browser.createTarget({ fixture });
-        else if (adapter === 'navigation' || adapter === 'do') target = await browser.createNavigationTarget({ continuations: adapter === 'do' });
+        else if (['navigation', 'do', 'interactive'].includes(adapter)) {
+          target = await browser.createNavigationTarget({ continuations: adapter !== 'navigation', interactive: adapter === 'interactive' });
+        }
         else {
           while (!ready.length && warming.size) await Promise.race(warming).catch(() => {});
           target = ready.pop() ?? await browser.createTarget();

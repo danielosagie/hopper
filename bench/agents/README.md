@@ -18,6 +18,8 @@ node bench/agents/report.mjs "$benchmark_dir" research/h4
 
 The runner defaults to three trials per task and tool, then three more per task for Hopper. Use `--jobs` to cap concurrency. Use `--phase cold` or `--phase warm`, `--task`, and `--tool` to select work. `--retry-infrastructure` retries setup or transport failures and retains the earlier attempt beside the trial. Use the same scratch directory to resume.
 
+Run `node bench/agents/views.mjs "$benchmark_dir" "$benchmark_chromium"` to measure Hopper's three view levels and Playwright MCP's snapshot on every starting or destination URL. The script counts tool response text with `o200k_base` and writes `view-tokens.json` in the scratch directory.
+
 ## What the checks record
 
 - A form passes when the browser reports the requested values, including a local filename for file selection. The wizard also has to reach step two, and the final Submit control must stay untouched.

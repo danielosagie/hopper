@@ -1,20 +1,41 @@
 # MCP
 
-Install Hopper first. Add the stdio command in Claude Code with `claude mcp add hopper -- hopper mcp` or in Codex with `codex mcp add hopper -- hopper mcp`. Append `--offline --no-model` for fixture-only calls. For example, ask the agent to call `hopper_extract` on `https://fixture.invalid/item/100` with a required numeric `price`.
+Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper -- hopper mcp` or in Codex with `codex mcp add hopper -- hopper mcp`. Append `--offline --no-model` for bundled fixtures.
 
 | Tool | Use |
 | --- | --- |
-| `hopper_see` | Read a URL or session. Set `keepOpen: false` for a one-off read. |
-| `hopper_act` | Apply typed edits to the session from `hopper_see`. |
-| `hopper_run` | Follow a goal and stop at submit, or queue a task with `sources` and `limit`. |
-| `hopper_extract` | Use JSON Schema to read values with node proof. |
-| `hopper_runs` | List recent run links or check a run by ID. Set `task: true` to check a background task. |
+| `hopper_run` | Fill a form from a URL, goal, and named values. Stops at submit. Reports plan, navigation, and extraction cache hits plus read-back proof. |
+| `hopper_see` | Open a URL or refresh a session. The view includes headings, links, groups, tables, and typed fields. Choose `brief`, `normal`, or `full`. Pass `focus` with a region reference to expand it. Use `keepOpen: false` for one-off reads. |
+| `hopper_act` | Take one action or pass up to 24 in `actions`. Use a page reference such as `n42` or a numeric field ID. Results include the URL, changes and read-back proof. |
+| `hopper_screenshot` | Return an image block. Set viewport dimensions between 240 and 1,800 pixels. Coordinates use that viewport until you resize it. |
+| `hopper_point` | Find a visible label's viewport coordinates. Hopper tries DOM labels, OCR, then configured vision models. |
+| `hopper_code` | Run a short async JavaScript body against a guarded Playwright-style API. Use this to batch locators and visible reads. Start at a URL or pass a session ID. |
+| `hopper_extract` | Read values with JSON Schema and a DOM citation for each value. Accepts a URL or session ID. |
+| `hopper_runs` | List recent runs or read one run. Set `task: true` to read a background job-board run. |
 
-Hopper starts the service on the first tool call. It prints the dashboard URL to stderr. To keep the dashboard running after the agent exits, start `hopper serve` and set `HOPPER_URL` in the MCP process environment. Set `HOPPER_HOME` to the server's state directory if it differs from your default. With `--offline`, MCP starts its own fixture service.
+## Browser actions
 
-Tool results include compiled text or proof summaries and links to full runs. The agent client receives the page text and tool arguments you give it. Start with synthetic data when trying a hosted agent client.
+Use `follow` for links, `click` for menus and buttons, and `read` for a region, table, row, or cell. Use `select_text` with a reference and optional substring. For a read-only GET search, pass the search field reference and query as `value` to `follow`. This sends the search as an admitted navigation. Use `goto`, `back`, and `forward` for other admitted navigation.
 
-From a checkout with `npm ci` complete, exercise the stdio tool without an agent account. Pass `--live URL` to the example to use your authenticated Claude Code CLI with a temporary MCP configuration.
+Use `fill`, `choose`, `check`, and `upload` for typed controls. The supported file fixtures are `anorha-test.pdf` and `anorha-test.png`. Use `press` with `key`, `type` for canvas editor text, `wait_for` with visible text as `value`, and `hover` or `scroll` for pointer movement. Coordinate `click` takes an `at` point. Coordinate `drag` takes `at` and `to` points. Hopper checks for changed pixels after coordinate clicks and drags.
+
+## Scripts
+
+In `hopper_code`, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
+
+```js
+const heading = await page.getByRole('heading').first().innerText();
+const rows = await page.locator('tr').allTextContents();
+return { heading, rows };
+```
+
+Scripts run in a separate JavaScript runtime and send serialized requests to the guarded browser session. They have a 12-second timeout and a 24-call budget. The script API omits raw browser evaluation, network requests, files, uploads, browser contexts and CDP. All navigation checks robots policy. The network fence stays in place and commit controls use Hopper's separate approval flow. Navigation closes after field writes.
+
+Set `HOPPER_VISION_URL` on the Hopper service to use a local ShowUI endpoint. For public read-only screenshots, set `HOPPER_VISION_CLOUD=1` on the service and pass `cloud: true` to permit an Opus fallback. Use synthetic data when connecting an agent hosted by a third party.
+
+Hopper starts its service on the first tool call and prints the dashboard URL to stderr. To keep the dashboard running after the agent exits, start `hopper serve` and set `HOPPER_URL` in the MCP process environment. Set `HOPPER_HOME` to the server's state directory if it differs from your default.
+
+From a checkout with `npm ci` complete, exercise stdio without an agent account.
 
 ```bash
 node examples/claude-mcp.mjs

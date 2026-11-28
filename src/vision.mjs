@@ -340,6 +340,7 @@ export function visionSession(tab, { model, fallback, ocr = screenshotOcr, evide
 
   return { compile: () => serial(compile), capture: () => serial(capture),
     open: url => serial(() => tab.open(url)), resolve: target => serial(() => ground(target)),
+    point: (target, options) => serial(() => ground(target, options)),
     act: intent => serial(async () => {
       const calls = modelCalls;
       const result = await checkedAction(intent, undefined, intent.target);

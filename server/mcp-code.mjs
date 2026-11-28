@@ -1,0 +1,105 @@
+const setup = `
+const page = (() => {
+  const send = __hopper;
+  const encode = JSON.stringify;
+  const decode = JSON.parse;
+  const call = async (...args) => decode(await send(encode(args)));
+  const locator = (spec = []) => Object.freeze({
+    locator: value => locator([...spec, { by: 'css', value }]),
+    getByRole: (value, options) => locator([...spec, { by: 'role', value, name: options?.name }]),
+    getByLabel: value => locator([...spec, { by: 'label', value }]),
+    getByText: value => locator([...spec, { by: 'text', value }]),
+    first: () => locator([...spec, { by: 'nth', value: 0 }]),
+    nth: value => locator([...spec, { by: 'nth', value }]),
+    ...Object.fromEntries(['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents',
+      'getAttribute', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption',
+      'check', 'uncheck'].map(method => [method, arg => call('locator', spec, method, arg)])),
+  });
+  return Object.freeze({
+    ...Object.fromEntries(['locator', 'getByRole', 'getByLabel', 'getByText'].map(method => [method, locator()[method]])),
+    goto: url => call('act', { op: 'goto', url }),
+    goBack: () => call('act', { op: 'back' }),
+    goForward: () => call('act', { op: 'forward' }),
+    url: () => call('url'),
+    title: () => call('title'),
+    act: action => call('act', action),
+    keyboard: Object.freeze({
+      press: key => call('act', { op: 'press', key }),
+      insertText: value => call('act', { op: 'type', value }),
+      type: value => call('act', { op: 'type', value }),
+    }),
+    mouse: Object.freeze({
+      click: (x, y) => call('act', { op: 'click', at: { x, y } }),
+      move: (x, y) => call('act', { op: 'hover', at: { x, y } }),
+      wheel: (dx, dy) => call('act', { op: 'scroll', dx, dy }),
+    }),
+  });
+})();
+delete globalThis.__hopper;
+`;
+
+export async function runBrowserCode(code, dispatch) {
+  if (typeof code !== 'string' || !code.trim() || code.length > 6000) throw Error('Provide a script of up to 6000 characters');
+  const { getQuickJS } = await import('quickjs-emscripten');
+  const runtime = (await getQuickJS()).newRuntime();
+  runtime.setMemoryLimit(8 * 1024 * 1024);
+  runtime.setMaxStackSize(256 * 1024);
+  const deadline = performance.now() + 12000;
+  runtime.setInterruptHandler(() => performance.now() > deadline);
+  const vm = runtime.newContext();
+  let pending = Promise.resolve();
+  let accepting = true;
+  let calls = 0;
+  const promises = new Set();
+  let timer;
+  let result;
+  try {
+    vm.newFunction('__hopper', input => {
+      const encoded = vm.getString(input);
+      if (++calls > 24 || encoded.length > 7000) throw Error('Script browser-call limit reached');
+      const args = JSON.parse(encoded);
+      if (!Array.isArray(args)) throw Error('Invalid browser call');
+      const reply = vm.newPromise();
+      promises.add(reply);
+      pending = pending.then(async () => {
+        if (!accepting || performance.now() > deadline) return;
+        try {
+          const response = JSON.stringify(await dispatch(...args) ?? null);
+          if (response.length > 18000) throw Error('Browser response exceeds script limit');
+          if (accepting) vm.newString(response).consume(value => reply.resolve(value));
+        } catch (error) {
+          if (accepting) vm.newError(String(error.message ?? error).split('\n', 1)[0].slice(0, 300)).consume(value => reply.reject(value));
+        }
+        if (accepting) {
+          const jobs = runtime.executePendingJobs();
+          jobs.error?.dispose();
+        }
+      });
+      return reply.handle;
+    }).consume(handle => vm.setProp(vm.global, '__hopper', handle));
+    vm.unwrapResult(vm.evalCode(setup)).dispose();
+    result = vm.unwrapResult(vm.evalCode(`(async () => {
+      const encode = JSON.stringify;
+      const result = await (async () => {\n${code}\n})();
+      return encode(result === undefined ? null : result);
+    })()`, 'hopper_code.js'));
+    const finished = vm.resolvePromise(result);
+    const jobs = runtime.executePendingJobs();
+    if (jobs.error) vm.unwrapResult(jobs);
+    const settled = await Promise.race([finished, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Error('Script timed out')), Math.max(1, deadline - performance.now()));
+    })]);
+    const value = vm.unwrapResult(settled).consume(handle => vm.getString(handle));
+    if (value.length > 12000) throw Error('Script result exceeds 12000 characters');
+    return JSON.parse(value);
+  } finally {
+    accepting = false;
+    clearTimeout(timer);
+    // Keep the session lock until any dispatched browser operation finishes.
+    await pending.catch(() => {});
+    result?.dispose();
+    for (const promise of promises) promise.dispose();
+    vm.dispose();
+    runtime.dispose();
+  }
+}
