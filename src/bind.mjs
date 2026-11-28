@@ -60,7 +60,9 @@ const differentFact = /^address\s*[*✱∗]*$|\b(?:export control|(?:country|cou
 const screeningQuestion = /^(?:discipline|which university|language skills?|what is your (?:age range|highest level of education|preferred work location)|are you a resident of|are you (?:open|prepared|willing) to work(?:ing)?(?: in[- ]person| in (?:the|our|an?) office))\b/i;
 const optIn = /\b(?:opt (?:in|out)|ai notetakers?|(?:sms|text messages)|share my resume and contact information)\b/i;
 const privacy = /\b(?:privacy (?:policy|notice)|processing (?:of )?(?:my |your )?personal data)\b/i;
-const workJurisdiction = /\b(?:in|for) (?:the )?(U\.?S\.?A?\.?|United States(?: of America)?|U\.?K\.?|United Kingdom|EU|European Union|Canada|Australia|Ireland|Germany|France|India|Netherlands|Poland|Spain|Portugal|Brazil)\b/i;
+const jurisdictions = 'U\\.?S\\.?A?\\.?|United States(?: of America)?|U\\.?K\\.?|United Kingdom|EU|European Union|Canada|Australia|Ireland|Germany|France|India|Netherlands|Poland|Spain|Portugal|Brazil|Greece|Mexico|Singapore|Japan|China|New Zealand';
+const workJurisdiction = new RegExp('\\b(?:in|for) (?:the )?(' + jurisdictions + ')\\b', 'i');
+const furtherJurisdiction = new RegExp('^\\.?\\s*(?:[,/&]|\\b(?:or|and)\\b)\\s*(?:(?:or|and|the)\\s+)*(?:' + jurisdictions + ')\\b', 'i');
 const roleJurisdiction = /\b(?:country|location|jurisdiction)\b.{0,35}\b(?:applied|applying|position|role|job|prior|previous|selected|based)\b/i;
 const residenceJurisdiction = /\b(?:in|for) (?:your country of residence|the country (?:in which|where) you (?:currently )?(?:live|reside))\b/i;
 const resumeLabel = /résumé|resume|curriculum vitae|\bcv\b/i;
@@ -195,10 +197,12 @@ export function compatible(field, key, data) {
     if (key === 'consent' && optIn.test(question)) return false;
     if (key === 'authorized' && aliases.sponsor.test(question)) return false;
     if (['authorized', 'sponsor'].includes(key)) {
-      const country = workJurisdiction.exec(question)?.[1];
+      const jurisdiction = workJurisdiction.exec(question);
+      const country = jurisdiction?.[1];
       const scope = standardCountry(data.workCountry ?? data.country);
       const inResidence = residenceJurisdiction.test(question) && scope === standardCountry(data.country);
       if (!scope || roleJurisdiction.test(question) || /\b(?:unrestricted|without (?:restrictions|limitations))\b/.test(question) ||
+          jurisdiction && furtherJurisdiction.test(question.slice(jurisdiction.index + jurisdiction[0].length)) ||
           !(country ? standardCountry(country) === scope : inResidence)) return false;
     }
     if (key === 'relocate' && /\b(?:if (?:not|so)|(?:on site|onsite|metro area)|relocat(?:e|ing) to (?!any of these|one of these))/i.test(question)) return false;

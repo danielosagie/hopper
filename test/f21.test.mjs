@@ -113,4 +113,6 @@ test('a preferred name and future sponsorship use the corresponding profile fact
   const future = controlFor('Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States? *', ['Yes', 'No']);
   assert.equal(compatible(future, 'authorized', data), false);
   assert.equal(compatible(future, 'sponsor', data), true);
+  const multipleCountries = controlFor('Will you now or in the future require employer sponsorship to work in the United States, Greece or Canada?', ['Yes', 'No']);
+  assert.equal(compatible(multipleCountries, 'sponsor', data), false);
 });
