@@ -1,0 +1,121 @@
+{
+  "display": ":99",
+  "chromium": "148.0.7778.96",
+  "version": "0.2.0",
+  "repeats": 1,
+  "cases": [
+    {
+      "name": "detach",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -3275,
+      "blockedBeforeFault": 116,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 12,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1026,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -190,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 7,
+      "firstBlockedAfterFaultMs": 20.7,
+      "closedMs": 189.7,
+      "workerStoppedMs": 7.5,
+      "replacementWorkerMs": null,
+      "observedMs": 701.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 97.7,
+      "restartConnectedMs": 861.7,
+      "lastCanaryBeforeFaultMs": -5695.3,
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 97.7,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1745.9,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 1245.3,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -209.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 366,
+      "firstBlockedAfterFaultMs": 18.6,
+      "closedMs": null,
+      "workerStoppedMs": 9.4,
+      "replacementWorkerMs": null,
+      "observedMs": 9519.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "browseControl": "Profile deny, explicit browse permission, and refusal to run while browsing",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ],
+  "browseRefusedDuringRun": true
+}

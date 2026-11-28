@@ -6,7 +6,7 @@ import { startServer } from '../server/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
-const evidence = process.argv[2] ?? 'evidence/f9';
+const evidence = process.argv[2] ?? 'research/evidence/f9';
 const urls = [
   'https://job-boards.greenhouse.io/embed/job_app?for=figma&token=6216211004',
   'https://jobs.lever.co/wealthfront/02a09f4e-7de6-4251-a5ea-674398d0a708/apply',
@@ -22,7 +22,7 @@ const output = (file, row) => appendFile(join(evidence, file + '.jsonl'), JSON.s
 await mkdir(evidence, { recursive: true });
 const ledger = join(evidence, 'load-budget.jsonl');
 const existing = await lines(ledger);
-for (const file of ['evidence/load-budget.jsonl', ...['f2', 'f4', 'f5', 'f7', 'f8'].map(lane => 'evidence/' + lane + '/load-budget.jsonl'), ledger]) {
+for (const file of ['research/evidence/load-budget.jsonl', ...['f2', 'f4', 'f5', 'f7', 'f8'].map(lane => 'research/evidence/' + lane + '/load-budget.jsonl'), ledger]) {
   for (const { url, load } of await lines(file)) counts.set(url, Math.max(counts.get(url) ?? 0, load));
 }
 const check = robotsAdmission({ record: row => output('robots', { url: row.url, status: row.status, error: row.error }) });

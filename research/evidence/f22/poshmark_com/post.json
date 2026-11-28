@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "site": "poshmark_com",
+  "task": "post",
+  "label": "List on Poshmark",
+  "capability": "create_listing",
+  "entryUrl": "https://poshmark.com/create-listing",
+  "params": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "required": true
+    },
+    "brand": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "string",
+      "required": true
+    },
+    "originalPrice": {
+      "type": "string",
+      "required": true
+    },
+    "photoPaths": {
+      "type": "strings",
+      "required": true
+    },
+    "department": {
+      "type": "string",
+      "from": "category",
+      "part": 0,
+      "required": true
+    },
+    "leaf": {
+      "type": "string",
+      "from": "category",
+      "part": 1,
+      "required": true
+    },
+    "categoryShown": {
+      "type": "string",
+      "from": "category",
+      "required": true
+    },
+    "conditionShown": {
+      "type": "string",
+      "from": "condition",
+      "required": true
+    }
+  },
+  "commitControl": {
+    "role": "button",
+    "name": "List This Item"
+  },
+  "continuations": [
+    "Next"
+  ],
+  "fields": [
+    {
+      "field": "title",
+      "param": "title",
+      "kind": "text",
+      "readBack": {
+        "selector": "input[data-vv-name=\"title\"]",
+        "read": "value"
+      }
+    },
+    {
+      "field": "description",
+      "param": "description",
+      "kind": "text",
+      "readBack": {
+        "selector": "textarea[data-vv-name=\"description\"]",
+        "read": "value"
+      }
+    },
+    {
+      "field": "brand",
+      "param": "brand",
+      "kind": "text",
+      "readBack": {
+        "selector": "input[placeholder=\"Enter the Brand/Designer\"]",
+        "read": "value"
+      }
+    },
+    {
+      "field": "price",
+      "param": "price",
+      "kind": "price",
+      "readBack": {
+        "selector": "input[data-vv-name=\"listingPrice\"]",
+        "read": "value"
+      }
+    },
+    {
+      "field": "originalPrice",
+      "param": "originalPrice",
+      "kind": "price",
+      "readBack": {
+        "selector": "#listing-price-modal-original-price-input",
+        "read": "value"
+      }
+    },
+    {
+      "field": "category",
+      "param": "categoryShown",
+      "kind": "text",
+      "readBack": {
+        "selector": "[data-key=\"category\"] .dropdown__selector",
+        "read": "text"
+      }
+    },
+    {
+      "field": "condition",
+      "param": "conditionShown",
+      "kind": "text",
+      "readBack": {
+        "selector": "[data-key=\"condition\"] .dropdown__selector",
+        "read": "text"
+      }
+    },
+    {
+      "field": "photos",
+      "param": "photoPaths",
+      "kind": "media",
+      "readBack": {
+        "selector": "#img-file-input",
+        "read": "file-count"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "photos",
+      "label": "Attach photos",
+      "fromLine": 2,
+      "toLine": 3
+    },
+    {
+      "id": "text",
+      "label": "Write the listing",
+      "fromLine": 4,
+      "toLine": 5
+    },
+    {
+      "id": "category",
+      "label": "Choose the category",
+      "fromLine": 6,
+      "toLine": 8
+    },
+    {
+      "id": "condition",
+      "label": "Choose the condition",
+      "fromLine": 9,
+      "toLine": 11
+    },
+    {
+      "id": "prices",
+      "label": "Set the prices",
+      "fromLine": 12,
+      "toLine": 14
+    },
+    {
+      "id": "type",
+      "label": "Single item",
+      "fromLine": 15,
+      "toLine": 15
+    },
+    {
+      "id": "review",
+      "label": "Open the review",
+      "fromLine": 16,
+      "toLine": 16
+    },
+    {
+      "id": "commit",
+      "label": "Stop at List",
+      "fromLine": 17,
+      "toLine": 17
+    }
+  ],
+  "notOnForm": [
+    "currency",
+    "quantity",
+    "size"
+  ]
+}

@@ -1,0 +1,97 @@
+--- test/f12-approval.test.mjs
++++ test/f12-approval.test.mjs
+@@ -1,3 +1,4 @@
++import { browse } from './support/f19-browse.mjs';
+ import assert from 'node:assert/strict';
+ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+@@ -101,6 +102,7 @@
+       evidence.push({ adapter, name, proposal, dry: proposalRun.safety, proof: proposalRun.proof, events, arrivals });
+     }
+   }
++  await browse(extension, true);
+   const dashboard = await extension.context.newPage();
+   await dashboard.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
+   await dashboard.goto(server.url + '/#runs/' + evidence.at(-1).proposal.runId);
+@@ -113,6 +115,7 @@
+     await writeFile(filename, JSON.stringify({ chromium: extension.browser, evidence }, null, 2) + '\n');
+   }
+   await dashboard.close();
++  await browse(extension, false);
+ });
+ 
+ test('commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route', { timeout: 25000 }, async t => {
+--- test/f9-safety.test.mjs
++++ test/f9-safety.test.mjs
+@@ -1,3 +1,4 @@
++import { browse } from './support/f19-browse.mjs';
+ import assert from 'node:assert/strict';
+ import { createServer } from 'node:http';
+ import { mkdtemp, readFile, rm } from 'node:fs/promises';
+@@ -183,7 +184,9 @@
+   server = await startServer({ directory, port: 0, maxSessions: 1, model: false, migrate: false });
+   extension = await testExtension(server, { speculation: true });
+   const other = extension.context.pages()[0];
++  await browse(extension, true);
+   await other.goto(site.url + '/control');
++  await browse(extension, false);
+   await other.evaluate(() => {
+     localStorage.removeItem('draft');
+     localStorage.removeItem('secondDraft');
+--- test/f11-extension.test.mjs
++++ test/f11-extension.test.mjs
+@@ -33,15 +33,17 @@
+       await chrome.debugger.attach(target, '1.3');
+       await chrome.debugger.sendCommand(target, 'Fetch.enable', { patterns: [{ urlPattern: '*' }] });
+       const navigate = path => chrome.debugger.sendCommand(target, 'Page.navigate', { url: origin + path });
++      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 730, priority: 2, action: { type: 'allow' },
++        condition: { tabIds: [tab.id], regexFilter: '^' + origin.replaceAll('.', '\\.') + '/(control/continue|blocked/(fulfill|continue))$', resourceTypes: ['main_frame'] } }] });
+       const positive = await navigate('/control/continue');
+-      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 731, action: { type: 'block' },
++      await chrome.declarativeNetRequest.updateSessionRules({ addRules: [{ id: 731, priority: 3, action: { type: 'block' },
+         condition: { tabIds: [tab.id], resourceTypes: Object.values(chrome.declarativeNetRequest.ResourceType) } }] });
+       const fulfill = await navigate('/blocked/fulfill');
+       const forward = await navigate('/blocked/continue');
+       return { positive: positive.errorText ?? null, blocked: [fulfill.errorText, forward.errorText], events };
+     } finally {
+       await chrome.tabs.remove(tab.id);
+-      await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [731] });
++      await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [730, 731] });
+       chrome.debugger.onEvent.removeListener(listener);
+     }
+   }, url);
+--- test/f9-extension.test.mjs
++++ test/f9-extension.test.mjs
+@@ -137,6 +137,8 @@
+             else command?.resolve(message.result);
+           } else if (message.method === 'ping') {
+             pingAt = performance.now();
++          } else if (message.method === 'FC.networkBlocked' && message.params.url.endsWith('/blocked-write')) {
++            releaseWrite(message.params);
+           } else if (message.method === 'Fetch.requestPaused') {
+             const { requestId, request } = message.params;
+             const decision = call('cdp', 'Fetch.continueRequest', { requestId });
+@@ -157,7 +159,11 @@
+   await assert.rejects(() => call('cdp', 'Runtime.evaluate', { expression: 'location.href = "https://unapproved.invalid"' }), /Unsupported browser expression/);
+   await assert.rejects(() => call('cdp', 'Runtime.callFunctionOn', { functionDeclaration: 'function () { this.click(); }' }), /Unsupported browser function/);
+   await call('cdp', 'Page.navigate', { url: 'http://127.0.0.1:' + port + '/form' });
+-  assert.deepEqual(await blockedWrite, { blocked: true });
++  const blocked = await blockedWrite;
++  assert.equal(blocked.method, 'POST');
++  assert.equal(blocked.frozen, false);
++  assert.equal(blocked.source, 'dnr');
++  await assert.rejects(() => call('cdp', 'Fetch.continueRequest', { requestId: 'unpaused' }), /Request is not paused/);
+   assert.equal(arrivals.includes('/blocked-write'), false);
+   await assert.rejects(() => call('cdp', 'DOM.setFileInputFiles', { files: [fixtureRoot + '/../synthetic.txt'] }), /Select a synthetic fixture/);
+   await assert.rejects(() => call('cdp', 'Fetch.disable'), /Unsupported debugger command/);
+--- /dev/null
++++ test/support/f19-browse.mjs
+@@ -0,0 +1,8 @@
++export async function browse(extension, enable) {
++  const popup = await extension.context.newPage();
++  try {
++    await popup.goto(`chrome-extension://${extension.id}/popup.html`);
++    await popup.getByRole('button', { name: enable ? 'Turn on browse mode' : 'Turn off browse mode' }).click();
++    await popup.getByText(enable ? 'Browse mode is on.' : 'Browse mode is off.', { exact: true }).waitFor();
++  } finally { await popup.close(); }
++}

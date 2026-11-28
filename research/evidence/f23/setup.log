@@ -1,0 +1,144 @@
+2026-11-27T23:52:41.4181744Z Fetch official Node 22 checksum list
+2026-11-27T23:52:41.6626767Z Download Node v22.23.5
+2026-11-27T23:52:42.5341760Z Verified node-v22.23.5-win-x64.zip SHA256 4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3
+v22.23.5
+2026-11-27T23:52:50.1801810Z Clone tray source and the pinned fc bundle
+40422dde4746ea01798ddbff91f5ab5f0b43e6f2
+2026-11-27T23:52:54.8241844Z Install fc dependencies
+
+added 11 packages in 7s
+2026-11-27T23:53:03.3041906Z Install Playwright Chromium
+Downloading Chrome for Testing 148.0.7778.96 (playwright chromium v1223)[2m from https://cdn.playwright.dev/builds/cft/148.0.7778.96/win64/chrome-win64.zip[22m
+|                                                                                |   0% of 181.9 MiB
+|■■■■■■■■                                                                        |  10% of 181.9 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 181.9 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 181.9 MiB
+Chrome for Testing 148.0.7778.96 (playwright chromium v1223) downloaded to F:\anorha-fc\browsers\chromium-1223
+Downloading FFmpeg (playwright ffmpeg v1011)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-win64.zip[22m
+|                                                                                |   1% of 1.3 MiB
+|■■■■■■■■                                                                        |  11% of 1.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  21% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.3 MiB
+FFmpeg (playwright ffmpeg v1011) downloaded to F:\anorha-fc\browsers\ffmpeg-1011
+Downloading Chrome Headless Shell 148.0.7778.96 (playwright chromium-headless-shell v1223)[2m from https://cdn.playwright.dev/builds/cft/148.0.7778.96/win64/chrome-headless-shell-win64.zip[22m
+|                                                                                |   0% of 112.4 MiB
+|■■■■■■■■                                                                        |  10% of 112.4 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 112.4 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 112.4 MiB
+Chrome Headless Shell 148.0.7778.96 (playwright chromium-headless-shell v1223) downloaded to F:\anorha-fc\browsers\chromium_headless_shell-1223
+Downloading Winldd (playwright winldd v1007)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip[22m
+|■■■■■■■■                                                                        |  12% of 0.1 MiB
+|■■■■■■■■■■■■■■■■                                                                |  25% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  38% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  89% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+Winldd (playwright winldd v1007) downloaded to F:\anorha-fc\browsers\winldd-1007
+2026-11-27T23:53:30.8187105Z Install tray dependencies
+
+added 1 package in 14s
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +536
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 536, reused 0, downloaded 26, added 20
+Progress: resolved 536, reused 0, downloaded 55, added 44
+Progress: resolved 536, reused 0, downloaded 92, added 88
+Progress: resolved 536, reused 0, downloaded 108, added 105
+Progress: resolved 536, reused 0, downloaded 135, added 130
+Progress: resolved 536, reused 0, downloaded 159, added 152
+Progress: resolved 536, reused 0, downloaded 171, added 163
+Progress: resolved 536, reused 0, downloaded 194, added 188
+Progress: resolved 536, reused 0, downloaded 199, added 194
+Progress: resolved 536, reused 0, downloaded 215, added 211
+Progress: resolved 536, reused 0, downloaded 216, added 211
+Progress: resolved 536, reused 0, downloaded 232, added 221
+Progress: resolved 536, reused 0, downloaded 256, added 249
+Progress: resolved 536, reused 0, downloaded 278, added 272
+Progress: resolved 536, reused 0, downloaded 317, added 309
+Progress: resolved 536, reused 0, downloaded 330, added 322
+Progress: resolved 536, reused 0, downloaded 330, added 323
+Progress: resolved 536, reused 0, downloaded 348, added 343
+Progress: resolved 536, reused 0, downloaded 377, added 371
+Progress: resolved 536, reused 0, downloaded 394, added 386
+Progress: resolved 536, reused 0, downloaded 415, added 405
+Progress: resolved 536, reused 0, downloaded 436, added 422
+Progress: resolved 536, reused 0, downloaded 441, added 435
+Progress: resolved 536, reused 0, downloaded 441, added 436
+Progress: resolved 536, reused 0, downloaded 444, added 437
+Progress: resolved 536, reused 0, downloaded 453, added 442
+Progress: resolved 536, reused 0, downloaded 453, added 443
+Progress: resolved 536, reused 0, downloaded 469, added 460
+Progress: resolved 536, reused 0, downloaded 479, added 470
+Progress: resolved 536, reused 0, downloaded 531, added 528
+Progress: resolved 536, reused 0, downloaded 532, added 532
+Progress: resolved 536, reused 0, downloaded 533, added 532
+Progress: resolved 536, reused 0, downloaded 535, added 534
+Progress: resolved 536, reused 0, downloaded 535, added 535
+Progress: resolved 536, reused 0, downloaded 536, added 535
+Progress: resolved 536, reused 0, downloaded 536, added 536
+Progress: resolved 536, reused 0, downloaded 536, added 536, done
+
+dependencies:
++ @fontsource-variable/geist-mono 5.3.0
++ @modelcontextprotocol/sdk 1.29.0
++ chalk 4.1.2
++ convex 1.37.0
++ dotenv 17.4.2
++ electron-updater 6.8.9
++ gradient-string 2.0.2
++ ink 3.2.0
++ ink-gradient 2.0.0
++ ink-spinner 4.0.3
++ lucide-react 0.460.0
++ ora 5.4.1
++ prompts 2.4.2
++ qrcode 1.5.4
++ react 18.3.1
++ react-dom 18.3.1
++ tldts 7.4.10
++ zod 4.4.3
+
+devDependencies:
++ @edge-runtime/vm 5.0.0
++ @types/gradient-string 1.1.6
++ @types/node 22.19.17
++ @types/prompts 2.4.9
++ @types/qrcode 1.5.6
++ @types/react 18.3.28
++ @types/react-dom 18.3.7
++ @vitejs/plugin-react 4.7.0
++ convex-test 0.0.50
++ electron 33.4.11
++ electron-builder 26.15.3
++ electron-vite 2.3.0
++ playwright-core 1.59.1
++ tsx 4.21.0
++ typescript 5.9.3
++ vite 5.4.21
++ vitest 2.1.9
+
+Done in 51.2s using pnpm v9.15.9
+2026-11-27T23:54:36.9087592Z Tooling setup complete

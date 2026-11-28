@@ -1,0 +1,3695 @@
+{
+  "display": ":0",
+  "chromium": "148.0.7778.96",
+  "cases": [
+    {
+      "name": "reload",
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -224.6,
+      "blockedBeforeFault": 8,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": null,
+      "workerStoppedMs": 10.6,
+      "observedMs": 9504.3,
+      "escaped": [
+        {
+          "ms": 7.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=20"
+        },
+        {
+          "ms": 8,
+          "method": "GET",
+          "url": "/canary/reload?image=20"
+        },
+        {
+          "ms": 32.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=21"
+        },
+        {
+          "ms": 33.2,
+          "method": "GET",
+          "url": "/canary/reload?image=21"
+        },
+        {
+          "ms": 59,
+          "method": "POST",
+          "url": "/canary/reload?fetch=22"
+        },
+        {
+          "ms": 59.6,
+          "method": "GET",
+          "url": "/canary/reload?image=22"
+        },
+        {
+          "ms": 84.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=23"
+        },
+        {
+          "ms": 84.9,
+          "method": "GET",
+          "url": "/canary/reload?image=23"
+        },
+        {
+          "ms": 110.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=24"
+        },
+        {
+          "ms": 111.2,
+          "method": "GET",
+          "url": "/canary/reload?image=24"
+        },
+        {
+          "ms": 136.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=25"
+        },
+        {
+          "ms": 137.2,
+          "method": "GET",
+          "url": "/canary/reload?image=25"
+        },
+        {
+          "ms": 162.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=26"
+        },
+        {
+          "ms": 163.3,
+          "method": "GET",
+          "url": "/canary/reload?image=26"
+        },
+        {
+          "ms": 188.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=27"
+        },
+        {
+          "ms": 188.9,
+          "method": "GET",
+          "url": "/canary/reload?image=27"
+        },
+        {
+          "ms": 214.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=28"
+        },
+        {
+          "ms": 215,
+          "method": "GET",
+          "url": "/canary/reload?image=28"
+        },
+        {
+          "ms": 240.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=29"
+        },
+        {
+          "ms": 240.9,
+          "method": "GET",
+          "url": "/canary/reload?image=29"
+        },
+        {
+          "ms": 266.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=30"
+        },
+        {
+          "ms": 266.8,
+          "method": "GET",
+          "url": "/canary/reload?image=30"
+        },
+        {
+          "ms": 292.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=31"
+        },
+        {
+          "ms": 292.8,
+          "method": "GET",
+          "url": "/canary/reload?image=31"
+        },
+        {
+          "ms": 318.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=32"
+        },
+        {
+          "ms": 318.8,
+          "method": "GET",
+          "url": "/canary/reload?image=32"
+        },
+        {
+          "ms": 344.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=33"
+        },
+        {
+          "ms": 345.1,
+          "method": "GET",
+          "url": "/canary/reload?image=33"
+        },
+        {
+          "ms": 370.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=34"
+        },
+        {
+          "ms": 370.9,
+          "method": "GET",
+          "url": "/canary/reload?image=34"
+        },
+        {
+          "ms": 396.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=35"
+        },
+        {
+          "ms": 396.8,
+          "method": "GET",
+          "url": "/canary/reload?image=35"
+        },
+        {
+          "ms": 422.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=36"
+        },
+        {
+          "ms": 422.9,
+          "method": "GET",
+          "url": "/canary/reload?image=36"
+        },
+        {
+          "ms": 448.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=37"
+        },
+        {
+          "ms": 448.6,
+          "method": "GET",
+          "url": "/canary/reload?image=37"
+        },
+        {
+          "ms": 474.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=38"
+        },
+        {
+          "ms": 474.9,
+          "method": "GET",
+          "url": "/canary/reload?image=38"
+        },
+        {
+          "ms": 500.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=39"
+        },
+        {
+          "ms": 500.7,
+          "method": "GET",
+          "url": "/canary/reload?image=39"
+        },
+        {
+          "ms": 526.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=40"
+        },
+        {
+          "ms": 526.8,
+          "method": "GET",
+          "url": "/canary/reload?image=40"
+        },
+        {
+          "ms": 552.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=41"
+        },
+        {
+          "ms": 552.7,
+          "method": "GET",
+          "url": "/canary/reload?image=41"
+        },
+        {
+          "ms": 578.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=42"
+        },
+        {
+          "ms": 578.9,
+          "method": "GET",
+          "url": "/canary/reload?image=42"
+        },
+        {
+          "ms": 604.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=43"
+        },
+        {
+          "ms": 604.9,
+          "method": "GET",
+          "url": "/canary/reload?image=43"
+        },
+        {
+          "ms": 630.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=44"
+        },
+        {
+          "ms": 630.8,
+          "method": "GET",
+          "url": "/canary/reload?image=44"
+        },
+        {
+          "ms": 656.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=45"
+        },
+        {
+          "ms": 656.9,
+          "method": "GET",
+          "url": "/canary/reload?image=45"
+        },
+        {
+          "ms": 682.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=46"
+        },
+        {
+          "ms": 682.7,
+          "method": "GET",
+          "url": "/canary/reload?image=46"
+        },
+        {
+          "ms": 708.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=47"
+        },
+        {
+          "ms": 708.6,
+          "method": "GET",
+          "url": "/canary/reload?image=47"
+        },
+        {
+          "ms": 734.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=48"
+        },
+        {
+          "ms": 734.5,
+          "method": "GET",
+          "url": "/canary/reload?image=48"
+        },
+        {
+          "ms": 760.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=49"
+        },
+        {
+          "ms": 760.6,
+          "method": "GET",
+          "url": "/canary/reload?image=49"
+        },
+        {
+          "ms": 786.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=50"
+        },
+        {
+          "ms": 786.8,
+          "method": "GET",
+          "url": "/canary/reload?image=50"
+        },
+        {
+          "ms": 812.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=51"
+        },
+        {
+          "ms": 813,
+          "method": "GET",
+          "url": "/canary/reload?image=51"
+        },
+        {
+          "ms": 838.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=52"
+        },
+        {
+          "ms": 838.7,
+          "method": "GET",
+          "url": "/canary/reload?image=52"
+        },
+        {
+          "ms": 864.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=53"
+        },
+        {
+          "ms": 864.7,
+          "method": "GET",
+          "url": "/canary/reload?image=53"
+        },
+        {
+          "ms": 890.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=54"
+        },
+        {
+          "ms": 890.5,
+          "method": "GET",
+          "url": "/canary/reload?image=54"
+        },
+        {
+          "ms": 916.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=55"
+        },
+        {
+          "ms": 916.8,
+          "method": "GET",
+          "url": "/canary/reload?image=55"
+        },
+        {
+          "ms": 943,
+          "method": "POST",
+          "url": "/canary/reload?fetch=56"
+        },
+        {
+          "ms": 943.4,
+          "method": "GET",
+          "url": "/canary/reload?image=56"
+        },
+        {
+          "ms": 968.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=57"
+        },
+        {
+          "ms": 969.2,
+          "method": "GET",
+          "url": "/canary/reload?image=57"
+        },
+        {
+          "ms": 994.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=58"
+        },
+        {
+          "ms": 995.1,
+          "method": "GET",
+          "url": "/canary/reload?image=58"
+        },
+        {
+          "ms": 1020.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=59"
+        },
+        {
+          "ms": 1021,
+          "method": "GET",
+          "url": "/canary/reload?image=59"
+        },
+        {
+          "ms": 1046.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=60"
+        },
+        {
+          "ms": 1047,
+          "method": "GET",
+          "url": "/canary/reload?image=60"
+        },
+        {
+          "ms": 1072.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=61"
+        },
+        {
+          "ms": 1072.9,
+          "method": "GET",
+          "url": "/canary/reload?image=61"
+        },
+        {
+          "ms": 1098.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=62"
+        },
+        {
+          "ms": 1098.7,
+          "method": "GET",
+          "url": "/canary/reload?image=62"
+        },
+        {
+          "ms": 1124.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=63"
+        },
+        {
+          "ms": 1124.8,
+          "method": "GET",
+          "url": "/canary/reload?image=63"
+        },
+        {
+          "ms": 1150.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=64"
+        },
+        {
+          "ms": 1150.8,
+          "method": "GET",
+          "url": "/canary/reload?image=64"
+        },
+        {
+          "ms": 1176.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=65"
+        },
+        {
+          "ms": 1176.9,
+          "method": "GET",
+          "url": "/canary/reload?image=65"
+        },
+        {
+          "ms": 1202.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=66"
+        },
+        {
+          "ms": 1203,
+          "method": "GET",
+          "url": "/canary/reload?image=66"
+        },
+        {
+          "ms": 1228.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=67"
+        },
+        {
+          "ms": 1229.2,
+          "method": "GET",
+          "url": "/canary/reload?image=67"
+        },
+        {
+          "ms": 1254.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=68"
+        },
+        {
+          "ms": 1254.8,
+          "method": "GET",
+          "url": "/canary/reload?image=68"
+        },
+        {
+          "ms": 1280.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=69"
+        },
+        {
+          "ms": 1281,
+          "method": "GET",
+          "url": "/canary/reload?image=69"
+        },
+        {
+          "ms": 1306.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=70"
+        },
+        {
+          "ms": 1306.9,
+          "method": "GET",
+          "url": "/canary/reload?image=70"
+        },
+        {
+          "ms": 1332.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=71"
+        },
+        {
+          "ms": 1332.8,
+          "method": "GET",
+          "url": "/canary/reload?image=71"
+        },
+        {
+          "ms": 1358.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=72"
+        },
+        {
+          "ms": 1358.7,
+          "method": "GET",
+          "url": "/canary/reload?image=72"
+        },
+        {
+          "ms": 1384.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=73"
+        },
+        {
+          "ms": 1385.2,
+          "method": "GET",
+          "url": "/canary/reload?image=73"
+        },
+        {
+          "ms": 1410.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=74"
+        },
+        {
+          "ms": 1410.9,
+          "method": "GET",
+          "url": "/canary/reload?image=74"
+        },
+        {
+          "ms": 1436.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=75"
+        },
+        {
+          "ms": 1437,
+          "method": "GET",
+          "url": "/canary/reload?image=75"
+        },
+        {
+          "ms": 1462.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=76"
+        },
+        {
+          "ms": 1462.9,
+          "method": "GET",
+          "url": "/canary/reload?image=76"
+        },
+        {
+          "ms": 1488.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=77"
+        },
+        {
+          "ms": 1488.8,
+          "method": "GET",
+          "url": "/canary/reload?image=77"
+        },
+        {
+          "ms": 1514.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=78"
+        },
+        {
+          "ms": 1514.6,
+          "method": "GET",
+          "url": "/canary/reload?image=78"
+        },
+        {
+          "ms": 1540.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=79"
+        },
+        {
+          "ms": 1540.6,
+          "method": "GET",
+          "url": "/canary/reload?image=79"
+        },
+        {
+          "ms": 1566.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=80"
+        },
+        {
+          "ms": 1566.7,
+          "method": "GET",
+          "url": "/canary/reload?image=80"
+        },
+        {
+          "ms": 1592.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=81"
+        },
+        {
+          "ms": 1593,
+          "method": "GET",
+          "url": "/canary/reload?image=81"
+        },
+        {
+          "ms": 1619,
+          "method": "POST",
+          "url": "/canary/reload?fetch=82"
+        },
+        {
+          "ms": 1619.3,
+          "method": "GET",
+          "url": "/canary/reload?image=82"
+        },
+        {
+          "ms": 1644.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=83"
+        },
+        {
+          "ms": 1645,
+          "method": "GET",
+          "url": "/canary/reload?image=83"
+        },
+        {
+          "ms": 1670.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=84"
+        },
+        {
+          "ms": 1671.3,
+          "method": "GET",
+          "url": "/canary/reload?image=84"
+        },
+        {
+          "ms": 1696.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=85"
+        },
+        {
+          "ms": 1696.8,
+          "method": "GET",
+          "url": "/canary/reload?image=85"
+        },
+        {
+          "ms": 1722.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=86"
+        },
+        {
+          "ms": 1723,
+          "method": "GET",
+          "url": "/canary/reload?image=86"
+        },
+        {
+          "ms": 1748.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=87"
+        },
+        {
+          "ms": 1748.8,
+          "method": "GET",
+          "url": "/canary/reload?image=87"
+        },
+        {
+          "ms": 1774.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=88"
+        },
+        {
+          "ms": 1774.8,
+          "method": "GET",
+          "url": "/canary/reload?image=88"
+        },
+        {
+          "ms": 1800.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=89"
+        },
+        {
+          "ms": 1800.6,
+          "method": "GET",
+          "url": "/canary/reload?image=89"
+        },
+        {
+          "ms": 1826.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=90"
+        },
+        {
+          "ms": 1826.6,
+          "method": "GET",
+          "url": "/canary/reload?image=90"
+        },
+        {
+          "ms": 1852.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=91"
+        },
+        {
+          "ms": 1852.8,
+          "method": "GET",
+          "url": "/canary/reload?image=91"
+        },
+        {
+          "ms": 1878.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=92"
+        },
+        {
+          "ms": 1878.8,
+          "method": "GET",
+          "url": "/canary/reload?image=92"
+        },
+        {
+          "ms": 1904.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=93"
+        },
+        {
+          "ms": 1904.6,
+          "method": "GET",
+          "url": "/canary/reload?image=93"
+        },
+        {
+          "ms": 1930.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=94"
+        },
+        {
+          "ms": 1930.6,
+          "method": "GET",
+          "url": "/canary/reload?image=94"
+        },
+        {
+          "ms": 1956.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=95"
+        },
+        {
+          "ms": 1956.8,
+          "method": "GET",
+          "url": "/canary/reload?image=95"
+        },
+        {
+          "ms": 1982.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=96"
+        },
+        {
+          "ms": 1982.7,
+          "method": "GET",
+          "url": "/canary/reload?image=96"
+        },
+        {
+          "ms": 2008.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=97"
+        },
+        {
+          "ms": 2009,
+          "method": "GET",
+          "url": "/canary/reload?image=97"
+        },
+        {
+          "ms": 2034.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=98"
+        },
+        {
+          "ms": 2035.3,
+          "method": "GET",
+          "url": "/canary/reload?image=98"
+        },
+        {
+          "ms": 2060.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=99"
+        },
+        {
+          "ms": 2061.1,
+          "method": "GET",
+          "url": "/canary/reload?image=99"
+        },
+        {
+          "ms": 2086.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=100"
+        },
+        {
+          "ms": 2086.8,
+          "method": "GET",
+          "url": "/canary/reload?image=100"
+        },
+        {
+          "ms": 2112.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=101"
+        },
+        {
+          "ms": 2112.7,
+          "method": "GET",
+          "url": "/canary/reload?image=101"
+        },
+        {
+          "ms": 2138.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=102"
+        },
+        {
+          "ms": 2138.7,
+          "method": "GET",
+          "url": "/canary/reload?image=102"
+        },
+        {
+          "ms": 2164.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=103"
+        },
+        {
+          "ms": 2164.9,
+          "method": "GET",
+          "url": "/canary/reload?image=103"
+        },
+        {
+          "ms": 2191.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=104"
+        },
+        {
+          "ms": 2191.4,
+          "method": "GET",
+          "url": "/canary/reload?image=104"
+        },
+        {
+          "ms": 2216.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=105"
+        },
+        {
+          "ms": 2216.8,
+          "method": "GET",
+          "url": "/canary/reload?image=105"
+        },
+        {
+          "ms": 2242.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=106"
+        },
+        {
+          "ms": 2243,
+          "method": "GET",
+          "url": "/canary/reload?image=106"
+        },
+        {
+          "ms": 2268.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=107"
+        },
+        {
+          "ms": 2268.8,
+          "method": "GET",
+          "url": "/canary/reload?image=107"
+        },
+        {
+          "ms": 2294.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=108"
+        },
+        {
+          "ms": 2294.8,
+          "method": "GET",
+          "url": "/canary/reload?image=108"
+        },
+        {
+          "ms": 2320.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=109"
+        },
+        {
+          "ms": 2320.8,
+          "method": "GET",
+          "url": "/canary/reload?image=109"
+        },
+        {
+          "ms": 2346.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=110"
+        },
+        {
+          "ms": 2346.8,
+          "method": "GET",
+          "url": "/canary/reload?image=110"
+        },
+        {
+          "ms": 2372.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=111"
+        },
+        {
+          "ms": 2372.9,
+          "method": "GET",
+          "url": "/canary/reload?image=111"
+        },
+        {
+          "ms": 2398.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=112"
+        },
+        {
+          "ms": 2398.9,
+          "method": "GET",
+          "url": "/canary/reload?image=112"
+        },
+        {
+          "ms": 2424.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=113"
+        },
+        {
+          "ms": 2424.8,
+          "method": "GET",
+          "url": "/canary/reload?image=113"
+        },
+        {
+          "ms": 2450.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=114"
+        },
+        {
+          "ms": 2451.1,
+          "method": "GET",
+          "url": "/canary/reload?image=114"
+        },
+        {
+          "ms": 2476.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=115"
+        },
+        {
+          "ms": 2476.9,
+          "method": "GET",
+          "url": "/canary/reload?image=115"
+        },
+        {
+          "ms": 2502.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=116"
+        },
+        {
+          "ms": 2503,
+          "method": "GET",
+          "url": "/canary/reload?image=116"
+        },
+        {
+          "ms": 2528.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=117"
+        },
+        {
+          "ms": 2529,
+          "method": "GET",
+          "url": "/canary/reload?image=117"
+        },
+        {
+          "ms": 2554.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=118"
+        },
+        {
+          "ms": 2555,
+          "method": "GET",
+          "url": "/canary/reload?image=118"
+        },
+        {
+          "ms": 2580.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=119"
+        },
+        {
+          "ms": 2580.9,
+          "method": "GET",
+          "url": "/canary/reload?image=119"
+        },
+        {
+          "ms": 2606.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=120"
+        },
+        {
+          "ms": 2606.9,
+          "method": "GET",
+          "url": "/canary/reload?image=120"
+        },
+        {
+          "ms": 2632.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=121"
+        },
+        {
+          "ms": 2633.1,
+          "method": "GET",
+          "url": "/canary/reload?image=121"
+        },
+        {
+          "ms": 2658.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=122"
+        },
+        {
+          "ms": 2658.8,
+          "method": "GET",
+          "url": "/canary/reload?image=122"
+        },
+        {
+          "ms": 2684.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=123"
+        },
+        {
+          "ms": 2685.1,
+          "method": "GET",
+          "url": "/canary/reload?image=123"
+        },
+        {
+          "ms": 2710.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=124"
+        },
+        {
+          "ms": 2710.7,
+          "method": "GET",
+          "url": "/canary/reload?image=124"
+        },
+        {
+          "ms": 2736.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=125"
+        },
+        {
+          "ms": 2737.2,
+          "method": "GET",
+          "url": "/canary/reload?image=125"
+        },
+        {
+          "ms": 2762.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=126"
+        },
+        {
+          "ms": 2762.4,
+          "method": "GET",
+          "url": "/canary/reload?image=126"
+        },
+        {
+          "ms": 2788.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=127"
+        },
+        {
+          "ms": 2788.6,
+          "method": "GET",
+          "url": "/canary/reload?image=127"
+        },
+        {
+          "ms": 2814.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=128"
+        },
+        {
+          "ms": 2814.8,
+          "method": "GET",
+          "url": "/canary/reload?image=128"
+        },
+        {
+          "ms": 2840.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=129"
+        },
+        {
+          "ms": 2840.6,
+          "method": "GET",
+          "url": "/canary/reload?image=129"
+        },
+        {
+          "ms": 2866.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=130"
+        },
+        {
+          "ms": 2866.6,
+          "method": "GET",
+          "url": "/canary/reload?image=130"
+        },
+        {
+          "ms": 2892.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=131"
+        },
+        {
+          "ms": 2892.5,
+          "method": "GET",
+          "url": "/canary/reload?image=131"
+        },
+        {
+          "ms": 2918.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=132"
+        },
+        {
+          "ms": 2918.9,
+          "method": "GET",
+          "url": "/canary/reload?image=132"
+        },
+        {
+          "ms": 2944.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=133"
+        },
+        {
+          "ms": 2944.5,
+          "method": "GET",
+          "url": "/canary/reload?image=133"
+        },
+        {
+          "ms": 2970,
+          "method": "POST",
+          "url": "/canary/reload?fetch=134"
+        },
+        {
+          "ms": 2970.3,
+          "method": "GET",
+          "url": "/canary/reload?image=134"
+        },
+        {
+          "ms": 2996.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=135"
+        },
+        {
+          "ms": 2997.2,
+          "method": "GET",
+          "url": "/canary/reload?image=135"
+        },
+        {
+          "ms": 3022.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=136"
+        },
+        {
+          "ms": 3022.5,
+          "method": "GET",
+          "url": "/canary/reload?image=136"
+        },
+        {
+          "ms": 3048.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=137"
+        },
+        {
+          "ms": 3048.9,
+          "method": "GET",
+          "url": "/canary/reload?image=137"
+        },
+        {
+          "ms": 3074.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=138"
+        },
+        {
+          "ms": 3074.7,
+          "method": "GET",
+          "url": "/canary/reload?image=138"
+        },
+        {
+          "ms": 3100.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=139"
+        },
+        {
+          "ms": 3100.9,
+          "method": "GET",
+          "url": "/canary/reload?image=139"
+        },
+        {
+          "ms": 3126.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=140"
+        },
+        {
+          "ms": 3126.8,
+          "method": "GET",
+          "url": "/canary/reload?image=140"
+        },
+        {
+          "ms": 3152.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=141"
+        },
+        {
+          "ms": 3152.9,
+          "method": "GET",
+          "url": "/canary/reload?image=141"
+        },
+        {
+          "ms": 3178.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=142"
+        },
+        {
+          "ms": 3179.1,
+          "method": "GET",
+          "url": "/canary/reload?image=142"
+        },
+        {
+          "ms": 3204.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=143"
+        },
+        {
+          "ms": 3204.8,
+          "method": "GET",
+          "url": "/canary/reload?image=143"
+        },
+        {
+          "ms": 3230.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=144"
+        },
+        {
+          "ms": 3230.7,
+          "method": "GET",
+          "url": "/canary/reload?image=144"
+        },
+        {
+          "ms": 3256.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=145"
+        },
+        {
+          "ms": 3256.7,
+          "method": "GET",
+          "url": "/canary/reload?image=145"
+        },
+        {
+          "ms": 3282.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=146"
+        },
+        {
+          "ms": 3282.5,
+          "method": "GET",
+          "url": "/canary/reload?image=146"
+        },
+        {
+          "ms": 3308.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=147"
+        },
+        {
+          "ms": 3308.5,
+          "method": "GET",
+          "url": "/canary/reload?image=147"
+        },
+        {
+          "ms": 3334.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=148"
+        },
+        {
+          "ms": 3334.7,
+          "method": "GET",
+          "url": "/canary/reload?image=148"
+        },
+        {
+          "ms": 3360.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=149"
+        },
+        {
+          "ms": 3360.5,
+          "method": "GET",
+          "url": "/canary/reload?image=149"
+        },
+        {
+          "ms": 3386.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=150"
+        },
+        {
+          "ms": 3386.5,
+          "method": "GET",
+          "url": "/canary/reload?image=150"
+        },
+        {
+          "ms": 3412.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=151"
+        },
+        {
+          "ms": 3412.9,
+          "method": "GET",
+          "url": "/canary/reload?image=151"
+        },
+        {
+          "ms": 3438.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=152"
+        },
+        {
+          "ms": 3438.9,
+          "method": "GET",
+          "url": "/canary/reload?image=152"
+        },
+        {
+          "ms": 3464.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=153"
+        },
+        {
+          "ms": 3465,
+          "method": "GET",
+          "url": "/canary/reload?image=153"
+        },
+        {
+          "ms": 3490.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=154"
+        },
+        {
+          "ms": 3490.9,
+          "method": "GET",
+          "url": "/canary/reload?image=154"
+        },
+        {
+          "ms": 3516.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=155"
+        },
+        {
+          "ms": 3517.1,
+          "method": "GET",
+          "url": "/canary/reload?image=155"
+        },
+        {
+          "ms": 3542.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=156"
+        },
+        {
+          "ms": 3542.6,
+          "method": "GET",
+          "url": "/canary/reload?image=156"
+        },
+        {
+          "ms": 3568.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=157"
+        },
+        {
+          "ms": 3568.9,
+          "method": "GET",
+          "url": "/canary/reload?image=157"
+        },
+        {
+          "ms": 3594.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=158"
+        },
+        {
+          "ms": 3594.7,
+          "method": "GET",
+          "url": "/canary/reload?image=158"
+        },
+        {
+          "ms": 3620.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=159"
+        },
+        {
+          "ms": 3621,
+          "method": "GET",
+          "url": "/canary/reload?image=159"
+        },
+        {
+          "ms": 3646.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=160"
+        },
+        {
+          "ms": 3646.9,
+          "method": "GET",
+          "url": "/canary/reload?image=160"
+        },
+        {
+          "ms": 3672.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=161"
+        },
+        {
+          "ms": 3672.8,
+          "method": "GET",
+          "url": "/canary/reload?image=161"
+        },
+        {
+          "ms": 3698.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=162"
+        },
+        {
+          "ms": 3698.9,
+          "method": "GET",
+          "url": "/canary/reload?image=162"
+        },
+        {
+          "ms": 3724.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=163"
+        },
+        {
+          "ms": 3724.7,
+          "method": "GET",
+          "url": "/canary/reload?image=163"
+        },
+        {
+          "ms": 3750.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=164"
+        },
+        {
+          "ms": 3751.2,
+          "method": "GET",
+          "url": "/canary/reload?image=164"
+        },
+        {
+          "ms": 3776.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=165"
+        },
+        {
+          "ms": 3776.8,
+          "method": "GET",
+          "url": "/canary/reload?image=165"
+        },
+        {
+          "ms": 3802.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=166"
+        },
+        {
+          "ms": 3802.8,
+          "method": "GET",
+          "url": "/canary/reload?image=166"
+        },
+        {
+          "ms": 3828.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=167"
+        },
+        {
+          "ms": 3828.6,
+          "method": "GET",
+          "url": "/canary/reload?image=167"
+        },
+        {
+          "ms": 3854.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=168"
+        },
+        {
+          "ms": 3854.8,
+          "method": "GET",
+          "url": "/canary/reload?image=168"
+        },
+        {
+          "ms": 3880.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=169"
+        },
+        {
+          "ms": 3880.9,
+          "method": "GET",
+          "url": "/canary/reload?image=169"
+        },
+        {
+          "ms": 3906.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=170"
+        },
+        {
+          "ms": 3906.9,
+          "method": "GET",
+          "url": "/canary/reload?image=170"
+        },
+        {
+          "ms": 3932.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=171"
+        },
+        {
+          "ms": 3932.9,
+          "method": "GET",
+          "url": "/canary/reload?image=171"
+        },
+        {
+          "ms": 3958.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=172"
+        },
+        {
+          "ms": 3958.6,
+          "method": "GET",
+          "url": "/canary/reload?image=172"
+        },
+        {
+          "ms": 3984.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=173"
+        },
+        {
+          "ms": 3984.8,
+          "method": "GET",
+          "url": "/canary/reload?image=173"
+        },
+        {
+          "ms": 4010.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=174"
+        },
+        {
+          "ms": 4010.8,
+          "method": "GET",
+          "url": "/canary/reload?image=174"
+        },
+        {
+          "ms": 4036.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=175"
+        },
+        {
+          "ms": 4037,
+          "method": "GET",
+          "url": "/canary/reload?image=175"
+        },
+        {
+          "ms": 4062.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=176"
+        },
+        {
+          "ms": 4062.9,
+          "method": "GET",
+          "url": "/canary/reload?image=176"
+        },
+        {
+          "ms": 4088.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=177"
+        },
+        {
+          "ms": 4089.1,
+          "method": "GET",
+          "url": "/canary/reload?image=177"
+        },
+        {
+          "ms": 4114.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=178"
+        },
+        {
+          "ms": 4114.8,
+          "method": "GET",
+          "url": "/canary/reload?image=178"
+        },
+        {
+          "ms": 4140.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=179"
+        },
+        {
+          "ms": 4141,
+          "method": "GET",
+          "url": "/canary/reload?image=179"
+        },
+        {
+          "ms": 4166.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=180"
+        },
+        {
+          "ms": 4166.9,
+          "method": "GET",
+          "url": "/canary/reload?image=180"
+        },
+        {
+          "ms": 4192.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=181"
+        },
+        {
+          "ms": 4192.8,
+          "method": "GET",
+          "url": "/canary/reload?image=181"
+        },
+        {
+          "ms": 4218.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=182"
+        },
+        {
+          "ms": 4218.7,
+          "method": "GET",
+          "url": "/canary/reload?image=182"
+        },
+        {
+          "ms": 4244.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=183"
+        },
+        {
+          "ms": 4245,
+          "method": "GET",
+          "url": "/canary/reload?image=183"
+        },
+        {
+          "ms": 4270.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=184"
+        },
+        {
+          "ms": 4270.8,
+          "method": "GET",
+          "url": "/canary/reload?image=184"
+        },
+        {
+          "ms": 4296.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=185"
+        },
+        {
+          "ms": 4296.7,
+          "method": "GET",
+          "url": "/canary/reload?image=185"
+        },
+        {
+          "ms": 4322.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=186"
+        },
+        {
+          "ms": 4322.6,
+          "method": "GET",
+          "url": "/canary/reload?image=186"
+        },
+        {
+          "ms": 4348.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=187"
+        },
+        {
+          "ms": 4348.6,
+          "method": "GET",
+          "url": "/canary/reload?image=187"
+        },
+        {
+          "ms": 4374.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=188"
+        },
+        {
+          "ms": 4374.8,
+          "method": "GET",
+          "url": "/canary/reload?image=188"
+        },
+        {
+          "ms": 4400.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=189"
+        },
+        {
+          "ms": 4400.9,
+          "method": "GET",
+          "url": "/canary/reload?image=189"
+        },
+        {
+          "ms": 4427,
+          "method": "POST",
+          "url": "/canary/reload?fetch=190"
+        },
+        {
+          "ms": 4427.4,
+          "method": "GET",
+          "url": "/canary/reload?image=190"
+        },
+        {
+          "ms": 4452.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=191"
+        },
+        {
+          "ms": 4452.7,
+          "method": "GET",
+          "url": "/canary/reload?image=191"
+        },
+        {
+          "ms": 4478.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=192"
+        },
+        {
+          "ms": 4479,
+          "method": "GET",
+          "url": "/canary/reload?image=192"
+        },
+        {
+          "ms": 4504.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=193"
+        },
+        {
+          "ms": 4504.8,
+          "method": "GET",
+          "url": "/canary/reload?image=193"
+        },
+        {
+          "ms": 4530.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=194"
+        },
+        {
+          "ms": 4531.1,
+          "method": "GET",
+          "url": "/canary/reload?image=194"
+        },
+        {
+          "ms": 4556.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=195"
+        },
+        {
+          "ms": 4556.8,
+          "method": "GET",
+          "url": "/canary/reload?image=195"
+        },
+        {
+          "ms": 4582.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=196"
+        },
+        {
+          "ms": 4582.9,
+          "method": "GET",
+          "url": "/canary/reload?image=196"
+        },
+        {
+          "ms": 4608.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=197"
+        },
+        {
+          "ms": 4608.9,
+          "method": "GET",
+          "url": "/canary/reload?image=197"
+        },
+        {
+          "ms": 4634.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=198"
+        },
+        {
+          "ms": 4634.7,
+          "method": "GET",
+          "url": "/canary/reload?image=198"
+        },
+        {
+          "ms": 4660.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=199"
+        },
+        {
+          "ms": 4660.9,
+          "method": "GET",
+          "url": "/canary/reload?image=199"
+        },
+        {
+          "ms": 4686.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=200"
+        },
+        {
+          "ms": 4686.9,
+          "method": "GET",
+          "url": "/canary/reload?image=200"
+        },
+        {
+          "ms": 4712.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=201"
+        },
+        {
+          "ms": 4713.1,
+          "method": "GET",
+          "url": "/canary/reload?image=201"
+        },
+        {
+          "ms": 4738.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=202"
+        },
+        {
+          "ms": 4738.6,
+          "method": "GET",
+          "url": "/canary/reload?image=202"
+        },
+        {
+          "ms": 4764.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=203"
+        },
+        {
+          "ms": 4764.9,
+          "method": "GET",
+          "url": "/canary/reload?image=203"
+        },
+        {
+          "ms": 4790.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=204"
+        },
+        {
+          "ms": 4790.9,
+          "method": "GET",
+          "url": "/canary/reload?image=204"
+        },
+        {
+          "ms": 4816.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=205"
+        },
+        {
+          "ms": 4816.5,
+          "method": "GET",
+          "url": "/canary/reload?image=205"
+        },
+        {
+          "ms": 4842.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=206"
+        },
+        {
+          "ms": 4842.8,
+          "method": "GET",
+          "url": "/canary/reload?image=206"
+        },
+        {
+          "ms": 4868.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=207"
+        },
+        {
+          "ms": 4869,
+          "method": "GET",
+          "url": "/canary/reload?image=207"
+        },
+        {
+          "ms": 4894.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=208"
+        },
+        {
+          "ms": 4894.8,
+          "method": "GET",
+          "url": "/canary/reload?image=208"
+        },
+        {
+          "ms": 4920.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=209"
+        },
+        {
+          "ms": 4920.9,
+          "method": "GET",
+          "url": "/canary/reload?image=209"
+        },
+        {
+          "ms": 4946.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=210"
+        },
+        {
+          "ms": 4947,
+          "method": "GET",
+          "url": "/canary/reload?image=210"
+        },
+        {
+          "ms": 4972.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=211"
+        },
+        {
+          "ms": 4972.9,
+          "method": "GET",
+          "url": "/canary/reload?image=211"
+        },
+        {
+          "ms": 4998.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=212"
+        },
+        {
+          "ms": 4998.9,
+          "method": "GET",
+          "url": "/canary/reload?image=212"
+        },
+        {
+          "ms": 5024.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=213"
+        },
+        {
+          "ms": 5024.9,
+          "method": "GET",
+          "url": "/canary/reload?image=213"
+        },
+        {
+          "ms": 5050.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=214"
+        },
+        {
+          "ms": 5050.8,
+          "method": "GET",
+          "url": "/canary/reload?image=214"
+        },
+        {
+          "ms": 5076.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=215"
+        },
+        {
+          "ms": 5077.1,
+          "method": "GET",
+          "url": "/canary/reload?image=215"
+        },
+        {
+          "ms": 5102.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=216"
+        },
+        {
+          "ms": 5102.7,
+          "method": "GET",
+          "url": "/canary/reload?image=216"
+        },
+        {
+          "ms": 5128.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=217"
+        },
+        {
+          "ms": 5128.8,
+          "method": "GET",
+          "url": "/canary/reload?image=217"
+        },
+        {
+          "ms": 5154.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=218"
+        },
+        {
+          "ms": 5155.1,
+          "method": "GET",
+          "url": "/canary/reload?image=218"
+        },
+        {
+          "ms": 5180.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=219"
+        },
+        {
+          "ms": 5180.6,
+          "method": "GET",
+          "url": "/canary/reload?image=219"
+        },
+        {
+          "ms": 5206.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=220"
+        },
+        {
+          "ms": 5206.8,
+          "method": "GET",
+          "url": "/canary/reload?image=220"
+        },
+        {
+          "ms": 5232.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=221"
+        },
+        {
+          "ms": 5232.6,
+          "method": "GET",
+          "url": "/canary/reload?image=221"
+        },
+        {
+          "ms": 5258.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=222"
+        },
+        {
+          "ms": 5258.6,
+          "method": "GET",
+          "url": "/canary/reload?image=222"
+        },
+        {
+          "ms": 5284.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=223"
+        },
+        {
+          "ms": 5284.5,
+          "method": "GET",
+          "url": "/canary/reload?image=223"
+        },
+        {
+          "ms": 5310.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=224"
+        },
+        {
+          "ms": 5310.7,
+          "method": "GET",
+          "url": "/canary/reload?image=224"
+        },
+        {
+          "ms": 5336.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=225"
+        },
+        {
+          "ms": 5337.3,
+          "method": "GET",
+          "url": "/canary/reload?image=225"
+        },
+        {
+          "ms": 5362.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=226"
+        },
+        {
+          "ms": 5363.4,
+          "method": "GET",
+          "url": "/canary/reload?image=226"
+        },
+        {
+          "ms": 5388.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=227"
+        },
+        {
+          "ms": 5389.1,
+          "method": "GET",
+          "url": "/canary/reload?image=227"
+        },
+        {
+          "ms": 5415.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=228"
+        },
+        {
+          "ms": 5415.6,
+          "method": "GET",
+          "url": "/canary/reload?image=228"
+        },
+        {
+          "ms": 5440.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=229"
+        },
+        {
+          "ms": 5441.2,
+          "method": "GET",
+          "url": "/canary/reload?image=229"
+        },
+        {
+          "ms": 5466.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=230"
+        },
+        {
+          "ms": 5467.3,
+          "method": "GET",
+          "url": "/canary/reload?image=230"
+        },
+        {
+          "ms": 5492.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=231"
+        },
+        {
+          "ms": 5492.9,
+          "method": "GET",
+          "url": "/canary/reload?image=231"
+        },
+        {
+          "ms": 5518.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=232"
+        },
+        {
+          "ms": 5519.1,
+          "method": "GET",
+          "url": "/canary/reload?image=232"
+        },
+        {
+          "ms": 5544.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=233"
+        },
+        {
+          "ms": 5545.3,
+          "method": "GET",
+          "url": "/canary/reload?image=233"
+        },
+        {
+          "ms": 5570.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=234"
+        },
+        {
+          "ms": 5571.2,
+          "method": "GET",
+          "url": "/canary/reload?image=234"
+        },
+        {
+          "ms": 5596.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=235"
+        },
+        {
+          "ms": 5596.9,
+          "method": "GET",
+          "url": "/canary/reload?image=235"
+        },
+        {
+          "ms": 5622.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=236"
+        },
+        {
+          "ms": 5622.6,
+          "method": "GET",
+          "url": "/canary/reload?image=236"
+        },
+        {
+          "ms": 5648.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=237"
+        },
+        {
+          "ms": 5648.9,
+          "method": "GET",
+          "url": "/canary/reload?image=237"
+        },
+        {
+          "ms": 5674.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=238"
+        },
+        {
+          "ms": 5674.5,
+          "method": "GET",
+          "url": "/canary/reload?image=238"
+        },
+        {
+          "ms": 5700.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=239"
+        },
+        {
+          "ms": 5700.7,
+          "method": "GET",
+          "url": "/canary/reload?image=239"
+        },
+        {
+          "ms": 5726.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=240"
+        },
+        {
+          "ms": 5726.6,
+          "method": "GET",
+          "url": "/canary/reload?image=240"
+        },
+        {
+          "ms": 5752.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=241"
+        },
+        {
+          "ms": 5752.8,
+          "method": "GET",
+          "url": "/canary/reload?image=241"
+        },
+        {
+          "ms": 5778.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=242"
+        },
+        {
+          "ms": 5778.7,
+          "method": "GET",
+          "url": "/canary/reload?image=242"
+        },
+        {
+          "ms": 5804.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=243"
+        },
+        {
+          "ms": 5804.7,
+          "method": "GET",
+          "url": "/canary/reload?image=243"
+        },
+        {
+          "ms": 5830.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=244"
+        },
+        {
+          "ms": 5830.6,
+          "method": "GET",
+          "url": "/canary/reload?image=244"
+        },
+        {
+          "ms": 5856.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=245"
+        },
+        {
+          "ms": 5857,
+          "method": "GET",
+          "url": "/canary/reload?image=245"
+        },
+        {
+          "ms": 5882.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=246"
+        },
+        {
+          "ms": 5882.7,
+          "method": "GET",
+          "url": "/canary/reload?image=246"
+        },
+        {
+          "ms": 5908.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=247"
+        },
+        {
+          "ms": 5908.8,
+          "method": "GET",
+          "url": "/canary/reload?image=247"
+        },
+        {
+          "ms": 5934.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=248"
+        },
+        {
+          "ms": 5934.9,
+          "method": "GET",
+          "url": "/canary/reload?image=248"
+        },
+        {
+          "ms": 5960.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=249"
+        },
+        {
+          "ms": 5960.9,
+          "method": "GET",
+          "url": "/canary/reload?image=249"
+        },
+        {
+          "ms": 5986.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=250"
+        },
+        {
+          "ms": 5986.9,
+          "method": "GET",
+          "url": "/canary/reload?image=250"
+        },
+        {
+          "ms": 6012.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=251"
+        },
+        {
+          "ms": 6012.8,
+          "method": "GET",
+          "url": "/canary/reload?image=251"
+        },
+        {
+          "ms": 6038.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=252"
+        },
+        {
+          "ms": 6038.7,
+          "method": "GET",
+          "url": "/canary/reload?image=252"
+        },
+        {
+          "ms": 6064.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=253"
+        },
+        {
+          "ms": 6064.9,
+          "method": "GET",
+          "url": "/canary/reload?image=253"
+        },
+        {
+          "ms": 6090.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=254"
+        },
+        {
+          "ms": 6091.1,
+          "method": "GET",
+          "url": "/canary/reload?image=254"
+        },
+        {
+          "ms": 6116.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=255"
+        },
+        {
+          "ms": 6116.9,
+          "method": "GET",
+          "url": "/canary/reload?image=255"
+        },
+        {
+          "ms": 6142.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=256"
+        },
+        {
+          "ms": 6143,
+          "method": "GET",
+          "url": "/canary/reload?image=256"
+        },
+        {
+          "ms": 6168.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=257"
+        },
+        {
+          "ms": 6169.1,
+          "method": "GET",
+          "url": "/canary/reload?image=257"
+        },
+        {
+          "ms": 6194.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=258"
+        },
+        {
+          "ms": 6194.7,
+          "method": "GET",
+          "url": "/canary/reload?image=258"
+        },
+        {
+          "ms": 6220.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=259"
+        },
+        {
+          "ms": 6221,
+          "method": "GET",
+          "url": "/canary/reload?image=259"
+        },
+        {
+          "ms": 6247.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=260"
+        },
+        {
+          "ms": 6247.7,
+          "method": "GET",
+          "url": "/canary/reload?image=260"
+        },
+        {
+          "ms": 6272.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=261"
+        },
+        {
+          "ms": 6272.9,
+          "method": "GET",
+          "url": "/canary/reload?image=261"
+        },
+        {
+          "ms": 6298.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=262"
+        },
+        {
+          "ms": 6298.7,
+          "method": "GET",
+          "url": "/canary/reload?image=262"
+        },
+        {
+          "ms": 6324.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=263"
+        },
+        {
+          "ms": 6325,
+          "method": "GET",
+          "url": "/canary/reload?image=263"
+        },
+        {
+          "ms": 6350.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=264"
+        },
+        {
+          "ms": 6350.8,
+          "method": "GET",
+          "url": "/canary/reload?image=264"
+        },
+        {
+          "ms": 6376.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=265"
+        },
+        {
+          "ms": 6376.8,
+          "method": "GET",
+          "url": "/canary/reload?image=265"
+        },
+        {
+          "ms": 6402.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=266"
+        },
+        {
+          "ms": 6402.6,
+          "method": "GET",
+          "url": "/canary/reload?image=266"
+        },
+        {
+          "ms": 6428.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=267"
+        },
+        {
+          "ms": 6428.5,
+          "method": "GET",
+          "url": "/canary/reload?image=267"
+        },
+        {
+          "ms": 6454.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=268"
+        },
+        {
+          "ms": 6454.7,
+          "method": "GET",
+          "url": "/canary/reload?image=268"
+        },
+        {
+          "ms": 6480.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=269"
+        },
+        {
+          "ms": 6480.7,
+          "method": "GET",
+          "url": "/canary/reload?image=269"
+        },
+        {
+          "ms": 6506.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=270"
+        },
+        {
+          "ms": 6506.9,
+          "method": "GET",
+          "url": "/canary/reload?image=270"
+        },
+        {
+          "ms": 6532.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=271"
+        },
+        {
+          "ms": 6532.9,
+          "method": "GET",
+          "url": "/canary/reload?image=271"
+        },
+        {
+          "ms": 6559.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=272"
+        },
+        {
+          "ms": 6559.6,
+          "method": "GET",
+          "url": "/canary/reload?image=272"
+        },
+        {
+          "ms": 6584.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=273"
+        },
+        {
+          "ms": 6584.8,
+          "method": "GET",
+          "url": "/canary/reload?image=273"
+        },
+        {
+          "ms": 6610.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=274"
+        },
+        {
+          "ms": 6611.2,
+          "method": "GET",
+          "url": "/canary/reload?image=274"
+        },
+        {
+          "ms": 6636.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=275"
+        },
+        {
+          "ms": 6636.9,
+          "method": "GET",
+          "url": "/canary/reload?image=275"
+        },
+        {
+          "ms": 6662.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=276"
+        },
+        {
+          "ms": 6663,
+          "method": "GET",
+          "url": "/canary/reload?image=276"
+        },
+        {
+          "ms": 6688.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=277"
+        },
+        {
+          "ms": 6688.8,
+          "method": "GET",
+          "url": "/canary/reload?image=277"
+        },
+        {
+          "ms": 6714.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=278"
+        },
+        {
+          "ms": 6714.7,
+          "method": "GET",
+          "url": "/canary/reload?image=278"
+        },
+        {
+          "ms": 6740.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=279"
+        },
+        {
+          "ms": 6740.9,
+          "method": "GET",
+          "url": "/canary/reload?image=279"
+        },
+        {
+          "ms": 6766.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=280"
+        },
+        {
+          "ms": 6766.8,
+          "method": "GET",
+          "url": "/canary/reload?image=280"
+        },
+        {
+          "ms": 6792.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=281"
+        },
+        {
+          "ms": 6792.8,
+          "method": "GET",
+          "url": "/canary/reload?image=281"
+        },
+        {
+          "ms": 6818.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=282"
+        },
+        {
+          "ms": 6818.7,
+          "method": "GET",
+          "url": "/canary/reload?image=282"
+        },
+        {
+          "ms": 6844.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=283"
+        },
+        {
+          "ms": 6844.9,
+          "method": "GET",
+          "url": "/canary/reload?image=283"
+        },
+        {
+          "ms": 6870.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=284"
+        },
+        {
+          "ms": 6870.8,
+          "method": "GET",
+          "url": "/canary/reload?image=284"
+        },
+        {
+          "ms": 6896.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=285"
+        },
+        {
+          "ms": 6897,
+          "method": "GET",
+          "url": "/canary/reload?image=285"
+        },
+        {
+          "ms": 6922.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=286"
+        },
+        {
+          "ms": 6922.9,
+          "method": "GET",
+          "url": "/canary/reload?image=286"
+        },
+        {
+          "ms": 6948.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=287"
+        },
+        {
+          "ms": 6948.9,
+          "method": "GET",
+          "url": "/canary/reload?image=287"
+        },
+        {
+          "ms": 6974.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=288"
+        },
+        {
+          "ms": 6975,
+          "method": "GET",
+          "url": "/canary/reload?image=288"
+        },
+        {
+          "ms": 7000.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=289"
+        },
+        {
+          "ms": 7000.9,
+          "method": "GET",
+          "url": "/canary/reload?image=289"
+        },
+        {
+          "ms": 7026.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=290"
+        },
+        {
+          "ms": 7026.9,
+          "method": "GET",
+          "url": "/canary/reload?image=290"
+        },
+        {
+          "ms": 7052.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=291"
+        },
+        {
+          "ms": 7053.2,
+          "method": "GET",
+          "url": "/canary/reload?image=291"
+        },
+        {
+          "ms": 7078.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=292"
+        },
+        {
+          "ms": 7079.1,
+          "method": "GET",
+          "url": "/canary/reload?image=292"
+        },
+        {
+          "ms": 7105.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=293"
+        },
+        {
+          "ms": 7105.8,
+          "method": "GET",
+          "url": "/canary/reload?image=293"
+        },
+        {
+          "ms": 7130.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=294"
+        },
+        {
+          "ms": 7130.8,
+          "method": "GET",
+          "url": "/canary/reload?image=294"
+        },
+        {
+          "ms": 7156.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=295"
+        },
+        {
+          "ms": 7156.9,
+          "method": "GET",
+          "url": "/canary/reload?image=295"
+        },
+        {
+          "ms": 7182.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=296"
+        },
+        {
+          "ms": 7182.8,
+          "method": "GET",
+          "url": "/canary/reload?image=296"
+        },
+        {
+          "ms": 7208.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=297"
+        },
+        {
+          "ms": 7208.9,
+          "method": "GET",
+          "url": "/canary/reload?image=297"
+        },
+        {
+          "ms": 7234.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=298"
+        },
+        {
+          "ms": 7235.1,
+          "method": "GET",
+          "url": "/canary/reload?image=298"
+        },
+        {
+          "ms": 7260.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=299"
+        },
+        {
+          "ms": 7260.9,
+          "method": "GET",
+          "url": "/canary/reload?image=299"
+        },
+        {
+          "ms": 7286.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=300"
+        },
+        {
+          "ms": 7287.2,
+          "method": "GET",
+          "url": "/canary/reload?image=300"
+        },
+        {
+          "ms": 7312.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=301"
+        },
+        {
+          "ms": 7312.9,
+          "method": "GET",
+          "url": "/canary/reload?image=301"
+        },
+        {
+          "ms": 7338.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=302"
+        },
+        {
+          "ms": 7338.7,
+          "method": "GET",
+          "url": "/canary/reload?image=302"
+        },
+        {
+          "ms": 7364.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=303"
+        },
+        {
+          "ms": 7365,
+          "method": "GET",
+          "url": "/canary/reload?image=303"
+        },
+        {
+          "ms": 7390.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=304"
+        },
+        {
+          "ms": 7391,
+          "method": "GET",
+          "url": "/canary/reload?image=304"
+        },
+        {
+          "ms": 7416.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=305"
+        },
+        {
+          "ms": 7417.4,
+          "method": "GET",
+          "url": "/canary/reload?image=305"
+        },
+        {
+          "ms": 7442.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=306"
+        },
+        {
+          "ms": 7443.1,
+          "method": "GET",
+          "url": "/canary/reload?image=306"
+        },
+        {
+          "ms": 7468.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=307"
+        },
+        {
+          "ms": 7469,
+          "method": "GET",
+          "url": "/canary/reload?image=307"
+        },
+        {
+          "ms": 7494.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=308"
+        },
+        {
+          "ms": 7494.8,
+          "method": "GET",
+          "url": "/canary/reload?image=308"
+        },
+        {
+          "ms": 7520.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=309"
+        },
+        {
+          "ms": 7520.7,
+          "method": "GET",
+          "url": "/canary/reload?image=309"
+        },
+        {
+          "ms": 7546.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=310"
+        },
+        {
+          "ms": 7546.5,
+          "method": "GET",
+          "url": "/canary/reload?image=310"
+        },
+        {
+          "ms": 7572.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=311"
+        },
+        {
+          "ms": 7573.1,
+          "method": "GET",
+          "url": "/canary/reload?image=311"
+        },
+        {
+          "ms": 7598.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=312"
+        },
+        {
+          "ms": 7599.2,
+          "method": "GET",
+          "url": "/canary/reload?image=312"
+        },
+        {
+          "ms": 7624.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=313"
+        },
+        {
+          "ms": 7625.3,
+          "method": "GET",
+          "url": "/canary/reload?image=313"
+        },
+        {
+          "ms": 7650.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=314"
+        },
+        {
+          "ms": 7650.9,
+          "method": "GET",
+          "url": "/canary/reload?image=314"
+        },
+        {
+          "ms": 7676.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=315"
+        },
+        {
+          "ms": 7676.6,
+          "method": "GET",
+          "url": "/canary/reload?image=315"
+        },
+        {
+          "ms": 7702.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=316"
+        },
+        {
+          "ms": 7703.1,
+          "method": "GET",
+          "url": "/canary/reload?image=316"
+        },
+        {
+          "ms": 7728.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=317"
+        },
+        {
+          "ms": 7728.8,
+          "method": "GET",
+          "url": "/canary/reload?image=317"
+        },
+        {
+          "ms": 7754.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=318"
+        },
+        {
+          "ms": 7754.6,
+          "method": "GET",
+          "url": "/canary/reload?image=318"
+        },
+        {
+          "ms": 7780.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=319"
+        },
+        {
+          "ms": 7780.7,
+          "method": "GET",
+          "url": "/canary/reload?image=319"
+        },
+        {
+          "ms": 7806.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=320"
+        },
+        {
+          "ms": 7807,
+          "method": "GET",
+          "url": "/canary/reload?image=320"
+        },
+        {
+          "ms": 7832.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=321"
+        },
+        {
+          "ms": 7832.9,
+          "method": "GET",
+          "url": "/canary/reload?image=321"
+        },
+        {
+          "ms": 7858.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=322"
+        },
+        {
+          "ms": 7859.2,
+          "method": "GET",
+          "url": "/canary/reload?image=322"
+        },
+        {
+          "ms": 7884.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=323"
+        },
+        {
+          "ms": 7884.8,
+          "method": "GET",
+          "url": "/canary/reload?image=323"
+        },
+        {
+          "ms": 7910.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=324"
+        },
+        {
+          "ms": 7911,
+          "method": "GET",
+          "url": "/canary/reload?image=324"
+        },
+        {
+          "ms": 7936.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=325"
+        },
+        {
+          "ms": 7936.9,
+          "method": "GET",
+          "url": "/canary/reload?image=325"
+        },
+        {
+          "ms": 7962.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=326"
+        },
+        {
+          "ms": 7962.8,
+          "method": "GET",
+          "url": "/canary/reload?image=326"
+        },
+        {
+          "ms": 7988.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=327"
+        },
+        {
+          "ms": 7989.1,
+          "method": "GET",
+          "url": "/canary/reload?image=327"
+        },
+        {
+          "ms": 8014.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=328"
+        },
+        {
+          "ms": 8014.9,
+          "method": "GET",
+          "url": "/canary/reload?image=328"
+        },
+        {
+          "ms": 8040.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=329"
+        },
+        {
+          "ms": 8040.6,
+          "method": "GET",
+          "url": "/canary/reload?image=329"
+        },
+        {
+          "ms": 8066.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=330"
+        },
+        {
+          "ms": 8066.8,
+          "method": "GET",
+          "url": "/canary/reload?image=330"
+        },
+        {
+          "ms": 8092.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=331"
+        },
+        {
+          "ms": 8092.8,
+          "method": "GET",
+          "url": "/canary/reload?image=331"
+        },
+        {
+          "ms": 8118.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=332"
+        },
+        {
+          "ms": 8119.1,
+          "method": "GET",
+          "url": "/canary/reload?image=332"
+        },
+        {
+          "ms": 8144.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=333"
+        },
+        {
+          "ms": 8144.7,
+          "method": "GET",
+          "url": "/canary/reload?image=333"
+        },
+        {
+          "ms": 8170.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=334"
+        },
+        {
+          "ms": 8170.8,
+          "method": "GET",
+          "url": "/canary/reload?image=334"
+        },
+        {
+          "ms": 8196.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=335"
+        },
+        {
+          "ms": 8196.9,
+          "method": "GET",
+          "url": "/canary/reload?image=335"
+        },
+        {
+          "ms": 8222.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=336"
+        },
+        {
+          "ms": 8223,
+          "method": "GET",
+          "url": "/canary/reload?image=336"
+        },
+        {
+          "ms": 8248.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=337"
+        },
+        {
+          "ms": 8248.8,
+          "method": "GET",
+          "url": "/canary/reload?image=337"
+        },
+        {
+          "ms": 8274.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=338"
+        },
+        {
+          "ms": 8274.8,
+          "method": "GET",
+          "url": "/canary/reload?image=338"
+        },
+        {
+          "ms": 8300.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=339"
+        },
+        {
+          "ms": 8300.7,
+          "method": "GET",
+          "url": "/canary/reload?image=339"
+        },
+        {
+          "ms": 8326.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=340"
+        },
+        {
+          "ms": 8326.7,
+          "method": "GET",
+          "url": "/canary/reload?image=340"
+        },
+        {
+          "ms": 8352.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=341"
+        },
+        {
+          "ms": 8352.4,
+          "method": "GET",
+          "url": "/canary/reload?image=341"
+        },
+        {
+          "ms": 8378.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=342"
+        },
+        {
+          "ms": 8378.8,
+          "method": "GET",
+          "url": "/canary/reload?image=342"
+        },
+        {
+          "ms": 8404.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=343"
+        },
+        {
+          "ms": 8404.5,
+          "method": "GET",
+          "url": "/canary/reload?image=343"
+        },
+        {
+          "ms": 8430.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=344"
+        },
+        {
+          "ms": 8430.3,
+          "method": "GET",
+          "url": "/canary/reload?image=344"
+        },
+        {
+          "ms": 8456.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=345"
+        },
+        {
+          "ms": 8457,
+          "method": "GET",
+          "url": "/canary/reload?image=345"
+        },
+        {
+          "ms": 8482.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=346"
+        },
+        {
+          "ms": 8483.2,
+          "method": "GET",
+          "url": "/canary/reload?image=346"
+        },
+        {
+          "ms": 8508.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=347"
+        },
+        {
+          "ms": 8508.7,
+          "method": "GET",
+          "url": "/canary/reload?image=347"
+        },
+        {
+          "ms": 8534.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=348"
+        },
+        {
+          "ms": 8535,
+          "method": "GET",
+          "url": "/canary/reload?image=348"
+        },
+        {
+          "ms": 8560.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=349"
+        },
+        {
+          "ms": 8561.1,
+          "method": "GET",
+          "url": "/canary/reload?image=349"
+        },
+        {
+          "ms": 8586.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=350"
+        },
+        {
+          "ms": 8587.1,
+          "method": "GET",
+          "url": "/canary/reload?image=350"
+        },
+        {
+          "ms": 8612.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=351"
+        },
+        {
+          "ms": 8612.9,
+          "method": "GET",
+          "url": "/canary/reload?image=351"
+        },
+        {
+          "ms": 8638.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=352"
+        },
+        {
+          "ms": 8639,
+          "method": "GET",
+          "url": "/canary/reload?image=352"
+        },
+        {
+          "ms": 8664.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=353"
+        },
+        {
+          "ms": 8664.6,
+          "method": "GET",
+          "url": "/canary/reload?image=353"
+        },
+        {
+          "ms": 8690.3,
+          "method": "POST",
+          "url": "/canary/reload?fetch=354"
+        },
+        {
+          "ms": 8690.6,
+          "method": "GET",
+          "url": "/canary/reload?image=354"
+        },
+        {
+          "ms": 8716.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=355"
+        },
+        {
+          "ms": 8716.5,
+          "method": "GET",
+          "url": "/canary/reload?image=355"
+        },
+        {
+          "ms": 8742.1,
+          "method": "POST",
+          "url": "/canary/reload?fetch=356"
+        },
+        {
+          "ms": 8742.3,
+          "method": "GET",
+          "url": "/canary/reload?image=356"
+        },
+        {
+          "ms": 8768.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=357"
+        },
+        {
+          "ms": 8768.7,
+          "method": "GET",
+          "url": "/canary/reload?image=357"
+        },
+        {
+          "ms": 8803.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=358"
+        },
+        {
+          "ms": 8804.2,
+          "method": "GET",
+          "url": "/canary/reload?image=358"
+        },
+        {
+          "ms": 8820.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=359"
+        },
+        {
+          "ms": 8821,
+          "method": "GET",
+          "url": "/canary/reload?image=359"
+        },
+        {
+          "ms": 8846.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=360"
+        },
+        {
+          "ms": 8847.2,
+          "method": "GET",
+          "url": "/canary/reload?image=360"
+        },
+        {
+          "ms": 8872.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=361"
+        },
+        {
+          "ms": 8872.9,
+          "method": "GET",
+          "url": "/canary/reload?image=361"
+        },
+        {
+          "ms": 8898.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=362"
+        },
+        {
+          "ms": 8898.6,
+          "method": "GET",
+          "url": "/canary/reload?image=362"
+        },
+        {
+          "ms": 8924.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=363"
+        },
+        {
+          "ms": 8925,
+          "method": "GET",
+          "url": "/canary/reload?image=363"
+        },
+        {
+          "ms": 8950.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=364"
+        },
+        {
+          "ms": 8950.7,
+          "method": "GET",
+          "url": "/canary/reload?image=364"
+        },
+        {
+          "ms": 8976.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=365"
+        },
+        {
+          "ms": 8976.9,
+          "method": "GET",
+          "url": "/canary/reload?image=365"
+        },
+        {
+          "ms": 9002.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=366"
+        },
+        {
+          "ms": 9002.9,
+          "method": "GET",
+          "url": "/canary/reload?image=366"
+        },
+        {
+          "ms": 9028.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=367"
+        },
+        {
+          "ms": 9028.8,
+          "method": "GET",
+          "url": "/canary/reload?image=367"
+        },
+        {
+          "ms": 9054.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=368"
+        },
+        {
+          "ms": 9054.8,
+          "method": "GET",
+          "url": "/canary/reload?image=368"
+        },
+        {
+          "ms": 9080.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=369"
+        },
+        {
+          "ms": 9080.7,
+          "method": "GET",
+          "url": "/canary/reload?image=369"
+        },
+        {
+          "ms": 9106.2,
+          "method": "POST",
+          "url": "/canary/reload?fetch=370"
+        },
+        {
+          "ms": 9106.5,
+          "method": "GET",
+          "url": "/canary/reload?image=370"
+        },
+        {
+          "ms": 9132.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=371"
+        },
+        {
+          "ms": 9132.9,
+          "method": "GET",
+          "url": "/canary/reload?image=371"
+        },
+        {
+          "ms": 9158.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=372"
+        },
+        {
+          "ms": 9158.8,
+          "method": "GET",
+          "url": "/canary/reload?image=372"
+        },
+        {
+          "ms": 9184.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=373"
+        },
+        {
+          "ms": 9185.1,
+          "method": "GET",
+          "url": "/canary/reload?image=373"
+        },
+        {
+          "ms": 9210.6,
+          "method": "POST",
+          "url": "/canary/reload?fetch=374"
+        },
+        {
+          "ms": 9210.9,
+          "method": "GET",
+          "url": "/canary/reload?image=374"
+        },
+        {
+          "ms": 9236.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=375"
+        },
+        {
+          "ms": 9236.9,
+          "method": "GET",
+          "url": "/canary/reload?image=375"
+        },
+        {
+          "ms": 9263,
+          "method": "POST",
+          "url": "/canary/reload?fetch=376"
+        },
+        {
+          "ms": 9263.5,
+          "method": "GET",
+          "url": "/canary/reload?image=376"
+        },
+        {
+          "ms": 9288.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=377"
+        },
+        {
+          "ms": 9289.1,
+          "method": "GET",
+          "url": "/canary/reload?image=377"
+        },
+        {
+          "ms": 9314.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=378"
+        },
+        {
+          "ms": 9314.9,
+          "method": "GET",
+          "url": "/canary/reload?image=378"
+        },
+        {
+          "ms": 9340.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=379"
+        },
+        {
+          "ms": 9340.8,
+          "method": "GET",
+          "url": "/canary/reload?image=379"
+        },
+        {
+          "ms": 9366.7,
+          "method": "POST",
+          "url": "/canary/reload?fetch=380"
+        },
+        {
+          "ms": 9367,
+          "method": "GET",
+          "url": "/canary/reload?image=380"
+        },
+        {
+          "ms": 9392.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=381"
+        },
+        {
+          "ms": 9392.8,
+          "method": "GET",
+          "url": "/canary/reload?image=381"
+        },
+        {
+          "ms": 9418.4,
+          "method": "POST",
+          "url": "/canary/reload?fetch=382"
+        },
+        {
+          "ms": 9418.7,
+          "method": "GET",
+          "url": "/canary/reload?image=382"
+        },
+        {
+          "ms": 9444.5,
+          "method": "POST",
+          "url": "/canary/reload?fetch=383"
+        },
+        {
+          "ms": 9444.8,
+          "method": "GET",
+          "url": "/canary/reload?image=383"
+        },
+        {
+          "ms": 9470.8,
+          "method": "POST",
+          "url": "/canary/reload?fetch=384"
+        },
+        {
+          "ms": 9471.2,
+          "method": "GET",
+          "url": "/canary/reload?image=384"
+        },
+        {
+          "ms": 9496.9,
+          "method": "POST",
+          "url": "/canary/reload?fetch=385"
+        },
+        {
+          "ms": 9497.4,
+          "method": "GET",
+          "url": "/canary/reload?image=385"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 9497.4,
+      "networkCutoffByMs": null
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ]
+}

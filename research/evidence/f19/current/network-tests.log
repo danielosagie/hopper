@@ -1,0 +1,81 @@
+TAP version 13
+# Subtest: a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+not ok 1 - a tab-wide DNR block prevents Fetch from both continuing and fulfilling the request
+  ---
+  duration_ms: 9751.823363
+  type: 'test'
+  location: '/tmp/fc-f19-verify-IYizTm/test/f11-extension.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        blocked: [
+          'net::ERR_BLOCKED_BY_CLIENT',
+          'net::ERR_BLOCKED_BY_CLIENT'
+        ],
+        events: [
+          '/control/continue',
+    +     '/favicon.ico'
+        ],
+        positive: null
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    positive: ~
+    blocked:
+      0: 'net::ERR_BLOCKED_BY_CLIENT'
+      1: 'net::ERR_BLOCKED_BY_CLIENT'
+    events:
+      0: '/control/continue'
+  actual:
+    positive: ~
+    blocked:
+      0: 'net::ERR_BLOCKED_BY_CLIENT'
+      1: 'net::ERR_BLOCKED_BY_CLIENT'
+    events:
+      0: '/control/continue'
+      1: '/favicon.ico'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/fc-f19-verify-IYizTm/test/f11-extension.test.mjs:50:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: pairing rejects a listener without the secret and authenticates each frame
+ok 2 - pairing rejects a listener without the secret and authenticates each frame
+  ---
+  duration_ms: 9623.044356
+  type: 'test'
+  ...
+# Subtest: service refuses a replayed extension proof on a new challenge
+ok 3 - service refuses a replayed extension proof on a new challenge
+  ---
+  duration_ms: 12.55652
+  type: 'test'
+  ...
+# Subtest: the worker owns interception and refuses a file path outside the paired fixtures
+ok 4 - the worker owns interception and refuses a file path outside the paired fixtures
+  ---
+  duration_ms: 27870.79009
+  type: 'test'
+  ...
+# The tab closed 4004 ms after the unanswered ping.
+# Subtest: startup closes a tab marked in local storage after session storage is empty
+ok 5 - startup closes a tab marked in local storage after session storage is empty
+  ---
+  duration_ms: 7966.148123
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56275.032287

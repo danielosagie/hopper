@@ -1,0 +1,97 @@
+{
+  "site": "facebook_marketplace",
+  "elapsedMs": 16017,
+  "hostBefore": {
+    "load": [
+      "7.77",
+      "9.33",
+      "11.02"
+    ],
+    "pressure": [
+      "some avg10=34.84",
+      "full avg10=32.73"
+    ]
+  },
+  "hostAfter": {
+    "load": [
+      "7.51",
+      "9.20",
+      "10.95"
+    ],
+    "pressure": [
+      "some avg10=38.49",
+      "full avg10=35.53"
+    ]
+  },
+  "sol": 0,
+  "probe": 0,
+  "status": "certified",
+  "proveSummary": {
+    "site": "facebook_marketplace",
+    "stage": "certify",
+    "posts": 0,
+    "commit": "Next",
+    "commitCandidates": [],
+    "scriptAuthor": "fc",
+    "fc": {
+      "offline": "passed",
+      "live": "passed",
+      "compileMs": 716,
+      "modelCalls": 0,
+      "offlineMs": 10246,
+      "offlineItems": [
+        {
+          "elapsedMs": 2471,
+          "commitClicks": 0,
+          "matched": 7,
+          "fields": 7
+        },
+        {
+          "elapsedMs": 2542,
+          "commitClicks": 0,
+          "matched": 7,
+          "fields": 7
+        }
+      ]
+    },
+    "certify": [
+      {
+        "item": "first",
+        "ok": true,
+        "commits": 0,
+        "matched": 7,
+        "of": 7
+      },
+      {
+        "item": "second",
+        "ok": true,
+        "commits": 0,
+        "matched": 7,
+        "of": 7
+      }
+    ],
+    "declared": {
+      "fixedChoices": [],
+      "notOnForm": []
+    },
+    "repairs": [],
+    "dryRuns": {
+      "count": 2,
+      "limit": 20
+    },
+    "formOpens": {
+      "count": 2,
+      "limit": 30
+    },
+    "modelCostUsd": 0,
+    "modelTokens": 0,
+    "timingsMs": {
+      "hold-browser-claiming": 0,
+      "preflight": 1,
+      "fc-compile": 10979,
+      "certify-first": 2554,
+      "certify-second": 2458,
+      "drain-before-cleanup": 0
+    }
+  }
+}

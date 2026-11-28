@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright';
-import { createHopperClient } from '../../sdk/index.mjs';
+import { createHopper, createHopperClient } from '../../sdk/index.mjs';
 import { startServer } from '../../server/index.mjs';
 import { pause, swapReady } from '../../src/timing.mjs';
 
@@ -309,7 +309,7 @@ async function observeProbes(page) {
   return { net, failures };
 }
 
-async function demonstrate(fc, control) {
+async function demonstrate(fc, api, control) {
   const tag = 'demo';
   const page = await app.context.newPage();
   await page.goto(origin + '/form/' + tag);
@@ -341,6 +341,10 @@ async function demonstrate(fc, control) {
     await waitForMark(2500);
     await attach(page);
     const { net, failures } = await observeProbes(page);
+    const view = await api.see(page.url(), { ...options, keepOpen: false });
+    assert.equal(view.ok, true, JSON.stringify(view.error));
+    assert.ok(view.data.json.some(field => field.label === 'Title'));
+    assert.equal(view.data.sessionId, null);
     const session = await fc.session(page.url(), options);
     const seen = (await session.view()).view;
     const title = seen.json.find(field => field.label === 'Title');
@@ -547,8 +551,9 @@ try {
     browser: async () => ({ createTarget: async () => ({ close: async () => {} }), close: async () => {} }),
   });
   const { id, control } = await setup(app);
-  const fc = createHopperClient({ baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() });
-  if (mode === 'proof' || mode === 'check' || recordVideo) await demonstrate(fc, control);
+  const settings = { baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() };
+  const fc = createHopperClient(settings);
+  if (mode === 'proof' || mode === 'check' || recordVideo) await demonstrate(fc, createHopper(settings), control);
   if (mode === 'all' || mode === 'check' || mode === 'faults' || singleFault) {
     const report = { display, chromium: app.browser.version(), cases: [] };
     for (const name of singleFault ? [mode] : faults) {

@@ -1,0 +1,21 @@
+(node:828078) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:828078) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"disable","trial":1,"error":"Error: locator.waitFor: Error: strict mode violation: locator('#enableToggle') resolved to 2 elements:\n    1) <cr-toggle checked tabindex=\"0\" role=\"button\" id=\"enableToggle\" aria-pressed=\"true\" aria-disabled=\"false\" aria-describedby=\"a11yAssociation\" aria-label=\"On, extension enabled\">↵    </cr-toggle> aka locator('#button-strip').getByLabel('On, extension enabled')\n    2) <cr-toggle checked tabindex=\"0\" role=\"button\" id=\"enableToggle\" aria-pressed=\"true\" aria-disabled=\"false\" aria-describedby=\"name\" aria-label=\"On, extension enabled\">↵        </cr-toggle> aka getByRole('button', { name: 'On, extension enabled' })\n\nCall log:\n\u001b[2m  - waiting for locator('#enableToggle') to be visible\u001b[22m\n","closedMs":null}
+{"name":"update","trial":1,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"trigger":"chrome.runtime.reload","updateVersion":"0.2.1","error":"Error: Timed out: updated extension version","closedMs":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A fault could not be measured.
+    at file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/integrations/extension/check-headed.mjs:420:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3

@@ -8,10 +8,10 @@ const boards = {
 };
 const f4 = process.argv.includes('--f4');
 const count = f4 ? { greenhouse: 10, lever: 10, ashby: 10 } : { greenhouse: 9, lever: 8, ashby: 8 };
-const evidenceDir = f4 ? 'evidence/f4' : 'evidence/f2';
+const evidenceDir = f4 ? 'research/evidence/f4' : 'research/evidence/f2';
 const previous = JSON.parse(await readFile('fixtures/corpus.json', 'utf8'));
-const f1Loads = (await readFile('evidence/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line));
-const f2Loads = await readFile('evidence/f2/load-budget.jsonl', 'utf8').then(body =>
+const f1Loads = (await readFile('research/evidence/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+const f2Loads = await readFile('research/evidence/f2/load-budget.jsonl', 'utf8').then(body =>
   body.trim().split('\n').filter(Boolean).map(line => JSON.parse(line))).catch(error => {
   if (error.code === 'ENOENT') return [];
   throw error;

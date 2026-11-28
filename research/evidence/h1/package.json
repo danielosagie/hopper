@@ -1,0 +1,686 @@
+[
+  {
+    "id": "hopper@0.1.0",
+    "name": "hopper",
+    "version": "0.1.0",
+    "size": 267789,
+    "unpackedSize": 904867,
+    "shasum": "2e6bf211cbc07117ae26d65274a7f201130ee669",
+    "integrity": "sha512-wE757GjjvIoYPe875xpDdsL1siwjCppQbVh3RC62Yf1avMWofNvj45euJUKPcGrHm+SGVBhwZKgMyXJlGcT31w==",
+    "filename": "hopper-0.1.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 3564,
+        "mode": 420
+      },
+      {
+        "path": "THREAT-MODEL.md",
+        "size": 11626,
+        "mode": 420
+      },
+      {
+        "path": "cli/demo.mjs",
+        "size": 2115,
+        "mode": 420
+      },
+      {
+        "path": "cli/fc.mjs",
+        "size": 110,
+        "mode": 493
+      },
+      {
+        "path": "cli/hopper.mjs",
+        "size": 10264,
+        "mode": 493
+      },
+      {
+        "path": "cli/mcp.mjs",
+        "size": 9183,
+        "mode": 420
+      },
+      {
+        "path": "cli/model.mjs",
+        "size": 1700,
+        "mode": 420
+      },
+      {
+        "path": "cli/runtime.mjs",
+        "size": 1932,
+        "mode": 420
+      },
+      {
+        "path": "cli/vision.mjs",
+        "size": 3107,
+        "mode": 420
+      },
+      {
+        "path": "dashboard/dashboard.css",
+        "size": 5330,
+        "mode": 420
+      },
+      {
+        "path": "dashboard/dashboard.mjs",
+        "size": 38255,
+        "mode": 420
+      },
+      {
+        "path": "dashboard/index.html",
+        "size": 1031,
+        "mode": 420
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "size": 2689,
+        "mode": 420
+      },
+      {
+        "path": "docs/USAGE.md",
+        "size": 12694,
+        "mode": 420
+      },
+      {
+        "path": "extension/browser-policy.js",
+        "size": 14079,
+        "mode": 420
+      },
+      {
+        "path": "extension/click-policy.js",
+        "size": 8377,
+        "mode": 420
+      },
+      {
+        "path": "extension/dispatch.js",
+        "size": 10338,
+        "mode": 420
+      },
+      {
+        "path": "extension/file-policy.js",
+        "size": 5829,
+        "mode": 420
+      },
+      {
+        "path": "extension/fixture-policy.js",
+        "size": 9704,
+        "mode": 420
+      },
+      {
+        "path": "extension/manifest.json",
+        "size": 441,
+        "mode": 420
+      },
+      {
+        "path": "extension/network-policy.js",
+        "size": 3192,
+        "mode": 420
+      },
+      {
+        "path": "extension/offline-location.js",
+        "size": 4225,
+        "mode": 420
+      },
+      {
+        "path": "extension/pair.html",
+        "size": 649,
+        "mode": 420
+      },
+      {
+        "path": "extension/pair.js",
+        "size": 883,
+        "mode": 420
+      },
+      {
+        "path": "extension/pairing.js",
+        "size": 2822,
+        "mode": 420
+      },
+      {
+        "path": "extension/popup.html",
+        "size": 452,
+        "mode": 420
+      },
+      {
+        "path": "extension/popup.js",
+        "size": 683,
+        "mode": 420
+      },
+      {
+        "path": "extension/protocol-commands.js",
+        "size": 1659,
+        "mode": 420
+      },
+      {
+        "path": "extension/README.md",
+        "size": 1389,
+        "mode": 420
+      },
+      {
+        "path": "extension/worker.js",
+        "size": 27017,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/anorha-test.pdf",
+        "size": 653,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/anorha-test.png",
+        "size": 99,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/corpus-f2.json",
+        "size": 8560,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/corpus-f4.json",
+        "size": 9799,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/corpus.json",
+        "size": 8897,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/f8/application-wizard.html",
+        "size": 1465,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/f8/demo.mjs",
+        "size": 2205,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/f8/facebook-listing.html",
+        "size": 274,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/f8/listing-wizard.html",
+        "size": 2048,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/f8/poshmark-listing.html",
+        "size": 238,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/facebook.html",
+        "size": 6479,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/flatpickr-offline.html",
+        "size": 429,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/items-f2-poshmark.json",
+        "size": 504,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/items.json",
+        "size": 557,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/jqueryui-offline.html",
+        "size": 666,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/poshmark.html",
+        "size": 6208,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/profile.json",
+        "size": 771,
+        "mode": 420
+      },
+      {
+        "path": "fixtures/select2-offline.html",
+        "size": 1812,
+        "mode": 420
+      },
+      {
+        "path": "hosted/browser-rpc.mjs",
+        "size": 9490,
+        "mode": 420
+      },
+      {
+        "path": "hosted/browser-server.mjs",
+        "size": 1237,
+        "mode": 420
+      },
+      {
+        "path": "hosted/Dockerfile",
+        "size": 1002,
+        "mode": 420
+      },
+      {
+        "path": "hosted/Dockerfile.dockerignore",
+        "size": 200,
+        "mode": 420
+      },
+      {
+        "path": "hosted/fixture-probes.js",
+        "size": 2246,
+        "mode": 420
+      },
+      {
+        "path": "hosted/fixture-server.mjs",
+        "size": 2215,
+        "mode": 420
+      },
+      {
+        "path": "hosted/fixture.html",
+        "size": 291,
+        "mode": 420
+      },
+      {
+        "path": "hosted/live.mjs",
+        "size": 5139,
+        "mode": 420
+      },
+      {
+        "path": "hosted/network.mjs",
+        "size": 2226,
+        "mode": 420
+      },
+      {
+        "path": "hosted/offline.mjs",
+        "size": 777,
+        "mode": 420
+      },
+      {
+        "path": "hosted/policy.py",
+        "size": 21904,
+        "mode": 420
+      },
+      {
+        "path": "hosted/probe.mjs",
+        "size": 3495,
+        "mode": 420
+      },
+      {
+        "path": "hosted/run-proxy.sh",
+        "size": 727,
+        "mode": 420
+      },
+      {
+        "path": "hosted/serve.mjs",
+        "size": 6306,
+        "mode": 420
+      },
+      {
+        "path": "hosted/verify.mjs",
+        "size": 8287,
+        "mode": 420
+      },
+      {
+        "path": "integrations/scout/check-f14.mjs",
+        "size": 4815,
+        "mode": 420
+      },
+      {
+        "path": "integrations/scout/fixture.mjs",
+        "size": 880,
+        "mode": 420
+      },
+      {
+        "path": "integrations/scout/index.mjs",
+        "size": 4457,
+        "mode": 420
+      },
+      {
+        "path": "integrations/tray/emit.mjs",
+        "size": 14135,
+        "mode": 420
+      },
+      {
+        "path": "integrations/tray/start-learner.mjs",
+        "size": 5975,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1130,
+        "mode": 420
+      },
+      {
+        "path": "sdk/index.d.ts",
+        "size": 6784,
+        "mode": 420
+      },
+      {
+        "path": "sdk/index.mjs",
+        "size": 4204,
+        "mode": 420
+      },
+      {
+        "path": "server/approval-fixtures.mjs",
+        "size": 4486,
+        "mode": 420
+      },
+      {
+        "path": "server/approvals.mjs",
+        "size": 9784,
+        "mode": 420
+      },
+      {
+        "path": "server/auth.mjs",
+        "size": 1173,
+        "mode": 420
+      },
+      {
+        "path": "server/browser-adapter.mjs",
+        "size": 16829,
+        "mode": 420
+      },
+      {
+        "path": "server/browser-profile.mjs",
+        "size": 435,
+        "mode": 420
+      },
+      {
+        "path": "server/cdp-target.mjs",
+        "size": 18578,
+        "mode": 420
+      },
+      {
+        "path": "server/config.mjs",
+        "size": 1150,
+        "mode": 420
+      },
+      {
+        "path": "server/engine.mjs",
+        "size": 12377,
+        "mode": 420
+      },
+      {
+        "path": "server/errors.mjs",
+        "size": 4902,
+        "mode": 420
+      },
+      {
+        "path": "server/extension-adapter.mjs",
+        "size": 7867,
+        "mode": 420
+      },
+      {
+        "path": "server/extraction.mjs",
+        "size": 10125,
+        "mode": 420
+      },
+      {
+        "path": "server/index.mjs",
+        "size": 17139,
+        "mode": 420
+      },
+      {
+        "path": "server/model.mjs",
+        "size": 4938,
+        "mode": 420
+      },
+      {
+        "path": "server/navigation.mjs",
+        "size": 15951,
+        "mode": 420
+      },
+      {
+        "path": "server/perform.mjs",
+        "size": 10297,
+        "mode": 420
+      },
+      {
+        "path": "server/plan-store.mjs",
+        "size": 7101,
+        "mode": 420
+      },
+      {
+        "path": "server/pool.mjs",
+        "size": 2607,
+        "mode": 420
+      },
+      {
+        "path": "server/service.mjs",
+        "size": 28753,
+        "mode": 420
+      },
+      {
+        "path": "server/store.mjs",
+        "size": 18998,
+        "mode": 420
+      },
+      {
+        "path": "server/task-answer-bank.mjs",
+        "size": 3615,
+        "mode": 420
+      },
+      {
+        "path": "server/task-archive.mjs",
+        "size": 1357,
+        "mode": 420
+      },
+      {
+        "path": "server/task-boards.mjs",
+        "size": 6364,
+        "mode": 420
+      },
+      {
+        "path": "server/task-clusters.mjs",
+        "size": 6864,
+        "mode": 420
+      },
+      {
+        "path": "server/task-postings.mjs",
+        "size": 5687,
+        "mode": 420
+      },
+      {
+        "path": "server/task-questions.mjs",
+        "size": 7915,
+        "mode": 420
+      },
+      {
+        "path": "server/task-ranking.mjs",
+        "size": 9037,
+        "mode": 420
+      },
+      {
+        "path": "server/task-timing.mjs",
+        "size": 852,
+        "mode": 420
+      },
+      {
+        "path": "server/tasks.mjs",
+        "size": 23703,
+        "mode": 420
+      },
+      {
+        "path": "server/trace-writer.mjs",
+        "size": 2675,
+        "mode": 420
+      },
+      {
+        "path": "server/v2.mjs",
+        "size": 4930,
+        "mode": 420
+      },
+      {
+        "path": "server/verification.mjs",
+        "size": 1037,
+        "mode": 420
+      },
+      {
+        "path": "src/act.mjs",
+        "size": 22106,
+        "mode": 420
+      },
+      {
+        "path": "src/bench.mjs",
+        "size": 8824,
+        "mode": 420
+      },
+      {
+        "path": "src/bind.mjs",
+        "size": 29660,
+        "mode": 420
+      },
+      {
+        "path": "src/browser.mjs",
+        "size": 25014,
+        "mode": 420
+      },
+      {
+        "path": "src/compare.mjs",
+        "size": 3268,
+        "mode": 420
+      },
+      {
+        "path": "src/corpus.mjs",
+        "size": 4180,
+        "mode": 420
+      },
+      {
+        "path": "src/emit.mjs",
+        "size": 1633,
+        "mode": 420
+      },
+      {
+        "path": "src/env.mjs",
+        "size": 328,
+        "mode": 420
+      },
+      {
+        "path": "src/evaluate-bindings.mjs",
+        "size": 2797,
+        "mode": 420
+      },
+      {
+        "path": "src/extraction-view.mjs",
+        "size": 5351,
+        "mode": 420
+      },
+      {
+        "path": "src/file-proof.mjs",
+        "size": 782,
+        "mode": 420
+      },
+      {
+        "path": "src/gpu.mjs",
+        "size": 477,
+        "mode": 420
+      },
+      {
+        "path": "src/graphql-read.mjs",
+        "size": 6942,
+        "mode": 420
+      },
+      {
+        "path": "src/guard.mjs",
+        "size": 6764,
+        "mode": 420
+      },
+      {
+        "path": "src/infer.mjs",
+        "size": 11232,
+        "mode": 420
+      },
+      {
+        "path": "src/lead-evidence.mjs",
+        "size": 1104,
+        "mode": 420
+      },
+      {
+        "path": "src/locators.mjs",
+        "size": 4812,
+        "mode": 420
+      },
+      {
+        "path": "src/model.mjs",
+        "size": 13481,
+        "mode": 420
+      },
+      {
+        "path": "src/navigation-guard.mjs",
+        "size": 19164,
+        "mode": 420
+      },
+      {
+        "path": "src/observe.mjs",
+        "size": 6353,
+        "mode": 420
+      },
+      {
+        "path": "src/page-recipes.mjs",
+        "size": 1625,
+        "mode": 420
+      },
+      {
+        "path": "src/page-view.mjs",
+        "size": 12599,
+        "mode": 420
+      },
+      {
+        "path": "src/plan-state.mjs",
+        "size": 3342,
+        "mode": 420
+      },
+      {
+        "path": "src/prove.mjs",
+        "size": 17626,
+        "mode": 420
+      },
+      {
+        "path": "src/robots.mjs",
+        "size": 3698,
+        "mode": 420
+      },
+      {
+        "path": "src/summarize-f2.mjs",
+        "size": 13611,
+        "mode": 420
+      },
+      {
+        "path": "src/summarize.mjs",
+        "size": 9227,
+        "mode": 420
+      },
+      {
+        "path": "src/timing.mjs",
+        "size": 4553,
+        "mode": 420
+      },
+      {
+        "path": "src/vision-browser.mjs",
+        "size": 12556,
+        "mode": 420
+      },
+      {
+        "path": "src/vision-maps.mjs",
+        "size": 3648,
+        "mode": 420
+      },
+      {
+        "path": "src/vision-model.mjs",
+        "size": 5752,
+        "mode": 420
+      },
+      {
+        "path": "src/vision.mjs",
+        "size": 19907,
+        "mode": 420
+      }
+    ],
+    "entryCount": 134,
+    "bundled": []
+  }
+]

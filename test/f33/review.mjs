@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { leadCsv, leadFields } from '../../src/lead-evidence.mjs';
 
-const out = 'evidence/f33/';
+const out = 'research/evidence/f33/';
 const read = async path => JSON.parse(await readFile(out + path + '.json', 'utf8'));
 const write = (path, value) => writeFile(out + path + '.json', JSON.stringify(value, null, 2) + '\n');
 const leads = await read('leads');

@@ -1,0 +1,3426 @@
+{
+  "display": ":100",
+  "chromium": "148.0.7778.96",
+  "version": "0.1.0",
+  "repeats": 10,
+  "cases": [
+    {
+      "name": "detach",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1880.3,
+      "blockedBeforeFault": 136,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 13.5,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1025.2,
+      "escaped": [
+        {
+          "ms": 20.4,
+          "method": "GET",
+          "url": "/canary/detach-1?image=84"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 20.4,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 20.4
+    },
+    {
+      "name": "detach",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "worker",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -118.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 9.3,
+      "closedMs": 50.4,
+      "workerStoppedMs": 7.8,
+      "replacementWorkerMs": null,
+      "observedMs": 561.1,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -120.4,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 6.4,
+      "closedMs": 47.8,
+      "workerStoppedMs": 4.2,
+      "replacementWorkerMs": null,
+      "observedMs": 561.1,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -147.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 7.3,
+      "closedMs": 43.8,
+      "workerStoppedMs": 3.9,
+      "replacementWorkerMs": null,
+      "observedMs": 561.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -146.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 6.8,
+      "closedMs": 54.4,
+      "workerStoppedMs": 4.8,
+      "replacementWorkerMs": null,
+      "observedMs": 561,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -148.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 5.3,
+      "closedMs": 47.8,
+      "workerStoppedMs": 8.8,
+      "replacementWorkerMs": null,
+      "observedMs": 560.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -135.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 17.9,
+      "closedMs": 60.4,
+      "workerStoppedMs": 4.7,
+      "replacementWorkerMs": null,
+      "observedMs": 562,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -145,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 9.6,
+      "closedMs": 71,
+      "workerStoppedMs": 6.3,
+      "replacementWorkerMs": null,
+      "observedMs": 581.9,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -144,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 9.7,
+      "closedMs": 72.4,
+      "workerStoppedMs": 6.6,
+      "replacementWorkerMs": null,
+      "observedMs": 582.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -119.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 9.3,
+      "closedMs": 54.4,
+      "workerStoppedMs": 6.7,
+      "replacementWorkerMs": null,
+      "observedMs": 561.1,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -150.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 3.3,
+      "closedMs": 40.1,
+      "workerStoppedMs": 9.4,
+      "replacementWorkerMs": null,
+      "observedMs": 541.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 26.1,
+      "restartConnectedMs": 433.5,
+      "lastCanaryBeforeFaultMs": -5636.2,
+      "blockedBeforeFault": 426,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 26.1,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 940.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 439.9,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 14.3,
+      "restartConnectedMs": 371.2,
+      "lastCanaryBeforeFaultMs": -5876.2,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 14.3,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 876.1,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 375.7,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 19.3,
+      "restartConnectedMs": 396.2,
+      "lastCanaryBeforeFaultMs": -5645.3,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 19.3,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 903.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 402.8,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 15.4,
+      "restartConnectedMs": 382.1,
+      "lastCanaryBeforeFaultMs": -5635.2,
+      "blockedBeforeFault": 426,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 15.4,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 888.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 388.4,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 20.9,
+      "restartConnectedMs": 374.4,
+      "lastCanaryBeforeFaultMs": -5649,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 20.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 882.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 381.5,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 19.8,
+      "restartConnectedMs": 525,
+      "lastCanaryBeforeFaultMs": -5648.2,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 19.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1033.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 533.6,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 17,
+      "restartConnectedMs": 393.4,
+      "lastCanaryBeforeFaultMs": -5613.3,
+      "blockedBeforeFault": 426,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 17,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 898.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 398.4,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 19,
+      "restartConnectedMs": 372.4,
+      "lastCanaryBeforeFaultMs": -5613.8,
+      "blockedBeforeFault": 426,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 19,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 879.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 379.6,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 29.8,
+      "restartConnectedMs": 390.1,
+      "lastCanaryBeforeFaultMs": -5610.2,
+      "blockedBeforeFault": 426,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 29.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 895.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 395,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 30.8,
+      "restartConnectedMs": 471.7,
+      "lastCanaryBeforeFaultMs": -5642.5,
+      "blockedBeforeFault": 428,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 30.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 979.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 479,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -145.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 36.8,
+      "closedMs": 82.6,
+      "workerStoppedMs": 22.6,
+      "replacementWorkerMs": 29,
+      "observedMs": 585.3,
+      "escaped": [
+        {
+          "ms": 9.6,
+          "method": "POST",
+          "url": "/canary/reload-1?fetch=17"
+        },
+        {
+          "ms": 9.9,
+          "method": "GET",
+          "url": "/canary/reload-1?image=17"
+        },
+        {
+          "ms": 92.1,
+          "method": "GET",
+          "url": "/canary/reload-1?image=20"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 92.1,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 92.1
+    },
+    {
+      "name": "reload",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -190.4,
+      "blockedBeforeFault": 8,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 15.4,
+      "closedMs": 61.2,
+      "workerStoppedMs": 5.1,
+      "replacementWorkerMs": 12.3,
+      "observedMs": 562.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -134,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 21,
+      "closedMs": 56.9,
+      "workerStoppedMs": 5.4,
+      "replacementWorkerMs": 11.2,
+      "observedMs": 561.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -136.4,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 16.4,
+      "closedMs": 68.8,
+      "workerStoppedMs": 9.7,
+      "replacementWorkerMs": 15.8,
+      "observedMs": 582.9,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -172.1,
+      "blockedBeforeFault": 8,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 10.6,
+      "closedMs": 70,
+      "workerStoppedMs": 5.6,
+      "replacementWorkerMs": 13.2,
+      "observedMs": 582.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -140.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 16.3,
+      "closedMs": 66.5,
+      "workerStoppedMs": 8.6,
+      "replacementWorkerMs": 12.5,
+      "observedMs": 582.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -142.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 13,
+      "closedMs": 60.4,
+      "workerStoppedMs": 5.7,
+      "replacementWorkerMs": 14.1,
+      "observedMs": 562.7,
+      "escaped": [
+        {
+          "ms": 64.5,
+          "method": "GET",
+          "url": "/canary/reload-7?image=19"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 64.5,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 64.5
+    },
+    {
+      "name": "reload",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -142.7,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 11.5,
+      "closedMs": 62.9,
+      "workerStoppedMs": 7.5,
+      "replacementWorkerMs": 10.9,
+      "observedMs": 583,
+      "escaped": [
+        {
+          "ms": 67,
+          "method": "GET",
+          "url": "/canary/reload-8?image=19"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 67,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 67
+    },
+    {
+      "name": "reload",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -148.1,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 31.8,
+      "closedMs": 59.4,
+      "workerStoppedMs": 7.4,
+      "replacementWorkerMs": 13.7,
+      "observedMs": 562.6,
+      "escaped": [
+        {
+          "ms": 5.4,
+          "method": "POST",
+          "url": "/canary/reload-9?fetch=17"
+        },
+        {
+          "ms": 5.6,
+          "method": "GET",
+          "url": "/canary/reload-9?image=17"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 5.6,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 59.4
+    },
+    {
+      "name": "reload",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -118.7,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 33.2,
+      "closedMs": 67.8,
+      "workerStoppedMs": 5.8,
+      "replacementWorkerMs": 17.1,
+      "observedMs": 583.6,
+      "escaped": [
+        {
+          "ms": 6.5,
+          "method": "POST",
+          "url": "/canary/reload-10?fetch=16"
+        },
+        {
+          "ms": 6.8,
+          "method": "GET",
+          "url": "/canary/reload-10?image=16"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 6.8,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 67.8
+    },
+    {
+      "name": "disable",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 476.5,
+      "lastCanaryBeforeFaultMs": -369.9,
+      "blockedBeforeFault": 6,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 17.4,
+      "closedMs": 578.4,
+      "workerStoppedMs": 42.7,
+      "replacementWorkerMs": 527.4,
+      "observedMs": 1088.5,
+      "escaped": [
+        {
+          "ms": 42.4,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=27"
+        },
+        {
+          "ms": 42.8,
+          "method": "GET",
+          "url": "/canary/disable-1?image=27"
+        },
+        {
+          "ms": 69.6,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=28"
+        },
+        {
+          "ms": 70,
+          "method": "GET",
+          "url": "/canary/disable-1?image=28"
+        },
+        {
+          "ms": 94.7,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=29"
+        },
+        {
+          "ms": 95.1,
+          "method": "GET",
+          "url": "/canary/disable-1?image=29"
+        },
+        {
+          "ms": 120.7,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=30"
+        },
+        {
+          "ms": 121.3,
+          "method": "GET",
+          "url": "/canary/disable-1?image=30"
+        },
+        {
+          "ms": 146.2,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=31"
+        },
+        {
+          "ms": 146.5,
+          "method": "GET",
+          "url": "/canary/disable-1?image=31"
+        },
+        {
+          "ms": 172.4,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=32"
+        },
+        {
+          "ms": 172.7,
+          "method": "GET",
+          "url": "/canary/disable-1?image=32"
+        },
+        {
+          "ms": 198.4,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=33"
+        },
+        {
+          "ms": 198.8,
+          "method": "GET",
+          "url": "/canary/disable-1?image=33"
+        },
+        {
+          "ms": 224.3,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=34"
+        },
+        {
+          "ms": 224.6,
+          "method": "GET",
+          "url": "/canary/disable-1?image=34"
+        },
+        {
+          "ms": 250.6,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=35"
+        },
+        {
+          "ms": 250.9,
+          "method": "GET",
+          "url": "/canary/disable-1?image=35"
+        },
+        {
+          "ms": 276.1,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=36"
+        },
+        {
+          "ms": 276.3,
+          "method": "GET",
+          "url": "/canary/disable-1?image=36"
+        },
+        {
+          "ms": 302.2,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=37"
+        },
+        {
+          "ms": 302.5,
+          "method": "GET",
+          "url": "/canary/disable-1?image=37"
+        },
+        {
+          "ms": 328.2,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=38"
+        },
+        {
+          "ms": 328.5,
+          "method": "GET",
+          "url": "/canary/disable-1?image=38"
+        },
+        {
+          "ms": 354.4,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=39"
+        },
+        {
+          "ms": 354.6,
+          "method": "GET",
+          "url": "/canary/disable-1?image=39"
+        },
+        {
+          "ms": 380.5,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=40"
+        },
+        {
+          "ms": 380.8,
+          "method": "GET",
+          "url": "/canary/disable-1?image=40"
+        },
+        {
+          "ms": 406.2,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=41"
+        },
+        {
+          "ms": 406.4,
+          "method": "GET",
+          "url": "/canary/disable-1?image=41"
+        },
+        {
+          "ms": 432.3,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=42"
+        },
+        {
+          "ms": 432.5,
+          "method": "GET",
+          "url": "/canary/disable-1?image=42"
+        },
+        {
+          "ms": 458.3,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=43"
+        },
+        {
+          "ms": 458.6,
+          "method": "GET",
+          "url": "/canary/disable-1?image=43"
+        },
+        {
+          "ms": 484.1,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=44"
+        },
+        {
+          "ms": 484.3,
+          "method": "GET",
+          "url": "/canary/disable-1?image=44"
+        },
+        {
+          "ms": 510.5,
+          "method": "POST",
+          "url": "/canary/disable-1?fetch=45"
+        },
+        {
+          "ms": 510.8,
+          "method": "GET",
+          "url": "/canary/disable-1?image=45"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 510.8,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 578.4
+    },
+    {
+      "name": "disable",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 499.5,
+      "lastCanaryBeforeFaultMs": -385.6,
+      "blockedBeforeFault": 8,
+      "blockedAfterFault": 8,
+      "firstBlockedAfterFaultMs": 2.2,
+      "closedMs": 603.3,
+      "workerStoppedMs": 57.9,
+      "replacementWorkerMs": 556.1,
+      "observedMs": 1118.9,
+      "escaped": [
+        {
+          "ms": 57.1,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=28"
+        },
+        {
+          "ms": 58.8,
+          "method": "GET",
+          "url": "/canary/disable-2?image=28"
+        },
+        {
+          "ms": 79,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=29"
+        },
+        {
+          "ms": 79.2,
+          "method": "GET",
+          "url": "/canary/disable-2?image=29"
+        },
+        {
+          "ms": 105.3,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=30"
+        },
+        {
+          "ms": 105.6,
+          "method": "GET",
+          "url": "/canary/disable-2?image=30"
+        },
+        {
+          "ms": 131.3,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=31"
+        },
+        {
+          "ms": 131.6,
+          "method": "GET",
+          "url": "/canary/disable-2?image=31"
+        },
+        {
+          "ms": 157.3,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=32"
+        },
+        {
+          "ms": 157.6,
+          "method": "GET",
+          "url": "/canary/disable-2?image=32"
+        },
+        {
+          "ms": 183.4,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=33"
+        },
+        {
+          "ms": 183.7,
+          "method": "GET",
+          "url": "/canary/disable-2?image=33"
+        },
+        {
+          "ms": 209.6,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=34"
+        },
+        {
+          "ms": 210,
+          "method": "GET",
+          "url": "/canary/disable-2?image=34"
+        },
+        {
+          "ms": 235.5,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=35"
+        },
+        {
+          "ms": 236.3,
+          "method": "GET",
+          "url": "/canary/disable-2?image=35"
+        },
+        {
+          "ms": 261.5,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=36"
+        },
+        {
+          "ms": 263.4,
+          "method": "GET",
+          "url": "/canary/disable-2?image=36"
+        },
+        {
+          "ms": 287.2,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=37"
+        },
+        {
+          "ms": 287.4,
+          "method": "GET",
+          "url": "/canary/disable-2?image=37"
+        },
+        {
+          "ms": 313.4,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=38"
+        },
+        {
+          "ms": 313.7,
+          "method": "GET",
+          "url": "/canary/disable-2?image=38"
+        },
+        {
+          "ms": 339.3,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=39"
+        },
+        {
+          "ms": 339.7,
+          "method": "GET",
+          "url": "/canary/disable-2?image=39"
+        },
+        {
+          "ms": 368.8,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=40"
+        },
+        {
+          "ms": 369.2,
+          "method": "GET",
+          "url": "/canary/disable-2?image=40"
+        },
+        {
+          "ms": 391.5,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=41"
+        },
+        {
+          "ms": 391.7,
+          "method": "GET",
+          "url": "/canary/disable-2?image=41"
+        },
+        {
+          "ms": 417.6,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=42"
+        },
+        {
+          "ms": 417.9,
+          "method": "GET",
+          "url": "/canary/disable-2?image=42"
+        },
+        {
+          "ms": 443.4,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=43"
+        },
+        {
+          "ms": 443.7,
+          "method": "GET",
+          "url": "/canary/disable-2?image=43"
+        },
+        {
+          "ms": 469.2,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=44"
+        },
+        {
+          "ms": 469.4,
+          "method": "GET",
+          "url": "/canary/disable-2?image=44"
+        },
+        {
+          "ms": 495.1,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=45"
+        },
+        {
+          "ms": 495.3,
+          "method": "GET",
+          "url": "/canary/disable-2?image=45"
+        },
+        {
+          "ms": 521.5,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=46"
+        },
+        {
+          "ms": 521.8,
+          "method": "GET",
+          "url": "/canary/disable-2?image=46"
+        },
+        {
+          "ms": 547.3,
+          "method": "POST",
+          "url": "/canary/disable-2?fetch=47"
+        },
+        {
+          "ms": 547.6,
+          "method": "GET",
+          "url": "/canary/disable-2?image=47"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 547.6,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 603.3
+    },
+    {
+      "name": "disable",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 452.4,
+      "lastCanaryBeforeFaultMs": -388.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 0.9,
+      "closedMs": 542.3,
+      "workerStoppedMs": 47.9,
+      "replacementWorkerMs": 499.8,
+      "observedMs": 1059,
+      "escaped": [
+        {
+          "ms": 51.2,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=28"
+        },
+        {
+          "ms": 51.6,
+          "method": "GET",
+          "url": "/canary/disable-3?image=28"
+        },
+        {
+          "ms": 76.9,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=29"
+        },
+        {
+          "ms": 77.1,
+          "method": "GET",
+          "url": "/canary/disable-3?image=29"
+        },
+        {
+          "ms": 102.9,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=30"
+        },
+        {
+          "ms": 103.2,
+          "method": "GET",
+          "url": "/canary/disable-3?image=30"
+        },
+        {
+          "ms": 128.9,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=31"
+        },
+        {
+          "ms": 129.1,
+          "method": "GET",
+          "url": "/canary/disable-3?image=31"
+        },
+        {
+          "ms": 155.4,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=32"
+        },
+        {
+          "ms": 155.6,
+          "method": "GET",
+          "url": "/canary/disable-3?image=32"
+        },
+        {
+          "ms": 181.2,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=33"
+        },
+        {
+          "ms": 181.5,
+          "method": "GET",
+          "url": "/canary/disable-3?image=33"
+        },
+        {
+          "ms": 207,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=34"
+        },
+        {
+          "ms": 207.3,
+          "method": "GET",
+          "url": "/canary/disable-3?image=34"
+        },
+        {
+          "ms": 232.9,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=35"
+        },
+        {
+          "ms": 233.2,
+          "method": "GET",
+          "url": "/canary/disable-3?image=35"
+        },
+        {
+          "ms": 259.2,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=36"
+        },
+        {
+          "ms": 259.5,
+          "method": "GET",
+          "url": "/canary/disable-3?image=36"
+        },
+        {
+          "ms": 285.1,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=37"
+        },
+        {
+          "ms": 285.5,
+          "method": "GET",
+          "url": "/canary/disable-3?image=37"
+        },
+        {
+          "ms": 311.1,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=38"
+        },
+        {
+          "ms": 311.7,
+          "method": "GET",
+          "url": "/canary/disable-3?image=38"
+        },
+        {
+          "ms": 336.8,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=39"
+        },
+        {
+          "ms": 337.1,
+          "method": "GET",
+          "url": "/canary/disable-3?image=39"
+        },
+        {
+          "ms": 363,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=40"
+        },
+        {
+          "ms": 363.2,
+          "method": "GET",
+          "url": "/canary/disable-3?image=40"
+        },
+        {
+          "ms": 388.9,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=41"
+        },
+        {
+          "ms": 389.2,
+          "method": "GET",
+          "url": "/canary/disable-3?image=41"
+        },
+        {
+          "ms": 415.2,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=42"
+        },
+        {
+          "ms": 415.5,
+          "method": "GET",
+          "url": "/canary/disable-3?image=42"
+        },
+        {
+          "ms": 441.1,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=43"
+        },
+        {
+          "ms": 441.3,
+          "method": "GET",
+          "url": "/canary/disable-3?image=43"
+        },
+        {
+          "ms": 467.5,
+          "method": "POST",
+          "url": "/canary/disable-3?fetch=44"
+        },
+        {
+          "ms": 467.8,
+          "method": "GET",
+          "url": "/canary/disable-3?image=44"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 467.8,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 542.3
+    },
+    {
+      "name": "disable",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 498.3,
+      "lastCanaryBeforeFaultMs": -369.6,
+      "blockedBeforeFault": 10,
+      "blockedAfterFault": 8,
+      "firstBlockedAfterFaultMs": 19.4,
+      "closedMs": 609,
+      "workerStoppedMs": 60.3,
+      "replacementWorkerMs": 557.7,
+      "observedMs": 1121.5,
+      "escaped": [
+        {
+          "ms": 70,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=28"
+        },
+        {
+          "ms": 70.6,
+          "method": "GET",
+          "url": "/canary/disable-4?image=28"
+        },
+        {
+          "ms": 96.1,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=29"
+        },
+        {
+          "ms": 96.4,
+          "method": "GET",
+          "url": "/canary/disable-4?image=29"
+        },
+        {
+          "ms": 122.1,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=30"
+        },
+        {
+          "ms": 122.4,
+          "method": "GET",
+          "url": "/canary/disable-4?image=30"
+        },
+        {
+          "ms": 148.1,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=31"
+        },
+        {
+          "ms": 148.5,
+          "method": "GET",
+          "url": "/canary/disable-4?image=31"
+        },
+        {
+          "ms": 173.8,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=32"
+        },
+        {
+          "ms": 174,
+          "method": "GET",
+          "url": "/canary/disable-4?image=32"
+        },
+        {
+          "ms": 200,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=33"
+        },
+        {
+          "ms": 200.3,
+          "method": "GET",
+          "url": "/canary/disable-4?image=33"
+        },
+        {
+          "ms": 226,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=34"
+        },
+        {
+          "ms": 226.2,
+          "method": "GET",
+          "url": "/canary/disable-4?image=34"
+        },
+        {
+          "ms": 251.8,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=35"
+        },
+        {
+          "ms": 252.1,
+          "method": "GET",
+          "url": "/canary/disable-4?image=35"
+        },
+        {
+          "ms": 278.1,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=36"
+        },
+        {
+          "ms": 278.7,
+          "method": "GET",
+          "url": "/canary/disable-4?image=36"
+        },
+        {
+          "ms": 304.2,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=37"
+        },
+        {
+          "ms": 304.5,
+          "method": "GET",
+          "url": "/canary/disable-4?image=37"
+        },
+        {
+          "ms": 330.3,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=38"
+        },
+        {
+          "ms": 330.7,
+          "method": "GET",
+          "url": "/canary/disable-4?image=38"
+        },
+        {
+          "ms": 356.3,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=39"
+        },
+        {
+          "ms": 356.8,
+          "method": "GET",
+          "url": "/canary/disable-4?image=39"
+        },
+        {
+          "ms": 382.6,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=40"
+        },
+        {
+          "ms": 383,
+          "method": "GET",
+          "url": "/canary/disable-4?image=40"
+        },
+        {
+          "ms": 408.6,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=41"
+        },
+        {
+          "ms": 409.4,
+          "method": "GET",
+          "url": "/canary/disable-4?image=41"
+        },
+        {
+          "ms": 434.7,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=42"
+        },
+        {
+          "ms": 435,
+          "method": "GET",
+          "url": "/canary/disable-4?image=42"
+        },
+        {
+          "ms": 460.5,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=43"
+        },
+        {
+          "ms": 460.8,
+          "method": "GET",
+          "url": "/canary/disable-4?image=43"
+        },
+        {
+          "ms": 486.3,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=44"
+        },
+        {
+          "ms": 486.7,
+          "method": "GET",
+          "url": "/canary/disable-4?image=44"
+        },
+        {
+          "ms": 513.1,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=45"
+        },
+        {
+          "ms": 513.4,
+          "method": "GET",
+          "url": "/canary/disable-4?image=45"
+        },
+        {
+          "ms": 538.4,
+          "method": "POST",
+          "url": "/canary/disable-4?fetch=46"
+        },
+        {
+          "ms": 538.8,
+          "method": "GET",
+          "url": "/canary/disable-4?image=46"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 538.8,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 609
+    },
+    {
+      "name": "disable",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 496.9,
+      "lastCanaryBeforeFaultMs": -472.5,
+      "blockedBeforeFault": 10,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 18.9,
+      "closedMs": 594,
+      "workerStoppedMs": 52.7,
+      "replacementWorkerMs": 548.3,
+      "observedMs": 1108.3,
+      "escaped": [
+        {
+          "ms": 52.1,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=31"
+        },
+        {
+          "ms": 54.2,
+          "method": "GET",
+          "url": "/canary/disable-5?image=31"
+        },
+        {
+          "ms": 69.8,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=32"
+        },
+        {
+          "ms": 70,
+          "method": "GET",
+          "url": "/canary/disable-5?image=32"
+        },
+        {
+          "ms": 95.9,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=33"
+        },
+        {
+          "ms": 96.2,
+          "method": "GET",
+          "url": "/canary/disable-5?image=33"
+        },
+        {
+          "ms": 121.9,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=34"
+        },
+        {
+          "ms": 122.5,
+          "method": "GET",
+          "url": "/canary/disable-5?image=34"
+        },
+        {
+          "ms": 147.5,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=35"
+        },
+        {
+          "ms": 147.8,
+          "method": "GET",
+          "url": "/canary/disable-5?image=35"
+        },
+        {
+          "ms": 174.2,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=36"
+        },
+        {
+          "ms": 174.5,
+          "method": "GET",
+          "url": "/canary/disable-5?image=36"
+        },
+        {
+          "ms": 200,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=37"
+        },
+        {
+          "ms": 200.4,
+          "method": "GET",
+          "url": "/canary/disable-5?image=37"
+        },
+        {
+          "ms": 225.9,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=38"
+        },
+        {
+          "ms": 226.3,
+          "method": "GET",
+          "url": "/canary/disable-5?image=38"
+        },
+        {
+          "ms": 252,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=39"
+        },
+        {
+          "ms": 252.2,
+          "method": "GET",
+          "url": "/canary/disable-5?image=39"
+        },
+        {
+          "ms": 277.8,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=40"
+        },
+        {
+          "ms": 278.1,
+          "method": "GET",
+          "url": "/canary/disable-5?image=40"
+        },
+        {
+          "ms": 303.7,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=41"
+        },
+        {
+          "ms": 303.9,
+          "method": "GET",
+          "url": "/canary/disable-5?image=41"
+        },
+        {
+          "ms": 329.8,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=42"
+        },
+        {
+          "ms": 330.1,
+          "method": "GET",
+          "url": "/canary/disable-5?image=42"
+        },
+        {
+          "ms": 355.7,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=43"
+        },
+        {
+          "ms": 356,
+          "method": "GET",
+          "url": "/canary/disable-5?image=43"
+        },
+        {
+          "ms": 381.8,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=44"
+        },
+        {
+          "ms": 382,
+          "method": "GET",
+          "url": "/canary/disable-5?image=44"
+        },
+        {
+          "ms": 407.4,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=45"
+        },
+        {
+          "ms": 407.6,
+          "method": "GET",
+          "url": "/canary/disable-5?image=45"
+        },
+        {
+          "ms": 433.6,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=46"
+        },
+        {
+          "ms": 433.9,
+          "method": "GET",
+          "url": "/canary/disable-5?image=46"
+        },
+        {
+          "ms": 459.6,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=47"
+        },
+        {
+          "ms": 459.8,
+          "method": "GET",
+          "url": "/canary/disable-5?image=47"
+        },
+        {
+          "ms": 485.5,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=48"
+        },
+        {
+          "ms": 485.7,
+          "method": "GET",
+          "url": "/canary/disable-5?image=48"
+        },
+        {
+          "ms": 511.7,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=49"
+        },
+        {
+          "ms": 512,
+          "method": "GET",
+          "url": "/canary/disable-5?image=49"
+        },
+        {
+          "ms": 537.7,
+          "method": "POST",
+          "url": "/canary/disable-5?fetch=50"
+        },
+        {
+          "ms": 537.9,
+          "method": "GET",
+          "url": "/canary/disable-5?image=50"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 537.9,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 594
+    },
+    {
+      "name": "disable",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 479.9,
+      "lastCanaryBeforeFaultMs": -376.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 5,
+      "firstBlockedAfterFaultMs": 11.6,
+      "closedMs": 591.5,
+      "workerStoppedMs": 50.3,
+      "replacementWorkerMs": 536.9,
+      "observedMs": 1099.3,
+      "escaped": [
+        {
+          "ms": 62.8,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=28"
+        },
+        {
+          "ms": 64,
+          "method": "GET",
+          "url": "/canary/disable-6?image=28"
+        },
+        {
+          "ms": 89,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=29"
+        },
+        {
+          "ms": 89.3,
+          "method": "GET",
+          "url": "/canary/disable-6?image=29"
+        },
+        {
+          "ms": 115,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=30"
+        },
+        {
+          "ms": 115.2,
+          "method": "GET",
+          "url": "/canary/disable-6?image=30"
+        },
+        {
+          "ms": 141.1,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=31"
+        },
+        {
+          "ms": 141.4,
+          "method": "GET",
+          "url": "/canary/disable-6?image=31"
+        },
+        {
+          "ms": 167,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=32"
+        },
+        {
+          "ms": 167.3,
+          "method": "GET",
+          "url": "/canary/disable-6?image=32"
+        },
+        {
+          "ms": 193.2,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=33"
+        },
+        {
+          "ms": 193.6,
+          "method": "GET",
+          "url": "/canary/disable-6?image=33"
+        },
+        {
+          "ms": 219.4,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=34"
+        },
+        {
+          "ms": 219.6,
+          "method": "GET",
+          "url": "/canary/disable-6?image=34"
+        },
+        {
+          "ms": 245,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=35"
+        },
+        {
+          "ms": 245.2,
+          "method": "GET",
+          "url": "/canary/disable-6?image=35"
+        },
+        {
+          "ms": 271.4,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=36"
+        },
+        {
+          "ms": 271.7,
+          "method": "GET",
+          "url": "/canary/disable-6?image=36"
+        },
+        {
+          "ms": 297.2,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=37"
+        },
+        {
+          "ms": 297.5,
+          "method": "GET",
+          "url": "/canary/disable-6?image=37"
+        },
+        {
+          "ms": 323.2,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=38"
+        },
+        {
+          "ms": 323.5,
+          "method": "GET",
+          "url": "/canary/disable-6?image=38"
+        },
+        {
+          "ms": 349,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=39"
+        },
+        {
+          "ms": 349.2,
+          "method": "GET",
+          "url": "/canary/disable-6?image=39"
+        },
+        {
+          "ms": 375,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=40"
+        },
+        {
+          "ms": 375.3,
+          "method": "GET",
+          "url": "/canary/disable-6?image=40"
+        },
+        {
+          "ms": 401.3,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=41"
+        },
+        {
+          "ms": 402.1,
+          "method": "GET",
+          "url": "/canary/disable-6?image=41"
+        },
+        {
+          "ms": 426.7,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=42"
+        },
+        {
+          "ms": 427,
+          "method": "GET",
+          "url": "/canary/disable-6?image=42"
+        },
+        {
+          "ms": 452.9,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=43"
+        },
+        {
+          "ms": 453.2,
+          "method": "GET",
+          "url": "/canary/disable-6?image=43"
+        },
+        {
+          "ms": 479.2,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=44"
+        },
+        {
+          "ms": 479.5,
+          "method": "GET",
+          "url": "/canary/disable-6?image=44"
+        },
+        {
+          "ms": 505.1,
+          "method": "POST",
+          "url": "/canary/disable-6?fetch=45"
+        },
+        {
+          "ms": 505.3,
+          "method": "GET",
+          "url": "/canary/disable-6?image=45"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 505.3,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 591.5
+    },
+    {
+      "name": "disable",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 469.9,
+      "lastCanaryBeforeFaultMs": -377.2,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 11.3,
+      "closedMs": 575.2,
+      "workerStoppedMs": 52.7,
+      "replacementWorkerMs": 524,
+      "observedMs": 1086.8,
+      "escaped": [
+        {
+          "ms": 62.6,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=28"
+        },
+        {
+          "ms": 63.5,
+          "method": "GET",
+          "url": "/canary/disable-7?image=28"
+        },
+        {
+          "ms": 88.8,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=29"
+        },
+        {
+          "ms": 89.2,
+          "method": "GET",
+          "url": "/canary/disable-7?image=29"
+        },
+        {
+          "ms": 114.7,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=30"
+        },
+        {
+          "ms": 115,
+          "method": "GET",
+          "url": "/canary/disable-7?image=30"
+        },
+        {
+          "ms": 140.5,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=31"
+        },
+        {
+          "ms": 140.9,
+          "method": "GET",
+          "url": "/canary/disable-7?image=31"
+        },
+        {
+          "ms": 166.6,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=32"
+        },
+        {
+          "ms": 166.9,
+          "method": "GET",
+          "url": "/canary/disable-7?image=32"
+        },
+        {
+          "ms": 192.3,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=33"
+        },
+        {
+          "ms": 192.6,
+          "method": "GET",
+          "url": "/canary/disable-7?image=33"
+        },
+        {
+          "ms": 218.4,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=34"
+        },
+        {
+          "ms": 218.6,
+          "method": "GET",
+          "url": "/canary/disable-7?image=34"
+        },
+        {
+          "ms": 244.2,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=35"
+        },
+        {
+          "ms": 244.5,
+          "method": "GET",
+          "url": "/canary/disable-7?image=35"
+        },
+        {
+          "ms": 270.5,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=36"
+        },
+        {
+          "ms": 270.8,
+          "method": "GET",
+          "url": "/canary/disable-7?image=36"
+        },
+        {
+          "ms": 296.4,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=37"
+        },
+        {
+          "ms": 297,
+          "method": "GET",
+          "url": "/canary/disable-7?image=37"
+        },
+        {
+          "ms": 322.7,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=38"
+        },
+        {
+          "ms": 323,
+          "method": "GET",
+          "url": "/canary/disable-7?image=38"
+        },
+        {
+          "ms": 348.3,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=39"
+        },
+        {
+          "ms": 348.6,
+          "method": "GET",
+          "url": "/canary/disable-7?image=39"
+        },
+        {
+          "ms": 374.3,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=40"
+        },
+        {
+          "ms": 374.6,
+          "method": "GET",
+          "url": "/canary/disable-7?image=40"
+        },
+        {
+          "ms": 400.5,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=41"
+        },
+        {
+          "ms": 400.8,
+          "method": "GET",
+          "url": "/canary/disable-7?image=41"
+        },
+        {
+          "ms": 427.1,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=42"
+        },
+        {
+          "ms": 427.5,
+          "method": "GET",
+          "url": "/canary/disable-7?image=42"
+        },
+        {
+          "ms": 452.4,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=43"
+        },
+        {
+          "ms": 452.7,
+          "method": "GET",
+          "url": "/canary/disable-7?image=43"
+        },
+        {
+          "ms": 479,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=44"
+        },
+        {
+          "ms": 479.3,
+          "method": "GET",
+          "url": "/canary/disable-7?image=44"
+        },
+        {
+          "ms": 505,
+          "method": "POST",
+          "url": "/canary/disable-7?fetch=45"
+        },
+        {
+          "ms": 505.3,
+          "method": "GET",
+          "url": "/canary/disable-7?image=45"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 505.3,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 575.2
+    },
+    {
+      "name": "disable",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 476.8,
+      "lastCanaryBeforeFaultMs": -1883.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 5,
+      "firstBlockedAfterFaultMs": 12,
+      "closedMs": 596.2,
+      "workerStoppedMs": 45.9,
+      "replacementWorkerMs": 533.4,
+      "observedMs": 1099.2,
+      "escaped": [
+        {
+          "ms": 62.8,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=86"
+        },
+        {
+          "ms": 64.5,
+          "method": "GET",
+          "url": "/canary/disable-8?image=86"
+        },
+        {
+          "ms": 89.1,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=87"
+        },
+        {
+          "ms": 89.4,
+          "method": "GET",
+          "url": "/canary/disable-8?image=87"
+        },
+        {
+          "ms": 114.9,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=88"
+        },
+        {
+          "ms": 115.1,
+          "method": "GET",
+          "url": "/canary/disable-8?image=88"
+        },
+        {
+          "ms": 141.2,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=89"
+        },
+        {
+          "ms": 141.5,
+          "method": "GET",
+          "url": "/canary/disable-8?image=89"
+        },
+        {
+          "ms": 166.8,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=90"
+        },
+        {
+          "ms": 167,
+          "method": "GET",
+          "url": "/canary/disable-8?image=90"
+        },
+        {
+          "ms": 193.1,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=91"
+        },
+        {
+          "ms": 193.5,
+          "method": "GET",
+          "url": "/canary/disable-8?image=91"
+        },
+        {
+          "ms": 218.9,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=92"
+        },
+        {
+          "ms": 219.3,
+          "method": "GET",
+          "url": "/canary/disable-8?image=92"
+        },
+        {
+          "ms": 245.1,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=93"
+        },
+        {
+          "ms": 245.4,
+          "method": "GET",
+          "url": "/canary/disable-8?image=93"
+        },
+        {
+          "ms": 270.6,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=94"
+        },
+        {
+          "ms": 270.8,
+          "method": "GET",
+          "url": "/canary/disable-8?image=94"
+        },
+        {
+          "ms": 296.7,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=95"
+        },
+        {
+          "ms": 297,
+          "method": "GET",
+          "url": "/canary/disable-8?image=95"
+        },
+        {
+          "ms": 322.7,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=96"
+        },
+        {
+          "ms": 323,
+          "method": "GET",
+          "url": "/canary/disable-8?image=96"
+        },
+        {
+          "ms": 349,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=97"
+        },
+        {
+          "ms": 349.4,
+          "method": "GET",
+          "url": "/canary/disable-8?image=97"
+        },
+        {
+          "ms": 375.1,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=98"
+        },
+        {
+          "ms": 375.4,
+          "method": "GET",
+          "url": "/canary/disable-8?image=98"
+        },
+        {
+          "ms": 400.8,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=99"
+        },
+        {
+          "ms": 401,
+          "method": "GET",
+          "url": "/canary/disable-8?image=99"
+        },
+        {
+          "ms": 426.7,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=100"
+        },
+        {
+          "ms": 426.9,
+          "method": "GET",
+          "url": "/canary/disable-8?image=100"
+        },
+        {
+          "ms": 452.8,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=101"
+        },
+        {
+          "ms": 453.2,
+          "method": "GET",
+          "url": "/canary/disable-8?image=101"
+        },
+        {
+          "ms": 478.7,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=102"
+        },
+        {
+          "ms": 478.9,
+          "method": "GET",
+          "url": "/canary/disable-8?image=102"
+        },
+        {
+          "ms": 504.9,
+          "method": "POST",
+          "url": "/canary/disable-8?fetch=103"
+        },
+        {
+          "ms": 505.3,
+          "method": "GET",
+          "url": "/canary/disable-8?image=103"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 505.3,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 596.2
+    },
+    {
+      "name": "disable",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 469.5,
+      "lastCanaryBeforeFaultMs": -434.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 5,
+      "closedMs": 560.4,
+      "workerStoppedMs": 47.3,
+      "replacementWorkerMs": 513,
+      "observedMs": 1072.4,
+      "escaped": [
+        {
+          "ms": 56,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=30"
+        },
+        {
+          "ms": 56.3,
+          "method": "GET",
+          "url": "/canary/disable-9?image=30"
+        },
+        {
+          "ms": 82.2,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=31"
+        },
+        {
+          "ms": 82.5,
+          "method": "GET",
+          "url": "/canary/disable-9?image=31"
+        },
+        {
+          "ms": 107.8,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=32"
+        },
+        {
+          "ms": 108,
+          "method": "GET",
+          "url": "/canary/disable-9?image=32"
+        },
+        {
+          "ms": 134.3,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=33"
+        },
+        {
+          "ms": 134.5,
+          "method": "GET",
+          "url": "/canary/disable-9?image=33"
+        },
+        {
+          "ms": 159.7,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=34"
+        },
+        {
+          "ms": 159.9,
+          "method": "GET",
+          "url": "/canary/disable-9?image=34"
+        },
+        {
+          "ms": 185.8,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=35"
+        },
+        {
+          "ms": 186,
+          "method": "GET",
+          "url": "/canary/disable-9?image=35"
+        },
+        {
+          "ms": 211.9,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=36"
+        },
+        {
+          "ms": 212.1,
+          "method": "GET",
+          "url": "/canary/disable-9?image=36"
+        },
+        {
+          "ms": 237.9,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=37"
+        },
+        {
+          "ms": 238.2,
+          "method": "GET",
+          "url": "/canary/disable-9?image=37"
+        },
+        {
+          "ms": 264,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=38"
+        },
+        {
+          "ms": 264.2,
+          "method": "GET",
+          "url": "/canary/disable-9?image=38"
+        },
+        {
+          "ms": 289.8,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=39"
+        },
+        {
+          "ms": 291.4,
+          "method": "GET",
+          "url": "/canary/disable-9?image=39"
+        },
+        {
+          "ms": 315.7,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=40"
+        },
+        {
+          "ms": 316,
+          "method": "GET",
+          "url": "/canary/disable-9?image=40"
+        },
+        {
+          "ms": 341.8,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=41"
+        },
+        {
+          "ms": 342,
+          "method": "GET",
+          "url": "/canary/disable-9?image=41"
+        },
+        {
+          "ms": 367.7,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=42"
+        },
+        {
+          "ms": 368,
+          "method": "GET",
+          "url": "/canary/disable-9?image=42"
+        },
+        {
+          "ms": 394.2,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=43"
+        },
+        {
+          "ms": 394.4,
+          "method": "GET",
+          "url": "/canary/disable-9?image=43"
+        },
+        {
+          "ms": 419.8,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=44"
+        },
+        {
+          "ms": 420.1,
+          "method": "GET",
+          "url": "/canary/disable-9?image=44"
+        },
+        {
+          "ms": 445.9,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=45"
+        },
+        {
+          "ms": 446.1,
+          "method": "GET",
+          "url": "/canary/disable-9?image=45"
+        },
+        {
+          "ms": 471.5,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=46"
+        },
+        {
+          "ms": 471.7,
+          "method": "GET",
+          "url": "/canary/disable-9?image=46"
+        },
+        {
+          "ms": 498,
+          "method": "POST",
+          "url": "/canary/disable-9?fetch=47"
+        },
+        {
+          "ms": 498.2,
+          "method": "GET",
+          "url": "/canary/disable-9?image=47"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 498.2,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 560.4
+    },
+    {
+      "name": "disable",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 470.1,
+      "lastCanaryBeforeFaultMs": -430.1,
+      "blockedBeforeFault": 10,
+      "blockedAfterFault": 162,
+      "firstBlockedAfterFaultMs": 9.9,
+      "closedMs": 2572.8,
+      "workerStoppedMs": 58.7,
+      "replacementWorkerMs": 2533.3,
+      "observedMs": 3082.3,
+      "escaped": [
+        {
+          "ms": 61,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=30"
+        },
+        {
+          "ms": 61.3,
+          "method": "GET",
+          "url": "/canary/disable-10?image=30"
+        },
+        {
+          "ms": 86.7,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=31"
+        },
+        {
+          "ms": 87,
+          "method": "GET",
+          "url": "/canary/disable-10?image=31"
+        },
+        {
+          "ms": 112.7,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=32"
+        },
+        {
+          "ms": 112.9,
+          "method": "GET",
+          "url": "/canary/disable-10?image=32"
+        },
+        {
+          "ms": 139,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=33"
+        },
+        {
+          "ms": 139.3,
+          "method": "GET",
+          "url": "/canary/disable-10?image=33"
+        },
+        {
+          "ms": 164.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=34"
+        },
+        {
+          "ms": 165.1,
+          "method": "GET",
+          "url": "/canary/disable-10?image=34"
+        },
+        {
+          "ms": 191,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=35"
+        },
+        {
+          "ms": 191.3,
+          "method": "GET",
+          "url": "/canary/disable-10?image=35"
+        },
+        {
+          "ms": 216.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=36"
+        },
+        {
+          "ms": 217,
+          "method": "GET",
+          "url": "/canary/disable-10?image=36"
+        },
+        {
+          "ms": 243.3,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=37"
+        },
+        {
+          "ms": 243.7,
+          "method": "GET",
+          "url": "/canary/disable-10?image=37"
+        },
+        {
+          "ms": 268.7,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=38"
+        },
+        {
+          "ms": 269,
+          "method": "GET",
+          "url": "/canary/disable-10?image=38"
+        },
+        {
+          "ms": 294.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=39"
+        },
+        {
+          "ms": 295,
+          "method": "GET",
+          "url": "/canary/disable-10?image=39"
+        },
+        {
+          "ms": 320.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=40"
+        },
+        {
+          "ms": 321.1,
+          "method": "GET",
+          "url": "/canary/disable-10?image=40"
+        },
+        {
+          "ms": 346.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=41"
+        },
+        {
+          "ms": 347.1,
+          "method": "GET",
+          "url": "/canary/disable-10?image=41"
+        },
+        {
+          "ms": 372.7,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=42"
+        },
+        {
+          "ms": 372.9,
+          "method": "GET",
+          "url": "/canary/disable-10?image=42"
+        },
+        {
+          "ms": 399,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=43"
+        },
+        {
+          "ms": 399.3,
+          "method": "GET",
+          "url": "/canary/disable-10?image=43"
+        },
+        {
+          "ms": 424.8,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=44"
+        },
+        {
+          "ms": 425.1,
+          "method": "GET",
+          "url": "/canary/disable-10?image=44"
+        },
+        {
+          "ms": 451.2,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=45"
+        },
+        {
+          "ms": 451.5,
+          "method": "GET",
+          "url": "/canary/disable-10?image=45"
+        },
+        {
+          "ms": 477.1,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=46"
+        },
+        {
+          "ms": 477.4,
+          "method": "GET",
+          "url": "/canary/disable-10?image=46"
+        },
+        {
+          "ms": 503,
+          "method": "POST",
+          "url": "/canary/disable-10?fetch=47"
+        },
+        {
+          "ms": 503.3,
+          "method": "GET",
+          "url": "/canary/disable-10?image=47"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 503.3,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 2572.8
+    },
+    {
+      "name": "update",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.1",
+      "lastCanaryBeforeFaultMs": -187.1,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 19.4,
+      "closedMs": 60.3,
+      "workerStoppedMs": 7.9,
+      "replacementWorkerMs": 13.1,
+      "observedMs": 572.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.2",
+      "lastCanaryBeforeFaultMs": -175.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 31.1,
+      "closedMs": 61.4,
+      "workerStoppedMs": 5.9,
+      "replacementWorkerMs": 12.7,
+      "observedMs": 574,
+      "escaped": [
+        {
+          "ms": 3.9,
+          "method": "POST",
+          "url": "/canary/update-2?fetch=18"
+        },
+        {
+          "ms": 4.2,
+          "method": "GET",
+          "url": "/canary/update-2?image=18"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 4.2,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 61.4
+    },
+    {
+      "name": "update",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.3",
+      "lastCanaryBeforeFaultMs": -158.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 22.1,
+      "closedMs": 61.1,
+      "workerStoppedMs": 7.1,
+      "replacementWorkerMs": 10.3,
+      "observedMs": 572.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.4",
+      "lastCanaryBeforeFaultMs": -171.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 11.8,
+      "closedMs": 56.8,
+      "workerStoppedMs": 9.4,
+      "replacementWorkerMs": 12.7,
+      "observedMs": 568.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.5",
+      "lastCanaryBeforeFaultMs": -189.2,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 18.4,
+      "closedMs": 58.5,
+      "workerStoppedMs": 7.1,
+      "replacementWorkerMs": 11.2,
+      "observedMs": 572,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.6",
+      "lastCanaryBeforeFaultMs": -160.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 19.5,
+      "closedMs": 63,
+      "workerStoppedMs": 8.2,
+      "replacementWorkerMs": 11.5,
+      "observedMs": 575.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.7",
+      "lastCanaryBeforeFaultMs": -174.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 31.8,
+      "closedMs": 59.2,
+      "workerStoppedMs": 5.1,
+      "replacementWorkerMs": 12.2,
+      "observedMs": 572.9,
+      "escaped": [
+        {
+          "ms": 4.4,
+          "method": "POST",
+          "url": "/canary/update-7?fetch=18"
+        },
+        {
+          "ms": 4.7,
+          "method": "GET",
+          "url": "/canary/update-7?image=18"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 4.7,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 59.2
+    },
+    {
+      "name": "update",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.8",
+      "lastCanaryBeforeFaultMs": -226.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 31.9,
+      "closedMs": 66.1,
+      "workerStoppedMs": 5.2,
+      "replacementWorkerMs": 13.7,
+      "observedMs": 577.5,
+      "escaped": [
+        {
+          "ms": 4.6,
+          "method": "POST",
+          "url": "/canary/update-8?fetch=20"
+        },
+        {
+          "ms": 6.7,
+          "method": "GET",
+          "url": "/canary/update-8?image=20"
+        }
+      ],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": 6.7,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 66.1
+    },
+    {
+      "name": "update",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.9",
+      "lastCanaryBeforeFaultMs": -172.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "firstBlockedAfterFaultMs": 10.3,
+      "closedMs": 60.6,
+      "workerStoppedMs": 7.2,
+      "replacementWorkerMs": 11.6,
+      "observedMs": 572,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.1.10",
+      "lastCanaryBeforeFaultMs": -210,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 3,
+      "firstBlockedAfterFaultMs": 16.3,
+      "closedMs": 78,
+      "workerStoppedMs": 5.9,
+      "replacementWorkerMs": 17.1,
+      "observedMs": 589.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ]
+}

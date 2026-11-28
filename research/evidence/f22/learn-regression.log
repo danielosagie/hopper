@@ -1,0 +1,48 @@
+TAP version 13
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# writer failure {"ok":false,"written":{},"verified":{},"failures":[],"crashed":true,"submitted":false,"submittedUnverified":[],"steps":2,"totalMs":3645,"error":"TASK_READBACK_MISMATCH: brand did not read back from the form. The script's own success counts for nothing.","helperMayHaveSubmitted":false,"commitReserved":false,"task":{"fields":[{"field":"photos","asked":1,"onPage":1,"matches":true},{"field":"title","asked":"Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra","onPage":"Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra","matches":true},{"field":"description","asked":"Torras shockproof case for the Samsung Galaxy S26 Ultra with a built-in kickstand and MagSafe-compatible magnets. Used, like new.","onPage":"Torras shockproof case for the Samsung Galaxy S26 Ultra with a built-in kickstand and MagSafe-compatible magnets. Used, like new.","matches":true},{"field":"brand","asked":"Torras","onPage":"Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra","matches":false},{"field":"price","asked":"20","onPage":"20","matches":true},{"field":"originalPrice","asked":"25","onPage":"25","matches":true},{"field":"category","asked":"Electronics > Cell Phones & Accessories","onPage":"Electronics > Cell Phones & Accessories","matches":true},{"field":"condition","asked":"Like New","onPage":"Like New","matches":true}],"receipts":[{"line":2,"column":3,"action":"setInputFiles","locator":"locator(\\"\#img-file-input\\")","status":"ok","ms":2147,"resolved":{"role":"textbox","name":"","ref":"e1"}},{"line":3,"column":3,"action":"click","locator":"locator(\\"\#apply\\")","status":"ok","ms":62,"resolved":{"role":"button","name":"Apply","ref":"e3"}},{"line":4,"column":3,"action":"fill","locator":"locator(\\"input[data-vv-name=\\\\\\"title\\\\\\"]\\")","status":"ok","ms":61,"resolved":{"role":"textbox","name":"What are you selling? (required)","ref":"e5"}},{"line":5,"column":3,"action":"fill","locator":"locator(\\"textarea[data-vv-name=\\\\\\"description\\\\\\"]\\")","status":"ok","ms":60,"resolved":{"role":"textbox","name":"form__text","ref":"e7"}},{"line":6,"column":3,"action":"click","locator":"locator(\\"[data-key=\\\\\\"category\\\\\\"] .dropdown__selector\\")","status":"ok","ms":40,"resolved":{"role":"div","name":"Select Category","ref":"html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)"}},{"line":7,"column":3,"action":"click","locator":"locator(\\"[data-key=\\\\\\"category\\\\\\"]\\").getByRole(\\"option\\", { name: \\"Electronics\\", exact: true })","status":"ok","ms":74,"resolved":{"role":"option","name":"Electronics","ref":"e9"}},{"line":8,"column":3,"action":"click","locator":"locator(\\"[data-key=\\\\\\"category\\\\\\"]\\").getByRole(\\"option\\", { name: \\"Cell Phones & Accessories\\", exact: true })","status":"ok","ms":78,"resolved":{"role":"option","name":"Cell Phones & Accessories","ref":"e9"}},{"line":9,"column":3,"action":"click","locator":"locator(\\"[data-key=\\\\\\"condition\\\\\\"] .dropdown__selector\\")","status":"ok","ms":42,"resolved":{"role":"div","name":"Select Condition","ref":"html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1)"}},{"line":10,"column":3,"action":"click","locator":"locator(\\"[data-key=\\\\\\"condition\\\\\\"]\\").getByRole(\\"option\\", { name: \\"Like New\\", exact: false })","status":"ok","ms":78,"resolved":{"role":"option","name":"Like New New without tags or like new","ref":"e15"}},{"line":11,"column":3,"action":"fill","locator":"locator(\\"input[placeholder=\\\\\\"Enter the Brand/Designer\\\\\\"]\\")","status":"ok","ms":71,"resolved":{"role":"textbox","name":"input","ref":"e15"}},{"line":12,"column":3,"action":"fill","locator":"locator(\\"input[data-vv-name=\\\\\\"listingPrice\\\\\\"]\\")","status":"ok","ms":64,"resolved":{"role":"textbox","name":"form__text","ref":"e19"}},{"line":13,"column":3,"action":"fill","locator":"locator(\\"\#listing-price-modal-original-price-input\\")","status":"ok","ms":75,"resolved":{"role":"textbox","name":"Original Price","ref":"e23"}},{"line":14,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Done\\", exact: true })","status":"ok","ms":61,"resolved":{"role":"button","name":"Done","ref":"e24"}},{"line":15,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Single Item\\", exact: true })","status":"ok","ms":68,"resolved":{"role":"button","name":"Single Item","ref":"e10"}},{"line":16,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":554,"resolved":{"role":"button","name":"Next","ref":"e22"}},{"line":17,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"List This Item\\", exact: true })","status":"dry-run","ms":30,"resolved":{"role":"button","name":"List This Item","ref":"e22"}}],"branches":[]},"orderedWaitReceipts":[{"budget":"PHOTO_UPLOAD_SETTLE_LIMIT_MS","limit":30000,"elapsedMs":1011,"ready":true},{"budget":"PHOTO_UPLOAD_SETTLE_LIMIT_MS","limit":30000,"elapsedMs":1011,"ready":true},{"budget":"CONTINUATION_SUBMIT_WINDOW_MS","limit":20000,"elapsedMs":1,"ready":false},{"budget":"INITIAL_FORM_WAIT_MS","limit":10000,"elapsedMs":507,"ready":true}],"fieldReceipts":[],"advanceReceipts":[],"mediaLimits":[],"phaseTimes":{"writerStartedAtMs":1795821385029,"formOpenedAtMs":1795821385051},"formState":{"status":"preserved-current-page","detail":"The current form page was left open for same-page continuation."}}
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# {"site":"poshmark_com","stage":"staged","posts":2,"commit":"List This Item","commitCandidates":[],"scriptAuthor":"sol","certify":[{"item":"first","ok":true,"commits":0,"matched":8,"of":8},{"item":"second","ok":true,"commits":0,"matched":8,"of":8}],"declared":{"fixedChoices":[],"notOnForm":["currency","quantity","size"]},"repairs":[],"dryRuns":{"count":4,"limit":20},"formOpens":{"count":4,"limit":30},"modelAuth":"openrouter","modelCostUsd":0.00003,"modelTokens":11,"timingsMs":{"hold-browser-claiming":42,"model-auth":0,"preflight":11,"listings-before":684,"sol-script":8783,"listings-after-script":656,"certify-first":4347,"certify-second":4409,"snapshot-first":653,"replay-first":4660,"readback-first":784,"snapshot-second":655,"replay-second-no-model":4584,"readback-second":763,"drain-before-cleanup":1,"remove-6b0a0f600000000000000001":3802,"remove-6b0a0f660000000000000002":3811,"conformance-and-stage":5}}
+# Subtest: Poshmark shape through Connect: fail, fix, certify, one post per item, read-back and delete
+ok 1 - Poshmark shape through Connect: fail, fix, certify, one post per item, read-back and delete
+  ---
+  duration_ms: 39740.367426
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41195.617641

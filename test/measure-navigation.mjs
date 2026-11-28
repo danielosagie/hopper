@@ -7,7 +7,7 @@ import { clock, pause, swapReady } from '../src/timing.mjs';
 import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 
-const evidence = process.argv[2] ?? 'evidence/f5';
+const evidence = process.argv[2] ?? 'research/evidence/f5';
 const work = process.argv[3] ?? await mkdtemp(join(tmpdir(), 'form-compiler-f5-'));
 await mkdir(evidence, { recursive: true });
 console.log('State directory', work);

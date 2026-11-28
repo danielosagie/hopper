@@ -1,0 +1,519 @@
+TAP version 13
+# Subtest: product source uses concrete questions and steps
+ok 1 - product source uses concrete questions and steps
+  ---
+  duration_ms: 79.048495
+  type: 'test'
+  ...
+# cli-doc-freshness: docs/CLI.md is byte-equal to the registry render
+# Subtest: tests/cli-doc-freshness.test.ts
+ok 2 - tests/cli-doc-freshness.test.ts
+  ---
+  duration_ms: 976.956283
+  type: 'test'
+  ...
+# Subtest: Facebook founder proof refuses to advance Next or declare it as a continuation
+ok 3 - Facebook founder proof refuses to advance Next or declare it as a continuation
+  ---
+  duration_ms: 3.192704
+  type: 'test'
+  ...
+# Subtest: create certification records fc with zero commit budget
+ok 4 - create certification records fc with zero commit budget
+  ---
+  duration_ms: 81.606301
+  type: 'test'
+  ...
+# Subtest: create certification records offline-refusal with zero commit budget
+ok 5 - create certification records offline-refusal with zero commit budget
+  ---
+  duration_ms: 15.61052
+  type: 'test'
+  ...
+# Subtest: create certification records live-refusal with zero commit budget
+ok 6 - create certification records live-refusal with zero commit budget
+  ---
+  duration_ms: 13.285216
+  type: 'test'
+  ...
+# Subtest: one flat format rejects nested payloads and requires different title, price and photos
+ok 7 - one flat format rejects nested payloads and requires different title, price and photos
+  ---
+  duration_ms: 0.436701
+  type: 'test'
+  ...
+# Subtest: successful trace compiles into Facebook field-map format with fresh parameter bindings
+ok 8 - successful trace compiles into Facebook field-map format with fresh parameter bindings
+  ---
+  duration_ms: 8.41671
+  type: 'test'
+  ...
+# Subtest: independent readback rejects wrong price, sign-in, offsite, generic 404 and unknown removal
+ok 9 - independent readback rejects wrong price, sign-in, offsite, generic 404 and unknown removal
+  ---
+  duration_ms: 7.218609
+  type: 'test'
+  ...
+# Subtest: model-key rejection names its source file without exposing the key or upstream body
+ok 10 - model-key rejection names its source file without exposing the key or upstream body
+  ---
+  duration_ms: 2.346703
+  type: 'test'
+  ...
+# Subtest: learn model probe applies the OpenRouter provider guard
+ok 11 - learn model probe applies the OpenRouter provider guard
+  ---
+  duration_ms: 0.978502
+  type: 'test'
+  ...
+# Subtest: uncertain replay can never be routed into a second submit
+ok 12 - uncertain replay can never be routed into a second submit
+  ---
+  duration_ms: 2.040102
+  type: 'test'
+  ...
+# Subtest: unsupported desktop capability is explicit and never routes to the agent
+ok 13 - unsupported desktop capability is explicit and never routes to the agent
+  ---
+  duration_ms: 1.062402
+  type: 'test'
+  ...
+# Subtest: lifecycle traces compile to the same writer and template only the listing path
+ok 14 - lifecycle traces compile to the same writer and template only the listing path
+  ---
+  duration_ms: 2.551603
+  type: 'test'
+  ...
+# Subtest: low disk stops with a measured receipt before browser or model work
+not ok 15 - low disk stops with a measured receipt before browser or model work
+  ---
+  duration_ms: 5.960007
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-once.test.ts:2:17437'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_DISK_LIMIT.*2500000000.*100/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-preflight-EsxMDS/.ponder/learn-once/b63b2fa3-9557-465a-af2c-7b0eeb09ee39.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-preflight-EsxMDS/.ponder/learn-once/b63b2fa3-9557-465a-af2c-7b0eeb09ee39.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-once.test.ts:222:53)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-once.test.ts:220:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit unsupported capabilities are counted separately from backed and unbacked flows
+ok 16 - explicit unsupported capabilities are counted separately from backed and unbacked flows
+  ---
+  duration_ms: 11.957315
+  type: 'test'
+  ...
+# Subtest: probe names an absent auth-cookie observation and accepts observed names without values
+ok 17 - probe names an absent auth-cookie observation and accepts observed names without values
+  ---
+  duration_ms: 23.97663
+  type: 'test'
+  ...
+# Subtest: B1 main.ts admits only the owner post session, matching run header and exact stored learn writer
+ok 18 - B1 main.ts admits only the owner post session, matching run header and exact stored learn writer
+  ---
+  duration_ms: 332.366124
+  type: 'test'
+  ...
+# Subtest: B2 main.ts writes a pending entry before reserving the publish click
+ok 19 - B2 main.ts writes a pending entry before reserving the publish click
+  ---
+  duration_ms: 132.83117
+  type: 'test'
+  ...
+# Subtest: B2 replay preserves the live URL when ending its session fails
+ok 20 - B2 replay preserves the live URL when ending its session fails
+  ---
+  duration_ms: 91.601317
+  type: 'test'
+  ...
+# Subtest: B2 main.ts cancels a disconnected writer, ends its rail, and blocks a new session until the old writer drains
+ok 21 - B2 main.ts cancels a disconnected writer, ends its rail, and blocks a new session until the old writer drains
+  ---
+  duration_ms: 84.986708
+  type: 'test'
+  ...
+# Subtest: B3 running crash evidence refuses before any browser/model call
+not ok 22 - B3 running crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 12.716917
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-7nHnfJ/.ponder/learn-once/2d8d97da-f0ca-4326-b40d-b9aec16f4f73.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-7nHnfJ/.ponder/learn-once/2d8d97da-f0ca-4326-b40d-b9aec16f4f73.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 unremoved crash evidence refuses before any browser/model call
+not ok 23 - B3 unremoved crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 5.151306
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-T4y5lp/.ponder/learn-once/0f2aebef-01a4-4f36-95e8-916a629a061b.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-T4y5lp/.ponder/learn-once/0f2aebef-01a4-4f36-95e8-916a629a061b.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 pending crash evidence refuses before any browser/model call
+not ok 24 - B3 pending crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 4.679206
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-qYregd/.ponder/learn-once/f93d2f19-4ece-418f-9bc9-3925c34a9a31.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-qYregd/.ponder/learn-once/f93d2f19-4ece-418f-9bc9-3925c34a9a31.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 journal crash evidence refuses before any browser/model call
+not ok 25 - B3 journal crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 4.729006
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-AiJWbw/.ponder/learn-once/f3efbdd3-3519-40c4-92e1-22e34f557b4c.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-AiJWbw/.ponder/learn-once/f3efbdd3-3519-40c4-92e1-22e34f557b4c.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B2 deadline retains a receipt and cleans pending posts with a fresh signal
+not ok 26 - B2 deadline retains a receipt and cleans pending posts with a fresh signal
+  ---
+  duration_ms: 10.415613
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:10835'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:153:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:150:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B2 ctrl-c retains a receipt and cleans pending posts with a fresh signal
+not ok 27 - B2 ctrl-c retains a receipt and cleans pending posts with a fresh signal
+  ---
+  duration_ms: 6.360308
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:10835'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:153:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:150:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M1 item templates are mandatory and dashboard words cannot become listing IDs
+ok 28 - M1 item templates are mandatory and dashboard words cannot become listing IDs
+  ---
+  duration_ms: 1.172201
+  type: 'test'
+  ...
+# Subtest: M2 continuation declarations cannot exempt commit names, including continuation labels
+ok 29 - M2 continuation declarations cannot exempt commit names, including continuation labels
+  ---
+  duration_ms: 12.169716
+  type: 'test'
+  ...
+# Subtest: M4 compiler strips transient URL parts and refuses every supplied structural value and title slug
+ok 30 - M4 compiler strips transient URL parts and refuses every supplied structural value and title slug
+  ---
+  duration_ms: 8.873111
+  type: 'test'
+  ...
+# Subtest: M4 pack publish refuses a value introduced after compilation before any network call
+ok 31 - M4 pack publish refuses a value introduced after compilation before any network call
+  ---
+  duration_ms: 14.992919
+  type: 'test'
+  ...
+# Subtest: Facebook refuses learning before browser work or a local version change; URL discovery stays in MCP
+ok 32 - Facebook refuses learning before browser work or a local version change; URL discovery stays in MCP
+  ---
+  duration_ms: 5.348207
+  type: 'test'
+  ...
+# Subtest: B2 failed cleanup prints every live URL and the receipt, and blocks the rerun
+not ok 33 - B2 failed cleanup prints every live URL and the receipt, and blocks the rerun
+  ---
+  duration_ms: 51.853967
+  type: 'test'
+  location: '/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:2:18750'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(error.message.includes(`Listing still up: ${proof.listingUrl}. Remove it, then run again.`))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:241:14)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/tests/learn-round2.test.ts:239:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: same Facebook file: dry run, guarded full run frozen over real CDP, and real Playwright form parity
+ok 34 - same Facebook file: dry run, guarded full run frozen over real CDP, and real Playwright form parity
+  ---
+  duration_ms: 3516.689985
+  type: 'test'
+  ...
+# {"line":3,"column":3,"action":"goto","locator":"http://127.0.0.1:46593/marketplace/create/item","status":"ok","ms":30}
+# {"line":4,"column":3,"action":"bind","locator":"getByLabel(\\"Title\\")","status":"ok","ms":0}
+# {"line":5,"column":3,"action":"waitFor","locator":"getByLabel(\\"Title\\")","status":"ok","ms":33,"resolved":{"role":"textbox","name":"Title","ref":"e2"}}
+# {"line":6,"column":3,"action":"if","locator":"item.photoPaths","status":"ok","ms":0,"taken":true}
+# {"line":7,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"image\\\\\\"]\\").first()","status":"ok","ms":35,"resolved":{"role":"textbox","name":"Photos","ref":"e1"}}
+# {"line":9,"column":3,"action":"fill","locator":"getByLabel(\\"Title\\")","status":"ok","ms":29,"resolved":{"role":"textbox","name":"Title","ref":"e2"}}
+# {"line":10,"column":3,"action":"fill","locator":"getByLabel(\\"Price\\")","status":"ok","ms":30,"resolved":{"role":"textbox","name":"Price","ref":"e3"}}
+# {"line":11,"column":3,"action":"click","locator":"getByLabel(\\"Category\\")","status":"ok","ms":29,"resolved":{"role":"button","name":"Category","ref":"e4"}}
+# {"line":12,"column":3,"action":"for","locator":"item.categoryChoices","status":"ok","ms":0}
+# {"line":13,"column":5,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Household\\", exact: false })","status":"ok","ms":34,"resolved":{"role":"button","name":"Household Shipping available","ref":"e12"}}
+# {"line":15,"column":3,"action":"click","locator":"getByLabel(\\"Condition\\")","status":"ok","ms":26,"resolved":{"role":"button","name":"Condition","ref":"e5"}}
+# {"line":16,"column":3,"action":"click","locator":"getByRole(\\"option\\", { name: \\"Used - Good\\", exact: true })","status":"ok","ms":31,"resolved":{"role":"option","name":"Used - Good","ref":"e14"}}
+# {"line":17,"column":3,"action":"fill","locator":"getByLabel(\\"Description\\")","status":"ok","ms":37,"resolved":{"role":"textbox","name":"Description","ref":"e6"}}
+# {"line":18,"column":3,"action":"if","locator":"item.moreDetails","status":"ok","ms":0,"taken":true}
+# {"line":20,"column":5,"action":"bind","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":0}
+# {"line":21,"column":5,"action":"if","locator":"await getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false }).isVisible()","status":"ok","ms":14,"taken":true}
+# {"line":22,"column":7,"action":"click","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":24,"resolved":{"role":"button","name":"More details","ref":"e7"}}
+# {"line":25,"column":3,"action":"if","locator":"item.sku","status":"ok","ms":0,"taken":true}
+# {"line":26,"column":5,"action":"fill","locator":"getByLabel(\\"SKU\\")","status":"ok","ms":32,"resolved":{"role":"textbox","name":"SKU Optional. Only visible to you","ref":"e8"}}
+# {"line":29,"column":3,"action":"if","locator":"item.availability","status":"ok","ms":0,"taken":true}
+# {"line":30,"column":5,"action":"bind","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":0}
+# {"line":31,"column":5,"action":"if","locator":"await getByLabel(\\"Availability\\").isVisible()","status":"ok","ms":16,"taken":true}
+# {"line":32,"column":7,"action":"click","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":25,"resolved":{"role":"button","name":"Availability","ref":"e11"}}
+# {"line":33,"column":7,"action":"click","locator":"getByRole(\\"option\\", { name: \\"List as In Stock\\", exact: true })","status":"ok","ms":31,"resolved":{"role":"option","name":"List as In Stock","ref":"e16"}}
+# {"line":36,"column":3,"action":"if","locator":"item.videoPaths","status":"ok","ms":0,"taken":true}
+# {"line":37,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"video\\\\\\"]\\")","status":"ok","ms":35,"resolved":{"role":"textbox","name":"Add video","ref":"e12"}}
+# {"line":39,"column":3,"action":"if","locator":"item.brand","status":"ok","ms":0,"taken":true}
+# {"line":40,"column":5,"action":"bind","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":0}
+# {"line":41,"column":5,"action":"if","locator":"await getByLabel(\\"Brand\\").isVisible()","status":"ok","ms":15,"taken":true}
+# {"line":42,"column":7,"action":"fill","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":35,"resolved":{"role":"textbox","name":"Brand","ref":"e9"}}
+# {"line":45,"column":3,"action":"if","locator":"item.quantity","status":"ok","ms":0,"taken":true}
+# {"line":46,"column":5,"action":"bind","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":0}
+# {"line":47,"column":5,"action":"if","locator":"await getByLabel(\\"Quantity\\").isVisible()","status":"ok","ms":16,"taken":true}
+# {"line":48,"column":7,"action":"fill","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":33,"resolved":{"role":"textbox","name":"Quantity","ref":"e10"}}
+# {"line":51,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":25,"resolved":{"role":"button","name":"Next","ref":"e13"}}
+# {"line":52,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":26,"resolved":{"role":"button","name":"Next","ref":"e3"}}
+# {"line":53,"column":3,"action":"waitFor","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":14,"resolved":{"role":"button","name":"Publish","ref":"e3"}}
+# {"line":54,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"dry-run","ms":15,"resolved":{"role":"button","name":"Publish","ref":"e3"}}
+# {"dryMs":686,"fullMs":669,"steps":38,"listingId":"700001","receipts":[{"line":3,"column":3,"action":"goto","locator":"http://127.0.0.1:46593/marketplace/create/item","status":"ok","ms":18},{"line":4,"column":3,"action":"bind","locator":"getByLabel(\\"Title\\")","status":"ok","ms":0},{"line":5,"column":3,"action":"waitFor","locator":"getByLabel(\\"Title\\")","status":"ok","ms":23,"resolved":{"role":"textbox","name":"Title","ref":"e2"}},{"line":6,"column":3,"action":"if","locator":"item.photoPaths","status":"ok","ms":0,"taken":true},{"line":7,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"image\\\\\\"]\\").first()","status":"ok","ms":27,"resolved":{"role":"textbox","name":"Photos","ref":"e1"}},{"line":9,"column":3,"action":"fill","locator":"getByLabel(\\"Title\\")","status":"ok","ms":28,"resolved":{"role":"textbox","name":"Title","ref":"e2"}},{"line":10,"column":3,"action":"fill","locator":"getByLabel(\\"Price\\")","status":"ok","ms":29,"resolved":{"role":"textbox","name":"Price","ref":"e3"}},{"line":11,"column":3,"action":"click","locator":"getByLabel(\\"Category\\")","status":"ok","ms":25,"resolved":{"role":"button","name":"Category","ref":"e4"}},{"line":12,"column":3,"action":"for","locator":"item.categoryChoices","status":"ok","ms":0},{"line":13,"column":5,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Household\\", exact: false })","status":"ok","ms":29,"resolved":{"role":"button","name":"Household Shipping available","ref":"e12"}},{"line":15,"column":3,"action":"click","locator":"getByLabel(\\"Condition\\")","status":"ok","ms":27,"resolved":{"role":"button","name":"Condition","ref":"e5"}},{"line":16,"column":3,"action":"click","locator":"getByRole(\\"option\\", { name: \\"Used - Good\\", exact: true })","status":"ok","ms":29,"resolved":{"role":"option","name":"Used - Good","ref":"e14"}},{"line":17,"column":3,"action":"fill","locator":"getByLabel(\\"Description\\")","status":"ok","ms":33,"resolved":{"role":"textbox","name":"Description","ref":"e6"}},{"line":18,"column":3,"action":"if","locator":"item.moreDetails","status":"ok","ms":0,"taken":true},{"line":20,"column":5,"action":"bind","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":0},{"line":21,"column":5,"action":"if","locator":"await getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false }).isVisible()","status":"ok","ms":15,"taken":true},{"line":22,"column":7,"action":"click","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":22,"resolved":{"role":"button","name":"More details","ref":"e7"}},{"line":25,"column":3,"action":"if","locator":"item.sku","status":"ok","ms":0,"taken":true},{"line":26,"column":5,"action":"fill","locator":"getByLabel(\\"SKU\\")","status":"ok","ms":33,"resolved":{"role":"textbox","name":"SKU Optional. Only visible to you","ref":"e8"}},{"line":29,"column":3,"action":"if","locator":"item.availability","status":"ok","ms":0,"taken":true},{"line":30,"column":5,"action":"bind","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":0},{"line":31,"column":5,"action":"if","locator":"await getByLabel(\\"Availability\\").isVisible()","status":"ok","ms":14,"taken":true},{"line":32,"column":7,"action":"click","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":25,"resolved":{"role":"button","name":"Availability","ref":"e11"}},{"line":33,"column":7,"action":"click","locator":"getByRole(\\"option\\", { name: \\"List as In Stock\\", exact: true })","status":"ok","ms":33,"resolved":{"role":"option","name":"List as In Stock","ref":"e16"}},{"line":36,"column":3,"action":"if","locator":"item.videoPaths","status":"ok","ms":0,"taken":true},{"line":37,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"video\\\\\\"]\\")","status":"ok","ms":32,"resolved":{"role":"textbox","name":"Add video","ref":"e12"}},{"line":39,"column":3,"action":"if","locator":"item.brand","status":"ok","ms":0,"taken":true},{"line":40,"column":5,"action":"bind","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":0},{"line":41,"column":5,"action":"if","locator":"await getByLabel(\\"Brand\\").isVisible()","status":"ok","ms":17,"taken":true},{"line":42,"column":7,"action":"fill","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":37,"resolved":{"role":"textbox","name":"Brand","ref":"e9"}},{"line":45,"column":3,"action":"if","locator":"item.quantity","status":"ok","ms":0,"taken":true},{"line":46,"column":5,"action":"bind","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":0},{"line":47,"column":5,"action":"if","locator":"await getByLabel(\\"Quantity\\").isVisible()","status":"ok","ms":18,"taken":true},{"line":48,"column":7,"action":"fill","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":33,"resolved":{"role":"textbox","name":"Quantity","ref":"e10"}},{"line":51,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":27,"resolved":{"role":"button","name":"Next","ref":"e13"}},{"line":52,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":28,"resolved":{"role":"button","name":"Next","ref":"e3"}},{"line":53,"column":3,"action":"waitFor","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":13,"resolved":{"role":"button","name":"Publish","ref":"e3"}},{"line":54,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":33,"resolved":{"role":"button","name":"Publish","ref":"e3"}}]}
+# [browser] native form action=click transport=cdp
+# [browser] native form action=click transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: real DOM strictness, first/nth, CSS scope and nearest failures without animation frames
+ok 35 - real DOM strictness, first/nth, CSS scope and nearest failures without animation frames
+  ---
+  duration_ms: 648.084074
+  type: 'test'
+  ...
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: More details already open (Facebook opens it after some categories): the script leaves it open
+ok 36 - More details already open (Facebook opens it after some categories): the script leaves it open
+  ---
+  duration_ms: 1034.832791
+  type: 'test'
+  ...
+# Subtest: learned scripts only choose safe rows in a picker they opened
+ok 37 - learned scripts only choose safe rows in a picker they opened
+  ---
+  duration_ms: 1272.665293
+  type: 'test'
+  ...
+# Subtest: mapping clicks a category row only after its own disclosure opened the dropdown
+ok 38 - mapping clicks a category row only after its own disclosure opened the dropdown
+  ---
+  duration_ms: 23.357496
+  type: 'test'
+  ...
+# Subtest: mapping refuses commit names and other buttons even when a dropdown is open
+ok 39 - mapping refuses commit names and other buttons even when a dropdown is open
+  ---
+  duration_ms: 5.497699
+  type: 'test'
+  ...
+# Subtest: mapping cannot claim a pre-opened picker or one revealed after a plain option
+ok 40 - mapping cannot claim a pre-opened picker or one revealed after a plain option
+  ---
+  duration_ms: 4.299399
+  type: 'test'
+  ...
+# Subtest: mapping refuses a picker row with submission or navigation facts
+ok 41 - mapping refuses a picker row with submission or navigation facts
+  ---
+  duration_ms: 2.7922
+  type: 'test'
+  ...
+# Subtest: leaving the entry path stops mapping and releases the issued job once
+ok 42 - leaving the entry path stops mapping and releases the issued job once
+  ---
+  duration_ms: 1.7878
+  type: 'test'
+  ...
+# Subtest: seller repair and live posting retain their existing click classifications
+ok 43 - seller repair and live posting retain their existing click classifications
+  ---
+  duration_ms: 2.672199
+  type: 'test'
+  ...
+# Subtest: mapping capture and replay preserve actual attributes on nameless file inputs
+ok 44 - mapping capture and replay preserve actual attributes on nameless file inputs
+  ---
+  duration_ms: 418.848928
+  type: 'test'
+  ...
+# Subtest: Connect rechecks the picker rule and commit name in the page before clicking
+ok 45 - Connect rechecks the picker rule and commit name in the page before clicking
+  ---
+  duration_ms: 414.040434
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 37
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14251.576736

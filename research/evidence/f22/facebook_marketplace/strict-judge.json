@@ -1,0 +1,390 @@
+[
+  {
+    "title": "Anorha test - Linen button-down shirt",
+    "ok": true,
+    "elapsedMs": 2520,
+    "commitClicks": 0,
+    "submitted": false,
+    "commitReserved": false,
+    "helperMayHaveSubmitted": false,
+    "boundary": {
+      "name": "Next",
+      "payment": "none"
+    },
+    "task": {
+      "fields": [
+        {
+          "field": "photoPaths",
+          "asked": 1,
+          "onPage": 1,
+          "matches": true
+        },
+        {
+          "field": "title",
+          "asked": "Anorha test - Linen button-down shirt",
+          "onPage": "Anorha test - Linen button-down shirt",
+          "matches": true
+        },
+        {
+          "field": "price",
+          "asked": "45",
+          "onPage": "$45",
+          "matches": true
+        },
+        {
+          "field": "description",
+          "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+          "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+          "matches": true
+        },
+        {
+          "field": "category",
+          "asked": "Women's clothing & shoes",
+          "onPage": "Women's clothing & shoes",
+          "matches": true
+        },
+        {
+          "field": "condition",
+          "asked": "Used - Like New",
+          "onPage": "Used - Like New",
+          "matches": true
+        },
+        {
+          "field": "sku",
+          "asked": "ANR-TEST-001",
+          "onPage": "ANR-TEST-001",
+          "matches": true
+        }
+      ],
+      "receipts": [
+        {
+          "line": 2,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Title\", exact: true })",
+          "status": "ok",
+          "ms": 41,
+          "resolved": {
+            "role": "textbox",
+            "name": "Title",
+            "ref": "e4"
+          }
+        },
+        {
+          "line": 3,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Price\", exact: true })",
+          "status": "ok",
+          "ms": 32,
+          "resolved": {
+            "role": "textbox",
+            "name": "Price",
+            "ref": "e5"
+          }
+        },
+        {
+          "line": 4,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Description\", exact: true })",
+          "status": "ok",
+          "ms": 21,
+          "resolved": {
+            "role": "textbox",
+            "name": "Description",
+            "ref": "e8"
+          }
+        },
+        {
+          "line": 5,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"combobox\", { name: \"Category\", exact: true })",
+          "status": "ok",
+          "ms": 20,
+          "resolved": {
+            "role": "combobox",
+            "name": "Category",
+            "ref": "e6"
+          }
+        },
+        {
+          "line": 6,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"button\", { name: \"Women's clothing & shoes Shipping available\", exact: true })",
+          "status": "ok",
+          "ms": 38,
+          "resolved": {
+            "role": "button",
+            "name": "Women's clothing & shoes Shipping available",
+            "ref": "e21"
+          },
+          "pickerRule": "opened-picker-row"
+        },
+        {
+          "line": 7,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"combobox\", { name: \"Condition\", exact: true })",
+          "status": "ok",
+          "ms": 23,
+          "resolved": {
+            "role": "combobox",
+            "name": "Condition",
+            "ref": "e7"
+          }
+        },
+        {
+          "line": 8,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"option\", { name: \"Used - Like New\", exact: true })",
+          "status": "ok",
+          "ms": 29,
+          "resolved": {
+            "role": "option",
+            "name": "Used - Like New",
+            "ref": "e16"
+          },
+          "pickerRule": "opened-picker-row"
+        },
+        {
+          "line": 9,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"SKU\", exact: true })",
+          "status": "ok",
+          "ms": 22,
+          "resolved": {
+            "role": "textbox",
+            "name": "SKU",
+            "ref": "e11"
+          }
+        },
+        {
+          "line": 10,
+          "column": 3,
+          "action": "setInputFiles",
+          "locator": "locator(\"div[role=form][aria-label=\\\"Marketplace\\\"] input[type=\\\"file\\\"][accept=\\\"image/*,image/heif,image/heic\\\"][multiple]\")",
+          "status": "ok",
+          "ms": 2056,
+          "resolved": {
+            "role": "textbox",
+            "name": "",
+            "ref": "e0"
+          }
+        },
+        {
+          "line": 11,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"button\", { name: \"Next\", exact: true })",
+          "status": "dry-run",
+          "ms": 13,
+          "resolved": {
+            "role": "button",
+            "name": "Next",
+            "ref": "e12"
+          }
+        }
+      ],
+      "branches": []
+    }
+  },
+  {
+    "title": "Anorha test - Leather chelsea boots",
+    "ok": true,
+    "elapsedMs": 2431,
+    "commitClicks": 0,
+    "submitted": false,
+    "commitReserved": false,
+    "helperMayHaveSubmitted": false,
+    "boundary": {
+      "name": "Next",
+      "payment": "none"
+    },
+    "task": {
+      "fields": [
+        {
+          "field": "photoPaths",
+          "asked": 1,
+          "onPage": 1,
+          "matches": true
+        },
+        {
+          "field": "title",
+          "asked": "Anorha test - Leather chelsea boots",
+          "onPage": "Anorha test - Leather chelsea boots",
+          "matches": true
+        },
+        {
+          "field": "price",
+          "asked": "120",
+          "onPage": "$120",
+          "matches": true
+        },
+        {
+          "field": "description",
+          "asked": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+          "onPage": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+          "matches": true
+        },
+        {
+          "field": "category",
+          "asked": "Men's clothing & shoes",
+          "onPage": "Men's clothing & shoes",
+          "matches": true
+        },
+        {
+          "field": "condition",
+          "asked": "Used - Good",
+          "onPage": "Used - Good",
+          "matches": true
+        },
+        {
+          "field": "sku",
+          "asked": "ANR-TEST-002",
+          "onPage": "ANR-TEST-002",
+          "matches": true
+        }
+      ],
+      "receipts": [
+        {
+          "line": 2,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Title\", exact: true })",
+          "status": "ok",
+          "ms": 33,
+          "resolved": {
+            "role": "textbox",
+            "name": "Title",
+            "ref": "e4"
+          }
+        },
+        {
+          "line": 3,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Price\", exact: true })",
+          "status": "ok",
+          "ms": 30,
+          "resolved": {
+            "role": "textbox",
+            "name": "Price",
+            "ref": "e5"
+          }
+        },
+        {
+          "line": 4,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"Description\", exact: true })",
+          "status": "ok",
+          "ms": 22,
+          "resolved": {
+            "role": "textbox",
+            "name": "Description",
+            "ref": "e8"
+          }
+        },
+        {
+          "line": 5,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"combobox\", { name: \"Category\", exact: true })",
+          "status": "ok",
+          "ms": 19,
+          "resolved": {
+            "role": "combobox",
+            "name": "Category",
+            "ref": "e6"
+          }
+        },
+        {
+          "line": 6,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"button\", { name: \"Men's clothing & shoes Shipping available\", exact: true })",
+          "status": "ok",
+          "ms": 37,
+          "resolved": {
+            "role": "button",
+            "name": "Men's clothing & shoes Shipping available",
+            "ref": "e22"
+          },
+          "pickerRule": "opened-picker-row"
+        },
+        {
+          "line": 7,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"combobox\", { name: \"Condition\", exact: true })",
+          "status": "ok",
+          "ms": 25,
+          "resolved": {
+            "role": "combobox",
+            "name": "Condition",
+            "ref": "e7"
+          }
+        },
+        {
+          "line": 8,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"option\", { name: \"Used - Good\", exact: true })",
+          "status": "ok",
+          "ms": 25,
+          "resolved": {
+            "role": "option",
+            "name": "Used - Good",
+            "ref": "e17"
+          },
+          "pickerRule": "opened-picker-row"
+        },
+        {
+          "line": 9,
+          "column": 3,
+          "action": "fill",
+          "locator": "getByRole(\"textbox\", { name: \"SKU\", exact: true })",
+          "status": "ok",
+          "ms": 23,
+          "resolved": {
+            "role": "textbox",
+            "name": "SKU",
+            "ref": "e11"
+          }
+        },
+        {
+          "line": 10,
+          "column": 3,
+          "action": "setInputFiles",
+          "locator": "locator(\"div[role=form][aria-label=\\\"Marketplace\\\"] input[type=\\\"file\\\"][accept=\\\"image/*,image/heif,image/heic\\\"][multiple]\")",
+          "status": "ok",
+          "ms": 2062,
+          "resolved": {
+            "role": "textbox",
+            "name": "",
+            "ref": "e0"
+          }
+        },
+        {
+          "line": 11,
+          "column": 3,
+          "action": "click",
+          "locator": "getByRole(\"button\", { name: \"Next\", exact: true })",
+          "status": "dry-run",
+          "ms": 13,
+          "resolved": {
+            "role": "button",
+            "name": "Next",
+            "ref": "e12"
+          }
+        }
+      ],
+      "branches": []
+    }
+  }
+]

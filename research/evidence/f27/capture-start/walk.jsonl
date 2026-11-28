@@ -1,0 +1,16 @@
+{"at":"2026-11-28T01:04:10.274Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"start"}
+{"at":"2026-11-28T01:04:10.422Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/health","status":200}
+{"at":"2026-11-28T01:04:10.423Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"browser"}
+{"at":"2026-11-28T01:04:10.567Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/status","status":200}
+{"at":"2026-11-28T01:04:10.569Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/agent/session/status","status":200}
+{"at":"2026-11-28T01:04:10.895Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/agent/session/start","status":200}
+{"at":"2026-11-28T01:04:10.961Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"job-start-request"}
+{"at":"2026-11-28T01:04:11.010Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/browser/job/start","status":200}
+{"at":"2026-11-28T01:04:11.010Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"job-start-finished","ms":49}
+{"at":"2026-11-28T01:04:11.122Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/status","status":200}
+{"at":"2026-11-28T01:04:11.123Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"blocked","error":"Error: Owned tab starts at /marketplace. Park it on the entry form for the next job."}
+{"at":"2026-11-28T01:04:11.159Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/browser/job/end","status":200}
+{"at":"2026-11-28T01:04:11.159Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"job-ended","status":200,"ok":true,"parked":true,"parkUrl":"https://www.facebook.com/marketplace/create/item"}
+{"at":"2026-11-28T01:04:11.167Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"route","route":"/agent/session/end","status":200}
+{"at":"2026-11-28T01:04:11.168Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"session-ended","commitClicks":0,"actions":0,"writeRoutes":0}
+{"at":"2026-11-28T01:04:11.168Z","runId":"69b9ba1b-729a-47bf-b3e4-0e8d4eaefa3e","event":"end","ms":894}

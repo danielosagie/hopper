@@ -6,7 +6,7 @@ import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
-const evidence = 'evidence/f7';
+const evidence = 'research/evidence/f7';
 const modelUrl = process.argv[2];
 const directory = await mkdtemp(join(tmpdir(), 'fc-f7-live-'));
 await mkdir(evidence, { recursive: true });
@@ -17,10 +17,10 @@ const lines = async path => (await readFile(path, 'utf8').catch(error => {
 })).split('\n').filter(Boolean).map(JSON.parse);
 const postingId = url => new URL(url).searchParams.get('token') ??
   url.match(/(?:\d{5,}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?=\/|$)/i)?.[0]?.toLowerCase();
-const historical = await Promise.all(['evidence/load-budget.jsonl', 'evidence/f2/load-budget.jsonl',
-  'evidence/f4/load-budget.jsonl', 'evidence/f5/load-budget.jsonl', 'evidence/f7/load-budget.jsonl'].map(lines));
+const historical = await Promise.all(['research/evidence/load-budget.jsonl', 'research/evidence/f2/load-budget.jsonl',
+  'research/evidence/f4/load-budget.jsonl', 'research/evidence/f5/load-budget.jsonl', 'research/evidence/f7/load-budget.jsonl'].map(lines));
 const oldForms = await Promise.all(['fixtures/corpus.json', 'fixtures/corpus-f2.json', 'fixtures/corpus-f4.json',
-  'evidence/f6/discovery.json'].map(path => readFile(path, 'utf8')));
+  'research/evidence/f6/discovery.json'].map(path => readFile(path, 'utf8')));
 const oldIds = new Set(oldForms.flatMap(raw => raw.match(/(?:\b\d{6,10}\b|\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b)/gi) ?? []));
 for (const row of historical.flat()) {
   const id = postingId(row.url);
@@ -191,7 +191,7 @@ try {
       await app.service.waitForVerification();
     }
     const goal = 'Open the application for the first job whose title contains "Engineer".';
-    const ashbyRows = await lines('evidence/f5/goals.jsonl');
+    const ashbyRows = await lines('research/evidence/f5/goals.jsonl');
     const candidates = [...new Map(ashbyRows.filter(row => row.family === 'ashby').map(row => [row.url, row])).values()];
     const goals = await lines(join(evidence, 'ashby-goals.jsonl'));
     for (const { url, id } of candidates) {

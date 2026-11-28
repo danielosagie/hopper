@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../src/prove.mjs';
 
-const directory = process.argv[2] ?? 'evidence/f20';
+const directory = process.argv[2] ?? 'research/evidence/f20';
 const read = name => JSON.parse(readFileSync(join(directory, name)));
 const initial = read('initial.json');
 const final = read('final.json');
 const runs = new Map(read('runs.json').map(run => [run.id, run]));
 const typed = Object.values(read('typed-answers.json'));
-const rawKey = readFileSync('evidence/f20/answer-key.json');
+const rawKey = readFileSync('research/evidence/f20/answer-key.json');
 const key = JSON.parse(rawKey);
 const label = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu)?.join(' ') ?? '';
 const companies = { 'figma inc': 'figma', 'graphic labs': 'grafanalabs', 'grafana labs': 'grafanalabs',

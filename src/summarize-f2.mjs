@@ -4,7 +4,7 @@ import { cityLocation, matches } from './prove.mjs';
 
 const f4 = process.argv.includes('--f4');
 const lane = f4 ? 'f4' : 'f2';
-const dir = hopperEnv('HOPPER_EVIDENCE') ?? 'evidence/' + lane;
+const dir = hopperEnv('HOPPER_EVIDENCE') ?? 'research/evidence/' + lane;
 async function json(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }
@@ -147,7 +147,7 @@ const laterCompanies = Object.fromEntries(Object.entries(grouped(rows.filter(row
     sections: count(candidates.flatMap(row => row.runs.local?.cache?.sections.filter(hit => hit.company !== row.company) ?? []), hit => hit.name) }];
 }));
 
-const ledger = (await readFile(`evidence/${lane}/load-budget.jsonl`, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+const ledger = (await readFile(`research/evidence/${lane}/load-budget.jsonl`, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
 const perUrl = count(ledger, row => row.url);
 const failures = Object.fromEntries(modes.map(mode => [mode, runs.filter(run => run.mode === mode).flatMap(run =>
   (run.fields ?? []).filter(field => !field.match && field.asked !== undefined).map(field => ({
@@ -204,7 +204,7 @@ if (!process.argv.includes('--tables')) {
     const coverage = primary?.coverage && `${cover.filter(field => field.ids.length).length}/${cover.length} · ${cover.filter(field => field.noRole).length}/${cover.filter(field => field.noName).length}`;
     const before = [];
     for (const mode of ['local', 'cache']) {
-      const original = await optional(`evidence/${f4 ? 'f2/' : ''}runs/${row.id}/${mode}.json`);
+      const original = await optional(`research/evidence/${f4 ? 'f2/' : ''}runs/${row.id}/${mode}.json`);
       before.push(original?.result?.asked ? `${original.result.proven}/${original.result.asked}` : '-');
     }
     const tokens = primary?.tokens;

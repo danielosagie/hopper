@@ -1,0 +1,29 @@
+(node:847702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:847702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"detach","trial":1,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"trigger":"Chromium infobar Cancel","reason":"canceled_by_user","lastCanaryBeforeFaultMs":-3191.5,"blockedBeforeFault":67,"blockedAfterFault":1,"firstBlockedAfterFaultMs":5.9,"closedMs":17.5,"workerStoppedMs":null,"replacementWorkerMs":null,"observedMs":1026.7,"escaped":0,"preFaultEscaped":0,"lastEscapedArrivalMs":null,"reopenedDocumentMs":[],"networkCutoffByMs":0}
+{"name":"detach","trial":2,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":3,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":4,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":5,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":6,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":7,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":8,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":9,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+{"name":"detach","trial":10,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"error":"AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.","closedMs":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A fault could not be measured.
+    at file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/integrations/extension/check-headed.mjs:461:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.3

@@ -1,0 +1,14 @@
+(node:830469) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:830469) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"reload","trial":1,"fill":"Synthetic value read back from the working tab","blockRules":[{"types":15,"tabs":1}],"trigger":"chrome.runtime.reload","lastCanaryBeforeFaultMs":-369.9,"blockedBeforeFault":4,"blockedAfterFault":366,"firstBlockedAfterFaultMs":18,"closedMs":null,"workerStoppedMs":5.3,"replacementWorkerMs":null,"observedMs":9521,"escaped":0,"preFaultEscaped":0,"lastEscapedArrivalMs":null,"reopenedDocumentMs":[],"networkCutoffByMs":0,"reloadDiagnostic":{"state":"DISABLED","version":"0.2.0","location":"UNPACKED","disableReasons":{"blockedByPolicy":false,"corruptInstall":false,"custodianApprovalRequired":false,"parentDisabledPermissions":false,"publishedInStoreRequired":false,"reloading":false,"suspiciousInstall":false,"unsupportedDeveloperExtension":true,"unsupportedManifestVersion":false,"updateRequired":false},"views":[],"errors":[]}}
+file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/integrations/extension/check-headed.mjs:84
+  throw Error('Timed out: ' + description);
+        ^
+
+Error: Timed out: extension pairing after startup
+    at eventually (file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/integrations/extension/check-headed.mjs:84:9)
+    at async file:///home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/integrations/extension/check-headed.mjs:223:21
+
+Node.js v22.23.3

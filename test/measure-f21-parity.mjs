@@ -9,15 +9,15 @@ import { clock, swapReady } from '../src/timing.mjs';
 import { launchExtension } from './support/extension.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
 
-const out = 'evidence/f21/parity';
+const out = 'research/evidence/f21/parity';
 await mkdir(out, { recursive: true });
 const scratch = await mkdtemp(join(tmpdir(), 'fc-f21-parity-'));
 const read = async path => JSON.parse(await readFile(path));
 const log = (file, row) => appendFile(join(out, file), JSON.stringify(row) + '\n');
 const loads = await campaignLoads(join(out, 'load-budget.jsonl'));
-const candidates = (await read('evidence/f20/initial.json')).roles;
-const original = (await read('evidence/f18/final/cases.json')).filter(role => role.matrix);
-const task = await read('evidence/f21/task.json');
+const candidates = (await read('research/evidence/f20/initial.json')).roles;
+const original = (await read('research/evidence/f18/final/cases.json')).filter(role => role.matrix);
+const task = await read('research/evidence/f21/task.json');
 const profile = Object.fromEntries(Object.entries(task.profile).filter(([key]) => !['skills', 'years', 'title'].includes(key)));
 const from = (company, pattern) => {
   const role = candidates.find(row => row.company === company && pattern.test(row.title) && !loads.used(row.url));

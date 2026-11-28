@@ -6,7 +6,7 @@ import { resolve, join } from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-const out = resolve(hopperEnv('HOPPER_F33_EVIDENCE') || 'evidence/f33');
+const out = resolve(hopperEnv('HOPPER_F33_EVIDENCE') || 'research/evidence/f33');
 const timeline = JSON.parse(await readFile(join(out, 'timeline.json'), 'utf8'));
 const work = await mkdtemp(join(tmpdir(), 'fc-f33-cut-'));
 const text = (file, size, y, color, font = 'DejaVuSans') =>

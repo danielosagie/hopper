@@ -1,0 +1,122 @@
+TAP version 13
+# (node:816839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:816839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two-step listing and application proposals release exactly one proven POST per adapter
+not ok 1 - two-step listing and application proposals release exactly one proven POST per adapter
+  ---
+  duration_ms: 6684.924782
+  type: 'test'
+  location: '/home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/test/f12-approval.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: net::ERR_BLOCKED_BY_CLIENT at http://127.0.0.1:42905/#runs/a6640389-f053-4515-b07c-378f99351cce
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:42905/#runs/a6640389-f053-4515-b07c-378f99351cce", waiting until "load"[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/fc-extsafe/test/f12-approval.test.mjs:106:19)
+  ...
+# (node:816839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route
+ok 2 - commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route
+  ---
+  duration_ms: 1470.686717
+  type: 'test'
+  ...
+# (node:816839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval
+ok 3 - page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval
+  ---
+  duration_ms: 4491.624067
+  type: 'test'
+  ...
+# (node:816839) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a value changed by the approved click handler is refused before the write
+ok 4 - a value changed by the approved click handler is refused before the write
+  ---
+  duration_ms: 1010.093896
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approval requires a private credential distinct from API and pairing tokens
+ok 5 - approval requires a private credential distinct from API and pairing tokens
+  ---
+  duration_ms: 1404.969055
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dashboard reviews all field values and the full page before it can commit
+ok 6 - dashboard reviews all field values and the full page before it can commit
+  ---
+  duration_ms: 1117.913743
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: commit rejects changes to the persisted proof and document, including updated hashes
+ok 7 - commit rejects changes to the persisted proof and document, including updated hashes
+  ---
+  duration_ms: 1121.255294
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approval lifetime ignores wall-clock jumps and restart invalidates an active token
+ok 8 - approval lifetime ignores wall-clock jumps and restart invalidates an active token
+  ---
+  duration_ms: 3789.925828
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public dry fill and do return the commit refusal without a proposal or approval record
+ok 9 - public dry fill and do return the commit refusal without a proposal or approval record
+  ---
+  duration_ms: 920.72162
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: held and in-progress proposals reserve one slot, and rejection or expiry frees it
+ok 10 - held and in-progress proposals reserve one slot, and rejection or expiry frees it
+  ---
+  duration_ms: 9335.029661
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: document-start fixture re-proof uses captured methods and element getters
+ok 11 - document-start fixture re-proof uses captured methods and element getters
+  ---
+  duration_ms: 3137.654367
+  type: 'test'
+  ...
+# (node:818826) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: submit route variants are forbidden before host, auth and body checks
+ok 12 - submit route variants are forbidden before host, auth and body checks
+  ---
+  duration_ms: 622.009239
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36308.488237

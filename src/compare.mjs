@@ -4,7 +4,7 @@ import { readGpu } from './gpu.mjs';
 import { bindingRequest, opus, qwen35, startLocal } from './model.mjs';
 import { measured, swapReady, unavailable } from './timing.mjs';
 
-const dir = hopperEnv('HOPPER_EVIDENCE') ?? 'evidence/f2';
+const dir = hopperEnv('HOPPER_EVIDENCE') ?? 'research/evidence/f2';
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const corpus = await read('fixtures/corpus-f2.json');
 const samples = new Map();

@@ -1,0 +1,345 @@
+{"serviceStartupMs":1600,"host":{"load":["18.14","16.14","13.02"],"pressure":["some avg10=39.00","full avg10=25.48"]}}
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+{"site":"facebook_marketplace","elapsedMs":16493,"hostBefore":{"load":["18.14","16.14","13.02"],"pressure":["some avg10=39.00","full avg10=25.48"]},"hostAfter":{"load":["15.05","15.56","12.90"],"pressure":["some avg10=48.65","full avg10=39.40"]},"sol":0,"probe":0,"status":"certified","proveSummary":{"site":"facebook_marketplace","stage":"certify","posts":0,"commit":"Next","commitCandidates":[],"scriptAuthor":"fc","fc":{"offline":"passed","live":"passed","compileMs":716,"modelCalls":0,"offlineMs":10386,"offlineItems":[{"elapsedMs":2572,"commitClicks":0,"matched":7,"fields":7},{"elapsedMs":2573,"commitClicks":0,"matched":7,"fields":7}]},"certify":[{"item":"first","ok":true,"commits":0,"matched":7,"of":7},{"item":"second","ok":true,"commits":0,"matched":7,"of":7}],"declared":{"fixedChoices":[],"notOnForm":[]},"repairs":[],"dryRuns":{"count":2,"limit":20},"formOpens":{"count":2,"limit":30},"modelCostUsd":0,"modelTokens":0,"timingsMs":{"hold-browser-claiming":0,"preflight":0,"fc-compile":11121,"certify-first":2592,"certify-second":2754,"drain-before-cleanup":0}}}
+{
+  "site": "poshmark_com",
+  "error": "Error: Cannot read properties of undefined (reading 'failure') Receipt: /dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json.",
+  "receipt": {
+    "startedAt": 1795820989209,
+    "runId": "be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8",
+    "packId": "poshmark_com",
+    "capability": "create_listing",
+    "status": "failed",
+    "steps": [
+      {
+        "step": "hold-browser-claiming",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "preflight",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-before",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-fc-compile",
+        "elapsedMs": 196,
+        "ok": true
+      },
+      {
+        "step": "model-auth",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "model-probe",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-sol-script-1",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-after-script-1",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-certify-first",
+        "elapsedMs": 239,
+        "ok": false,
+        "code": "TASK_PARAM_UNSUPPORTED"
+      },
+      {
+        "step": "prove-sol-script-2",
+        "elapsedMs": 1,
+        "ok": false,
+        "code": "Cannot read properties of undefined (reading 'failure')"
+      },
+      {
+        "step": "drain-before-cleanup",
+        "elapsedMs": 0,
+        "ok": true
+      }
+    ],
+    "listings": [],
+    "receiptFile": "/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json",
+    "budget": {
+      "totalMs": 29040000,
+      "heldMs": 454,
+      "claimingCapMs": 900000,
+      "workMs": 22950000,
+      "cleanupPerListingMs": 2970000,
+      "drainMs": 90000,
+      "readbackMs": 150000,
+      "discoveryMs": 1020000,
+      "cleanupAttemptLimit": 2,
+      "cleanupAttempts": 0,
+      "elapsedMs": 455
+    },
+    "continuation": {
+      "params": {
+        "title": "Anorha test - Linen button-down shirt",
+        "description": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+        "size": "M",
+        "brand": "Madewell",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-001",
+        "category": "Women > Tops > Button Down Shirts",
+        "color": "White",
+        "price": "45",
+        "originalPrice": "98",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/image-0.png"
+        ]
+      },
+      "verifyParams": {
+        "title": "Anorha test - Leather chelsea boots",
+        "description": "Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.",
+        "size": "10",
+        "brand": "Blundstone",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-002",
+        "category": "Men > Shoes > Boots",
+        "color": "Brown",
+        "price": "120",
+        "originalPrice": "230",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/image-1.png"
+        ]
+      },
+      "createUrl": "https://poshmark.com/create-listing"
+    },
+    "disk": {
+      "availableBytes": 3000000000,
+      "minimumBytes": 2500000000
+    },
+    "prove": {
+      "stage": "sol-script",
+      "posts": 0,
+      "commitCandidates": [],
+      "commit": null,
+      "certify": [
+        {
+          "item": "first",
+          "ok": false,
+          "fields": [],
+          "error": "TASK_PARAM_UNSUPPORTED: condition: \"Good\" has no declared mapping"
+        }
+      ],
+      "repairs": [
+        {
+          "session": 0,
+          "failure": "No unique textbox for title"
+        },
+        {
+          "session": 1,
+          "failure": "TASK_PARAM_UNSUPPORTED: condition: \"Good\" has no declared mapping"
+        }
+      ],
+      "dryRuns": {
+        "count": 1,
+        "limit": 20
+      },
+      "formOpens": {
+        "count": 1,
+        "limit": 30
+      },
+      "modelCostUsd": 0,
+      "fc": {
+        "offline": "unavailable",
+        "live": "skipped",
+        "compileMs": 192,
+        "modelCalls": 0,
+        "failure": "No unique textbox for title"
+      },
+      "modelTokens": 0,
+      "continuationDoubts": 0,
+      "scriptAuthor": "sol",
+      "activeRun": "4b24571a-3463-4309-a7be-0330eb4b810a"
+    },
+    "discoveryReceipts": [
+      {},
+      {}
+    ],
+    "beforeSnapshot": {
+      "beforeUrls": [],
+      "receipt": {}
+    },
+    "modelAuth": "openrouter",
+    "error": "Cannot read properties of undefined (reading 'failure') Receipt: /dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json.",
+    "proveSummary": "{\"site\":\"poshmark_com\",\"stage\":\"sol-script\",\"posts\":0,\"commit\":null,\"commitCandidates\":[],\"scriptAuthor\":\"sol\",\"fc\":{\"offline\":\"unavailable\",\"live\":\"skipped\",\"compileMs\":192,\"modelCalls\":0,\"failure\":\"No unique textbox for title\"},\"certify\":[{\"item\":\"first\",\"ok\":false,\"matched\":0,\"of\":0,\"error\":\"TASK_PARAM_UNSUPPORTED: condition: \\\"Good\\\" has no declared mapping\"}],\"repairs\":[{\"session\":0,\"failure\":\"No unique textbox for title\"},{\"session\":1,\"failure\":\"TASK_PARAM_UNSUPPORTED: condition: \\\"Good\\\" has no declared mapping\"}],\"dryRuns\":{\"count\":1,\"limit\":20},\"formOpens\":{\"count\":1,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":0,\"preflight\":1,\"listings-before\":0,\"fc-compile\":196,\"model-auth\":0,\"model-probe\":0,\"sol-script\":2,\"listings-after-script\":0,\"certify-first\":239,\"drain-before-cleanup\":0}}"
+  },
+  "writerReceipts": [
+    {
+      "title": "Anorha test - Linen button-down shirt",
+      "ok": false,
+      "error": "TASK_PARAM_UNSUPPORTED: condition: \"Good\" has no declared mapping",
+      "elapsedMs": 210,
+      "commitClicks": 0,
+      "submitted": false,
+      "commitReserved": false,
+      "helperMayHaveSubmitted": false,
+      "task": {
+        "fields": [],
+        "receipts": [],
+        "branches": []
+      }
+    }
+  ],
+  "repair": {
+    "compilerReceipt": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 192,
+      "modelCalls": 0,
+      "failure": "No unique textbox for title"
+    },
+    "failure": "No unique textbox for title"
+  }
+}
+/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667
+  if (failure) throw new LearnError(receipt, receipt.error!);
+                     ^
+
+LearnError: Cannot read properties of undefined (reading 'failure') Receipt: /dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json.
+    at learnOnce (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async <anonymous> (/home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/f22-evidence/offline.mts:91:20) {
+  receipt: {
+    startedAt: 1795820989209,
+    runId: 'be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8',
+    packId: 'poshmark_com',
+    capability: 'create_listing',
+    status: 'failed',
+    steps: [
+      { step: 'hold-browser-claiming', elapsedMs: 0, ok: true },
+      { step: 'preflight', elapsedMs: 1, ok: true },
+      { step: 'prove-listings-before', elapsedMs: 0, ok: true },
+      { step: 'prove-fc-compile', elapsedMs: 196, ok: true },
+      { step: 'model-auth', elapsedMs: 0, ok: true },
+      { step: 'model-probe', elapsedMs: 0, ok: true },
+      { step: 'prove-sol-script-1', elapsedMs: 1, ok: true },
+      { step: 'prove-listings-after-script-1', elapsedMs: 0, ok: true },
+      {
+        step: 'prove-certify-first',
+        elapsedMs: 239,
+        ok: false,
+        code: 'TASK_PARAM_UNSUPPORTED'
+      },
+      {
+        step: 'prove-sol-script-2',
+        elapsedMs: 1,
+        ok: false,
+        code: "Cannot read properties of undefined (reading 'failure')"
+      },
+      { step: 'drain-before-cleanup', elapsedMs: 0, ok: true }
+    ],
+    listings: [],
+    receiptFile: '/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json',
+    budget: {
+      totalMs: 29040000,
+      heldMs: 454,
+      claimingCapMs: 900000,
+      workMs: 22950000,
+      cleanupPerListingMs: 2970000,
+      drainMs: 90000,
+      readbackMs: 150000,
+      discoveryMs: 1020000,
+      cleanupAttemptLimit: 2,
+      cleanupAttempts: 0,
+      elapsedMs: 455
+    },
+    continuation: {
+      params: {
+        title: 'Anorha test - Linen button-down shirt',
+        description: 'Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.',
+        size: 'M',
+        brand: 'Madewell',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-001',
+        category: 'Women > Tops > Button Down Shirts',
+        color: 'White',
+        price: '45',
+        originalPrice: '98',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/image-0.png' ]
+      },
+      verifyParams: {
+        title: 'Anorha test - Leather chelsea boots',
+        description: 'Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.',
+        size: '10',
+        brand: 'Blundstone',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-002',
+        category: 'Men > Shoes > Boots',
+        color: 'Brown',
+        price: '120',
+        originalPrice: '230',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/image-1.png' ]
+      },
+      createUrl: 'https://poshmark.com/create-listing'
+    },
+    disk: { availableBytes: 3000000000, minimumBytes: 2500000000 },
+    prove: {
+      stage: 'sol-script',
+      posts: 0,
+      commitCandidates: [],
+      commit: null,
+      certify: [
+        {
+          item: 'first',
+          ok: false,
+          fields: [],
+          error: 'TASK_PARAM_UNSUPPORTED: condition: "Good" has no declared mapping'
+        }
+      ],
+      repairs: [
+        { session: 0, failure: 'No unique textbox for title' },
+        {
+          session: 1,
+          failure: 'TASK_PARAM_UNSUPPORTED: condition: "Good" has no declared mapping'
+        }
+      ],
+      dryRuns: { count: 1, limit: 20 },
+      formOpens: { count: 1, limit: 30 },
+      modelCostUsd: 0,
+      fc: {
+        offline: 'unavailable',
+        live: 'skipped',
+        compileMs: 192,
+        modelCalls: 0,
+        failure: 'No unique textbox for title'
+      },
+      modelTokens: 0,
+      continuationDoubts: 0,
+      scriptAuthor: 'sol',
+      activeRun: '4b24571a-3463-4309-a7be-0330eb4b810a'
+    },
+    discoveryReceipts: [ {}, {} ],
+    beforeSnapshot: { beforeUrls: [], receipt: {} },
+    modelAuth: 'openrouter',
+    error: "Cannot read properties of undefined (reading 'failure') Receipt: /dev/shm/anorha-f22-tmp/f22-proof-eIbq8p/.ponder/learn-once/be2f7f1e-f1a1-42af-884f-dd4c5cb8b3e8.json.",
+    proveSummary: '{"site":"poshmark_com","stage":"sol-script","posts":0,"commit":null,"commitCandidates":[],"scriptAuthor":"sol","fc":{"offline":"unavailable","live":"skipped","compileMs":192,"modelCalls":0,"failure":"No unique textbox for title"},"certify":[{"item":"first","ok":false,"matched":0,"of":0,"error":"TASK_PARAM_UNSUPPORTED: condition: \\"Good\\" has no declared mapping"}],"repairs":[{"session":0,"failure":"No unique textbox for title"},{"session":1,"failure":"TASK_PARAM_UNSUPPORTED: condition: \\"Good\\" has no declared mapping"}],"dryRuns":{"count":1,"limit":20},"formOpens":{"count":1,"limit":30},"modelCostUsd":0,"modelTokens":0,"timingsMs":{"hold-browser-claiming":0,"preflight":1,"listings-before":0,"fc-compile":196,"model-auth":0,"model-probe":0,"sol-script":2,"listings-after-script":0,"certify-first":239,"drain-before-cleanup":0}}',
+    message: undefined
+  }
+}
+
+Node.js v22.23.3

@@ -28,7 +28,7 @@ const key = raw => {
 const counted = new Map();
 const budgetFiles = (await readdir(artifacts, { recursive: true }))
   .filter(file => file.endsWith('load-budget.jsonl')).map(file => join(artifacts, file));
-budgetFiles.push(fileURLToPath(new URL('../../evidence/f16/load-budget.jsonl', import.meta.url)), join(outputPath, 'load-budget.jsonl'));
+budgetFiles.push(fileURLToPath(new URL('../../research/evidence/f16/load-budget.jsonl', import.meta.url)), join(outputPath, 'load-budget.jsonl'));
 for (const file of new Set(budgetFiles)) {
   const log = await readFile(file, 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error;

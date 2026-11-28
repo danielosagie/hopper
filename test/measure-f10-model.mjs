@@ -8,7 +8,7 @@ import { facebookUrl, listingFields } from '../fixtures/f8/demo.mjs';
 import { startLocal } from '../src/model.mjs';
 import { clock, pause } from '../src/timing.mjs';
 
-const output = process.argv[2] ?? 'evidence/f10/model.json';
+const output = process.argv[2] ?? 'research/evidence/f10/model.json';
 const directory = await mkdtemp(join(tmpdir(), 'fc-f10-model-probe-'));
 const start = clock();
 const ownedModels = new Set();

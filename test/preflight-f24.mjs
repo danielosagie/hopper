@@ -5,7 +5,7 @@ import { robotsAdmission, robotsUserAgent } from '../src/robots.mjs';
 import { swapReady } from '../src/timing.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
 
-const root = 'evidence/f24';
+const root = 'research/evidence/f24';
 const lever = process.argv.includes('--lever');
 const prefix = lever ? 'lever-preflight' : 'preflight';
 const combined = process.argv.includes('--verified');

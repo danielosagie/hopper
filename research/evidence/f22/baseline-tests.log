@@ -1,0 +1,338 @@
+TAP version 13
+# Subtest: one flat format rejects nested payloads and requires different title, price and photos
+ok 1 - one flat format rejects nested payloads and requires different title, price and photos
+  ---
+  duration_ms: 1.362701
+  type: 'test'
+  ...
+# Subtest: successful trace compiles into Facebook field-map format with fresh parameter bindings
+ok 2 - successful trace compiles into Facebook field-map format with fresh parameter bindings
+  ---
+  duration_ms: 10.476212
+  type: 'test'
+  ...
+# Subtest: independent readback rejects wrong price, sign-in, offsite, generic 404 and unknown removal
+ok 3 - independent readback rejects wrong price, sign-in, offsite, generic 404 and unknown removal
+  ---
+  duration_ms: 6.971608
+  type: 'test'
+  ...
+# Subtest: model-key rejection names its source file without exposing the key or upstream body
+ok 4 - model-key rejection names its source file without exposing the key or upstream body
+  ---
+  duration_ms: 26.766832
+  type: 'test'
+  ...
+# Subtest: learn model probe applies the OpenRouter provider guard
+ok 5 - learn model probe applies the OpenRouter provider guard
+  ---
+  duration_ms: 2.868404
+  type: 'test'
+  ...
+# Subtest: uncertain replay can never be routed into a second submit
+ok 6 - uncertain replay can never be routed into a second submit
+  ---
+  duration_ms: 3.513404
+  type: 'test'
+  ...
+# Subtest: unsupported desktop capability is explicit and never routes to the agent
+ok 7 - unsupported desktop capability is explicit and never routes to the agent
+  ---
+  duration_ms: 1.202902
+  type: 'test'
+  ...
+# Subtest: lifecycle traces compile to the same writer and template only the listing path
+ok 8 - lifecycle traces compile to the same writer and template only the listing path
+  ---
+  duration_ms: 2.465102
+  type: 'test'
+  ...
+# Subtest: low disk stops with a measured receipt before browser or model work
+not ok 9 - low disk stops with a measured receipt before browser or model work
+  ---
+  duration_ms: 7.951409
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-once.test.ts:2:10677'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_DISK_LIMIT.*2500000000.*100/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-preflight-LqDQED/.ponder/learn-once/c2d90e76-7249-43ed-b29f-87f05c9651bf.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-preflight-LqDQED/.ponder/learn-once/c2d90e76-7249-43ed-b29f-87f05c9651bf.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-once.test.ts:102:53)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-once.test.ts:100:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit unsupported capabilities are counted separately from backed and unbacked flows
+ok 10 - explicit unsupported capabilities are counted separately from backed and unbacked flows
+  ---
+  duration_ms: 29.390935
+  type: 'test'
+  ...
+# Subtest: probe names an absent auth-cookie observation and accepts observed names without values
+ok 11 - probe names an absent auth-cookie observation and accepts observed names without values
+  ---
+  duration_ms: 32.317639
+  type: 'test'
+  ...
+# Subtest: B1 main.ts admits only the owner post session, matching run header and exact stored learn writer
+ok 12 - B1 main.ts admits only the owner post session, matching run header and exact stored learn writer
+  ---
+  duration_ms: 292.263154
+  type: 'test'
+  ...
+# Subtest: B2 main.ts writes a pending entry before reserving the publish click
+ok 13 - B2 main.ts writes a pending entry before reserving the publish click
+  ---
+  duration_ms: 139.181221
+  type: 'test'
+  ...
+# Subtest: B2 replay preserves the live URL when ending its session fails
+ok 14 - B2 replay preserves the live URL when ending its session fails
+  ---
+  duration_ms: 84.931174
+  type: 'test'
+  ...
+# Subtest: B2 main.ts cancels a disconnected writer, ends its rail, and blocks a new session until the old writer drains
+ok 15 - B2 main.ts cancels a disconnected writer, ends its rail, and blocks a new session until the old writer drains
+  ---
+  duration_ms: 74.650565
+  type: 'test'
+  ...
+# Subtest: B3 running crash evidence refuses before any browser/model call
+not ok 16 - B3 running crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 12.753611
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-iE0rgz/.ponder/learn-once/ec1de6af-3a07-4c29-b015-eb8ec6920beb.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-iE0rgz/.ponder/learn-once/ec1de6af-3a07-4c29-b015-eb8ec6920beb.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 unremoved crash evidence refuses before any browser/model call
+not ok 17 - B3 unremoved crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 3.696203
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-2rEVGy/.ponder/learn-once/dc119468-f012-4c15-9358-35c478b80ded.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-2rEVGy/.ponder/learn-once/dc119468-f012-4c15-9358-35c478b80ded.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 pending crash evidence refuses before any browser/model call
+not ok 18 - B3 pending crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 3.702304
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-k6uSV0/.ponder/learn-once/cc1d1f67-aaec-4737-94cb-3149fd630c40.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-k6uSV0/.ponder/learn-once/cc1d1f67-aaec-4737-94cb-3149fd630c40.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B3 journal crash evidence refuses before any browser/model call
+not ok 19 - B3 journal crash evidence refuses before any browser/model call
+  ---
+  duration_ms: 3.480603
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:9168'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LEARN_PRIOR_/. Input:
+    
+    'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-WD7g7B/.ponder/learn-once/816146e4-d853-4e00-acc8-db8cfa63d71a.json. must not call'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'must not call Receipt: /dev/shm/anorha-f22-tmp/learn-r2-WD7g7B/.ponder/learn-once/816146e4-d853-4e00-acc8-db8cfa63d71a.json. must not call'
+  operator: 'match'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:119:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:117:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B2 deadline retains a receipt and cleans pending posts with a fresh signal
+not ok 20 - B2 deadline retains a receipt and cleans pending posts with a fresh signal
+  ---
+  duration_ms: 8.550207
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:10835'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:153:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:150:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B2 ctrl-c retains a receipt and cleans pending posts with a fresh signal
+not ok 21 - B2 ctrl-c retains a receipt and cleans pending posts with a fresh signal
+  ---
+  duration_ms: 5.789205
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:10835'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:153:54)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:150:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M1 item templates are mandatory and dashboard words cannot become listing IDs
+ok 22 - M1 item templates are mandatory and dashboard words cannot become listing IDs
+  ---
+  duration_ms: 1.338202
+  type: 'test'
+  ...
+# Subtest: M2 continuation declarations cannot exempt commit names, including continuation labels
+ok 23 - M2 continuation declarations cannot exempt commit names, including continuation labels
+  ---
+  duration_ms: 6.764406
+  type: 'test'
+  ...
+# Subtest: M4 compiler strips transient URL parts and refuses every supplied structural value and title slug
+ok 24 - M4 compiler strips transient URL parts and refuses every supplied structural value and title slug
+  ---
+  duration_ms: 12.852911
+  type: 'test'
+  ...
+# Subtest: M4 pack publish refuses a value introduced after compilation before any network call
+ok 25 - M4 pack publish refuses a value introduced after compilation before any network call
+  ---
+  duration_ms: 14.899113
+  type: 'test'
+  ...
+# Subtest: Facebook refuses learning before browser work or a local version change; URL discovery stays in MCP
+ok 26 - Facebook refuses learning before browser work or a local version change; URL discovery stays in MCP
+  ---
+  duration_ms: 3.571703
+  type: 'test'
+  ...
+# Subtest: B2 failed cleanup prints every live URL and the receipt, and blocks the rerun
+not ok 27 - B2 failed cleanup prints every live URL and the receipt, and blocks the rerun
+  ---
+  duration_ms: 28.800926
+  type: 'test'
+  location: '/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:2:18750'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(error.message.includes(`Listing still up: ${proof.listingUrl}. Remove it, then run again.`))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:241:14)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (/dev/shm/anorha-f22-baseline/tests/learn-round2.test.ts:239:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 19
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4203.394378

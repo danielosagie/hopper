@@ -193,7 +193,7 @@ export async function local(input, endpoint, schema, model = qwen3, signal) {
   return { model: model.name, bindings: parse(output), output, usage: body.usage, serverTiming: body.timings };
 }
 
-export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log', signal } = {}) {
+export async function startLocal({ model = qwen3, logPath = 'research/evidence/f2/runtime.log', signal } = {}) {
   await swapReady(signal);
   signal?.throwIfAborted();
   const root = llamaHome(model);

@@ -4,7 +4,7 @@ import { readGpu } from './gpu.mjs';
 import { bindingRequest, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
 import { measured, swapReady } from './timing.mjs';
 
-const dir = 'evidence/f4';
+const dir = 'research/evidence/f4';
 const labels = JSON.parse(await readFile(dir + '/binding-labels.json'));
 const profile = JSON.parse(await readFile('fixtures/profile.json'));
 const batches = new Map();

@@ -1,0 +1,276 @@
+{
+  "display": ":100",
+  "chromium": "148.0.7778.96",
+  "version": "0.2.0",
+  "repeats": 10,
+  "cases": [
+    {
+      "name": "detach",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -2500.5,
+      "blockedBeforeFault": 70,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 12,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1026,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1903.5,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 12.7,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1025.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1919.5,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 3.5,
+      "closedMs": 14.4,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1026,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1931.2,
+      "blockedBeforeFault": 71,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 10.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1921.6,
+      "blockedBeforeFault": 70,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 0.9,
+      "closedMs": 15.1,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1810.7,
+      "blockedBeforeFault": 67,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 13.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1835.8,
+      "blockedBeforeFault": 67,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 11.6,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1820.2,
+      "blockedBeforeFault": 68,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 11.2,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1861.9,
+      "blockedBeforeFault": 68,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 13.7,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1025.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1873.2,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 9.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "browseControl": "Profile deny, explicit browse permission, and refusal to run while browsing",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ],
+  "browseRefusedDuringRun": true
+}

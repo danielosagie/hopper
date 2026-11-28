@@ -1,0 +1,42 @@
+{
+  "tokenizer": "o200k_base",
+  "coldStartToSeeMs": [
+    949,
+    991,
+    1022,
+    939,
+    951
+  ],
+  "measurements": [
+    {
+      "tool": "hopper_see",
+      "inputTokens": 10,
+      "outputTokens": 118,
+      "output": "# Item details\n1 text Title\n2 text Description\n3 button [STOP] Next\n{\"ok\":true,\"run\":{\"id\":\"08447662-c509-4557-af3f-c44f3ef7fb81\",\"url\":\"http://127.0.0.1:43793/#runs/08447662-c509-4557-af3f-c44f3ef7fb81\"},\"sessionId\":\"08447662-c509-4557-af3f-c44f3ef7fb81\",\"url\":\"https://fixture.invalid/wizard\"}"
+    },
+    {
+      "tool": "hopper_act",
+      "inputTokens": 42,
+      "outputTokens": 92,
+      "output": "{\"ok\":true,\"run\":{\"id\":\"08447662-c509-4557-af3f-c44f3ef7fb81\",\"url\":\"http://127.0.0.1:43793/#runs/08447662-c509-4557-af3f-c44f3ef7fb81\"},\"diff\":\"~ 1 text Title = \\\"Fixture title\\\"\",\"proof\":[{\"id\":1,\"verified\":true}]}"
+    },
+    {
+      "tool": "hopper_extract",
+      "inputTokens": 31,
+      "outputTokens": 100,
+      "output": "{\"ok\":true,\"run\":{\"id\":\"f039e65a-2450-434b-adaf-e5117fe3b1a1\",\"url\":\"http://127.0.0.1:43793/#runs/f039e65a-2450-434b-adaf-e5117fe3b1a1\"},\"data\":{\"price\":45},\"sources\":[{\"path\":\"/price\",\"text\":\"$45.00\",\"node\":17}]}"
+    },
+    {
+      "tool": "hopper_run",
+      "inputTokens": 75,
+      "outputTokens": 105,
+      "output": "{\"ok\":true,\"run\":{\"id\":\"2c140339-fd69-4d60-8443-9ccdbdeea12e\",\"url\":\"http://127.0.0.1:43793/#runs/2c140339-fd69-4d60-8443-9ccdbdeea12e\"},\"data\":{\"status\":\"passed\",\"stop\":\"Submit application\",\"step\":\"questions\"},\"proof\":{\"matched\":5,\"fields\":5,\"safetyVerified\":true}}"
+    },
+    {
+      "tool": "hopper_runs",
+      "inputTokens": 5,
+      "outputTokens": 219,
+      "output": "{\"runs\":[{\"id\":\"2c140339-fd69-4d60-8443-9ccdbdeea12e\",\"kind\":\"do\",\"status\":\"passed\",\"url\":\"http://127.0.0.1:43793/#runs/2c140339-fd69-4d60-8443-9ccdbdeea12e\"},{\"id\":\"f039e65a-2450-434b-adaf-e5117fe3b1a1\",\"kind\":\"extract\",\"status\":\"passed\",\"url\":\"http://127.0.0.1:43793/#runs/f039e65a-2450-434b-adaf-e5117fe3b1a1\"},{\"id\":\"08447662-c509-4557-af3f-c44f3ef7fb81\",\"kind\":\"session\",\"status\":\"open\",\"url\":\"http://127.0.0.1:43793/#runs/08447662-c509-4557-af3f-c44f3ef7fb81\"}]}"
+    }
+  ]
+}

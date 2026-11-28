@@ -18,7 +18,7 @@ import { clock, pause, swapReady } from '../src/timing.mjs';
 import { launchExtension } from './support/extension.mjs';
 import { scoreForm } from './score-f17.mjs';
 
-const directory = (hopperEnv('HOPPER_F18_EVIDENCE') ?? 'evidence/f18') + '/';
+const directory = (hopperEnv('HOPPER_F18_EVIDENCE') ?? 'research/evidence/f18') + '/';
 const read = file => readFile(directory + file, 'utf8');
 const readJson = async file => JSON.parse(await read(file));
 const reserve = (file, row) => appendFile(directory + file + '.jsonl', JSON.stringify(row) + '\n');

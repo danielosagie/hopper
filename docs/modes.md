@@ -1,0 +1,29 @@
+# Browser modes
+
+## Headless
+
+`hopper serve` starts disposable Chromium contexts. Use `--offline --no-model` to work through the bundled fixtures. Use live mode for public pages admitted by robots.txt and the browser policy. Contexts close when Hopper releases them.
+
+## Attach a tab
+
+Use the [Chromium extension](../extension/README.md) and choose **Pair for supervised tabs**. Compare the eight-digit code in the pairing tab with the service's code before approving. Sign in first. Click the gray Hopper toolbar icon on the tab you want to use. It turns green and the page shows **Hopper agent attached**.
+
+Use `see` with the exact open URL and `adapter: "extension"`. Pass the returned session ID to `act`. The v1 SDK also supports dry `fill` with this adapter. Keep the browser in view while Hopper is attached. End a session with `close` or use the toolbar icon or page banner to detach the whole tab. Reload the page after detaching to restore ordinary browsing.
+
+The default example runs a signed-in fixture in a scratch Chromium profile on Linux. Install Chromium with `npx playwright install chromium`. The rehearsal uses X11 and libXtst. With no display, it starts Xvfb using `xvfb-run` and requires `xauth`. The `--live URL` path uses a tab you have already attached and a running service.
+
+```bash
+node examples/attach-tab.mjs
+```
+
+## Dedicated profile
+
+Create a separate Chromium profile. [Load the extension](../extension/README.md) and choose **Pair a dedicated profile**. Enter the allowed hosts. This mode is for unattended runs. The extension denies network requests across the profile by default and grants temporary hydration reads to its own tabs. Use **Browse** in the extension popup to sign in or open the dashboard, then turn it off before starting a run. Close working tabs before disabling or unloading the extension.
+
+## Hosted
+
+Run `hopper serve --adapter hosted` as a non-root user with Docker available. The service builds a local browser image if needed. The host owns the API, model configuration, cache, and traces. The browser container has loopback networking and uses a separate proxy to enforce egress. The service sends typed browser operations over a private Unix socket. See the [hosted boundaries](safety.md#a-site-designed-to-defeat-the-fence).
+
+## Integration entry points
+
+The [Scout mapper](../integrations/scout/index.mjs) converts candidate profiles and formats unanswered questions. Use `hopper emit-tray replay.html --item item.json` to emit `post.ts` and `post.json` for the Anorha tray's own actor and read-back. The [tray launcher](../integrations/tray/start-learner.mjs) starts a pinned learner, waits for the model and judge, and passes the port and token to the command it launches.

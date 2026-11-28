@@ -1,0 +1,40 @@
+{
+    "run":  3,
+    "port":  17933,
+    "serviceStartedAt":  "2026-11-28T02:16:16.5704730Z",
+    "serviceReadyAt":  "2026-11-28T02:16:17.1664712Z",
+    "serviceStopped":  true,
+    "cliStartedAt":  "2026-11-28T02:16:17.1699712Z",
+    "cliFinishedAt":  "2026-11-28T02:16:53.6244241Z",
+    "exitCode":  0,
+    "servicePid":  91628,
+    "listening":  {
+                      "type":  "fc-learner-listening",
+                      "port":  17933,
+                      "fcSha":  "6769b79d1a1772294ed515a60b41aa9f37790b6d",
+                      "elapsedMs":  328
+                  },
+    "observedReadyMs":  588,
+    "ready":  {
+                  "type":  "fc-learner-ready",
+                  "port":  17933,
+                  "fcSha":  "6769b79d1a1772294ed515a60b41aa9f37790b6d",
+                  "timings":  {
+                                  "nodeEntryMs":  243,
+                                  "listenerMs":  12,
+                                  "emitterImportMs":  20,
+                                  "browserAdapterImportMs":  0,
+                                  "manifestImportMs":  75,
+                                  "judgeImportMs":  90,
+                                  "dependenciesMs":  185,
+                                  "fixtureConfigMs":  2,
+                                  "workerElapsedMs":  443
+                              },
+                  "elapsedMs":  516
+              },
+    "cliMs":  36454,
+    "receiptSavedAt":  "2026-11-28T02:16:52.6134241Z",
+    "listenerAfterCleanup":  false,
+    "learnerProcessesAfterCleanup":  0,
+    "serviceStoppedAt":  "2026-11-28T02:16:54.1554231Z"
+}

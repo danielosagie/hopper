@@ -1,0 +1,99 @@
+2026-11-28T02:09:41.727Z pw:api => browserType.launch started
+2026-11-28T02:09:41.735Z pw:browser <launching> F:\anorha-fc\browsers\chromium_headless_shell-1223\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-background-networking --dns-prefetch-disable --disable-quic --force-webrtc-ip-handling-policy=disable_non_proxied_udp --disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache --user-data-dir=F:\anorha-fc\tmp\playwright_chromiumdev_profile-yTNT6s --remote-debugging-pipe --no-startup-window
+2026-11-28T02:09:41.743Z pw:browser <launched> pid=78412
+2026-11-28T02:09:41.808Z pw:api <= browserType.launch succeeded
+2026-11-28T02:09:41.808Z pw:api => browser.newContext started
+2026-11-28T02:09:41.816Z pw:api <= browser.newContext succeeded
+2026-11-28T02:09:41.817Z pw:api => browserContext.routeWebSocket started
+2026-11-28T02:09:41.818Z pw:api <= browserContext.routeWebSocket succeeded
+2026-11-28T02:09:41.818Z pw:api => browserContext.addInitScript started
+2026-11-28T02:09:41.819Z pw:api <= browserContext.addInitScript succeeded
+2026-11-28T02:09:41.819Z pw:api => browserContext.newPage started
+2026-11-28T02:09:41.864Z pw:api <= browserContext.newPage succeeded
+2026-11-28T02:09:41.865Z pw:api => browserContext.route started
+2026-11-28T02:09:41.866Z pw:api <= browserContext.route succeeded
+2026-11-28T02:09:41.866Z pw:api => page.goto started
+2026-11-28T02:09:41.867Z pw:api navigating to "http://127.0.0.1/tray-fixture", waiting until "domcontentloaded"
+2026-11-28T02:09:41.873Z pw:api => route.fulfill started
+2026-11-28T02:09:41.875Z pw:api <= route.fulfill succeeded
+2026-11-28T02:09:41.877Z pw:api   "commit" event fired
+2026-11-28T02:09:41.878Z pw:api   navigated to "http://127.0.0.1/tray-fixture"
+2026-11-28T02:09:41.881Z pw:api   "domcontentloaded" event fired
+2026-11-28T02:09:41.881Z pw:api <= page.goto succeeded
+2026-11-28T02:09:41.882Z pw:api => locator.count started
+2026-11-28T02:09:41.886Z pw:api   "load" event fired
+2026-11-28T02:09:41.907Z pw:api <= locator.count succeeded
+2026-11-28T02:09:41.907Z pw:api => locator.count started
+2026-11-28T02:09:41.909Z pw:api <= locator.count succeeded
+2026-11-28T02:09:41.910Z pw:api => locator.getAttribute started
+2026-11-28T02:09:41.911Z pw:api waiting for locator('meta[name="fc-tray-entry"]')
+2026-11-28T02:09:42.214Z pw:api <= locator.getAttribute failed
+2026-11-28T02:09:42.215Z pw:api => browserContext.newCDPSession started
+2026-11-28T02:09:42.216Z pw:api <= browserContext.newCDPSession succeeded
+2026-11-28T02:09:42.217Z pw:api => cdpSession.send started
+2026-11-28T02:09:42.219Z pw:api <= cdpSession.send succeeded
+2026-11-28T02:09:42.237Z pw:api => locator.count started
+2026-11-28T02:09:42.241Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.241Z pw:api => locator.count started
+2026-11-28T02:09:42.243Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.243Z pw:api => locator.count started
+2026-11-28T02:09:42.244Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.244Z pw:api => locator.count started
+2026-11-28T02:09:42.245Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.245Z pw:api => locator.count started
+2026-11-28T02:09:42.246Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.246Z pw:api => locator.count started
+2026-11-28T02:09:42.247Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.247Z pw:api => locator.count started
+2026-11-28T02:09:42.248Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.249Z pw:api => locator.getAttribute started
+2026-11-28T02:09:42.249Z pw:api waiting for getByRole('combobox', { name: 'Category', exact: true })
+2026-11-28T02:09:42.250Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>
+2026-11-28T02:09:42.250Z pw:api <= locator.getAttribute succeeded
+2026-11-28T02:09:42.250Z pw:api => locator.count started
+2026-11-28T02:09:42.251Z pw:api <= locator.count succeeded
+2026-11-28T02:09:42.251Z pw:api => locator.click started
+2026-11-28T02:09:42.252Z pw:api waiting for getByRole('combobox', { name: 'Category', exact: true })
+2026-11-28T02:09:42.254Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>
+2026-11-28T02:09:42.255Z pw:api attempting click action
+2026-11-28T02:09:42.255Z pw:api   waiting for element to be visible, enabled and stable
+2026-11-28T02:09:42.258Z pw:api   element is visible, enabled and stable
+2026-11-28T02:09:42.258Z pw:api   scrolling into view if needed
+2026-11-28T02:09:42.259Z pw:api   done scrolling
+2026-11-28T02:09:42.261Z pw:api   performing click action
+2026-11-28T02:09:42.383Z pw:api   "networkidle" event fired
+2026-11-28T02:09:45.150Z pw:api   click action done
+2026-11-28T02:09:45.150Z pw:api   waiting for scheduled navigations to finish
+2026-11-28T02:09:45.263Z pw:api <= locator.click failed
+2026-11-28T02:09:45.263Z pw:api => browser.close started
+2026-11-28T02:09:45.264Z pw:browser [pid=78412] <gracefully close start>
+2026-11-28T02:09:45.403Z pw:browser [pid=78412] <process did exit: exitCode=0, signal=null>
+2026-11-28T02:09:45.403Z pw:browser [pid=78412] starting temporary directories cleanup
+2026-11-28T02:09:45.408Z pw:browser [pid=78412] finished temporary directories cleanup
+2026-11-28T02:09:45.408Z pw:browser [pid=78412] <gracefully close end>
+2026-11-28T02:09:45.408Z pw:api <= browser.close succeeded
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('combobox', { name: 'Category', exact: true })[22m
+[2m    - locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - performing click action[22m
+[2m    - click action done[22m
+[2m    - waiting for scheduled navigations to finish[22m
+
+    at pickFacebook (F:\anorha-fc\fc\integrations\tray\emit.mjs:76:17)
+    at async compile (F:\anorha-fc\fc\integrations\tray\emit.mjs:148:15)
+    at async emitTray (F:\anorha-fc\fc\integrations\tray\emit.mjs:235:18)
+    at async file:///F:/anorha-fc/fc/[eval1]:5:30 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

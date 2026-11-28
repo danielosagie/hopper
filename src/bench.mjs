@@ -10,7 +10,7 @@ const modes = (args.find(arg => arg.startsWith('--mode='))?.split('=')[1] ?? 'lo
 if (modes.some(mode => !['local', 'opus', 'cache', 'probe'].includes(mode))) throw Error('Use local, opus, cache or probe');
 const selection = args.find(arg => arg.startsWith('--only='))?.split('=')[1]?.split(',');
 const f4 = args.includes('--f4');
-const laneDir = f4 ? 'evidence/f4' : 'evidence/f2';
+const laneDir = f4 ? 'research/evidence/f4' : 'research/evidence/f2';
 const evidenceDir = hopperEnv('HOPPER_EVIDENCE') ?? laneDir;
 const ledgerFile = laneDir + '/load-budget.jsonl';
 const localModel = hopperEnv('HOPPER_LOCAL_MODEL') === 'qwen35' ? qwen35 : qwen3;
@@ -60,9 +60,9 @@ const restore = async mode => {
   }
 };
 
-const prior = await readFile('evidence/load-budget.jsonl', 'utf8').then(body =>
+const prior = await readFile('research/evidence/load-budget.jsonl', 'utf8').then(body =>
   body.trim().split('\n').map(line => JSON.parse(line)));
-if (f4) prior.push(...(await readFile('evidence/f2/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line)));
+if (f4) prior.push(...(await readFile('research/evidence/f2/load-budget.jsonl', 'utf8')).trim().split('\n').map(line => JSON.parse(line)));
 const priorUrls = new Set(prior.filter(row => !/^(offline|custom)-/.test(row.entry)).map(row => row.url));
 await swapReady();
 const browser = await launch();
@@ -75,7 +75,7 @@ try {
     recipes.clear();
     if (mode === 'cache') {
       await restore('local');
-      const pilot = !f4 && await json('evidence/f2/pilot/runs/custom-select2/local.json').catch(error => {
+      const pilot = !f4 && await json('research/evidence/f2/pilot/runs/custom-select2/local.json').catch(error => {
         if (error.code !== 'ENOENT') throw error;
         return null;
       });

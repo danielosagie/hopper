@@ -1,0 +1,60 @@
+{
+  "display": ":99",
+  "chromium": "148.0.7778.96",
+  "version": "0.2.0",
+  "repeats": 1,
+  "cases": [
+    {
+      "name": "reload",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -369.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 366,
+      "firstBlockedAfterFaultMs": 18,
+      "closedMs": null,
+      "workerStoppedMs": 5.3,
+      "replacementWorkerMs": null,
+      "observedMs": 9521,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0,
+      "reloadDiagnostic": {
+        "state": "DISABLED",
+        "version": "0.2.0",
+        "location": "UNPACKED",
+        "disableReasons": {
+          "blockedByPolicy": false,
+          "corruptInstall": false,
+          "custodianApprovalRequired": false,
+          "parentDisabledPermissions": false,
+          "publishedInStoreRequired": false,
+          "reloading": false,
+          "suspiciousInstall": false,
+          "unsupportedDeveloperExtension": true,
+          "unsupportedManifestVersion": false,
+          "updateRequired": false
+        },
+        "views": [],
+        "errors": []
+      }
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "browseControl": "Profile deny, explicit browse permission, and refusal to run while browsing",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ],
+  "browseRefusedDuringRun": true
+}

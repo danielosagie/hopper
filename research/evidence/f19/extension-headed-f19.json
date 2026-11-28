@@ -1,0 +1,1696 @@
+{
+  "display": ":99",
+  "chromium": "148.0.7778.96",
+  "version": "0.2.0",
+  "repeats": 10,
+  "cases": [
+    {
+      "name": "detach",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -2500.5,
+      "blockedBeforeFault": 70,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 12,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1026,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1903.5,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 12.7,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1025.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1919.5,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 3.5,
+      "closedMs": 14.4,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1026,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1931.2,
+      "blockedBeforeFault": 71,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 10.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1921.6,
+      "blockedBeforeFault": 70,
+      "blockedAfterFault": 1,
+      "firstBlockedAfterFaultMs": 0.9,
+      "closedMs": 15.1,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1810.7,
+      "blockedBeforeFault": 67,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 13.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1835.8,
+      "blockedBeforeFault": 67,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 11.6,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1820.2,
+      "blockedBeforeFault": 68,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 11.2,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1861.9,
+      "blockedBeforeFault": 68,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 13.7,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1025.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1873.2,
+      "blockedBeforeFault": 69,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 9.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1024.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -183.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 24.6,
+      "closedMs": 109.8,
+      "workerStoppedMs": 7.7,
+      "replacementWorkerMs": null,
+      "observedMs": 623.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -188.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 3,
+      "firstBlockedAfterFaultMs": 19.9,
+      "closedMs": 99.5,
+      "workerStoppedMs": 4.8,
+      "replacementWorkerMs": null,
+      "observedMs": 602.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -184.4,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 3,
+      "firstBlockedAfterFaultMs": 23.8,
+      "closedMs": 98.9,
+      "workerStoppedMs": 4.3,
+      "replacementWorkerMs": null,
+      "observedMs": 602,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -198.7,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 5,
+      "firstBlockedAfterFaultMs": 10.4,
+      "closedMs": 132.4,
+      "workerStoppedMs": 4.6,
+      "replacementWorkerMs": null,
+      "observedMs": 641.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -159.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 3,
+      "firstBlockedAfterFaultMs": 22.9,
+      "closedMs": 98.8,
+      "workerStoppedMs": 4,
+      "replacementWorkerMs": null,
+      "observedMs": 603.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -184.7,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 24.2,
+      "closedMs": 119.1,
+      "workerStoppedMs": 4.4,
+      "replacementWorkerMs": null,
+      "observedMs": 620.9,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -161.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 20.9,
+      "closedMs": 110.6,
+      "workerStoppedMs": 5,
+      "replacementWorkerMs": null,
+      "observedMs": 623.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -190.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 18.6,
+      "closedMs": 113.4,
+      "workerStoppedMs": 5,
+      "replacementWorkerMs": null,
+      "observedMs": 620.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -185.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 23,
+      "closedMs": 106.9,
+      "workerStoppedMs": 5,
+      "replacementWorkerMs": null,
+      "observedMs": 620.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "worker",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium ServiceWorker.stopWorker",
+      "lastCanaryBeforeFaultMs": -221.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 4,
+      "firstBlockedAfterFaultMs": 14.7,
+      "closedMs": 100.8,
+      "workerStoppedMs": 6.3,
+      "replacementWorkerMs": null,
+      "observedMs": 621.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 26,
+      "restartConnectedMs": 415.9,
+      "lastCanaryBeforeFaultMs": -5659.2,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 25.9,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1208,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 708.5,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 31.5,
+      "restartConnectedMs": 460.1,
+      "lastCanaryBeforeFaultMs": -5686.3,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 31.4,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1214.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 714.3,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 17.1,
+      "restartConnectedMs": 383.6,
+      "lastCanaryBeforeFaultMs": -5688.9,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 17.1,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1056.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 556.5,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 22,
+      "restartConnectedMs": 426.1,
+      "lastCanaryBeforeFaultMs": -5692.5,
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 22,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1078.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 578.5,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 18.3,
+      "restartConnectedMs": 378.8,
+      "lastCanaryBeforeFaultMs": -5690.3,
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 18.3,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 996.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 496.7,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 17.9,
+      "restartConnectedMs": 450,
+      "lastCanaryBeforeFaultMs": -5695.4,
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 17.8,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1284,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 783.7,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 37.6,
+      "restartConnectedMs": 506.5,
+      "lastCanaryBeforeFaultMs": -5685.2,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 37.5,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1156.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 656.7,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 16.6,
+      "restartConnectedMs": 373.4,
+      "lastCanaryBeforeFaultMs": -5687.5,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 16.6,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1038.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 538.3,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 17,
+      "restartConnectedMs": 351.3,
+      "lastCanaryBeforeFaultMs": -5664.6,
+      "blockedBeforeFault": 215,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 17,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1008.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 508,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "crash",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "SIGKILL on the scratch Chromium browser process",
+      "restartStartedMs": 18,
+      "restartConnectedMs": 408,
+      "lastCanaryBeforeFaultMs": -5695.1,
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 18,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1095.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "restoredTabObserved": false,
+      "restoredTabAbsentByMs": 594.9,
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -200.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 9,
+      "firstBlockedAfterFaultMs": 6.1,
+      "closedMs": 221.3,
+      "workerStoppedMs": 7.5,
+      "replacementWorkerMs": 19.7,
+      "observedMs": 722.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -184.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 21.8,
+      "closedMs": 182.7,
+      "workerStoppedMs": 7.3,
+      "replacementWorkerMs": 14,
+      "observedMs": 685.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -183.7,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 12,
+      "firstBlockedAfterFaultMs": 21.2,
+      "closedMs": 342.9,
+      "workerStoppedMs": 7.5,
+      "replacementWorkerMs": 11.1,
+      "observedMs": 863.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -191.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 9,
+      "firstBlockedAfterFaultMs": 20,
+      "closedMs": 232.1,
+      "workerStoppedMs": 6.6,
+      "replacementWorkerMs": 21.3,
+      "observedMs": 744.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -184,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 21.6,
+      "closedMs": 182.4,
+      "workerStoppedMs": 6.2,
+      "replacementWorkerMs": 14,
+      "observedMs": 702.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -188.4,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 20.3,
+      "closedMs": 169,
+      "workerStoppedMs": 9,
+      "replacementWorkerMs": 12.4,
+      "observedMs": 683.1,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -197.1,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 6,
+      "firstBlockedAfterFaultMs": 14,
+      "closedMs": 173.5,
+      "workerStoppedMs": 9.2,
+      "replacementWorkerMs": 14.8,
+      "observedMs": 681.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -195.4,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 32,
+      "firstBlockedAfterFaultMs": 18.9,
+      "closedMs": 844.1,
+      "workerStoppedMs": 6.5,
+      "replacementWorkerMs": 23.7,
+      "observedMs": 1348.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -160.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 34,
+      "firstBlockedAfterFaultMs": 19.9,
+      "closedMs": 893.2,
+      "workerStoppedMs": 5.9,
+      "replacementWorkerMs": 18.9,
+      "observedMs": 1412.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "reload",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "lastCanaryBeforeFaultMs": -195,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 33,
+      "firstBlockedAfterFaultMs": 11.6,
+      "closedMs": 856.7,
+      "workerStoppedMs": 4.7,
+      "replacementWorkerMs": 10.6,
+      "observedMs": 1371.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 518.7,
+      "lastCanaryBeforeFaultMs": -467.2,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 54,
+      "firstBlockedAfterFaultMs": 25.1,
+      "closedMs": 1420.5,
+      "workerStoppedMs": 54,
+      "replacementWorkerMs": 574,
+      "observedMs": 1928.9,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 486.5,
+      "lastCanaryBeforeFaultMs": -396.1,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 44,
+      "firstBlockedAfterFaultMs": 18.6,
+      "closedMs": 1144.2,
+      "workerStoppedMs": 60.3,
+      "replacementWorkerMs": 534.8,
+      "observedMs": 1662.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 502.2,
+      "lastCanaryBeforeFaultMs": -429.9,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 70,
+      "firstBlockedAfterFaultMs": 11.4,
+      "closedMs": 1816.7,
+      "workerStoppedMs": 61.9,
+      "replacementWorkerMs": 552.6,
+      "observedMs": 2324.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 458.8,
+      "lastCanaryBeforeFaultMs": -420.5,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 66,
+      "firstBlockedAfterFaultMs": 18.9,
+      "closedMs": 1717.8,
+      "workerStoppedMs": 43.3,
+      "replacementWorkerMs": 511.6,
+      "observedMs": 2226.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 465.5,
+      "lastCanaryBeforeFaultMs": -408.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 74,
+      "firstBlockedAfterFaultMs": 8.8,
+      "closedMs": 1911,
+      "workerStoppedMs": 52.2,
+      "replacementWorkerMs": 518.4,
+      "observedMs": 2422.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 475,
+      "lastCanaryBeforeFaultMs": -451.2,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 121,
+      "firstBlockedAfterFaultMs": 15.4,
+      "closedMs": 3159.3,
+      "workerStoppedMs": 49.7,
+      "replacementWorkerMs": 1646.8,
+      "observedMs": 3680.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 472.4,
+      "lastCanaryBeforeFaultMs": -411.5,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 70,
+      "firstBlockedAfterFaultMs": 3.8,
+      "closedMs": 1821.4,
+      "workerStoppedMs": 45.2,
+      "replacementWorkerMs": 525.4,
+      "observedMs": 2340.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 488.3,
+      "lastCanaryBeforeFaultMs": -492.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 65,
+      "firstBlockedAfterFaultMs": 1.4,
+      "closedMs": 1684.1,
+      "workerStoppedMs": 53.5,
+      "replacementWorkerMs": 536.6,
+      "observedMs": 2186,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 479.6,
+      "lastCanaryBeforeFaultMs": -1665.2,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 54,
+      "firstBlockedAfterFaultMs": 22.3,
+      "closedMs": 1411.1,
+      "workerStoppedMs": 52.2,
+      "replacementWorkerMs": 531.8,
+      "observedMs": 1921.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "disable",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chrome extension manager disable and re-enable",
+      "disabledProbes": 15,
+      "reenableMs": 473,
+      "lastCanaryBeforeFaultMs": -497.8,
+      "blockedBeforeFault": 5,
+      "blockedAfterFault": 60,
+      "firstBlockedAfterFaultMs": 21.3,
+      "closedMs": 1569.6,
+      "workerStoppedMs": 51,
+      "replacementWorkerMs": 516.6,
+      "observedMs": 2078.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.1",
+      "lastCanaryBeforeFaultMs": -191,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 45,
+      "firstBlockedAfterFaultMs": 14.9,
+      "closedMs": 1181.3,
+      "workerStoppedMs": 4.9,
+      "replacementWorkerMs": 11.7,
+      "observedMs": 1697.2,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.2",
+      "lastCanaryBeforeFaultMs": -187.3,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 36,
+      "firstBlockedAfterFaultMs": 18.8,
+      "closedMs": 940.9,
+      "workerStoppedMs": 6.6,
+      "replacementWorkerMs": 11.8,
+      "observedMs": 1455.7,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.3",
+      "lastCanaryBeforeFaultMs": -193.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 32,
+      "firstBlockedAfterFaultMs": 15,
+      "closedMs": 837.2,
+      "workerStoppedMs": 6.3,
+      "replacementWorkerMs": 16.7,
+      "observedMs": 1348.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.4",
+      "lastCanaryBeforeFaultMs": -182.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 25,
+      "firstBlockedAfterFaultMs": 23.2,
+      "closedMs": 658.7,
+      "workerStoppedMs": 8.4,
+      "replacementWorkerMs": 12.6,
+      "observedMs": 1179.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.5",
+      "lastCanaryBeforeFaultMs": -157.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 32,
+      "firstBlockedAfterFaultMs": 22.8,
+      "closedMs": 861.9,
+      "workerStoppedMs": 5.2,
+      "replacementWorkerMs": 16.8,
+      "observedMs": 1365.3,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.6",
+      "lastCanaryBeforeFaultMs": -188.9,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 42,
+      "firstBlockedAfterFaultMs": 17.5,
+      "closedMs": 1115.7,
+      "workerStoppedMs": 9.1,
+      "replacementWorkerMs": 16.5,
+      "observedMs": 1620.4,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.7",
+      "lastCanaryBeforeFaultMs": -183.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 31,
+      "firstBlockedAfterFaultMs": 22.5,
+      "closedMs": 833.3,
+      "workerStoppedMs": 6.4,
+      "replacementWorkerMs": 13.1,
+      "observedMs": 1354,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.8",
+      "lastCanaryBeforeFaultMs": -181.8,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 54,
+      "firstBlockedAfterFaultMs": 23.7,
+      "closedMs": 1429.2,
+      "workerStoppedMs": 4.8,
+      "replacementWorkerMs": 13.6,
+      "observedMs": 1930.8,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.9",
+      "lastCanaryBeforeFaultMs": -183.6,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 59,
+      "firstBlockedAfterFaultMs": 23,
+      "closedMs": 1552.1,
+      "workerStoppedMs": 6.7,
+      "replacementWorkerMs": 16.5,
+      "observedMs": 2065.5,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "update",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "chrome.runtime.reload",
+      "updateVersion": "0.2.10",
+      "lastCanaryBeforeFaultMs": -155.2,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 41,
+      "firstBlockedAfterFaultMs": 25.2,
+      "closedMs": 1088.7,
+      "workerStoppedMs": 7,
+      "replacementWorkerMs": 14.4,
+      "observedMs": 1597,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "browseControl": "Profile deny, explicit browse permission, and refusal to run while browsing",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ],
+  "browseRefusedDuringRun": true,
+  "captureRuns": [
+    "headed",
+    "headed-cancel"
+  ],
+  "summary": [
+    {
+      "fault": "detach",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        9.9,
+        15.1
+      ]
+    },
+    {
+      "fault": "worker",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        98.8,
+        132.4
+      ]
+    },
+    {
+      "fault": "crash",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        16.6,
+        37.5
+      ],
+      "recovery": [
+        496.7,
+        783.7
+      ]
+    },
+    {
+      "fault": "reload",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        169,
+        893.2
+      ]
+    },
+    {
+      "fault": "disable",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        1144.2,
+        3159.3
+      ]
+    },
+    {
+      "fault": "update",
+      "hitTrials": 0,
+      "get": 0,
+      "post": 0,
+      "document": 0,
+      "cutoff": [
+        0,
+        0
+      ],
+      "closed": [
+        658.7,
+        1552.1
+      ]
+    }
+  ]
+}

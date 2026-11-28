@@ -35,7 +35,7 @@ try {
   shutdown = await measured(runtime.stop);
   const receipt = { before, active, after: gpu(), modelLoad: runtime.timing, shutdown: shutdown.timing,
     shutdownError: shutdown.error, run: result };
-  await writeFile('evidence/f2/local-runtime-smoke.json', JSON.stringify(receipt, null, 2) + '\n');
+  await writeFile('research/evidence/f2/local-runtime-smoke.json', JSON.stringify(receipt, null, 2) + '\n');
 }
 console.log(result?.result, result?.safety.verified);
 if (!result?.result.suppliedComplete || !result?.safety.verified) process.exitCode = 1;

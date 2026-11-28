@@ -1,0 +1,122 @@
+{
+  "startedAt": 1795823780355,
+  "runId": "59c4829e-e44b-41a9-a3c1-db4abcdd8eb9",
+  "packId": "facebook_marketplace",
+  "capability": "create_listing",
+  "status": "failed",
+  "steps": [
+    {
+      "step": "hold-browser-claiming",
+      "elapsedMs": 53,
+      "ok": true
+    },
+    {
+      "step": "preflight",
+      "elapsedMs": 0,
+      "ok": true
+    },
+    {
+      "step": "prove-fc-compile",
+      "elapsedMs": 89,
+      "ok": true
+    },
+    {
+      "step": "model-auth",
+      "elapsedMs": 0,
+      "ok": true
+    },
+    {
+      "step": "model-probe",
+      "elapsedMs": 1,
+      "ok": false,
+      "code": "AGENT_MODEL_KEY_MISSING"
+    },
+    {
+      "step": "prove-sol-script-1",
+      "elapsedMs": 18,
+      "ok": false,
+      "code": "AGENT_MODEL_KEY_MISSING"
+    },
+    {
+      "step": "drain-before-cleanup",
+      "elapsedMs": 2,
+      "ok": true
+    }
+  ],
+  "listings": [],
+  "receiptFile": "F:\\anorha-fc\\runs\\cli-profile\\.ponder\\learn-once\\59c4829e-e44b-41a9-a3c1-db4abcdd8eb9.json",
+  "budget": {
+    "totalMs": 29040000,
+    "heldMs": 202,
+    "claimingCapMs": 900000,
+    "workMs": 22950000,
+    "cleanupPerListingMs": 2970000,
+    "drainMs": 90000,
+    "readbackMs": 150000,
+    "discoveryMs": 1020000,
+    "cleanupAttemptLimit": 2,
+    "cleanupAttempts": 0,
+    "elapsedMs": 330
+  },
+  "continuation": {
+    "params": {
+      "title": "Anorha test - Linen button-down shirt",
+      "price": "45",
+      "description": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "category": "Women's clothing & shoes",
+      "condition": "Used - Like New",
+      "sku": "ANR-TEST-001",
+      "photoPaths": [
+        "F:/anorha-fc/shirt.png"
+      ]
+    },
+    "verifyParams": {
+      "title": "Anorha test - Leather chelsea boots",
+      "price": "120",
+      "description": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "category": "Men's clothing & shoes",
+      "condition": "Used - Good",
+      "sku": "ANR-TEST-002",
+      "photoPaths": [
+        "F:/anorha-fc/boots.png"
+      ]
+    },
+    "createUrl": "https://www.facebook.com/marketplace/create/item"
+  },
+  "disk": {
+    "availableBytes": 4654043467776,
+    "minimumBytes": 2500000000
+  },
+  "prove": {
+    "stage": "sol-script",
+    "posts": 0,
+    "commitCandidates": [],
+    "commit": null,
+    "certify": [],
+    "repairs": [
+      {
+        "session": 0,
+        "failure": "ENOENT: no such file or directory, open 'F:\\proc\\meminfo'"
+      }
+    ],
+    "dryRuns": {
+      "count": 0,
+      "limit": 20
+    },
+    "formOpens": {
+      "count": 0,
+      "limit": 30
+    },
+    "modelCostUsd": 0,
+    "fc": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 79,
+      "modelCalls": 0,
+      "failure": "ENOENT: no such file or directory, open 'F:\\proc\\meminfo'"
+    }
+  },
+  "modelAuth": "openrouter",
+  "error": "AGENT_MODEL_KEY_MISSING: Set OPENROUTER_API_KEY in F:\\anorha-fc\\runs\\cli-profile\\.codex\\openrouter.env. Receipt: F:\\anorha-fc\\runs\\cli-profile\\.ponder\\learn-once\\59c4829e-e44b-41a9-a3c1-db4abcdd8eb9.json.",
+  "proveSummary": "{\"site\":\"facebook_marketplace\",\"stage\":\"sol-script\",\"posts\":0,\"commit\":null,\"commitCandidates\":[],\"fc\":{\"offline\":\"unavailable\",\"live\":\"skipped\",\"compileMs\":79,\"modelCalls\":0,\"failure\":\"ENOENT: no such file or directory, open 'F:\\\\proc\\\\meminfo'\"},\"certify\":[],\"repairs\":[{\"session\":0,\"failure\":\"ENOENT: no such file or directory, open 'F:\\\\proc\\\\meminfo'\"}],\"dryRuns\":{\"count\":0,\"limit\":20},\"formOpens\":{\"count\":0,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":53,\"preflight\":0,\"fc-compile\":89,\"model-auth\":0,\"model-probe\":1,\"sol-script\":18,\"drain-before-cleanup\":2}}"
+}

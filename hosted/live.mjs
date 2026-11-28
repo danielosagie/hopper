@@ -9,7 +9,7 @@ import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 import { startServer as hosted } from './serve.mjs';
 
-const output = process.argv[2] ?? 'evidence/f15';
+const output = process.argv[2] ?? 'research/evidence/f15';
 const goals = [
   ['Grafana Labs', 'grafanalabs', '6107502004', '6103685004'],
   ['Reddit', 'reddit', '8131228', '8049901'],

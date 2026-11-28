@@ -1,0 +1,559 @@
+{"serviceStartupMs":2295,"host":{"load":["14.71","15.39","12.94"],"pressure":["some avg10=36.64","full avg10=20.64"]}}
+{
+  "site": "poshmark_com",
+  "error": "Error: line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json.",
+  "receipt": {
+    "startedAt": 1795821027095,
+    "runId": "d4c474c4-dfdf-4072-94dc-22d55371e7c7",
+    "packId": "poshmark_com",
+    "capability": "create_listing",
+    "status": "failed",
+    "steps": [
+      {
+        "step": "hold-browser-claiming",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "preflight",
+        "elapsedMs": 2,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-before",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-fc-compile",
+        "elapsedMs": 343,
+        "ok": true
+      },
+      {
+        "step": "model-auth",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "model-probe",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-sol-script-1",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-after-script-1",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-certify-first",
+        "elapsedMs": 2963,
+        "ok": false,
+        "code": "line 4"
+      },
+      {
+        "step": "prove-sol-script-2",
+        "elapsedMs": 0,
+        "ok": false,
+        "code": "line 4"
+      },
+      {
+        "step": "drain-before-cleanup",
+        "elapsedMs": 0,
+        "ok": true
+      }
+    ],
+    "listings": [],
+    "receiptFile": "/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json",
+    "budget": {
+      "totalMs": 29040000,
+      "heldMs": 3351,
+      "claimingCapMs": 900000,
+      "workMs": 22950000,
+      "cleanupPerListingMs": 2970000,
+      "drainMs": 90000,
+      "readbackMs": 150000,
+      "discoveryMs": 1020000,
+      "cleanupAttemptLimit": 2,
+      "cleanupAttempts": 0,
+      "elapsedMs": 3354
+    },
+    "continuation": {
+      "params": {
+        "title": "Anorha test - Linen button-down shirt",
+        "description": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+        "size": "M",
+        "brand": "Madewell",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-001",
+        "category": "Women > Tops > Button Down Shirts",
+        "color": "White",
+        "price": "45",
+        "originalPrice": "98",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/image-0.png"
+        ]
+      },
+      "verifyParams": {
+        "title": "Anorha test - Leather chelsea boots",
+        "description": "Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.",
+        "size": "10",
+        "brand": "Blundstone",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-002",
+        "category": "Men > Shoes > Boots",
+        "color": "Brown",
+        "price": "120",
+        "originalPrice": "230",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/image-1.png"
+        ]
+      },
+      "createUrl": "https://poshmark.com/create-listing"
+    },
+    "disk": {
+      "availableBytes": 3000000000,
+      "minimumBytes": 2500000000
+    },
+    "prove": {
+      "stage": "sol-script",
+      "posts": 0,
+      "commitCandidates": [],
+      "commit": null,
+      "certify": [
+        {
+          "item": "first",
+          "ok": false,
+          "fields": [
+            {
+              "field": "photoPaths",
+              "asked": 1,
+              "onPage": null,
+              "matches": false
+            },
+            {
+              "field": "title",
+              "asked": "Anorha test - Linen button-down shirt",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "description",
+              "asked": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "brand",
+              "asked": "Madewell",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "originalPrice",
+              "asked": "98",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "price",
+              "asked": "45",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "sku",
+              "asked": "ANR-TEST-001",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "department",
+              "asked": "Women",
+              "onPage": "Women",
+              "matches": true
+            },
+            {
+              "field": "category",
+              "asked": "Tops",
+              "onPage": "Tops",
+              "matches": true
+            },
+            {
+              "field": "subcategory",
+              "asked": "Button Down Shirts",
+              "onPage": "Select Subcategory",
+              "matches": false
+            },
+            {
+              "field": "size",
+              "asked": "M",
+              "onPage": "Select Size",
+              "matches": false
+            },
+            {
+              "field": "condition",
+              "asked": "Good",
+              "onPage": "Select Condition",
+              "matches": false,
+              "listing": "Good"
+            },
+            {
+              "field": "newWithTags",
+              "asked": "Good",
+              "onPage": "Select Condition",
+              "matches": false,
+              "listing": false
+            },
+            {
+              "field": "color",
+              "asked": "White",
+              "onPage": "Select Color",
+              "matches": false
+            }
+          ],
+          "error": "line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+        }
+      ],
+      "repairs": [
+        {
+          "session": 0,
+          "failure": "No unique textbox for title"
+        },
+        {
+          "session": 1,
+          "failure": "line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+        }
+      ],
+      "dryRuns": {
+        "count": 1,
+        "limit": 20
+      },
+      "formOpens": {
+        "count": 1,
+        "limit": 30
+      },
+      "modelCostUsd": 0,
+      "fc": {
+        "offline": "unavailable",
+        "live": "skipped",
+        "compileMs": 317,
+        "modelCalls": 0,
+        "failure": "No unique textbox for title"
+      },
+      "modelTokens": 0,
+      "continuationDoubts": 0,
+      "scriptAuthor": "sol",
+      "activeRun": "37d8afd3-562e-4a39-ab9c-9badeab4518d"
+    },
+    "discoveryReceipts": [
+      {},
+      {}
+    ],
+    "beforeSnapshot": {
+      "beforeUrls": [],
+      "receipt": {}
+    },
+    "modelAuth": "openrouter",
+    "error": "line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json.",
+    "proveSummary": "{\"site\":\"poshmark_com\",\"stage\":\"sol-script\",\"posts\":0,\"commit\":null,\"commitCandidates\":[],\"scriptAuthor\":\"sol\",\"fc\":{\"offline\":\"unavailable\",\"live\":\"skipped\",\"compileMs\":317,\"modelCalls\":0,\"failure\":\"No unique textbox for title\"},\"certify\":[{\"item\":\"first\",\"ok\":false,\"matched\":2,\"of\":14,\"mapped\":[{\"field\":\"condition\",\"listing\":\"Good\",\"asked\":\"Good\",\"onPage\":\"Select Condition\",\"matches\":false},{\"field\":\"newWithTags\",\"listing\":false,\"asked\":\"Good\",\"onPage\":\"Select Condition\",\"matches\":false}],\"error\":\"line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\\\"title\\\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\\"visible\\\" }), locator.isVisible() (as an if condition)\"}],\"repairs\":[{\"session\":0,\"failure\":\"No unique textbox for title\"},{\"session\":1,\"failure\":\"line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\\\"title\\\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\\"visible\\\" }), locator.isVisible() (as an if condition)\"}],\"dryRuns\":{\"count\":1,\"limit\":20},\"formOpens\":{\"count\":1,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":0,\"preflight\":2,\"listings-before\":0,\"fc-compile\":343,\"model-auth\":0,\"model-probe\":0,\"sol-script\":1,\"listings-after-script\":0,\"certify-first\":2963,\"drain-before-cleanup\":0}}"
+  },
+  "writerReceipts": [
+    {
+      "title": "Anorha test - Linen button-down shirt",
+      "ok": false,
+      "error": "line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)",
+      "elapsedMs": 2925,
+      "commitClicks": 0,
+      "submitted": false,
+      "commitReserved": false,
+      "helperMayHaveSubmitted": false,
+      "task": {
+        "fields": [
+          {
+            "field": "photoPaths",
+            "asked": 1,
+            "onPage": null,
+            "matches": false
+          },
+          {
+            "field": "title",
+            "asked": "Anorha test - Linen button-down shirt",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "description",
+            "asked": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "brand",
+            "asked": "Madewell",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "originalPrice",
+            "asked": "98",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "price",
+            "asked": "45",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "sku",
+            "asked": "ANR-TEST-001",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "department",
+            "asked": "Women",
+            "onPage": "Women",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Tops",
+            "onPage": "Tops",
+            "matches": true
+          },
+          {
+            "field": "subcategory",
+            "asked": "Button Down Shirts",
+            "onPage": "Select Subcategory",
+            "matches": false
+          },
+          {
+            "field": "size",
+            "asked": "M",
+            "onPage": "Select Size",
+            "matches": false
+          },
+          {
+            "field": "condition",
+            "asked": "Good",
+            "onPage": "Select Condition",
+            "matches": false,
+            "listing": "Good"
+          },
+          {
+            "field": "newWithTags",
+            "asked": "Good",
+            "onPage": "Select Condition",
+            "matches": false,
+            "listing": false
+          },
+          {
+            "field": "color",
+            "asked": "White",
+            "onPage": "Select Color",
+            "matches": false
+          }
+        ],
+        "receipts": [
+          {
+            "line": 2,
+            "column": 3,
+            "action": "setInputFiles",
+            "locator": "locator(\"#img-file-input\")",
+            "status": "ok",
+            "ms": 2352,
+            "resolved": {
+              "role": "textbox",
+              "name": "",
+              "ref": "e1"
+            }
+          },
+          {
+            "line": 3,
+            "column": 3,
+            "action": "click",
+            "locator": "getByRole(\"button\", { name: \"Apply\", exact: true })",
+            "status": "ok",
+            "ms": 157,
+            "resolved": {
+              "role": "button",
+              "name": "Apply",
+              "ref": "e2"
+            }
+          },
+          {
+            "line": 4,
+            "column": 3,
+            "action": "fill",
+            "locator": "locator(\"[data-vv-name=\\\"title\\\"]\")",
+            "status": "failed",
+            "ms": 74,
+            "resolved": {
+              "role": "textbox",
+              "name": "",
+              "ref": "e2"
+            },
+            "error": "line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\"title\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+          }
+        ],
+        "branches": []
+      }
+    }
+  ],
+  "repair": {
+    "compilerReceipt": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 317,
+      "modelCalls": 0,
+      "failure": "No unique textbox for title"
+    },
+    "failure": "No unique textbox for title"
+  }
+}
+/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667
+  if (failure) throw new LearnError(receipt, receipt.error!);
+                     ^
+
+LearnError: line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name="title"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json.
+    at learnOnce (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async <anonymous> (/home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/f22-evidence/offline.mts:91:20) {
+  receipt: {
+    startedAt: 1795821027095,
+    runId: 'd4c474c4-dfdf-4072-94dc-22d55371e7c7',
+    packId: 'poshmark_com',
+    capability: 'create_listing',
+    status: 'failed',
+    steps: [
+      { step: 'hold-browser-claiming', elapsedMs: 0, ok: true },
+      { step: 'preflight', elapsedMs: 2, ok: true },
+      { step: 'prove-listings-before', elapsedMs: 0, ok: true },
+      { step: 'prove-fc-compile', elapsedMs: 343, ok: true },
+      { step: 'model-auth', elapsedMs: 0, ok: true },
+      { step: 'model-probe', elapsedMs: 0, ok: true },
+      { step: 'prove-sol-script-1', elapsedMs: 1, ok: true },
+      { step: 'prove-listings-after-script-1', elapsedMs: 0, ok: true },
+      {
+        step: 'prove-certify-first',
+        elapsedMs: 2963,
+        ok: false,
+        code: 'line 4'
+      },
+      {
+        step: 'prove-sol-script-2',
+        elapsedMs: 0,
+        ok: false,
+        code: 'line 4'
+      },
+      { step: 'drain-before-cleanup', elapsedMs: 0, ok: true }
+    ],
+    listings: [],
+    receiptFile: '/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json',
+    budget: {
+      totalMs: 29040000,
+      heldMs: 3351,
+      claimingCapMs: 900000,
+      workMs: 22950000,
+      cleanupPerListingMs: 2970000,
+      drainMs: 90000,
+      readbackMs: 150000,
+      discoveryMs: 1020000,
+      cleanupAttemptLimit: 2,
+      cleanupAttempts: 0,
+      elapsedMs: 3354
+    },
+    continuation: {
+      params: {
+        title: 'Anorha test - Linen button-down shirt',
+        description: 'Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.',
+        size: 'M',
+        brand: 'Madewell',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-001',
+        category: 'Women > Tops > Button Down Shirts',
+        color: 'White',
+        price: '45',
+        originalPrice: '98',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/image-0.png' ]
+      },
+      verifyParams: {
+        title: 'Anorha test - Leather chelsea boots',
+        description: 'Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.',
+        size: '10',
+        brand: 'Blundstone',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-002',
+        category: 'Men > Shoes > Boots',
+        color: 'Brown',
+        price: '120',
+        originalPrice: '230',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-DnA23V/image-1.png' ]
+      },
+      createUrl: 'https://poshmark.com/create-listing'
+    },
+    disk: { availableBytes: 3000000000, minimumBytes: 2500000000 },
+    prove: {
+      stage: 'sol-script',
+      posts: 0,
+      commitCandidates: [],
+      commit: null,
+      certify: [
+        {
+          item: 'first',
+          ok: false,
+          fields: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          error: `line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name="title"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition)`
+        }
+      ],
+      repairs: [
+        { session: 0, failure: 'No unique textbox for title' },
+        {
+          session: 1,
+          failure: `line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name="title"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition)`
+        }
+      ],
+      dryRuns: { count: 1, limit: 20 },
+      formOpens: { count: 1, limit: 30 },
+      modelCostUsd: 0,
+      fc: {
+        offline: 'unavailable',
+        live: 'skipped',
+        compileMs: 317,
+        modelCalls: 0,
+        failure: 'No unique textbox for title'
+      },
+      modelTokens: 0,
+      continuationDoubts: 0,
+      scriptAuthor: 'sol',
+      activeRun: '37d8afd3-562e-4a39-ab9c-9badeab4518d'
+    },
+    discoveryReceipts: [ {}, {} ],
+    beforeSnapshot: { beforeUrls: [], receipt: {} },
+    modelAuth: 'openrouter',
+    error: `line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name="title"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-DnA23V/.ponder/learn-once/d4c474c4-dfdf-4072-94dc-22d55371e7c7.json.`,
+    proveSummary: `{"site":"poshmark_com","stage":"sol-script","posts":0,"commit":null,"commitCandidates":[],"scriptAuthor":"sol","fc":{"offline":"unavailable","live":"skipped","compileMs":317,"modelCalls":0,"failure":"No unique textbox for title"},"certify":[{"item":"first","ok":false,"matched":2,"of":14,"mapped":[{"field":"condition","listing":"Good","asked":"Good","onPage":"Select Condition","matches":false},{"field":"newWithTags","listing":false,"asked":"Good","onPage":"Select Condition","matches":false}],"error":"line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\\"title\\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\"visible\\" }), locator.isVisible() (as an if condition)"}],"repairs":[{"session":0,"failure":"No unique textbox for title"},{"session":1,"failure":"line 4:3: Error: PACK_SCRIPT_UNNAMED_FIELD: This field has no label, so nothing says what it holds. Fill the field the page names for this value.; call: await page.locator('[data-vv-name=\\"title\\"]').fill(item.title);; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\"visible\\" }), locator.isVisible() (as an if condition)"}],"dryRuns":{"count":1,"limit":20},"formOpens":{"count":1,"limit":30},"modelCostUsd":0,"modelTokens":0,"timingsMs":{"hold-browser-claiming":0,"preflight":2,"listings-before":0,"fc-compile":343,"model-auth":0,"model-probe":0,"sol-script":1,"listings-after-script":0,"certify-first":2963,"drain-before-cleanup":0}}`,
+    message: undefined
+  }
+}
+
+Node.js v22.23.3

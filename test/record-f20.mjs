@@ -16,7 +16,7 @@ import { passBudget, pressureSlots } from '../server/task-timing.mjs';
 const clustered = process.argv.includes('--clustered');
 if (!process.env.DISPLAY || !clustered && process.env.DISPLAY !== ':0') throw Error('Use a dedicated display for the headed recording.');
 const scratch = hopperEnv('HOPPER_F20_SCRATCH') ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
-const directory = resolve(hopperEnv('HOPPER_F20_EVIDENCE') ?? 'evidence/f20');
+const directory = resolve(hopperEnv('HOPPER_F20_EVIDENCE') ?? 'research/evidence/f20');
 const followup = process.argv.includes('--followup');
 const prefilled = clustered || process.argv.includes('--prefilled');
 const continued = prefilled && process.argv.includes('--continue');

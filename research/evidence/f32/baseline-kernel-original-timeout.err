@@ -1,0 +1,45 @@
+Warning: you are leaving 3 commits behind, not connected to
+any of your branches:
+
+  6769b79 Allow slow picker clicks in offline Facebook replay
+  1d78701 Add verified canvas actions and map skills
+  f67821c Gate the tray CLI on a warm pinned learner
+
+If you want to keep them by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 6769b79
+
+HEAD is now at b959cca Wait for the tray learner listener before starting learn
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  13b6534 Prebuild the tray learner and warm it after binding
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 13b6534
+
+HEAD is now at a506764 Verify the create form before mapping an owned tab
+F:\anorha-fc\runs\f32\kernel-measure.ps1 : FC_LEARNER_STARTUP_TIMEOUT: 30013 ms in judgeImport. FC_LEARNER_STARTUP_MS 
+limit 30000 ms.
+At F:\anorha-fc\runs\f32\kernel-original.ps1:22 char:3
++   & "$root\runs\f32\kernel-measure.ps1" baseline
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,kernel-measure.ps1
+ 
+Previous HEAD position was b959cca Wait for the tray learner listener before starting learn
+HEAD is now at 6769b79 Allow slow picker clicks in offline Facebook replay
+Previous HEAD position was a506764 Verify the create form before mapping an owned tab
+HEAD is now at 13b6534 Prebuild the tray learner and warm it after binding
+No first startup receipt. Launcher exit 1. FC_LEARNER_STARTUP_TIMEOUT: 30013 ms in judgeImport. FC_LEARNER_STARTUP_MS 
+limit 30000 ms.
+At F:\anorha-fc\runs\f32\kernel-measure.ps1:99 char:15
++ ...             throw "No first startup receipt. Launcher exit $($service ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (No first startu...limit 30000 ms.:String) [], RuntimeException
+    + FullyQualifiedErrorId : No first startup receipt. Launcher exit 1. FC_LEARNER_STARTUP_TIMEOUT: 30013 ms in judge 
+   Import. FC_LEARNER_STARTUP_MS limit 30000 ms.
+ 

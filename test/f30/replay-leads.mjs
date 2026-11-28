@@ -8,7 +8,7 @@ import { startServer } from '../../server/index.mjs';
 import { saveLeads } from '../../src/lead-evidence.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
-const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'research/evidence/f30';
 const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const reviewed = JSON.parse(await readFile(join(out, 'leads.json'), 'utf8'));
 const directory = await mkdtemp(join(tmpdir(), 'fc-leads-replay-'));

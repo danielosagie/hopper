@@ -14,7 +14,7 @@ import { offline, resolveOffline } from './support/offline.mjs';
 const args = process.argv.slice(2);
 const compare = args.includes('--compare-transport');
 const output = args.find(arg => !arg.startsWith('--')) ??
-  (compare ? 'evidence/f6/transport.json' : 'evidence/f3/benchmark.json');
+  (compare ? 'research/evidence/f6/transport.json' : 'research/evidence/f3/benchmark.json');
 const poolSizes = [1, 2, 3, 4, 6, 8, 10, 12];
 const median = values => quantile(values, 0.5);
 

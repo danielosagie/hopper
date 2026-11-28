@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: product source uses concrete questions and steps
+ok 1 - product source uses concrete questions and steps
+  ---
+  duration_ms: 40.982531
+  type: 'test'
+  ...
+# cli-doc-freshness: docs/CLI.md is byte-equal to the registry render
+# Subtest: tests/cli-doc-freshness.test.ts
+ok 2 - tests/cli-doc-freshness.test.ts
+  ---
+  duration_ms: 819.762428
+  type: 'test'
+  ...
+# Subtest: Facebook founder proof refuses to advance Next or declare it as a continuation
+ok 3 - Facebook founder proof refuses to advance Next or declare it as a continuation
+  ---
+  duration_ms: 3.390803
+  type: 'test'
+  ...
+# Subtest: create certification records fc with zero commit budget
+ok 4 - create certification records fc with zero commit budget
+  ---
+  duration_ms: 91.161071
+  type: 'test'
+  ...
+# Subtest: create certification records offline-refusal with zero commit budget
+ok 5 - create certification records offline-refusal with zero commit budget
+  ---
+  duration_ms: 22.682218
+  type: 'test'
+  ...
+# Subtest: create certification records live-refusal with zero commit budget
+ok 6 - create certification records live-refusal with zero commit budget
+  ---
+  duration_ms: 21.175917
+  type: 'test'
+  ...
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: same Facebook file: dry run, guarded full run frozen over real CDP, and real Playwright form parity
+ok 7 - same Facebook file: dry run, guarded full run frozen over real CDP, and real Playwright form parity
+  ---
+  duration_ms: 4104.033311
+  type: 'test'
+  ...
+# {"line":3,"column":3,"action":"goto","locator":"http://127.0.0.1:33103/marketplace/create/item","status":"ok","ms":34}
+# {"line":4,"column":3,"action":"bind","locator":"getByLabel(\\"Title\\")","status":"ok","ms":0}
+# {"line":5,"column":3,"action":"waitFor","locator":"getByLabel(\\"Title\\")","status":"ok","ms":41,"resolved":{"role":"textbox","name":"Title","ref":"e2"}}
+# {"line":6,"column":3,"action":"if","locator":"item.photoPaths","status":"ok","ms":0,"taken":true}
+# {"line":7,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"image\\\\\\"]\\").first()","status":"ok","ms":37,"resolved":{"role":"textbox","name":"Photos","ref":"e1"}}
+# {"line":9,"column":3,"action":"fill","locator":"getByLabel(\\"Title\\")","status":"ok","ms":30,"resolved":{"role":"textbox","name":"Title","ref":"e2"}}
+# {"line":10,"column":3,"action":"fill","locator":"getByLabel(\\"Price\\")","status":"ok","ms":30,"resolved":{"role":"textbox","name":"Price","ref":"e3"}}
+# {"line":11,"column":3,"action":"click","locator":"getByLabel(\\"Category\\")","status":"ok","ms":31,"resolved":{"role":"button","name":"Category","ref":"e4"}}
+# {"line":12,"column":3,"action":"for","locator":"item.categoryChoices","status":"ok","ms":0}
+# {"line":13,"column":5,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Household\\", exact: false })","status":"ok","ms":35,"resolved":{"role":"button","name":"Household Shipping available","ref":"e12"}}
+# {"line":15,"column":3,"action":"click","locator":"getByLabel(\\"Condition\\")","status":"ok","ms":31,"resolved":{"role":"button","name":"Condition","ref":"e5"}}
+# {"line":16,"column":3,"action":"click","locator":"getByRole(\\"option\\", { name: \\"Used - Good\\", exact: true })","status":"ok","ms":33,"resolved":{"role":"option","name":"Used - Good","ref":"e14"}}
+# {"line":17,"column":3,"action":"fill","locator":"getByLabel(\\"Description\\")","status":"ok","ms":36,"resolved":{"role":"textbox","name":"Description","ref":"e6"}}
+# {"line":18,"column":3,"action":"if","locator":"item.moreDetails","status":"ok","ms":0,"taken":true}
+# {"line":20,"column":5,"action":"bind","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":0}
+# {"line":21,"column":5,"action":"if","locator":"await getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false }).isVisible()","status":"ok","ms":17,"taken":true}
+# {"line":22,"column":7,"action":"click","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":24,"resolved":{"role":"button","name":"More details","ref":"e7"}}
+# {"line":25,"column":3,"action":"if","locator":"item.sku","status":"ok","ms":0,"taken":true}
+# {"line":26,"column":5,"action":"fill","locator":"getByLabel(\\"SKU\\")","status":"ok","ms":45,"resolved":{"role":"textbox","name":"SKU Optional. Only visible to you","ref":"e8"}}
+# {"line":29,"column":3,"action":"if","locator":"item.availability","status":"ok","ms":0,"taken":true}
+# {"line":30,"column":5,"action":"bind","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":0}
+# {"line":31,"column":5,"action":"if","locator":"await getByLabel(\\"Availability\\").isVisible()","status":"ok","ms":14,"taken":true}
+# {"line":32,"column":7,"action":"click","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":27,"resolved":{"role":"button","name":"Availability","ref":"e11"}}
+# {"line":33,"column":7,"action":"click","locator":"getByRole(\\"option\\", { name: \\"List as In Stock\\", exact: true })","status":"ok","ms":30,"resolved":{"role":"option","name":"List as In Stock","ref":"e16"}}
+# {"line":36,"column":3,"action":"if","locator":"item.videoPaths","status":"ok","ms":0,"taken":true}
+# {"line":37,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"video\\\\\\"]\\")","status":"ok","ms":30,"resolved":{"role":"textbox","name":"Add video","ref":"e12"}}
+# {"line":39,"column":3,"action":"if","locator":"item.brand","status":"ok","ms":0,"taken":true}
+# {"line":40,"column":5,"action":"bind","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":0}
+# {"line":41,"column":5,"action":"if","locator":"await getByLabel(\\"Brand\\").isVisible()","status":"ok","ms":16,"taken":true}
+# {"line":42,"column":7,"action":"fill","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":28,"resolved":{"role":"textbox","name":"Brand","ref":"e9"}}
+# {"line":45,"column":3,"action":"if","locator":"item.quantity","status":"ok","ms":0,"taken":true}
+# {"line":46,"column":5,"action":"bind","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":0}
+# {"line":47,"column":5,"action":"if","locator":"await getByLabel(\\"Quantity\\").isVisible()","status":"ok","ms":14,"taken":true}
+# {"line":48,"column":7,"action":"fill","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":30,"resolved":{"role":"textbox","name":"Quantity","ref":"e10"}}
+# {"line":51,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":22,"resolved":{"role":"button","name":"Next","ref":"e13"}}
+# {"line":52,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":24,"resolved":{"role":"button","name":"Next","ref":"e3"}}
+# {"line":53,"column":3,"action":"waitFor","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":13,"resolved":{"role":"button","name":"Publish","ref":"e3"}}
+# {"line":54,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"dry-run","ms":15,"resolved":{"role":"button","name":"Publish","ref":"e3"}}
+# {"dryMs":699,"fullMs":923,"steps":38,"listingId":"700001","receipts":[{"line":3,"column":3,"action":"goto","locator":"http://127.0.0.1:33103/marketplace/create/item","status":"ok","ms":44},{"line":4,"column":3,"action":"bind","locator":"getByLabel(\\"Title\\")","status":"ok","ms":0},{"line":5,"column":3,"action":"waitFor","locator":"getByLabel(\\"Title\\")","status":"ok","ms":25,"resolved":{"role":"textbox","name":"Title","ref":"e2"}},{"line":6,"column":3,"action":"if","locator":"item.photoPaths","status":"ok","ms":0,"taken":true},{"line":7,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"image\\\\\\"]\\").first()","status":"ok","ms":36,"resolved":{"role":"textbox","name":"Photos","ref":"e1"}},{"line":9,"column":3,"action":"fill","locator":"getByLabel(\\"Title\\")","status":"ok","ms":35,"resolved":{"role":"textbox","name":"Title","ref":"e2"}},{"line":10,"column":3,"action":"fill","locator":"getByLabel(\\"Price\\")","status":"ok","ms":42,"resolved":{"role":"textbox","name":"Price","ref":"e3"}},{"line":11,"column":3,"action":"click","locator":"getByLabel(\\"Category\\")","status":"ok","ms":37,"resolved":{"role":"button","name":"Category","ref":"e4"}},{"line":12,"column":3,"action":"for","locator":"item.categoryChoices","status":"ok","ms":0},{"line":13,"column":5,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Household\\", exact: false })","status":"ok","ms":41,"resolved":{"role":"button","name":"Household Shipping available","ref":"e12"}},{"line":15,"column":3,"action":"click","locator":"getByLabel(\\"Condition\\")","status":"ok","ms":34,"resolved":{"role":"button","name":"Condition","ref":"e5"}},{"line":16,"column":3,"action":"click","locator":"getByRole(\\"option\\", { name: \\"Used - Good\\", exact: true })","status":"ok","ms":45,"resolved":{"role":"option","name":"Used - Good","ref":"e14"}},{"line":17,"column":3,"action":"fill","locator":"getByLabel(\\"Description\\")","status":"ok","ms":51,"resolved":{"role":"textbox","name":"Description","ref":"e6"}},{"line":18,"column":3,"action":"if","locator":"item.moreDetails","status":"ok","ms":0,"taken":true},{"line":20,"column":5,"action":"bind","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":0},{"line":21,"column":5,"action":"if","locator":"await getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false }).isVisible()","status":"ok","ms":26,"taken":true},{"line":22,"column":7,"action":"click","locator":"getByRole(\\"button\\", { name: \\"More details\\", exact: false, expanded: false })","status":"ok","ms":46,"resolved":{"role":"button","name":"More details","ref":"e7"}},{"line":25,"column":3,"action":"if","locator":"item.sku","status":"ok","ms":0,"taken":true},{"line":26,"column":5,"action":"fill","locator":"getByLabel(\\"SKU\\")","status":"ok","ms":46,"resolved":{"role":"textbox","name":"SKU Optional. Only visible to you","ref":"e8"}},{"line":29,"column":3,"action":"if","locator":"item.availability","status":"ok","ms":0,"taken":true},{"line":30,"column":5,"action":"bind","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":0},{"line":31,"column":5,"action":"if","locator":"await getByLabel(\\"Availability\\").isVisible()","status":"ok","ms":21,"taken":true},{"line":32,"column":7,"action":"click","locator":"getByLabel(\\"Availability\\")","status":"ok","ms":29,"resolved":{"role":"button","name":"Availability","ref":"e11"}},{"line":33,"column":7,"action":"click","locator":"getByRole(\\"option\\", { name: \\"List as In Stock\\", exact: true })","status":"ok","ms":40,"resolved":{"role":"option","name":"List as In Stock","ref":"e16"}},{"line":36,"column":3,"action":"if","locator":"item.videoPaths","status":"ok","ms":0,"taken":true},{"line":37,"column":5,"action":"setInputFiles","locator":"locator(\\"input[type=\\\\\\"file\\\\\\"][accept*=\\\\\\"video\\\\\\"]\\")","status":"ok","ms":51,"resolved":{"role":"textbox","name":"Add video","ref":"e12"}},{"line":39,"column":3,"action":"if","locator":"item.brand","status":"ok","ms":0,"taken":true},{"line":40,"column":5,"action":"bind","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":0},{"line":41,"column":5,"action":"if","locator":"await getByLabel(\\"Brand\\").isVisible()","status":"ok","ms":31,"taken":true},{"line":42,"column":7,"action":"fill","locator":"getByLabel(\\"Brand\\")","status":"ok","ms":44,"resolved":{"role":"textbox","name":"Brand","ref":"e9"}},{"line":45,"column":3,"action":"if","locator":"item.quantity","status":"ok","ms":0,"taken":true},{"line":46,"column":5,"action":"bind","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":0},{"line":47,"column":5,"action":"if","locator":"await getByLabel(\\"Quantity\\").isVisible()","status":"ok","ms":16,"taken":true},{"line":48,"column":7,"action":"fill","locator":"getByLabel(\\"Quantity\\")","status":"ok","ms":38,"resolved":{"role":"textbox","name":"Quantity","ref":"e10"}},{"line":51,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":29,"resolved":{"role":"button","name":"Next","ref":"e13"}},{"line":52,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Next\\", exact: true })","status":"ok","ms":36,"resolved":{"role":"button","name":"Next","ref":"e3"}},{"line":53,"column":3,"action":"waitFor","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":19,"resolved":{"role":"button","name":"Publish","ref":"e3"}},{"line":54,"column":3,"action":"click","locator":"getByRole(\\"button\\", { name: \\"Publish\\", exact: true })","status":"ok","ms":39,"resolved":{"role":"button","name":"Publish","ref":"e3"}}]}
+# [browser] native form action=click transport=cdp
+# [browser] native form action=click transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: real DOM strictness, first/nth, CSS scope and nearest failures without animation frames
+ok 8 - real DOM strictness, first/nth, CSS scope and nearest failures without animation frames
+  ---
+  duration_ms: 635.27452
+  type: 'test'
+  ...
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# [browser] native form action=set_value transport=cdp
+# Subtest: More details already open (Facebook opens it after some categories): the script leaves it open
+ok 9 - More details already open (Facebook opens it after some categories): the script leaves it open
+  ---
+  duration_ms: 879.41593
+  type: 'test'
+  ...
+# Subtest: learned scripts only choose safe rows in a picker they opened
+ok 10 - learned scripts only choose safe rows in a picker they opened
+  ---
+  duration_ms: 1241.520551
+  type: 'test'
+  ...
+# Subtest: mapping clicks a category row only after its own disclosure opened the dropdown
+ok 11 - mapping clicks a category row only after its own disclosure opened the dropdown
+  ---
+  duration_ms: 20.807718
+  type: 'test'
+  ...
+# Subtest: mapping refuses commit names and other buttons even when a dropdown is open
+ok 12 - mapping refuses commit names and other buttons even when a dropdown is open
+  ---
+  duration_ms: 4.824405
+  type: 'test'
+  ...
+# Subtest: mapping cannot claim a pre-opened picker or one revealed after a plain option
+ok 13 - mapping cannot claim a pre-opened picker or one revealed after a plain option
+  ---
+  duration_ms: 3.339203
+  type: 'test'
+  ...
+# Subtest: mapping refuses a picker row with submission or navigation facts
+ok 14 - mapping refuses a picker row with submission or navigation facts
+  ---
+  duration_ms: 2.356302
+  type: 'test'
+  ...
+# Subtest: leaving the entry path stops mapping and releases the issued job once
+ok 15 - leaving the entry path stops mapping and releases the issued job once
+  ---
+  duration_ms: 1.476701
+  type: 'test'
+  ...
+# Subtest: seller repair and live posting retain their existing click classifications
+ok 16 - seller repair and live posting retain their existing click classifications
+  ---
+  duration_ms: 2.161002
+  type: 'test'
+  ...
+# Subtest: mapping capture and replay preserve actual attributes on nameless file inputs
+ok 17 - mapping capture and replay preserve actual attributes on nameless file inputs
+  ---
+  duration_ms: 434.026578
+  type: 'test'
+  ...
+# Subtest: Connect rechecks the picker rule and commit name in the page before clicking
+ok 18 - Connect rechecks the picker rule and commit name in the page before clicking
+  ---
+  duration_ms: 420.909771
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11503.985781

@@ -53,7 +53,7 @@ function totals(rows) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const directory = 'evidence/f17/';
+  const directory = 'research/evidence/f17/';
   const profile = { ...await json('fixtures/profile.json'),
     first: 'Taylor', last: 'Fixture', full: 'Taylor Fixture', email: 'form-compiler@example.com' };
   const keyFiles = (await readdir(directory)).filter(file => file.endsWith('-key.json'));
@@ -62,8 +62,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     return { labels: JSON.parse(raw), digest: createHash('sha256').update(raw).digest('hex') };
   }));
   const errata = await json(directory + 'label-errata.json');
-  const f14 = await json('evidence/f14/summary.json');
-  const f14Runs = parse(await readFile('evidence/f14/fc.jsonl', 'utf8'));
+  const f14 = await json('research/evidence/f14/summary.json');
+  const f14Runs = parse(await readFile('research/evidence/f14/fc.jsonl', 'utf8'));
   const baseline = { ...f14.kinds, ...f14.total, forms: f14.pairs.filter(row => row.inSample).length,
     needs: f14Runs.filter(run => f14.pairs.some(row => row.inSample && row.url === run.url))
       .reduce((sum, row) => sum + (row.needs?.length ?? 0), 0),

@@ -6,20 +6,22 @@
   "scripts": {
     "discover": "node src/corpus.mjs",
     "bench": "node src/bench.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "test:docs": "node --test test/docs.integration.mjs",
+    "docs:api": "node test/api-reference.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",
     "graphql": "^17.1.0",
     "js-tiktoken": "^1.0.21",
-    "playwright": "^1.60.0",
+    "playwright": "1.60.0",
     "ws": "^8.23.0"
   },
   "description": "Compile web pages, apply typed edits, and collect browser proof",
   "main": "./sdk/index.mjs",
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Daniel Osagie",
+  "license": "UNLICENSED",
   "bin": {
     "fc": "./cli/fc.mjs",
     "hopper": "./cli/hopper.mjs"
@@ -38,17 +40,22 @@
   "files": [
     "cli/",
     "dashboard/",
-    "docs/USAGE.md",
-    "docs/ARCHITECTURE.md",
+    "docs/",
+    "examples/",
     "extension/",
     "fixtures/",
     "hosted/",
     "integrations/scout/",
+    "integrations/extension/check-attach-headed.mjs",
+    "integrations/extension/wslg-window.py",
     "integrations/tray/",
     "sdk/",
     "server/",
     "src/",
-    "THREAT-MODEL.md",
-    "!integrations/**/node_modules/"
+    "!integrations/**/node_modules/",
+    "!**/__pycache__/",
+    "!**/*.egg-info/",
+    "!sdk/python/build/",
+    "!sdk/python/dist/"
   ]
 }

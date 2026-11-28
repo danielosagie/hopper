@@ -7,7 +7,7 @@ import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { offline } from './support/offline.mjs';
 
-const evidence = 'evidence/f7';
+const evidence = 'research/evidence/f7';
 const directory = await mkdtemp(join(tmpdir(), 'fc-f7-repairs-'));
 const modelUrl = process.argv[2];
 const jqueryUrl = 'https://fixture.invalid/jqueryui';

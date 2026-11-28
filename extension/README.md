@@ -10,7 +10,7 @@ Choose **Pair for supervised tabs** in the popup. Sign in before attaching. Open
 
 Hopper blocks new network requests in that tab from the time you attach. A run uses the loaded page and leaves it open when it finishes. Click the green icon or **Detach** in the page to revoke access. Reload the page to restore ordinary browsing. Reloading can discard unsaved edits.
 
-Stay with the browser while Hopper is attached. Chrome can remove the tab's network rules on reload, update, disable, or restart. An already-loaded document keeps its Content Security Policy. Chrome can load a fresh document when it restores the tab. [Threat model](../THREAT-MODEL.md)
+Stay with the browser while Hopper is attached. Chrome can remove the tab's network rules on reload, update, disable, or restart. An already-loaded document keeps its Content Security Policy. Chrome can load a fresh document when it restores the tab. [Threat model](../docs/safety.md)
 
 ## Dedicated mode
 

@@ -6,7 +6,7 @@ const provider = process.argv[2];
 const ask = { local: () => localVision(undefined, { model: 'qwen2.5-vl-3b-q4_k_m' }), opus: () => opusVision }[provider]?.();
 if (!ask) throw Error('Use local or opus');
 for (const { image, target, box } of key) {
-  const bytes = await readFile(new URL('../../evidence/f30/' + image, import.meta.url));
+  const bytes = await readFile(new URL('../../research/evidence/f30/' + image, import.meta.url));
   const started = performance.now();
   try {
     const reply = await ask({ image: bytes, target, width: 1200, height: 780, publicRead: true });

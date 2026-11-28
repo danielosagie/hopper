@@ -1,0 +1,83 @@
+{"at":"2026-11-28T01:46:14.135Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"start"}
+{"at":"2026-11-28T01:46:14.192Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/health","status":200}
+{"at":"2026-11-28T01:46:14.192Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"browser"}
+{"at":"2026-11-28T01:46:14.274Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/status","status":200}
+{"at":"2026-11-28T01:46:14.277Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/agent/session/status","status":200}
+{"at":"2026-11-28T01:46:14.297Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/agent/session/start","status":200}
+{"at":"2026-11-28T01:46:14.307Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"job-start-request"}
+{"at":"2026-11-28T01:46:15.074Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/job/start","status":200}
+{"at":"2026-11-28T01:46:15.074Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"job-start-finished","ms":767}
+{"at":"2026-11-28T01:46:15.222Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/status","status":200}
+{"at":"2026-11-28T01:46:15.223Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"capture-start-url","expected":"https://www.facebook.com/marketplace/create/item","observed":"https://www.facebook.com/marketplace/create/item","matchesOwnedTab":true,"matchesEntry":true}
+{"at":"2026-11-28T01:46:15.284Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:15.285Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"initial","entryCount":0,"savedControlCount":0}
+{"at":"2026-11-28T01:46:17.374Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:17.376Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"ready-1","before":"initial","entryCount":9,"savedControlCount":5}
+{"at":"2026-11-28T01:46:19.482Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:19.490Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"ready-2","before":"ready-1","entryCount":42,"savedControlCount":25}
+{"at":"2026-11-28T01:46:19.526Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:19.526Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Title","found":[{"exact":true,"selector":"#_r_3b_","tag":"span","text":"Title"},{"exact":true,"selector":"h3 span.xeuugli.x13faqbe","tag":"span","text":"Title"}]}
+{"at":"2026-11-28T01:46:19.563Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:19.563Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Price","found":[{"exact":true,"selector":"#_r_3f_","tag":"span","text":"Price"}]}
+{"at":"2026-11-28T01:46:19.594Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:19.594Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Description","found":[{"exact":true,"selector":"#_r_3t_","tag":"span","text":"Description"}]}
+{"at":"2026-11-28T01:46:19.629Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:19.630Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Category","found":[{"exact":true,"selector":"#_r_3j_","tag":"span","text":"Category"}]}
+{"at":"2026-11-28T01:46:19.661Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:19.662Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Condition","found":[{"exact":true,"selector":"#_r_3p_","tag":"span","text":"Condition"}]}
+{"at":"2026-11-28T01:46:22.304Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:22.304Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"combobox","name":"Category","region":"div[role=form][aria-label=\"Marketplace\"]","status":200,"rule":"disclosure"}
+{"at":"2026-11-28T01:46:22.423Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:22.424Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"category","before":"ready-2","entryCount":69,"savedControlCount":46}
+{"at":"2026-11-28T01:46:22.425Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"categories-visible","count":25,"names":["Tools Shipping available","Furniture","Household Shipping available","Garden Shipping available","Appliances","Video Games Shipping available","Books, Movies & Music Shipping available","Bags & Luggage Shipping available","Women's clothing & shoes Shipping available","Men's clothing & shoes Shipping available","Jewelry & Accessories Shipping available","Health & beauty Shipping available","Pet Supplies Shipping available","Baby & kids Shipping available","Toys & Games Shipping available","Electronics & computers Shipping available","Mobile phones Shipping available","Bicycles","Arts & Crafts Shipping available","Sports & Outdoors Shipping available","Auto parts Shipping available","Musical Instruments Shipping available","Antiques & Collectibles Shipping available","Garage Sale","Miscellaneous"]}
+{"at":"2026-11-28T01:46:23.656Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:23.656Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"button","name":"Women's clothing & shoes Shipping available","region":"div[role=dialog][aria-label=\"Dropdown menu\"]","status":200,"rule":"opened-picker-row"}
+{"at":"2026-11-28T01:46:23.754Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:23.756Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"category-0-step-0","before":"category","entryCount":45,"savedControlCount":21}
+{"at":"2026-11-28T01:46:23.756Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"category-fields","path":["Women's clothing & shoes"],"before":{"moreDetails":false,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"selected":{"moreDetails":true,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"expanded":{"moreDetails":true,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"openedDetails":true}
+{"at":"2026-11-28T01:46:23.780Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:23.781Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Women's clothing & shoes","found":[{"exact":true,"selector":"#_r_3i_ div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62","tag":"span","text":"Women's clothing & shoes"}]}
+{"at":"2026-11-28T01:46:23.807Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:23.807Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"SKU","found":[{"exact":true,"selector":"#_r_5h_","tag":"span","text":"SKU"}]}
+{"at":"2026-11-28T01:46:34.317Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/agent/session/heartbeat","status":200}
+{"at":"2026-11-28T01:46:38.926Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:38.926Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"combobox","name":"Condition","region":"div[role=form][aria-label=\"Marketplace\"]","status":200,"rule":"disclosure"}
+{"at":"2026-11-28T01:46:39.014Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:39.015Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"condition-menu-0","before":"category-0-step-0","entryCount":50,"savedControlCount":25}
+{"at":"2026-11-28T01:46:39.015Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"condition-options","names":["New","Used - Like New","Used - Good","Used - Fair"]}
+{"at":"2026-11-28T01:46:40.268Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:40.268Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"option","name":"Used - Like New","region":"div[role=listbox][id=\"_r_3n_\"]","status":200,"rule":"opened-picker-row"}
+{"at":"2026-11-28T01:46:40.355Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:40.356Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"condition-selected-0","before":"condition-menu-0","entryCount":45,"savedControlCount":21}
+{"at":"2026-11-28T01:46:40.384Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:40.385Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Used - Like New","found":[{"exact":true,"selector":"#_r_3o_ div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62","tag":"span","text":"Used - Like New"}]}
+{"at":"2026-11-28T01:46:42.428Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:42.429Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"combobox","name":"Category","region":"div[role=form][aria-label=\"Marketplace\"]","status":200,"rule":"disclosure"}
+{"at":"2026-11-28T01:46:42.535Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:42.537Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"category-menu-1","before":"condition-selected-0","entryCount":72,"savedControlCount":48}
+{"at":"2026-11-28T01:46:42.852Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:42.852Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"button","name":"Men's clothing & shoes Shipping available","region":"div[role=dialog][aria-label=\"Dropdown menu\"]","status":200,"rule":"opened-picker-row"}
+{"at":"2026-11-28T01:46:42.940Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:42.941Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"category-1-step-0","before":"category-menu-1","entryCount":43,"savedControlCount":21}
+{"at":"2026-11-28T01:46:42.942Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"category-fields","path":["Men's clothing & shoes"],"before":{"moreDetails":true,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"selected":{"moreDetails":true,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"expanded":{"moreDetails":true,"fields":{"Availability":[],"Brand":[],"Quantity":[]}},"openedDetails":null}
+{"at":"2026-11-28T01:46:42.966Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:42.967Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Men's clothing & shoes","found":[{"exact":true,"selector":"#_r_3i_ div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62","tag":"span","text":"Men's clothing & shoes"}]}
+{"at":"2026-11-28T01:46:42.989Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:46:42.989Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"SKU","found":[{"exact":true,"selector":"#_r_5h_","tag":"span","text":"SKU"}]}
+{"at":"2026-11-28T01:46:44.655Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:44.656Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"combobox","name":"Condition","region":"div[role=form][aria-label=\"Marketplace\"]","status":200,"rule":"disclosure"}
+{"at":"2026-11-28T01:46:44.747Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:44.748Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"condition-menu-1","before":"category-1-step-0","entryCount":50,"savedControlCount":27}
+{"at":"2026-11-28T01:46:44.748Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"condition-options","names":["New","Used - Like New","Used - Good","Used - Fair"]}
+{"at":"2026-11-28T01:46:54.326Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/agent/session/heartbeat","status":200}
+{"at":"2026-11-28T01:46:59.884Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/click","status":200}
+{"at":"2026-11-28T01:46:59.884Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"menu-control","role":"option","name":"Used - Good","region":"div[role=listbox][id=\"_r_3n_\"]","status":200,"rule":"opened-picker-row"}
+{"at":"2026-11-28T01:46:59.977Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/snapshot","status":200}
+{"at":"2026-11-28T01:46:59.978Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"state","id":"condition-selected-1","before":"condition-menu-1","entryCount":45,"savedControlCount":21}
+{"at":"2026-11-28T01:47:00.003Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/task/find-text","status":200}
+{"at":"2026-11-28T01:47:00.003Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"picker-readback","text":"Used - Good","found":[{"exact":true,"selector":"#_r_3o_ div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62","tag":"span","text":"Used - Good"}]}
+{"at":"2026-11-28T01:47:00.043Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/browser/job/end","status":200}
+{"at":"2026-11-28T01:47:00.043Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"job-ended","status":200,"ok":true,"parked":true,"parkUrl":null}
+{"at":"2026-11-28T01:47:00.052Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"route","route":"/agent/session/end","status":200}
+{"at":"2026-11-28T01:47:00.052Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"session-ended","commitClicks":0,"actions":30,"writeRoutes":0}
+{"at":"2026-11-28T01:47:00.059Z","runId":"a8951c8a-468a-48d9-a2f1-4262b38b710c","event":"end","ms":45924}

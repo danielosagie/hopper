@@ -12,7 +12,7 @@ import { probes } from './probe.mjs';
 import { startServer as hosted } from './serve.mjs';
 
 const docker = promisify(execFile);
-const output = process.argv[2] ?? 'evidence/f15';
+const output = process.argv[2] ?? 'research/evidence/f15';
 await mkdir(output, { recursive: true });
 const records = text => text.trim().split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line));
 const save = (name, data) => writeFile(join(output, name + '.json'), JSON.stringify(data, null, 2) + '\n');

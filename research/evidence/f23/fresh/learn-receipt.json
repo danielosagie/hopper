@@ -1,0 +1,227 @@
+{
+  "startedAt": 1795824000524,
+  "runId": "a87180a9-30c7-4158-bc3d-032fa1e2d018",
+  "packId": "facebook_marketplace",
+  "capability": "create_listing",
+  "status": "certified",
+  "steps": [
+    {
+      "step": "hold-browser-claiming",
+      "elapsedMs": 45,
+      "ok": true
+    },
+    {
+      "step": "preflight",
+      "elapsedMs": 0,
+      "ok": true
+    },
+    {
+      "step": "prove-fc-compile",
+      "elapsedMs": 14164,
+      "ok": true
+    },
+    {
+      "step": "prove-certify-first",
+      "elapsedMs": 13285,
+      "ok": true
+    },
+    {
+      "step": "prove-certify-second",
+      "elapsedMs": 10613,
+      "ok": true
+    },
+    {
+      "step": "drain-before-cleanup",
+      "elapsedMs": 2,
+      "ok": true
+    }
+  ],
+  "listings": [],
+  "receiptFile": "F:\\anorha-fc\\runs\\cli-profile\\.ponder\\learn-once\\a87180a9-30c7-4158-bc3d-032fa1e2d018.json",
+  "budget": {
+    "totalMs": 29040000,
+    "heldMs": 38198,
+    "claimingCapMs": 900000,
+    "workMs": 22950000,
+    "cleanupPerListingMs": 2970000,
+    "drainMs": 90000,
+    "readbackMs": 150000,
+    "discoveryMs": 1020000,
+    "cleanupAttemptLimit": 2,
+    "cleanupAttempts": 0,
+    "elapsedMs": 38314
+  },
+  "continuation": {
+    "params": {
+      "title": "Anorha test - Linen button-down shirt",
+      "price": "45",
+      "description": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+      "category": "Women's clothing & shoes",
+      "condition": "Used - Like New",
+      "sku": "ANR-TEST-001",
+      "photoPaths": [
+        "F:/anorha-fc/shirt.png"
+      ]
+    },
+    "verifyParams": {
+      "title": "Anorha test - Leather chelsea boots",
+      "price": "120",
+      "description": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+      "category": "Men's clothing & shoes",
+      "condition": "Used - Good",
+      "sku": "ANR-TEST-002",
+      "photoPaths": [
+        "F:/anorha-fc/boots.png"
+      ]
+    },
+    "createUrl": "https://www.facebook.com/marketplace/create/item"
+  },
+  "disk": {
+    "availableBytes": 4653673754624,
+    "minimumBytes": 2500000000
+  },
+  "prove": {
+    "stage": "certify",
+    "posts": 0,
+    "commitCandidates": [],
+    "commit": "Next",
+    "certify": [
+      {
+        "item": "first",
+        "ok": true,
+        "fields": [
+          {
+            "field": "photoPaths",
+            "asked": 1,
+            "onPage": 1,
+            "matches": true
+          },
+          {
+            "field": "title",
+            "asked": "Anorha test - Linen button-down shirt",
+            "onPage": "Anorha test - Linen button-down shirt",
+            "matches": true
+          },
+          {
+            "field": "price",
+            "asked": "45",
+            "onPage": "$45",
+            "matches": true
+          },
+          {
+            "field": "description",
+            "asked": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "onPage": "Anorha test listing. Relaxed linen button-down, worn twice, no flaws.",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Women's clothing & shoes",
+            "onPage": "Women's clothing & shoes",
+            "matches": true
+          },
+          {
+            "field": "condition",
+            "asked": "Used - Like New",
+            "onPage": "Used - Like New",
+            "matches": true
+          },
+          {
+            "field": "sku",
+            "asked": "ANR-TEST-001",
+            "onPage": "ANR-TEST-001",
+            "matches": true
+          }
+        ],
+        "commits": 0
+      },
+      {
+        "item": "second",
+        "ok": true,
+        "fields": [
+          {
+            "field": "photoPaths",
+            "asked": 1,
+            "onPage": 1,
+            "matches": true
+          },
+          {
+            "field": "title",
+            "asked": "Anorha test - Leather chelsea boots",
+            "onPage": "Anorha test - Leather chelsea boots",
+            "matches": true
+          },
+          {
+            "field": "price",
+            "asked": "120",
+            "onPage": "$120",
+            "matches": true
+          },
+          {
+            "field": "description",
+            "asked": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+            "onPage": "Anorha test listing. Brown leather chelsea boots, light wear on soles.",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Men's clothing & shoes",
+            "onPage": "Men's clothing & shoes",
+            "matches": true
+          },
+          {
+            "field": "condition",
+            "asked": "Used - Good",
+            "onPage": "Used - Good",
+            "matches": true
+          },
+          {
+            "field": "sku",
+            "asked": "ANR-TEST-002",
+            "onPage": "ANR-TEST-002",
+            "matches": true
+          }
+        ],
+        "commits": 0
+      }
+    ],
+    "repairs": [],
+    "dryRuns": {
+      "count": 2,
+      "limit": 20
+    },
+    "formOpens": {
+      "count": 2,
+      "limit": 30
+    },
+    "modelCostUsd": 0,
+    "fc": {
+      "offline": "passed",
+      "live": "passed",
+      "compileMs": 1309,
+      "modelCalls": 0,
+      "offlineMs": 12845,
+      "offlineItems": [
+        {
+          "elapsedMs": 2849,
+          "commitClicks": 0,
+          "matched": 7,
+          "fields": 7
+        },
+        {
+          "elapsedMs": 2986,
+          "commitClicks": 0,
+          "matched": 7,
+          "fields": 7
+        }
+      ]
+    },
+    "scriptAuthor": "fc",
+    "activeRun": "72623788-cc9c-499e-b887-dc2c93a2c602",
+    "declared": {
+      "fixedChoices": [],
+      "notOnForm": []
+    }
+  },
+  "proveSummary": "{\"site\":\"facebook_marketplace\",\"stage\":\"certify\",\"posts\":0,\"commit\":\"Next\",\"commitCandidates\":[],\"scriptAuthor\":\"fc\",\"fc\":{\"offline\":\"passed\",\"live\":\"passed\",\"compileMs\":1309,\"modelCalls\":0,\"offlineMs\":12845,\"offlineItems\":[{\"elapsedMs\":2849,\"commitClicks\":0,\"matched\":7,\"fields\":7},{\"elapsedMs\":2986,\"commitClicks\":0,\"matched\":7,\"fields\":7}]},\"certify\":[{\"item\":\"first\",\"ok\":true,\"commits\":0,\"matched\":7,\"of\":7},{\"item\":\"second\",\"ok\":true,\"commits\":0,\"matched\":7,\"of\":7}],\"declared\":{\"fixedChoices\":[],\"notOnForm\":[]},\"repairs\":[],\"dryRuns\":{\"count\":2,\"limit\":20},\"formOpens\":{\"count\":2,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":45,\"preflight\":0,\"fc-compile\":14164,\"certify-first\":13285,\"certify-second\":10613,\"drain-before-cleanup\":2}}"
+}

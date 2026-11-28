@@ -1,0 +1,604 @@
+{"serviceStartupMs":2328,"host":{"load":["15.54","15.45","13.05"],"pressure":["some avg10=44.90","full avg10=23.07"]}}
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+[browser] native form action=set_value transport=cdp
+{
+  "site": "poshmark_com",
+  "error": "Error: line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json.",
+  "receipt": {
+    "startedAt": 1795821062474,
+    "runId": "c1bcb4dd-bf00-4368-b1e1-acbbc867b996",
+    "packId": "poshmark_com",
+    "capability": "create_listing",
+    "status": "failed",
+    "steps": [
+      {
+        "step": "hold-browser-claiming",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "preflight",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-before",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-fc-compile",
+        "elapsedMs": 317,
+        "ok": true
+      },
+      {
+        "step": "model-auth",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "model-probe",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-sol-script-1",
+        "elapsedMs": 1,
+        "ok": true
+      },
+      {
+        "step": "prove-listings-after-script-1",
+        "elapsedMs": 0,
+        "ok": true
+      },
+      {
+        "step": "prove-certify-first",
+        "elapsedMs": 3258,
+        "ok": false,
+        "code": "line 7"
+      },
+      {
+        "step": "prove-sol-script-2",
+        "elapsedMs": 1,
+        "ok": false,
+        "code": "line 7"
+      },
+      {
+        "step": "drain-before-cleanup",
+        "elapsedMs": 0,
+        "ok": true
+      }
+    ],
+    "listings": [],
+    "receiptFile": "/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json",
+    "budget": {
+      "totalMs": 29040000,
+      "heldMs": 3609,
+      "claimingCapMs": 900000,
+      "workMs": 22950000,
+      "cleanupPerListingMs": 2970000,
+      "drainMs": 90000,
+      "readbackMs": 150000,
+      "discoveryMs": 1020000,
+      "cleanupAttemptLimit": 2,
+      "cleanupAttempts": 0,
+      "elapsedMs": 3613
+    },
+    "continuation": {
+      "params": {
+        "title": "Anorha test - Linen button-down shirt",
+        "description": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+        "size": "M",
+        "brand": "Madewell",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-001",
+        "category": "Women > Tops > Button Down Shirts",
+        "color": "White",
+        "price": "45",
+        "originalPrice": "98",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/image-0.png"
+        ]
+      },
+      "verifyParams": {
+        "title": "Anorha test - Leather chelsea boots",
+        "description": "Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.",
+        "size": "10",
+        "brand": "Blundstone",
+        "condition": "Good",
+        "newWithTags": false,
+        "sku": "ANR-TEST-002",
+        "category": "Men > Shoes > Boots",
+        "color": "Brown",
+        "price": "120",
+        "originalPrice": "230",
+        "photoPaths": [
+          "/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/image-1.png"
+        ]
+      },
+      "createUrl": "https://poshmark.com/create-listing"
+    },
+    "disk": {
+      "availableBytes": 3000000000,
+      "minimumBytes": 2500000000
+    },
+    "prove": {
+      "stage": "sol-script",
+      "posts": 0,
+      "commitCandidates": [],
+      "commit": null,
+      "certify": [
+        {
+          "item": "first",
+          "ok": false,
+          "fields": [
+            {
+              "field": "photoPaths",
+              "asked": 1,
+              "onPage": null,
+              "matches": false
+            },
+            {
+              "field": "title",
+              "asked": "Anorha test - Linen button-down shirt",
+              "onPage": "Anorha test - Linen button-down shirt",
+              "matches": true
+            },
+            {
+              "field": "description",
+              "asked": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+              "onPage": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+              "matches": true
+            },
+            {
+              "field": "brand",
+              "asked": "Madewell",
+              "onPage": "Madewell",
+              "matches": true
+            },
+            {
+              "field": "originalPrice",
+              "asked": "98",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "price",
+              "asked": "45",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "sku",
+              "asked": "ANR-TEST-001",
+              "onPage": "",
+              "matches": false
+            },
+            {
+              "field": "department",
+              "asked": "Women",
+              "onPage": "Women",
+              "matches": true
+            },
+            {
+              "field": "category",
+              "asked": "Tops",
+              "onPage": "Tops",
+              "matches": true
+            },
+            {
+              "field": "subcategory",
+              "asked": "Button Down Shirts",
+              "onPage": "Select Subcategory",
+              "matches": false
+            },
+            {
+              "field": "size",
+              "asked": "M",
+              "onPage": "Select Size",
+              "matches": false
+            },
+            {
+              "field": "condition",
+              "asked": "Good",
+              "onPage": "Select Condition",
+              "matches": false,
+              "listing": "Good"
+            },
+            {
+              "field": "newWithTags",
+              "asked": "Good",
+              "onPage": "Select Condition",
+              "matches": false,
+              "listing": false
+            },
+            {
+              "field": "color",
+              "asked": "White",
+              "onPage": "Select Color",
+              "matches": false
+            }
+          ],
+          "error": "line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+        }
+      ],
+      "repairs": [
+        {
+          "session": 0,
+          "failure": "No unique read-back selector for title"
+        },
+        {
+          "session": 1,
+          "failure": "line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+        }
+      ],
+      "dryRuns": {
+        "count": 1,
+        "limit": 20
+      },
+      "formOpens": {
+        "count": 1,
+        "limit": 30
+      },
+      "modelCostUsd": 0,
+      "fc": {
+        "offline": "unavailable",
+        "live": "skipped",
+        "compileMs": 295,
+        "modelCalls": 0,
+        "failure": "No unique read-back selector for title"
+      },
+      "modelTokens": 0,
+      "continuationDoubts": 0,
+      "scriptAuthor": "sol",
+      "activeRun": "55195eac-1b0b-4ec1-bc38-4d863b361c44"
+    },
+    "discoveryReceipts": [
+      {},
+      {}
+    ],
+    "beforeSnapshot": {
+      "beforeUrls": [],
+      "receipt": {}
+    },
+    "modelAuth": "openrouter",
+    "error": "line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json.",
+    "proveSummary": "{\"site\":\"poshmark_com\",\"stage\":\"sol-script\",\"posts\":0,\"commit\":null,\"commitCandidates\":[],\"scriptAuthor\":\"sol\",\"fc\":{\"offline\":\"unavailable\",\"live\":\"skipped\",\"compileMs\":295,\"modelCalls\":0,\"failure\":\"No unique read-back selector for title\"},\"certify\":[{\"item\":\"first\",\"ok\":false,\"matched\":5,\"of\":14,\"mapped\":[{\"field\":\"condition\",\"listing\":\"Good\",\"asked\":\"Good\",\"onPage\":\"Select Condition\",\"matches\":false},{\"field\":\"newWithTags\",\"listing\":false,\"asked\":\"Good\",\"onPage\":\"Select Condition\",\"matches\":false}],\"error\":\"line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \\\"show details\\\" in scope [\\\"SECTION\\\",\\\"\\\",null,\\\"Listing details\\\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\\\".listing-editor-toggle-link\\\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\\"visible\\\" }), locator.isVisible() (as an if condition)\"}],\"repairs\":[{\"session\":0,\"failure\":\"No unique read-back selector for title\"},{\"session\":1,\"failure\":\"line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \\\"show details\\\" in scope [\\\"SECTION\\\",\\\"\\\",null,\\\"Listing details\\\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\\\".listing-editor-toggle-link\\\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\\"visible\\\" }), locator.isVisible() (as an if condition)\"}],\"dryRuns\":{\"count\":1,\"limit\":20},\"formOpens\":{\"count\":1,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":0,\"preflight\":1,\"listings-before\":1,\"fc-compile\":317,\"model-auth\":0,\"model-probe\":0,\"sol-script\":2,\"listings-after-script\":0,\"certify-first\":3258,\"drain-before-cleanup\":0}}"
+  },
+  "writerReceipts": [
+    {
+      "title": "Anorha test - Linen button-down shirt",
+      "ok": false,
+      "error": "line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)",
+      "elapsedMs": 3213,
+      "commitClicks": 0,
+      "submitted": false,
+      "commitReserved": false,
+      "helperMayHaveSubmitted": false,
+      "task": {
+        "fields": [
+          {
+            "field": "photoPaths",
+            "asked": 1,
+            "onPage": null,
+            "matches": false
+          },
+          {
+            "field": "title",
+            "asked": "Anorha test - Linen button-down shirt",
+            "onPage": "Anorha test - Linen button-down shirt",
+            "matches": true
+          },
+          {
+            "field": "description",
+            "asked": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+            "onPage": "Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.",
+            "matches": true
+          },
+          {
+            "field": "brand",
+            "asked": "Madewell",
+            "onPage": "Madewell",
+            "matches": true
+          },
+          {
+            "field": "originalPrice",
+            "asked": "98",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "price",
+            "asked": "45",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "sku",
+            "asked": "ANR-TEST-001",
+            "onPage": "",
+            "matches": false
+          },
+          {
+            "field": "department",
+            "asked": "Women",
+            "onPage": "Women",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Tops",
+            "onPage": "Tops",
+            "matches": true
+          },
+          {
+            "field": "subcategory",
+            "asked": "Button Down Shirts",
+            "onPage": "Select Subcategory",
+            "matches": false
+          },
+          {
+            "field": "size",
+            "asked": "M",
+            "onPage": "Select Size",
+            "matches": false
+          },
+          {
+            "field": "condition",
+            "asked": "Good",
+            "onPage": "Select Condition",
+            "matches": false,
+            "listing": "Good"
+          },
+          {
+            "field": "newWithTags",
+            "asked": "Good",
+            "onPage": "Select Condition",
+            "matches": false,
+            "listing": false
+          },
+          {
+            "field": "color",
+            "asked": "White",
+            "onPage": "Select Color",
+            "matches": false
+          }
+        ],
+        "receipts": [
+          {
+            "line": 2,
+            "column": 3,
+            "action": "setInputFiles",
+            "locator": "locator(\"#img-file-input\")",
+            "status": "ok",
+            "ms": 2290,
+            "resolved": {
+              "role": "textbox",
+              "name": "",
+              "ref": "e1"
+            }
+          },
+          {
+            "line": 3,
+            "column": 3,
+            "action": "click",
+            "locator": "getByRole(\"button\", { name: \"Apply\", exact: true })",
+            "status": "ok",
+            "ms": 106,
+            "resolved": {
+              "role": "button",
+              "name": "Apply",
+              "ref": "e2"
+            }
+          },
+          {
+            "line": 4,
+            "column": 3,
+            "action": "fill",
+            "locator": "locator(\"[data-vv-name=\\\"title\\\"]\")",
+            "status": "ok",
+            "ms": 143,
+            "resolved": {
+              "role": "textbox",
+              "name": "What are you selling? (required)",
+              "ref": "e2"
+            }
+          },
+          {
+            "line": 5,
+            "column": 3,
+            "action": "fill",
+            "locator": "locator(\"[data-vv-name=\\\"description\\\"]\")",
+            "status": "ok",
+            "ms": 128,
+            "resolved": {
+              "role": "textbox",
+              "name": "form__text",
+              "ref": "e3"
+            }
+          },
+          {
+            "line": 6,
+            "column": 3,
+            "action": "fill",
+            "locator": "locator(\"input[placeholder=\\\"Enter the Brand/Designer\\\"]\")",
+            "status": "ok",
+            "ms": 166,
+            "resolved": {
+              "role": "textbox",
+              "name": "Enter the Brand/Designer",
+              "ref": "e4"
+            }
+          },
+          {
+            "line": 7,
+            "column": 3,
+            "action": "click",
+            "locator": "locator(\".listing-editor-toggle-link\")",
+            "status": "failed",
+            "ms": 77,
+            "resolved": {
+              "role": "link",
+              "name": "show details",
+              "ref": "e0"
+            },
+            "error": "line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \"show details\" in scope [\"SECTION\",\"\",null,\"Listing details\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\".listing-editor-toggle-link\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \"visible\" }), locator.isVisible() (as an if condition)"
+          }
+        ],
+        "branches": []
+      }
+    }
+  ],
+  "repair": {
+    "compilerReceipt": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 295,
+      "modelCalls": 0,
+      "failure": "No unique read-back selector for title"
+    },
+    "failure": "No unique read-back selector for title"
+  }
+}
+/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667
+  if (failure) throw new LearnError(receipt, receipt.error!);
+                     ^
+
+LearnError: line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link "show details" in scope ["SECTION","",null,"Listing details",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(".listing-editor-toggle-link").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json.
+    at learnOnce (/home/daniel/CodeProjects/anorha-tray-wt-compiler-20261124/src/platforms/learn-once.ts:667:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async <anonymous> (/home/daniel/CodeProjects/_campaign/form-compiler-2026-11-27/f22-evidence/offline.mts:97:20) {
+  receipt: {
+    startedAt: 1795821062474,
+    runId: 'c1bcb4dd-bf00-4368-b1e1-acbbc867b996',
+    packId: 'poshmark_com',
+    capability: 'create_listing',
+    status: 'failed',
+    steps: [
+      { step: 'hold-browser-claiming', elapsedMs: 0, ok: true },
+      { step: 'preflight', elapsedMs: 1, ok: true },
+      { step: 'prove-listings-before', elapsedMs: 1, ok: true },
+      { step: 'prove-fc-compile', elapsedMs: 317, ok: true },
+      { step: 'model-auth', elapsedMs: 0, ok: true },
+      { step: 'model-probe', elapsedMs: 0, ok: true },
+      { step: 'prove-sol-script-1', elapsedMs: 1, ok: true },
+      { step: 'prove-listings-after-script-1', elapsedMs: 0, ok: true },
+      {
+        step: 'prove-certify-first',
+        elapsedMs: 3258,
+        ok: false,
+        code: 'line 7'
+      },
+      {
+        step: 'prove-sol-script-2',
+        elapsedMs: 1,
+        ok: false,
+        code: 'line 7'
+      },
+      { step: 'drain-before-cleanup', elapsedMs: 0, ok: true }
+    ],
+    listings: [],
+    receiptFile: '/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json',
+    budget: {
+      totalMs: 29040000,
+      heldMs: 3609,
+      claimingCapMs: 900000,
+      workMs: 22950000,
+      cleanupPerListingMs: 2970000,
+      drainMs: 90000,
+      readbackMs: 150000,
+      discoveryMs: 1020000,
+      cleanupAttemptLimit: 2,
+      cleanupAttempts: 0,
+      elapsedMs: 3613
+    },
+    continuation: {
+      params: {
+        title: 'Anorha test - Linen button-down shirt',
+        description: 'Anorha test listing, never published. Relaxed linen button-down, worn twice, no flaws.',
+        size: 'M',
+        brand: 'Madewell',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-001',
+        category: 'Women > Tops > Button Down Shirts',
+        color: 'White',
+        price: '45',
+        originalPrice: '98',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/image-0.png' ]
+      },
+      verifyParams: {
+        title: 'Anorha test - Leather chelsea boots',
+        description: 'Anorha test listing, never published. Brown leather chelsea boots, light wear on soles.',
+        size: '10',
+        brand: 'Blundstone',
+        condition: 'Good',
+        newWithTags: false,
+        sku: 'ANR-TEST-002',
+        category: 'Men > Shoes > Boots',
+        color: 'Brown',
+        price: '120',
+        originalPrice: '230',
+        photoPaths: [ '/dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/image-1.png' ]
+      },
+      createUrl: 'https://poshmark.com/create-listing'
+    },
+    disk: { availableBytes: 3000000000, minimumBytes: 2500000000 },
+    prove: {
+      stage: 'sol-script',
+      posts: 0,
+      commitCandidates: [],
+      commit: null,
+      certify: [
+        {
+          item: 'first',
+          ok: false,
+          fields: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          error: 'line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link "show details" in scope ["SECTION","",null,"Listing details",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(".listing-editor-toggle-link").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition)'
+        }
+      ],
+      repairs: [
+        {
+          session: 0,
+          failure: 'No unique read-back selector for title'
+        },
+        {
+          session: 1,
+          failure: 'line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link "show details" in scope ["SECTION","",null,"Listing details",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(".listing-editor-toggle-link").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition)'
+        }
+      ],
+      dryRuns: { count: 1, limit: 20 },
+      formOpens: { count: 1, limit: 30 },
+      modelCostUsd: 0,
+      fc: {
+        offline: 'unavailable',
+        live: 'skipped',
+        compileMs: 295,
+        modelCalls: 0,
+        failure: 'No unique read-back selector for title'
+      },
+      modelTokens: 0,
+      continuationDoubts: 0,
+      scriptAuthor: 'sol',
+      activeRun: '55195eac-1b0b-4ec1-bc38-4d863b361c44'
+    },
+    discoveryReceipts: [ {}, {} ],
+    beforeSnapshot: { beforeUrls: [], receipt: {} },
+    modelAuth: 'openrouter',
+    error: 'line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link "show details" in scope ["SECTION","",null,"Listing details",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(".listing-editor-toggle-link").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: "visible" }), locator.isVisible() (as an if condition) Receipt: /dev/shm/anorha-f22-tmp/f22-proof-8J6IvV/.ponder/learn-once/c1bcb4dd-bf00-4368-b1e1-acbbc867b996.json.',
+    proveSummary: '{"site":"poshmark_com","stage":"sol-script","posts":0,"commit":null,"commitCandidates":[],"scriptAuthor":"sol","fc":{"offline":"unavailable","live":"skipped","compileMs":295,"modelCalls":0,"failure":"No unique read-back selector for title"},"certify":[{"item":"first","ok":false,"matched":5,"of":14,"mapped":[{"field":"condition","listing":"Good","asked":"Good","onPage":"Select Condition","matches":false},{"field":"newWithTags","listing":false,"asked":"Good","onPage":"Select Condition","matches":false}],"error":"line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \\"show details\\" in scope [\\"SECTION\\",\\"\\",null,\\"Listing details\\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\\".listing-editor-toggle-link\\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\"visible\\" }), locator.isVisible() (as an if condition)"}],"repairs":[{"session":0,"failure":"No unique read-back selector for title"},{"session":1,"failure":"line 7:3: Error: PACK_SCRIPT_UNDECLARED_COMMIT: link \\"show details\\" in scope [\\"SECTION\\",\\"\\",null,\\"Listing details\\",null] could publish, so it was refused and recorded. If it is the post button, declare it as commitControl; nothing was clicked.; call: await page.locator(\\".listing-editor-toggle-link\\").click();; allowed: page.goto(url), page.getByRole(role, { name, exact?, expanded? }), page.getByLabel(text, { exact? }), page.locator(css), locator.getByRole(role, { name, exact?, expanded? }), locator.getByLabel(text, { exact? }), locator.first(), locator.nth(index), locator.click(), locator.fill(value), locator.selectOption(label), locator.setInputFiles(paths), locator.waitFor({ state: \\"visible\\" }), locator.isVisible() (as an if condition)"}],"dryRuns":{"count":1,"limit":20},"formOpens":{"count":1,"limit":30},"modelCostUsd":0,"modelTokens":0,"timingsMs":{"hold-browser-claiming":0,"preflight":1,"listings-before":1,"fc-compile":317,"model-auth":0,"model-probe":0,"sol-script":2,"listings-after-script":0,"certify-first":3258,"drain-before-cleanup":0}}',
+    message: undefined
+  }
+}
+
+Node.js v22.23.3

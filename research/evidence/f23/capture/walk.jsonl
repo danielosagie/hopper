@@ -1,0 +1,17 @@
+{"at":"2026-11-27T23:58:51.086Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"start","load":{"ioAvg10":{"some":33.25,"full":32},"loadAverage":[3.37,7.02,14.75]}}
+{"at":"2026-11-27T23:58:51.654Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"relay-ready","ms":567}
+{"at":"2026-11-27T23:58:51.758Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/health","status":200}
+{"at":"2026-11-27T23:58:51.758Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"browser"}
+{"at":"2026-11-27T23:58:51.934Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/status","status":200}
+{"at":"2026-11-27T23:58:51.939Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/agent/session/status","status":200}
+{"at":"2026-11-27T23:58:51.963Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/agent/session/start","status":200}
+{"at":"2026-11-27T23:58:51.964Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"job-start-request","load":{"ioAvg10":{"some":33.25,"full":32},"loadAverage":[3.37,7.02,14.75]}}
+{"at":"2026-11-27T23:58:51.998Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/browser/job/start","status":200}
+{"at":"2026-11-27T23:58:51.999Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"job-start-finished","ms":35,"load":{"ioAvg10":{"some":33.25,"full":32},"loadAverage":[3.37,7.02,14.75]}}
+{"at":"2026-11-27T23:58:52.093Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/status","status":200}
+{"at":"2026-11-27T23:58:52.093Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"blocked","error":"Error: Owned tab starts at /marketplace. Park it on the entry form for the next job."}
+{"at":"2026-11-27T23:58:52.131Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/browser/job/end","status":200}
+{"at":"2026-11-27T23:58:52.131Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"job-ended","status":200,"ok":true,"parked":true,"parkUrl":"https://www.facebook.com/marketplace/create/item"}
+{"at":"2026-11-27T23:58:52.142Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"route","route":"/agent/session/end","status":200}
+{"at":"2026-11-27T23:58:52.142Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"session-ended","commitClicks":0,"actions":0,"writeRoutes":0}
+{"at":"2026-11-27T23:58:52.143Z","runId":"e10b6fbc-41de-49c0-86f8-4b0f285fb621","event":"end","ms":1057,"load":{"ioAvg10":{"some":35.2,"full":33.81},"loadAverage":[3.37,7.02,14.75]}}

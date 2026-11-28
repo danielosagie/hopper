@@ -1,0 +1,156 @@
+[
+  {
+    "sample": "missing source",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide one URL or sessionId. Use adapter and keepOpen only with a URL.",
+    "fix": "Provide one URL or sessionId. Use adapter and keepOpen only with a URL."
+  },
+  {
+    "sample": "non HTTP URL",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide an HTTP or HTTPS URL without credentials.",
+    "fix": "Provide an HTTP or HTTPS URL without credentials."
+  },
+  {
+    "sample": "URL credentials",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide an HTTP or HTTPS URL without credentials.",
+    "fix": "Provide an HTTP or HTTPS URL without credentials."
+  },
+  {
+    "sample": "two sources",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide one URL or sessionId. Use adapter and keepOpen only with a URL.",
+    "fix": "Provide one URL or sessionId. Use adapter and keepOpen only with a URL."
+  },
+  {
+    "sample": "forbidden destination",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide a permitted read-only page URL.",
+    "fix": "Provide a permitted read-only page URL."
+  },
+  {
+    "sample": "offline URL denial",
+    "http": 403,
+    "code": "offline_only",
+    "message": "Offline mode opens bundled fixtures only.",
+    "fix": "Use a bundled fixture URL or restart Hopper without --offline."
+  },
+  {
+    "sample": "unknown session",
+    "http": 404,
+    "code": "not_found",
+    "message": "Session was not found.",
+    "fix": "Open a session with see and use its new ID."
+  },
+  {
+    "sample": "missing act session",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide the sessionId returned by see.",
+    "fix": "Provide the sessionId returned by see."
+  },
+  {
+    "sample": "unknown act session",
+    "http": 404,
+    "code": "not_found",
+    "message": "Session was not found.",
+    "fix": "Open a session with see and use its new ID."
+  },
+  {
+    "sample": "missing extraction schema",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide a JSON Schema up to 16,000 characters.",
+    "fix": "Provide a JSON Schema up to 16,000 characters."
+  },
+  {
+    "sample": "unsupported schema",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Use explicit JSON Schema types and named properties for extraction.",
+    "fix": "Use explicit JSON Schema types and named properties for extraction."
+  },
+  {
+    "sample": "missing required value",
+    "http": 200,
+    "code": "extraction_incomplete",
+    "message": "The proved values do not satisfy the schema.",
+    "fix": "Check the schema against the visible fields. Configure a local model for fields that rules cannot map."
+  },
+  {
+    "sample": "missing goal",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide a goal with 1 to 500 characters.",
+    "fix": "Provide a goal with 1 to 500 characters."
+  },
+  {
+    "sample": "changed stop boundary",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Set stopAt to \"submit\".",
+    "fix": "Set stopAt to \"submit\"."
+  },
+  {
+    "sample": "unsafe upload",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Select a synthetic fixture for resume.",
+    "fix": "Select a synthetic fixture for resume."
+  },
+  {
+    "sample": "invalid task limit",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Set limit between 1 and 40 applications.",
+    "fix": "Set limit between 1 and 40 applications."
+  },
+  {
+    "sample": "unknown verb",
+    "http": 404,
+    "code": "not_found",
+    "message": "Route was not found.",
+    "fix": "Check the URL or ID and try again."
+  },
+  {
+    "sample": "wrong method",
+    "http": 404,
+    "code": "not_found",
+    "message": "Route was not found.",
+    "fix": "Check the URL or ID and try again."
+  },
+  {
+    "sample": "invalid JSON",
+    "http": 400,
+    "code": "invalid_request",
+    "message": "Provide a JSON object.",
+    "fix": "Provide a JSON object."
+  },
+  {
+    "sample": "oversize body",
+    "http": 413,
+    "code": "request_too_large",
+    "message": "JSON body limit is 256 KiB.",
+    "fix": "Send a JSON body smaller than 256 KiB."
+  },
+  {
+    "sample": "invalid token",
+    "http": 401,
+    "code": "unauthorized",
+    "message": "Provide the local bearer token.",
+    "fix": "Read the local token file and send its contents as a bearer token."
+  },
+  {
+    "sample": "legacy direct submit",
+    "http": 403,
+    "code": "submit_disabled",
+    "message": "Submitting a form requires human approval. This route is disabled.",
+    "fix": "Use run to stop at the submit control for review."
+  }
+]

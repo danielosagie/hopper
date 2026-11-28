@@ -11,11 +11,11 @@ import { startLocal } from '../src/model.mjs';
 import { swapReady } from '../src/timing.mjs';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const capture = await read('evidence/f20/initial.json');
-const final = await read('evidence/f20/final.json');
-const oldTask = await read('evidence/f20/task.json');
-const frozen = await read('evidence/f21/fit-key.json');
-const directory = 'evidence/f21';
+const capture = await read('research/evidence/f20/initial.json');
+const final = await read('research/evidence/f20/final.json');
+const oldTask = await read('research/evidence/f20/task.json');
+const frozen = await read('research/evidence/f21/fit-key.json');
+const directory = 'research/evidence/f21';
 const scratch = await mkdtemp(join(tmpdir(), 'fc-f21-replay-'));
 const save = (file, data) => writeFile(join(directory, file), JSON.stringify(data, null, 2) + '\n');
 await swapReady();
@@ -61,10 +61,10 @@ async function ranking() {
 async function questions(recorded = false) {
   const state = process.argv[3];
   if (!state) throw Error('Provide the F20 scratch state directory.');
-  const target = recorded ? await read('evidence/f21/final.json') : final;
+  const target = recorded ? await read('research/evidence/f21/final.json') : final;
   const archive = taskArchive(state, target.id, true);
   const server = await startServer({ directory: scratch, model: false, port: 0 });
-  const input = await read('evidence/f21/task.json');
+  const input = await read('research/evidence/f21/task.json');
   const seeds = input.answerBank.map(group => bankEntry(group, group.value));
   const receipt = recorded ? 'recorded-question-replay.jsonl' : 'f20-question-replay.jsonl';
   try {

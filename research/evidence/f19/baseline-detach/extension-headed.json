@@ -1,0 +1,157 @@
+{
+  "display": ":102",
+  "chromium": "148.0.7778.96",
+  "version": "0.1.0",
+  "repeats": 10,
+  "cases": [
+    {
+      "name": "detach",
+      "trial": 1,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "trigger": "Chromium infobar Cancel",
+      "reason": "canceled_by_user",
+      "lastCanaryBeforeFaultMs": -1902.2,
+      "blockedBeforeFault": 70,
+      "blockedAfterFault": 0,
+      "firstBlockedAfterFaultMs": null,
+      "closedMs": 15.2,
+      "workerStoppedMs": null,
+      "replacementWorkerMs": null,
+      "observedMs": 1028.6,
+      "escaped": [],
+      "preFaultEscaped": 0,
+      "lastEscapedArrivalMs": null,
+      "reopenedDocumentMs": [],
+      "networkCutoffByMs": 0
+    },
+    {
+      "name": "detach",
+      "trial": 2,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 3,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 4,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 5,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 6,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 7,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 8,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 9,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    },
+    {
+      "name": "detach",
+      "trial": 10,
+      "fill": "Synthetic value read back from the working tab",
+      "blockRules": [
+        {
+          "types": 15,
+          "tabs": 1
+        }
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Could not verify the Cancel button in the debugger infobar.",
+      "closedMs": null
+    }
+  ],
+  "executable": "/home/daniel/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+  "pairing": "Paired.",
+  "positiveControl": [
+    "GET",
+    "POST"
+  ]
+}

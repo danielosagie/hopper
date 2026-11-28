@@ -8,7 +8,7 @@ import { groupQuestions } from '../server/task-questions.mjs';
 import { startLocal } from '../src/model.mjs';
 import { matches } from '../src/prove.mjs';
 
-const directory = process.argv[2] ?? 'evidence/f24';
+const directory = process.argv[2] ?? 'research/evidence/f24';
 const read = name => JSON.parse(readFileSync(join(directory, name + '.json'), 'utf8'));
 const save = (name, data) => writeFileSync(join(directory, name + '.json'), JSON.stringify(data, null, 2) + '\n');
 const rows = name => readFileSync(join(directory, name + '.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);

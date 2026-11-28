@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: product copy states the question or next step directly
+ok 1 - product copy states the question or next step directly
+  ---
+  duration_ms: 27.682115
+  type: 'test'
+  ...
+# (node:822962) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:822962) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the two browser adapters compile and prove the same forms and block writes
+    # Subtest: compares the initial and final views, fingerprint, and field proof
+    ok 1 - compares the initial and final views, fingerprint, and field proof
+      ---
+      duration_ms: 6116.056202
+      type: 'test'
+      ...
+    # Subtest: blocks a submit and a synthetic file upload before they reach a real HTTP server
+    ok 2 - blocks a submit and a synthetic file upload before they reach a real HTTP server
+      ---
+      duration_ms: 1829.450807
+      type: 'test'
+      ...
+    1..2
+ok 2 - the two browser adapters compile and prove the same forms and block writes
+  ---
+  duration_ms: 11261.163448
+  type: 'test'
+  ...
+1..2
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12034.747766

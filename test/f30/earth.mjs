@@ -7,7 +7,7 @@ import { mapUrl, placeUrl } from '../../src/vision-maps.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
 const base = 'https://earth.google.com/web/';
-const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'research/evidence/f30';
 const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const log = row => console.log(JSON.stringify(row));
 const browser = await visionBrowser({ headed: true, videoDir, record: log });

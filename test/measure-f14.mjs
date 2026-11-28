@@ -14,7 +14,7 @@ import { readUrl } from '../src/navigation-guard.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
-const output = 'evidence/f14';
+const output = 'research/evidence/f14';
 const lines = async file => (await readFile(file, 'utf8').catch(error => {
   if (error.code !== 'ENOENT') throw error;
   return '';

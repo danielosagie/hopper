@@ -129,12 +129,12 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
   };
   const insertRecipe = (family, recipe) => run('INSERT OR IGNORE INTO recipes VALUES (?, ?)', family, pack(recipe));
 
-  const f2 = 'evidence/f2';
+  const f2 = 'research/evidence/f2';
   const cacheFiles = folder => optional(() => readdirSync(join(root, folder)));
   if (migrate && !get('SELECT name FROM migrations WHERE name = ?', 'f2-caches') && cacheFiles(f2)) {
     atomic(() => {
-      const manifests = ['fixtures/corpus-f2.json', 'evidence/f2/pilot/corpus.json',
-        'evidence/f2/verification/waymo.json'].flatMap(path => {
+      const manifests = ['fixtures/corpus-f2.json', 'research/evidence/f2/pilot/corpus.json',
+        'research/evidence/f2/verification/waymo.json'].flatMap(path => {
         const entries = optional(() => read(path));
         return Array.isArray(entries) ? entries : [];
       });

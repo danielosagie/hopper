@@ -9,7 +9,7 @@ import { leadCsv, saveLeads } from '../../src/lead-evidence.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 import { visionBrowser } from '../../src/vision-browser.mjs';
 
-const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'research/evidence/f30';
 const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const logger = record => console.log(JSON.stringify(record));
 const candidates = JSON.parse(await readFile(new URL('./leads-input.json', import.meta.url)));

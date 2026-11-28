@@ -4,7 +4,7 @@ import { matches } from '../src/prove.mjs';
 import { bankQuestion } from '../server/task-answer-bank.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const directory = 'evidence/f21';
+const directory = 'research/evidence/f21';
 const rawKey = readFileSync(directory + '/answer-key.json');
 const key = JSON.parse(rawKey);
 const task = read(directory + '/final.json');

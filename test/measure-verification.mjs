@@ -10,10 +10,10 @@ import { bindingRequest, local, verifyWithOpus } from '../src/model.mjs';
 import { clock, measured } from '../src/timing.mjs';
 
 const endpoint = process.argv[2];
-const output = process.argv[3] ?? 'evidence/f7/verification.json';
+const output = process.argv[3] ?? 'research/evidence/f7/verification.json';
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const data = await read('fixtures/profile.json');
-const labels = (await read('evidence/f4/binding-labels.json')).map((field, i) => ({ ...field, id: i + 1, choices: [] }));
+const labels = (await read('research/evidence/f4/binding-labels.json')).map((field, i) => ({ ...field, id: i + 1, choices: [] }));
 const batches = [...Map.groupBy(labels, field => field.source)];
 const directory = await mkdtemp(join(tmpdir(), 'fc-frozen-'));
 const db = new DatabaseSync(join(directory, 'plans.sqlite'));

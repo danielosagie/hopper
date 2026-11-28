@@ -1,62 +1,47 @@
 # Hopper
 
-Hopper compiles a web page into text and structured controls an agent can read. It applies typed edits, checks the page after each edit, and saves proof in a local dashboard. Verified mappings can be reused on later runs.
+Hopper compiles browser pages into readable text and numbered controls for agents. It applies typed edits, checks the result in the browser, and links each run to its proof.
 
-## Install
+## Quickstart
 
-Use Node.js 22.13 or later. From a Hopper checkout, run:
+From this private checkout on Node.js 22.13 or later, install Hopper and start the fixture server. The first start downloads Chromium if it is absent.
 
-```sh
+```bash install
 npm install -g --install-links .
-hopper
 ```
 
-Hopper downloads Playwright Chromium on the first start. On Linux, install missing Chromium system libraries with `npx playwright install-deps chromium`. Open the printed loopback URL and enter the token from the printed file. Run `hopper demo --port 0` for an offline walkthrough, including a two-step form that stops before submission.
-
-From a packed copy use `npm install -g --install-links ./hopper-0.1.0.tgz`. The unscoped npm registry name belongs to another package.
-
-## Connect an agent
-
-After installing Hopper, add its local executable to Claude Code or Codex:
-
-```sh
-claude mcp add hopper -- hopper mcp
-codex mcp add hopper -- hopper mcp
+```bash serve
+hopper serve --offline --no-model
 ```
 
-The MCP server starts the local browser service on its first tool call. It returns compact results with dashboard links. Pass `--offline` after `mcp` to open only bundled fixtures. Set `HOPPER_URL` to connect to a running Hopper service. [MCP tools and SDK](docs/USAGE.md#sdk-and-http-api)
+In a second terminal at the checkout:
 
-## Use the SDK
-
-```js
-import { createHopper } from 'hopper';
-
-const hopper = createHopper({ token });
-const page = await hopper.see(formUrl);
-if (page.ok) {
-  const { sessionId, json } = page.data;
-  const firstName = json.find(field => field.label === 'First name');
-  if (firstName) await hopper.act(sessionId, [{ op: 'fill', id: firstName.id, value: 'Taylor' }]);
-  await hopper.close(sessionId);
-}
-const draft = await hopper.run('Fill the application and stop before submit', {
-  url: formUrl, data: { first: 'Taylor', email: 'test@example.com' }, stopAt: 'submit',
-});
-const price = await hopper.extract(listingUrl, {
-  type: 'object', properties: { price: { type: 'number' } }, required: ['price'],
-});
+```bash
+hopper see https://fixture.invalid/wizard
+hopper run 'Open the first Engineer job at this company, fill the application with this profile, stop before submit.' \
+  --url https://jobs.lever.co/f8-fixture --data examples/lib/profile.json
 ```
 
-Use `run` with job-board `sources` and an application `limit` for background work that resumes after restart. The dashboard shows progress, proof and unanswered fields.
+Run the example scripts from a checkout with `npm ci` complete.
 
-## Models
+| Verb | Example |
+| --- | --- |
+| `see` | `hopper see https://fixture.invalid/wizard` |
+| `act` | `node examples/fill-dry.mjs` fills Title. |
+| `run` | `node examples/multi-step.mjs` stops at Submit application. |
+| `extract` | `node examples/extract-product.mjs` reads a numeric price. |
 
-Hopper starts with rules and cached mappings. With no model it can read known page fields, apply typed edits, and follow built-in navigation rules. An unfamiliar layout or question can leave values or answers missing. A loopback llama.cpp server can also interpret unfamiliar navigation goals and extraction layouts. Hosted models only propose form bindings from labels, keys, and types. [Model setup](docs/USAGE.md#models)
+## Use it from Claude Code or Codex
 
-## Browser adapters and safety
+- `claude mcp add hopper -- hopper mcp`
+- `codex mcp add hopper -- hopper mcp`
 
-Headless Chromium runs in a disposable context. The extension can use a signed-in dedicated profile or attach to one open tab for a supervised run. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs typed intents with its own browser actor. [Adapter setup](docs/USAGE.md#browser-adapters-and-integrations) · [Architecture](docs/ARCHITECTURE.md)
+## Modes and safety
 
-Hopper checks robots.txt for agent-selected documents and bulk reads. Browser fences block public writes, and runs stop before submission. Only registered loopback fixtures can submit, with a separate approver credential and one approved click and POST. [Threat model](THREAT-MODEL.md)
+[Headless, attach a tab, dedicated profile, and hosted](docs/modes.md).
 
-Five cached extractions in the F18 measurements took a median 63 ms with zero model calls. Local ShowUI hit 13 of 20 screenshot targets at a median 0.53 seconds in F33. [System measurements](docs/reports/REPORT-F18.md#final-system-table) · [Vision measurements](docs/reports/REPORT-F33.md#grounding)
+- Hopper checks robots.txt for agent-selected pages and bulk reads.
+- Browser fences block public writes, and runs stop at submit.
+- Only registered loopback fixtures can submit with separate approval. [Threat model](docs/safety.md)
+
+[Quickstart](docs/quickstart.md) · [Concepts](docs/concepts.md) · [API](docs/api.md) · [MCP](docs/mcp.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md)

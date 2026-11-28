@@ -10,7 +10,7 @@ import { createClient } from '../sdk/index.mjs';
 import { profile } from '../fixtures/f8/demo.mjs';
 import { clock, pause } from '../src/timing.mjs';
 
-const output = resolve(process.argv[2] ?? 'evidence/f10');
+const output = resolve(process.argv[2] ?? 'research/evidence/f10');
 const directory = await mkdtemp(join(tmpdir(), 'fc-f10-demo-capture-'));
 await mkdir(output, { recursive: true });
 const timer = clock();

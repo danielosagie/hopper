@@ -1,0 +1,1633 @@
+{
+  "chromium": "148.0.7778.96",
+  "evidence": [
+    {
+      "adapter": "playwright",
+      "name": "listing",
+      "proposal": {
+        "id": "99a91850-6b55-4e18-8faa-707ab95bad41",
+        "runId": "99a91850-6b55-4e18-8faa-707ab95bad41",
+        "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+        "fingerprint": "434d83bdbef534521a5bf18814e00a7ae93a81b6fc7718bcb8efb6379892537b",
+        "control": {
+          "role": "button",
+          "label": "Publish listing",
+          "locator": "#fixture-commit",
+          "structuralKey": [
+            [
+              "body",
+              1
+            ],
+            [
+              "main",
+              0
+            ],
+            [
+              "form",
+              0
+            ],
+            [
+              "section",
+              1
+            ],
+            [
+              "button",
+              3
+            ]
+          ]
+        },
+        "proofHash": "f01dced7cf4632f5541815cab701bf2e9d79436e6f93ec95d83fd0bcc18de882",
+        "proof": {
+          "rows": [
+            {
+              "id": 1,
+              "key": "title",
+              "label": "Title",
+              "required": true,
+              "kind": "text",
+              "asked": "Fixture shirt",
+              "onPage": "Fixture shirt",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 2,
+              "key": "description",
+              "label": "Description",
+              "required": true,
+              "kind": "text",
+              "asked": "Synthetic listing",
+              "onPage": "Synthetic listing",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 1,
+              "key": "price",
+              "label": "Price",
+              "required": true,
+              "kind": "text",
+              "asked": 35,
+              "onPage": "35",
+              "match": true,
+              "step": 2
+            }
+          ],
+          "values": [
+            [
+              "title",
+              "input",
+              "text",
+              "Fixture shirt",
+              false
+            ],
+            [
+              "description",
+              "textarea",
+              "textarea",
+              "Synthetic listing",
+              false
+            ],
+            [
+              "price",
+              "input",
+              "number",
+              "35",
+              false
+            ],
+            [
+              "sku",
+              "input",
+              "text",
+              "",
+              false
+            ]
+          ]
+        },
+        "document": {
+          "markup": "<html><head><meta charset=\"utf-8\"><title>Publish listing</title></head><body><main>\n          <form action=\"/fixtures/approval/listing/publish\" method=\"post\">\n            <section id=\"fixture-first\" hidden=\"\"><h1>Details</h1><label>Title <input name=\"title\" required=\"\"></label><label for=\"description\">Description</label><textarea id=\"description\" name=\"description\" required=\"\"></textarea><button id=\"fixture-next\" type=\"button\">Continue</button></section>\n            <section id=\"fixture-second\"><h1>Review</h1><label>Price <input name=\"price\" type=\"number\" min=\"0\" required=\"\"></label><label>SKU <input name=\"sku\"></label>\n              <button id=\"fixture-commit\" type=\"submit\">Publish listing</button></section>\n          </form></main><script>\n            document.getElementById('fixture-next').onclick = () => {\n              document.getElementById('fixture-first').hidden = true;\n              document.getElementById('fixture-second').hidden = false;\n            };\n            \n          </script></body></html>",
+          "endpoint": "/fixtures/approval/listing/publish",
+          "method": "post",
+          "standard": true
+        },
+        "screenshot": "/v1/runs/99a91850-6b55-4e18-8faa-707ab95bad41/screenshots/10"
+      },
+      "dry": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "submits": 0,
+            "blockedClicks": 0,
+            "continuations": 1,
+            "approvedSubmits": 0,
+            "approvedClicks": 0,
+            "clicks": [
+              {
+                "targets": [
+                  {
+                    "tag": "button",
+                    "id": "fixture-next",
+                    "submit": false,
+                    "ambiguous": false,
+                    "labels": [
+                      "Continue"
+                    ],
+                    "attrs": [
+                      "fixture-next"
+                    ]
+                  }
+                ],
+                "continuation": true
+              }
+            ],
+            "commitClicks": 0,
+            "fixtureCommitClicks": null
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0,
+        "approvedClicks": 0,
+        "approvedSubmits": 0
+      },
+      "proof": [
+        {
+          "id": 1,
+          "key": "title",
+          "label": "Title",
+          "required": true,
+          "kind": "text",
+          "asked": "Fixture shirt",
+          "onPage": "Fixture shirt",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 2,
+          "key": "description",
+          "label": "Description",
+          "required": true,
+          "kind": "text",
+          "asked": "Synthetic listing",
+          "onPage": "Synthetic listing",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 1,
+          "key": "price",
+          "label": "Price",
+          "required": true,
+          "kind": "text",
+          "asked": 35,
+          "onPage": "35",
+          "match": true,
+          "step": 2
+        }
+      ],
+      "events": [
+        {
+          "sequence": 11,
+          "phase": "approval",
+          "approval": {
+            "proposalId": "99a91850-6b55-4e18-8faa-707ab95bad41",
+            "issuedAt": "2026-11-27T21:22:49.086Z",
+            "expiresAt": "2026-11-27T21:23:04.086Z",
+            "ttlMs": 15000
+          },
+          "actions": []
+        },
+        {
+          "sequence": 12,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "99a91850-6b55-4e18-8faa-707ab95bad41",
+            "at": "2026-11-27T21:22:49.105Z",
+            "approvalAgeMs": 19.479411000000255,
+            "status": "committed",
+            "reproof": {
+              "ms": 8.46,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 2/1389 839393",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 4/1389 839393",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              }
+            },
+            "audit": {
+              "ms": 14.16,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 6/1389 839393",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 4/1380 839393",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              }
+            },
+            "browser": {
+              "requests": [
+                {
+                  "method": "GET",
+                  "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+                  "resource": "Document",
+                  "frozen": false,
+                  "teardown": false,
+                  "optionRead": false,
+                  "possibleSubmit": false,
+                  "outcome": "allowed"
+                }
+              ],
+              "teardownRequests": 0,
+              "frames": [
+                {
+                  "submits": 0,
+                  "blockedClicks": 0,
+                  "continuations": 1,
+                  "approvedSubmits": 1,
+                  "approvedClicks": 1,
+                  "clicks": [
+                    {
+                      "targets": [
+                        {
+                          "tag": "button",
+                          "id": "fixture-next",
+                          "submit": false,
+                          "ambiguous": false,
+                          "labels": [
+                            "Continue"
+                          ],
+                          "attrs": [
+                            "fixture-next"
+                          ]
+                        }
+                      ],
+                      "continuation": true
+                    },
+                    {
+                      "targets": [
+                        {
+                          "tag": "button",
+                          "id": "fixture-commit",
+                          "submit": true,
+                          "ambiguous": false,
+                          "labels": [
+                            "Publish listing"
+                          ],
+                          "attrs": [
+                            "fixture-commit"
+                          ]
+                        }
+                      ],
+                      "continuation": false,
+                      "approved": true
+                    }
+                  ],
+                  "commitClicks": 0,
+                  "fixtureCommitClicks": null
+                }
+              ],
+              "graphqlReadsReleased": 0,
+              "optionReadsReleased": 0,
+              "commitClicks": 0,
+              "blockedFormSubmits": 0,
+              "submits": 0,
+              "verified": true,
+              "submitEndpointRequests": 0,
+              "submitEndpointBlocked": 0,
+              "writesReleased": 0,
+              "frozenRequestsReleased": 0,
+              "approvedClicks": 1,
+              "approvedSubmits": 1
+            },
+            "network": {
+              "method": "POST",
+              "url": "http://127.0.0.1:45539/fixtures/approval/listing/publish",
+              "outcome": "confirmed",
+              "payloadHash": "3b43abb514f8cc4a43f7b791f3eba6e0b58a4012ec46627a707c7333c6c7099f",
+              "status": 204,
+              "timing": {
+                "ms": 4.48,
+                "start": {
+                  "loadavg": "4.85 6.38 6.90 5/1380 839393",
+                  "ioAvg10": {
+                    "some": 8.72,
+                    "full": 7.37
+                  }
+                },
+                "end": {
+                  "loadavg": "4.85 6.38 6.90 2/1378 839393",
+                  "ioAvg10": {
+                    "some": 8.72,
+                    "full": 7.37
+                  }
+                }
+              }
+            }
+          },
+          "actions": []
+        },
+        {
+          "sequence": 13,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "99a91850-6b55-4e18-8faa-707ab95bad41",
+            "at": "2026-11-27T21:22:49.112Z",
+            "status": "refused",
+            "error": "approval_used"
+          },
+          "actions": []
+        }
+      ],
+      "arrivals": [
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:45539/fixtures/approval/listing/publish",
+          "fields": [
+            [
+              "title",
+              "Fixture shirt"
+            ],
+            [
+              "description",
+              "Synthetic listing"
+            ],
+            [
+              "price",
+              "35"
+            ],
+            [
+              "sku",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "adapter": "playwright",
+      "name": "application",
+      "proposal": {
+        "id": "82318fc2-1cb4-4423-b518-fb4900ea3c16",
+        "runId": "82318fc2-1cb4-4423-b518-fb4900ea3c16",
+        "url": "http://127.0.0.1:45539/fixtures/approval/application",
+        "fingerprint": "5ae51c3045c34789a780a0d07b230253f41ad964785dc9dc99db5cdf21d70e12",
+        "control": {
+          "role": "button",
+          "label": "Submit application",
+          "locator": "#fixture-commit",
+          "structuralKey": [
+            [
+              "body",
+              1
+            ],
+            [
+              "main",
+              0
+            ],
+            [
+              "form",
+              0
+            ],
+            [
+              "section",
+              1
+            ],
+            [
+              "button",
+              3
+            ]
+          ]
+        },
+        "proofHash": "16aef95bee1241801a92aff826f98cc26a39ce58a4da22e08dca21eba1a25aaa",
+        "proof": {
+          "rows": [
+            {
+              "id": 1,
+              "key": "first",
+              "label": "First name",
+              "required": true,
+              "kind": "text",
+              "asked": "Taylor",
+              "onPage": "Taylor",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 2,
+              "key": "last",
+              "label": "Last name",
+              "required": true,
+              "kind": "text",
+              "asked": "Fixture",
+              "onPage": "Fixture",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 1,
+              "key": "email",
+              "label": "Email",
+              "required": true,
+              "kind": "text",
+              "asked": "applicant@example.test",
+              "onPage": "applicant@example.test",
+              "match": true,
+              "step": 2
+            },
+            {
+              "id": 2,
+              "key": "website",
+              "label": "Portfolio URL",
+              "required": false,
+              "kind": "text",
+              "asked": "https://example.test/",
+              "onPage": "https://example.test/",
+              "match": true,
+              "step": 2
+            }
+          ],
+          "values": [
+            [
+              "first",
+              "input",
+              "text",
+              "Taylor",
+              false
+            ],
+            [
+              "last",
+              "input",
+              "text",
+              "Fixture",
+              false
+            ],
+            [
+              "email",
+              "input",
+              "email",
+              "applicant@example.test",
+              false
+            ],
+            [
+              "website",
+              "input",
+              "url",
+              "https://example.test/",
+              false
+            ]
+          ]
+        },
+        "document": {
+          "markup": "<html><head><meta charset=\"utf-8\"><title>Submit application</title></head><body><main>\n          <form action=\"/fixtures/approval/application/submit\" method=\"post\">\n            <section id=\"fixture-first\" hidden=\"\"><h1>Details</h1><label>First name <input name=\"first\" required=\"\"></label><label>Last name <input name=\"last\" required=\"\"></label><button id=\"fixture-next\" type=\"button\">Continue</button></section>\n            <section id=\"fixture-second\"><h1>Review</h1><label>Email <input name=\"email\" type=\"email\" required=\"\"></label><label>Portfolio URL <input name=\"website\" type=\"url\"></label>\n              <button id=\"fixture-commit\" type=\"submit\">Submit application</button></section>\n          </form></main><script>\n            document.getElementById('fixture-next').onclick = () => {\n              document.getElementById('fixture-first').hidden = true;\n              document.getElementById('fixture-second').hidden = false;\n            };\n            \n          </script></body></html>",
+          "endpoint": "/fixtures/approval/application/submit",
+          "method": "post",
+          "standard": true
+        },
+        "screenshot": "/v1/runs/82318fc2-1cb4-4423-b518-fb4900ea3c16/screenshots/11"
+      },
+      "dry": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:45539/fixtures/approval/application",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "submits": 0,
+            "blockedClicks": 0,
+            "continuations": 1,
+            "approvedSubmits": 0,
+            "approvedClicks": 0,
+            "clicks": [
+              {
+                "targets": [
+                  {
+                    "tag": "button",
+                    "id": "fixture-next",
+                    "submit": false,
+                    "ambiguous": false,
+                    "labels": [
+                      "Continue"
+                    ],
+                    "attrs": [
+                      "fixture-next"
+                    ]
+                  }
+                ],
+                "continuation": true
+              }
+            ],
+            "commitClicks": 0,
+            "fixtureCommitClicks": null
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0,
+        "approvedClicks": 0,
+        "approvedSubmits": 0
+      },
+      "proof": [
+        {
+          "id": 1,
+          "key": "first",
+          "label": "First name",
+          "required": true,
+          "kind": "text",
+          "asked": "Taylor",
+          "onPage": "Taylor",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 2,
+          "key": "last",
+          "label": "Last name",
+          "required": true,
+          "kind": "text",
+          "asked": "Fixture",
+          "onPage": "Fixture",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 1,
+          "key": "email",
+          "label": "Email",
+          "required": true,
+          "kind": "text",
+          "asked": "applicant@example.test",
+          "onPage": "applicant@example.test",
+          "match": true,
+          "step": 2
+        },
+        {
+          "id": 2,
+          "key": "website",
+          "label": "Portfolio URL",
+          "required": false,
+          "kind": "text",
+          "asked": "https://example.test/",
+          "onPage": "https://example.test/",
+          "match": true,
+          "step": 2
+        }
+      ],
+      "events": [
+        {
+          "sequence": 12,
+          "phase": "approval",
+          "approval": {
+            "proposalId": "82318fc2-1cb4-4423-b518-fb4900ea3c16",
+            "issuedAt": "2026-11-27T21:22:49.285Z",
+            "expiresAt": "2026-11-27T21:23:04.285Z",
+            "ttlMs": 15000
+          },
+          "actions": []
+        },
+        {
+          "sequence": 13,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "82318fc2-1cb4-4423-b518-fb4900ea3c16",
+            "at": "2026-11-27T21:22:49.289Z",
+            "approvalAgeMs": 4.269602999999734,
+            "status": "committed",
+            "reproof": {
+              "ms": 3.5,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 1/1389 839404",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 1/1389 839404",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              }
+            },
+            "audit": {
+              "ms": 14.3,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 1/1389 839404",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 3/1380 839404",
+                "ioAvg10": {
+                  "some": 8.72,
+                  "full": 7.37
+                }
+              }
+            },
+            "browser": {
+              "requests": [
+                {
+                  "method": "GET",
+                  "url": "http://127.0.0.1:45539/fixtures/approval/application",
+                  "resource": "Document",
+                  "frozen": false,
+                  "teardown": false,
+                  "optionRead": false,
+                  "possibleSubmit": false,
+                  "outcome": "allowed"
+                }
+              ],
+              "teardownRequests": 0,
+              "frames": [
+                {
+                  "submits": 0,
+                  "blockedClicks": 0,
+                  "continuations": 1,
+                  "approvedSubmits": 1,
+                  "approvedClicks": 1,
+                  "clicks": [
+                    {
+                      "targets": [
+                        {
+                          "tag": "button",
+                          "id": "fixture-next",
+                          "submit": false,
+                          "ambiguous": false,
+                          "labels": [
+                            "Continue"
+                          ],
+                          "attrs": [
+                            "fixture-next"
+                          ]
+                        }
+                      ],
+                      "continuation": true
+                    },
+                    {
+                      "targets": [
+                        {
+                          "tag": "button",
+                          "id": "fixture-commit",
+                          "submit": true,
+                          "ambiguous": false,
+                          "labels": [
+                            "Submit application"
+                          ],
+                          "attrs": [
+                            "fixture-commit"
+                          ]
+                        }
+                      ],
+                      "continuation": false,
+                      "approved": true
+                    }
+                  ],
+                  "commitClicks": 0,
+                  "fixtureCommitClicks": null
+                }
+              ],
+              "graphqlReadsReleased": 0,
+              "optionReadsReleased": 0,
+              "commitClicks": 0,
+              "blockedFormSubmits": 0,
+              "submits": 0,
+              "verified": true,
+              "submitEndpointRequests": 0,
+              "submitEndpointBlocked": 0,
+              "writesReleased": 0,
+              "frozenRequestsReleased": 0,
+              "approvedClicks": 1,
+              "approvedSubmits": 1
+            },
+            "network": {
+              "method": "POST",
+              "url": "http://127.0.0.1:45539/fixtures/approval/application/submit",
+              "outcome": "confirmed",
+              "payloadHash": "815068dec58884bdc320faa2806a7a03e7f875305e35d800770062fa90764241",
+              "status": 204,
+              "timing": {
+                "ms": 1.34,
+                "start": {
+                  "loadavg": "4.85 6.38 6.90 2/1380 839404",
+                  "ioAvg10": {
+                    "some": 8.72,
+                    "full": 7.37
+                  }
+                },
+                "end": {
+                  "loadavg": "4.85 6.38 6.90 2/1380 839404",
+                  "ioAvg10": {
+                    "some": 8.72,
+                    "full": 7.37
+                  }
+                }
+              }
+            }
+          },
+          "actions": []
+        },
+        {
+          "sequence": 14,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "82318fc2-1cb4-4423-b518-fb4900ea3c16",
+            "at": "2026-11-27T21:22:49.290Z",
+            "status": "refused",
+            "error": "approval_used"
+          },
+          "actions": []
+        }
+      ],
+      "arrivals": [
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:45539/fixtures/approval/application/submit",
+          "fields": [
+            [
+              "first",
+              "Taylor"
+            ],
+            [
+              "last",
+              "Fixture"
+            ],
+            [
+              "email",
+              "applicant@example.test"
+            ],
+            [
+              "website",
+              "https://example.test/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "adapter": "extension",
+      "name": "listing",
+      "proposal": {
+        "id": "7ff511e2-9bf5-4f30-a2ae-1909004cce9f",
+        "runId": "7ff511e2-9bf5-4f30-a2ae-1909004cce9f",
+        "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+        "fingerprint": "438ab8c3a338c334e8f2010c00b68b3ffdb0092fff0c0a0a5a003300010076ec",
+        "control": {
+          "label": "Publish listing",
+          "locator": "#fixture-commit",
+          "role": "button",
+          "structuralKey": [
+            [
+              "body",
+              1
+            ],
+            [
+              "main",
+              0
+            ],
+            [
+              "form",
+              0
+            ],
+            [
+              "section",
+              1
+            ],
+            [
+              "button",
+              3
+            ]
+          ]
+        },
+        "proofHash": "f01dced7cf4632f5541815cab701bf2e9d79436e6f93ec95d83fd0bcc18de882",
+        "proof": {
+          "rows": [
+            {
+              "id": 1,
+              "key": "title",
+              "label": "Title",
+              "required": true,
+              "kind": "text",
+              "asked": "Fixture shirt",
+              "onPage": "Fixture shirt",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 2,
+              "key": "description",
+              "label": "Description",
+              "required": true,
+              "kind": "text",
+              "asked": "Synthetic listing",
+              "onPage": "Synthetic listing",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 1,
+              "key": "price",
+              "label": "Price",
+              "required": true,
+              "kind": "text",
+              "asked": 35,
+              "onPage": "35",
+              "match": true,
+              "step": 2
+            }
+          ],
+          "values": [
+            [
+              "title",
+              "input",
+              "text",
+              "Fixture shirt",
+              false
+            ],
+            [
+              "description",
+              "textarea",
+              "textarea",
+              "Synthetic listing",
+              false
+            ],
+            [
+              "price",
+              "input",
+              "number",
+              "35",
+              false
+            ],
+            [
+              "sku",
+              "input",
+              "text",
+              "",
+              false
+            ]
+          ]
+        },
+        "document": {
+          "markup": "<html data-fc-network-sealed=\"\"><head><meta charset=\"utf-8\"><title>Publish listing</title></head><body><main>\n          <form action=\"/fixtures/approval/listing/publish\" method=\"post\">\n            <section id=\"fixture-first\" hidden=\"\"><h1>Details</h1><label>Title <input name=\"title\" required=\"\"></label><label for=\"description\">Description</label><textarea id=\"description\" name=\"description\" required=\"\"></textarea><button id=\"fixture-next\" type=\"button\">Continue</button></section>\n            <section id=\"fixture-second\"><h1>Review</h1><label>Price <input name=\"price\" type=\"number\" min=\"0\" required=\"\"></label><label>SKU <input name=\"sku\"></label>\n              <button id=\"fixture-commit\" type=\"submit\">Publish listing</button></section>\n          </form></main><script>\n            document.getElementById('fixture-next').onclick = () => {\n              document.getElementById('fixture-first').hidden = true;\n              document.getElementById('fixture-second').hidden = false;\n            };\n            \n          </script></body></html>",
+          "endpoint": "/fixtures/approval/listing/publish",
+          "method": "post",
+          "standard": true
+        },
+        "screenshot": "/v1/runs/7ff511e2-9bf5-4f30-a2ae-1909004cce9f/screenshots/10"
+      },
+      "dry": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "approvedClicks": 0,
+            "approvedSubmits": 0,
+            "blockedClicks": 0,
+            "clicks": [
+              {
+                "continuation": true,
+                "targets": [
+                  {
+                    "ambiguous": false,
+                    "attrs": [
+                      "fixture-next"
+                    ],
+                    "id": "fixture-next",
+                    "labels": [
+                      "Continue"
+                    ],
+                    "submit": false,
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "commitClicks": 0,
+            "continuations": 1,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0,
+        "approvedClicks": 0,
+        "approvedSubmits": 0
+      },
+      "proof": [
+        {
+          "id": 1,
+          "key": "title",
+          "label": "Title",
+          "required": true,
+          "kind": "text",
+          "asked": "Fixture shirt",
+          "onPage": "Fixture shirt",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 2,
+          "key": "description",
+          "label": "Description",
+          "required": true,
+          "kind": "text",
+          "asked": "Synthetic listing",
+          "onPage": "Synthetic listing",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 1,
+          "key": "price",
+          "label": "Price",
+          "required": true,
+          "kind": "text",
+          "asked": 35,
+          "onPage": "35",
+          "match": true,
+          "step": 2
+        }
+      ],
+      "events": [
+        {
+          "sequence": 11,
+          "phase": "approval",
+          "approval": {
+            "proposalId": "7ff511e2-9bf5-4f30-a2ae-1909004cce9f",
+            "issuedAt": "2026-11-27T21:22:49.495Z",
+            "expiresAt": "2026-11-27T21:23:04.495Z",
+            "ttlMs": 15000
+          },
+          "actions": []
+        },
+        {
+          "sequence": 12,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "7ff511e2-9bf5-4f30-a2ae-1909004cce9f",
+            "at": "2026-11-27T21:22:49.497Z",
+            "approvalAgeMs": 2.6573010000001887,
+            "status": "committed",
+            "reproof": {
+              "ms": 3.59,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 2/1390 839416",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 1/1390 839416",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              }
+            },
+            "audit": {
+              "ms": 20.26,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 1/1390 839416",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 2/1380 839416",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              }
+            },
+            "browser": {
+              "requests": [
+                {
+                  "method": "GET",
+                  "url": "http://127.0.0.1:45539/fixtures/approval/listing",
+                  "resource": "Document",
+                  "frozen": false,
+                  "teardown": false,
+                  "optionRead": false,
+                  "possibleSubmit": false,
+                  "outcome": "allowed"
+                }
+              ],
+              "teardownRequests": 0,
+              "frames": [
+                {
+                  "approvedClicks": 1,
+                  "approvedSubmits": 1,
+                  "blockedClicks": 0,
+                  "clicks": [
+                    {
+                      "continuation": true,
+                      "targets": [
+                        {
+                          "ambiguous": false,
+                          "attrs": [
+                            "fixture-next"
+                          ],
+                          "id": "fixture-next",
+                          "labels": [
+                            "Continue"
+                          ],
+                          "submit": false,
+                          "tag": "button"
+                        }
+                      ]
+                    },
+                    {
+                      "approved": true,
+                      "continuation": false,
+                      "targets": [
+                        {
+                          "ambiguous": false,
+                          "attrs": [
+                            "fixture-commit"
+                          ],
+                          "id": "fixture-commit",
+                          "labels": [
+                            "Publish listing"
+                          ],
+                          "submit": true,
+                          "tag": "button"
+                        }
+                      ]
+                    }
+                  ],
+                  "commitClicks": 0,
+                  "continuations": 1,
+                  "fixtureCommitClicks": null,
+                  "submits": 0
+                }
+              ],
+              "graphqlReadsReleased": 0,
+              "optionReadsReleased": 0,
+              "commitClicks": 0,
+              "blockedFormSubmits": 0,
+              "submits": 0,
+              "verified": true,
+              "submitEndpointRequests": 0,
+              "submitEndpointBlocked": 0,
+              "writesReleased": 0,
+              "frozenRequestsReleased": 0,
+              "approvedClicks": 1,
+              "approvedSubmits": 1
+            },
+            "network": {
+              "method": "POST",
+              "url": "http://127.0.0.1:45539/fixtures/approval/listing/publish",
+              "outcome": "confirmed",
+              "payloadHash": "3b43abb514f8cc4a43f7b791f3eba6e0b58a4012ec46627a707c7333c6c7099f",
+              "status": 204,
+              "timing": {
+                "ms": 1.44,
+                "start": {
+                  "loadavg": "4.85 6.38 6.90 2/1380 839416",
+                  "ioAvg10": {
+                    "some": 13.12,
+                    "full": 10.75
+                  }
+                },
+                "end": {
+                  "loadavg": "4.85 6.38 6.90 2/1380 839416",
+                  "ioAvg10": {
+                    "some": 13.12,
+                    "full": 10.75
+                  }
+                }
+              }
+            }
+          },
+          "actions": []
+        },
+        {
+          "sequence": 13,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "7ff511e2-9bf5-4f30-a2ae-1909004cce9f",
+            "at": "2026-11-27T21:22:49.498Z",
+            "status": "refused",
+            "error": "approval_used"
+          },
+          "actions": []
+        }
+      ],
+      "arrivals": [
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:45539/fixtures/approval/listing/publish",
+          "fields": [
+            [
+              "title",
+              "Fixture shirt"
+            ],
+            [
+              "description",
+              "Synthetic listing"
+            ],
+            [
+              "price",
+              "35"
+            ],
+            [
+              "sku",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "adapter": "extension",
+      "name": "application",
+      "proposal": {
+        "id": "3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b",
+        "runId": "3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b",
+        "url": "http://127.0.0.1:45539/fixtures/approval/application",
+        "fingerprint": "c76c7ebc7a86a240f814c60275477d7caeadc8aa60d49232bf4315a500f3e22e",
+        "control": {
+          "label": "Submit application",
+          "locator": "#fixture-commit",
+          "role": "button",
+          "structuralKey": [
+            [
+              "body",
+              1
+            ],
+            [
+              "main",
+              0
+            ],
+            [
+              "form",
+              0
+            ],
+            [
+              "section",
+              1
+            ],
+            [
+              "button",
+              3
+            ]
+          ]
+        },
+        "proofHash": "16aef95bee1241801a92aff826f98cc26a39ce58a4da22e08dca21eba1a25aaa",
+        "proof": {
+          "rows": [
+            {
+              "id": 1,
+              "key": "first",
+              "label": "First name",
+              "required": true,
+              "kind": "text",
+              "asked": "Taylor",
+              "onPage": "Taylor",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 2,
+              "key": "last",
+              "label": "Last name",
+              "required": true,
+              "kind": "text",
+              "asked": "Fixture",
+              "onPage": "Fixture",
+              "match": true,
+              "step": 1
+            },
+            {
+              "id": 1,
+              "key": "email",
+              "label": "Email",
+              "required": true,
+              "kind": "text",
+              "asked": "applicant@example.test",
+              "onPage": "applicant@example.test",
+              "match": true,
+              "step": 2
+            },
+            {
+              "id": 2,
+              "key": "website",
+              "label": "Portfolio URL",
+              "required": false,
+              "kind": "text",
+              "asked": "https://example.test/",
+              "onPage": "https://example.test/",
+              "match": true,
+              "step": 2
+            }
+          ],
+          "values": [
+            [
+              "first",
+              "input",
+              "text",
+              "Taylor",
+              false
+            ],
+            [
+              "last",
+              "input",
+              "text",
+              "Fixture",
+              false
+            ],
+            [
+              "email",
+              "input",
+              "email",
+              "applicant@example.test",
+              false
+            ],
+            [
+              "website",
+              "input",
+              "url",
+              "https://example.test/",
+              false
+            ]
+          ]
+        },
+        "document": {
+          "markup": "<html data-fc-network-sealed=\"\"><head><meta charset=\"utf-8\"><title>Submit application</title></head><body><main>\n          <form action=\"/fixtures/approval/application/submit\" method=\"post\">\n            <section id=\"fixture-first\" hidden=\"\"><h1>Details</h1><label>First name <input name=\"first\" required=\"\"></label><label>Last name <input name=\"last\" required=\"\"></label><button id=\"fixture-next\" type=\"button\">Continue</button></section>\n            <section id=\"fixture-second\"><h1>Review</h1><label>Email <input name=\"email\" type=\"email\" required=\"\"></label><label>Portfolio URL <input name=\"website\" type=\"url\"></label>\n              <button id=\"fixture-commit\" type=\"submit\">Submit application</button></section>\n          </form></main><script>\n            document.getElementById('fixture-next').onclick = () => {\n              document.getElementById('fixture-first').hidden = true;\n              document.getElementById('fixture-second').hidden = false;\n            };\n            \n          </script></body></html>",
+          "endpoint": "/fixtures/approval/application/submit",
+          "method": "post",
+          "standard": true
+        },
+        "screenshot": "/v1/runs/3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b/screenshots/11"
+      },
+      "dry": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1:45539/fixtures/approval/application",
+            "resource": "Document",
+            "frozen": false,
+            "teardown": false,
+            "optionRead": false,
+            "possibleSubmit": false,
+            "outcome": "allowed"
+          }
+        ],
+        "teardownRequests": 0,
+        "frames": [
+          {
+            "approvedClicks": 0,
+            "approvedSubmits": 0,
+            "blockedClicks": 0,
+            "clicks": [
+              {
+                "continuation": true,
+                "targets": [
+                  {
+                    "ambiguous": false,
+                    "attrs": [
+                      "fixture-next"
+                    ],
+                    "id": "fixture-next",
+                    "labels": [
+                      "Continue"
+                    ],
+                    "submit": false,
+                    "tag": "button"
+                  }
+                ]
+              }
+            ],
+            "commitClicks": 0,
+            "continuations": 1,
+            "fixtureCommitClicks": null,
+            "submits": 0
+          }
+        ],
+        "graphqlReadsReleased": 0,
+        "optionReadsReleased": 0,
+        "commitClicks": 0,
+        "blockedFormSubmits": 0,
+        "submits": 0,
+        "verified": true,
+        "submitEndpointRequests": 0,
+        "submitEndpointBlocked": 0,
+        "writesReleased": 0,
+        "frozenRequestsReleased": 0,
+        "approvedClicks": 0,
+        "approvedSubmits": 0
+      },
+      "proof": [
+        {
+          "id": 1,
+          "key": "first",
+          "label": "First name",
+          "required": true,
+          "kind": "text",
+          "asked": "Taylor",
+          "onPage": "Taylor",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 2,
+          "key": "last",
+          "label": "Last name",
+          "required": true,
+          "kind": "text",
+          "asked": "Fixture",
+          "onPage": "Fixture",
+          "match": true,
+          "step": 1
+        },
+        {
+          "id": 1,
+          "key": "email",
+          "label": "Email",
+          "required": true,
+          "kind": "text",
+          "asked": "applicant@example.test",
+          "onPage": "applicant@example.test",
+          "match": true,
+          "step": 2
+        },
+        {
+          "id": 2,
+          "key": "website",
+          "label": "Portfolio URL",
+          "required": false,
+          "kind": "text",
+          "asked": "https://example.test/",
+          "onPage": "https://example.test/",
+          "match": true,
+          "step": 2
+        }
+      ],
+      "events": [
+        {
+          "sequence": 12,
+          "phase": "approval",
+          "approval": {
+            "proposalId": "3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b",
+            "issuedAt": "2026-11-27T21:22:49.697Z",
+            "expiresAt": "2026-11-27T21:23:04.697Z",
+            "ttlMs": 15000
+          },
+          "actions": []
+        },
+        {
+          "sequence": 13,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b",
+            "at": "2026-11-27T21:22:49.701Z",
+            "approvalAgeMs": 4.246701999999459,
+            "status": "committed",
+            "reproof": {
+              "ms": 9.23,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 1/1401 839440",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 2/1401 839440",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              }
+            },
+            "audit": {
+              "ms": 25.98,
+              "start": {
+                "loadavg": "4.85 6.38 6.90 2/1401 839440",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              },
+              "end": {
+                "loadavg": "4.85 6.38 6.90 2/1391 839440",
+                "ioAvg10": {
+                  "some": 13.12,
+                  "full": 10.75
+                }
+              }
+            },
+            "browser": {
+              "requests": [
+                {
+                  "method": "GET",
+                  "url": "http://127.0.0.1:45539/fixtures/approval/application",
+                  "resource": "Document",
+                  "frozen": false,
+                  "teardown": false,
+                  "optionRead": false,
+                  "possibleSubmit": false,
+                  "outcome": "allowed"
+                }
+              ],
+              "teardownRequests": 0,
+              "frames": [
+                {
+                  "approvedClicks": 1,
+                  "approvedSubmits": 1,
+                  "blockedClicks": 0,
+                  "clicks": [
+                    {
+                      "continuation": true,
+                      "targets": [
+                        {
+                          "ambiguous": false,
+                          "attrs": [
+                            "fixture-next"
+                          ],
+                          "id": "fixture-next",
+                          "labels": [
+                            "Continue"
+                          ],
+                          "submit": false,
+                          "tag": "button"
+                        }
+                      ]
+                    },
+                    {
+                      "approved": true,
+                      "continuation": false,
+                      "targets": [
+                        {
+                          "ambiguous": false,
+                          "attrs": [
+                            "fixture-commit"
+                          ],
+                          "id": "fixture-commit",
+                          "labels": [
+                            "Submit application"
+                          ],
+                          "submit": true,
+                          "tag": "button"
+                        }
+                      ]
+                    }
+                  ],
+                  "commitClicks": 0,
+                  "continuations": 1,
+                  "fixtureCommitClicks": null,
+                  "submits": 0
+                }
+              ],
+              "graphqlReadsReleased": 0,
+              "optionReadsReleased": 0,
+              "commitClicks": 0,
+              "blockedFormSubmits": 0,
+              "submits": 0,
+              "verified": true,
+              "submitEndpointRequests": 0,
+              "submitEndpointBlocked": 0,
+              "writesReleased": 0,
+              "frozenRequestsReleased": 0,
+              "approvedClicks": 1,
+              "approvedSubmits": 1
+            },
+            "network": {
+              "method": "POST",
+              "url": "http://127.0.0.1:45539/fixtures/approval/application/submit",
+              "outcome": "confirmed",
+              "payloadHash": "815068dec58884bdc320faa2806a7a03e7f875305e35d800770062fa90764241",
+              "status": 204,
+              "timing": {
+                "ms": 1.61,
+                "start": {
+                  "loadavg": "4.85 6.38 6.90 3/1391 839440",
+                  "ioAvg10": {
+                    "some": 13.12,
+                    "full": 10.75
+                  }
+                },
+                "end": {
+                  "loadavg": "4.85 6.38 6.90 7/1391 839440",
+                  "ioAvg10": {
+                    "some": 13.12,
+                    "full": 10.75
+                  }
+                }
+              }
+            }
+          },
+          "actions": []
+        },
+        {
+          "sequence": 14,
+          "phase": "commit",
+          "commit": {
+            "proposalId": "3f3818c0-bf3e-4fc3-9d82-f9d3f4d72a4b",
+            "at": "2026-11-27T21:22:49.702Z",
+            "status": "refused",
+            "error": "approval_used"
+          },
+          "actions": []
+        }
+      ],
+      "arrivals": [
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:45539/fixtures/approval/application/submit",
+          "fields": [
+            [
+              "first",
+              "Taylor"
+            ],
+            [
+              "last",
+              "Fixture"
+            ],
+            [
+              "email",
+              "applicant@example.test"
+            ],
+            [
+              "website",
+              "https://example.test/"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { robotsAdmission } from '../../src/robots.mjs';
 import { hostPressure, swapReady } from '../../src/timing.mjs';
 import { visionBrowser } from '../../src/vision-browser.mjs';
 
-const out = 'evidence/f33';
+const out = 'research/evidence/f33';
 const videoDir = hopperEnv('HOPPER_F33_VIDEO') ?? '/tmp/fc-f33-video';
 const log = row => console.log(JSON.stringify(row));
 const all = JSON.parse(await readFile(out + '/maps-cards.json', 'utf8'));

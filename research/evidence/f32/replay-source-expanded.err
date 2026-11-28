@@ -1,0 +1,162 @@
+2026-11-28T02:10:19.253Z pw:api => browserType.launch started
+2026-11-28T02:10:19.261Z pw:browser <launching> F:\anorha-fc\browsers\chromium_headless_shell-1223\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-background-networking --dns-prefetch-disable --disable-quic --force-webrtc-ip-handling-policy=disable_non_proxied_udp --disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache --user-data-dir=F:\anorha-fc\tmp\playwright_chromiumdev_profile-eKuZTZ --remote-debugging-pipe --no-startup-window
+2026-11-28T02:10:19.270Z pw:browser <launched> pid=90140
+2026-11-28T02:10:19.340Z pw:api <= browserType.launch succeeded
+2026-11-28T02:10:19.341Z pw:api => browser.newContext started
+2026-11-28T02:10:19.349Z pw:api <= browser.newContext succeeded
+2026-11-28T02:10:19.349Z pw:api => browserContext.routeWebSocket started
+2026-11-28T02:10:19.351Z pw:api <= browserContext.routeWebSocket succeeded
+2026-11-28T02:10:19.351Z pw:api => browserContext.addInitScript started
+2026-11-28T02:10:19.352Z pw:api <= browserContext.addInitScript succeeded
+2026-11-28T02:10:19.352Z pw:api => browserContext.newPage started
+2026-11-28T02:10:19.406Z pw:api <= browserContext.newPage succeeded
+2026-11-28T02:10:19.406Z pw:api => browserContext.route started
+2026-11-28T02:10:19.408Z pw:api <= browserContext.route succeeded
+2026-11-28T02:10:19.408Z pw:api => page.goto started
+2026-11-28T02:10:19.409Z pw:api navigating to "http://127.0.0.1/tray-fixture", waiting until "domcontentloaded"
+2026-11-28T02:10:19.415Z pw:api => route.fulfill started
+2026-11-28T02:10:19.418Z pw:api <= route.fulfill succeeded
+2026-11-28T02:10:19.420Z pw:api   "commit" event fired
+2026-11-28T02:10:19.421Z pw:api   navigated to "http://127.0.0.1/tray-fixture"
+2026-11-28T02:10:19.425Z pw:api   "domcontentloaded" event fired
+2026-11-28T02:10:19.425Z pw:api <= page.goto succeeded
+2026-11-28T02:10:19.426Z pw:api => locator.count started
+2026-11-28T02:10:19.430Z pw:api   "load" event fired
+2026-11-28T02:10:19.458Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.458Z pw:api => locator.count started
+2026-11-28T02:10:19.460Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.461Z pw:api => locator.getAttribute started
+2026-11-28T02:10:19.462Z pw:api waiting for locator('meta[name="fc-tray-entry"]')
+2026-11-28T02:10:19.774Z pw:api <= locator.getAttribute failed
+2026-11-28T02:10:19.775Z pw:api => browserContext.newCDPSession started
+2026-11-28T02:10:19.776Z pw:api <= browserContext.newCDPSession succeeded
+2026-11-28T02:10:19.777Z pw:api => cdpSession.send started
+2026-11-28T02:10:19.778Z pw:api <= cdpSession.send succeeded
+2026-11-28T02:10:19.797Z pw:api => locator.count started
+2026-11-28T02:10:19.801Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.802Z pw:api => locator.count started
+2026-11-28T02:10:19.804Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.804Z pw:api => locator.count started
+2026-11-28T02:10:19.805Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.806Z pw:api => locator.count started
+2026-11-28T02:10:19.807Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.807Z pw:api => locator.count started
+2026-11-28T02:10:19.808Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.808Z pw:api => locator.count started
+2026-11-28T02:10:19.809Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.809Z pw:api => locator.count started
+2026-11-28T02:10:19.810Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.810Z pw:api => locator.getAttribute started
+2026-11-28T02:10:19.811Z pw:api waiting for getByRole('combobox', { name: 'Category', exact: true })
+2026-11-28T02:10:19.812Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>
+2026-11-28T02:10:19.812Z pw:api <= locator.getAttribute succeeded
+2026-11-28T02:10:19.812Z pw:api => locator.count started
+2026-11-28T02:10:19.813Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.813Z pw:api => locator.click started
+2026-11-28T02:10:19.814Z pw:api waiting for getByRole('combobox', { name: 'Category', exact: true })
+2026-11-28T02:10:19.816Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>
+2026-11-28T02:10:19.817Z pw:api attempting click action
+2026-11-28T02:10:19.817Z pw:api   waiting for element to be visible, enabled and stable
+2026-11-28T02:10:19.823Z pw:api   element is visible, enabled and stable
+2026-11-28T02:10:19.823Z pw:api   scrolling into view if needed
+2026-11-28T02:10:19.824Z pw:api   done scrolling
+2026-11-28T02:10:19.826Z pw:api   performing click action
+2026-11-28T02:10:19.831Z pw:api   click action done
+2026-11-28T02:10:19.831Z pw:api   waiting for scheduled navigations to finish
+2026-11-28T02:10:19.831Z pw:api   navigations have finished
+2026-11-28T02:10:19.832Z pw:api <= locator.click succeeded
+2026-11-28T02:10:19.832Z pw:api => locator.count started
+2026-11-28T02:10:19.834Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.834Z pw:api => locator.count started
+2026-11-28T02:10:19.835Z pw:api <= locator.count succeeded
+2026-11-28T02:10:19.835Z pw:api => locator.click started
+2026-11-28T02:10:19.835Z pw:api waiting for getByRole('dialog', { name: 'Dropdown menu', exact: true }).getByRole('button', { name: 'Women\'s clothing & shoes Shipping available', exact: true })
+2026-11-28T02:10:19.928Z pw:api   "networkidle" event fired
+2026-11-28T02:10:20.040Z pw:api   locator resolved to <div tabindex="0" role="button" class="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xc5r6h4 xqeqjp1 x1phubyo x13fuv20 x18b5jzi x1q0q8m5 x1t7ytsu x972fbf x10w94by x1qhh985 x14e42zd x9f619 x1ypdohk xdl72j9 x2lah0s x3ct3a4 xdj266r x14z9mp xat24cr x1lziwak x2lwn1j xeuugli xexx8yu xyri2b x18d9i69 x1c1uobl x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1obq294 x5a5i1n xde0f50 x15x8krk x1lliihq">Women's clothing & shoes Shipping available</div>
+2026-11-28T02:10:20.051Z pw:api attempting click action
+2026-11-28T02:10:20.051Z pw:api   waiting for element to be visible, enabled and stable
+2026-11-28T02:10:20.056Z pw:api   element is visible, enabled and stable
+2026-11-28T02:10:20.056Z pw:api   scrolling into view if needed
+2026-11-28T02:10:20.056Z pw:api   done scrolling
+2026-11-28T02:10:20.057Z pw:api   performing click action
+2026-11-28T02:10:20.229Z pw:api   click action done
+2026-11-28T02:10:20.229Z pw:api   waiting for scheduled navigations to finish
+2026-11-28T02:10:20.229Z pw:api   navigations have finished
+2026-11-28T02:10:20.230Z pw:api <= locator.click succeeded
+2026-11-28T02:10:20.230Z pw:api => locator.getAttribute started
+2026-11-28T02:10:20.232Z pw:api waiting for getByRole('combobox', { name: 'Category', exact: true })
+2026-11-28T02:10:20.233Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-expanded="false" class="x78zum5 xh8yej3" aria-labelledby="_r_3c_">…</label>
+2026-11-28T02:10:20.233Z pw:api <= locator.getAttribute succeeded
+2026-11-28T02:10:20.234Z pw:api => locator.count started
+2026-11-28T02:10:20.235Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.235Z pw:api => locator.textContent started
+2026-11-28T02:10:20.236Z pw:api waiting for locator('div[role=form][aria-label="Marketplace"] label[role="combobox"][aria-labelledby]:not([aria-haspopup]) div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62')
+2026-11-28T02:10:20.237Z pw:api   locator resolved to <span class="x6ikm8r x10wlt62">Women's clothing & shoes</span>
+2026-11-28T02:10:20.237Z pw:api <= locator.textContent succeeded
+2026-11-28T02:10:20.237Z pw:api => locator.count started
+2026-11-28T02:10:20.238Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.238Z pw:api => locator.getAttribute started
+2026-11-28T02:10:20.238Z pw:api waiting for getByRole('combobox', { name: 'Condition', exact: true })
+2026-11-28T02:10:20.239Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-required="true" aria-expanded="false" aria-haspopup="listbox" class="x78zum5 xh8yej3" aria-labelledby="_r_3i_">…</label>
+2026-11-28T02:10:20.239Z pw:api <= locator.getAttribute succeeded
+2026-11-28T02:10:20.239Z pw:api => locator.count started
+2026-11-28T02:10:20.240Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.240Z pw:api => locator.click started
+2026-11-28T02:10:20.240Z pw:api waiting for getByRole('combobox', { name: 'Condition', exact: true })
+2026-11-28T02:10:20.242Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-required="true" aria-expanded="false" aria-haspopup="listbox" class="x78zum5 xh8yej3" aria-labelledby="_r_3i_">…</label>
+2026-11-28T02:10:20.242Z pw:api attempting click action
+2026-11-28T02:10:20.242Z pw:api   waiting for element to be visible, enabled and stable
+2026-11-28T02:10:20.257Z pw:api   element is visible, enabled and stable
+2026-11-28T02:10:20.257Z pw:api   scrolling into view if needed
+2026-11-28T02:10:20.257Z pw:api   done scrolling
+2026-11-28T02:10:20.259Z pw:api   performing click action
+2026-11-28T02:10:20.260Z pw:api   click action done
+2026-11-28T02:10:20.260Z pw:api   waiting for scheduled navigations to finish
+2026-11-28T02:10:20.260Z pw:api   navigations have finished
+2026-11-28T02:10:20.260Z pw:api <= locator.click succeeded
+2026-11-28T02:10:20.260Z pw:api => locator.count started
+2026-11-28T02:10:20.261Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.262Z pw:api => locator.count started
+2026-11-28T02:10:20.262Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.262Z pw:api => locator.click started
+2026-11-28T02:10:20.263Z pw:api waiting for getByRole('listbox', { name: 'Condition', exact: true }).getByRole('option', { name: 'Used - Like New', exact: true })
+2026-11-28T02:10:20.264Z pw:api   locator resolved to <div role="option" tabindex="-1" id="_r_3f___1" aria-selected="false" class="x1i10hfl xjbqb8w x1ejq31n x18oe1m7 x1sy0etr xstzfhl x972fbf x10w94by x1qhh985 x14e42zd x3ct3a4 x1hl2dhg xggy1nq x1fmog5m xu25z0z x140muxe xo1y3bh x87ps6o x1lku1pv x1a2a7pz x6s0dn4 xjyslct x9f619 x1ypdohk x78zum5 x1q0g3np x2lah0s x1i6fsjq xfvfia3 x8e7100 x1a16bkn x10wwi4t x1x7e7qh xgm7xcn x1ynn3ck x1n2onr6 x16tdsg8 x1ja2u2z">Used - Like New</div>
+2026-11-28T02:10:20.264Z pw:api attempting click action
+2026-11-28T02:10:20.264Z pw:api   waiting for element to be visible, enabled and stable
+2026-11-28T02:10:20.290Z pw:api   element is visible, enabled and stable
+2026-11-28T02:10:20.290Z pw:api   scrolling into view if needed
+2026-11-28T02:10:20.314Z pw:api   done scrolling
+2026-11-28T02:10:20.315Z pw:api   performing click action
+2026-11-28T02:10:20.316Z pw:api   click action done
+2026-11-28T02:10:20.316Z pw:api   waiting for scheduled navigations to finish
+2026-11-28T02:10:20.316Z pw:api   navigations have finished
+2026-11-28T02:10:20.317Z pw:api <= locator.click succeeded
+2026-11-28T02:10:20.317Z pw:api => locator.getAttribute started
+2026-11-28T02:10:20.317Z pw:api waiting for getByRole('combobox', { name: 'Condition', exact: true })
+2026-11-28T02:10:20.318Z pw:api   locator resolved to <label tabindex="0" role="combobox" aria-required="true" aria-expanded="false" aria-haspopup="listbox" class="x78zum5 xh8yej3" aria-labelledby="_r_3i_">…</label>
+2026-11-28T02:10:20.318Z pw:api <= locator.getAttribute succeeded
+2026-11-28T02:10:20.318Z pw:api => locator.count started
+2026-11-28T02:10:20.319Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.320Z pw:api => locator.textContent started
+2026-11-28T02:10:20.320Z pw:api waiting for locator('div[role=form][aria-label="Marketplace"] label[role="combobox"][aria-haspopup="listbox"][aria-required="true"] div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62')
+2026-11-28T02:10:20.321Z pw:api   locator resolved to <span class="x6ikm8r x10wlt62">Used - Like New</span>
+2026-11-28T02:10:20.321Z pw:api <= locator.textContent succeeded
+2026-11-28T02:10:20.321Z pw:api => cdpSession.send started
+2026-11-28T02:10:20.322Z pw:api <= cdpSession.send succeeded
+2026-11-28T02:10:20.324Z pw:api => locator.count started
+2026-11-28T02:10:20.325Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.325Z pw:api => locator.count started
+2026-11-28T02:10:20.326Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.326Z pw:api => locator.count started
+2026-11-28T02:10:20.327Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.327Z pw:api => locator.count started
+2026-11-28T02:10:20.328Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.328Z pw:api => locator.count started
+2026-11-28T02:10:20.328Z pw:api <= locator.count succeeded
+2026-11-28T02:10:20.330Z pw:api => browser.close started
+2026-11-28T02:10:20.330Z pw:browser [pid=90140] <gracefully close start>
+2026-11-28T02:10:20.406Z pw:browser [pid=90140] <process did exit: exitCode=0, signal=null>
+2026-11-28T02:10:20.406Z pw:browser [pid=90140] starting temporary directories cleanup
+2026-11-28T02:10:20.412Z pw:browser [pid=90140] finished temporary directories cleanup
+2026-11-28T02:10:20.412Z pw:browser [pid=90140] <gracefully close end>
+2026-11-28T02:10:20.412Z pw:api <= browser.close succeeded

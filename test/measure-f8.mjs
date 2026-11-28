@@ -8,7 +8,7 @@ import { robotsAdmission } from '../src/robots.mjs';
 import { pause, swapReady } from '../src/timing.mjs';
 import * as fixtures from './support/f8.mjs';
 
-const out = process.argv[2] ?? 'evidence/f8';
+const out = process.argv[2] ?? 'research/evidence/f8';
 const captured = hopperEnv('HOPPER_F8_CAPTURED_DIR');
 const state = await mkdtemp(join(tmpdir(), 'form-compiler-f8-'));
 await mkdir(out, { recursive: true });
@@ -20,7 +20,7 @@ const lines = async path => (await readFile(path, 'utf8').catch(error => {
 const put = (name, row) => appendFile(join(out, name + '.jsonl'), JSON.stringify(row) + '\n');
 const prior = await lines(join(out, 'load-budget.jsonl'));
 const counts = new Map();
-for (const rows of await Promise.all(['evidence/f5/load-budget.jsonl', 'evidence/f7/load-budget.jsonl'].map(lines))) {
+for (const rows of await Promise.all(['research/evidence/f5/load-budget.jsonl', 'research/evidence/f7/load-budget.jsonl'].map(lines))) {
   for (const { url, load } of rows) counts.set(url, Math.max(load, counts.get(url) ?? 0));
 }
 for (const { url, load } of prior) counts.set(url, Math.max(load, counts.get(url) ?? 0));

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { bindingFields } from '../src/bind.mjs';
 
 test('screening rules agree with the frozen labels for contact synonyms and distinct questions', async () => {
-  const rows = JSON.parse(await readFile('evidence/f4/binding-labels.json'));
+  const rows = JSON.parse(await readFile('research/evidence/f4/binding-labels.json'));
   const profile = JSON.parse(await readFile('fixtures/profile.json'));
   const samples = [
     'Link to your Github profile',

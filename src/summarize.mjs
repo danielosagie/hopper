@@ -7,7 +7,7 @@ const receipts = new Map();
 for (const entry of corpus) {
   const runs = {};
   for (const mode of modes) {
-    const path = `evidence/runs/${entry.id}/${mode}.json`;
+    const path = `research/evidence/runs/${entry.id}/${mode}.json`;
     try { runs[mode] = { ...await read(path), path }; }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
@@ -115,7 +115,7 @@ const summary = {
   },
   results: summaries,
 };
-await writeFile('evidence/summary.json', JSON.stringify(summary, null, 2) + '\n');
+await writeFile('research/evidence/summary.json', JSON.stringify(summary, null, 2) + '\n');
 if (!process.argv.includes('--tables')) {
   console.log(JSON.stringify(summary, null, 2));
   process.exit(0);

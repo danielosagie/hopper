@@ -16,7 +16,7 @@ import { planScope } from '../src/plan-state.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
-const directory = 'evidence/f17';
+const directory = 'research/evidence/f17';
 const json = async file => JSON.parse(await readFile(join(directory, file), 'utf8'));
 const append = (file, row) => appendFile(join(directory, file + '.jsonl'), JSON.stringify(row) + '\n');
 const lines = async path => (await readFile(path, 'utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);

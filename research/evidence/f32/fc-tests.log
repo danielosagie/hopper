@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: product copy states the question or next step directly
+ok 1 - product copy states the question or next step directly
+  ---
+  duration_ms: 38.284984
+  type: 'test'
+  ...
+# (node:1281978) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the URL emitter compiles a listing and never fills or publishes it
+ok 2 - the URL emitter compiles a listing and never fills or publishes it
+  ---
+  duration_ms: 1880.393833
+  type: 'test'
+  ...
+# Subtest: Scout profile maps to scalar dry-run data and defers absent or scoped facts
+ok 3 - Scout profile maps to scalar dry-run data and defers absent or scoped facts
+  ---
+  duration_ms: 0.6804
+  type: 'test'
+  ...
+# Subtest: Scout receives fc needs as required extension questions
+ok 4 - Scout receives fc needs as required extension questions
+  ---
+  duration_ms: 0.2526
+  type: 'test'
+  ...
+# (node:1281978) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the Scout cover letter reaches the dry goal and the unanswered prompt returns to Scout
+ok 5 - the Scout cover letter reaches the dry goal and the unanswered prompt returns to Scout
+  ---
+  duration_ms: 2411.428983
+  type: 'test'
+  ...
+# Subtest: the learner reports the listener and waits separately for warm
+ok 6 - the learner reports the listener and waits separately for warm
+  ---
+  duration_ms: 4.038998
+  type: 'test'
+  ...
+# Subtest: the startup tripwire includes the elapsed time and last reported stage and stops the worker
+ok 7 - the startup tripwire includes the elapsed time and last reported stage and stops the worker
+  ---
+  duration_ms: 75.539469
+  type: 'test'
+  ...
+# Subtest: a warm signal after the deadline fails even if the timer has not run
+ok 8 - a warm signal after the deadline fails even if the timer has not run
+  ---
+  duration_ms: 0.616399
+  type: 'test'
+  ...
+# Subtest: the worker must send listening before warm
+ok 9 - the worker must send listening before warm
+  ---
+  duration_ms: 0.2092
+  type: 'test'
+  ...
+# Subtest: an early worker exit reports the stage and elapsed time
+ok 10 - an early worker exit reports the stage and elapsed time
+  ---
+  duration_ms: 0.3609
+  type: 'test'
+  ...
+# Subtest: the launcher checks the embedded fc pin and only runs the CLI after warm
+ok 11 - the launcher checks the embedded fc pin and only runs the CLI after warm
+  ---
+  duration_ms: 720.522909
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4589.353215

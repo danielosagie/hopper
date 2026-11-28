@@ -1,0 +1,96 @@
+{
+  "site": "poshmark_com",
+  "elapsedMs": 10729,
+  "hostBefore": {
+    "load": [
+      "9.87",
+      "12.95",
+      "12.45"
+    ],
+    "pressure": [
+      "some avg10=22.93",
+      "full avg10=20.72"
+    ]
+  },
+  "hostAfter": {
+    "load": [
+      "8.89",
+      "12.63",
+      "12.36"
+    ],
+    "pressure": [
+      "some avg10=12.73",
+      "full avg10=11.08"
+    ]
+  },
+  "probes": 1,
+  "status": "certified",
+  "proveSummary": {
+    "site": "poshmark_com",
+    "stage": "certify",
+    "posts": 0,
+    "commit": "List This Item",
+    "commitCandidates": [],
+    "scriptAuthor": "sol",
+    "fc": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 240,
+      "modelCalls": 0,
+      "failure": "No unique read-back selector for title"
+    },
+    "certify": [
+      {
+        "item": "first",
+        "ok": true,
+        "commits": 0,
+        "matched": 8,
+        "of": 8
+      },
+      {
+        "item": "second",
+        "ok": true,
+        "commits": 0,
+        "matched": 8,
+        "of": 8
+      }
+    ],
+    "declared": {
+      "fixedChoices": [],
+      "notOnForm": [
+        "currency",
+        "quantity",
+        "size"
+      ]
+    },
+    "repairs": [
+      {
+        "session": 0,
+        "failure": "No unique read-back selector for title"
+      }
+    ],
+    "dryRuns": {
+      "count": 2,
+      "limit": 20
+    },
+    "formOpens": {
+      "count": 2,
+      "limit": 30
+    },
+    "modelCostUsd": 0,
+    "modelTokens": 0,
+    "timingsMs": {
+      "hold-browser-claiming": 47,
+      "preflight": 1,
+      "listings-before": 755,
+      "fc-compile": 247,
+      "model-auth": 0,
+      "model-probe": 0,
+      "sol-script": 1,
+      "listings-after-script": 657,
+      "certify-first": 4577,
+      "certify-second": 4407,
+      "drain-before-cleanup": 3
+    }
+  }
+}

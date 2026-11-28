@@ -8,7 +8,7 @@ import { observeMap, placeUrl } from '../../src/vision-maps.mjs';
 import { screenshotOcr } from '../../src/vision.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
-const out = 'evidence/f33';
+const out = 'research/evidence/f33';
 const log = row => console.log(JSON.stringify(row));
 const exec = promisify(execFile);
 const browser = await visionBrowser({ headed: true, paceMs: 1110, launchTimeout: 90000,

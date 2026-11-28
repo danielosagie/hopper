@@ -1,0 +1,319 @@
+{
+  "startedAt": 1795821207975,
+  "runId": "96f998b7-8534-4431-8eb6-9cb8e151a753",
+  "packId": "poshmark_com",
+  "capability": "create_listing",
+  "status": "certified",
+  "steps": [
+    {
+      "step": "hold-browser-claiming",
+      "elapsedMs": 47,
+      "ok": true
+    },
+    {
+      "step": "preflight",
+      "elapsedMs": 1,
+      "ok": true
+    },
+    {
+      "step": "prove-listings-before",
+      "elapsedMs": 755,
+      "ok": true
+    },
+    {
+      "step": "prove-fc-compile",
+      "elapsedMs": 247,
+      "ok": true
+    },
+    {
+      "step": "model-auth",
+      "elapsedMs": 0,
+      "ok": true
+    },
+    {
+      "step": "model-probe",
+      "elapsedMs": 0,
+      "ok": true
+    },
+    {
+      "step": "prove-sol-script-1",
+      "elapsedMs": 1,
+      "ok": true
+    },
+    {
+      "step": "prove-listings-after-script-1",
+      "elapsedMs": 657,
+      "ok": true
+    },
+    {
+      "step": "prove-certify-first",
+      "elapsedMs": 4577,
+      "ok": true
+    },
+    {
+      "step": "prove-certify-second",
+      "elapsedMs": 4407,
+      "ok": true
+    },
+    {
+      "step": "drain-before-cleanup",
+      "elapsedMs": 3,
+      "ok": true
+    }
+  ],
+  "listings": [],
+  "receiptFile": "/dev/shm/anorha-f22-tmp/e7-posh-VO16vG/.ponder/learn-once/96f998b7-8534-4431-8eb6-9cb8e151a753.json",
+  "budget": {
+    "totalMs": 29040000,
+    "heldMs": 10676,
+    "claimingCapMs": 900000,
+    "workMs": 22950000,
+    "cleanupPerListingMs": 2970000,
+    "drainMs": 90000,
+    "readbackMs": 150000,
+    "discoveryMs": 1020000,
+    "cleanupAttemptLimit": 2,
+    "cleanupAttempts": 0,
+    "elapsedMs": 10727
+  },
+  "continuation": {
+    "params": {
+      "productId": "psd-census-4e10d7ef",
+      "variantId": "psd-census-4e10d7ef-1",
+      "title": "Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra",
+      "description": "Torras shockproof case for the Samsung Galaxy S26 Ultra with a built-in kickstand and MagSafe-compatible magnets. Used, like new.",
+      "price": 20,
+      "currency": "USD",
+      "condition": "Like New",
+      "brand": "Torras",
+      "quantity": 1,
+      "imageUrls": [],
+      "photoPaths": [
+        "/dev/shm/anorha-f22-tmp/e7-posh-VO16vG/case.png"
+      ],
+      "category": "Electronics > Cell Phones & Accessories",
+      "canonicalValueHash": "live3-torras-20261030",
+      "platformDetails": {
+        "poshmark": {
+          "originalPrice": 25
+        }
+      },
+      "originalPrice": 25,
+      "size": "One Size"
+    },
+    "verifyParams": {
+      "productId": "psd-census-4e10d7ef",
+      "variantId": "psd-census-4e10d7ef-1",
+      "title": "AKG K52 studio headphones",
+      "description": "AKG headphones in good condition. Local fixture only.",
+      "price": 38,
+      "currency": "USD",
+      "condition": "Good",
+      "brand": "AKG",
+      "quantity": 1,
+      "imageUrls": [],
+      "photoPaths": [
+        "/dev/shm/anorha-f22-tmp/e7-posh-VO16vG/headphones.png"
+      ],
+      "category": "Electronics > Headphones",
+      "canonicalValueHash": "live3-torras-20261030",
+      "platformDetails": {
+        "poshmark": {
+          "originalPrice": 25
+        }
+      },
+      "originalPrice": 45,
+      "size": "One Size"
+    },
+    "createUrl": "https://poshmark.com/create-listing"
+  },
+  "disk": {
+    "availableBytes": 3000000000,
+    "minimumBytes": 2500000000
+  },
+  "prove": {
+    "stage": "certify",
+    "posts": 0,
+    "commitCandidates": [],
+    "commit": "List This Item",
+    "certify": [
+      {
+        "item": "first",
+        "ok": true,
+        "fields": [
+          {
+            "field": "photos",
+            "asked": 1,
+            "onPage": 1,
+            "matches": true
+          },
+          {
+            "field": "title",
+            "asked": "Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra",
+            "onPage": "Torras Shockproof MagSafe Kickstand Case for Samsung S26 Ultra",
+            "matches": true
+          },
+          {
+            "field": "description",
+            "asked": "Torras shockproof case for the Samsung Galaxy S26 Ultra with a built-in kickstand and MagSafe-compatible magnets. Used, like new.",
+            "onPage": "Torras shockproof case for the Samsung Galaxy S26 Ultra with a built-in kickstand and MagSafe-compatible magnets. Used, like new.",
+            "matches": true
+          },
+          {
+            "field": "brand",
+            "asked": "Torras",
+            "onPage": "Torras",
+            "matches": true
+          },
+          {
+            "field": "price",
+            "asked": "20",
+            "onPage": "20",
+            "matches": true
+          },
+          {
+            "field": "originalPrice",
+            "asked": "25",
+            "onPage": "25",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Electronics > Cell Phones & Accessories",
+            "onPage": "Electronics > Cell Phones & Accessories",
+            "matches": true
+          },
+          {
+            "field": "condition",
+            "asked": "Like New",
+            "onPage": "Like New",
+            "matches": true
+          }
+        ],
+        "commits": 0
+      },
+      {
+        "item": "second",
+        "ok": true,
+        "fields": [
+          {
+            "field": "photos",
+            "asked": 1,
+            "onPage": 1,
+            "matches": true
+          },
+          {
+            "field": "title",
+            "asked": "AKG K52 studio headphones",
+            "onPage": "AKG K52 studio headphones",
+            "matches": true
+          },
+          {
+            "field": "description",
+            "asked": "AKG headphones in good condition. Local fixture only.",
+            "onPage": "AKG headphones in good condition. Local fixture only.",
+            "matches": true
+          },
+          {
+            "field": "brand",
+            "asked": "AKG",
+            "onPage": "AKG",
+            "matches": true
+          },
+          {
+            "field": "price",
+            "asked": "38",
+            "onPage": "38",
+            "matches": true
+          },
+          {
+            "field": "originalPrice",
+            "asked": "45",
+            "onPage": "45",
+            "matches": true
+          },
+          {
+            "field": "category",
+            "asked": "Electronics > Headphones",
+            "onPage": "Electronics > Headphones",
+            "matches": true
+          },
+          {
+            "field": "condition",
+            "asked": "Good",
+            "onPage": "Good",
+            "matches": true
+          }
+        ],
+        "commits": 0
+      }
+    ],
+    "repairs": [
+      {
+        "session": 0,
+        "failure": "No unique read-back selector for title"
+      }
+    ],
+    "dryRuns": {
+      "count": 2,
+      "limit": 20
+    },
+    "formOpens": {
+      "count": 2,
+      "limit": 30
+    },
+    "modelCostUsd": 0,
+    "fc": {
+      "offline": "unavailable",
+      "live": "skipped",
+      "compileMs": 240,
+      "modelCalls": 0,
+      "failure": "No unique read-back selector for title"
+    },
+    "modelTokens": 0,
+    "continuationDoubts": 0,
+    "scriptAuthor": "sol",
+    "activeRun": "f64f1d83-f53b-47f1-b5e9-3aa73d0e648b",
+    "declared": {
+      "fixedChoices": [],
+      "notOnForm": [
+        "currency",
+        "quantity",
+        "size"
+      ]
+    }
+  },
+  "discoveryReceipts": [
+    {
+      "budget": "LISTING_SETTLE_LIMIT_MS",
+      "limit": 30000,
+      "stableMs": 600,
+      "elapsedMs": 622,
+      "links": 0,
+      "known": true
+    },
+    {
+      "budget": "LISTING_SETTLE_LIMIT_MS",
+      "limit": 30000,
+      "stableMs": 600,
+      "elapsedMs": 618,
+      "links": 0,
+      "known": true
+    }
+  ],
+  "beforeSnapshot": {
+    "ok": true,
+    "sellerListings": "https://poshmark.com/closet/osoggy",
+    "beforeUrls": [],
+    "receipt": {
+      "budget": "LISTING_SETTLE_LIMIT_MS",
+      "limit": 30000,
+      "stableMs": 600,
+      "elapsedMs": 622,
+      "links": 0,
+      "known": true
+    }
+  },
+  "modelAuth": "openrouter",
+  "proveSummary": "{\"site\":\"poshmark_com\",\"stage\":\"certify\",\"posts\":0,\"commit\":\"List This Item\",\"commitCandidates\":[],\"scriptAuthor\":\"sol\",\"fc\":{\"offline\":\"unavailable\",\"live\":\"skipped\",\"compileMs\":240,\"modelCalls\":0,\"failure\":\"No unique read-back selector for title\"},\"certify\":[{\"item\":\"first\",\"ok\":true,\"commits\":0,\"matched\":8,\"of\":8},{\"item\":\"second\",\"ok\":true,\"commits\":0,\"matched\":8,\"of\":8}],\"declared\":{\"fixedChoices\":[],\"notOnForm\":[\"currency\",\"quantity\",\"size\"]},\"repairs\":[{\"session\":0,\"failure\":\"No unique read-back selector for title\"}],\"dryRuns\":{\"count\":2,\"limit\":20},\"formOpens\":{\"count\":2,\"limit\":30},\"modelCostUsd\":0,\"modelTokens\":0,\"timingsMs\":{\"hold-browser-claiming\":47,\"preflight\":1,\"listings-before\":755,\"fc-compile\":247,\"model-auth\":0,\"model-probe\":0,\"sol-script\":1,\"listings-after-script\":657,\"certify-first\":4577,\"certify-second\":4407,\"drain-before-cleanup\":3}}"
+}
