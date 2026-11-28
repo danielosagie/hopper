@@ -15,7 +15,7 @@ import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite] = process.argv.slice(2);
-const { fixture } = await import(suite === 'heldout' ? './heldout/fixtures.mjs' : './fixtures.mjs');
+const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));

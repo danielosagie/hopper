@@ -11,6 +11,7 @@ const page = (() => {
   };
   const locator = (spec = []) => Object.freeze({
     locator: value => locator([...spec, { by: 'css', value }]),
+    frameLocator: value => locator([...spec, { by: 'frame', value }]),
     getByRole: (value, options) => locator([...spec, { by: 'role', value,
       name: options?.name instanceof RegExp ? { contains: options.name.source, flags: options.name.flags } : options?.name }]),
     getByLabel: value => locator([...spec, { by: 'label', value }]),
@@ -22,7 +23,8 @@ const page = (() => {
       'check', 'uncheck'].map(method => [method, arg => call('locator', spec, method, arg)])),
   });
   return Object.freeze({
-    ...Object.fromEntries(['locator', 'getByRole', 'getByLabel', 'getByText'].map(method => [method, locator()[method]])),
+    ...Object.fromEntries(['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText'].map(method => [method, locator()[method]])),
+    click: selector => locator().locator(selector).click(),
     goto: url => call('act', { op: 'goto', url }),
     goBack: () => call('act', { op: 'back' }),
     goForward: () => call('act', { op: 'forward' }),

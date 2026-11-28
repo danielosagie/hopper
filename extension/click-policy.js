@@ -1,7 +1,9 @@
 import { installFixtureAction } from './fixture-policy.js';
 
-export const commitWords = /\b(?:commit|submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
-export const commitAttrs = /(?:^|[-_\s])(?:commit|submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay)(?:$|[-_\s])/i;
+export const commitWords = /\b(?:commit|submit|apply|send|post|publish|next|continue|finish|done|complete|confirm|save|sign\s*in|log\s*in|register|create\s+(?:an?\s+)?account|list\s+(?:this\s+item|it)|place\s+order|pay|purchase|delete|remove|discard|withdraw)\b|^buy\b/i;
+export const commitAttrs = /(?:^|[-_\s])(?:commit|submit|send|post|publish|next|continue|apply|sign.?in|log.?in|register|checkout|save|delete|remove|discard|withdraw|list[-_\s]+it|done|finish|place[-_\s]+order|pay|purchase|buy)(?:$|[-_\s])/i;
+export const codeAdjustment = /^apply\s+(?:code|(?:coupon|discount|promo|voucher)(?:\s+code)?)$/i;
+export const codeAdjustmentAttribute = /^apply[-_\s]*(?:code|(?:coupon|discount|promo|voucher)(?:[-_\s]*code)?)$/i;
 export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-form,.g-recaptcha,.h-captcha,.cf-turnstile,[id^="cf-chl-"],[id^="recaptcha"],[class*="recaptcha"],[class*="hcaptcha"]';
 
 // Used in the first page listener and again with native DOM APIs in the isolated world.
@@ -40,6 +42,7 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
     }
   }
   return { tag: el.localName, id: attr('id'), submit, ambiguous, labels,
+    button: el.localName === 'button' || matches.call(el, 'input[type=button]'),
     attrs: ['id', 'name', 'data-test', 'data-testid', 'data-et-name'].map(attr).filter(Boolean) };
 }
 
@@ -49,7 +52,7 @@ export const continuationLabel = /^(?:next(?: step)?|continue(?: to (?:the )?(?:
 export const clickFenceSource = (options, postingInstaller) =>
   '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick +
   (options?.fixtureKey ? ', ' + installFixtureAction : postingInstaller ? ', undefined, ' + postingInstaller : '') + ');';
-export function installClickFence({ continuationKey, plainSteps, fixtureKey, postingKey, labelPattern, attrPattern }, describe, installFixture, installPosting) {
+export function installClickFence({ continuationKey, plainSteps, fixtureKey, postingKey, labelPattern, attrPattern, adjustment, adjustmentAttribute }, describe, installFixture, installPosting) {
   const bind = method => Function.prototype.call.bind(method);
   const some = bind(Array.prototype.some);
   const push = bind(Array.prototype.push);
@@ -58,8 +61,15 @@ export function installClickFence({ continuationKey, plainSteps, fixtureKey, pos
   const clicks = [];
   const label = new RegExp(labelPattern, 'i');
   const names = new RegExp(attrPattern, 'i');
-  const commitTarget = target => target.submit || target.ambiguous ||
-    some(target.labels, value => test(label, value)) || some(target.attrs, value => test(names, value));
+  const applyCode = adjustment && new RegExp(adjustment, 'i');
+  const applyCodeAttribute = adjustmentAttribute && new RegExp(adjustmentAttribute, 'i');
+  const commitTarget = target => {
+    const local = applyCode && target.button &&
+      some(target.labels, value => test(applyCode, value));
+    return target.submit || target.ambiguous ||
+      some(target.labels, value => test(label, value) && !(local && test(applyCode, value))) ||
+      some(target.attrs, value => test(names, value) && !(local && test(applyCodeAttribute, value)));
+  };
   Object.defineProperty(window, '__fcGuard', { get: () => {
     let commitClicks = 0;
     for (let i = 0; i < clicks.length; i++) {
@@ -142,6 +152,11 @@ export function installClickFence({ continuationKey, plainSteps, fixtureKey, pos
       let target;
       try { target = describe(el, matches, attribute, css, i > 0 && elements[0]?.localName === 'canvas'); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
+      if (applyCode && i === 0 && !match(el, 'button,input,a,[role=button],[tabindex],[onclick]') &&
+          !some(target.labels, value => !test(applyCode, value)) &&
+          some(elements, candidate => candidate instanceof Element && match(candidate, 'button'))) {
+        target.labels = [];
+      }
       push(click.targets, target);
       const admitted = guardedAction?.allowClick(el, event);
       if (admitted) {

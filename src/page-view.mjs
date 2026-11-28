@@ -37,7 +37,7 @@ function urlShape(url, family) {
   return path + (keys.length ? '?' + keys.join('&') : '');
 }
 
-function search(node, url) {
+export function search(node, url) {
   const a = node.attrs;
   if (node.tag !== 'input' || !a.name || 'disabled' in a ||
       !['', 'text', 'search'].includes(a.type?.toLowerCase() ?? '')) return;

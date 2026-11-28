@@ -8,7 +8,7 @@ import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { cdpTarget } from './cdp-target.mjs';
 import { clickOptions, clickFenceSource } from '../src/guard.mjs';
-import { continuationLabel } from '../extension/click-policy.js';
+import { codeAdjustment, codeAdjustmentAttribute, continuationLabel } from '../extension/click-policy.js';
 import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
 import { applicationLink, getSearchUrl, navigationFence, openMenu, readUrl, stepSaveNeed } from '../src/navigation-guard.mjs';
@@ -130,7 +130,8 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
       const { context, egress, close } = await openContext(true);
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey, plainSteps: continuationLabel.source }) +
+        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey, plainSteps: continuationLabel.source,
+          ...(interactive && { adjustment: codeAdjustment.source, adjustmentAttribute: codeAdjustmentAttribute.source }) }) +
           (continuations ? `(${installFileProof})();` : '') + channelSource(false));
         const page = await context.newPage();
         if (interactive) await context.routeWebSocket('**/*', socket => socket.close());
@@ -142,10 +143,11 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         ]);
         const sessions = new Map();
         let navigation;
+        let allowShoppingPage = interactive;
         let closing;
         async function readNavigation(url) {
           try {
-            if (!readUrl(url)) throw protectedDestination();
+            if (!readUrl(url, undefined, { allowShoppingPage })) throw protectedDestination();
             const landing = await navigation.load(url);
             if (interactive && await page.locator('iframe[src]').count()) {
               await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});
@@ -185,10 +187,12 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         }
         const browser = interactive && interactiveBrowser({ page, root, load: readNavigation,
           navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
+            activate: action => navigation.activate(action),
             hasWritten: () => navigation.hasWritten(), isAdmittedFrame: frame => navigation.isAdmittedFrame(frame) } });
         return {
           browser,
           async startNavigation(options) {
+            allowShoppingPage = options.allowShoppingPage ?? interactive;
             navigation = await navigationFence(context, page, root, { archive, ...options, egress, interactive });
             await preparePage?.({ page, context, root });
           },

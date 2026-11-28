@@ -4,10 +4,11 @@ import { resolve, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { robotsAdmission, robotsUserAgent } from '../../src/robots.mjs';
 import { swapReady } from '../../src/timing.mjs';
-import { replay } from './heldout/fixtures.mjs';
 
-const [output] = process.argv.slice(2);
+const [output, suite = 'heldout'] = process.argv.slice(2);
 if (!output) throw Error('Pass the directory for held-out replay bodies and manifest.');
+if (!['heldout', 'heldout-h10b'].includes(suite)) throw Error('Unknown held-out task set.');
+const { replay } = await import('./' + suite + '/fixtures.mjs');
 const directory = resolve(output);
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const resources = {};

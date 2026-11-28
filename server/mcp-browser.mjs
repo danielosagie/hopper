@@ -5,6 +5,8 @@ import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 
 const timeout = 4500;
+const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',
+  'datetime-local', 'month', 'week', 'range']);
 const shapeKey = new Map([['rectangle', 'r'], ['ellipse', 'o'], ['diamond', 'd']]);
 const canvasProof = alreadyPresent => ({ verified: true, alreadyPresent, by: 'excalidraw scene' });
 const text = (value, limit = 1200) => {
@@ -17,6 +19,7 @@ const describe = node => onNode(node, function () {
   return { tag: this.localName, attrs: Object.fromEntries(Array.from(this.attributes, a => [a.name, a.value])),
     label: (this.getAttribute('aria-label') || this.innerText || this.value || '').trim(),
     inForm: Boolean(this.form || this.closest('form')), submit: Boolean(this.form && ['submit', 'image'].includes(this.type)),
+    button: this.localName === 'button' || this.matches('input[type=button]'),
     href: this.closest('a[href]')?.href };
 }, [], { isolated: true });
 
@@ -34,7 +37,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
   }
 
   async function goto(raw, offset = 0, label) {
-    const href = offset ? history[index + offset] : readUrl(text(raw, 3000), page.url())?.href;
+    const href = offset ? history[index + offset] : readUrl(text(raw, 3000), page.url(), { allowShoppingPage: true })?.href;
     if (!href) throw Error(offset ? 'No page in that direction' : 'Protected navigation destination');
     const landing = await load(href);
     if (history[index]?.split('#')[0] !== landing.url.split('#')[0]) pendingCanvasEdits.clear();
@@ -125,7 +128,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     if (['click', 'follow'].includes(action.op) && target?.tag === 'a' && paginationLink(target.label, target.attrs, target.href, page.url())) {
       return { landing: await goto(target.href, 0, target.label) };
     }
-    if (target && (target.submit || blockedControl(target.label, target.attrs))) throw Error('Protected control');
+    if (target && (target.submit || blockedControl(target.label, target.attrs, target.button))) throw Error('Protected control');
     if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
     if (action.op === 'follow' || action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
       if (!target?.href || 'download' in target.attrs) throw Error('Select a read-only link');
@@ -324,20 +327,36 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       return {};
     }
     if (op === 'click' && node && node.tag !== 'canvas') {
-      await page.mouse.click(start.x, start.y);
-      return {};
+      const need = await navigation.activate(() => page.mouse.click(start.x, start.y));
+      return need ? { need, label: target?.label, verified: false } : {};
     }
     if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
     if (op === 'drag' && !to) throw Error('Provide drag destination coordinates');
-    const result = await vision().act({ op, at: start, ...(to && { dx: to.x - start.x, dy: to.y - start.y }),
-      check: { minChange: 1 / (64 * 48) } });
+    let result;
+    const need = await navigation.activate(async () => {
+      result = await vision().act({ op, at: start, ...(to && { dx: to.x - start.x, dy: to.y - start.y }),
+        check: { minChange: 1 / (64 * 48) } });
+    });
+    if (need) return { need, label: target?.label, verified: false };
     return { pixels: result.check.change, verified: result.check.pass, unchanged: result.unchanged };
   }
 
-  function locator(spec) {
+  async function locator(spec) {
     let current = page;
     for (const { by, value, name } of spec) {
       if (by === 'css') current = current.locator('css=' + text(value, 350));
+      else if (by === 'frame') {
+        const target = current.locator('css=' + text(value, 350));
+        if (!await target.isVisible()) throw Error('Select a visible frame');
+        const handle = await target.elementHandle({ timeout });
+        try {
+          const frame = await handle.contentFrame();
+          if (!frame || !navigation.isAdmittedFrame(frame)) throw Error('Protected frame');
+          current = frame;
+        } finally {
+          await handle.dispose();
+        }
+      }
       else if (by === 'role') {
         let matcher;
         if (typeof name === 'string') matcher = text(name, 250);
@@ -359,7 +378,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
 
   async function locatorOperation(spec, method, arg) {
     if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
-    const found = locator(spec);
+    const found = await locator(spec);
     if (method === 'count') return found.filter({ visible: true }).count();
     if (method === 'waitFor') return found.waitFor({ state: 'visible', timeout });
     if (method === 'allTextContents' || method === 'allInnerTexts') return found.evaluateAll(elements => elements.filter(el =>
@@ -395,7 +414,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       }), undefined, { timeout });
       if (type.disabled) throw Error('Protected field');
       if (method === 'fill' && (type.tag === 'textarea' || type.contentEditable ||
-          type.tag === 'input' && [undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search'].includes(type.type))) {
+          type.tag === 'input' && fillable.has(type.type))) {
         if (typeof arg !== 'string' || arg.length > 1200) throw Error('Invalid field value');
         await navigation.recordValue(arg);
         await found.fill(arg, { timeout });
@@ -427,13 +446,14 @@ export function interactiveBrowser({ page, root, load, navigation }) {
         href: el.closest('a[href]')?.href, rawHref: el.closest('a[href]')?.getAttribute('href'),
         download: el.closest('a')?.hasAttribute('download'),
         type: el.type, activeForm: Boolean(el.form || el.closest('form')),
+        button: el.localName === 'button' || el.matches('input[type=button]'),
         label: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || '').trim(),
         attrs: Object.fromEntries(Array.from(el.attributes, a => [a.name, a.value])),
       }));
       if (method === 'click' && paginationLink(match.label, match.attrs, match.href, page.url())) {
         return { landing: await goto(match.href, 0, match.label) };
       }
-      if (blockedControl(match.label, match.attrs) || match.download ||
+      if (blockedControl(match.label, match.attrs, match.button) || match.download ||
           match.activeForm && ['submit', 'image'].includes(match.type) || ['file', 'password'].includes(match.type)) {
         throw Error('Protected control');
       }
@@ -441,8 +461,12 @@ export function interactiveBrowser({ page, root, load, navigation }) {
         return { landing: await goto(match.href, 0, match.label) };
       }
       await checkPoint(x, y);
-      await found[method]({ timeout });
-      return {};
+      if (method === 'hover') {
+        await found.hover({ timeout });
+        return {};
+      }
+      const need = await navigation.activate(() => found.click({ timeout }));
+      return need ? { label: match.label, need, verified: false } : {};
     }
     throw Error('Unsupported locator operation');
   }

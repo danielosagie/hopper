@@ -53,7 +53,9 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     const browserAdapter = page?.interactive && adapter === 'playwright' && !hosted ? 'interactive' : adapter;
     const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture, posting, postingFiles,
       admitDocument: (page || posting) && adapter === 'playwright' && !hosted && admitNavigation ? url => {
-        if (!posting && !readUrl(url)) throw badRequest('Provide a permitted read-only page URL.');
+        if (!posting && !readUrl(url, undefined, { allowShoppingPage: browserAdapter === 'interactive' })) {
+          throw badRequest('Provide a permitted read-only page URL.');
+        }
         return admitNavigation(url);
       } : undefined,
       onAcquire: () => {
@@ -434,7 +436,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       const lease = await pool.acquire({ ...request, url: site.url }, 'navigation');
       const target = lease.target;
       try {
-        await target.startNavigation({ resolve: resolveEntry, admit: admitNavigation });
+        await target.startNavigation({ resolve: resolveEntry, admit: admitNavigation, allowShoppingPage: true });
         const load = await measured(() => target.readNavigation(site.url));
         const location = load.value?.url ?? site.url;
         const compiled = !load.error && await measured(async () => {
@@ -491,7 +493,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       const lease = await pool.acquire({ ...request, url: site.url }, 'do', { signal: task?.signal });
       try {
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
-        await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation });
+        await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation, allowShoppingPage: Boolean(labels) });
         const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
           schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask,
           diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task, labels, required });

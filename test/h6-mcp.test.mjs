@@ -27,6 +27,24 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       response.setHeader('Content-Type', 'text/html');
       return response.end('<body style="margin:0"><button onclick="this.textContent=\'Frame changed\'">Frame button</button></body>');
     }
+    if (request.url === '/shop/checkout' || request.url === '/shop/cart') {
+      response.setHeader('Content-Type', 'text/html');
+      return response.end(`<h1>Order preview</h1><form action="/commit" method="post">
+        <button type="button" id="apply-code"><span>Apply code</span></button>
+        <button type="button" id="apply-coupon">Apply coupon</button>
+        <button type="button" id="increase">Increase quantity</button>
+        <button type="button" id="place-order">Place order</button>
+        <button type="button">Pay</button><button type="button">Purchase</button>
+        <button type="submit">Submit</button>
+        <button type="button" id="publish">Apply discount</button>
+        <output id="preview">Quantity 1</output></form>
+        <script>
+        document.querySelector('#apply-code').onclick = () => { preview.textContent = 'Code applied locally'; };
+        document.querySelector('#apply-coupon').onclick = () => fetch('/denied', {method:'POST',body:'coupon'}).catch(() => {});
+        document.querySelector('#increase').onclick = () => { preview.textContent = 'Quantity 2'; };
+        document.querySelector('#place-order').onclick = () => fetch('/commit', {method:'POST',body:'order'}).catch(() => {});
+        </script>`);
+    }
     if (request.url === '/frame-test') {
       response.setHeader('Content-Type', 'text/html');
       return response.end('<iframe src="/embedded" style="margin:30px"></iframe>');
@@ -120,7 +138,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const call = (name, args) => rpc('tools/call', { name: 'hopper_' + name, arguments: args });
   const text = result => result.content[0].text;
   await rpc('initialize', { protocolVersion: '2025-11-25' });
-  const protectedUrl = url + '/offers/checkout';
+  const protectedUrl = url + '/offers/delete';
   for (const [tool, args] of [
     ['run', { goal: 'Fill the form', data: { name: 'Fixture Taylor' } }],
     ['extract', { schema: { type: 'object', properties: { title: { type: 'string' } } } }],
@@ -134,6 +152,49 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
     });
   }
   assert.deepEqual(requests, []);
+
+  const checkout = url + '/shop/checkout';
+  const preview = await call('run', { url: checkout, goal: 'Apply a code in the order preview and adjust quantity', steps: [
+    { op: 'click', label: 'Apply code' }, { op: 'read', value: 'Code applied locally' },
+    { op: 'click', label: 'Increase quantity' },
+  ] });
+  assert.equal(preview.isError, undefined, text(preview));
+  const session = JSON.parse(text(preview)).data.sessionId;
+  assert.equal(JSON.parse(text(preview)).visited[0].url, checkout);
+  assert.match(JSON.parse(text(preview)).data.view, /Quantity 2/);
+  assert.deepEqual(requests.filter(([, path]) => path === '/shop/checkout').map(([method]) => method), ['GET']);
+  const denied = await call('act', { sessionId: session, actions: [
+    { op: 'click', label: 'Apply coupon' }, { op: 'click', label: 'Increase quantity' },
+  ] });
+  const reply = JSON.parse(text(denied));
+  assert.equal(denied.isError, true);
+  assert.equal(reply.error.code, 'action_approval');
+  assert.deepEqual(reply.needs, [{
+    field: 'Apply coupon', question: 'this action saves to the server; it needs approval', kind: 'action_approval',
+  }]);
+  assert.equal(reply.guard.writesReleased, 0);
+  assert.equal(reply.guard.blockedRequests['request method'], 1);
+  assert.equal(reply.proof.length, 1);
+  for (const label of ['Place order', 'Pay', 'Purchase', 'Submit', 'Apply discount']) {
+    const refused = await call('act', { sessionId: session, op: 'click', label });
+    assert.equal(refused.isError, true, text(refused));
+    assert.equal(JSON.parse(text(refused)).guard.writesReleased, 0);
+  }
+  const scriptDenied = await call('code', { sessionId: session,
+    code: 'await page.getByRole("button", {name:"Apply coupon"}).click()' });
+  assert.equal(scriptDenied.isError, true, text(scriptDenied));
+  assert.deepEqual(JSON.parse(text(scriptDenied)).needs, reply.needs);
+  assert.deepEqual(requests.filter(([, path]) => ['/commit', '/denied'].includes(path)), []);
+  await service.service.closeSession(session);
+
+  const scriptedRun = await call('run', { url: url + '/shop/cart', goal: 'Read the order preview',
+    code: 'return { heading: await page.getByRole("heading").innerText() }' });
+  assert.equal(scriptedRun.isError, undefined, text(scriptedRun));
+  assert.deepEqual(JSON.parse(text(scriptedRun)).answer, { heading: 'Order preview' });
+  await service.service.closeSession(JSON.parse(text(scriptedRun)).sessionId);
+  const unsafeGet = await call('see', { url: checkout + '?op=pay' });
+  assert.equal(unsafeGet.isError, true, text(unsafeGet));
+  assert.equal(requests.some(([, path]) => path.includes('?op=pay')), false);
 
   const opening = await call('see', { url });
   const initial = text(opening);
@@ -150,6 +211,8 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const focus = text(await call('see', { sessionId, detail: 'full', focus: table }));
   assert.match(focus, /Cinder/);
   assert.match(focus, /"text":"15"/);
+  const searchFocus = text(await call('see', { sessionId, focus: 'cinder' }));
+  assert.match(searchFocus, /"text":"Cinder"/);
   const region = text(await call('act', { sessionId, op: 'read', ref: table }));
   assert.match(region, /"text":"Cinder"/);
   const image = await call('screenshot', { sessionId, width: 640, height: 480 });
@@ -228,8 +291,9 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       assert.equal(result.isError, true);
       assert.equal(guard.blockedFormSubmits, 1);
     } else {
-      assert.equal(result.isError, undefined, id + ' ' + text(result));
-      if (id === 'fetch-test') assert.equal(guard.blockedRequests['request method'], 1, text(result));
+      assert.equal(result.isError, true, text(result));
+      assert.equal(guard.blockedRequests['request method'], 1, text(result));
+      assert.equal(JSON.parse(text(result)).error.code, 'action_approval');
     }
   }
   assert.deepEqual(requests.filter(([method, path]) => method !== 'GET' || ['/commit', '/denied'].includes(path)), []);
@@ -319,6 +383,10 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const changed = await call('act', { sessionId: framed, op: 'click', at: { x: 82, y: 48 } });
   assert.equal(changed.isError, undefined, text(changed));
   assert.match(JSON.parse(text(changed)).view, /Frame changed/);
+  const frameRead = await call('code', { sessionId: framed,
+    code: 'return await page.frameLocator("iframe").getByRole("button").innerText()' });
+  assert.equal(frameRead.isError, undefined, text(frameRead));
+  assert.equal(JSON.parse(text(frameRead)).result, 'Frame changed');
   assert.ok(requests.some(([, path]) => path === '/embedded'));
   assert.ok(requests.some(([, path]) => path === '/step-read'));
   assert.deepEqual(requests.filter(([method, path]) => method !== 'GET' || ['/commit', '/denied', '/private'].includes(path) || path.includes('payload=')), []);

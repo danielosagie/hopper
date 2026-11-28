@@ -56,6 +56,7 @@ const fixes = {
   offline_only: 'Use a bundled fixture URL or restart Hopper without --offline.',
   robots_denied: 'Use a URL whose robots.txt permits Hopper to read it.',
   protected_destination: 'Use a permitted read-only page URL.',
+  action_approval: 'Use an approved flow to save this change.',
   page_gated: 'Open an accessible page or use an already paired dedicated browser if a sign-in is required.',
   browser_unverified: 'Check the browser audit in the dashboard and retry after resolving the failed check.',
   page_read_failed: 'Check that the URL opens in Chromium and try again.',

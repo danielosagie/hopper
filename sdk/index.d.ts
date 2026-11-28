@@ -119,9 +119,25 @@ export interface BackgroundOptions {
   url?: never;
 }
 
-export type GuidedRunOptions = ({ url: string; sessionId?: never } | { sessionId: string; url?: never }) & {
-  steps: Array<{ op: 'click' | 'follow' | 'read' | Intent['op']; label: string; value?: Exclude<Scalar, null> }>;
+export interface BrowserAction {
+  op: 'click' | 'follow' | 'read' | 'type' | 'press' | 'hover' | 'scroll' | 'back' | 'forward' | 'goto' |
+    'wait_for' | 'drag' | 'select_text' | 'canvas_text' | 'canvas_shape' | Intent['op'];
+  label?: string;
+  ref?: string;
+  id?: number;
+  value?: Exclude<Scalar, null>;
+  url?: string;
+  key?: string;
+  at?: { x: number; y: number };
+  to?: { x: number; y: number };
+  dx?: number;
+  dy?: number;
+}
+
+export type GuidedRunOptions = ({ url: string; sessionId?: never } | { sessionId: string; url?: never }) &
+  ({ steps: BrowserAction[]; code?: never } | { code: string; steps?: never }) & {
   requiredVisits?: string[];
+  stopAt?: 'submit';
   schema?: JsonSchema;
   data?: never;
   sources?: never;

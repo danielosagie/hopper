@@ -10,9 +10,8 @@ const string = { type: 'string' };
 const object = { type: 'object' };
 const source = { url: string, sessionId: string };
 const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: 'number' }, y: { type: 'number' } }, additionalProperties: false };
-const bareJson = 'For a JSON request, output only the requested JSON value, with no Markdown fence or surrounding prose.';
 const jsonAnswer = 'For a JSON request, copy answer as-is into your final reply. Output only its JSON value, with no Markdown fence or surrounding prose.';
-const requiredPages = 'Load every page named in the task in order, including intermediate pages such as a guide or business home page. Check visited before answering.';
+const requiredPages = 'Load named pages in order and check visited.';
 const actions = { op: { enum: actionOps }, label: string, ref: string, id: { type: 'integer', minimum: 1 },
   url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point,
   dx: { type: 'number' }, dy: { type: 'number' } };
@@ -26,29 +25,27 @@ const tool = (name, description, properties, required = []) => ({
   name: 'hopper_' + name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
 });
 const tools = [
-  tool('see', 'Open a starting URL or read an existing session. Shows links, text and visible field labels. Follow observed links with hopper_act. ' + bareJson,
+  tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string }),
-  tool('act', 'Batch actions in a session from hopper_see. Use visible labels, refs or IDs. Search: follow a search field with value. ' +
+  tool('act', 'Batch actions from a URL or session. Use visible labels, refs or IDs. For a GET search, use follow on the search field with the query as value. ' +
     'In Excalidraw, use canvas_text with value and optional at, or canvas_shape with value rectangle, ellipse or diamond and at/to. These verify existing edits on retry. ' +
-    requiredPages + ' ' + bareJson,
+    requiredPages,
     { sessionId: string, ...actions, actions: { type: 'array', minItems: 1, maxItems: 24,
-      items: { type: 'object', required: ['op'], properties: actions, additionalProperties: false } }, intents }, ['sessionId']),
-  tool('screenshot', 'View an editor or canvas as an image. Coordinates use this viewport.',
-    { sessionId: string, width: { type: 'integer', minimum: 240, maximum: 1800 },
-      height: { type: 'integer', minimum: 240, maximum: 1800 }, format: { enum: ['jpeg', 'png'] } }, ['sessionId']),
+      items: { type: 'object', required: ['op'], properties: actions, additionalProperties: false } }, intents }),
+  tool('screenshot', 'Open or inspect a page as an image. The response includes the session ID and coordinate space.',
+    { ...source, width: { type: 'integer', minimum: 240, maximum: 1800 },
+      height: { type: 'integer', minimum: 240, maximum: 1800 }, format: { enum: ['jpeg', 'png'] } }),
   tool('point', 'Find a visible label by DOM or OCR for coordinate actions.',
     { sessionId: string, target: string, cloud: { type: 'boolean' } }, ['sessionId', 'target']),
-  tool('code', "Batch guarded Playwright-style actions and reads from a URL or sessionId. Use locator.field() for a visible label and required flag, or locator.allInnerTexts() for visible text. " +
+  tool('code', "Run guarded JavaScript from a URL or session. Use page.locator, getByRole, getByLabel, getByText, frameLocator or act. Locator reads include innerText(), allInnerTexts(), field() and inputValue(). " +
     requiredPages + ' For JSON questions, return the requested keys from the script and copy the result as bare JSON.',
     { ...source, code: string }, ['code']),
-  tool('run', 'Use first for forms and multi-page tasks. Fill data keyed by visible label and stop before submit. ' +
-    'For navigation, give a starting URL and labeled steps. Click a map marker, then follow Website and Contact. For search, follow the search field with value. ' +
-    requiredPages + ' Pass requiredVisits for the ordered page URLs, paths or titles. Pass schema for the final page. ' + jsonAnswer,
+  tool('run', 'Use first for forms and multi-page tasks. For automatic form filling, pass data with scalar values keyed by visible label. Use ordered steps for clicks, GET searches, navigation and field edits. For branches or dependent reads, use guarded code and return the value. ' +
+    requiredPages + ' Set requiredVisits to ordered URLs, paths or titles. Use schema to extract from the final page. ' + jsonAnswer,
     { ...source, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
       requiredVisits: { type: 'array', maxItems: 24, items: string },
-      steps: { type: 'array', items: { type: 'object', required: ['op', 'label'], properties: {
-        op: { enum: ['click', 'follow', 'read', 'fill', 'choose', 'check', 'date', 'upload'] }, label: string, value: actions.value,
-      } } },
+      steps: { type: 'array', minItems: 1, maxItems: 24, items: { type: 'object', required: ['op'], properties: actions } },
+      code: string,
       sources: { type: 'array', items: string }, limit: { type: 'integer', minimum: 1, maximum: 40 }, criteria: object }, ['goal']),
   tool('extract', 'Read JSON and proof from a URL or session using a JSON Schema. Use the visible label for field names. ' + jsonAnswer,
     { ...source, schema: object }, ['schema']),
@@ -65,7 +62,8 @@ function render(verb, result) {
   const { ok, data, proof, needs, run, error, visited } = result;
   const info = { ok, run, error: error ?? undefined };
   if (needs.length) {
-    info.needs = needs.slice(0, 12).map(need => clip(typeof need === 'string' ? need : need.question ?? need.field ?? '', 160));
+    info.needs = needs.slice(0, 12).map(need => need.kind === 'action_approval' ? need :
+      clip(typeof need === 'string' ? need : need.question ?? need.field ?? '', 160));
     if (needs.length > 12) info.totalNeeds = needs.length;
   }
   if (verb === 'see' && data) {
@@ -74,11 +72,12 @@ function render(verb, result) {
       (info.error ? '\n' + JSON.stringify(info.error) : '');
   }
   if (verb === 'act' && data) {
-    return JSON.stringify({ url: data.url, view: data.view && clip(data.view, 2400), diff: data.view ? undefined : clip(data.diff, 2400), proof,
+    return JSON.stringify({ sessionId: data.sessionId, url: data.url, view: data.view || undefined, diff: data.view ? undefined : data.diff || undefined, proof,
       visited, guard: data.guard, needs: info.needs, error: info.error });
   }
   if (verb === 'code' || verb === 'point') {
-    return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result, diff: data?.diff,
+    return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result,
+      ...(verb === 'code' && data?.result == null && { view: data?.view || undefined, diff: data?.view ? undefined : data?.diff || undefined }),
       visited: verb === 'code' ? visited : undefined, guard: data?.guard, proof, needs: info.needs, error: info.error });
   }
   if (verb === 'run') {
@@ -146,7 +145,7 @@ export async function mcp(flags) {
         const { image, mimeType, width, height } = result.data.result;
         return { content: [
           { type: 'image', data: image, mimeType },
-          { type: 'text', text: JSON.stringify({ url: result.data.url, width, height }) },
+          { type: 'text', text: JSON.stringify({ sessionId: result.data.sessionId, url: result.data.url, width, height }) },
         ] };
       }
       if (Object.hasOwn(result, 'answer')) {

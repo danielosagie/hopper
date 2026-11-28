@@ -4,6 +4,7 @@ import { isCommitAttribute, looksCommit } from './infer.mjs';
 import { onNode } from './prove.mjs';
 import { optionRead, optionRecipe, validOptionQuery, protectedRead, speculative } from '../extension/browser-policy.js';
 import { countCommitClicks, safeHeaders } from './guard.mjs';
+import { codeAdjustment, codeAdjustmentAttribute } from '../extension/click-policy.js';
 
 const mutations = /^(?:apply|buy|bid|add to (?:cart|bag|watchlist)|make (?:an? )?offer|cart|checkout|delete|remove|edit|save|sell|post|sign[ -]?up|my account|account|watch|purchase|message seller|subscribe)\b/i;
 const unsafePart = /^(?:account(?:s|access)?|auth|authenticate|login|log[-_]?in|logout|sign[-_]?in|sign[-_]?out|sign[-_]?up|sso|oauth2?|register|candidate[-_]?home|captcha|challenge|myebay|checkout|cart|buy(?:[-_]?it[-_]?now)?|bid|bestoffer|offer|add[-_]?to[-_]?(?:cart|watchlist)|watchlist|delete|remove|edit|create|save|post|sell|list[-_]?item|publish|submit(?:[-_]?application)?|application[s]?[-_]?(?:submit|create|request)|pay|payment|apply)$/i;
@@ -11,6 +12,8 @@ const unsafeKey = /^(?:_?method|action|op|cmd|operation|do|task|mutation|commit|
 const challengeHost = /(^|[.-])(?:captcha|recaptcha|hcaptcha|challenges|turnstile|auth|login|signin|accounts)([.-]|$)/i;
 const atsJobId = '[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}';
 export const stepSaveNeed = 'this step saves to the server; continuing needs approval';
+export const actionSaveNeed = 'this action saves to the server; it needs approval';
+const shoppingPagePart = /^(?:checkout|cart|basket|(?:shopping[-_]?)?bag|shopping[-_]?cart)$/i;
 
 export function applicationLink(url) {
   const { hostname, pathname, hash } = url;
@@ -30,7 +33,7 @@ export function applicationLink(url) {
       pathname === '/embed/job_app' && /^\d+$/.test(url.searchParams.get('token') ?? ''));
 }
 
-export function readUrl(raw, base) {
+export function readUrl(raw, base, { allowShoppingPage = false } = {}) {
   try {
     const url = new URL(raw, base);
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || challengeHost.test(url.hostname)) return;
@@ -38,17 +41,21 @@ export function readUrl(raw, base) {
     if (protectedRead(url.href, { allowApplication: application })) return;
     const path = decodeURIComponent(url.pathname);
     const segments = path.split(/[\/\\;]+/).filter(Boolean);
-    if (/%[0-9a-f]{2}/i.test(path) || segments.some(part => unsafePart.test(part) && !(part === 'apply' && application))) return;
+    if (/%[0-9a-f]{2}/i.test(path) || segments.some(part => unsafePart.test(part) &&
+      !(part === 'apply' && application) && !(allowShoppingPage && shoppingPagePart.test(part)))) return;
     if ([...url.searchParams.keys()].some(key => unsafeKey.test(key))) return;
     if (unsafePart.test(decodeURIComponent(url.hash).slice(1).split(/[/?=&]/)[0])) return;
     return url;
   } catch { return undefined; }
 }
 
-export function blockedControl(label, attrs) {
-  return looksCommit(label) || mutations.test(label) ||
+export function blockedControl(label, attrs, button = false) {
+  const adjustment = button && codeAdjustment.test(label);
+  return !adjustment && (looksCommit(label) || mutations.test(label)) ||
     ['id', 'name', 'data-test', 'data-testid', 'data-et-name', 'aria-label', 'title', 'value']
-      .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
+      .some(key => !(adjustment && (['aria-label', 'title', 'value'].includes(key) ?
+        codeAdjustment.test(attrs[key]) : codeAdjustmentAttribute.test(attrs[key]))) &&
+        (isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? '')));
 }
 
 export function paginationLink(label, attrs, href, from) {
@@ -69,7 +76,8 @@ export function isEarthRenderer(launcher, destination) {
     !target.search && !target.username && !target.password;
 }
 
-export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal, interactive = false }) {
+export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal,
+  interactive = false, allowShoppingPage = interactive }) {
   let expected;
   let tearingDown = false;
   let finalFrames;
@@ -81,6 +89,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
   const optionRequests = [];
   let documentUrl;
   let locationRecipe;
+  let shoppingPage = false;
   let written = false;
   let documentVersion = 0;
   let fixtureEntry;
@@ -95,6 +104,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
   const released = new Map();
   let frozenAttempts = 0;
   let writeAttempts = 0;
+  let localActivation = false;
   function countBlock(reason) {
     blocked.set(reason, (blocked.get(reason) ?? 0) + 1);
   }
@@ -114,16 +124,23 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (speculative(request.headers())) return abort(route, 'speculative request');
     const version = documentVersion;
     const post = request.method() === 'POST';
+    const write = !['GET', 'HEAD'].includes(request.method()) || request.postData();
     let frame;
-    try { frame = request.frame(); } catch { return abort(route, 'unidentified frame'); }
+    try { frame = request.frame(); }
+    catch {
+      if (write) writeAttempts++;
+      return abort(route, 'unidentified frame');
+    }
     const main = frame === page.mainFrame();
-    const graphql = post && !archive && !stepRead ? graphqlRead({ url: request.url(), pageUrl: main ? documentUrl : undefined,
+    const graphql = post && !archive && !stepRead && !localActivation && !shoppingPage ?
+      graphqlRead({ url: request.url(), pageUrl: main ? documentUrl : undefined,
       body: request.postData(),
       headers: request.headers(), resource: request.resourceType(), written, writtenValues,
       recipes: fixtureEntry?.readRecipes ?? graphqlRecipe(documentUrl) }) : undefined;
     const graphRow = graphql && { url: new URL(request.url()).origin + new URL(request.url()).pathname, ...graphql, outcome: 'blocked' };
     if (graphRow) graphqlRequests.push(graphRow);
-    const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
+    const explicitGet = allowShoppingPage && main && request.isNavigationRequest() && request.method() === 'GET' && request.url() === expected;
+    const url = graphql?.read ? new URL(request.url()) : readUrl(request.url(), undefined, { allowShoppingPage: explicitGet });
     const type = request.resourceType();
     const document = request.isNavigationRequest();
     const step = stepRead && !written && !egress && main && url?.origin === stepRead.origin ? stepRead : undefined;
@@ -137,7 +154,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (option) optionQueries.delete(lookup.query);
     const ashbyManifest = url?.hostname === 'cdn.ashbyprd.com' &&
       /^\/frontend_non_user\/[0-9a-f]{40}\/\.vite\/manifest\.json$/.test(url.pathname);
-    if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) {
+    if (!graphql?.read && write) {
       writeAttempts++;
       return abort(route, 'request method');
     }
@@ -266,6 +283,18 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
 
   return {
     isAdmittedFrame,
+    async activate(action) {
+      const before = writeAttempts;
+      localActivation = true;
+      try {
+        await action();
+        // Observe requests issued by the event handlers before reporting the click.
+        await page.evaluate(() => {});
+        return writeAttempts > before ? actionSaveNeed : undefined;
+      } finally {
+        localActivation = false;
+      }
+    },
     async advance(action) {
       const oldFrames = await clickAudit();
       const step = stepRead = { origin: new URL(page.url()).origin };
@@ -312,9 +341,10 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       let networkMs = 0;
       try {
         for (let hop = 0; hop < 5; hop++) {
-          const url = readUrl(destination);
+          const url = readUrl(destination, undefined, { allowShoppingPage: allowShoppingPage && hop === 0 });
           if (!url) throw Error('Protected navigation destination');
           documentUrl = url.href.split('#')[0];
+          shoppingPage = decodeURIComponent(url.pathname).split(/[\/\\;]+/).some(part => shoppingPagePart.test(part));
           locationRecipe = optionRecipe(documentUrl);
           const sameDocument = url.hash && page.url() !== url.href && page.url().split('#')[0] === documentUrl;
           if (!interactive && !sameDocument && visited.has(documentUrl)) throw Error('Navigation already loaded this document');
@@ -356,7 +386,8 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     freeze() { browsing = false; expected = undefined; return egress?.freeze(); },
     async audit() {
       const frames = [...priorFrames, ...(finalFrames ?? await clickAudit())];
-      const commitClicks = frames.reduce((sum, frame) => sum + countCommitClicks(frame), 0);
+      const commitClicks = frames.reduce((sum, frame) => sum + (interactive && typeof frame.commitClicks === 'number' ?
+        frame.commitClicks + (frame.fixtureCommitClicks ?? 0) : countCommitClicks(frame)), 0);
       const blockedFormSubmits = frames.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const writesReleased = (released.get('POST') ?? 0) - graphqlRequests.filter(row => row.outcome === 'allowed').length;
       const continuations = frames.reduce((sum, frame) => sum + (frame.continuations ?? 0), 0);

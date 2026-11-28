@@ -28,8 +28,8 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
     }
     if (typeof interactive !== 'boolean' || detail !== undefined && !['brief', 'normal', 'full'].includes(detail) ||
-        focus !== undefined && (typeof focus !== 'string' || !/^n\d+$/.test(focus))) throw badRequest('Invalid view options.');
-    if (url !== undefined) await admit(url);
+        focus !== undefined && (typeof focus !== 'string' || !focus.trim() || focus.length > 200)) throw badRequest('Invalid view options.');
+    if (url !== undefined) await admit(url, { allowShoppingPage: interactive });
     const page = interactive ? { interactive, detail, focus } : true;
     const result = url === undefined ? await service.view(sessionId, page) : await service.session(url, source, adapter, page);
     const { view, safety, error, diff, sessionId: id = sessionId } = result;
@@ -43,8 +43,11 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
   }
   if (['screenshot', 'point', 'code'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
     const { sessionId, url } = input;
-    if (verb === 'code' && sessionId !== undefined && url !== undefined) throw badRequest('Provide one URL or sessionId.');
-    if (verb === 'code' && url !== undefined && sessionId === undefined) {
+    if (sessionId !== undefined && url !== undefined && !(verb === 'act' && input.op === 'goto')) {
+      throw badRequest('Provide one starting URL or sessionId.');
+    }
+    if (url !== undefined && sessionId === undefined && ['act', 'code', 'screenshot'].includes(verb)) {
+      if (verb === 'act' && input.op === 'goto') throw badRequest('Put goto in actions when opening a starting URL.');
       const opened = await callVerb('see', { url, interactive: true }, { service, tasks, source, admit });
       if (opened.error) return opened;
       return callVerb(verb, { ...input, url: undefined, sessionId: opened.id }, { service, tasks, source, admit });
@@ -60,7 +63,7 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       visits: result.visits,
       needs: result.needs,
       proof: result.receipts, timings: { action: result.timing },
-      error: result.failed ? issue('browser_action_failed', result.needs[0]?.question ??
+      error: result.failed ? issue(result.needs[0]?.kind === 'action_approval' ? 'action_approval' : 'browser_action_failed', result.needs[0]?.question ??
         result.receipts.find(r => r.error)?.error ?? 'Hopper could not verify the action.') : null };
   }
   if (verb === 'act') {
@@ -78,21 +81,25 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       error: result.valid ? null : pageError(result, result.error ? 'page_read_failed' : 'extraction_incomplete',
         result.error ? 'Hopper could not read the page.' : 'The proved values do not satisfy the schema.') };
   }
-  if (input.steps !== undefined) {
-    const { url, sessionId, goal, steps, schema } = input;
-    if (typeof goal !== 'string' || !goal.trim() || input.sources !== undefined || input.data !== undefined ||
-        !Array.isArray(steps) || !steps.length || steps.length > 24 || steps.some(step => !step || typeof step.label !== 'string')) {
-      throw badRequest('Provide a URL, a goal and 1 to 24 labeled steps. Use data alone for automatic form filling.');
+  if (input.steps !== undefined || input.code !== undefined) {
+    const { url, sessionId, goal, steps, code, schema, stopAt = 'submit' } = input;
+    if (typeof goal !== 'string' || !goal.trim() || stopAt !== 'submit' || input.sources !== undefined || input.data !== undefined ||
+        (steps === undefined) === (code === undefined) ||
+        (steps !== undefined && (!Array.isArray(steps) || !steps.length || steps.length > 24 ||
+          steps.some(step => !step || typeof step.op !== 'string'))) ||
+        (code !== undefined && (typeof code !== 'string' || !code.trim() || code.length > 6000))) {
+      throw badRequest('Provide a goal and either guarded code or 1 to 24 browser steps. Use data alone for automatic form filling.');
     }
     const options = { service, tasks, source, admit };
     const opened = await callVerb('see', { url, sessionId, interactive: true }, options);
     if (opened.error) return opened;
     const required = requiredVisits(goal, input.requiredVisits, opened.visits?.[0]?.url ?? url);
-    const acted = await callVerb('act', { sessionId: opened.id, actions: steps }, options);
+    const acted = await (code === undefined ? callVerb('act', { sessionId: opened.id, actions: steps }, options) :
+      callVerb('code', { sessionId: opened.id, code }, options));
     if (acted.error) return acted;
     const missed = checkVisits(required, acted.visits ?? []);
     if (missed) return { ...acted, error: missed };
-    if (!schema) return acted;
+    if (!schema) return { ...acted, ...(code !== undefined && acted.data.result != null && { answer: acted.data.result }) };
     const extracted = await callVerb('extract', { sessionId: opened.id, schema }, options);
     return { ...extracted, visits: acted.visits, data: { ...acted.data, values: extracted.data },
       proof: [...acted.proof, ...extracted.proof] };
@@ -107,7 +114,7 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
     const task = tasks.create({ goal, profile: data ?? {}, sources, limit, criteria, perCompanyCap, profileId, answerBank });
     return { id: task.id, task: true, data: { status: task.status, progress: task.progress }, accepted: true };
   }
-  if (input.sessionId !== undefined) throw badRequest('Provide a URL or use labeled steps with a sessionId.');
+  if (input.sessionId !== undefined) throw badRequest('Provide a URL or use steps or code with a sessionId.');
   const required = requiredVisits(goal, input.requiredVisits, url);
   const result = await service.perform({ url, goal, data, stopAt, schema, adapter, labels: true, required }, source);
   const visits = result.visits ?? [];

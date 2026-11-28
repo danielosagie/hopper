@@ -1,6 +1,7 @@
 import { clean, textOf } from './observe.mjs';
-import { paginationLink, readUrl } from './navigation-guard.mjs';
+import { blockedControl, paginationLink, readUrl } from './navigation-guard.mjs';
 import { continuationLabel } from '../extension/click-policy.js';
+import { search } from './page-view.mjs';
 
 const headings = /^h[1-6]$/;
 const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
@@ -17,7 +18,7 @@ const parent = (node, predicate) => {
 export function mcpView(observed, controls, url, title, { detail = 'normal', focus } = {}) {
   const limits = {
     brief: { length: 420, lines: 12, text: 72, rows: 2, list: 2 },
-    normal: { length: 1900, lines: 38, text: 140, rows: 6, list: 5 },
+    normal: { length: 1050, lines: 26, text: 110, rows: 4, list: 4 },
     full: { length: 13500, lines: 220, text: 850, rows: 60, list: 50 },
   }[detail];
   const nodes = new Map(observed.nodes.filter(n => n.visible && n.type === 1).map(n => [refOf(n), n]));
@@ -26,6 +27,7 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   const rows = new Map();
   const lists = new Map();
   const itemLinks = new Map();
+  const pageUrl = new URL(url);
   const tableOf = node => parent(node, n => n.tag === 'table' || n.attrs.role === 'table');
   const listOf = node => parent(node, n => ['ul', 'ol'].includes(n.tag) || n.attrs.role === 'list');
 
@@ -40,8 +42,11 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const required = 'required' in attrs || attrs['aria-required'] === 'true';
       const options = field.options?.map(option => typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
+      const adjustment = ['button', 'input'].includes(tag) && attrs.type === 'button' &&
+        !blockedControl(field.own || field.label, attrs, true);
       entry = { kind: 'control', label: field.label, required, text: [field.id + ' ' +
-        (continuation ? 'step ' : field.commit ? 'guarded ' : '') + field.kind, field.label,
+        (continuation ? 'step ' : field.commit && !adjustment ? 'guarded ' : '') + field.kind, field.label,
+        search(node, pageUrl) ? '[GET search]' : '',
         field.kind === 'file' && required ? '(required)' : '',
         value !== undefined && value !== '' ? '= ' + String(value) : '', options?.length ? '[' + options.slice(0, 12).join(', ') + ']' : ''].filter(Boolean).join(' ') };
     } else if (tag === 'a' && attrs.href) {
@@ -50,8 +55,9 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const target = href && readUrl(href.href);
       const display = href && ['http:', 'https:'].includes(href.protocol) && !href.username && !href.password ? href.href : undefined;
       if (text() || display) {
-        entry = { kind: 'link', text: text(), href: display, guarded: !target || 'download' in attrs,
-          pagination: paginationLink(text(), attrs, display, url) };
+        const pagination = paginationLink(text(), attrs, display, url);
+        entry = { kind: 'link', text: text(), href: display, pagination,
+          guarded: !target || 'download' in attrs || !pagination && blockedControl(text(), attrs) };
         const item = parent(node, n => n.tag === 'li' || n.attrs.role === 'listitem');
         if (item && listOf(item)) {
           if (!itemLinks.has(item)) itemLinks.set(item, []);
@@ -121,8 +127,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
 
   function line(ref, entry) {
     return ref + ' ' + (entry.prefix ? entry.prefix + ' ' : '') + clip(entry.text, limits.text) +
-      (entry.href ? ' → ' + clip(entry.href.startsWith(new URL(url).origin + '/') ?
-        entry.href.slice(new URL(url).origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '');
+      (entry.href ? ' → ' + clip(entry.href.startsWith(pageUrl.origin + '/') ?
+        entry.href.slice(pageUrl.origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '');
   }
   function render(ref, entry) {
     if (entry.kind === 'table') {
@@ -143,7 +149,7 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   const included = ([, entry]) => !parent(entry.node, node => node.tag === 'li' || node.attrs.role === 'listitem') ||
     !['link', 'prose'].includes(entry.kind) || !listOf(entry.node);
   const ranked = [...entries].filter(row => row[1].kind !== 'cell' && included(row));
-  const priorities = { heading: 0, control: 1, button: 2, canvas: 2, table: 3, prose: 4, link: 5, list: 6, landmark: 7 };
+  const priorities = { heading: 0, control: 1, button: 2, canvas: 2, table: 3, prose: 4, link: 3, list: 4, landmark: 7 };
   function priority([ref, entry]) {
     const pagination = entry.pagination ||
       lists.get(ref)?.some(({ node }) => itemLinks.get(node)?.some(id => entries.get(id)?.pagination));
@@ -161,21 +167,33 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     count += lines.length;
   }
   const allLines = ranked.flatMap(([ref]) => display.get(ref) ?? []);
-  if (display.size < ranked.length) allLines.push('Use full detail for more regions.');
+  if (display.size < ranked.length) allLines.push('Use focus or full detail for more.');
+  function focused(value) {
+    if (/^n\d+$/.test(value)) return read(value);
+    const query = clean(value).toLowerCase();
+    const match = [...entries].filter(([, entry]) => (entry.label ?? entry.text).toLowerCase().includes(query));
+    return { matches: match.slice(0, 12).map(([ref, entry]) => ({ ref, text: clip(entry.text, 220),
+      ...(entry.href && { href: entry.href, guarded: entry.guarded }) })), remaining: Math.max(0, match.length - 12) };
+  }
   if (focus !== undefined) {
-    const value = read(focus);
-    allLines.splice(0, allLines.length, JSON.stringify(value));
+    allLines.splice(0, allLines.length, JSON.stringify(focused(focus)));
   }
   const text = [(title && title !== url ? title + ' · ' : '') + url, ...allLines].join('\n');
   const changed = prior => {
     if (prior.url !== url) return allLines.join('\n');
-    return ranked.flatMap(([ref, entry]) => {
-      const lines = display.get(ref) ?? render(ref, entry);
-      return lines.join('\n') !== prior.region(ref)?.join('\n') ? lines : [];
-    }).slice(0, 24).join('\n');
+    const changes = [];
+    let size = 0;
+    for (const [ref, entry] of display) {
+      const text = entry.join('\n');
+      if (text === prior.region(ref)?.join('\n')) continue;
+      size += text.length + 1;
+      if (size > limits.length) break;
+      changes.push(text);
+    }
+    return changes.join('\n');
   };
   const region = ref => entries.has(ref) ? display.get(ref) ?? render(ref, entries.get(ref)) : undefined;
-  return { text, nodes, entries, read, changed, region, url, title };
+  return { text, nodes, entries, read, focused, changed, region, url, title };
 }
 
 export function mcpDiff(before, after) {

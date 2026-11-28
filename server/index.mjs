@@ -273,9 +273,9 @@ export async function startServer({
         signal?.throwIfAborted();
         return binder.ask(prompt, schema, signal);
       })), concurrency: maxSessions, wallMs: taskWallMs, modelLimit: taskModelLimit, pressure: taskPressure });
-    async function admit(url) {
+    async function admit(url, { allowShoppingPage = false } = {}) {
       const site = describeUrl(url);
-      if (!readUrl(site.url)) throw badRequest('Provide a permitted read-only page URL.');
+      if (!readUrl(site.url, undefined, { allowShoppingPage })) throw badRequest('Provide a permitted read-only page URL.');
       if (!admitNavigation) return;
       try {
         if (!(await resolveEntry?.(site.url))?.html) await admitNavigation(site.url);

@@ -1,6 +1,7 @@
 import { mcpDiff, mcpView } from '../src/mcp-view.mjs';
 import { actionOps } from '../src/mcp-ops.mjs';
-import { compilePage } from '../src/page-view.mjs';
+import { search } from '../src/page-view.mjs';
+import { clean } from '../src/observe.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl } from './engine.mjs';
 import { declaredStep, plainStep } from './perform.mjs';
@@ -14,7 +15,15 @@ export async function interact(session, engine, verb, input, trace) {
   const browser = session.target.browser;
   if (!browser) throw badRequest('Open a Hopper MCP browser session first.');
   const start = clock();
-  const current = () => mcpView(session.observed, session.controls, browser.url(), '');
+  let snapshot;
+  let view;
+  function current() {
+    if (snapshot !== session.observed || view?.url !== browser.url()) {
+      snapshot = session.observed;
+      view = mcpView(snapshot, session.controls, browser.url(), '');
+    }
+    return view;
+  }
   const refresh = () => engine.observe(session);
   await refresh();
   const before = current();
@@ -22,6 +31,13 @@ export async function interact(session, engine, verb, input, trace) {
   if (!auditBefore.verified) throw badRequest('Browser guard could not be verified. Open a new session.');
   const receipts = [];
   const needs = [];
+
+  function actionNeed(proof, label) {
+    if (proof?.need && !needs.some(item => item.question === proof.need)) {
+      needs.push({ field: proof.label || label || 'Control', question: proof.need, kind: 'action_approval' });
+    }
+    return proof;
+  }
 
   async function landed(landing) {
     if (!landing) return;
@@ -44,21 +60,39 @@ export async function interact(session, engine, verb, input, trace) {
       if (ref !== undefined || id !== undefined || typeof label !== 'string' || !label.trim() || label.length > 200) {
         throw Error('Provide one visible label or reference');
       }
-      const wanted = label.trim().toLowerCase();
-      const named = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted);
-      const matching = op === 'follow' ? named.filter(([, entry]) => entry.kind === (value === undefined ? 'link' : 'control')) : named;
-      if (op === 'follow' && !matching.length && named.some(([, entry]) => entry.kind === 'control' || entry.kind === 'button')) {
+      const normalize = value => clean(value).replace(/[\s:*]+$/, '').toLowerCase();
+      const wanted = normalize(label);
+      const canTarget = entry => {
+        if (op === 'follow') return entry.kind === (value === undefined ? 'link' : 'control');
+        if (typed.has(op)) return entry.kind === 'control';
+        if (op === 'click') return ['control', 'link', 'button', 'canvas'].includes(entry.kind);
+        return true;
+      };
+      const sameName = [...view.entries].filter(([, entry]) => normalize(entry.label ?? entry.text) === wanted);
+      const named = sameName.filter(([, entry]) => canTarget(entry));
+      if (!named.length) {
+        for (const field of session.controls) {
+          if (field.visible && field.own && normalize(field.own) === wanted) {
+            const ref = 'n' + field.node.backend;
+            const entry = view.entries.get(ref);
+            if (entry && canTarget(entry)) named.push([ref, entry]);
+          }
+        }
+      }
+      if (op === 'follow' && !named.length && sameName.some(([, entry]) => entry.kind === 'control' || entry.kind === 'button')) {
         throw Error('Use click for the ' + label + ' button, then follow the revealed link.');
       }
-      const fields = matching.filter(([, entry]) => entry.kind === 'control');
-      if (op === 'read' && fields.length === 1) matching.splice(0, matching.length, fields[0]);
-      if (matching.length !== 1) throw Error('Select a unique visible label: ' + label);
-      ref = matching[0][0];
+      const fields = named.filter(([, entry]) => entry.kind === 'control');
+      if (op === 'read' && fields.length === 1) named.splice(0, named.length, fields[0]);
+      if (named.length !== 1) throw Error('Select a unique visible label: ' + label);
+      ref = named[0][0];
     }
     const control = session.controls.find(c => c.visible && (id === c.id || ref === 'n' + c.node.backend));
     const node = ref === undefined ? control?.node : view.nodes.get(ref);
     if ((ref !== undefined || id !== undefined) && !node) throw Error('Target is unavailable. Refresh the page view.');
-    if (op === 'read' && ref === undefined && !control) return { text: view.text };
+    if (op === 'read' && ref === undefined && !control) {
+      return typeof value === 'string' && value.trim() ? view.focused(value) : { text: view.text };
+    }
     if (op === 'read') return view.read(ref ?? 'n' + control.node.backend);
     if (typed.has(op) || op === 'type' && control && ['text', 'textarea', 'textbox'].includes(control.kind)) {
       if (!control || control.commit || control.node !== node) throw Error('Select an editable control');
@@ -90,12 +124,12 @@ export async function interact(session, engine, verb, input, trace) {
       }
     }
     if (op === 'follow' && value !== undefined &&
-        !compilePage(session.observed, view.url).actions.some(a => a.op === 'search' && a.node === node)) {
+        !(node && search(node, new URL(view.url)))) {
       throw Error('Select a read-only search control');
     }
     const { landing, ...proof } = await browser.primitive(action, node);
     await landed(landing);
-    return { ...(landing && { url: landing.url, status: landing.status }), ...proof };
+    return actionNeed({ ...(landing && { url: landing.url, status: landing.status }), ...proof }, label);
   }
 
   async function scriptCall(command, ...args) {
@@ -108,6 +142,7 @@ export async function interact(session, engine, verb, input, trace) {
       const proof = await act(args[0], true);
       receipts.push({ op: args[0].op, ...proof });
       await refresh();
+      if (proof.verified === false) throw Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.');
       return proof;
     }
     if (command === 'locator') {
@@ -118,7 +153,10 @@ export async function interact(session, engine, verb, input, trace) {
         receipts.push({ op: 'follow', url: landing.url, status: landing.status });
         return landing.url;
       }
-      if (result && Object.hasOwn(result, 'verified')) receipts.push({ op: args[1], ...result });
+      if (result && Object.hasOwn(result, 'verified')) {
+        receipts.push({ op: args[1], ...actionNeed(result) });
+        if (!result.verified) throw Error(result.need ?? 'Hopper could not verify the action.');
+      }
       return result;
     }
     throw Error('Unknown script browser call');
@@ -151,7 +189,8 @@ export async function interact(session, engine, verb, input, trace) {
     blockedRequests: Object.fromEntries(Object.entries(safety.blocked).filter(([key, count]) => count > (auditBefore.blocked[key] ?? 0))
       .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
   const visits = browser.visits();
-  const failed = !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || receipts.some(r => r.verified === false);
+  const failed = !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || needs.length > 0 ||
+    receipts.some(r => r.verified === false);
   const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before) || (failed ? after.text : ''),
     url: after.url, result: data, visits, failed,
     timing: start() };
