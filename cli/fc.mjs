@@ -9,6 +9,8 @@ const usage = `Usage
   fc serve [--adapter playwright|hosted] [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
   fc demo [--port 4747] [--keep-open]
   fc view <url>
+  fc vision <url> [--steps file.json] [--learn skill.json] [--evidence dir] [--model-url URL] [--headed]
+  fc vision --replay skill.json [--evidence dir] [--model-url URL] [--headed]
   fc fill <url> --data file.json
   fc emit-tray <url | fixture> --item item.json
   fc task start <task.json>
@@ -21,6 +23,11 @@ FC_HOME sets the state directory. FC_URL sets the client address.`;
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command || command === '--help') return console.log(usage);
+  if (command === 'vision') {
+    const { runVision } = await import('./vision.mjs');
+    await runVision(args);
+    return;
+  }
   if (command === 'emit-tray') {
     const { positionals, values } = parseArgs({ args, allowPositionals: true, options: { item: { type: 'string' } } });
     if (positionals.length !== 1 || !values.item) throw Error(usage);

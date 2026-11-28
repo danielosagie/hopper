@@ -48,6 +48,16 @@ console.log(fill.proof, fill.needs, trace.safety);
 
 Send the local API token as a bearer credential. The API opens sessions at `/v1/sessions`, applies typed intents at `/v1/sessions/:id/act` and closes sessions with DELETE. Use `/v1/fill` for a dry fill, `/v1/navigate` for read-only navigation, `/v1/extract` for schema-based extraction or `/v1/do` for a goal with `stopAt: "submit"`. The dashboard links run steps, screenshots, audits and the binding history. `/v1/health` reports model state.
 
+## Canvas and map sessions
+
+`fc vision <url>` compiles a page in a fresh Chromium profile. Pass `--headed` to see the browser or `--steps steps.json` to run a JSON array of typed operations. A click with a `target` looks for an exact DOM label before it asks a model to locate the label in a CDP screenshot. Point actions also accept an `at` object with CSS pixel coordinates. The local vision model is optional. Pass `--model-url http://127.0.0.1:49130` for a llama.cpp server with Qwen2.5-VL 3B and its vision projector. Install Tesseract for OCR.
+
+Map operations take `{ "op": "flyTo", "place": "Atlanta, GA" }`, `{ "op": "zoom", "level": 15 }`, `{ "op": "pan", "dx": 60, "dy": 0 }` and `{ "op": "readVisibleLabels" }`. Place can also be an object with `lat`, `lon` and `zoom`. Fc uses the map URL for camera changes it can express there. It can also dispatch CDP clicks, drags, wheel events, keystrokes and pinch gestures. Use `check` with a `text`, `url` or a pixel `region` and `minChange` to verify a step. Pass `--evidence <dir>` to save the screenshots.
+
+Use `--steps steps.json --learn skill.json` to save a verified sequence and `fc vision --replay skill.json` to run it again. A step can use an `anchor` with a two-number `offset` in CSS pixels. Replay opens the saved URL, resolves each anchor through the DOM or OCR, and uses the model when neither can locate it. Fc checks robots.txt for external reads and stops on account and human verification gates. Local vision and browser sessions run apart from the form service and its profile data.
+
+The dashboard's **Leads** page reads `leads.json` from the service's state directory. Each row holds fields with a `value`, `url` and `proof`. `src/lead-evidence.mjs` writes the snapshot atomically and exports per-value proof to CSV. The runner in `test/f30/leads.mjs` records the Atlanta example. [Canvas and map results](REPORT-F30.md)
+
 ## Application tasks
 
 Start a background task with `fc task start task.json`, or load the JSON file in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Set `perCompanyCap` to 1 through 40. It defaults to 3. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. Supply `profile.years` and comma-separated `profile.skills` to compare the profile with posting requirements. The service reads public Greenhouse and Lever posting feeds when robots.txt permits, and explains each kept role in the queue.

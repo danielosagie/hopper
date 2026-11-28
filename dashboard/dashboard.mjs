@@ -656,6 +656,40 @@ function showMessage(text = '') {
   message.hidden = !text;
 }
 
+function leadsPage(first, request) {
+  const fields = ['name', 'location', 'osm', 'email', 'phone', 'contactForm'];
+  function proof(cell) {
+    if (!cell?.value) return '';
+    const url = URL.parse(cell.url ?? '');
+    if (url?.protocol !== 'https:') return cell.value;
+    return details(link(cell.value, url.href), [element('p', cell.proof)]);
+  }
+  const panel = element('div');
+  screen.append(element('h1', first.title || 'Leads'), panel);
+  let previous;
+  function draw(result) {
+    const key = JSON.stringify(result);
+    if (key === previous) return;
+    previous = key;
+    const rows = result.rows ?? [];
+    panel.replaceChildren(element('p', result.status || rows.length + ' businesses', 'meta'),
+      rows.length ? table(['Business', 'Location', 'OpenStreetMap', 'Email', 'Phone', 'Contact form'],
+        rows.map(row => fields.map(field => proof(row[field])))) : empty('No businesses recorded.'));
+  }
+  async function refresh() {
+    if (request !== generation) return;
+    try {
+      const result = await api('/v1/leads');
+      if (request === generation) draw(result);
+    } catch (error) {
+      if (request === generation) showMessage(error.message);
+    }
+    if (request === generation) healthTimer = setTimeout(refresh, 1800);
+  }
+  draw(first);
+  healthTimer = setTimeout(refresh, 1800);
+}
+
 async function render() {
   const request = ++generation;
   clearTimeout(healthTimer);
@@ -674,13 +708,14 @@ async function render() {
       if (link.hash === '#' + (page || 'sites')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    const paths = page === 'tasks' ? [id ? '/v1/tasks/' + id : '/v1/tasks'] : page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
+    const paths = page === 'leads' ? ['/v1/leads'] : page === 'tasks' ? [id ? '/v1/tasks/' + id : '/v1/tasks'] : page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
       id ? ['/v1/runs/' + id] : ['/v1/runs?kind=do', '/v1/runs?kind=extract'] :
       page === 'sites' && id ? ['/v1/sites/' + id] : ['/v1/sites', '/v1/health'];
     const [result, secondary] = await Promise.all(paths.map(path => api(path)));
     if (request !== generation) return;
     showMessage();
-    if (page === 'tasks' && id) taskPage(result, request);
+    if (page === 'leads') leadsPage(result, request);
+    else if (page === 'tasks' && id) taskPage(result, request);
     else if (page === 'tasks') tasksPage(result);
     else if (page === 'site-map') siteMapPage(result);
     else if (page === 'runs' && id) runPage(result);

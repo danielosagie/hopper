@@ -98,6 +98,13 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
       if (method === 'GET' && path === '/v1/health') {
         return send(response, 200, { model: binder.health() });
       }
+      if (method === 'GET' && path === '/v1/leads') {
+        const snapshot = await readFile(join(directory, 'leads.json'), 'utf8').catch(error => {
+          if (error.code === 'ENOENT') return '{"rows":[]}';
+          throw error;
+        });
+        return send(response, 200, JSON.parse(snapshot));
+      }
       if (method === 'POST' && modelRoutes.has(path) &&
           ['starting', 'reloading'].includes(binder.health().status)) {
         response.setHeader('Retry-After', '1');
