@@ -1,19 +1,59 @@
-import { fork } from 'node:child_process';
+import { execFile, fork, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { resolve } from 'node:path';
+import { open } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
-export const FC_LEARNER_STARTUP_MS = 30_000;
+const exec = promisify(execFile);
+const pinHeader = '// fc-learner-sha: ';
+// The measured source startup peaked at 3.45 s under load on Windows.
+export const FC_LEARNER_STARTUP_MS = 15_000;
 
-export function waitForLearner(child, startedAt, limitMs = FC_LEARNER_STARTUP_MS) {
+export async function checkLearnerPin(bundle, root, timeout = FC_LEARNER_STARTUP_MS) {
+  const file = await open(bundle, 'r');
+  let actual;
+  try {
+    const header = Buffer.alloc(pinHeader.length + 41);
+    const { bytesRead } = await file.read(header);
+    const text = header.toString();
+    if (bytesRead !== header.length || !text.startsWith(pinHeader) || !/^[a-f0-9]{40}\n$/.test(text.slice(pinHeader.length)))
+      throw Object.assign(new Error('FC_LEARNER_BUNDLE_INVALID: Build the learner before launching it.'), { code: 'FC_LEARNER_BUNDLE_INVALID' });
+    actual = text.slice(pinHeader.length, -1);
+  } finally {
+    await file.close();
+  }
+  const { stdout } = await exec('git', ['rev-parse', 'HEAD'], { cwd: root, timeout, windowsHide: true });
+  const expected = stdout.trim();
+  if (actual !== expected)
+    throw Object.assign(new Error(`FC_LEARNER_PIN_MISMATCH: Bundle uses fc ${actual}, checkout is ${expected}.`), {
+      code: 'FC_LEARNER_PIN_MISMATCH', expected, actual,
+    });
+  return actual;
+}
+
+function startupError(code, elapsedMs, stage, detail) {
+  return Object.assign(new Error(`${code}: ${elapsedMs} ms in ${stage}. ${detail}`), { code, elapsedMs, stage });
+}
+
+export function waitForLearner(child, startedAt, { limitMs = FC_LEARNER_STARTUP_MS, onListening = () => {}, fcSha } = {}) {
   return new Promise((resolveReady, reject) => {
     const elapsed = () => Math.round(performance.now() - startedAt);
-    let phase = 'node-and-tsx';
+    let stage = 'worker-entry';
+    let listening;
     const onMessage = message => {
-      if (message?.type === 'fc-learner-phase') phase = message.phase;
+      if (message?.type === 'fc-learner-phase') stage = message.phase;
+      if (message?.type === 'fc-learner-listening' && !listening) {
+        if (pastDeadline()) return timedOut();
+        listening = { ...message, elapsedMs: elapsed() };
+        stage = 'warm';
+        onListening(listening);
+      }
       if (message?.type !== 'fc-learner-ready') return;
-      if (performance.now() - startedAt >= limitMs) {
-        timedOut();
+      if (pastDeadline()) return timedOut();
+      if (!listening || message.port !== listening.port || (fcSha && fcSha !== message.fcSha)) {
+        fail('FC_LEARNER_STARTUP_FAILED', 'The worker returned inconsistent readiness receipts.');
+        child.kill();
         return;
       }
       cleanup();
@@ -29,10 +69,11 @@ export function waitForLearner(child, startedAt, limitMs = FC_LEARNER_STARTUP_MS
     };
     const fail = (code, detail) => {
       cleanup();
-      reject(Object.assign(new Error(`${code}: ${elapsed()} ms in ${phase}. ${detail}`), { code }));
+      reject(startupError(code, elapsed(), stage, detail));
     };
+    const pastDeadline = () => performance.now() - startedAt >= limitMs;
     const timedOut = () => {
-      fail('FC_LEARNER_STARTUP_TIMEOUT', `FC_LEARNER_STARTUP_MS limit ${limitMs} ms.`);
+      fail('FC_LEARNER_STARTUP_TIMEOUT', `Startup limit ${limitMs} ms.`);
       child.kill();
     };
     const deadline = setTimeout(timedOut, Math.max(0, limitMs - (performance.now() - startedAt)));
@@ -42,33 +83,68 @@ export function waitForLearner(child, startedAt, limitMs = FC_LEARNER_STARTUP_MS
   });
 }
 
-async function main(trayRoot) {
-  if (!trayRoot) throw new Error('Provide the tray source checkout path.');
+async function main(args) {
+  if (args.length && (args[0] !== '--' || !args[1]))
+    throw new Error('Usage: node integrations/tray/start-learner.mjs [-- <command> [args...]]');
+  if (!process.env.ANORHA_FC_ROOT) throw new Error('Set ANORHA_FC_ROOT to the fc checkout.');
+  const root = resolve(process.env.ANORHA_FC_ROOT);
+  const bundle = join(root, 'build', 'fc-learner.mjs');
   const startedAt = performance.now();
-  const child = fork(resolve(trayRoot, 'scripts/serve-fc-learner.mts'), [], {
-    cwd: trayRoot, execArgv: ['--import', 'tsx'], windowsHide: true,
+  const elapsed = () => Math.round(performance.now() - startedAt);
+  const pinTimedOut = () => startupError('FC_LEARNER_STARTUP_TIMEOUT', elapsed(), 'bundle-pin',
+    `Startup limit ${FC_LEARNER_STARTUP_MS} ms.`);
+  let deadline;
+  let fcSha;
+  try {
+    fcSha = await Promise.race([
+      checkLearnerPin(bundle, root),
+      new Promise((_, reject) => {
+        deadline = setTimeout(() => reject(pinTimedOut()), FC_LEARNER_STARTUP_MS);
+      }),
+    ]);
+    if (elapsed() >= FC_LEARNER_STARTUP_MS) throw pinTimedOut();
+  } catch (error) {
+    if (error.killed) throw pinTimedOut();
+    throw error;
+  } finally {
+    clearTimeout(deadline);
+  }
+
+  const child = fork(bundle, [fcSha], { cwd: root, execArgv: [], windowsHide: true });
+  const ready = waitForLearner(child, startedAt, {
+    fcSha, onListening: message => process.stdout.write(JSON.stringify(message) + '\n'),
   });
-  const ready = waitForLearner(child, startedAt);
-  // Handle spawn errors through the readiness promise and wait for cleanup on
-  // a timeout or shutdown. Closing IPC also stops the listener on Windows.
-  const closed = once(child, 'close').catch(() => []);
-  const stop = () => { if (child.connected) child.disconnect(); };
+  const exited = once(child, 'exit').catch(() => []);
+  let command;
+  const stop = () => {
+    command?.kill();
+    if (child.connected) child.disconnect();
+  };
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
   try {
     process.stdout.write(JSON.stringify(await ready) + '\n');
-    const [code] = await closed;
-    process.exitCode = code === 0 ? 0 : 1;
-  } catch (error) {
-    process.stderr.write(error.message + '\n');
-    await closed;
-    process.exitCode = 1;
+    if (args.length) {
+      command = spawn(args[1], args.slice(2), { stdio: 'inherit', windowsHide: true });
+      const [code] = await once(command, 'exit');
+      process.exitCode = code ?? 1;
+    } else {
+      const [code] = await exited;
+      process.exitCode = code ?? 1;
+    }
   } finally {
+    if (child.connected) child.disconnect();
+    await exited;
     process.off('SIGINT', stop);
     process.off('SIGTERM', stop);
   }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  await main(process.argv[2]);
+  try {
+    await main(process.argv.slice(2));
+  } catch (error) {
+    process.stderr.write(error.message + '\n');
+    process.exitCode = 1;
+  }
 }

@@ -1,6 +1,5 @@
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { chromium } from 'playwright';
 import { cdpTarget } from './cdp-target.mjs';
 import { clickOptions, clickFenceSource } from '../src/guard.mjs';
 import { channelSource } from '../extension/browser-policy.js';
@@ -10,7 +9,8 @@ import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
-export function launch(args = [], headed = false) {
+export async function launch(args = [], headed = false) {
+  const { chromium } = await import('playwright');
   return chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',

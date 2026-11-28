@@ -27,7 +27,11 @@ Run `node cli/fc.mjs demo --keep-open` to open the dashboard for an offline extr
 
 The [Scout mapper](integrations/scout/index.mjs) converts candidate profiles to compiler data and formats unanswered required questions for Scout. The [tray emitter](integrations/tray/emit.mjs) accepts a saved listing fixture or a public single-page listing and declares independent read-backs and the final control.
 
-For tray learning, set the tray learner's `ANORHA_FC_ROOT`, `ANORHA_FC_FIXTURES`, `ANORHA_FC_PORT` and local `ANORHA_FC_TOKEN`. Run `node integrations/tray/start-learner.mjs <tray-checkout>` and wait for the `fc-learner-ready` JSON line before invoking the tray CLI. The line includes the elapsed startup time measured by the launcher and the worker's phase timings. The launcher stops the worker at 30 seconds and reports `FC_LEARNER_STARTUP_TIMEOUT` with the last phase and elapsed time. Stop the launcher after the tray CLI exits.
+For tray learning, run `pnpm build:fc-learner <fc-checkout>` in the tray source checkout. The build writes `build/fc-learner.mjs` in the fc checkout. Install fc's npm dependencies and its Playwright Chromium before running the learner.
+
+Set `ANORHA_FC_ROOT` to the fc checkout, `ANORHA_FC_FIXTURES` to the local fixture configuration, `ANORHA_FC_PORT` to a loopback port, and `ANORHA_FC_TOKEN` to a local token. Run `node integrations/tray/start-learner.mjs -- <command> [args...]` to run a command after the learner is warm and stop the learner when the command exits. The command inherits the local compiler port and token. To manage the command and learner separately, omit `-- <command>`. Read the `fc-learner-ready` JSON line before invoking the tray CLI, then stop the launcher when the CLI exits.
+
+The launcher checks the bundle's fc SHA against the checkout before it starts. It reports `fc-learner-listening` after the port binds and `fc-learner-ready` after the compiler and judge load. Authenticated compile requests get HTTP 503 while the learner warms. At 15 seconds the launcher reports `FC_LEARNER_STARTUP_TIMEOUT` with the last startup stage and elapsed time.
 
 The hosted browser has only loopback networking. Its per-run CA stays in the disposable Chromium profile. The proxy checks public GETs and freezes before field actions. A declared location recipe can receive a one-use GET. The host sends approved field intents over a Unix socket without mounting the model socket or state directory in Docker. [Architecture](docs/ARCHITECTURE.md) · [Threat model](THREAT-MODEL.md)
 
