@@ -335,7 +335,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return {};
     }
     if (op === 'click' && node && node.tag !== 'canvas') {
-      const need = await navigation.activate(() => page.mouse.click(start.x, start.y));
+      const need = await navigation.activate(() => page.mouse.click(start.x, start.y),
+        { navigationExpected: Boolean(target?.href || target?.submit) });
       return need ? { need, label: target?.label, verified: false } : {};
     }
     if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
@@ -473,8 +474,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         await found.hover({ timeout });
         return {};
       }
-      const need = await navigation.activate(() => found.click({ timeout }));
-      return need ? { label: match.label, need, verified: false } : {};
+      const need = await navigation.activate(() => found.click({ timeout }),
+        { navigationExpected: Boolean(match.href || match.activeForm && match.type === 'submit') });
+      return need ? { label: match.label, need, verified: false } : benchmark ? { verified: true } : {};
     }
     throw Error('Unsupported locator operation');
   }

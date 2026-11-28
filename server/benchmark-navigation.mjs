@@ -1,4 +1,7 @@
 import { networkInterfaces } from 'node:os';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const readMethods = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 // The benchmark runner opts in from an isolated worker. The service CLI and
 // the production posting and fixture approval paths never load this config.
@@ -58,17 +61,40 @@ export async function benchmarkNavigation(context, page, policy) {
       if (!policy.url(page.url())) throw Error('Navigation left the benchmark allowlist.');
       return { url: page.url(), status: response?.status(), networkMs: performance.now() - start };
     },
-    async activate(action) { await action(); },
+    async activate(action, { navigationExpected = false } = {}) {
+      const started = page.waitForEvent('request', {
+        predicate: request => request.isNavigationRequest() || !readMethods.has(request.method()),
+        timeout: navigationExpected ? 1600 : 350,
+      }).catch(() => undefined);
+      let onNavigation;
+      const navigated = new Promise(resolve => {
+        onNavigation = frame => { if (frame === page.mainFrame()) resolve(true); };
+        page.on('framenavigated', onNavigation);
+      });
+      try {
+        await action();
+        const request = await started;
+        if (request?.isNavigationRequest()) {
+          if (await Promise.race([navigated, delay(5000, false, { ref: false })])) {
+            await page.waitForLoadState('domcontentloaded', { timeout: 7500 });
+          }
+        } else if (request) {
+          await Promise.race([request.response().then(response => response?.finished()), delay(5000, undefined, { ref: false })]);
+        }
+      } finally {
+        page.off('framenavigated', onNavigation);
+      }
+    },
     isAdmittedFrame: frame => Boolean(policy.url(frame.url())),
     freeze() {},
     teardown() { closed = true; },
-    hasWritten: () => changedFields || Object.keys(released).some(method => !['GET', 'HEAD', 'OPTIONS'].includes(method)),
+    hasWritten: () => changedFields || Object.keys(released).some(method => !readMethods.has(method)),
     recordValue() { changedFields = true; },
     recordOptionQuery() {},
     optionReads: () => [],
     async audit() {
       const writesReleased = Object.entries(released).reduce((total, [method, count]) =>
-        total + (['GET', 'HEAD', 'OPTIONS'].includes(method) ? 0 : count), 0);
+        total + (readMethods.has(method) ? 0 : count), 0);
       return { verified: true, benchmark: true, documents: recorded.slice(), released: { ...released },
         blocked: { ...blocked }, writesReleased, writeAttempts: writesReleased, blockedClicks: 0, blockedFormSubmits: 0,
         continuations: 0, commitClicks: 0, submits: 0, optionReads: [], graphqlRequests: [] };

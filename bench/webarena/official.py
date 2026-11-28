@@ -1,4 +1,5 @@
 """Call the upstream evaluator on the actual Hopper browser page."""
+import faulthandler
 import json
 import os
 import runpy
@@ -10,6 +11,7 @@ if sys.argv[1] == "account":
     print(json.dumps(config["ACCOUNTS"][sys.argv[2]]))
     sys.exit(0)
 
+faulthandler.dump_traceback_later(120)
 from browser_env.actions import create_stop_action
 from evaluation_harness import evaluator_router
 from playwright.sync_api import sync_playwright
