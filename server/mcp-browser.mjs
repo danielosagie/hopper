@@ -1,4 +1,4 @@
-import { blockedControl, getSearchUrl, readUrl } from '../src/navigation-guard.mjs';
+import { blockedControl, getSearchUrl, paginationLink, readUrl } from '../src/navigation-guard.mjs';
 import { onNode } from '../src/prove.mjs';
 import { hopperEnv } from '../src/env.mjs';
 import { screenshotOcr, visionSession } from '../src/vision.mjs';
@@ -82,6 +82,9 @@ export function interactiveBrowser({ page, root, load, navigation }) {
   async function inspectAction(action, node) {
     const target = node && await describe(node);
     if (node && !target) throw Error('Target is no longer visible');
+    if (['click', 'follow'].includes(action.op) && target?.tag === 'a' && paginationLink(target.label, target.attrs, target.href, page.url())) {
+      return { landing: await goto(target.href) };
+    }
     if (target && (target.submit || blockedControl(target.label, target.attrs))) throw Error('Protected control');
     if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
     if (action.op === 'follow' || action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
@@ -216,7 +219,16 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     let current = page;
     for (const { by, value, name } of spec) {
       if (by === 'css') current = current.locator('css=' + text(value, 350));
-      else if (by === 'role') current = current.getByRole(text(value, 40), name === undefined ? {} : { name: text(name, 250), exact: true });
+      else if (by === 'role') {
+        let matcher;
+        if (typeof name === 'string') matcher = text(name, 250);
+        else if (name !== undefined) {
+          if (typeof name?.contains !== 'string' || !/^[a-z0-9 -]{1,80}$/i.test(name.contains) ||
+              !['', 'i'].includes(name.flags)) throw Error('Invalid role label pattern');
+          matcher = new RegExp(name.contains, name.flags);
+        }
+        current = current.getByRole(text(value, 40), matcher === undefined ? {} : { name: matcher, exact: true });
+      }
       else if (by === 'label') current = current.getByLabel(text(value, 250), { exact: true });
       else if (by === 'text') current = current.getByText(text(value, 250), { exact: true });
       else if (by === 'nth' && Number.isInteger(value) && value >= 0 && value < 1000 && current !== page) current = current.nth(value);
@@ -289,6 +301,9 @@ export function interactiveBrowser({ page, root, load, navigation }) {
         label: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || '').trim(),
         attrs: Object.fromEntries(Array.from(el.attributes, a => [a.name, a.value])),
       }));
+      if (method === 'click' && paginationLink(match.label, match.attrs, match.href, page.url())) {
+        return { landing: await goto(match.href) };
+      }
       if (blockedControl(match.label, match.attrs) || match.download ||
           match.activeForm && ['submit', 'image'].includes(match.type) || ['file', 'password'].includes(match.type)) {
         throw Error('Protected control');
@@ -301,5 +316,8 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     throw Error('Unsupported locator operation');
   }
 
-  return { goto, primitive, screenshot, point, locatorOperation, url: () => page.url(), title: () => page.title() };
+  return { goto, primitive, screenshot, point, locatorOperation, url: () => page.url(), title: () => page.title(),
+    viewport: () => page.viewportSize(),
+    waitForLoad: state => page.waitForLoadState(['load', 'networkidle'].includes(state) ? state : 'domcontentloaded', { timeout }),
+  };
 }

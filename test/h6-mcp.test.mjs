@@ -11,7 +11,8 @@ import { runBrowserCode } from '../server/mcp-code.mjs';
 
 test('script globals contain only the serialized browser API', async () => {
   const dispatch = async name => name;
-  assert.deepEqual(await runBrowserCode('return [await page.url(), await page.title()];', dispatch), ['url', 'title']);
+  assert.deepEqual(await runBrowserCode('return [page.url(), await page.title()];', dispatch, () => ({ url: 'fixture' })),
+    ['fixture', 'title']);
   assert.deepEqual(await runBrowserCode('return [typeof process, typeof fetch, typeof document, typeof __hopper];', dispatch),
     ['undefined', 'undefined', 'undefined', 'undefined']);
   await assert.rejects(runBrowserCode('return await page.context().newCDPSession(page);', dispatch), /not a function/);
@@ -24,11 +25,12 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
     if (request.url === '/robots.txt') return response.end('User-agent: Hopper\nDisallow: /private');
     if (request.url === '/directory') {
       response.setHeader('Content-Type', 'text/html');
-      return response.end('<title>Directory</title><h1>Directory</h1><p>More fixture prose.</p><a href="/">Home</a>');
+      return response.end('<title>Directory</title><h1>Directory</h1><p>More fixture prose.</p><a href="/directory?page=2" rel="next">Next</a>');
     }
     response.setHeader('Content-Type', 'text/html');
     response.end(`<!doctype html><title>Fixture</title><main><h1>Demo</h1>
       <p>Visible fixture prose.</p><p hidden>Hidden text.</p>
+      <div tabindex="0" role="application"><canvas width="80" height="50"></canvas><p>Press Escape to finish editing.</p></div>
       <ul><li><a href="/directory">Directory</a></li><li><a href="/private">Private</a></li></ul>
       <table><tr><th>Service</th><th>Time</th></tr><tr><td>Cinder</td><td>15</td></tr></table>
       <form method="post" action="/commit"><label>Full name <input name="name"></label>
@@ -36,6 +38,12 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       <button id="fetch-test">Test fetch</button><button id="beacon-test">Test beacon</button>
       <button id="native-test">Test form path</button>
       <script>
+      const canvas = document.querySelector('canvas');
+      canvas.onclick = () => {
+        const context = canvas.getContext('2d');
+        context.fillStyle = 'blue';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      };
       document.querySelector('#fetch-test').onclick = async event => {
         const button = event.currentTarget;
         try { await fetch('/denied', { method: 'POST', body: 'fixture' }); } catch {}
@@ -98,13 +106,20 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   assert.equal(follow.isError, undefined, text(follow));
   assert.equal(JSON.parse(text(follow)).url, url + '/directory');
   assert.ok(requests.some(([method, path, destination]) => method === 'GET' && path === '/directory' && destination === 'document'));
+  const script = code => call('code', { sessionId, code });
+  const pageTwo = await script("await page.getByRole('link', {name: /next/i}).click(); await page.waitForLoadState(); return page.url();");
+  assert.equal(pageTwo.isError, undefined, text(pageTwo));
+  assert.equal(JSON.parse(text(pageTwo)).result, url + '/directory?page=2');
+  assert.equal(JSON.parse(text(await call('act', { sessionId, op: 'back' }))).url, url + '/directory');
   const back = await call('act', { sessionId, op: 'back' });
   assert.equal(JSON.parse(text(back)).url, url + '/');
   const disallowed = await call('act', { sessionId, op: 'goto', url: url + '/private' });
   assert.ok(disallowed.isError, text(disallowed));
   assert.ok(!requests.some(([, path]) => path === '/private'));
 
-  const script = code => call('code', { sessionId, code });
+  const paint = await script("const box = await page.locator('canvas').boundingBox(); await page.mouse.click(box.x + 20, box.y + 20);");
+  assert.equal(paint.isError, undefined, text(paint));
+  assert.ok(JSON.parse(text(paint)).proof.some(action => action.op === 'click' && action.pixels > 0));
   const read = await script('return await page.locator("tr").allTextContents();');
   assert.equal(read.isError, undefined, text(read));
   assert.match(JSON.stringify(JSON.parse(text(read)).result), /Cinder/);

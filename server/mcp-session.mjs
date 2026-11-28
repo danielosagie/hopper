@@ -6,6 +6,7 @@ import { describeUrl } from './engine.mjs';
 import { declaredStep } from './perform.mjs';
 import { runBrowserCode } from './mcp-code.mjs';
 import { badRequest } from './errors.mjs';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const typed = new Set(['fill', 'choose', 'check', 'upload', 'date']);
 
@@ -70,8 +71,9 @@ export async function interact(session, engine, verb, input, trace) {
   }
 
   async function scriptCall(command, ...args) {
-    if (command === 'url') return browser.url();
     if (command === 'title') return browser.title();
+    if (command === 'load') return browser.waitForLoad(args[0]);
+    if (command === 'pause' && Number.isInteger(args[0]) && args[0] >= 0 && args[0] <= 2000) return delay(args[0]);
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
     if (command === 'act') {
       const proof = await act(args[0], true);
@@ -104,7 +106,9 @@ export async function interact(session, engine, verb, input, trace) {
       if (receipts.at(-1).verified === false) break;
     }
   } else {
-    const result = await measured(() => verb === 'code' ? runBrowserCode(input.code, scriptCall) :
+    const result = await measured(() => verb === 'code' ? runBrowserCode(input.code, scriptCall, () => ({
+      url: browser.url(), viewport: browser.viewport(),
+    })) :
       verb === 'screenshot' ? browser.screenshot(input) : browser.point(input));
     data = result.value;
     if (result.error) receipts.push({ op: verb, verified: false, error: result.error });

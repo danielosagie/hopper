@@ -21,7 +21,7 @@ Use `fill`, `choose`, `check`, and `upload` for typed controls. The supported fi
 
 ## Scripts
 
-In `hopper_code`, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
+In `hopper_code`, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
 
 ```js
 const heading = await page.getByRole('heading').first().innerText();

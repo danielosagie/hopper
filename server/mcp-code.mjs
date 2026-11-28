@@ -3,10 +3,16 @@ const page = (() => {
   const send = __hopper;
   const encode = JSON.stringify;
   const decode = JSON.parse;
-  const call = async (...args) => decode(await send(encode(args)));
+  let state = decode(__hopperState);
+  const call = async (...args) => {
+    const reply = decode(await send(encode(args)));
+    state = reply.state;
+    return reply.value;
+  };
   const locator = (spec = []) => Object.freeze({
     locator: value => locator([...spec, { by: 'css', value }]),
-    getByRole: (value, options) => locator([...spec, { by: 'role', value, name: options?.name }]),
+    getByRole: (value, options) => locator([...spec, { by: 'role', value,
+      name: options?.name instanceof RegExp ? { contains: options.name.source, flags: options.name.flags } : options?.name }]),
     getByLabel: value => locator([...spec, { by: 'label', value }]),
     getByText: value => locator([...spec, { by: 'text', value }]),
     first: () => locator([...spec, { by: 'nth', value: 0 }]),
@@ -20,8 +26,11 @@ const page = (() => {
     goto: url => call('act', { op: 'goto', url }),
     goBack: () => call('act', { op: 'back' }),
     goForward: () => call('act', { op: 'forward' }),
-    url: () => call('url'),
+    url: () => state.url,
+    viewportSize: () => state.viewport && { ...state.viewport },
     title: () => call('title'),
+    waitForLoadState: state => call('load', state),
+    waitForTimeout: ms => call('pause', ms),
     act: action => call('act', action),
     keyboard: Object.freeze({
       press: key => call('act', { op: 'press', key }),
@@ -36,9 +45,10 @@ const page = (() => {
   });
 })();
 delete globalThis.__hopper;
+delete globalThis.__hopperState;
 `;
 
-export async function runBrowserCode(code, dispatch) {
+export async function runBrowserCode(code, dispatch, readState = () => ({})) {
   if (typeof code !== 'string' || !code.trim() || code.length > 6000) throw Error('Provide a script of up to 6000 characters');
   const { getQuickJS } = await import('quickjs-emscripten');
   const runtime = (await getQuickJS()).newRuntime();
@@ -64,7 +74,8 @@ export async function runBrowserCode(code, dispatch) {
       pending = pending.then(async () => {
         if (!accepting || performance.now() > deadline) return;
         try {
-          const response = JSON.stringify(await dispatch(...args) ?? null);
+          const value = await dispatch(...args);
+          const response = JSON.stringify({ value: value ?? null, state: readState() });
           if (response.length > 18000) throw Error('Browser response exceeds script limit');
           if (accepting) vm.newString(response).consume(value => reply.resolve(value));
         } catch (error) {
@@ -77,6 +88,7 @@ export async function runBrowserCode(code, dispatch) {
       });
       return reply.handle;
     }).consume(handle => vm.setProp(vm.global, '__hopper', handle));
+    vm.newString(JSON.stringify(readState())).consume(handle => vm.setProp(vm.global, '__hopperState', handle));
     vm.unwrapResult(vm.evalCode(setup)).dispose();
     result = vm.unwrapResult(vm.evalCode(`(async () => {
       const encode = JSON.stringify;

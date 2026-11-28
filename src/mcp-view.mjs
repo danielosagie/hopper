@@ -1,5 +1,5 @@
 import { clean, textOf } from './observe.mjs';
-import { readUrl } from './navigation-guard.mjs';
+import { paginationLink, readUrl } from './navigation-guard.mjs';
 
 const headings = /^h[1-6]$/;
 const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
@@ -45,7 +45,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const target = href && readUrl(href.href);
       const display = href && ['http:', 'https:'].includes(href.protocol) && !href.username && !href.password ? href.href : undefined;
       if (text() || display) {
-        entry = { kind: 'link', text: text(), href: display, guarded: !target || 'download' in attrs };
+        entry = { kind: 'link', text: text(), href: display, guarded: !target || 'download' in attrs,
+          pagination: paginationLink(text(), attrs, display, url) };
         const item = parent(node, n => n.tag === 'li' || n.attrs.role === 'listitem');
         if (item && listOf(item)) {
           if (!itemLinks.has(item)) itemLinks.set(item, []);
@@ -134,7 +135,12 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     !['link', 'prose'].includes(entry.kind) || !listOf(entry.node);
   const ranked = [...entries].filter(row => row[1].kind !== 'cell' && included(row));
   const priorities = { heading: 0, control: 1, button: 2, canvas: 2, table: 3, prose: 4, link: 5, list: 6, landmark: 7 };
-  const choices = (detail === 'full' ? ranked : ranked.toSorted((a, b) => priorities[a[1].kind] - priorities[b[1].kind]));
+  function priority([ref, entry]) {
+    const pagination = entry.pagination ||
+      lists.get(ref)?.some(({ node }) => itemLinks.get(node)?.some(id => entries.get(id)?.pagination));
+    return pagination ? 1 : priorities[entry.kind];
+  }
+  const choices = (detail === 'full' ? ranked : ranked.toSorted((a, b) => priority(a) - priority(b)));
   const display = new Map();
   let size = 0;
   let count = 0;

@@ -50,6 +50,14 @@ export function blockedControl(label, attrs) {
       .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
 }
 
+export function paginationLink(label, attrs, href, from) {
+  if (!/^\s*(?:next|prev(?:ious)?)(?: page)?\s*[»«→←]*\s*$/i.test(label) || 'download' in attrs || !href) return false;
+  const target = readUrl(href, from);
+  return target?.origin === new URL(from).origin &&
+    (/\b(?:next|prev)\b/i.test(attrs.rel ?? '') || /\/page\/\d+\/?$/i.test(target.pathname) ||
+      /^\d+$/.test(target.searchParams.get('page') ?? ''));
+}
+
 export function isEarthRenderer(launcher, destination) {
   if (!launcher) return false;
   const source = new URL(launcher);

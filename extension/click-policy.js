@@ -6,7 +6,7 @@ export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-for
 
 // Used in the first page listener and again with native DOM APIs in the isolated world.
 export function describeClick(el, matches = Element.prototype.matches, attribute = Element.prototype.getAttribute,
-    css = window.getComputedStyle.bind(window)) {
+    css = window.getComputedStyle.bind(window), canvasAncestor = false) {
   const attr = name => attribute.call(el, name);
   const selector = 'button,input[type=button],input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]';
   const submit = matches.call(el, 'input[type=submit],input[type=image],button[type=submit]') ||
@@ -17,9 +17,13 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
   // labels for each descendant click.
   const tabPanel = matches.call(el, '[role=tabpanel]:not([onclick])') && !submit;
   const root = el.getRootNode();
-  const labels = [attr('aria-label'), attr('value'), attr('title'), tabPanel ? undefined : el.innerText?.trim(),
+  // A canvas click uses direct text and explicit labels on focusable editor containers.
+  const ownCanvasText = canvasAncestor && matches.call(el, 'div[tabindex]:not([role],[onclick]),div[tabindex][role=application]:not([onclick])') &&
+    !el.closest('form');
+  const text = ownCanvasText ? Array.from(el.childNodes).filter(node => node.nodeType === 3).map(node => node.textContent).join(' ') : el.innerText;
+  const labels = [attr('aria-label'), attr('value'), attr('title'), tabPanel ? undefined : text?.trim(),
     ...(attr('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map(id => root.getElementById(id)?.textContent?.trim()),
-    ...(clickable && !tabPanel ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
+    ...(clickable && !tabPanel && !ownCanvasText ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
     ...(clickable ? ['::before', '::after'].map(pseudo => css(el, pseudo).content)
       .filter(text => text && text !== 'none' && text !== 'normal').map(text => text.replace(/^["']|["']$/g, '')) : []),
   ].filter(text => text?.trim() && /[\p{L}\p{N}]/u.test(text));
@@ -111,7 +115,7 @@ export function installClickFence({ continuationKey, fixtureKey, labelPattern, a
       if (!(el instanceof Element) || !match(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
         el !== elements[0]) continue;
       let target;
-      try { target = describe(el, matches, attribute, css); }
+      try { target = describe(el, matches, attribute, css, i > 0 && elements[0]?.localName === 'canvas'); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
       push(click.targets, target);
       const admitted = fixture?.allowClick(el, event);
