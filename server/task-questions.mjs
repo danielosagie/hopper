@@ -29,7 +29,7 @@ export function groupQuestions(applications) {
       if (!groups.has(id)) groups.set(id, { id, question: need.question, kind: need.kind, type: need.type, options: need.options, occurrences: [] });
       const group = groups.get(id);
       group.occurrences.push({ applicationId: application.id, company: application.company, title: application.title,
-        question: need.question, step: need.step, identity: need.identity, required: need.required });
+        question: need.question, step: need.step, identity: need.identity, required: need.required, options: need.options });
     }
   }
   return [...groups.values()].sort((a, b) =>
@@ -47,6 +47,7 @@ function controlQuestion(control, version) {
 
 const usPlace = /(?:^|,\s*)(?:u\.?s\.?a?\.?|united states(?: of america)?)(?:\s*\(remote\))?$|^(?:remote[ -]+(?:us|united states)|(?:us|united states)[ -]+remote)$|,\s*(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/i;
 const usCountry = /^(?:u\.?s\.?a?\.?|united states(?: of america)?)$/i;
+const employerPicker = /\b(?:years old|at least 18|relocat\w*|salary|compensation|start date|available to (?:start|begin)|hear about|learn about|find (?:our|this))\b/i;
 const roleQuestion = question => {
   const value = normalize(question).replace(/[\s?*:✱∗]+$/gu, '').trim();
   if (/^are you (?:legally )?authori[sz]ed to work in the country (?:for which you are applying|where the job is located)$/.test(value)) return 'authorized';
@@ -71,7 +72,8 @@ export function taskFieldAnswers(answers = [], step, version, saved = [], scope)
   const names = new Set(saved.map(([, entry]) => bankQuestion(entry.question)));
   const optionsFor = control => bankOptions(control.kind === 'choice' ? control.choices.map(choice => choice.label) : control.options);
   const needsOptions = control => control.kind === 'dropdown' && !optionsFor(control).length && names.has(bankQuestion(control.question));
-  const canInspect = control => control?.kind === 'dropdown' && (common.test(control.question) || bankQuestion(control.question));
+  const canInspect = control => control?.kind === 'dropdown' &&
+    (common.test(control.question) || bankQuestion(control.question) || employerPicker.test(control.question));
   const captured = new Map();
   return {
     observeAnswerOptions: names.size ? async (fields, actor) => {
@@ -87,7 +89,11 @@ export function taskFieldAnswers(answers = [], step, version, saved = [], scope)
       const identity = controlQuestion(control, version).identity;
       const answer = answers.find(answer => answer.step === step && answer.identity === identity);
       if (answer && fields.filter(field => controlQuestion(field, version).identity === identity).length === 1) {
-        return { value: answer.value };
+        if (!answer.clustered || !['choice', 'dropdown'].includes(control.kind)) return { value: answer.value };
+        const options = optionsFor(control);
+        if ((options.length ? options : answer.options)?.includes(answer.value)) {
+          return { value: answer.value, options: answer.options };
+        }
       }
       const scoped = scopedAnswer(control);
       if (scoped && identity && fields.filter(field => roleQuestion(field.question) === roleQuestion(control.question)).length === 1) return scoped;

@@ -24,6 +24,17 @@ function requirements(text) {
   return content.slice(start?.index ?? 0, (start?.index ?? 0) + 3000);
 }
 
+function greenhouseApplication(feed, row, id) {
+  if (!URL.canParse(row.absolute_url)) return;
+  const advertised = new URL(row.absolute_url);
+  if (advertised.protocol !== 'https:' || advertised.username || advertised.password ||
+      /\bgreenhouse\.io$/i.test(advertised.hostname) || advertised.searchParams.get('gh_jid') !== id ||
+      !advertised.searchParams.getAll('gh_jid').every(token => token === id)) return;
+  const url = new URL('/embed/job_app', feed.board.origin);
+  url.search = new URLSearchParams({ for: feed.slug, token: id });
+  return url.href;
+}
+
 export function postingDetails(source, payload) {
   const feed = feedFor(source);
   if (!feed) return [];
@@ -44,6 +55,7 @@ export function postingDetails(source, payload) {
     const details = greenhouse ? htmlText(row.content) :
       relevant.length ? relevant.map(list => htmlText(list.content)).join(' ') : row.descriptionPlain;
     return [{ id: documentKey(url), url, title, location: clean(locations).slice(0, 250),
+      applicationUrl: greenhouse ? greenhouseApplication(feed, row, id) : undefined,
       country: !greenhouse && /^[A-Z]{2}$/.test(row.country ?? '') ? row.country : undefined,
       requirements: requirements(details), source, evidence: { url: feed.url, link: url, text: title } }];
   });
@@ -86,7 +98,7 @@ export async function enrichPostings(source, roles, page) {
     const company = roles[0]?.company ?? feed.slug;
     for (const row of rows) {
       const old = combined.get(row.id);
-      combined.set(row.id, old ? { ...old, title: row.title, location: row.location || old.location,
+      combined.set(row.id, old ? { ...old, title: row.title, location: row.location || old.location, applicationUrl: row.applicationUrl,
         requirements: row.requirements, country: row.country, postingDetailsUrl: feed.url } : { ...row, company, postingDetailsUrl: feed.url });
     }
     return { roles: [...combined.values()], postingFeed: { url: feed.url, roles: rows.length } };

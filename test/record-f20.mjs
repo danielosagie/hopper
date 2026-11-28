@@ -9,13 +9,14 @@ import { documentKey } from '../server/task-boards.mjs';
 import { createClient } from '../sdk/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
-import { pause, swapReady } from '../src/timing.mjs';
+import { hostPressure, pause, swapReady } from '../src/timing.mjs';
 
-if (process.env.DISPLAY !== ':0') throw Error('Use DISPLAY=:0 for the headed WSLg recording.');
+const clustered = process.argv.includes('--clustered');
+if (!process.env.DISPLAY || !clustered && process.env.DISPLAY !== ':0') throw Error('Use a dedicated display for the headed recording.');
 const scratch = process.env.FC_F20_SCRATCH ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
 const directory = resolve(process.env.FC_F20_EVIDENCE ?? 'evidence/f20');
 const followup = process.argv.includes('--followup');
-const prefilled = process.argv.includes('--prefilled');
+const prefilled = clustered || process.argv.includes('--prefilled');
 const continued = prefilled && process.argv.includes('--continue');
 const revisit = followup || continued;
 const campaign = prefilled ? await campaignLoads(join(directory, 'load-budget.jsonl')) : undefined;
@@ -54,6 +55,7 @@ if (!campaign) for (const root of ['../fc/evidence', '../fc/hosted/evidence', '.
 
 let dashboard;
 let service;
+let loadTimer;
 const width = 1080;
 const height = 700;
 const args = ['--ozone-platform=x11', '--window-size=1180,740'];
@@ -103,7 +105,37 @@ function fakeAnswer(group) {
   if (/authori[sz]ed to work in the united states/.test(question)) return options?.find(option => /^yes$/i.test(option)) ?? 'Yes';
 }
 
+const normalizedQuestion = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu)?.join(' ') ?? '';
+
+function recordedAnswers(task, key) {
+  const patterns = Object.entries(key.patterns).map(([topic, pattern]) => [topic, new RegExp(pattern)]);
+  return task.answersNeeded.filter(group => group.clustered).flatMap(group => {
+    const topics = group.variants.map(({ question }) => patterns.find(([, pattern]) => pattern.test(normalizedQuestion(question)))?.[0]);
+    if (!topics[0] || !topics.every(topic => topic === topics[0])) return [];
+    const value = key.facts[topics[0]];
+    return value && (!group.options?.length || group.options.includes(value)) ? [{ group, value }] : [];
+  }).slice(0, 5);
+}
+
+async function waitForRecording() {
+  const deadline = Date.now() + 2 * 60 * 60 * 1000;
+  for (;;) {
+    const pressure = hostPressure();
+    const ready = pressure.load1 < 6 && pressure.swap < 0.5;
+    const expired = Date.now() >= deadline;
+    await append('start-gate.jsonl', { at: new Date().toISOString(), ...pressure, ready, expired });
+    if (ready || expired) return;
+    console.log('Recording starts when load is below 6 and swap is below 50%:', JSON.stringify(pressure));
+    await pause(Math.min(60000, deadline - Date.now()));
+  }
+}
+
 try {
+  if (clustered) {
+    const input = await json('task.json');
+    if (input.sources.length !== 15 || input.sources.some(url => campaign.used(url))) throw Error('Expected 15 fresh board URLs.');
+    await waitForRecording();
+  }
   await swapReady();
   if (continued) {
     const first = await json('final.json');
@@ -143,6 +175,12 @@ try {
   }
   console.log('Model:', health.status);
   if (!revisit && health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
+  if (clustered) {
+    const sample = () => event('load-sample', hostPressure()).catch(console.error);
+    await sample();
+    loadTimer = setInterval(sample, 5000);
+    loadTimer.unref();
+  }
   dashboard = await launch(args, true);
   const context = await dashboard.newContext({ viewport: { width, height }, recordVideo });
   const started = Date.now();
@@ -179,7 +217,7 @@ try {
   if (!revisit) await save('initial.json', initial);
   else if (followup) await save('first-refill.json', initial);
   await event('initial-complete', { progress: initial.progress });
-  if (prefilled) {
+  if (prefilled && !clustered) {
     const why = page.locator('summary').filter({ hasText: 'Why this role' }).first();
     if (await why.count()) await why.click();
     await event('queue-review');
@@ -195,19 +233,23 @@ try {
   const visible = new Map(initial.answersNeeded.map(group => [group.id, group]));
   const selectedGroups = followup ? shared.filter(group => fakeAnswer(group) !== undefined).slice(0, 5)
     .filter(group => !Object.hasOwn(previous, group.id) && visible.has(group.id)) : shared;
-  const chosen = (prefilled ? [] : selectedGroups).flatMap(group => {
+  const chosen = clustered ? recordedAnswers(initial, await json('question-key.json')) : (prefilled ? [] : selectedGroups).flatMap(group => {
     const value = fakeAnswer(group);
     return value === undefined ? [] : [{ group, value }];
   }).slice(0, 5);
-  if (!prefilled) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
-    { question: group.question, options: group.options, value, occurrences: group.occurrences }])) });
-  if (!prefilled) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
+  if (!prefilled || clustered) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
+    { question: group.question, options: group.options, value, variants: group.variants, occurrences: group.occurrences }])) });
+  if (!prefilled || clustered) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
   if (chosen.length && initial.status === 'complete') {
     await event('type-answers');
-    const more = page.locator('form.task-answers details');
+    const more = page.locator('form.task-answers > details');
     if (await more.count() && await more.getAttribute('open') === null) await more.locator('summary').click();
     for (const { group, value } of chosen) {
       const input = page.locator('#answer-' + group.id);
+      if (clustered) {
+        await input.locator('..').scrollIntoViewIfNeeded();
+        await pause(1300);
+      }
       if (typeof value === 'boolean' || await input.evaluate(el => el.tagName === 'SELECT')) {
         await input.selectOption(typeof value === 'boolean' ? value ? 'Yes' : 'No' : value);
       } else await input.pressSequentially(value, { delay: 28 });
@@ -258,6 +300,7 @@ try {
   await event('dashboard-end');
   await context.close();
 } finally {
+  clearInterval(loadTimer);
   await dashboard?.close();
   await service?.close();
   console.log('Recording files:', scratch, 'Open recorded forms:', watched.size);

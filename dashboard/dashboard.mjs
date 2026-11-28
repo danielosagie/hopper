@@ -464,7 +464,7 @@ function runPage(run) {
   if (run.failure) screen.append(section('Failure', [element('p', failureText(run.failure))]));
 }
 
-const taskNames = { discovering: 'Reading boards', ranking: 'Ranking roles', applying: 'Filling applications',
+const taskNames = { discovering: 'Reading boards', ranking: 'Ranking roles', applying: 'Filling applications', clustering: 'Grouping questions',
   refilling: 'Refilling applications', complete: 'Complete', limited: 'Stopped at limit' };
 const taskLink = task => '#tasks/' + encodeURIComponent(task.id);
 
@@ -523,7 +523,19 @@ function answersForm(task, refresh) {
     const label = Object.assign(element('label', group.question), { htmlFor: input.id });
     const names = [...new Set(group.occurrences.map(occurrence => occurrence.company))];
     const count = new Set(group.occurrences.map(occurrence => occurrence.applicationId)).size;
-    row.append(label, empty(countLabel(count, 'application') + ' · ' + names.join(', ')), input);
+    row.append(label, empty(countLabel(count, 'application') + ' · ' + names.join(', ')));
+    if (group.variants?.length > 1) {
+      const variants = element('ul', undefined, 'answer-variants');
+      for (const variant of group.variants) {
+        const item = element('li', variant.question);
+        if (variant.options?.length) item.append(empty(variant.options.join(' · ')));
+        variants.append(item);
+      }
+      const wordings = details(element('span', countLabel(group.variants.length, 'wording variant')), [variants]);
+      wordings.open = true;
+      row.append(wordings);
+    }
+    row.append(input);
     rows.set(group, input);
     (index < 5 ? initial : more).append(row);
   });

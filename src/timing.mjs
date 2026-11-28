@@ -24,13 +24,21 @@ export async function measured(operation) {
   catch (error) { return { error: String(error), timing: stop() }; }
 }
 
+export function swapFraction() {
+  const mem = readFileSync('/proc/meminfo', 'utf8');
+  const total = Number(mem.match(/^SwapTotal:\s+(\d+)/m)?.[1] ?? 0);
+  const free = Number(mem.match(/^SwapFree:\s+(\d+)/m)?.[1] ?? 0);
+  return total ? (total - free) / total : 0;
+}
+
+export function hostPressure() {
+  return { load1: Number(readFileSync('/proc/loadavg', 'utf8').split(' ')[0]), swap: swapFraction() };
+}
+
 export async function swapReady(signal) {
   while (true) {
     signal?.throwIfAborted();
-    const mem = readFileSync('/proc/meminfo', 'utf8');
-    const total = Number(mem.match(/^SwapTotal:\s+(\d+)/m)?.[1] ?? 0);
-    const free = Number(mem.match(/^SwapFree:\s+(\d+)/m)?.[1] ?? 0);
-    if (!total || (total - free) / total <= 0.9) return;
+    if (swapFraction() <= 0.9) return;
     await sleep(15000, undefined, { signal });
   }
 }

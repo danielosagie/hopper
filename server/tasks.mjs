@@ -1,17 +1,20 @@
 import { randomUUID } from 'node:crypto';
 import { addAbortListener } from 'node:events';
 import { readUrl } from '../src/navigation-guard.mjs';
+import { hostPressure } from '../src/timing.mjs';
 import { proposalRefusal } from './approvals.mjs';
 import { validateData } from './engine.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
 import { bankEntry, profileKey } from './task-answer-bank.mjs';
 import { taskArchive } from './task-archive.mjs';
 import { documentKey } from './task-boards.mjs';
+import { classifyQuestions, clusterQuestions, questionBatches } from './task-clusters.mjs';
 import { enrichPostings } from './task-postings.mjs';
 import { groupQuestions } from './task-questions.mjs';
 import { defaultCompanyCap, rankBatch, rankBatches, scoreRoles, selectRoles } from './task-ranking.mjs';
+import { passBudget, pressureSlots } from './task-timing.mjs';
 
-const stages = { discovering: 'boards', ranking: 'batches', applying: 'applications', refilling: 'refills' };
+const stages = { discovering: 'boards', ranking: 'batches', applying: 'applications', clustering: 'questionBatches', refilling: 'refills' };
 const terminal = task => !Object.hasOwn(stages, task.status);
 const pending = unit => unit.status === 'pending' || unit.status === 'running';
 const taskLimit = (code, message) => Object.assign(Error(message), { code });
@@ -85,9 +88,15 @@ function viewTask(task, full) {
   const { id, goal, criteria, limit, perCompanyCap, status, error, createdAt, updatedAt, finishedAt, limits, modelCalls, recoveries, passes } = task;
   const result = { id, goal, criteria, limit, perCompanyCap, status, error, createdAt, updatedAt, finishedAt,
     wallMs: (finishedAt ?? Date.now()) - createdAt, limits, modelCalls, recoveries, passes, progress: statusTotals(task, units) };
-  return full ? { ...result, boards: task.boards.map(({ roles, ...board }) => ({ ...board, roleCount: roles?.length ?? board.roleCount ?? 0 })),
+  if (!full) return result;
+  const labels = task.questionBatches?.flatMap(batch => batch.labels ?? []);
+  const exact = groupQuestions(applications);
+  const clustered = clusterQuestions(exact, labels);
+  return { ...result, boards: task.boards.map(({ roles, ...board }) => ({ ...board, roleCount: roles?.length ?? board.roleCount ?? 0 })),
     roles: (task.roles ?? []).map(({ requirements, ...role }) => role), ranking: task.batches?.map(({ roles, scores, ...batch }) => ({ ...batch, size: roles.length })),
-    applications, refills: task.refills ?? [], answersNeeded: groupQuestions(applications) } : result;
+    applications, refills: task.refills ?? [], answersNeeded: clustered.groups,
+    ...(labels && { questionClustering: { exactGroups: exact.length, batches: task.questionBatches.map(({ rows, labels, ...batch }) =>
+      ({ ...batch, size: rows.length, classified: labels?.length ?? 0 })), candidates: clustered.candidates } }) };
 }
 
 function resultFor(run) {
@@ -117,13 +126,15 @@ function answerValue(group, value) {
   return value.trim();
 }
 
-export function createTasks({ directory, store, service, admit, reserveDocument, ask, concurrency, wallMs = 600000, modelLimit = 96 }) {
-  if (!Number.isSafeInteger(wallMs) || wallMs < 1 || !Number.isSafeInteger(modelLimit) || modelLimit < 0) {
+export function createTasks({ directory, store, service, admit, reserveDocument, ask, concurrency, wallMs, modelLimit = 96,
+  pressure = hostPressure }) {
+  if (wallMs !== undefined && (!Number.isSafeInteger(wallMs) || wallMs < 1) || !Number.isSafeInteger(modelLimit) || modelLimit < 0) {
     throw Error('Invalid task limits');
   }
   const tasks = new Map(store.tasks().map(task => [task.id, task]));
   const running = new Set();
   const controllers = new Map();
+  const sampled = new Map();
   let waking;
   let closing = false;
 
@@ -148,8 +159,15 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     pass.wallMs = pass.finishedAt - pass.startedAt;
     pass.status = status;
     save(task);
+    sampled.delete(task.id);
     controllers.get(task.id)?.abort(error);
     controllers.delete(task.id);
+  }
+
+  function budget(task, workloads) {
+    if (!task.passes.at(-1).workloads) return;
+    Object.assign(task.passes.at(-1).workloads, workloads);
+    task.limits.wallMs = passBudget(task.passes.at(-1).workloads, concurrency);
   }
 
   function advance(task) {
@@ -167,13 +185,21 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         delete board.roles;
       }
       task.batches = rankBatches(task.roles).map(roles => ({ roles: roles.map(role => role.id), status: 'pending', attempts: [] }));
+      budget(task, { ranking: ask ? task.batches.length : 0 });
       task.status = 'ranking';
     } else if (task.status === 'ranking') {
       task.roles = selectRoles(task.roles, task.batches, task.limit, task.perCompanyCap)
         .map(({ requirements, ...role }) => role);
       task.applications = task.roles.filter(role => role.kept).sort((a, b) => a.rank - b.rank)
         .map(role => ({ role, status: 'pending', attempts: [] }));
+      budget(task, { applications: task.applications.length });
       task.status = 'applying';
+    } else if (task.status === 'applying' && ask && task.clusterQuestions) {
+      const applications = task.applications.filter(app => app.result?.commitControl)
+        .map(({ role, result }) => ({ ...role, needs: result.needs }));
+      task.questionBatches = questionBatches(groupQuestions(applications)).map(rows => ({ rows, status: 'pending', attempts: [] }));
+      budget(task, { clustering: task.questionBatches.length });
+      task.status = 'clustering';
     } else {
       finish(task, 'complete');
       return true;
@@ -227,6 +253,9 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
 
   async function execute(task, phase, unit, attempt, signal) {
     const model = modelFor(task, signal);
+    if (phase === 'clustering') {
+      return { labels: await classifyQuestions(unit.rows, task.questionBatches.slice(0, task.questionBatches.indexOf(unit)), model) };
+    }
     if (phase === 'ranking') {
       const byId = new Map(task.roles.map(role => [role.id, role]));
       const criteria = { ...task.criteria, titles: task.criteria.titles?.length ? task.criteria.titles :
@@ -241,16 +270,16 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       return { ...board, ...await enrichPostings(unit.url, board.roles, page) };
     }
     const application = phase === 'applying' ? unit : task.applications.find(app => app.role.id === unit.applicationId);
-    const { id, url } = application.role;
+    const { id, url, applicationUrl } = application.role;
     const prior = store.get(attempt.runId);
     const previouslySaved = prior?.proof && (prior.status !== 'error' || prior.error);
     const answers = new Map();
-    for (const { occurrences, value } of Object.values(task.answers).sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0))) {
+    for (const { occurrences, value, clustered } of Object.values(task.answers).sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0))) {
       for (const row of occurrences) if (row.applicationId === id) {
-        answers.set(JSON.stringify([row.step, row.identity]), { ...row, value });
+        answers.set(JSON.stringify([row.step, row.identity]), { ...row, value, clustered });
       }
     }
-    const run = previouslySaved ? prior : await service.perform({ url, goal: 'Fill the job application', data: task.profile,
+    const run = previouslySaved ? prior : await service.perform({ url: applicationUrl ?? url, goal: 'Fill the job application', data: task.profile,
       stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, questionVersion: task.questionVersion, answerBank: task.answerBank, role: application.role,
       ask: phase === 'refilling' ? undefined : model, answers: [...answers.values()] });
     const result = resultFor(run);
@@ -278,7 +307,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
           attempt.error = output.error;
           attempt.safety = output.safety ?? output.result?.safety;
         }
-        unit.status = output.error && unit.attempts.length < 2 ? 'pending' : attempt.status;
+        unit.status = output.error && unit.attempts.length < 2 && phase !== 'clustering' ? 'pending' : attempt.status;
         if (phase === 'refilling' && output.result?.commitControl) {
           const application = task.applications.find(app => app.role.id === unit.applicationId);
           application.result = output.result;
@@ -292,7 +321,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         } else {
           Object.assign(attempt, { status: 'failed', error: error.message, finishedAt: Date.now() });
           unit.error = error.message;
-          unit.status = unit.attempts.length < 2 ? 'pending' : 'failed';
+          unit.status = unit.attempts.length < 2 && phase !== 'clustering' ? 'pending' : 'failed';
         }
       }
       if (!closing && !signal.aborted) save(task);
@@ -306,21 +335,36 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     if (closing) return;
     let wakeAt = Infinity;
     const now = Date.now();
+    const slots = pressureSlots(pressure(), concurrency);
     for (const task of tasks.values()) {
       if (terminal(task)) continue;
-      const deadline = task.passes.at(-1).startedAt + task.limits.wallMs;
-      if (deadline <= now) {
+      const pass = task.passes.at(-1);
+      if (pass.workloads) {
+        const previous = sampled.get(task.id);
+        if (previous) {
+          const delta = now - previous.now;
+          pass.activeMs += delta * previous.rate;
+          pass.throttledMs += delta * (1 - previous.rate);
+        }
+        const rate = slots && (['ranking', 'clustering'].includes(task.status) ? 1 : slots / concurrency);
+        sampled.set(task.id, { now, rate });
+        if (!previous || now - task.updatedAt >= 5000) save(task);
+      }
+      const remaining = task.limits.wallMs - (pass.workloads ? pass.activeMs : now - pass.startedAt);
+      if (remaining <= 0) {
         finish(task, 'limited', wallError());
         continue;
       }
       while (!terminal(task) && advance(task)) {}
       if (terminal(task)) continue;
-      wakeAt = Math.min(wakeAt, deadline);
+      wakeAt = Math.min(wakeAt, now + Math.min(remaining, 1000));
+      if (task.status === 'clustering' && task.questionBatches.some(unit => unit.status === 'running')) continue;
       for (const unit of task[stages[task.status]]) {
         if (unit.status !== 'pending') continue;
         if (unit.waitUntil > now) { wakeAt = Math.min(wakeAt, unit.waitUntil); continue; }
-        if (running.size >= concurrency) break;
+        if (running.size >= slots) break;
         launch(task, unit);
+        if (task.status === 'clustering') break;
       }
     }
     if (Number.isFinite(wakeAt)) schedule(Math.max(1, wakeAt - Date.now()));
@@ -352,9 +396,12 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       const createdAt = Date.now();
       const { seeds, ...fields } = taskInput(input);
       const answerBank = [...new Map([...store.profileAnswers(fields.profileKey), ...seeds])];
+      const workloads = { boards: fields.boards.length, applications: fields.limit, ranking: ask ? 18 : 0 };
       const task = { ...fields, answerBank, id: randomUUID(), createdAt, status: 'discovering',
-        answers: {}, questionVersion: 2, limits: { wallMs, modelCalls: modelLimit }, modelCalls: 0, recoveries: 0,
-        passes: [{ kind: 'initial', startedAt: createdAt }] };
+        answers: {}, questionVersion: 2, clusterQuestions: true,
+        limits: { wallMs: wallMs ?? passBudget(workloads, concurrency), modelCalls: modelLimit },
+        modelCalls: 0, recoveries: 0, passes: [{ kind: 'initial', startedAt: createdAt,
+          ...(wallMs === undefined && { workloads, activeMs: 0, throttledMs: 0 }) }] };
       save(task, seeds);
       tasks.set(task.id, task);
       schedule();
@@ -374,13 +421,17 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         if (!group) throw badRequest('Unknown question ID ' + id);
         const occurrences = new Map([...(previous?.occurrences ?? []), ...group.occurrences].map(row =>
           [JSON.stringify([row.applicationId, row.step, row.identity]), row]));
-        return [id, { ...group, occurrences: [...occurrences.values()], value: answerValue(group, value), updatedAt: Date.now() }];
+        const answer = answerValue(group, value);
+        if (group.clustered && group.options?.length && [...occurrences.values()].some(row => !row.options?.includes(answer))) {
+          throw badRequest('Choose an answer that appears in every variant.');
+        }
+        return [id, { ...group, occurrences: [...occurrences.values()], value: answer, updatedAt: Date.now() }];
       });
       const affected = new Set();
       const entries = [];
       for (const [id, update] of updates) {
         if (task.answers[id]?.value === update.value && task.answers[id].occurrences.length === update.occurrences.length) continue;
-        const entry = bankEntry(update, update.value);
+        const entry = !update.clustered && bankEntry(update, update.value);
         if (entry) entries.push(entry);
         task.answers[id] = update;
         for (const occurrence of update.occurrences) affected.add(occurrence.applicationId);
@@ -389,7 +440,9 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         task.refills = [...affected].map(applicationId => ({ applicationId, status: 'pending', attempts: [] }));
         task.status = 'refilling';
         delete task.finishedAt;
-        task.passes.push({ kind: 'answers', startedAt: Date.now(), applications: affected.size });
+        task.passes.push({ kind: 'answers', startedAt: Date.now(), applications: affected.size,
+          ...(task.passes[0].workloads && { workloads: {}, activeMs: 0, throttledMs: 0 }) });
+        budget(task, { applications: affected.size });
         task.answerBank = [...new Map([...(task.answerBank ?? []), ...entries])];
         save(task, entries);
         schedule();

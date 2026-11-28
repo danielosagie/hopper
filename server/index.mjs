@@ -212,7 +212,7 @@ export async function startServer({
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
-  browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, reserveTaskDocument, offlineLocationResponses,
+  browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, taskPressure, reserveTaskDocument, offlineLocationResponses,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
@@ -251,7 +251,7 @@ export async function startServer({
         await binder.warm?.();
         signal?.throwIfAborted();
         return binder.ask(prompt, schema, signal);
-      })), concurrency: maxSessions, wallMs: taskWallMs, modelLimit: taskModelLimit });
+      })), concurrency: maxSessions, wallMs: taskWallMs, modelLimit: taskModelLimit, pressure: taskPressure });
     const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks });
     server.on('request', (request, response) => {
       let url;
