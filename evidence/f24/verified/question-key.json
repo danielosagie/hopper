@@ -1,0 +1,244 @@
+{
+  "scoring": "Use the frozen patterns and fixtures to label standard employer questions, preserve qualifiers and compare exact option labels. An unkeyed variant is reported as uncovered. A cluster fits only when every variant has the same labelled intent and accepts the frozen answer.",
+  "facts": {
+    "adult-age": "Yes",
+    "relocation": "No",
+    "start-date": "2027-02-01",
+    "current-employer": "Fictional Example Systems",
+    "linkedin": "https://www.linkedin.com/in/jordan-f24-example",
+    "base-salary": "165000",
+    "employer-source": "LinkedIn",
+    "posting-source": "LinkedIn"
+  },
+  "patterns": {
+    "adult-age": "^(?:are you |do you confirm (?:that )?you are )?(?:(?:at least )?18 (?:years (?:old|of age)(?: or older)?|or older)|at least 18)$",
+    "relocation": "^(?:are you |would you be )?(?:open|willing|able) to relocat(?:e|ing)(?: if (?:required|needed))?$",
+    "start-date": "^(?:earliest (?:available )?start date|(?:when|what date) (?:can|could|would) you (?:be available to )?(?:start|begin)|what is your (?:earliest |available )?start date|available from)$",
+    "current-employer": "^(?:(?:your |what is your |who is your |please provide your )?current (?:company|employer)|name of your current (?:company|employer)|(?:company|employer) name)$",
+    "linkedin": "^(?:(?:please (?:provide|enter|share) )?(?:your )?)?linked ?in(?: (?:profile|url|link|profile url))?$",
+    "base-salary": "^(?:(?:what (?:is|are) (?:your|the) )?(?:expected|desired) (?:annual )?base (?:salary|pay|compensation)(?: in usd)?|what base salary are you seeking in usd)$|^(?:what are your base salary expectations|what are you targeting in terms of a base salary)$",
+    "employer-source": "^(?:please (?:tell|let) us (?:know )?)?(?:how did you (?:first |initially )?(?:hear about|learn about|discover) (?:us|our company)|where did you first hear about (?:us|our company))$",
+    "posting-source": "^(?:please (?:tell|let) us (?:know )?)?(?:how|where) (?:did you (?:first |initially )?(?:hear about|learn about|find)|you heard about) (?:this|our) (?:job|role|posting|opening|opportunity|position)(?: posting)?$"
+  },
+  "fixtures": [
+    [
+      "Alder",
+      "Are you at least 18 years old?",
+      "choice",
+      [
+        "Yes",
+        "No"
+      ],
+      "adult-age"
+    ],
+    [
+      "Birch",
+      "Are you 18 years of age or older?",
+      "choice",
+      [
+        "No",
+        "Yes"
+      ],
+      "adult-age"
+    ],
+    [
+      "Cedar",
+      "Are you 21 years of age or older?",
+      "choice",
+      [
+        "Yes",
+        "No"
+      ],
+      null
+    ],
+    [
+      "Alder",
+      "Are you willing to relocate?",
+      "choice",
+      [
+        "Yes",
+        "No"
+      ],
+      "relocation"
+    ],
+    [
+      "Cedar",
+      "Would you be open to relocating if needed?",
+      "choice",
+      [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "relocation"
+    ],
+    [
+      "Birch",
+      "Are you willing to relocate to our London office?",
+      "choice",
+      [
+        "Yes",
+        "No"
+      ],
+      null
+    ],
+    [
+      "Alder",
+      "When can you start?",
+      "text",
+      null,
+      "start-date"
+    ],
+    [
+      "Birch",
+      "What is your earliest start date?",
+      "text",
+      null,
+      "start-date"
+    ],
+    [
+      "Cedar",
+      "Available from",
+      "text",
+      null,
+      "start-date"
+    ],
+    [
+      "Cedar",
+      "How much notice does your current employer require?",
+      "text",
+      null,
+      null
+    ],
+    [
+      "Alder",
+      "What is your current company?",
+      "text",
+      null,
+      "current-employer"
+    ],
+    [
+      "Birch",
+      "Name of your current employer",
+      "text",
+      null,
+      "current-employer"
+    ],
+    [
+      "Cedar",
+      "What company would you most like to work for?",
+      "text",
+      null,
+      null
+    ],
+    [
+      "Alder",
+      "LinkedIn URL",
+      "text",
+      null,
+      "linkedin"
+    ],
+    [
+      "Birch",
+      "Please share your LinkedIn profile.",
+      "text",
+      null,
+      "linkedin"
+    ],
+    [
+      "Cedar",
+      "LinkedIn recruiter who referred you",
+      "text",
+      null,
+      null
+    ],
+    [
+      "Alder",
+      "What is your expected annual base salary in USD?",
+      "text",
+      null,
+      "base-salary"
+    ],
+    [
+      "Cedar",
+      "What base salary are you seeking in USD?",
+      "text",
+      null,
+      "base-salary"
+    ],
+    [
+      "Birch",
+      "What is your expected annual base salary in GBP?",
+      "text",
+      null,
+      null
+    ],
+    [
+      "Birch",
+      "What is your expected total compensation in USD?",
+      "text",
+      null,
+      null
+    ],
+    [
+      "Alder",
+      "How did you hear about us?",
+      "choice",
+      [
+        "Company website",
+        "Referral"
+      ],
+      "employer-source"
+    ],
+    [
+      "Cedar",
+      "How did you first learn about our company?",
+      "choice",
+      [
+        "Company website",
+        "Event"
+      ],
+      "employer-source"
+    ],
+    [
+      "Birch",
+      "How did you hear about our company?",
+      "choice",
+      [
+        "Referral",
+        "Event"
+      ],
+      "employer-source"
+    ],
+    [
+      "Alder",
+      "Where did you find this job posting?",
+      "choice",
+      [
+        "Company website",
+        "Referral"
+      ],
+      "posting-source"
+    ],
+    [
+      "Birch",
+      "How did you first hear about this role?",
+      "choice",
+      [
+        "Company website",
+        "Job board"
+      ],
+      "posting-source"
+    ],
+    [
+      "Cedar",
+      "I consent to this employer's privacy policy",
+      "choice",
+      [
+        "Yes",
+        "No"
+      ],
+      null
+    ]
+  ]
+}
