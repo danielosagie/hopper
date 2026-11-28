@@ -203,7 +203,7 @@ async function main() {
       const extensionId = createHash('sha256').update(Buffer.from(extension.key, 'base64')).digest('hex')
         .slice(0, 32).replace(/[0-9a-f]/g, digit => String.fromCharCode(97 + Number.parseInt(digit, 16)));
       const closeWelcome = await browserAudit.wakeExtension(extensionId);
-      try { status = await poll(readStatus, 45000); } finally { await closeWelcome(); }
+      try { status = await poll(readStatus, 120000); } finally { await closeWelcome(); }
     }
     record({ type: 'extension-connected', version: extension.version, relayConnected: status.connected });
   }

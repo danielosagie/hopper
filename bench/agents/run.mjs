@@ -26,7 +26,7 @@ const local = name => fileURLToPath(new URL(name, source));
 const tools = ['hopper', 'playwriter', 'playwright'];
 const repetitions = Number(values.reps);
 const concurrency = Number(values.jobs);
-const startupTimeoutMs = 240_000;
+const startupTimeoutMs = 360_000;
 if (!Number.isInteger(repetitions) || repetitions < 1 || !Number.isInteger(concurrency) || concurrency < 1 ||
     (values.task && !tasks.some(task => task.id === values.task)) || (values.tool && !tools.includes(values.tool)) ||
     (values.repeat && ![1, 2, 3].includes(Number(values.repeat))) || !['cold', 'warm', 'all'].includes(values.phase)) throw Error('Invalid benchmark selection.');
