@@ -103,8 +103,17 @@ const usPhone = data => standardCountry(data.country) === 'united states' &&
   (data.callingCode == null || data.callingCode === '+1') &&
   /^(?:\+1)?[2-9]\d{2}[2-9]\d{6}$/.test(clean(data.phone).replace(/[ ()-]/g, ''));
 
+function countryMenu(field) {
+  if (field.kind !== 'dropdown' || (field.backing ?? field.node)?.tag !== 'select' ||
+      !aliases.location.test(words(field.question)) || field.options?.length < 10) return;
+  const options = new Map((field.options ?? []).map(option => [standardCountry(option), option]));
+  if ([...countryNames.keys()].filter(name => options.has(name)).length >= 6) return options;
+}
+
 function residenceAnswer(field, data) {
   if (!['choice', 'dropdown'].includes(field.kind)) return;
+  const selected = countryMenu(field)?.get(standardCountry(data.country));
+  if (selected) return { key: 'country', value: selected };
   const question = words(field.question);
   const country = countryResidence.exec(question)?.[1];
   const actual = countryNames.get(standardCountry(data.country));
@@ -191,6 +200,7 @@ export function compatible(field, key, data) {
   if (field.fixtureKey !== key) {
     const residence = residenceAnswer(field, data);
     if (residence?.key === key) return true;
+    if (countryMenu(field)) return false;
     if (key === 'country' && phoneCountryPicker(field)) return usPhone(data);
     if (!question || unclearQuestion.test(question) || !sameQuestion(field, key) ||
         [employerQuestion, differentFact, screeningQuestion, membershipQuestion, authorizationBasis, separateAnswer].some(pattern => pattern.test(question))) return false;

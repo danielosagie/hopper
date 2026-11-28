@@ -6,6 +6,7 @@ import { groupQuestions, taskFieldAnswers } from '../server/task-questions.mjs';
 import { passBudget, pressureSlots } from '../server/task-timing.mjs';
 import { createTasks } from '../server/tasks.mjs';
 import { pause } from '../src/timing.mjs';
+import { answerValue, bindingFields } from '../src/bind.mjs';
 
 test('uses the public Greenhouse embed only for the posting identified by its feed', () => {
   const source = 'https://job-boards.greenhouse.io/example';
@@ -72,6 +73,17 @@ test('a saved clustered answer checks the variant’s current choice labels', ()
   assert.equal(answer(changedLabel, [changedLabel]), undefined);
 });
 
+test('a country-only location menu uses the supplied country', () => {
+  const node = { type: 1, tag: 'select', visible: true, attrs: {}, children: [], frame: 1 };
+  const control = { node, id: 1, kind: 'dropdown', label: 'What is your location?', group: 'Application',
+    options: ['Select...', 'Australia', 'Brazil', 'Canada', 'France', 'Germany', 'India', 'Ireland', 'United Kingdom', 'United States'] };
+  const data = { country: 'United States', location: 'New York, New York, United States' };
+  const bound = bindingFields({ family: 'lever' }, [control], [node], data).fields[0];
+  assert.equal(bound.rule, 'country');
+  assert.equal(answerValue(bound, bound.rule, data), 'United States');
+  const withoutCountry = bindingFields({ family: 'lever' }, [control], [node], { location: data.location }).fields[0];
+  assert.equal(withoutCountry.rule, undefined);
+});
 test('the work budget scales by workload and the measured browser slots', () => {
   const work = { boards: 15, applications: 40, ranking: 7, clustering: 4 };
   assert.ok(passBudget(work, 3) > passBudget({ ...work, applications: 20 }, 3));

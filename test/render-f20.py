@@ -232,6 +232,7 @@ def main():
     duration = end - begin
     if has_followup:
         extra, extra_anchors, extra_started, extra_dashboard, extra_begin, extra_end = session(args.scratch, True)
+        extra_samples = sorted((row for row in extra if row['name'] == 'load-sample'), key=lambda row: row['at'])
         if 'queue-review' in extra_anchors:
             extra_anchors['continuation'] = extra_begin
         end = min(end, anchors['proof-view'])
@@ -257,7 +258,7 @@ def main():
             extra_intervals = list(sections(extra_anchors, extra_begin, extra_end, first_extra_form, speed))
             extra_pane = build_pane(extra_clips, second_dir)
             extra_cut = directory / 'followup.mp4'
-            composite(extra_dashboard, extra_pane, extra_started, extra_begin, extra_intervals, extra_cut, second_dir)
+            composite(extra_dashboard, extra_pane, extra_started, extra_begin, extra_intervals, extra_cut, second_dir, extra_samples)
             join([main_cut, extra_cut], output, directory)
             proof_time = probe(main_cut) + output_time(extra_intervals, extra_anchors['proof-view'])
         else:
@@ -287,7 +288,8 @@ def main():
     for name, at in stills:
         ffmpeg('-ss', f'{at:.3f}', '-i', output, '-frames:v', 1, args.evidence / (name + '.png'))
     receipt = {'videoSeconds': probe(output), 'highlightSeconds': probe(args.evidence / 'highlight.mp4'),
-               'chapters': [{'from': start, 'to': stop, 'speed': rate, 'label': label, **chapter_load(samples, start, stop)}
+               'chapters': [{'from': start, 'to': stop, 'speed': rate, 'label': label,
+                             **chapter_load(samples if stop <= end else extra_samples, start, stop)}
                             for start, stop, rate, label in intervals + extra_intervals]}
     (args.evidence / 'video-timeline.json').write_text(json.dumps(receipt, indent=2) + chr(10))
 

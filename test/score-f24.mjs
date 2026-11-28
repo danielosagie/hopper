@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bankQuestion } from '../server/task-answer-bank.mjs';
 import { classifyQuestions, clusterQuestions, questionBatches } from '../server/task-clusters.mjs';
@@ -67,6 +67,7 @@ const task = read('final');
 const initial = read('initial');
 const runs = new Map(read('runs').map(run => [run.id, run]));
 const answers = Object.values(read('typed-answers'));
+const proofReplay = existsSync(join(directory, 'proof-replay-key.json')) ? read('proof-replay-key').applications : [];
 const audited = task.applications.filter(app => app.commitControl);
 const profile = key.profile;
 const demographic = /^(?:gender|race|ethnicit|veteran status|disability status|are you (?:a (?:protected )?veteran|hispanic|latino)|what (?:gender|racial|is your (?:age|gender|race))|do you (?:identify as|have a disability|live with a disability)|please (?:identify your|select up to \d ethnicities)|i identify my ethnicity|date$)|(?:gender identity|voluntary self identification|race ethnicity|living with a disability|military veteran or service member|lgbtqia community|protected veteran status)/i;
@@ -92,6 +93,8 @@ function expected(question, app) {
 
 function rateField(row, app) {
   let [field, wanted] = expected(row.label, app);
+  const replay = proofReplay.find(item => item.applicationId === app.id && item.question === row.label && row.key === item.key);
+  if (replay) [field, wanted] = [replay.key, replay.value];
   if (row.key === 'task_question') {
     const supplied = answers.find(answer => answer.occurrences.some(occurrence =>
       occurrence.applicationId === app.id && occurrence.step === row.step && occurrence.question === row.label));

@@ -10,6 +10,7 @@ import { createClient } from '../sdk/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
 import { hostPressure, pause, swapReady } from '../src/timing.mjs';
+import { passBudget } from '../server/task-timing.mjs';
 
 const clustered = process.argv.includes('--clustered');
 if (!process.env.DISPLAY || !clustered && process.env.DISPLAY !== ':0') throw Error('Use a dedicated display for the headed recording.');
@@ -18,7 +19,8 @@ const directory = resolve(process.env.FC_F20_EVIDENCE ?? 'evidence/f20');
 const followup = process.argv.includes('--followup');
 const prefilled = clustered || process.argv.includes('--prefilled');
 const continued = prefilled && process.argv.includes('--continue');
-const revisit = followup || continued;
+const proofReplay = clustered && process.argv.includes('--replay-proof');
+const revisit = followup || continued || proofReplay;
 const campaign = prefilled ? await campaignLoads(join(directory, 'load-budget.jsonl')) : undefined;
 await mkdir(scratch, { recursive: true });
 const boardInput = join(directory, 'task.json');
@@ -67,6 +69,7 @@ const admitNavigation = async url => {
   await admitted(url);
 };
 async function reserveTaskDocument(url, id) {
+  if (proofReplay) throw Error('No public document can load during proof replay.');
   if (campaign) return campaign.reserve(url, { id, fresh: true });
   const key = documentKey(url);
   const prior = used.get(key) ?? 0;
@@ -131,7 +134,7 @@ async function waitForRecording(deadline, stage) {
 
 try {
   const gateDeadline = Date.now() + 2 * 60 * 60 * 1000;
-  if (clustered) {
+  if (clustered && !revisit) {
     const input = await json('task.json');
     if (input.sources.length !== 15 || input.sources.some(url => campaign.used(url))) throw Error('Expected 15 fresh board URLs.');
     await waitForRecording(gateDeadline, 'launch');
@@ -159,6 +162,24 @@ try {
       delete task.finishedAt;
       task.limits.wallMs = 900000;
       task.passes.push({ kind: 'recording continuation', startedAt: Date.now() });
+      store.saveTask(task);
+    } finally { store.close(); }
+  }
+  if (proofReplay) {
+    const review = await json('proof-replay-key.json');
+    const store = openStore(state, { migrate: false, recover: false });
+    try {
+      const task = store.tasks().find(row => row.id === review.task);
+      if (task?.status !== 'complete') throw Error('Expected a completed task to replay.');
+      task.refills = review.applications.map(({ applicationId }) => ({ applicationId, status: 'pending', attempts: [] }));
+      if (task.refills.some(({ applicationId }) => !task.applications.find(app => app.role.id === applicationId)?.result?.commitControl)) {
+        throw Error('Expected an audited Submit control for every replay.');
+      }
+      task.status = 'refilling';
+      delete task.finishedAt;
+      const workloads = { applications: task.refills.length };
+      task.passes.push({ kind: 'proof replay', startedAt: Date.now(), workloads, activeMs: 0, throttledMs: 0 });
+      task.limits.wallMs = passBudget(workloads, 3);
       store.saveTask(task);
     } finally { store.close(); }
   }
@@ -198,7 +219,7 @@ try {
     await page.getByRole('button', { name: 'Start task' }).click();
     await page.waitForURL(/#tasks\/[a-f0-9-]+$/);
   }
-  if (continued) await event('start-task');
+  if (continued || proofReplay) await event('start-task');
   const id = page.url().split('/').at(-1);
   console.log('Task:', id);
   console.log('Dashboard:', service.url + '/#tasks/' + id);
@@ -218,7 +239,7 @@ try {
   if (!revisit) await save('initial.json', initial);
   else if (followup) await save('first-refill.json', initial);
   await event('initial-complete', { progress: initial.progress });
-  if (prefilled && !clustered) {
+  if (prefilled && (!clustered || proofReplay)) {
     const why = page.locator('summary').filter({ hasText: 'Why this role' }).first();
     if (await why.count()) await why.click();
     await event('queue-review');
@@ -234,11 +255,11 @@ try {
   const visible = new Map(initial.answersNeeded.map(group => [group.id, group]));
   const selectedGroups = followup ? shared.filter(group => fakeAnswer(group) !== undefined).slice(0, 5)
     .filter(group => !Object.hasOwn(previous, group.id) && visible.has(group.id)) : shared;
-  const chosen = clustered ? recordedAnswers(initial, await json('question-key.json')) : (prefilled ? [] : selectedGroups).flatMap(group => {
+  const chosen = clustered && !proofReplay ? recordedAnswers(initial, await json('question-key.json')) : (prefilled ? [] : selectedGroups).flatMap(group => {
     const value = fakeAnswer(group);
     return value === undefined ? [] : [{ group, value }];
   }).slice(0, 5);
-  if (!prefilled || clustered) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
+  if (!prefilled || clustered && !proofReplay) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
     { question: group.question, options: group.options, value, variants: group.variants, occurrences: group.occurrences }])) });
   if (!prefilled || clustered) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
   if (chosen.length && initial.status === 'complete') {
