@@ -55,7 +55,7 @@ Hopper starts with rules and cached mappings. With no model it can read known pa
 
 ## Browser adapters and safety
 
-Headless Chromium runs in a disposable context. The extension can use a signed-in dedicated profile. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs typed intents with its own browser actor. [Adapter setup](docs/USAGE.md#browser-adapters-and-integrations) · [Architecture](docs/ARCHITECTURE.md)
+Headless Chromium runs in a disposable context. The extension can use a signed-in dedicated profile or attach to one open tab for a supervised run. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs typed intents with its own browser actor. [Adapter setup](docs/USAGE.md#browser-adapters-and-integrations) · [Architecture](docs/ARCHITECTURE.md)
 
 Hopper checks robots.txt for agent-selected documents and bulk reads. Browser fences block public writes, and runs stop before submission. Only registered loopback fixtures can submit, with a separate approver credential and one approved click and POST. [Threat model](THREAT-MODEL.md)
 

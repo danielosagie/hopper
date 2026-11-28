@@ -39,7 +39,7 @@ export async function browserPool(browser, maxSessions, extension) {
       try {
         await swapReady(signal);
         let target;
-        if (adapter === 'extension') target = await extension.createTarget({ fixture });
+        if (adapter === 'extension') target = await extension.createTarget({ fixture, url: request.url });
         else if (fixture) target = await browser.createTarget({ fixture });
         else if (adapter === 'navigation' || adapter === 'do') target = await browser.createNavigationTarget({ continuations: adapter === 'do' });
         else {

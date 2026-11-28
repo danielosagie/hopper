@@ -297,7 +297,8 @@ export async function startServer({
         const error = issue('server_closing', 'The service is closing.');
         return send(response, 503, isV2(path) ? envelope({ error }, 'http://127.0.0.1:' + listenPort(), performance.now()) : { error });
       }
-      const running = route(request, response, url, path);
+      const running = path === '/extension/pair' && extension ?
+        extension.pairingPage(request, response, listenPort()) : route(request, response, url, path);
       active.add(running);
       running.finally(() => active.delete(running)).catch(() => {});
     });

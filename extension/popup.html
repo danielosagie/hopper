@@ -6,10 +6,18 @@
   body { width: 230px; margin: 16px; font: 14px/1.4 system-ui, sans-serif; }
   h1 { margin: 0 0 8px; font-size: 17px; }
   button { padding: 5px 10px; }
+  label, form button { display: block; margin: 8px 0; }
 </style>
 <h1>Hopper</h1>
 <p role="status"></p>
-<button disabled>Turn on browse mode</button>
-<p>Use this profile to sign in. Turn browse mode off before starting a run.</p>
+<section id="dedicated" hidden>
+  <button id="browse" disabled>Turn on browse mode</button>
+  <p>Use browse mode to sign in. Turn it off before a run.</p>
+</section>
+<form hidden>
+  <label>Service port <input name="port" type="number" min="1" max="65535" value="4747" required></label>
+  <button name="mode" value="attach">Pair for supervised tabs</button>
+  <button name="mode" value="dedicated">Pair a dedicated profile</button>
+</form>
 <script src="popup.js"></script>
 </html>

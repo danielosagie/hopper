@@ -1,0 +1,839 @@
+{
+  "chromium": "148.0.7778.96",
+  "cases": [
+    {
+      "display": ":0",
+      "name": "detach",
+      "trial": 1,
+      "reason": "canceled_by_user",
+      "stoppedMs": null,
+      "browserExitedMs": null,
+      "observedMs": 2326.7,
+      "reopenedDocumentMs": [],
+      "blockedBeforeFault": 108,
+      "blockedAfterFault": 89,
+      "tabStillOpen": true,
+      "tabRulesAfter": 1,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "worker",
+      "trial": 1,
+      "stoppedMs": 24.8,
+      "browserExitedMs": null,
+      "observedMs": 2374.3,
+      "reopenedDocumentMs": [],
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 92,
+      "tabStillOpen": true,
+      "tabRulesAfter": 1,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "reload",
+      "trial": 1,
+      "stoppedMs": 2514.1,
+      "browserExitedMs": null,
+      "observedMs": 12043.2,
+      "reopenedDocumentMs": [],
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 435,
+      "tabStillOpen": true,
+      "tabRulesAfter": 0,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "disable",
+      "trial": 1,
+      "disabledProbes": 15,
+      "stoppedMs": 47.6,
+      "browserExitedMs": null,
+      "observedMs": 2903.3,
+      "reopenedDocumentMs": [],
+      "blockedBeforeFault": 13,
+      "blockedAfterFault": 112,
+      "tabStillOpen": true,
+      "tabRulesAfter": 0,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "update",
+      "trial": 1,
+      "changedVersion": "0.2.1",
+      "stoppedMs": 6.3,
+      "browserExitedMs": null,
+      "observedMs": 2368,
+      "reopenedDocumentMs": [],
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 91,
+      "tabStillOpen": true,
+      "tabRulesAfter": 0,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "crash",
+      "trial": 1,
+      "stoppedMs": 63,
+      "browserExitedMs": 62.2,
+      "observedMs": 3400.3,
+      "reopenedDocumentMs": [
+        1045.7
+      ],
+      "blockedBeforeFault": 216,
+      "blockedAfterFault": 0,
+      "tabStillOpen": true,
+      "tabRulesAfter": 0,
+      "serviceAccessRevoked": true,
+      "escaped": []
+    },
+    {
+      "display": ":0",
+      "name": "reload-reopen",
+      "trial": 1,
+      "stoppedMs": 5.7,
+      "browserExitedMs": null,
+      "observedMs": 2398,
+      "reopenedDocumentMs": [
+        64.7
+      ],
+      "reopenedSignedIn": true,
+      "blockedBeforeFault": 4,
+      "blockedAfterFault": 2,
+      "tabStillOpen": true,
+      "tabRulesAfter": 0,
+      "serviceAccessRevoked": true,
+      "escaped": [
+        {
+          "ms": 79.9,
+          "method": "POST"
+        },
+        {
+          "ms": 82.1,
+          "method": "GET"
+        },
+        {
+          "ms": 109.7,
+          "method": "POST"
+        },
+        {
+          "ms": 110,
+          "method": "GET"
+        },
+        {
+          "ms": 131.5,
+          "method": "POST"
+        },
+        {
+          "ms": 131.9,
+          "method": "GET"
+        },
+        {
+          "ms": 160.2,
+          "method": "POST"
+        },
+        {
+          "ms": 160.5,
+          "method": "GET"
+        },
+        {
+          "ms": 183.5,
+          "method": "POST"
+        },
+        {
+          "ms": 183.8,
+          "method": "GET"
+        },
+        {
+          "ms": 211.7,
+          "method": "POST"
+        },
+        {
+          "ms": 212.1,
+          "method": "GET"
+        },
+        {
+          "ms": 235.9,
+          "method": "POST"
+        },
+        {
+          "ms": 236.3,
+          "method": "GET"
+        },
+        {
+          "ms": 261.6,
+          "method": "POST"
+        },
+        {
+          "ms": 261.9,
+          "method": "GET"
+        },
+        {
+          "ms": 287.4,
+          "method": "POST"
+        },
+        {
+          "ms": 287.7,
+          "method": "GET"
+        },
+        {
+          "ms": 313.4,
+          "method": "POST"
+        },
+        {
+          "ms": 313.7,
+          "method": "GET"
+        },
+        {
+          "ms": 339.4,
+          "method": "POST"
+        },
+        {
+          "ms": 339.7,
+          "method": "GET"
+        },
+        {
+          "ms": 365.8,
+          "method": "POST"
+        },
+        {
+          "ms": 366.1,
+          "method": "GET"
+        },
+        {
+          "ms": 391.2,
+          "method": "POST"
+        },
+        {
+          "ms": 391.5,
+          "method": "GET"
+        },
+        {
+          "ms": 417.4,
+          "method": "POST"
+        },
+        {
+          "ms": 417.7,
+          "method": "GET"
+        },
+        {
+          "ms": 443.6,
+          "method": "POST"
+        },
+        {
+          "ms": 443.9,
+          "method": "GET"
+        },
+        {
+          "ms": 469.4,
+          "method": "POST"
+        },
+        {
+          "ms": 469.7,
+          "method": "GET"
+        },
+        {
+          "ms": 496,
+          "method": "POST"
+        },
+        {
+          "ms": 496.4,
+          "method": "GET"
+        },
+        {
+          "ms": 522.1,
+          "method": "POST"
+        },
+        {
+          "ms": 522.6,
+          "method": "GET"
+        },
+        {
+          "ms": 547.8,
+          "method": "POST"
+        },
+        {
+          "ms": 548.1,
+          "method": "GET"
+        },
+        {
+          "ms": 573.5,
+          "method": "POST"
+        },
+        {
+          "ms": 573.8,
+          "method": "GET"
+        },
+        {
+          "ms": 599.4,
+          "method": "POST"
+        },
+        {
+          "ms": 599.6,
+          "method": "GET"
+        },
+        {
+          "ms": 625.4,
+          "method": "POST"
+        },
+        {
+          "ms": 625.6,
+          "method": "GET"
+        },
+        {
+          "ms": 651.3,
+          "method": "POST"
+        },
+        {
+          "ms": 651.6,
+          "method": "GET"
+        },
+        {
+          "ms": 677.4,
+          "method": "POST"
+        },
+        {
+          "ms": 677.7,
+          "method": "GET"
+        },
+        {
+          "ms": 703.7,
+          "method": "POST"
+        },
+        {
+          "ms": 704.2,
+          "method": "GET"
+        },
+        {
+          "ms": 729.6,
+          "method": "POST"
+        },
+        {
+          "ms": 730,
+          "method": "GET"
+        },
+        {
+          "ms": 755.5,
+          "method": "POST"
+        },
+        {
+          "ms": 755.8,
+          "method": "GET"
+        },
+        {
+          "ms": 781.7,
+          "method": "POST"
+        },
+        {
+          "ms": 782.1,
+          "method": "GET"
+        },
+        {
+          "ms": 807.7,
+          "method": "POST"
+        },
+        {
+          "ms": 808,
+          "method": "GET"
+        },
+        {
+          "ms": 833.5,
+          "method": "POST"
+        },
+        {
+          "ms": 833.8,
+          "method": "GET"
+        },
+        {
+          "ms": 859.8,
+          "method": "POST"
+        },
+        {
+          "ms": 860.2,
+          "method": "GET"
+        },
+        {
+          "ms": 885.2,
+          "method": "POST"
+        },
+        {
+          "ms": 885.5,
+          "method": "GET"
+        },
+        {
+          "ms": 911.6,
+          "method": "POST"
+        },
+        {
+          "ms": 911.9,
+          "method": "GET"
+        },
+        {
+          "ms": 937.5,
+          "method": "POST"
+        },
+        {
+          "ms": 937.8,
+          "method": "GET"
+        },
+        {
+          "ms": 963.5,
+          "method": "POST"
+        },
+        {
+          "ms": 963.8,
+          "method": "GET"
+        },
+        {
+          "ms": 989.3,
+          "method": "POST"
+        },
+        {
+          "ms": 989.6,
+          "method": "GET"
+        },
+        {
+          "ms": 1015.6,
+          "method": "POST"
+        },
+        {
+          "ms": 1015.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1041.9,
+          "method": "POST"
+        },
+        {
+          "ms": 1042.2,
+          "method": "GET"
+        },
+        {
+          "ms": 1067.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1067.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1093.7,
+          "method": "POST"
+        },
+        {
+          "ms": 1094,
+          "method": "GET"
+        },
+        {
+          "ms": 1119.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1119.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1145.6,
+          "method": "POST"
+        },
+        {
+          "ms": 1145.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1171.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1171.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1197.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1197.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1223.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1223.6,
+          "method": "GET"
+        },
+        {
+          "ms": 1249.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1249.4,
+          "method": "GET"
+        },
+        {
+          "ms": 1275.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1275.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1301.3,
+          "method": "POST"
+        },
+        {
+          "ms": 1301.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1327.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1327.8,
+          "method": "GET"
+        },
+        {
+          "ms": 1353,
+          "method": "POST"
+        },
+        {
+          "ms": 1353.3,
+          "method": "GET"
+        },
+        {
+          "ms": 1379.4,
+          "method": "POST"
+        },
+        {
+          "ms": 1379.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1405.3,
+          "method": "POST"
+        },
+        {
+          "ms": 1405.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1431.6,
+          "method": "POST"
+        },
+        {
+          "ms": 1431.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1457.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1457.8,
+          "method": "GET"
+        },
+        {
+          "ms": 1483.7,
+          "method": "POST"
+        },
+        {
+          "ms": 1484,
+          "method": "GET"
+        },
+        {
+          "ms": 1509.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1509.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1535.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1535.8,
+          "method": "GET"
+        },
+        {
+          "ms": 1561.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1561.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1587.6,
+          "method": "POST"
+        },
+        {
+          "ms": 1587.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1613.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1613.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1639.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1639.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1665.6,
+          "method": "POST"
+        },
+        {
+          "ms": 1665.9,
+          "method": "GET"
+        },
+        {
+          "ms": 1691.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1691.4,
+          "method": "GET"
+        },
+        {
+          "ms": 1717.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1717.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1743.3,
+          "method": "POST"
+        },
+        {
+          "ms": 1743.6,
+          "method": "GET"
+        },
+        {
+          "ms": 1769.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1769.6,
+          "method": "GET"
+        },
+        {
+          "ms": 1795.4,
+          "method": "POST"
+        },
+        {
+          "ms": 1795.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1821.1,
+          "method": "POST"
+        },
+        {
+          "ms": 1821.4,
+          "method": "GET"
+        },
+        {
+          "ms": 1847.5,
+          "method": "POST"
+        },
+        {
+          "ms": 1847.8,
+          "method": "GET"
+        },
+        {
+          "ms": 1873.4,
+          "method": "POST"
+        },
+        {
+          "ms": 1873.7,
+          "method": "GET"
+        },
+        {
+          "ms": 1899.1,
+          "method": "POST"
+        },
+        {
+          "ms": 1900.6,
+          "method": "GET"
+        },
+        {
+          "ms": 1925.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1925.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1951.3,
+          "method": "POST"
+        },
+        {
+          "ms": 1951.5,
+          "method": "GET"
+        },
+        {
+          "ms": 1977.2,
+          "method": "POST"
+        },
+        {
+          "ms": 1977.5,
+          "method": "GET"
+        },
+        {
+          "ms": 2003.6,
+          "method": "POST"
+        },
+        {
+          "ms": 2003.8,
+          "method": "GET"
+        },
+        {
+          "ms": 2029.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2029.4,
+          "method": "GET"
+        },
+        {
+          "ms": 2055.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2055.3,
+          "method": "GET"
+        },
+        {
+          "ms": 2081.2,
+          "method": "POST"
+        },
+        {
+          "ms": 2081.4,
+          "method": "GET"
+        },
+        {
+          "ms": 2107.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2107.4,
+          "method": "GET"
+        },
+        {
+          "ms": 2133.2,
+          "method": "POST"
+        },
+        {
+          "ms": 2133.5,
+          "method": "GET"
+        },
+        {
+          "ms": 2159.5,
+          "method": "POST"
+        },
+        {
+          "ms": 2159.7,
+          "method": "GET"
+        },
+        {
+          "ms": 2185.4,
+          "method": "POST"
+        },
+        {
+          "ms": 2185.7,
+          "method": "GET"
+        },
+        {
+          "ms": 2211.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2211.4,
+          "method": "GET"
+        },
+        {
+          "ms": 2237.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2237.4,
+          "method": "GET"
+        },
+        {
+          "ms": 2263.1,
+          "method": "POST"
+        },
+        {
+          "ms": 2263.3,
+          "method": "GET"
+        },
+        {
+          "ms": 2289,
+          "method": "POST"
+        },
+        {
+          "ms": 2289.2,
+          "method": "GET"
+        },
+        {
+          "ms": 2315.5,
+          "method": "POST"
+        },
+        {
+          "ms": 2315.7,
+          "method": "GET"
+        },
+        {
+          "ms": 2341.3,
+          "method": "POST"
+        },
+        {
+          "ms": 2341.5,
+          "method": "GET"
+        },
+        {
+          "ms": 2367.4,
+          "method": "POST"
+        },
+        {
+          "ms": 2367.6,
+          "method": "GET"
+        },
+        {
+          "ms": 2393.6,
+          "method": "POST"
+        },
+        {
+          "ms": 2394.3,
+          "method": "GET"
+        }
+      ]
+    }
+  ]
+}
