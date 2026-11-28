@@ -8,7 +8,7 @@ Each `POST /v2` route accepts JSON and the service's bearer token. The default l
 | --- | --- | --- |
 | `POST /v2/see` | `see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean; detail?: 'brief' \| 'normal' \| 'full'; focus?: string })` | `SeeResult` |
 | `POST /v2/act` | `act(session: Session, intents: Intent[])` | `ActResult` |
-| `POST /v2/interact` | `interact(verb: 'act' \| 'code' \| 'point' \| 'screenshot', options: Record<string, unknown>)` | `BrowserActionResult` |
+| `POST /v2/:verb` | `interact(verb: 'act' \| 'code' \| 'point' \| 'screenshot', options: Record<string, unknown>)` | `BrowserActionResult` |
 | `POST /v2/run` | `run(goal: string, options: GuidedRunOptions)` | `GuidedRunResult<T>` |
 | `POST /v2/run` | `run(goal: string, options: RunOptions)` | `RunResult<T>` |
 | `POST /v2/run` | `run(goal: string, options: BackgroundOptions)` | `BackgroundResult` |
@@ -28,7 +28,8 @@ Each `POST /v2` route accepts JSON and the service's bearer token. The default l
 
 - `see` takes a `url` or `sessionId`. For a URL, set `keepOpen: false` for a one-off read or choose an `adapter`.
 - `act` takes `sessionId` and `intents`, using the numbered controls from `see`.
-- `run` takes `goal` and either `url` with optional `data`, `schema`, and `adapter`, or `sources` with `limit` and optional task settings. The only supported `stopAt` is `submit`.
+- `interact` calls `act`, `code`, `point` or `screenshot` by verb. Browser actions return the updated view of changed regions.
+- `run` takes a `goal`. Supply `url` and `data` to fill a form, `url` and `steps` for labeled browser actions, or `sources` and `limit` for a background task. The only supported `stopAt` is `submit`.
 - `extract` takes a `url` or `sessionId` and a JSON `schema` with explicit types and named properties.
 
 A single-URL `run` returns navigation and field proof, its stop control, and any missing answers. A background `run` with `sources` and `limit` returns HTTP 202 and a task link. Set the limit to 1 through 40. A successful extraction can return values with per-value sources. An incomplete extraction can return HTTP 200 with `ok: false` and the missing paths.

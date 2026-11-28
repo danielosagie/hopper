@@ -18,7 +18,7 @@ const envelope = declaration('export interface Result<Data, Proof, Need = never>
 const code = value => '`' + value.replaceAll('|', '\\|') + '`';
 const rows = methods.map(line => {
   const [, name, parameters, result] = /^(\w+)(?:<[^>]+>)?\((.+)\): Promise<(.+)>;$/.exec(line);
-  const path = name === 'close' ? 'DELETE /v1/sessions/:id' : 'POST /v2/' + name;
+  const path = name === 'close' ? 'DELETE /v1/sessions/:id' : name === 'interact' ? 'POST /v2/:verb' : 'POST /v2/' + name;
   return '| ' + [path, name + '(' + parameters + ')', result].map(code).join(' | ') + ' |';
 });
 const fields = envelope.map(line => {
