@@ -58,17 +58,19 @@ fi
 
 wait_for_http() {
   limit=$1
-  until curl -sf --max-time 4 "http://127.0.0.1:$port/" -o /dev/null; do
+  until curl -sf --max-time 4 --connect-to "127.0.0.1:$port:$address:$target" "http://127.0.0.1:$port/" -o /dev/null; do
     if swap_over_limit; then
       docker stop "$name" >/dev/null
       while swap_over_limit; do sleep 15; done
       docker start "$name" >/dev/null
+      address=$(docker inspect --format "{{(index .NetworkSettings.Networks \"$network\").IPAddress}}" "$name")
     fi
     limit=$((limit-1))
     if [ "$limit" -le 0 ]; then docker logs --tail 20 "$name" >&2; return 1; fi
     sleep 3
   done
 }
+address=$(docker inspect --format "{{(index .NetworkSettings.Networks \"$network\").IPAddress}}" "$name")
 
 case "$site/$variant" in
   shopping_admin/canonical)
