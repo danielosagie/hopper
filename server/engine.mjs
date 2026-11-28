@@ -3,6 +3,7 @@ import { Actor } from '../src/act.mjs';
 import { bindingFields } from '../src/bind.mjs';
 import { emptyCache, fillCompiled } from '../src/browser.mjs';
 import { diff, emit } from '../src/emit.mjs';
+import { compilePage } from '../src/page-view.mjs';
 import { infer } from '../src/infer.mjs';
 import { fingerprint, sections } from '../src/locators.mjs';
 import { clock, measured } from '../src/timing.mjs';
@@ -115,9 +116,10 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     return session;
   }
 
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, admitDocument } = {}) {
     const site = describeUrl(url);
     const entry = fixture ? { ...site, approvalFixture: true } : { ...site, ...await resolveEntry(site.url) };
+    if (admitDocument && !entry.html) entry.admitDocument = admitDocument;
     const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture });
     try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
     const navigation = await measured(() => lease.target.navigate(entry));
@@ -129,10 +131,18 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
   return {
     open, prepare,
     observe: refresh,
-    async view(session, { refreshPage = true } = {}) {
+    async view(session, { refreshPage = true, page = false } = {}) {
       const start = clock();
       if (refreshPage && !session.error) await refresh(session);
       const view = jsonView(session);
+      if (page && session.observed) {
+        const url = session.navigation?.url ?? session.entry.url;
+        const { view: compiled } = compilePage(session.observed, url);
+        const heading = compiled.heading && '# ' + compiled.heading;
+        const shown = view.text === heading || view.text.startsWith(heading + '\n');
+        Object.assign(view, { url, heading: compiled.heading, price: compiled.price,
+          text: [shown ? undefined : heading, compiled.price && 'Price ' + compiled.price, view.text].filter(Boolean).join('\n') });
+      }
       if (refreshPage) view.timings = { ...view.timings, view: start() };
       const changed = session.lastView ? diff(session.lastView, session.controls) : '';
       session.lastView = session.controls;

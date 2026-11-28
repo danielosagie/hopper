@@ -1,15 +1,17 @@
 import { join } from 'node:path';
 import { access, chmod, open } from 'node:fs/promises';
-import { llamaHome, local, qwen3, startLocal } from '../src/model.mjs';
+import { HttpError } from './errors.mjs';
+import { cloudBinding, llamaHome, local, qwen3, startLocal } from '../src/model.mjs';
 import { clock } from '../src/timing.mjs';
 
 export function localBinder(directory, { model = true, modelUrl, start = startLocal, injected = false } = {}) {
   if (injected) return { health: () => ({ status: 'external', source: 'injected' }) };
   if (modelUrl) {
-    const url = new URL(modelUrl);
-    if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' ||
+    let url;
+    try { url = new URL(modelUrl); } catch {}
+    if (!url || url.protocol !== 'http:' || url.hostname !== '127.0.0.1' ||
       url.pathname !== '/' || url.search || url.hash || url.username || url.password) {
-      throw Error('The model URL must be an HTTP origin on 127.0.0.1.');
+      throw configError('The model URL must be an HTTP origin on 127.0.0.1.');
     }
     return { health: () => ({ status: 'external', source: 'url' }),
       ask: (input, schema, signal) => local(input, url.origin, schema, undefined, signal) };
@@ -42,7 +44,7 @@ export function localBinder(directory, { model = true, modelUrl, start = startLo
     try {
       const root = llamaHome();
       await access(join(root, qwen3.file)).catch(() => {
-        throw Error('Local Qwen weights are missing. Set HOPPER_LLAMA_HOME or start the service with --no-model.');
+        throw Error('Local Qwen weights are missing. Run hopper model pull or set HOPPER_LLAMA_HOME.');
       });
       const logPath = join(directory, 'model.log');
       await (await open(logPath, 'a', 0o600)).close();
@@ -88,4 +90,30 @@ export function localBinder(directory, { model = true, modelUrl, start = startLo
       await Promise.all([cleanup, runtime?.stop()]);
     },
   };
+}
+
+export function configuredModels({ mode, modelUrl, openaiUrl, openaiModel, openaiKey, anthropicKey, anthropicModel }) {
+  if (![undefined, 'off', 'local', 'openai', 'anthropic', 'managed'].includes(mode)) throw configError('Unknown HOPPER_MODEL mode.');
+  if (modelUrl && mode && mode !== 'local') throw configError('Use a loopback model URL with local mode.');
+  if (mode === 'openai') {
+    let url;
+    try { url = new URL(openaiUrl); } catch {}
+    if (!url || url.username || url.password || url.search || url.hash ||
+        !(url.protocol === 'https:' || url.protocol === 'http:' && url.hostname === '127.0.0.1') || !openaiModel) {
+      throw configError('Set HOPPER_OPENAI_URL to an HTTPS API base or a loopback HTTP API base and set HOPPER_OPENAI_MODEL.');
+    }
+    return { model: false, bindingAsk: cloudBinding({ endpoint: url.href.replace(/\/$/, ''), key: openaiKey,
+      model: openaiModel, provider: 'openai' }) };
+  }
+  if (mode === 'anthropic') {
+    if (!anthropicKey) throw configError('Set ANTHROPIC_API_KEY for Anthropic mode.');
+    return { model: false, bindingAsk: cloudBinding({ endpoint: 'https://api.anthropic.com', key: anthropicKey,
+      model: anthropicModel ?? 'claude-opus-5-5', provider: 'anthropic' }) };
+  }
+  if (mode === 'local' && !modelUrl) throw configError('Set HOPPER_MODEL_URL to the loopback llama.cpp server origin.');
+  return { model: mode === 'managed', modelUrl };
+}
+
+function configError(message) {
+  return new HttpError(400, 'model_config', message);
 }

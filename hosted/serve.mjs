@@ -44,11 +44,11 @@ async function waitFor(runtime, file, container) {
 
 export async function startServer({
   directory, port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, fixtures = false,
+  model = false, modelUrl, bindingAsk, fixtures = false,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
-  if (modelUrl) throw Error('Hosted mode has no external model connection.');
+  if (modelUrl || bindingAsk) throw Error('Hosted mode has no external model connection.');
   if (!process.getuid?.()) throw Error('Start hosted mode as a non-root user.');
   await swapReady();
   await docker('info', '--format', '{{.ServerVersion}}');

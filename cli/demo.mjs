@@ -21,8 +21,6 @@ export async function openDemo(root, port, { startModel } = {}) {
 export async function runDemo(server, report) {
   const client = createHopperClient({ baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() });
   await server.modelReady;
-  const { model } = await client.health();
-  if (model.status !== 'ready') throw Error(model.error ?? 'The demo needs the local model.');
   const steps = [
     ['Extract listing', () => client.extract(facebookUrl, listingFields), result => result.valid],
     ['Navigate to application', () => client.navigate(applicationUrl, jobGoal), result => result.reached],

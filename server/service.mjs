@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { planScope } from '../src/plan-state.mjs';
 import { remember } from '../src/browser.mjs';
 import { compilePage } from '../src/page-view.mjs';
+import { readUrl } from '../src/navigation-guard.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { createEngine, describeUrl, validateData } from './engine.mjs';
 import { navigate, navigationGate, navigationGoal } from './navigation.mjs';
@@ -26,7 +27,7 @@ function disposition(result, safety, id) {
     field: (field ?? missing)?.label ?? null } : null };
 }
 
-export function createService({ directory, pool, store, traces, ask, verify, resolveEntry, admitNavigation, navigationDiagnostics,
+export function createService({ directory, pool, store, traces, ask, bindingAsk, verify, resolveEntry, admitNavigation, navigationDiagnostics,
   navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs, proposalHoldMs, proposalLimit,
   hosted = false }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
@@ -36,7 +37,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
   const sessions = new Map();
   const closingSessions = new Set();
 
-  async function open(url, kind, request, adapter = 'playwright', fixture) {
+  async function open(url, kind, request, adapter = 'playwright', fixture, page) {
     if (!(hosted ? ['playwright', 'hosted'] : ['playwright', 'extension']).includes(adapter)) {
       throw badRequest(hosted ? 'Set adapter to hosted.' : 'Set adapter to playwright or extension.');
     }
@@ -45,14 +46,19 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     const startedAt = new Date().toISOString();
     const start = clock();
     let started;
-    const session = await engine.open(normalized, { request, runId: id, adapter, fixture, onAcquire: () => {
+    const session = await engine.open(normalized, { request, runId: id, adapter, fixture,
+      admitDocument: page && adapter === 'playwright' && !hosted && admitNavigation ? url => {
+        if (!readUrl(url)) throw badRequest('Provide a permitted read-only page URL.');
+        return admitNavigation(url);
+      } : undefined,
+      onAcquire: () => {
       started = traces.append({ create: { id, host, kind, startedAt, url: normalized } });
       started.catch(() => {});
     } });
     const run = { id, host, session, start, started, adapter: hosted ? 'hosted' : adapter, sequence: 0, steps: [], failedImages: [],
       pending: Promise.resolve(), recipes: new Set() };
     try {
-      const { view } = await engine.view(session, { refreshPage: false });
+      const { view } = await engine.view(session, { refreshPage: false, page });
       run.fingerprint = view.fingerprint;
       await step(run, { phase: 'open', view, actions: [], diff: '', timing: view.timings.observeInfer });
       return { run, view };
@@ -181,7 +187,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
     let retained = false;
     let discard;
     async function fillStage(current, stage) {
-      const filled = await engine.fill(current, data, { onStep: entry => step(run, entry) });
+      const filled = await engine.fill(current, data, { model: stage === 1 ? bindingAsk ?? ask : ask, onStep: entry => step(run, entry) });
       terminal.proof.push(...filled.proof.filter(row => row.asked !== undefined || row.required).map(row => ({ ...row, step: stage })));
       terminal.needs.push(...filled.needDetails.filter(need => need.required).map(need => need.question));
       terminal.path.push({ op: 'fill', step: stage, proof: filled.proof });
@@ -376,7 +382,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
         await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation });
         const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
-          schema: extraction, extractPage, store, ask: task ? task.ask : ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task });
+          schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task });
         let capture = response.stop && await measured(() => lease.target.screenshot(task ? { fullPage: true, timeout: 5000 } : undefined));
         if (task && capture?.error) capture = await measured(() => lease.target.screenshot({ timeout: 4000 }));
         await lease.release();
@@ -450,7 +456,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       const previous = store.latestPlan(scope);
       let result;
       try {
-        result = await engine.fill(run.session, data, { mode, managed: true, previous, onStep: entry => step(run, entry) });
+        result = await engine.fill(run.session, data, { mode, model: bindingAsk ?? ask, managed: true, previous, onStep: entry => step(run, entry) });
       } catch (error) {
         result = { proof: [], needs: [], timings: {}, error: String(error) };
       }
@@ -469,35 +475,38 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       });
       return { runId: run.id, proof, needs, needDetails, timings, cache, repairs, proposalRefusal: refusal };
     },
-    async session(url, request, adapter) {
-      const { run, view } = await open(url, 'session', request, adapter);
+    async session(url, request, adapter, page) {
+      const { run, view } = await open(url, 'session', request, adapter, undefined, page);
       if (run.session.error) {
         const failure = { runId: run.id, reason: run.session.error, kind: null };
         await finish(run, (safety, audit) => save(run, 'error', { safety, error: run.session.error, timings: { audit } }, failure));
-        return { sessionId: run.id, view };
+        return { sessionId: run.id, view, ...(page && { error: run.session.error }) };
       }
+      let safety;
       try {
-        await save(run, 'open', { safety: await engine.audit(run.session) }, null);
+        safety = await engine.audit(run.session);
+        await save(run, 'open', { safety }, null);
       } catch (error) {
         await engine.close(run.session);
         throw error;
       }
       sessions.set(run.id, run);
       touch(run);
-      return { sessionId: run.id, view };
+      return { sessionId: run.id, view, ...(page && { safety }) };
     },
-    view: id => withSession(id, async run => {
-      const response = await engine.view(run.session);
+    view: (id, page) => withSession(id, async run => {
+      const response = await engine.view(run.session, { page });
       await step(run, { phase: 'view', ...response, actions: [], timing: response.view.timings.view });
       await traces.append({ steps: run.steps });
       run.steps = [];
-      return response;
+      return page ? { ...response, safety: await engine.audit(run.session) } : response;
     }),
-    act: (id, intents) => withSession(id, async run => {
+    act: (id, intents, details) => withSession(id, async run => {
       const { diff, receipts } = await engine.act(run.session, intents, entry => step(run, entry));
-      await save(run, 'open', { safety: await engine.audit(run.session) }, null);
+      const safety = await engine.audit(run.session);
+      const timings = await save(run, 'open', { safety }, null);
       if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
-      return { diff, receipts };
+      return { diff, receipts, ...(details && { safety, timings }) };
     }),
     async closeSession(id) {
       const run = sessions.get(id);

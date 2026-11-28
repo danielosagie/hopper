@@ -4,23 +4,52 @@ export class HopperError extends Error {
     this.name = 'HopperError';
     this.status = status;
     this.code = error?.code;
+    this.fix = error?.fix;
     this.details = error;
   }
 }
 
-export function createHopperClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: fetcher = globalThis.fetch } = {}) {
+function requester({ baseUrl = 'http://127.0.0.1:4747', token, fetch: fetcher = globalThis.fetch } = {}) {
   const base = baseUrl.replace(/\/$/, '');
-  async function request(path, method = 'GET', body) {
+  return async (path, method = 'GET', body, envelope = false) => {
     const headers = token ? { Authorization: 'Bearer ' + token } : {};
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const response = await fetcher(base + path, {
-      method, headers, body: body === undefined ? undefined : JSON.stringify(body),
-    });
+    let response;
+    try {
+      response = await fetcher(base + path, {
+        method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    } catch {
+      throw new HopperError(0, { code: 'service_unreachable', message: 'Hopper could not reach its service.',
+        fix: 'Start hopper serve and check the service URL.' });
+    }
     if (response.status === 204) return;
     const result = await response.json().catch(() => null);
+    if (envelope && typeof result?.ok === 'boolean') return result;
     if (!response.ok) throw new HopperError(response.status, result?.error);
+    if (envelope && !result?.error) throw new HopperError(response.status, { code: 'invalid_response',
+      message: 'Hopper did not return a v2 response.', fix: 'Check the service URL and version.' });
     return result;
-  }
+  };
+}
+
+const asSource = source => typeof source === 'string' ? { url: source } : source;
+const asSession = session => typeof session === 'string' ? session : session?.sessionId ?? session?.id;
+
+export function createHopper(options) {
+  const request = requester(options);
+  const call = (verb, body) => request('/v2/' + verb, 'POST', body, true);
+  return {
+    see: (source, options) => call('see', { ...asSource(source), ...options }),
+    act: (session, intents) => call('act', { sessionId: asSession(session), intents }),
+    run: (goal, options) => call('run', { ...options, goal }),
+    extract: (source, schema) => call('extract', { ...asSource(source), schema }),
+    close: session => request('/v1/sessions/' + encodeURIComponent(asSession(session)), 'DELETE'),
+  };
+}
+
+export function createHopperClient(options) {
+  const request = requester(options);
   return {
     health: () => request('/v1/health'),
     fill: (url, data, { adapter } = {}) => request('/v1/fill', 'POST', { url, data, mode: 'dry', adapter }),

@@ -20,7 +20,11 @@ export function llamaHome(model = qwen3) {
   const share = join(homedir(), '.local', 'share');
   const directory = join(share, 'hopper');
   const legacy = join(share, 'form-compiler-f1');
-  return !existsSync(join(directory, model.file)) && existsSync(join(legacy, model.file)) ? legacy : directory;
+  return [directory, legacy].find(path => existsSync(join(path, model.file))) ?? modelCache();
+}
+
+export function modelCache() {
+  return join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'hopper', 'models');
 }
 
 const valueFreeRequests = new WeakSet();
@@ -93,10 +97,41 @@ async function opusRequest(input, schema, effort = 'low') {
     modelMs: response.duration_api_ms, timeToFirstTokenMs: response.ttft_ms };
 }
 
-export async function opus(input, schema, request) {
+function requireValueFree(input, schema, request) {
   if (!valueFreeRequests.has(request) || request.input !== input || request.schema !== schema) {
     throw Error('Cloud binding requires a freshly constructed value-free request');
   }
+}
+
+export function cloudBinding({ endpoint, key, model, provider }) {
+  return async (input, schema, request) => {
+    if (!valueFreeRequests.has(request)) return { bindings: {} };
+    requireValueFree(input, schema, request);
+    const anthropic = provider === 'anthropic';
+    const path = anthropic ? '/v1/messages' : '/chat/completions';
+    const options = {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(55000),
+      headers: { 'Content-Type': 'application/json', ...(anthropic ? { 'x-api-key': key, 'anthropic-version': '2023-06-01' } :
+        key ? { Authorization: 'Bearer ' + key } : {}) },
+      body: JSON.stringify({ model, messages: [{ role: 'user', content: input }], temperature: 0, max_tokens: 3000,
+        ...(anthropic ? { tools: [{ name: 'bindings', input_schema: schema }],
+          tool_choice: { type: 'tool', name: 'bindings' } } :
+          { response_format: { type: 'json_schema', json_schema: { name: 'bindings', schema } } }),
+      }),
+    };
+    let response;
+    try { response = await fetch(endpoint + path, options); }
+    catch { throw Error('The binding model endpoint could not be reached.'); }
+    if (!response.ok) throw Error('The binding model returned HTTP ' + response.status + '.');
+    const body = await response.json();
+    return { model, usage: body.usage, bindings: anthropic ?
+      body.content.find(block => block.type === 'tool_use' && block.name === 'bindings')?.input :
+      parse(body.choices[0].message.content) };
+  };
+}
+
+export async function opus(input, schema, request) {
+  requireValueFree(input, schema, request);
   const response = await opusRequest(input);
   return { ...response, bindings: parse(response.output) };
 }
@@ -148,7 +183,8 @@ export async function local(input, endpoint, schema, model = qwen3, signal) {
       response_format: { type: 'json_schema', json_schema: { name: 'bindings', schema } },
     }),
   };
-  if (signal) options.signal = AbortSignal.any([signal, options.signal]);
+  if (signal instanceof AbortSignal) options.signal = AbortSignal.any([signal, options.signal]);
+  options.redirect = 'error';
   const path = '/v1/chat/completions';
   const response = typeof endpoint === 'function' ? await endpoint(path, options) : await fetch(endpoint + path, options);
   if (!response.ok) throw Error(`Local model HTTP ${response.status}: ${(await response.text()).slice(0, 500)}`);
@@ -162,8 +198,10 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   signal?.throwIfAborted();
   const root = llamaHome(model);
   const build = 'b12814';
-  const exe = join(root, 'bin', 'llama-' + build);
-  const lib = join(root, 'bin', `cudart-llama-${build}-bin-ubuntu-cuda-12.8-x64`);
+  const runtime = hopperEnv('HOPPER_LLAMA_HOME') ?? join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local', 'share'), 'hopper');
+  const bin = [runtime, root].find(path => existsSync(join(path, 'bin', 'llama-' + build))) ?? runtime;
+  const exe = join(bin, 'bin', 'llama-' + build);
+  const lib = join(bin, 'bin', `cudart-llama-${build}-bin-ubuntu-cuda-12.8-x64`);
   const directory = await mkdtemp(join(tmpdir(), 'fc-model-'));
   const socketPath = join(directory, 'llama.sock');
   const apiKey = randomBytes(32).toString('hex');
@@ -174,7 +212,7 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
     child = spawn(join(exe, 'llama-server'), ['-m', join(root, model.file), '--alias', model.name, '--host', socketPath,
       '--cors-origins', 'https://hopper.invalid', '--no-cors-credentials', '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '99', '--no-warmup', '--no-webui'],
     // LLAMA_API_KEY sets --api-key without placing the key in argv or a file.
-    { env: { ...process.env, LLAMA_API_KEY: apiKey, LD_LIBRARY_PATH: [exe, lib, '/usr/lib/wsl/lib'].join(':') }, stdio: ['ignore', 'pipe', 'pipe'] });
+    { env: { ...process.env, LLAMA_API_KEY: apiKey, LD_LIBRARY_PATH: [exe, lib, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':') }, stdio: ['ignore', 'pipe', 'pipe'] });
     const writeLog = chunk => log.write(String(chunk).replaceAll(apiKey, '[redacted]'));
     child.stdout.on('data', writeLog);
     child.stderr.on('data', writeLog);

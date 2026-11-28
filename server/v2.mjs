@@ -1,0 +1,67 @@
+import { performance } from 'node:perf_hooks';
+import { badRequest, HttpError, issue } from './errors.mjs';
+
+const verbs = new Set(['see', 'act', 'run', 'extract']);
+export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
+export const isVerb = path => verbs.has(path.slice(4));
+
+export function envelope({ data = null, proof = [], needs = [], id, task, timings = {}, error = null } = {}, base, start) {
+  return { ok: !error, data, proof, needs, run: id ? { id, url: base + (task ? '/#tasks/' : '/#runs/') + encodeURIComponent(id) } : null,
+    timings: { ...timings, requestMs: +(performance.now() - start).toFixed(2) }, error };
+}
+
+function pageError(result, fallback, message) {
+  if (result.safety?.verified === false) return issue('browser_unverified', 'Hopper could not verify browser safety.');
+  if (result.gate) return issue('page_gated', 'Hopper stopped at ' + result.gate + '.');
+  return issue(result.errorCode ?? fallback, message);
+}
+
+export async function callVerb(verb, input, { service, tasks, source, admit }) {
+  if (verb === 'see') {
+    const { url, sessionId, adapter, keepOpen = true } = input;
+    if ((url === undefined) === (sessionId === undefined) || typeof keepOpen !== 'boolean' ||
+        sessionId !== undefined && (typeof sessionId !== 'string' || !sessionId || !keepOpen || adapter !== undefined)) {
+      throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
+    }
+    if (url !== undefined) await admit(url);
+    const result = url === undefined ? await service.view(sessionId, true) : await service.session(url, source, adapter, true);
+    const { view, safety, error, diff, sessionId: id = sessionId } = result;
+    const gate = view.gate !== 'form unavailable' && view.gate;
+    const failed = error || gate || !safety?.verified;
+    const open = !failed && keepOpen;
+    if (url !== undefined && !open && !error) await service.closeSession(id);
+    return { id, data: { ...view, sessionId: open ? id : null, diff: diff ?? '' }, timings: view.timings,
+      proof: [{ safetyVerified: safety?.verified ?? false }],
+      error: failed ? pageError({ safety, gate }, 'page_read_failed', 'Hopper could not read the page.') : null };
+  }
+  if (verb === 'act') {
+    const { sessionId, intents } = input;
+    if (typeof sessionId !== 'string' || !sessionId) throw badRequest('Provide the sessionId returned by see.');
+    const { diff, receipts, safety, timings } = await service.act(sessionId, intents, true);
+    const failed = receipts.some(action => action.verified !== true || action.error);
+    return { id: sessionId, data: { diff }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
+      error: failed || !safety.verified ? pageError({ safety }, 'intent_failed', 'Hopper could not prove every action.') : null };
+  }
+  if (verb === 'extract') {
+    const result = await service.extract(input, source);
+    return { id: result.runId, data: result.data, proof: result.proof, needs: result.missing ?? [], timings: result.timings,
+      error: result.valid ? null : pageError(result, result.error ? 'page_read_failed' : 'extraction_incomplete',
+        result.error ? 'Hopper could not read the page.' : 'The proved values do not satisfy the schema.') };
+  }
+  const { url, goal, data, stopAt = 'submit', sources, limit, schema, adapter, criteria, perCompanyCap, profileId, answerBank } = input;
+  if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
+  if (sources !== undefined || limit !== undefined) {
+    if (url !== undefined || schema !== undefined || adapter !== undefined) throw badRequest('Use sources and limit for a background run.');
+    if (!tasks) throw new HttpError(400, 'tasks_unavailable', 'Background runs are unavailable in hosted mode.');
+    const task = tasks.create({ goal, profile: data ?? {}, sources, limit, criteria, perCompanyCap, profileId, answerBank });
+    return { id: task.id, task: true, data: { status: task.status, progress: task.progress }, accepted: true };
+  }
+  const result = await service.perform({ url, goal, data, stopAt, schema, adapter }, source);
+  return { id: result.runId, data: { status: result.status, url: result.path?.filter(step => step.op === 'navigate').at(-1)?.to ?? result.url,
+    stop: result.stop, values: result.result?.data, proposal: result.proposal, proposalRefusal: result.proposalRefusal },
+    proof: [...result.proof, ...(result.result?.proof ?? []),
+      ...result.path.filter(step => step.op === 'navigate' || step.op === 'continue').map(({ op, from, to, proof, verified }) =>
+        ({ op, from, to, proof, verified })), { safetyVerified: result.safety?.verified ?? false }],
+    needs: result.needDetails?.length ? result.needDetails : result.needs, timings: result.timings,
+    error: ['error', 'gated'].includes(result.status) ? pageError(result, 'goal_incomplete', 'Hopper could not complete the goal.') : null };
+}

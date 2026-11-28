@@ -9,6 +9,11 @@ const parse = value => JSON.parse(value);
 const pack = value => JSON.stringify(value);
 const read = path => parse(readFileSync(join(root, path), 'utf8'));
 
+function optional(operation) {
+  try { return operation(); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+}
+
 function percentile(values, p) {
   const index = (values.length - 1) * p;
   const fraction = index - Math.floor(index);
@@ -124,17 +129,18 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
   };
   const insertRecipe = (family, recipe) => run('INSERT OR IGNORE INTO recipes VALUES (?, ?)', family, pack(recipe));
 
-  if (migrate && !get('SELECT name FROM migrations WHERE name = ?', 'f2-caches')) {
+  const f2 = 'evidence/f2';
+  const cacheFiles = folder => optional(() => readdirSync(join(root, folder)));
+  if (migrate && !get('SELECT name FROM migrations WHERE name = ?', 'f2-caches') && cacheFiles(f2)) {
     atomic(() => {
       const manifests = ['fixtures/corpus-f2.json', 'evidence/f2/pilot/corpus.json',
         'evidence/f2/verification/waymo.json'].flatMap(path => {
-        const entries = read(path);
+        const entries = optional(() => read(path));
         return Array.isArray(entries) ? entries : [];
       });
       const hosts = new Map(manifests.map(entry => [entry.id, new URL(entry.url).hostname]));
-      const f2 = 'evidence/f2';
       for (const directory of [f2, f2 + '/verification', f2 + '/verification/waymo', f2 + '/verification/waymo-keyboard']) {
-        for (const name of readdirSync(join(root, directory))) {
+        for (const name of cacheFiles(directory) ?? []) {
           if (name === 'plans.json') {
             for (const batch of Object.values(read(join(directory, name)))) {
               for (const section of Object.values(batch.sections)) insertSection(section);
@@ -149,9 +155,7 @@ export function openStore(directory, { migrate = true, recover = true } = {}) {
           }
         }
         const runs = join(root, directory, 'runs');
-        let entries;
-        try { entries = readdirSync(runs); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-        for (const entry of entries ?? []) {
+        for (const entry of optional(() => readdirSync(runs)) ?? []) {
           for (const name of readdirSync(join(runs, entry))) {
             if (!name.endsWith('.json')) continue;
             const receipt = parse(readFileSync(join(runs, entry, name), 'utf8'));

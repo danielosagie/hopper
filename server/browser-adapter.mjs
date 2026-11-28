@@ -1,4 +1,9 @@
 import { hopperEnv } from '../src/env.mjs';
+import { execFile } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { HttpError } from './errors.mjs';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { cdpTarget } from './cdp-target.mjs';
@@ -10,12 +15,43 @@ import { accessibility, observeSessions } from '../src/observe.mjs';
 import { trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 
+const exec = promisify(execFile);
+const downloads = new Map();
+
+async function installChromium(headed) {
+  const packagePath = fileURLToPath(import.meta.resolve('playwright/package.json'));
+  const command = [join(dirname(packagePath), 'cli.js'), 'install', 'chromium', ...(headed ? [] : ['--only-shell'])];
+  if (!downloads.has(headed)) {
+    downloads.set(headed, exec(process.execPath, command, { timeout: 240000 }).catch(() => {
+      throw new HttpError(503, 'chromium_install', 'Hopper could not download Chromium.');
+    }).finally(() => downloads.delete(headed)));
+  }
+  await downloads.get(headed);
+}
+
 export async function launch(args = [], headed = false) {
   const { chromium } = await import('playwright');
-  return chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath: hopperEnv('HOPPER_CHROMIUM'),
+  const executablePath = hopperEnv('HOPPER_CHROMIUM');
+  const launch = () => chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
       '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });
+  try { return await launch(); }
+  catch (error) {
+    if (!executablePath && /Executable doesn't exist/.test(error.message)) {
+      await installChromium(headed);
+      try { return await launch(); }
+      catch (error) { throw chromiumError(error); }
+    }
+    throw chromiumError(error);
+  }
+}
+
+function chromiumError(error) {
+  return new HttpError(503, 'chromium_launch', 'Hopper could not launch Chromium.', {
+    cause: error,
+    ...(hopperEnv('HOPPER_CHROMIUM') && { fix: 'Set HOPPER_CHROMIUM to a working Chromium executable or unset it.' }),
+  });
 }
 
 // Playwright exposes root CDP sessions. Nested CDP messages carry commands for child targets.

@@ -1,33 +1,62 @@
 # Hopper
 
-Hopper compiles a web interface into a small view an LLM can act on. It binds intent to typed browser actions, runs them deterministically, and checks the result in the browser. It saves verified mappings so the next run can skip the model. When a site changes, Hopper rebinds the parts that broke and checks them again.
+Hopper compiles a web page into text and structured controls an agent can read. It applies typed edits, checks the page after each edit, and saves proof in a local dashboard. Verified mappings can be reused on later runs.
 
-Hopper can read a page, act on controls, fill forms, navigate across pages, extract data to a schema, or run a goal with `do`. Long tasks save checkpoints and resume after a restart. Vision resolves targets from screenshots when the DOM has no usable labels, including on canvas. The dashboard shows proof, unanswered fields, and approval controls for registered fixtures.
+## Install
 
-## Quick start
-
-Use Node.js 22.13 or later on Linux.
+Use Node.js 22.13 or later. From a Hopper checkout, run:
 
 ```sh
-npm ci
-npx playwright install chromium --only-shell
-npm_config_prefix="$HOME/.local" npm link
-export PATH="$HOME/.local/bin:$PATH"
-hopper serve
+npm install -g --install-links .
+hopper
 ```
 
-Open the loopback URL and enter the token from the printed file path. Put `model.gguf` and the pinned llama.cpp build in `~/.local/share/hopper`, or set `HOPPER_LLAMA_HOME`. Use `hopper serve --no-model` for rules and cached mappings. Set `HOPPER_HOME` to override the state directory. On first use, Hopper moves `form-compiler` to `hopper` under `XDG_STATE_HOME` or `~/.local/state` if the new directory is absent. [Qwen weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) · [llama.cpp build b12814](https://github.com/ggml-org/llama.cpp/releases/tag/b12814)
+Hopper downloads Playwright Chromium on the first start. On Linux, install missing Chromium system libraries with `npx playwright install-deps chromium`. Open the printed loopback URL and enter the token from the printed file. Run `hopper demo --port 0` for an offline walkthrough, including a two-step form that stops before submission.
 
-Run `hopper demo` with the local model installed to try offline extraction, navigation, a two-step fill, and replay with zero model calls. Stop the service first or run the demo on another port with `--port 4748`.
+From a packed copy use `npm install -g --install-links ./hopper-0.1.0.tgz`. The unscoped npm registry name belongs to another package.
 
-## Browser adapters
+## Connect an agent
 
-Headless Chromium runs in a disposable context. The Chromium extension can use a signed-in, dedicated profile. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs emitted tasks with its own browser actor. [Adapter setup and SDK](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md)
+After installing Hopper, add its local executable to Claude Code or Codex:
 
-## Safety
+```sh
+claude mcp add hopper -- hopper mcp
+codex mcp add hopper -- hopper mcp
+```
 
-Hopper checks robots.txt for agent-chosen documents and bulk reads. Browser fences block writes on public runs, and Hopper stops before submission. Only registered loopback fixtures can submit, with a separate approver credential and one approved click and POST. [Threat model](THREAT-MODEL.md)
+The MCP server starts the local browser service on its first tool call. It returns compact results with dashboard links. Pass `--offline` after `mcp` to open only bundled fixtures. Set `HOPPER_URL` to connect to a running Hopper service. [MCP tools and SDK](docs/USAGE.md#sdk-and-http-api)
 
-## Measurements
+## Use the SDK
 
-The F18 runs proved 136 of 150 assignments across three browser adapters and verified all 35 dry browser audits with zero released writes. Five cached extractions took a median 63 ms with zero model calls. In F33, local ShowUI hit 13 of 20 screenshot targets at a median 0.53 seconds. [System measurements](docs/reports/REPORT-F18.md#final-system-table) · [Vision measurements](docs/reports/REPORT-F33.md#grounding) · [Lane reports](docs/reports/)
+```js
+import { createHopper } from 'hopper';
+
+const hopper = createHopper({ token });
+const page = await hopper.see(formUrl);
+if (page.ok) {
+  const { sessionId, json } = page.data;
+  const firstName = json.find(field => field.label === 'First name');
+  if (firstName) await hopper.act(sessionId, [{ op: 'fill', id: firstName.id, value: 'Taylor' }]);
+  await hopper.close(sessionId);
+}
+const draft = await hopper.run('Fill the application and stop before submit', {
+  url: formUrl, data: { first: 'Taylor', email: 'test@example.com' }, stopAt: 'submit',
+});
+const price = await hopper.extract(listingUrl, {
+  type: 'object', properties: { price: { type: 'number' } }, required: ['price'],
+});
+```
+
+Use `run` with job-board `sources` and an application `limit` for background work that resumes after restart. The dashboard shows progress, proof and unanswered fields.
+
+## Models
+
+Hopper starts with rules and cached mappings. With no model it can read known page fields, apply typed edits, and follow built-in navigation rules. An unfamiliar layout or question can leave values or answers missing. A loopback llama.cpp server can also interpret unfamiliar navigation goals and extraction layouts. Hosted models only propose form bindings from labels, keys, and types. [Model setup](docs/USAGE.md#models)
+
+## Browser adapters and safety
+
+Headless Chromium runs in a disposable context. The extension can use a signed-in dedicated profile. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs typed intents with its own browser actor. [Adapter setup](docs/USAGE.md#browser-adapters-and-integrations) · [Architecture](docs/ARCHITECTURE.md)
+
+Hopper checks robots.txt for agent-selected documents and bulk reads. Browser fences block public writes, and runs stop before submission. Only registered loopback fixtures can submit, with a separate approver credential and one approved click and POST. [Threat model](THREAT-MODEL.md)
+
+Five cached extractions in the F18 measurements took a median 63 ms with zero model calls. Local ShowUI hit 13 of 20 screenshot targets at a median 0.53 seconds in F33. [System measurements](docs/reports/REPORT-F18.md#final-system-table) · [Vision measurements](docs/reports/REPORT-F33.md#grounding)

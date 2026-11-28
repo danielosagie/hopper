@@ -46,7 +46,7 @@ export function performSchema(schema, plan, goal) {
     properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) });
 }
 
-export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, diagnostics, replay, task }) {
+export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, bindingAsk = ask, diagnostics, replay, task }) {
   const total = clock();
   const path = [];
   const proof = [];
@@ -65,14 +65,16 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   let errorCode;
   let changedAt;
   let partial = false;
-  const boundAsk = ask && (async (prompt, requested) => {
+  const counted = model => model && (async (prompt, requested, request) => {
     if (modelCalls >= maxGoalModelCalls) {
       cap = `maxGoalModelCalls is ${maxGoalModelCalls} for goal ${JSON.stringify(goal)}`;
       throw Error(cap);
     }
     modelCalls++;
-    return ask(prompt, requested);
+    return model(prompt, requested, request);
   });
+  const boundAsk = counted(ask);
+  const bindModel = counted(bindingAsk);
   const fillGoal = fillsGoal(plan, goal);
   try {
     const directGoal = plan.general && (fillGoal || schema && !/\b(?:open|find|reach|navigate)\b/i.test(goal));
@@ -112,7 +114,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         if (visited.has(step)) throw Error('The form repeated a declared step');
         visited.add(step);
         task?.signal.throwIfAborted();
-        const fill = await engine.fill(session, data, { model: boundAsk, onStep: entry => steps.push(entry),
+        const fill = await engine.fill(session, data, { model: (page === 1 ? bindModel : boundAsk) ?? null, onStep: entry => steps.push(entry),
           ...(task && taskFieldAnswers(task.answers, step, task.questionVersion, task.answerBank, { role: task.role, profile: data })) });
         const fields = task ? fill.proof : fill.proof.filter(field => field.asked !== undefined || field.required);
         if (fill.cache) cache.push({ step, ...fill.cache });

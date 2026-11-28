@@ -7,5 +7,68 @@ export class HttpError extends Error {
   }
 }
 
-export const badRequest = message => new HttpError(400, 'invalid_request', message);
-export const notFound = resource => new HttpError(404, 'not_found', resource + ' was not found.');
+export const badRequest = message => new HttpError(400, 'invalid_request', message, { fix: message });
+export const notFound = resource => new HttpError(404, 'not_found', resource + ' was not found.', {
+  fix: resource === 'Session' ? 'Open a session with see and use its new ID.' : 'Check the URL or ID and try again.',
+});
+
+const fixes = {
+  unauthorized: 'Read the local token file and send its contents as a bearer token.',
+  approver_required: 'Use the separate local approver credential for the approval route.',
+  submit_disabled: 'Use run to stop at the submit control for review.',
+  server_closing: 'Restart Hopper and retry.',
+  request_too_large: 'Send a JSON body smaller than 256 KiB.',
+  model_loading: 'Retry when the model reports ready at /v1/health.',
+  model_config: 'Check the model mode, endpoint, and credential in the model setup guide.',
+  model_unavailable: 'Check the configured model endpoint, key, and model name. Then retry.',
+  pool_limit: 'Close an unused session or retry after a run finishes.',
+  pool_closed: 'Restart Hopper and retry.',
+  extension_unpaired: 'Pair the extension with this Hopper service.',
+  extension_busy: 'Wait for the current extension run to finish.',
+  extension_browsing: 'Turn off browse mode in the extension.',
+  proposal_limit: 'Finish or reject the open approval proposal, then retry.',
+  proposal_expired: 'Start a new dry run to create a proposal.',
+  proposal_not_found: 'Open the run in the dashboard and check its proposal ID.',
+  approval_exists: 'Use the existing approval or start a new dry run.',
+  invalid_approval: 'Use the token issued by /v1/approvals for this service.',
+  approval_used: 'Start a new dry run and approve its new proposal.',
+  approval_expired: 'Start a new dry run and approve its new proposal.',
+  commit_loopback_only: 'Use the dashboard to review the dry result. Approval is available for registered loopback fixtures.',
+  field_changed: 'Start a new dry run and review its field proof.',
+  control_moved: 'Start a new dry run and review its submit control.',
+  page_changed: 'Start a new dry run and review the current page.',
+  commit_blocked: 'Open the browser audit in the dashboard before starting a new dry run.',
+  commit_unconfirmed: 'Check the fixture for a receipt before starting another dry run.',
+  task_busy: 'Save the answers after the current task pass finishes.',
+  task_model_limit: 'Use fewer sources or a lower application limit and retry.',
+  task_wall_time_limit: 'Use fewer sources or a lower application limit and retry.',
+  tasks_unavailable: 'Start the local Playwright service to run background tasks.',
+  offline_only: 'Use a bundled fixture URL or restart Hopper without --offline.',
+  robots_denied: 'Use a URL whose robots.txt permits Hopper to read it.',
+  page_gated: 'Open an accessible page or use an already paired dedicated browser if a sign-in is required.',
+  browser_unverified: 'Check the browser audit in the dashboard and retry after resolving the failed check.',
+  page_read_failed: 'Check that the URL opens in Chromium and try again.',
+  intent_failed: 'Run see again and check the current field ID, operation, and allowed values.',
+  extraction_incomplete: 'Check the schema against the visible fields. Configure a local model for fields that rules cannot map.',
+  goal_incomplete: 'Open the run trace and try a more specific goal or provide the missing data.',
+  chromium_install: 'Check network access to Playwright downloads and run Hopper again.',
+  chromium_launch: 'Install Chromium system libraries with npx playwright install-deps chromium, then retry.',
+  cli_usage: 'Run hopper --help for the command and its arguments.',
+  input_file: 'Check the input file path and make sure it contains valid JSON.',
+  state_access: 'Use a writable HOPPER_HOME and check its token file permissions.',
+  address_in_use: 'Use an unused port or connect to the Hopper service already listening there.',
+  service_unreachable: 'Start hopper serve and check HOPPER_URL and the token file.',
+  invalid_response: 'Check that HOPPER_URL points to Hopper and that the service is up to date.',
+  model_download: 'Check disk space and network access to Hugging Face, then retry hopper model pull.',
+  internal_error: 'Check the Hopper service log and retry.',
+};
+
+export function issue(code, message, fix) {
+  const line = value => String(value).replace(/\s+/g, ' ').trim();
+  return { code, message: line(message), fix: line(fix ?? fixes[code] ?? fixes.internal_error) };
+}
+
+export function publicError(error) {
+  return error instanceof HttpError ? issue(error.code, error.message, error.details.fix) :
+    issue('internal_error', 'Hopper could not finish this request.');
+}

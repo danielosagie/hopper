@@ -137,6 +137,18 @@ function read(view, plan, mapping) {
   return { data: data === undefined ? null : data, proof, missing, valid, errors };
 }
 
+function ruleMapping(view, plan) {
+  const entries = plan.fields.flatMap(field => {
+    if (field.inList || field.type === 'array') return [];
+    const name = field.path.split('/').at(-1).replace(/~1/g, '/').replace(/~0/g, '~')
+      .replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim();
+    const keys = [name, name.replace(/^(?:job|listing) /, ''), ...(/^(?:job |listing )?title$/.test(name) ? ['heading 1'] : [])];
+    const key = keys.find(key => view.rows.get(key)?.length === 1);
+    return key && convert(view.rows.get(key)[0].value, field.type) !== undefined ? [[field.id, { key, index: 0 }]] : [];
+  });
+  return Object.fromEntries(entries);
+}
+
 export function createExtractor(store, defaultAsk) {
   const learning = new Map();
   return async ({ compiled, observed, controls }, plan, ask = defaultAsk) => {
@@ -177,7 +189,7 @@ export function createExtractor(store, defaultAsk) {
         try { await pending; } finally { learning.delete(key); }
       }
     }
-    return { ...read(view, plan, mapping ?? {}), cache, modelCalls, model, kind: compiled.kind,
+    return { ...read(view, plan, mapping ?? ruleMapping(view, plan)), cache, modelCalls, model, kind: compiled.kind,
       url: compiled.view.url, timings: { extract: timer() } };
   };
 }

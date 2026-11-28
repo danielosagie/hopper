@@ -4,13 +4,13 @@
 
 The `fc` executable is a deprecated alias for this release. In Bash, `env fc` bypasses the shell built-in. Hopper reads deprecated `FC_*` environment variables and prints a notice. The corresponding `HOPPER_*` value takes precedence.
 
-## Adapters and integrations
+## Browser adapters and integrations
 
 | Adapter | How to use it |
 | --- | --- |
 | Headless Chromium | The local service opens a disposable browser context for each run. |
 | Chromium extension | [Set up a dedicated profile](../extension/README.md). Pair it with the local service and select `adapter: "extension"` on a session or fill. |
-| Hosted Chromium | Run `hopper serve --adapter hosted`. Docker runs Chromium and its egress proxy. The API, Qwen, cache and dashboard stay on the host. |
+| Hosted Chromium | Run `hopper serve --adapter hosted`. Docker runs Chromium and its egress proxy. The API, cache and dashboard stay on the host. |
 | Anorha tray | Run `hopper emit-tray replay.html --item item.json` to write `post.ts` and `post.json` for the tray's dry task runner. |
 
 The [Scout mapper](../integrations/scout/index.mjs) converts candidate profiles to compiler data and formats unanswered required questions for Scout. The [tray emitter](../integrations/tray/emit.mjs) accepts a saved listing fixture or a public single-page listing and declares independent read-backs and the final control.
@@ -25,16 +25,34 @@ The hosted browser has only loopback networking. Its per-run CA stays in the dis
 
 ## SDK and HTTP API
 
-```js
-import { createHopperClient } from 'hopper';
+Import `createHopper({ token, baseUrl })` from `hopper`. The package includes TypeScript declarations. The default base URL is `http://127.0.0.1:4747`.
 
-const hopper = createHopperClient({ token });
-const fill = await hopper.fill(formUrl, { first: 'Taylor', email: 'test@example.com' });
-const trace = await hopper.runs.get(fill.runId);
-console.log(fill.proof, fill.needs, trace.safety);
-```
+| SDK | HTTP | Result |
+| --- | --- | --- |
+| `see(url)` or `see({ sessionId })` | `POST /v2/see` | Compiled text and structured controls with stable IDs for the session. Set `keepOpen: false` for a one-off read. |
+| `act(sessionId, intents)` | `POST /v2/act` | Field diff and one browser read-back receipt per typed edit. |
+| `run(goal, { url, data, stopAt: "submit" })` | `POST /v2/run` | Navigation and field proof, eligible fixture proposal, unanswered questions, and a dashboard link. A direct fill and a multi-page goal use the same verb. |
+| `extract(url, schema)` or `extract({ sessionId }, schema)` | `POST /v2/extract` | JSON values with node proof and a JSON pointer for each extracted leaf. |
 
-Send the local API token as a bearer credential. The API opens sessions at `/v1/sessions`, applies typed intents at `/v1/sessions/:id/act` and closes sessions with DELETE. Use `/v1/fill` for a dry fill, `/v1/navigate` for read-only navigation, `/v1/extract` for schema-based extraction or `/v1/do` for a goal with `stopAt: "submit"`. The dashboard links run steps, screenshots, audits and the binding history. `/v1/health` reports model state.
+Send the local token as a bearer credential. All four routes return `ok`, `data`, `proof`, `needs`, `run`, `timings`, and `error`. A request that does not create a run returns `run: null`. An error has a code, a one-line message and a fix. A run can return proved fields alongside unanswered questions. Close a session with `hopper.close(sessionId)` to free its browser slot. Idle sessions close after five minutes.
+
+The stdio command `hopper mcp` exposes `hopper_see`, `hopper_act`, `hopper_run`, `hopper_extract`, and `hopper_runs`. The last tool lists recent run links and can check the status of a background run by ID with `task: true`. Agents receive compiled text, proof summaries and short diffs. The dashboard has the complete trace. Use `hopper mcp --port 4747` for a fixed dashboard URL, or start `hopper serve` and configure the MCP server with `HOPPER_URL=http://127.0.0.1:4747` to keep the dashboard running across client restarts. Only give an MCP client data you want that client to process.
+
+`createHopperClient` and all `/v1` routes remain available for existing integrations. Advanced calls include managed fills, session close, task answers, run listing, and approvals. `/v1/health` reports model state.
+
+## Models
+
+Hopper starts with rules and cached mappings. Set a mode explicitly when you need one.
+
+| Mode | Configuration |
+| --- | --- |
+| llama.cpp | Run `hopper model pull` to download the default GGUF to `${XDG_CACHE_HOME:-$HOME/.cache}/hopper/models/model.gguf`. Start your own `llama-server` on `127.0.0.1` with those weights. Run `hopper serve --model-url http://127.0.0.1:8080` or set `HOPPER_MODEL_URL` for `hopper mcp`. |
+| OpenAI-compatible | Set `HOPPER_MODEL=openai`, `HOPPER_OPENAI_URL` to the API base including `/v1` if applicable, `HOPPER_OPENAI_MODEL` to the model ID, and optionally `HOPPER_OPENAI_API_KEY`. The endpoint must support JSON Schema responses. |
+| Anthropic | Set `HOPPER_MODEL=anthropic` and `ANTHROPIC_API_KEY`. Set `HOPPER_ANTHROPIC_MODEL` to change the default `claude-opus-5-5`. |
+
+For example, start the local model with `llama-server -m "$HOME/.cache/hopper/models/model.gguf" --host 127.0.0.1 --port 8080`. Hopper sends no profile values to hosted binding providers. It sends the keys, types and redacted labels observed before editing. Extraction, navigation, and task ranking can use a loopback model or run with rules and cache. Use `--no-model` to override the configured mode for one invocation. The older managed llama.cpp launcher remains available with `--model managed` and supports `HOPPER_LLAMA_HOME`.
+
+`HOPPER_HOME` overrides the default state directory under `XDG_STATE_HOME` or `~/.local/state/hopper`. Hopper migrates the old `form-compiler` state directory when the new directory is absent.
 
 ## Canvas and map sessions
 
@@ -52,7 +70,7 @@ The dashboard's **Leads** page reads `leads.json` from the service's state direc
 
 ## Application tasks
 
-Start a background task with `hopper task start task.json`, or load the JSON file in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Set `perCompanyCap` to 1 through 40. It defaults to 3. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. Supply `profile.years` and comma-separated `profile.skills` to compare the profile with posting requirements. The service reads public Greenhouse and Lever posting feeds when robots.txt permits, and explains each kept role in the queue.
+Start a background run with `run(goal, { sources, limit, data })`, use `hopper task start task.json`, or load JSON in **Tasks** in the dashboard. The authenticated `POST /v1/tasks` takes `goal`, a flat `profile`, board URLs in `sources`, `criteria`, and an application `limit` from 1 to 40. Set `perCompanyCap` to 1 through 40. It defaults to 3. Criteria accepts `titles`, `excludeTitles`, `locations`, and `requireLocation`. Supply `profile.years` and comma-separated `profile.skills` to compare the profile with posting requirements. The service reads public Greenhouse and Lever posting feeds when robots.txt permits, and explains each kept role in the queue.
 
 `GET /v1/tasks/:id` reports board and application progress, ranking decisions, proof links, screenshots, and submit controls. `POST /v1/tasks/:id/answers` accepts `{"answers":{"<question ID>":"Exact answer"}}`. A local model groups employer questions in batches. The dashboard shows each original wording and offers only choices that appear in every variant. Answers refill affected forms from locally captured page responses and create new proof.
 

@@ -15,7 +15,7 @@
     "playwright": "^1.60.0",
     "ws": "^8.23.0"
   },
-  "description": "",
+  "description": "Compile web pages, apply typed edits, and collect browser proof",
   "main": "./sdk/index.mjs",
   "keywords": [],
   "author": "",
@@ -24,5 +24,31 @@
     "fc": "./cli/fc.mjs",
     "hopper": "./cli/hopper.mjs"
   },
-  "exports": "./sdk/index.mjs"
+  "exports": {
+    ".": {
+      "types": "./sdk/index.d.ts",
+      "import": "./sdk/index.mjs",
+      "default": "./sdk/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "types": "./sdk/index.d.ts",
+  "files": [
+    "cli/",
+    "dashboard/",
+    "docs/USAGE.md",
+    "docs/ARCHITECTURE.md",
+    "extension/",
+    "fixtures/",
+    "hosted/",
+    "integrations/scout/",
+    "integrations/tray/",
+    "sdk/",
+    "server/",
+    "src/",
+    "THREAT-MODEL.md",
+    "!integrations/**/node_modules/"
+  ]
 }

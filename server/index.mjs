@@ -8,9 +8,8 @@ import { swapReady } from '../src/timing.mjs';
 import { authorized, readOrCreateToken } from './auth.mjs';
 import { playwrightBrowser } from './browser-adapter.mjs';
 import { defaultDirectory, maxHeldProposals, maxSessions as defaultMaxSessions, port as defaultPort } from './config.mjs';
-import { badRequest, HttpError, notFound } from './errors.mjs';
+import { badRequest, HttpError, issue, notFound, publicError } from './errors.mjs';
 import { localBinder } from './model.mjs';
-import { warmNavigation } from './navigation.mjs';
 import { extensionBrowser } from './extension-adapter.mjs';
 import { browserPool } from './pool.mjs';
 import { createService } from './service.mjs';
@@ -18,6 +17,9 @@ import { startTraceWriter } from './trace-writer.mjs';
 import { openStore } from './store.mjs';
 import { createTasks } from './tasks.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
+import { describeUrl } from './engine.mjs';
+import { readUrl } from '../src/navigation-guard.mjs';
+import { callVerb, envelope, isV2, isVerb } from './v2.mjs';
 import { approvalFixtureRoutes } from './approval-fixtures.mjs';
 
 const assets = new Map([
@@ -58,8 +60,10 @@ async function body(request) {
 
 const modelRoutes = new Set(['/v1/fill', '/v1/navigate', '/v1/extract', '/v1/do']);
 
-function routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks }) {
+function routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks, admit, bindingAsk }) {
   return async (request, response, url, path) => {
+    const start = performance.now();
+    const base = () => 'http://127.0.0.1:' + listenPort();
     try {
       const { method } = request;
       if (!url) throw badRequest('Invalid request URL.');
@@ -95,8 +99,18 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
         response.setHeader('WWW-Authenticate', 'Bearer');
         throw new HttpError(401, 'unauthorized', 'Provide the local bearer token.');
       }
+      if (isV2(path)) {
+        if (method !== 'POST' || !isVerb(path)) throw notFound('Route');
+        if (path !== '/v2/see' && path !== '/v2/act' && ['starting', 'reloading'].includes(binder.health().status)) {
+          response.setHeader('Retry-After', '1');
+          request.resume();
+          throw new HttpError(503, 'model_loading', 'The local model is loading.');
+        }
+        const result = await callVerb(path.slice(4), await body(request), { service, tasks, source: { method, path }, admit });
+        return send(response, result.accepted ? 202 : 200, envelope(result, base(), start));
+      }
       if (method === 'GET' && path === '/v1/health') {
-        return send(response, 200, { model: binder.health() });
+        return send(response, 200, { model: bindingAsk ? { status: 'external', source: 'cloud-binding' } : binder.health() });
       }
       if (method === 'GET' && path === '/v1/leads') {
         const snapshot = await readFile(join(directory, 'leads.json'), 'utf8').catch(error => {
@@ -205,19 +219,18 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
       }
       throw notFound('Route');
     } catch (error) {
-      if (error instanceof HttpError) {
-        send(response, error.status, { error: { code: error.code, message: error.message, ...error.details } });
-      } else {
-        send(response, 500, { error: { code: 'internal_error', message: 'The service could not finish this request.' } });
-      }
+      const failure = publicError(error);
+      const status = error instanceof HttpError ? error.status : 500;
+      send(response, status, isV2(path) ? envelope({ error: failure }, base(), start) :
+        { error: { ...(error instanceof HttpError && error.details), ...failure } });
     }
   };
 }
 
 export async function startServer({
   directory, port = defaultPort, maxSessions = defaultMaxSessions,
-  model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
-  admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
+  startModel, model = Boolean(startModel), modelUrl, ask, bindingAsk, cloudVerification = false, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
+  admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
   browser = playwrightBrowser, socketPath, hosted = false, taskWallMs, taskModelLimit, taskPressure, reserveTaskDocument, offlineLocationResponses,
 } = {}) {
@@ -250,27 +263,40 @@ export async function startServer({
   try {
     store = openStore(directory, { migrate: false, recover: false });
     pool = await browserPool(await browser(), maxSessions, extension);
-    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, verify, resolveEntry, sessionIdleMs,
+    service = createService({ directory, pool, store, traces, ask: ask ?? binder.ask, bindingAsk, verify, resolveEntry, sessionIdleMs,
       admitNavigation, navigationDiagnostics, navigationReplay, sampleExtraction, fixtureRegistry, approvalTtlMs, proposalHoldMs,
       hosted, proposalLimit: Math.min(maxHeldProposals, maxSessions - 1) });
-    warmNavigation();
     if (!hosted) tasks = createTasks({ directory, store, service, admit: admitNavigation, reserveDocument: reserveTaskDocument,
       ask: ask ?? (binder.ask && (async (prompt, schema, signal) => {
         await binder.warm?.();
         signal?.throwIfAborted();
         return binder.ask(prompt, schema, signal);
       })), concurrency: maxSessions, wallMs: taskWallMs, modelLimit: taskModelLimit, pressure: taskPressure });
-    const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks });
+    async function admit(url) {
+      const site = describeUrl(url);
+      if (!readUrl(site.url)) throw badRequest('Provide a permitted read-only page URL.');
+      if (!admitNavigation) return;
+      try {
+        if (!(await resolveEntry?.(site.url))?.html) await admitNavigation(site.url);
+      } catch (error) {
+        if (error instanceof HttpError) throw error;
+        throw new HttpError(403, 'robots_denied', 'Robots admission did not allow this page.');
+      }
+    }
+    const route = routes({ service, store, directory, token, approverToken, listenPort, traces, binder, fixtureRegistry, tasks, admit, bindingAsk });
     server.on('request', (request, response) => {
       let url;
       try { url = new URL(request.url, 'http://127.0.0.1'); } catch {}
       const path = url?.pathname.replace(/\/+/g, '/').replace(/\/$/, '').replace(
-        /^\/v1(?:\/[^/]+)?(?=\/|$)/i, prefix => prefix.toLowerCase()) || (url && '/');
+        /^\/v[12](?:\/[^/]+)?(?=\/|$)/i, prefix => prefix.toLowerCase()) || (url && '/');
       if (path === '/v1/submit') {
         request.resume();
-        return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. This route is disabled.' } });
+        return send(response, 403, { error: issue('submit_disabled', 'Submitting a form requires human approval. This route is disabled.') });
       }
-      if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
+      if (stopping) {
+        const error = issue('server_closing', 'The service is closing.');
+        return send(response, 503, isV2(path) ? envelope({ error }, 'http://127.0.0.1:' + listenPort(), performance.now()) : { error });
+      }
       const running = route(request, response, url, path);
       active.add(running);
       running.finally(() => active.delete(running)).catch(() => {});
