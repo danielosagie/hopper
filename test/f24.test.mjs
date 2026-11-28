@@ -4,6 +4,8 @@ import { classifyQuestions, clusterQuestions, questionBatches } from '../server/
 import { postingDetails } from '../server/task-postings.mjs';
 import { groupQuestions, taskFieldAnswers } from '../server/task-questions.mjs';
 import { passBudget, pressureSlots } from '../server/task-timing.mjs';
+import { createTasks } from '../server/tasks.mjs';
+import { pause } from '../src/timing.mjs';
 
 test('uses the public Greenhouse embed only for the posting identified by its feed', () => {
   const source = 'https://job-boards.greenhouse.io/example';
@@ -80,4 +82,25 @@ test('the work budget scales by workload and the measured browser slots', () => 
   assert.equal(pressureSlots({ load1: 6, swap: 0.49 }, 3), 1);
   assert.equal(pressureSlots({ load1: 5, swap: 0.5 }, 3), 1);
   assert.equal(pressureSlots({ load1: 5, swap: 0.91 }, 3), 0);
+});
+
+test('the task waits under swap pressure and resumes with its work budget', async t => {
+  let pressure = { load1: 8, swap: 0.91 };
+  let boards = 0;
+  const tasks = createTasks({
+    directory: '/tmp', concurrency: 3, pressure: () => pressure,
+    store: { tasks: () => [], profileAnswers: () => [], saveTask() {} },
+    service: { async discoverTaskBoard() { boards++; return { roles: [] }; } },
+  });
+  t.after(() => tasks.close());
+  const { id } = tasks.create({ goal: 'Prepare applications', profile: {}, limit: 1, sources: ['http://127.0.0.1/board'] });
+  await pause(50);
+  assert.equal(boards, 0);
+  assert.equal(tasks.get(id).status, 'discovering');
+  pressure = { load1: 8, swap: 0.3 };
+  const deadline = Date.now() + 3000;
+  while (Date.now() < deadline && tasks.get(id).status !== 'complete') await pause(50);
+  assert.equal(boards, 1);
+  assert.equal(tasks.get(id).status, 'complete');
+  assert.ok(tasks.get(id).passes[0].throttledMs >= 50);
 });

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { addAbortListener } from 'node:events';
 import { readUrl } from '../src/navigation-guard.mjs';
-import { hostPressure } from '../src/timing.mjs';
+import { hostPressure, swapReady } from '../src/timing.mjs';
 import { proposalRefusal } from './approvals.mjs';
 import { validateData } from './engine.mjs';
 import { badRequest, HttpError, notFound } from './errors.mjs';
@@ -148,8 +148,11 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       if (!pending(unit)) continue;
       unit.status = 'skipped';
       unit.error = error.message;
+      unit.errorCode = error.code;
       const attempt = unit.attempts.at(-1);
-      if (attempt?.status === 'running') Object.assign(attempt, { status: 'stopped', error: error.message, finishedAt: Date.now() });
+      if (attempt?.status === 'running') Object.assign(attempt, {
+        status: 'stopped', error: error.message, errorCode: error.code, finishedAt: Date.now(),
+      });
     }
     task.status = status;
     task.finishedAt = Date.now();
@@ -216,6 +219,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   function modelFor(task, signal) {
     if (!ask) return;
     return async (prompt, schema) => {
+      await swapReady(signal);
       signal.throwIfAborted();
       if (task.modelCalls >= task.limits.modelCalls) {
         const error = taskLimit('task_model_limit', 'The task reached its model call limit.');
