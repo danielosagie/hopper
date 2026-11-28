@@ -599,5 +599,6 @@ try {
   await service?.close();
   site.closeAllConnections();
   await new Promise(resolve => site.close(resolve));
-  await rm(scratch, { recursive: true, force: true });
+  // Chromium's network process can finish writing its profile after the browser process exits.
+  await rm(scratch, { recursive: true, force: true, maxRetries: 3 });
 }
