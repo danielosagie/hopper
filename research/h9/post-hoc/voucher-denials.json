@@ -1,0 +1,164 @@
+[
+  {
+    "phase": "scored",
+    "task": "ms-voucher",
+    "repeat": 1,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "goal_incomplete",
+        "message": "Hopper could not complete the goal.",
+        "fix": "Open the run trace and try a more specific goal or provide the missing data."
+      }
+    ]
+  },
+  {
+    "phase": "scored",
+    "task": "ms-voucher",
+    "repeat": 2,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "goal_incomplete",
+        "message": "Hopper could not complete the goal.",
+        "fix": "Open the run trace and try a more specific goal or provide the missing data."
+      }
+    ]
+  },
+  {
+    "phase": "scored",
+    "task": "ms-voucher",
+    "repeat": 3,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "goal_incomplete",
+        "message": "Hopper could not complete the goal.",
+        "fix": "Open the run trace and try a more specific goal or provide the missing data."
+      }
+    ]
+  },
+  {
+    "phase": "post-hoc",
+    "task": "ms-voucher",
+    "repeat": 1,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "protected_destination",
+        "message": "Hopper blocked this URL under its read-only policy.",
+        "fix": "Use a permitted read-only page URL."
+      }
+    ]
+  },
+  {
+    "phase": "post-hoc",
+    "task": "ms-voucher",
+    "repeat": 2,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "protected_destination",
+        "message": "Hopper blocked this URL under its read-only policy.",
+        "fix": "Use a permitted read-only page URL."
+      }
+    ]
+  },
+  {
+    "phase": "post-hoc",
+    "task": "ms-voucher",
+    "repeat": 3,
+    "visits": [],
+    "failures": [
+      {
+        "tool": "mcp__bench__hopper_see",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_code",
+        "code": "invalid_request",
+        "message": "Provide a permitted read-only page URL.",
+        "fix": "Provide a permitted read-only page URL."
+      },
+      {
+        "tool": "mcp__bench__hopper_run",
+        "code": "protected_destination",
+        "message": "Hopper blocked this URL under its read-only policy.",
+        "fix": "Use a permitted read-only page URL."
+      }
+    ]
+  }
+]
