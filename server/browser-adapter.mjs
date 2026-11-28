@@ -16,6 +16,7 @@ import { accessibility, observeSessions } from '../src/observe.mjs';
 import { onNode, trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 import { interactiveBrowser } from './mcp-browser.mjs';
+import { benchmarkCommitAllowlist, benchmarkNavigation } from './benchmark-navigation.mjs';
 
 const exec = promisify(execFile);
 const downloads = new Map();
@@ -101,7 +102,15 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive } = {}) {
+export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive,
+  benchmark } = {}) {
+  const benchmarkPolicy = benchmark && benchmarkCommitAllowlist(benchmark.origins);
+  if (benchmarkPolicy) {
+    if (!Number.isInteger(benchmark.proxyPort) || benchmark.proxyPort < 1 || benchmark.proxyPort > 65535 || network || archive) {
+      throw Error('Use a dedicated loopback proxy for the benchmark browser.');
+    }
+    args = [...(args ?? []), '--proxy-server=http://127.0.0.1:' + benchmark.proxyPort, '--proxy-bypass-list=<-loopback>'];
+  }
   const browser = await launch(args, headed, startupTimeout);
   const leases = new Set();
   async function openContext(record = false) {
@@ -130,11 +139,13 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
       const { context, egress, close } = await openContext(true);
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey, plainSteps: continuationLabel.source,
-          ...(interactive && { adjustment: codeAdjustment.source, adjustmentAttribute: codeAdjustmentAttribute.source }) }) +
-          (continuations ? `(${installFileProof})();` : '') + channelSource(false));
+        if (!benchmarkPolicy) {
+          await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey, plainSteps: continuationLabel.source,
+            ...(interactive && { adjustment: codeAdjustment.source, adjustmentAttribute: codeAdjustmentAttribute.source }) }) +
+            (continuations ? `(${installFileProof})();` : '') + channelSource(false));
+        }
         const page = await context.newPage();
-        if (interactive) await context.routeWebSocket('**/*', socket => socket.close());
+        if (interactive && !benchmarkPolicy) await context.routeWebSocket('**/*', socket => socket.close());
         const root = await context.newCDPSession(page);
         await Promise.all([
           root.send('Page.setPrerenderingAllowed', { isAllowed: false }),
@@ -147,6 +158,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         let closing;
         async function readNavigation(url) {
           try {
+            if (benchmarkPolicy) return await navigation.load(url);
             if (!readUrl(url, undefined, { allowShoppingPage })) throw protectedDestination();
             const landing = await navigation.load(url);
             if (interactive && await page.locator('iframe[src]').count()) {
@@ -185,15 +197,17 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             await navigation.freeze();
           }
         }
-        const browser = interactive && interactiveBrowser({ page, root, load: readNavigation,
+        const browser = interactive && interactiveBrowser({ page, root, load: readNavigation, benchmark: benchmarkPolicy,
+          visionModel: benchmarkPolicy && benchmark.visionModel,
           navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
             activate: action => navigation.activate(action),
             hasWritten: () => navigation.hasWritten(), isAdmittedFrame: frame => navigation.isAdmittedFrame(frame) } });
         return {
-          browser,
+          browser, benchmark: Boolean(benchmarkPolicy),
           async startNavigation(options) {
             allowShoppingPage = options.allowShoppingPage ?? interactive;
-            navigation = await navigationFence(context, page, root, { archive, ...options, egress, interactive });
+            navigation = benchmarkPolicy ? await benchmarkNavigation(context, page, benchmarkPolicy) :
+              await navigationFence(context, page, root, { archive, ...options, egress, interactive });
             await preparePage?.({ page, context, root });
           },
           readNavigation,
