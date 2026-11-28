@@ -505,11 +505,11 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       return page ? { ...response, safety: await engine.audit(run.session) } : response;
     }),
     act: (id, intents, details) => withSession(id, async run => {
-      const { diff, receipts } = await engine.act(run.session, intents, entry => step(run, entry));
+      const { diff, receipts, view } = await engine.act(run.session, intents, entry => step(run, entry), { changedView: details });
       const safety = await engine.audit(run.session);
       const timings = await save(run, 'open', { safety }, null);
       if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
-      return { diff, receipts, ...(details && { safety, timings,
+      return { diff, receipts, ...(details && { safety, timings, view,
         url: run.session.target.browser?.url() ?? run.session.navigation?.url ?? run.session.entry.url }) };
     }),
     interact: (id, verb, input) => withSession(id, async run => {

@@ -62,6 +62,8 @@ export interface ActionProof {
   id: number;
   op: Intent['op'];
   value: Exclude<Scalar, null>;
+  label?: string;
+  name?: string;
   verified?: boolean;
   onPage?: unknown;
   error?: string;
@@ -145,7 +147,7 @@ export interface BrowserActionData {
 export type BrowserActionResult = Result<BrowserActionData, Record<string, unknown>, RunNeed>;
 export type GuidedRunResult<T = unknown> = Result<BrowserActionData & { values?: T }, Record<string, unknown>, RunNeed>;
 export type SeeResult = Result<CompiledView, SafetyProof>;
-export type ActResult = Result<{ diff: string; url: string }, ActionProof>;
+export type ActResult = Result<{ diff: string; url: string; view?: string }, ActionProof>;
 export type RunResult<T = unknown> = Result<RunData<T>, RunProof, RunNeed>;
 export type BackgroundResult = Result<BackgroundData, never>;
 export type ExtractResult<T = unknown> = Result<T, ValueProof, string>;

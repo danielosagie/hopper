@@ -61,8 +61,7 @@ export async function interact(session, engine, verb, input, trace) {
       const asked = op === 'type' ? String(control.value ?? '') + value : value;
       const { receipts: [receipt] } = await engine.act(session, [{ op: resolved, id: control.id, value: asked,
         ...(resolved === 'upload' && { key: uploadKey }) }]);
-      const { diff, timing, ...receiptProof } = receipt;
-      const proof = { ...receiptProof, label: control.label, name: control.node.attrs.name };
+      const { diff, timing, ...proof } = receipt;
       if (op === 'upload' && proof.file?.inputRetained && proof.file.files?.length === 1 && proof.file.files[0].name === asked) {
         return { ...proof, verified: true, verification: 'local file selection' };
       }

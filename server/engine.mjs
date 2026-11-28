@@ -160,11 +160,14 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       return { view, diff: changed };
     },
     gate: gateFor,
-    async act(session, intents, onStep) {
+    async act(session, intents, onStep, { changedView = false } = {}) {
       validateIntents(intents);
       const start = clock();
       if (!session.error) await refresh(session);
       const before = session.controls;
+      const browser = changedView && session.target.browser;
+      const compact = () => mcpView(session.observed, session.controls, browser.url(), '');
+      const page = browser && session.observed && compact();
       const receipts = [];
       for (const intent of intents) {
         const prior = session.controls;
@@ -177,12 +180,13 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
           return session.actor.execute(field, key, intent.value, prior);
         });
         if (!session.error) await refresh(session);
-        const receipt = { ...intent, ...action.value, error: action.error, timing: action.timing,
+        const control = prior.find(control => control.id === intent.id);
+        const receipt = { ...intent, ...action.value, label: control?.label, name: control?.node.attrs.name, error: action.error, timing: action.timing,
           diff: diff(prior, session.controls) };
         receipts.push(receipt);
         await onStep?.({ phase: 'act', view: jsonView(session), actions: [receipt], diff: receipt.diff, timing: receipt.timing });
       }
-      return { diff: diff(before, session.controls), receipts, timing: start() };
+      return { diff: diff(before, session.controls), receipts, view: page ? compact().changed(page) : undefined, timing: start() };
     },
     async fill(session, data, { mode = 'dry', onStep, managed, previous, model = ask, explicitAnswer, questionDetails, inspectOptions, observeAnswerOptions } = {}) {
       validateData(data, mode);

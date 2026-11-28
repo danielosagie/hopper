@@ -226,7 +226,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
                 blockedFormSubmits: after.blockedFormSubmits - before.blockedFormSubmits,
                 writeAttempts: after.writeAttempts - before.writeAttempts,
                 writesReleased: after.writesReleased - before.writesReleased };
-              const postForm = control.attrs.type !== 'button' && await onNode(control, function () {
+              const postForm = proof.blockedFormSubmits && await onNode(control, function () {
                 return this.form?.method === 'post';
               }, [], { isolated: true }).catch(() => false);
               const need = proof.writeAttempts || postForm && proof.blockedFormSubmits ? stepSaveNeed : undefined;

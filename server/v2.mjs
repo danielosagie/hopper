@@ -61,9 +61,9 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
   if (verb === 'act') {
     const { sessionId, intents } = input;
     if (typeof sessionId !== 'string' || !sessionId) throw badRequest('Provide the sessionId returned by see.');
-    const { diff, receipts, safety, timings, url } = await service.act(sessionId, intents, true);
+    const { diff, receipts, safety, timings, url, view } = await service.act(sessionId, intents, true);
     const failed = receipts.some(action => action.verified !== true || action.error);
-    return { id: sessionId, data: { diff, url }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
+    return { id: sessionId, data: { diff, url, view }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
       error: failed || !safety.verified ? pageError({ safety }, 'intent_failed', 'Hopper could not prove every action.') : null };
   }
   if (verb === 'extract') {

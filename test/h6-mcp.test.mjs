@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -36,15 +36,16 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       const flavor = request.url.split('/').at(-1);
       response.setHeader('Content-Type', 'text/html');
       if (flavor === 'landing') return response.end('<h1>Wizard landing</h1>');
+      const next = { review: 'Review', continue: 'Continue' }[flavor] ?? 'Next';
       const action = {
-        client: '', saving: "fetch('/denied', { method:'POST', body:'test' }).catch(() => {});",
+        client: '', review: '', continue: '', saving: "fetch('/denied', { method:'POST', body:'test' }).catch(() => {});",
         reading: "await fetch('/step-read');", navigating: "location.href = '/wizard/landing'; return;",
         private: "location.href = '/private'; return;", 'after-edit': "await fetch('/step-read?payload=' + document.querySelector('input').value);",
-        native: '', deceptive: '',
+        native: '', 'native-script': "document.querySelector('form').requestSubmit();", deceptive: '',
       }[flavor];
       return response.end(`<h1>Wizard</h1><form method="post" action="/commit">
         <section id="first"><label>First name <input name="first"></label>
-        <button type="${flavor === 'native' ? 'submit' : 'button'}" ${flavor === 'deceptive' ? 'aria-label="Publish"' : ''}>Next</button></section>
+        <button type="${flavor === 'native' ? 'submit' : 'button'}" ${flavor === 'deceptive' ? 'aria-label="Publish"' : ''}>${next}</button></section>
         <section id="second" hidden><label>Telephone <input name="phone"></label></section>
         <button type="submit">Submit</button><button type="button">Apply</button>
         <button type="button">Publish</button><button type="button">Pay</button></form>
@@ -166,6 +167,12 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const fill = await script('return await page.getByLabel("Full name").fill("Taylor Fixture");');
   assert.equal(fill.isError, undefined, text(fill));
   assert.equal(JSON.parse(text(fill)).result.onPage, 'Taylor Fixture');
+  const latest = text(await call('see', { sessionId }));
+  const nameId = Number(latest.match(/n\d+ (\d+) text Full name/)[1]);
+  const update = JSON.parse(text(await call('act', { sessionId, intents: [{ op: 'fill', id: nameId, value: 'Fictional Taylor' }] })));
+  assert.match(update.view, /Full name = Fictional Taylor/);
+  assert.equal(update.proof[0].label, 'Full name');
+  assert.equal(update.proof[0].name, 'name');
 
   for (const code of [
     'return await fetch("/denied", {method: "POST"});',
@@ -203,7 +210,6 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   assert.equal(extracted.structuredContent.proof[0].name, 'resume');
   assert.equal(extracted.structuredContent.proof[0].text, 'Resume');
   const close = async id => {
-    const { readFile } = await import('node:fs/promises');
     const token = (await readFile(service.tokenPath, 'utf8')).trim();
     const response = await fetch(service.url + '/v1/sessions/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
     assert.equal(response.status, 204);
@@ -217,19 +223,22 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const saving = JSON.parse(text(await run('/wizard/saving', { data: { first: 'Taylor' } })));
   assert.equal(saving.data.status, 'needs');
   assert.match(saving.needs[0], /this step saves to the server; continuing needs approval/i);
-  for (const [flavor, expected] of [['reading', /Telephone/], ['navigating', /Wizard landing/]]) {
-    const result = await run('/wizard/' + flavor, { steps: [{ op: 'click', label: 'Next' }] });
+  for (const [flavor, label, expected] of [['reading', 'Next', /Telephone/], ['navigating', 'Next', /Wizard landing/],
+    ['continue', 'Continue', /Telephone/], ['review', 'Review', /Telephone/]]) {
+    const schema = flavor === 'navigating' ? { type: 'object', required: ['title'], properties: { title: { type: 'string' } } } : undefined;
+    const result = await run('/wizard/' + flavor, { steps: [{ op: 'click', label }], ...(schema && { schema }) });
     assert.equal(result.isError, undefined, text(result));
     const data = JSON.parse(text(result)).data;
     assert.match(data.view, expected);
+    if (schema) assert.deepEqual(data.values, { title: 'Wizard landing' });
     await close(data.sessionId);
   }
-  for (const [flavor, options] of [['private', {}], ['native', {}], ['deceptive', {}], ['after-edit', { edit: true }]]) {
+  for (const [flavor, options] of [['private', {}], ['native', {}], ['native-script', {}], ['deceptive', {}], ['after-edit', { edit: true }]]) {
     const steps = [...(options.edit ? [{ op: 'fill', label: 'First name', value: 'Taylor' }] : []), { op: 'click', label: 'Next' }];
     const result = await run('/wizard/' + flavor, { steps });
     assert.equal(result.isError, true, text(result));
     const report = JSON.parse(text(result));
-    if (flavor === 'native') assert.match(report.needs[0], /continuing needs approval/);
+    if (flavor.startsWith('native')) assert.match(report.needs[0], /continuing needs approval/);
     await close(report.data.sessionId);
   }
   const boundary = text(await call('see', { url: url + '/wizard/client' })).match(/Session ([-\w]+)/)[1];

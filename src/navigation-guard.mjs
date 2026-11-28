@@ -114,7 +114,10 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (speculative(request.headers())) return abort(route, 'speculative request');
     const version = documentVersion;
     const post = request.method() === 'POST';
-    const graphql = post && !archive && !stepRead ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
+    let frame;
+    try { frame = request.frame(); } catch { return abort(route, 'unidentified frame'); }
+    const main = frame === page.mainFrame();
+    const graphql = post && !archive && !stepRead ? graphqlRead({ url: request.url(), pageUrl: main ? documentUrl : undefined,
       body: request.postData(),
       headers: request.headers(), resource: request.resourceType(), written, writtenValues,
       recipes: fixtureEntry?.readRecipes ?? graphqlRecipe(documentUrl) }) : undefined;
@@ -122,14 +125,12 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (graphRow) graphqlRequests.push(graphRow);
     const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
     const type = request.resourceType();
-    const frame = request.frame();
-    const main = frame === page.mainFrame();
     const document = request.isNavigationRequest();
     const step = stepRead && !written && !egress && main && url?.origin === stepRead.origin ? stepRead : undefined;
     if (!browsing && !step) frozenAttempts++;
     const lookup = !browsing && !fixtureEntry?.html && url &&
       optionRead({ method: request.method(), url: url.href, body: request.postData(), resource: type }, locationRecipe, optionQueries);
-    const option = lookup?.allowed && !request.isNavigationRequest() && request.frame() === page.mainFrame();
+    const option = lookup?.allowed && !document && main;
     const optionRow = lookup && { method: 'GET', url: url.origin + url.pathname,
       parameters: lookup.parameters, outcome: 'blocked' };
     if (optionRow) optionRequests.push(optionRow);
