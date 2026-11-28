@@ -45,8 +45,11 @@ export async function interact(session, engine, verb, input, trace) {
         throw Error('Provide one visible label or reference');
       }
       const wanted = label.trim().toLowerCase();
-      const matching = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted &&
-        (op !== 'follow' || entry.kind === (value === undefined ? 'link' : 'control')));
+      const named = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted);
+      const matching = op === 'follow' ? named.filter(([, entry]) => entry.kind === (value === undefined ? 'link' : 'control')) : named;
+      if (op === 'follow' && !matching.length && named.some(([, entry]) => entry.kind === 'control' || entry.kind === 'button')) {
+        throw Error('Use click for the ' + label + ' button, then follow the revealed link.');
+      }
       const fields = matching.filter(([, entry]) => entry.kind === 'control');
       if (op === 'read' && fields.length === 1) matching.splice(0, matching.length, fields[0]);
       if (matching.length !== 1) throw Error('Select a unique visible label: ' + label);
@@ -148,9 +151,9 @@ export async function interact(session, engine, verb, input, trace) {
     blockedRequests: Object.fromEntries(Object.entries(safety.blocked).filter(([key, count]) => count > (auditBefore.blocked[key] ?? 0))
       .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
   const visits = browser.visits();
-  const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before), url: after.url, result: data,
-    visits,
-    failed: !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || receipts.some(r => r.verified === false),
+  const failed = !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || receipts.some(r => r.verified === false);
+  const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before) || (failed ? after.text : ''),
+    url: after.url, result: data, visits, failed,
     timing: start() };
   if (verb === 'act' || verb === 'code') {
     await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts,

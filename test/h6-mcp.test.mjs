@@ -124,7 +124,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const initial = text(opening);
   const fixture = { url: url + '/', title: 'Fixture' };
   const directoryVisit = { url: url + '/directory', title: 'Directory' };
-  assert.deepEqual(opening.structuredContent.visited, [fixture]);
+  assert.deepEqual(JSON.parse(initial.split('\n').find(line => line.startsWith('visited ')).slice(8)), [fixture]);
   assert.match(initial, /Demo/);
   assert.match(initial, /Visible fixture prose/);
   assert.doesNotMatch(initial, /Hidden text/);
@@ -158,6 +158,9 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   assert.equal(pageTwo.isError, undefined, text(pageTwo));
   assert.equal(JSON.parse(text(pageTwo)).result, url + '/directory?page=2');
   assert.equal(JSON.parse(text(pageTwo)).visited.at(-1).url, url + '/directory?page=2');
+  const refreshed = text(await call('see', { sessionId }));
+  assert.match(refreshed, /Visible fixture prose/);
+  assert.ok(refreshed.split('\n').find(line => line.startsWith('visited ')).includes('/directory?page=2'));
   assert.equal(JSON.parse(text(await call('act', { sessionId, op: 'back' }))).url, url + '/directory');
   const back = await call('act', { sessionId, op: 'back' });
   assert.equal(JSON.parse(text(back)).url, url + '/');
