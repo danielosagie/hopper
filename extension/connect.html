@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pair Hopper</title>
+<style>
+  body { max-width: 460px; margin: 12vh auto; padding: 20px; font: 16px/1.55 system-ui, sans-serif; }
+  h1 { font-size: 24px; margin: 0; }
+  output { display: block; font: 32px monospace; margin: 16px 0; letter-spacing: .15em; }
+  input { box-sizing: border-box; width: 100%; padding: 6px; }
+</style>
+<h1>Pair Hopper</h1>
+<p id="mode"></p>
+<label id="hosts-label" hidden>Approved hosts for this dedicated profile
+  <input id="hosts" value="127.0.0.1" placeholder="127.0.0.1, jobs.example.com">
+</label>
+<div id="confirm" hidden>
+  <p>Check that the service shows this code before you approve.</p>
+  <output aria-label="Pairing code"></output>
+  <p><a target="_blank" rel="noopener noreferrer">Open local service</a></p>
+</div>
+<p role="status">Connecting to the local Hopper service.</p>
+<script type="module" src="connect.js"></script>
+</html>

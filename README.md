@@ -22,7 +22,7 @@ Run `hopper demo` with the local model installed to try offline extraction, navi
 
 ## Browser adapters
 
-Headless Chromium runs in a disposable context. The Chromium extension can use a signed-in, dedicated profile. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs emitted tasks with its own browser actor. [Adapter setup and SDK](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md)
+Headless Chromium runs in a disposable context. Use the Chromium extension's dedicated profile for unattended runs. Use attach mode for supervised runs on one tab you already have open. The rest of the profile keeps normal network access. Hosted Chromium runs behind an egress proxy in Docker. The Anorha tray runs emitted tasks with its own browser actor. [Extension setup](extension/README.md) · [Adapter setup and SDK](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ## Safety
 

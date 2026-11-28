@@ -25,6 +25,16 @@ The fixture tab stays frozen after dry proof. Monotonic deadlines in memory cap 
 
 At commit time the service rehashes the saved document and field proof and checks that the saved proposal matches its original digest. The document-start guard re-reads the retained control and every fixture form value using captured native methods and getters. It captures the native submit event, prevents the default action and checks the values again before returning the payload. The tab stays fenced through teardown. After the audit, one direct HTTP POST carries the proven values to the registered handler. The fixture handler checks a private per-service header. The relay uses a fixed URL and sends one request.
 
+## Extension attach mode
+
+Use the dedicated profile for unattended runs. Use attach mode while supervising a tab you have already opened and signed in to. The toolbar click grants access to one loaded document at a time. The worker checks the requested URL and the document's Chrome loader ID. It installs CDP Fetch and an all-resource session DNR block for that tab before opening it to the service. The block stays installed between runs. Before any write, the worker also verifies a restrictive Content Security Policy in the loaded document and its frames. Attach mode permits dry operations only. Fixture approvals require the dedicated profile.
+
+The run uses the loaded document. Its network rule applies only to that tab. The service can read the content of the attached signed-in page through Hopper's allowlisted operations. Page code may already have live sockets, stored native methods, background workers, or peers in other tabs. Those channels can outlive a tab rule. Hopper blocks ordinary sends through the loaded page's WebSocket and RTC data channel prototypes. Covering channels already outside the document needs an independent network boundary.
+
+Ending a run drops the service's lease and leaves the page open. Detaching revokes the lease before removing the debugger and the tab rule. The in-page guards and policy remain until the next document load. A worker restart never grants a new lease without a toolbar click. A fresh restored document has no injected policy. Session DNR rules can disappear on restart, reload, disable, or update. [Chrome rule lifetimes](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#dynamic-and-session-scoped-rulesets)
+
+First-run pairing compares an eight-digit code derived from a short-lived ECDH exchange between the extension and the loopback service. The person approves on the service page. The service encrypts a separate extension credential and issues it once. Mutual HMAC still authenticates connections and each sequenced bridge frame. The approval page refuses cross-origin submissions and requires the one-time confirmation value.
+
 ## A site designed to defeat the fence
 
 | Channel | Playwright | Extension | What would close the remaining risk |

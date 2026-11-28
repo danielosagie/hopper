@@ -47,7 +47,7 @@ export function speculative(headers) {
 }
 
 // This runs at document start, and again when a parent creates an initial empty child document.
-export function isolateDocument({ shared = false } = {}) {
+export function isolateDocument({ shared = false, loaded = false } = {}) {
   const seen = new WeakSet();
   function isolate(win) {
     let doc;
@@ -55,6 +55,14 @@ export function isolateDocument({ shared = false } = {}) {
     if (!doc || seen.has(doc) || Object.getOwnPropertyDescriptor(win, 'WebSocket')?.configurable === false) return;
     seen.add(doc);
     const hide = (object, name) => Object.defineProperty(object, name, { value: undefined, configurable: false });
+    if (loaded) {
+      for (const name of ['WebSocket', 'RTCDataChannel']) {
+        const prototype = win[name]?.prototype;
+        if (prototype) Object.defineProperty(prototype, 'send', { value() {
+          throw new win.TypeError('Hopper blocked this send in the attached tab.');
+        } });
+      }
+    }
     hide(win.Navigator.prototype, 'serviceWorker');
     for (const name of ['WebSocket', 'WebTransport', 'RTCPeerConnection', 'webkitRTCPeerConnection', 'BroadcastChannel',
       'Worker', 'SharedWorker']) hide(win, name);
@@ -221,7 +229,7 @@ export function isolateDocument({ shared = false } = {}) {
   isolate(window);
 }
 
-export const channelSource = shared => '(' + isolateDocument.toString() + ')(' + JSON.stringify({ shared }) + ');';
+export const channelSource = (shared, loaded) => '(' + isolateDocument.toString() + ')(' + JSON.stringify({ shared, loaded }) + ');';
 
 const uuid = '[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}';
 const leverPosting = new RegExp('^/[^/]+/' + uuid + '/apply/?$', 'i');

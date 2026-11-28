@@ -271,7 +271,8 @@ export async function startServer({
         return send(response, 403, { error: { code: 'submit_disabled', message: 'Submitting a form requires human approval. This route is disabled.' } });
       }
       if (stopping) return send(response, 503, { error: { code: 'server_closing', message: 'The service is closing.' } });
-      const running = route(request, response, url, path);
+      const running = path === '/extension/pair' && extension ?
+        extension.pairingPage(request, response, listenPort()) : route(request, response, url, path);
       active.add(running);
       running.finally(() => active.delete(running)).catch(() => {});
     });

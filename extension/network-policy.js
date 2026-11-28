@@ -7,6 +7,7 @@ const hydrationMethods = ['get', 'head', 'options'];
 const denyId = 100;
 const pairingId = 101;
 const browseId = 102;
+export const attachedRuleIds = [103];
 
 export async function installProfileFence(port) {
   const addRules = [{ id: denyId, priority: 1, action: { type: 'block' }, condition: { resourceTypes } }];
@@ -24,6 +25,14 @@ export async function installProfileFence(port) {
   }
 }
 
+export async function hasProfileFence() {
+  return (await dnr.getDynamicRules({ ruleIds: [denyId] })).length !== 0;
+}
+
+export function clearAttachedRule() {
+  return dnr.updateSessionRules({ removeRuleIds: attachedRuleIds });
+}
+
 export function clearAllowances(slots) {
   return dnr.updateSessionRules({ removeRuleIds: [browseId, ...slots.flatMap(slot => slot.ruleIds)] });
 }
@@ -39,9 +48,8 @@ export function setTabRules(tab, ruleIds, hydrating = false) {
   const tabIds = [tab.id];
   const allow = (id, types, regexFilter) => ({ id, priority: 2, action: { type: 'allow' },
     condition: { tabIds, resourceTypes: types, regexFilter, requestMethods: hydrationMethods } });
-  const hosts = tab.hosts.map(host => host.replaceAll('.', '\\.')).join('|');
   const addRules = hydrating ? [
-    allow(documents, documentTypes, '^https?://(' + hosts + ')(:[0-9]+)?/'),
+    allow(documents, documentTypes, '^https?://(' + tab.hosts.map(host => host.replaceAll('.', '\\.')).join('|') + ')(:[0-9]+)?/'),
     allow(resources, hydrationTypes, '^https?://'),
   ] : [{ id: block, priority: 3, action: { type: 'block' }, condition: { tabIds, resourceTypes } }];
   return dnr.updateSessionRules({ removeRuleIds: ruleIds, addRules });

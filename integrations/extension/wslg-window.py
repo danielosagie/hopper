@@ -77,8 +77,25 @@ width, height = size(window)
 if command == "find":
     print(window, width, height)
 else:
-    assert command == "click"
-    expected, left, top = map(int, args)
+    if command == "click-color":
+        red, green, blue = map(int, args)
+        offset = max(0, width - 320)
+        scan_width, scan_height = width - offset - 4, 56
+        get_image = bind(x, "XGetImage", D, D, XID, c.c_int, c.c_int, c.c_uint, c.c_uint, XID, c.c_int)
+        pixel = bind(x, "XGetPixel", XID, D, c.c_int, c.c_int)
+        image = get_image(display, window, offset, 36, scan_width, scan_height, XID(-1), 2)
+        assert image, "Cannot read the scratch Chromium toolbar"
+        color = (red << 16) | (green << 8) | blue
+        points = [(i, j) for j in range(scan_height) for i in range(scan_width)
+                  if pixel(image, i, j) & 0xffffff == color]
+        bind(x, "XDestroyImage", c.c_int, D)(image)
+        assert 30 <= len(points) <= 340, f"Cannot identify the Hopper icon from {len(points)} pixels"
+        left = offset + round(sum(i for i, _ in points) / len(points))
+        top = 36 + round(sum(j for _, j in points) / len(points))
+        expected = window
+    else:
+        assert command == "click"
+        expected, left, top = map(int, args)
     assert window == expected and 0 <= left < width and 0 <= top < height
     x_root, y_root, child = c.c_int(), c.c_int(), XID()
     translate = bind(x, "XTranslateCoordinates", c.c_int, D, XID, XID, c.c_int,
