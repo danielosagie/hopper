@@ -10,7 +10,7 @@ export async function poll(operation, ms = 12000) {
       const value = await operation();
       if (value) return value;
     } catch {}
-    await delay(100);
+    await delay(100, undefined, { ref: false });
   }
   throw Error('Timed out waiting for a benchmark service');
 }
@@ -71,6 +71,10 @@ export async function audit(record) {
   });
   return {
     close: () => socket.close(),
+    async wakeExtension(id) {
+      const { targetId } = await send('Target.createTarget', { url: `chrome-extension://${id}/src/welcome.html` });
+      return () => send('Target.closeTarget', { targetId }).catch(() => {});
+    },
     async appState(task) {
       const expression = task === 'excalidraw'
         ? `(() => ({ labels: JSON.parse(localStorage.getItem('excalidraw') || '[]')

@@ -1,5 +1,6 @@
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { check } from './check.mjs';
 import { tasks } from './tasks.mjs';
 
 const [directory, output] = process.argv.slice(2);
@@ -9,10 +10,9 @@ const phases = ['cold', 'warm'];
 const tools = Object.keys(labels);
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
 const list = path => readdir(path).catch(error => { if (error.code !== 'ENOENT') throw error; return []; });
-const publishedFields = ['task', 'category', 'tool', 'phase', 'repeat', 'model', 'wallMs', 'status', 'turns',
-  'inputTokens', 'outputTokens', 'toolCalls', 'deliveredCalls', 'toolErrors', 'success', 'reason', 'namespace',
-  'extension', 'form', 'app', 'visits', 'attempts', 'savedPlans', 'warmSeed', 'cacheHits'];
-const publicRow = row => Object.fromEntries(publishedFields.filter(key => row[key] !== undefined).map(key => [key, row[key]]));
+const evidenceTypes = new Set(['namespace', 'extension-connected', 'visit', 'form', 'app-state',
+  'submit-attempt', 'write-denied', 'browser-write']);
+const metrics = ['wallMs', 'turns', 'inputTokens', 'outputTokens', 'toolCalls', 'deliveredCalls', 'toolErrors'];
 const rows = [];
 
 for (const phase of phases) {
@@ -24,10 +24,27 @@ for (const phase of phases) {
         const resultFile = join(runPath, 'result.json');
         const row = await json(resultFile).catch(error => { if (error.code !== 'ENOENT') throw error; });
         if (!row) continue;
-        const cleaned = publicRow(row);
-        if (task.expected && row.answer && row.success) cleaned.answer = task.expected;
-        if (cleaned.form) delete cleaned.form.target;
-        for (const attempt of cleaned.attempts ?? []) delete attempt.target;
+        if (row.phase !== phase || row.tool !== tool || row.task !== task.id ||
+            row.category !== task.category || row.repeat !== Number(repeat)) throw Error('Trial identity mismatch: ' + resultFile);
+        const log = await readFile(join(runPath, 'audit.jsonl'), 'utf8')
+          .catch(error => { if (error.code !== 'ENOENT' || row.status !== 'infrastructure') throw error; return ''; });
+        const events = log.split('\n').filter(Boolean).map(line => JSON.parse(line));
+        const evidence = events.filter(event => evidenceTypes.has(event.type));
+        const namespace = evidence.find(event => event.type === 'namespace');
+        const extension = evidence.find(event => event.type === 'extension-connected');
+        const verified = check(task, evidence, row.answer ?? '');
+        if (row.status !== 'infrastructure' && (
+          row.model !== 'claude-opus-5-5' || namespace?.interfaces?.join() !== 'lo' ||
+          namespace.outboundProbe !== 'ENETUNREACH' || row.mcp?.length !== 1 || row.mcp[0].status !== 'connected' ||
+          !row.tools?.length || row.tools.some(name => !name.startsWith('mcp__bench__')) ||
+          (tool === 'playwriter' && (!extension?.relayConnected || !extension.version)) ||
+          metrics.some(key => !Number.isFinite(row[key])) ||
+          row.deliveredCalls !== events.filter(event => event.type === 'tool-call').length ||
+          row.toolErrors !== events.filter(event => event.type === 'tool-result' && event.error).length ||
+          row.success !== verified.success || row.reason !== verified.reason
+        )) throw Error('Invalid trial receipt: ' + resultFile);
+        const cleaned = { ...row, namespace, extension, attempts: verified.attempts, evidence };
+        if (cleaned.answer) cleaned.answer = cleaned.answer.replace(/\/(?:tmp|dev\/shm)\/[^\s"`<>]*\/anorha-test\.pdf/g, '<scratch>/anorha-test.pdf');
         rows.push(cleaned);
       }
     }
@@ -48,7 +65,7 @@ function stats(selection) {
     scored.length ? scored.filter(row => row.success).length + '/' + scored.length : 'n/a',
     format(ms === null ? null : ms / 1000), format(median(scored.map(row => row.inputTokens))),
     format(median(scored.map(row => row.outputTokens))), format(median(scored.map(row => row.turns))),
-    format(median(scored.map(row => row.toolCalls))), scored.filter(row => row.attempts?.length).length,
+    format(median(scored.map(row => row.toolCalls))), selection.filter(row => row.attempts?.length).length,
     selection.length - scored.length,
   ].join(' | ');
 }

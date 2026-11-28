@@ -26,12 +26,12 @@ const dbus = { DBUS_SESSION_BUS_ADDRESS: 'unix:path=/nonexistent-benchmark-bus',
 Object.assign(process.env, dbus);
 const record = event => appendFileSync(join(directory, 'audit.jsonl'), JSON.stringify(event) + '\n');
 
-function start(command, args, { pipe = false, env = {}, log = 'browser.stderr', cdp = false } = {}) {
+function start(command, args, { pipe = false, env = {}, log = 'browser.stderr' } = {}) {
   const stderr = openSync(join(directory, log), 'a');
   try {
     const child = spawn(command, args, {
       cwd: directory,
-      stdio: [pipe ? 'pipe' : 'ignore', pipe ? 'pipe' : 'ignore', stderr, ...(cdp ? ['pipe', 'pipe'] : [])],
+      stdio: [pipe ? 'pipe' : 'ignore', pipe ? 'pipe' : 'ignore', stderr],
       env: { PATH: process.env.PATH, LANG: 'C.UTF-8', XDG_CONFIG_HOME: directory,
         XDG_CACHE_HOME: join(directory, 'cache'), DO_NOT_TRACK: '1', ...dbus, ...env },
     });
@@ -40,35 +40,6 @@ function start(command, args, { pipe = false, env = {}, log = 'browser.stderr', 
   } finally { closeSync(stderr); }
 }
 
-async function loadExtension(chromeProcess, path) {
-  const input = chromeProcess.stdio[3];
-  const output = chromeProcess.stdio[4];
-  const result = new Promise((resolve, reject) => {
-    chromeProcess.once('exit', code => reject(Error('Chromium exited during extension load: ' + code)));
-    input.once('error', reject);
-    output.once('error', reject);
-    let buffer = '';
-    output.setEncoding('utf8');
-    output.on('data', chunk => {
-      buffer += chunk;
-      let boundary;
-      while ((boundary = buffer.indexOf('\0')) !== -1) {
-        const response = JSON.parse(buffer.slice(0, boundary));
-        buffer = buffer.slice(boundary + 1);
-        if (response.id !== 1) continue;
-        if (response.error) reject(Error(response.error.message));
-        else resolve(response.result.id);
-      }
-    });
-    input.write(JSON.stringify({ id: 1, method: 'Extensions.loadUnpacked', params: { path } }) + '\0');
-  });
-  let timeout;
-  try {
-    return await Promise.race([result, new Promise((_, reject) => {
-      timeout = setTimeout(() => reject(Error('Timed out loading Playwriter extension')), 45000);
-    })]);
-  } finally { clearTimeout(timeout); }
-}
 function photopea() {
   return { type: 'text/html; charset=utf-8', body: `<!doctype html><title>Photopea</title>
     <style>body{margin:0}iframe{display:block;width:100vw;height:100vh;border:0}</style>
@@ -169,6 +140,7 @@ async function main() {
   }
   await mkdir(join(directory, 'cache'), { recursive: true });
 
+  let extension;
   let command;
   let args;
   let env = {};
@@ -196,7 +168,9 @@ async function main() {
       ]);
       relay = await startPlayWriterCDPRelayServer({ host: '127.0.0.1', port: 19988, logger: createFileLogger(),
         sessionCounterFile: join(directory, 'session-counter') });
-      launchArgs.push('--remote-debugging-pipe', '--enable-unsafe-extension-debugging');
+      const extensionPath = await realpath(join(nodeModules, 'playwriter/dist/extension'));
+      extension = JSON.parse(await readFile(join(extensionPath, 'manifest.json'), 'utf8'));
+      launchArgs.push('--disable-extensions-except=' + extensionPath, '--load-extension=' + extensionPath);
       command = process.execPath;
       const module = pathToFileURL(join(nodeModules, 'playwriter/dist/mcp.js')).href;
       const marker = JSON.stringify(join(directory, 'mcp-ready'));
@@ -209,31 +183,39 @@ async function main() {
     } else {
       throw Error('Unknown tool ' + tool);
     }
-    const chromeProcess = start(chrome, [...launchArgs, ...photopeaArgs, 'about:blank'], { cdp: tool === 'playwriter' });
-    if (tool === 'playwriter') {
-      const extensionPath = await realpath(join(nodeModules, 'playwriter/dist/extension'));
-      const id = await loadExtension(chromeProcess, extensionPath);
-      record({ type: 'extension-loaded', id });
-    }
+    start(chrome, [...launchArgs, ...photopeaArgs, 'about:blank']);
   }
   browserAudit = await audit(record);
   if (tool === 'playwriter') {
-    const status = await poll(async () => {
-      const response = await fetch('http://127.0.0.1:19988/extension/status');
+    const readStatus = async () => {
+      const response = await fetch('http://127.0.0.1:19988/extension/status', { signal: AbortSignal.timeout(1000) });
       const value = await response.json();
       return value.connected && value;
-    }, 45000);
-    const manifest = JSON.parse(await readFile(join(nodeModules, 'playwriter/dist/extension/manifest.json'), 'utf8'));
-    record({ type: 'extension-connected', version: manifest.version, relayConnected: status.connected });
+    };
+    let status = await readStatus().catch(() => false);
+    if (!status) {
+      const extensionId = createHash('sha256').update(Buffer.from(extension.key, 'base64')).digest('hex')
+        .slice(0, 32).replace(/[0-9a-f]/g, digit => String.fromCharCode(97 + Number.parseInt(digit, 16)));
+      const closeWelcome = await browserAudit.wakeExtension(extensionId);
+      try { status = await poll(readStatus, 45000); } finally { await closeWelcome(); }
+    }
+    record({ type: 'extension-connected', version: extension.version, relayConnected: status.connected });
   }
   const toolProcess = start(command, args, { pipe: true, env, log: 'mcp.stderr' });
   const closed = new Promise(resolve => toolProcess.once('close', resolve));
   toolProcess.stdin.on('error', () => {});
   if (tool === 'playwriter') {
-    await poll(async () => {
-      await readFile(join(directory, 'mcp-ready'));
-      return true;
-    }, 60000);
+    try {
+      await Promise.race([
+        poll(async () => {
+          await readFile(join(directory, 'mcp-ready'));
+          return true;
+        }, 120000),
+        closed.then(code => { throw Error('Playwriter MCP exited during startup: ' + code); }),
+      ]);
+    } catch (error) {
+      throw Error('Playwriter MCP startup: ' + error.message);
+    }
   }
   const hub = createSocketServer();
   const connected = new Promise(resolve => hub.once('connection', resolve));

@@ -31,4 +31,4 @@ The capture command fetches the named public pages after checking robots rules. 
 
 Each browser, tool server and Playwriter relay runs in a fresh Linux network namespace with only loopback. The worker checks that it has no external route before it starts a browser. Claude connects over a private Unix socket. The worker writes fixture form observations, denied writes and browser request methods to the trial audit file. Playwriter loads the official unpacked extension bundled with its pinned npm release into the scratch profile.
 
-Run logs and browser profiles stay in the scratch directory. The report command copies derived results, excluding full transcripts and tool arguments.
+Run logs and browser profiles stay in the scratch directory. The report command rechecks each scored result and saves the original trial metrics, agent answer and relevant browser evidence in `trials.jsonl`. It omits full transcripts and MCP tool arguments.

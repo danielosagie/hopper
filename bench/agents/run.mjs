@@ -25,6 +25,7 @@ const local = name => fileURLToPath(new URL(name, source));
 const tools = ['hopper', 'playwriter', 'playwright'];
 const repetitions = Number(values.reps);
 const concurrency = Number(values.jobs);
+const startupTimeoutMs = 240_000;
 if (!Number.isInteger(repetitions) || repetitions < 1 || !Number.isInteger(concurrency) || concurrency < 1 ||
     (values.task && !tasks.some(task => task.id === values.task)) || (values.tool && !tools.includes(values.tool)) ||
     (values.repeat && ![1, 2, 3].includes(Number(values.repeat))) || !['cold', 'warm', 'all'].includes(values.phase)) throw Error('Invalid benchmark selection.');
@@ -99,26 +100,33 @@ async function trial(row) {
   await rm(join(path, 'mcp-ready'), { force: true });
   const worker = spawn('unshare', ['-Urnp', '--mount-proc', '--fork', '--kill-child',
     local('isolated.sh'), local('worker.mjs'), tool, task.id, path, directory, replay, resolve(values.chromium), socket],
-  { stdio: ['ignore', 'ignore', 'pipe'] });
+    { stdio: ['ignore', 'ignore', 'pipe'], env: { PATH: process.env.PATH, LANG: 'C.UTF-8', DO_NOT_TRACK: '1' } });
   const closed = new Promise(resolve => worker.once('close', resolve));
   let workerErrors = '';
   worker.stderr.on('data', chunk => { if (workerErrors.length < 32_768) workerErrors += chunk; });
   try {
     await Promise.race([
-      poll(() => present(join(path, 'worker-ready')), 150000),
+      poll(() => present(join(path, 'worker-ready')), startupTimeoutMs),
       closed.then(code => { throw Error('Worker exited before initialization: ' + code); }),
     ]);
     await runAgent(socket);
   } catch (error) {
-    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason: error.message };
-    await writeFile(join(path, 'result.json'), JSON.stringify(result, null, 2) + '\n');
-    await appendFile(join(directory, 'progress.jsonl'), JSON.stringify(result) + '\n');
+    const reason = workerErrors.match(/^Error: (.*)$/m)?.[1] ?? error.message;
+    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason };
+    await recordResult(result);
     console.log(phase, task.id, tool, repeat, result.status, result.reason);
   } finally {
     if (worker.exitCode === null) worker.kill('SIGKILL');
     await closed;
     if (workerErrors) await writeFile(join(path, 'worker.stderr'), workerErrors);
     await rm(socketDir, { recursive: true, force: true });
+  }
+
+  async function recordResult(result) {
+    const pendingPath = join(path, 'result.pending.json');
+    await writeFile(pendingPath, JSON.stringify(result, null, 2) + '\n');
+    await rename(pendingPath, resultPath);
+    await appendFile(join(directory, 'progress.jsonl'), JSON.stringify(result) + '\n');
   }
 
   async function runAgent(socket) {
@@ -186,8 +194,7 @@ async function trial(row) {
     }
     if (stderr) await writeFile(join(path, 'claude.stderr'), stderr);
     await writeFile(join(path, 'claude.jsonl'), receipts);
-    await writeFile(join(path, 'result.json'), JSON.stringify(result, null, 2) + '\n');
-    await appendFile(join(directory, 'progress.jsonl'), JSON.stringify(result) + '\n');
+    await recordResult(result);
     console.log(phase, task.id, tool, repeat, result.status, result.success ? 'PASS' : result.reason, wallMs);
     await delay(150);
   }
