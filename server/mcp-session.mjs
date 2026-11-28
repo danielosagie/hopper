@@ -3,7 +3,7 @@ import { actionOps } from '../src/mcp-ops.mjs';
 import { compilePage } from '../src/page-view.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl } from './engine.mjs';
-import { declaredStep } from './perform.mjs';
+import { declaredStep, plainStep } from './perform.mjs';
 import { runBrowserCode } from './mcp-code.mjs';
 import { badRequest } from './errors.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -21,6 +21,7 @@ export async function interact(session, engine, verb, input, trace) {
   const auditBefore = await engine.audit(session);
   if (!auditBefore.verified) throw badRequest('Browser guard could not be verified. Open a new session.');
   const receipts = [];
+  const needs = [];
 
   async function landed(landing) {
     if (!landing) return;
@@ -36,8 +37,18 @@ export async function interact(session, engine, verb, input, trace) {
       throw Error('Unsupported browser action');
     }
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
-    const { op, ref, id, value, key } = action;
+    const { op, id, value, key, label } = action;
     const view = current();
+    let { ref } = action;
+    if (label !== undefined) {
+      if (ref !== undefined || id !== undefined || typeof label !== 'string' || !label.trim() || label.length > 200) {
+        throw Error('Provide one visible label or reference');
+      }
+      const wanted = label.trim().toLowerCase();
+      const matching = [...view.entries].filter(([, entry]) => (entry.label ?? entry.text).trim().toLowerCase() === wanted);
+      if (matching.length !== 1) throw Error('Select a unique visible label: ' + label);
+      ref = matching[0][0];
+    }
     const control = session.controls.find(c => c.visible && (id === c.id || ref === 'n' + c.node.backend));
     const node = ref === undefined ? control?.node : view.nodes.get(ref);
     if ((ref !== undefined || id !== undefined) && !node) throw Error('Target is unavailable. Refresh the page view.');
@@ -50,16 +61,23 @@ export async function interact(session, engine, verb, input, trace) {
       const asked = op === 'type' ? String(control.value ?? '') + value : value;
       const { receipts: [receipt] } = await engine.act(session, [{ op: resolved, id: control.id, value: asked,
         ...(resolved === 'upload' && { key: uploadKey }) }]);
-      const { diff, timing, ...proof } = receipt;
+      const { diff, timing, ...receiptProof } = receipt;
+      const proof = { ...receiptProof, label: control.label, name: control.node.attrs.name };
       if (op === 'upload' && proof.file?.inputRetained && proof.file.files?.length === 1 && proof.file.files[0].name === asked) {
         return { ...proof, verified: true, verification: 'local file selection' };
       }
       return proof;
     }
-    if (op === 'click' && node && Object.hasOwn(node.attrs, 'data-fc-continue')) {
-      const continuation = declaredStep({ nodes: session.observed.nodes.filter(n => n.visible) });
-      if (continuation?.node.backendNodeId !== node.backend) throw Error('Invalid continuation control');
-      return session.target.continueStep(continuation);
+    if (op === 'click' && node) {
+      const continuation = Object.hasOwn(node.attrs, 'data-fc-continue') ?
+        declaredStep({ nodes: session.observed.nodes.filter(n => n.visible) }) : plainStep(control);
+      if (continuation) {
+        if (continuation.node.backendNodeId !== node.backend) throw Error('Invalid continuation control');
+        const result = await session.target.continueStep(continuation);
+        if (result.need) needs.push({ field: continuation.label, question: result.need, kind: 'step_approval' });
+        if (result.url) await landed({ url: result.url });
+        return result;
+      }
     }
     if (op === 'follow' && value !== undefined &&
         !compilePage(session.observed, view.url).actions.some(a => a.op === 'search' && a.node === node)) {
@@ -71,6 +89,7 @@ export async function interact(session, engine, verb, input, trace) {
   }
 
   async function scriptCall(command, ...args) {
+    if (needs.length) throw Error(needs[0].question);
     if (command === 'title') return browser.title();
     if (command === 'load') return browser.waitForLoad(args[0]);
     if (command === 'pause' && Number.isInteger(args[0]) && args[0] >= 0 && args[0] <= 2000) return delay(args[0]);
@@ -121,7 +140,7 @@ export async function interact(session, engine, verb, input, trace) {
     blockedFormSubmits: safety.blockedFormSubmits - auditBefore.blockedFormSubmits,
     blockedRequests: Object.fromEntries(Object.entries(safety.blocked).filter(([key, count]) => count > (auditBefore.blocked[key] ?? 0))
       .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
-  const result = { receipts, guard, diff: mcpDiff(before, after), url: after.url, result: data,
+  const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before), url: after.url, result: data,
     failed: !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || receipts.some(r => r.verified === false),
     timing: start() };
   if (verb === 'act' || verb === 'code') {

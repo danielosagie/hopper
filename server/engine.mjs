@@ -53,7 +53,7 @@ function jsonView(session) {
     fingerprint: shape.hash,
     text: emit(controls),
     json: controls.map(c => ({
-      id: c.id, kind: c.kind, label: c.label, section: c.group, visible: c.visible,
+      id: c.id, kind: c.kind, label: c.label, name: c.node.attrs.name, section: c.group, visible: c.visible,
       value: c.value, options: c.options, expanded: c.expanded, commit: c.commit,
     })),
     timings,

@@ -13,6 +13,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { audit, cdpAddress, poll } from './audit.mjs';
 import { fixture } from './fixtures.mjs';
 import { apps, openReplay } from './replay.mjs';
+import { robotsAdmission } from '../../src/robots.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath] = process.argv.slice(2);
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -153,8 +154,20 @@ async function main() {
     const [{ startServer }, { playwrightBrowser }] = await Promise.all([
       import('../../server/index.mjs'), import('../../server/browser-adapter.mjs'),
     ]);
+    const admit = robotsAdmission();
+    const photopeaReplay = raw => {
+      const url = new URL(raw);
+      if (url.origin === apps.photopea.source) return replay(new URL(url.pathname + url.search, apps.photopea.mirror));
+    };
+    const archive = https && { async read(method, url) {
+      if (!['GET', 'HEAD'].includes(method)) return;
+      const resource = await photopeaReplay(url);
+      if (resource) return { status: 200, headers: { 'content-type': resource.type },
+        body: method === 'HEAD' ? Buffer.alloc(0) : resource.body };
+    } };
     server = await startServer({ directory: stateDirectory, port: 0, migrate: false,
-      browser: () => playwrightBrowser({ startupTimeout: 150000 }) });
+      admitNavigation: async url => archive && await photopeaReplay(url) ? { replay: true } : admit(url),
+      browser: () => playwrightBrowser({ startupTimeout: 150000, archive }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
     env = { HOPPER_URL: server.url, HOPPER_HOME: stateDirectory };

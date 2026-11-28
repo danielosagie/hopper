@@ -45,10 +45,11 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
 
 // Runs before site scripts. Rechecks the actual element path, including a shadow host.
 export const clickOptions = { labelPattern: commitWords.source, attrPattern: commitAttrs.source };
+export const continuationLabel = /^(?:next(?: step)?|continue(?: to (?:the )?(?:next step|review))?|review(?: (?:answers|details|application|order))?)\s*[»→]?$/i;
 export const clickFenceSource = options =>
   '(' + installClickFence + ')(' + JSON.stringify(options ?? clickOptions) + ', ' + describeClick +
   (options?.fixtureKey ? ', ' + installFixtureAction : '') + ');';
-export function installClickFence({ continuationKey, fixtureKey, labelPattern, attrPattern }, describe, installFixture) {
+export function installClickFence({ continuationKey, plainSteps, fixtureKey, labelPattern, attrPattern }, describe, installFixture) {
   const bind = method => Function.prototype.call.bind(method);
   const some = bind(Array.prototype.some);
   const push = bind(Array.prototype.push);
@@ -70,6 +71,30 @@ export function installClickFence({ continuationKey, fixtureKey, labelPattern, a
   Object.defineProperty(window, '__fcBlockedClicks', { get: () => counts.blockedClicks });
   const next = /^(?:next|continue)$/i;
   let continuation;
+  let stepEvent;
+  const nativeClick = bind(HTMLElement.prototype.click);
+  const plainLabel = plainSteps && new RegExp(plainSteps, 'i');
+  if (continuationKey && plainSteps) Object.defineProperty(window, '__fcAdvance', { value(key, button) {
+    if (key !== continuationKey || !button?.isConnected || !match(button, 'button,input[type=button],input[type=submit],[role=button]') ||
+        match(button, ':disabled,[aria-disabled=true],a,[data-fc-continue]') || !button.getClientRects().length ||
+        ['formaction', 'formmethod', 'formtarget', 'formenctype'].some(name => attribute.call(button, name) !== null)) return false;
+    const target = describe(button, matches, attribute, css);
+    if (target.ambiguous || !target.labels.length || some(target.labels, value => !test(plainLabel, value.trim())) ||
+        some(target.attrs, value => {
+          const remaining = value.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b(?:next|continue)\b|(?:^|(?<=[_-]))(?:next|continue)(?=[_-]|$)/gi, ' ');
+          return test(label, remaining) || test(names, remaining) || /\b(?:buy|purchase|checkout)\b/i.test(remaining);
+        })) return false;
+    const click = counts.continuations;
+    const submits = counts.submits;
+    const nativePost = target.submit && button.form?.method === 'post';
+    stepEvent = undefined;
+    continuation = button;
+    try { nativeClick(button); }
+    finally { continuation = undefined; }
+    if (nativePost && stepEvent && !stepEvent.defaultPrevented && counts.submits === submits) counts.submits++;
+    stepEvent = undefined;
+    return counts.continuations === click + 1;
+  } });
   if (continuationKey) Object.defineProperty(window, '__fcContinue', { value(key, button, from, to) {
     const attrs = ['id', 'name', 'aria-label', 'title', 'value', 'data-test', 'data-testid', 'data-et-name'];
     if (key !== continuationKey || !from?.isConnected || !to?.isConnected || !from.hasAttribute('data-fc-step') ||
@@ -125,6 +150,7 @@ export function installClickFence({ continuationKey, fixtureKey, labelPattern, a
       }
       if (el === continuation && el === event.target) {
         click.continuation = true;
+        if (plainLabel) stepEvent = event;
         counts.continuations++;
         continuation = undefined;
         continue;

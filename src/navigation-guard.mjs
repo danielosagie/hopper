@@ -10,6 +10,7 @@ const unsafePart = /^(?:account(?:s|access)?|auth|authenticate|login|log[-_]?in|
 const unsafeKey = /^(?:_?method|action|op|cmd|operation|do|task|mutation|commit|submit|checkout|addToCart|delete|remove|save|purchase|buy|apply|publish|post|bid|offer)$/i;
 const challengeHost = /(^|[.-])(?:captcha|recaptcha|hcaptcha|challenges|turnstile|auth|login|signin|accounts)([.-]|$)/i;
 const atsJobId = '[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}';
+export const stepSaveNeed = 'this step saves to the server; continuing needs approval';
 
 export function applicationLink(url) {
   const { hostname, pathname, hash } = url;
@@ -88,9 +89,12 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
   let redirect;
   const documents = [];
   const visited = new Set();
+  const admittedFrames = new WeakMap();
+  let stepRead;
   const blocked = new Map();
   const released = new Map();
   let frozenAttempts = 0;
+  let writeAttempts = 0;
   function countBlock(reason) {
     blocked.set(reason, (blocked.get(reason) ?? 0) + 1);
   }
@@ -108,10 +112,9 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     const request = route.request();
     if (tearingDown) return abort(route, recordTeardown(request.url(), request.method()));
     if (speculative(request.headers())) return abort(route, 'speculative request');
-    if (!browsing) frozenAttempts++;
     const version = documentVersion;
     const post = request.method() === 'POST';
-    const graphql = post && !archive ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
+    const graphql = post && !archive && !stepRead ? graphqlRead({ url: request.url(), pageUrl: request.frame() === page.mainFrame() ? documentUrl : undefined,
       body: request.postData(),
       headers: request.headers(), resource: request.resourceType(), written, writtenValues,
       recipes: fixtureEntry?.readRecipes ?? graphqlRecipe(documentUrl) }) : undefined;
@@ -119,6 +122,11 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (graphRow) graphqlRequests.push(graphRow);
     const url = graphql?.read ? new URL(request.url()) : readUrl(request.url());
     const type = request.resourceType();
+    const frame = request.frame();
+    const main = frame === page.mainFrame();
+    const document = request.isNavigationRequest();
+    const step = stepRead && !written && !egress && main && url?.origin === stepRead.origin ? stepRead : undefined;
+    if (!browsing && !step) frozenAttempts++;
     const lookup = !browsing && !fixtureEntry?.html && url &&
       optionRead({ method: request.method(), url: url.href, body: request.postData(), resource: type }, locationRecipe, optionQueries);
     const option = lookup?.allowed && !request.isNavigationRequest() && request.frame() === page.mainFrame();
@@ -128,33 +136,62 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     if (option) optionQueries.delete(lookup.query);
     const ashbyManifest = url?.hostname === 'cdn.ashbyprd.com' &&
       /^\/frontend_non_user\/[0-9a-f]{40}\/\.vite\/manifest\.json$/.test(url.pathname);
-    if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) return abort(route, 'request method');
-    if (!url || !browsing && !option && !graphql?.headers) return abort(route, url ? 'page frozen' : 'protected destination');
-    if (request.isNavigationRequest()) {
-      if (!expected || request.url() !== expected || request.frame() !== page.mainFrame()) {
+    if (!graphql?.read && (!['GET', 'HEAD'].includes(request.method()) || request.postData())) {
+      writeAttempts++;
+      return abort(route, 'request method');
+    }
+    if (!url || !browsing && !step && !option && !graphql?.headers) return abort(route, url ? 'page frozen' : 'protected destination');
+    let embedded = false;
+    let stepDocument = false;
+    if (document) {
+      if (main && request.url() === expected) expected = undefined;
+      else if (step && !step.document) {
+        step.document = true;
+        stepDocument = true;
+      } else if (interactive && browsing && !written && !egress && !fixtureEntry?.html &&
+          frame.parentFrame() === page.mainFrame() && admittedFrames.get(frame)?.version !== version) {
+        admittedFrames.set(frame, { version, url: url.href });
+        embedded = true;
+      } else {
         return abort(route, 'unsolicited navigation');
       }
-      expected = undefined;
     } else if (!['script', 'stylesheet', 'font', 'image', 'fetch', 'xhr'].includes(type) &&
         !(type === 'other' && (/\.m?js$/i.test(url.pathname) || ashbyManifest))) {
       return abort(route, 'resource type');
     }
 
     const archiveUrl = option ? lookup.safeUrl : url.href;
+    let admission;
+    if (embedded || stepDocument) {
+      try { admission = await admit?.(url.href); }
+      catch { return abort(route, 'document policy'); }
+    }
+    const active = () => !tearingDown && version === documentVersion && !signal?.aborted &&
+      (browsing || step && step === stepRead || option || graphql?.read);
+    function markDocument() {
+      if (stepDocument) {
+        step.landed = true;
+        documentUrl = url.href;
+        locationRecipe = optionRecipe(documentUrl);
+      }
+      if (embedded || stepDocument) documents.push({ url: url.href, ...admission });
+    }
     try {
       signal?.throwIfAborted();
       const saved = await archive?.read(request.method(), archiveUrl);
-      if (tearingDown || version !== documentVersion || signal?.aborted) return abort(route, 'page frozen');
+      if (!active()) return abort(route, 'page frozen');
       if (saved) {
-        if (saved.redirect && request.isNavigationRequest()) redirect = saved.redirect;
-        await route.fulfill({ status: saved.status, headers: saved.headers, body: saved.body });
+        if (saved.redirect && (embedded || step)) return abort(route, 'resource redirect');
+        if (saved.redirect && document) redirect = saved.redirect;
+        markDocument();
+        await route.fulfill({ status: saved.status, headers: embedded ? safeHeaders(saved.headers, true) : saved.headers, body: saved.body });
         if (optionRow) { optionRow.status = saved.status; optionRow.outcome = 'replay'; }
         return;
       }
       if (archive?.replayOnly) return abort(route, 'task replay missing response');
     } catch { return abort(route, 'task archive unavailable'); }
 
-    if (!request.isNavigationRequest()) {
+    if (!document) {
       if (fixtureEntry?.html !== undefined) return abort(route, 'offline fixture');
       if (post) {
         try { await admit?.(url.href, true); }
@@ -165,16 +202,16 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       }
     }
     try {
-      const pageEntry = request.isNavigationRequest() ? fixtureEntry : null;
+      const pageEntry = document && !embedded && !stepDocument ? fixtureEntry : null;
       if (pageEntry?.html !== undefined) return await route.fulfill({ headers: safeHeaders({ 'content-type': 'text/html' }, true), body: pageEntry.html });
-      if (tearingDown || (!browsing && !graphql?.read && !option) || version !== documentVersion) return await abort(route, 'page frozen');
+      if (!active()) return await abort(route, 'page frozen');
       released.set(request.method(), (released.get(request.method()) ?? 0) + 1);
       if (graphRow) graphRow.outcome = 'allowed';
       if (egress) {
         const headers = option ? { origin: new URL(documentUrl).origin, cookie: '' } : undefined;
         return await route.continue({ url: option ? lookup.safeUrl : undefined, headers });
       }
-      const documentHeaders = request.isNavigationRequest() ?
+      const documentHeaders = document && !embedded ?
         { ...await request.allHeaders(), 'sec-fetch-dest': 'document' } : undefined;
       const response = await route.fetch({ maxRedirects: 0, timeout: 10000, postData: graphql?.postData,
         ...(documentHeaders ? { headers: documentHeaders } : {}),
@@ -185,15 +222,17 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
         if (response.status() >= 300 && response.status() < 400) {
           const location = response.headers().location;
           if (graphRow) graphRow.reason = 'resource redirect';
-          if (!request.isNavigationRequest() || !location) return await abort(route, 'resource redirect');
+          if (!document || embedded || step || !location) return await abort(route, 'resource redirect');
           redirect = new URL(location, url).href;
           const landing = { status: 200, headers: { 'content-type': 'text/html' }, body: Buffer.alloc(0) };
-          await archive?.write(request.method(), archiveUrl, { ...landing, redirect });
+          await archive?.write?.(request.method(), archiveUrl, { ...landing, redirect });
           return await route.fulfill(landing);
         }
         if (/\battachment\b/i.test(response.headers()['content-disposition'] ?? '')) return await abort(route, 'download');
-        const headers = safeHeaders(response.headers(), request.isNavigationRequest());
-        if (archive) {
+        if ((embedded || step) && !active()) return await abort(route, 'page frozen');
+        markDocument();
+        const headers = safeHeaders(response.headers(), document);
+        if (archive?.write) {
           for (const header of ['content-encoding', 'content-length', 'transfer-encoding', 'set-cookie', 'set-cookie2']) delete headers[header];
           const captured = { status: response.status(), headers, body: await response.body() };
           await archive.write(request.method(), archiveUrl, captured);
@@ -219,7 +258,22 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
     })).catch(() => ({}))));
   }
 
+  function isAdmittedFrame(frame) {
+    const entry = admittedFrames.get(frame);
+    return entry?.version === documentVersion && frame.url().split('#')[0] === entry.url.split('#')[0];
+  }
+
   return {
+    isAdmittedFrame,
+    async advance(action) {
+      const oldFrames = await clickAudit();
+      const step = stepRead = { origin: new URL(page.url()).origin };
+      try { return await action(audit => { oldFrames[0] = audit; }); }
+      finally {
+        if (step.landed) priorFrames.push(...oldFrames);
+        stepRead = undefined;
+      }
+    },
     recordValue(value) {
       const first = !written;
       written = true;
@@ -307,7 +361,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       const continuations = frames.reduce((sum, frame) => sum + (frame.continuations ?? 0), 0);
       const blockedClicks = frames.reduce((sum, frame) => sum + (frame.blockedClicks ?? 0), 0);
       return { documents: documents.slice(), graphqlRequests: graphqlRequests.slice(), optionReads: optionRequests.slice(), blocked: Object.fromEntries(blocked),
-        released: Object.fromEntries(released), teardownRequests: teardownRequests.slice(), writesReleased, frozenAttempts, continuations, blockedClicks,
+        released: Object.fromEntries(released), teardownRequests: teardownRequests.slice(), writesReleased, writeAttempts, frozenAttempts, continuations, blockedClicks,
         clicks: frames.flatMap(frame => frame.clicks ?? []), commitClicks, blockedFormSubmits, submits: commitClicks, verified: writesReleased === 0 && commitClicks === 0 &&
           (page.url() === 'about:blank' || frames.every(frame => typeof frame.commitClicks === 'number')) };
     },

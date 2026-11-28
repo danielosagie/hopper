@@ -10,7 +10,7 @@ const string = { type: 'string' };
 const object = { type: 'object' };
 const source = { url: string, sessionId: string };
 const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: 'number' }, y: { type: 'number' } }, additionalProperties: false };
-const actions = { op: { enum: actionOps }, ref: string, id: { type: 'integer', minimum: 1 },
+const actions = { op: { enum: actionOps }, label: string, ref: string, id: { type: 'integer', minimum: 1 },
   url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point,
   dx: { type: 'number' }, dy: { type: 'number' } };
 const intents = { type: 'array', minItems: 1, maxItems: 100, items: {
@@ -23,24 +23,27 @@ const tool = (name, description, properties, required = []) => ({
   name: 'hopper_' + name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
 });
 const tools = [
-  tool('see', 'Open a URL or refresh a session. Read text, links, tables and controls. Use detail full or focus a reference for more.',
+  tool('see', 'Read links, text and visible field labels from a URL or session. Expand with full or focus.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string }),
-  tool('act', 'Use a page reference or field ID. Follow links, open menus, edit fields or read a region. For a GET search, follow the search field with value. Drag uses at and to viewport points.',
+  tool('act', 'Batch actions by visible label, ref or ID. Returns the changed view. Search: follow a search field with value.',
     { sessionId: string, ...actions, actions: { type: 'array', minItems: 1, maxItems: 24,
       items: { type: 'object', required: ['op'], properties: actions, additionalProperties: false } }, intents }, ['sessionId']),
-  tool('screenshot', 'See the active viewport as an image. Optional width and height set viewport pixels. Use for canvas and visual controls.',
+  tool('screenshot', 'View an editor or canvas as an image. Coordinates use this viewport.',
     { sessionId: string, width: { type: 'integer', minimum: 240, maximum: 1800 },
       height: { type: 'integer', minimum: 240, maximum: 1800 }, format: { enum: ['jpeg', 'png'] } }, ['sessionId']),
-  tool('point', 'Find the viewport coordinates of a visible target by label. Then pass the point to hopper_act.',
+  tool('point', 'Find a visible label by DOM or OCR for coordinate actions.',
     { sessionId: string, target: string, cloud: { type: 'boolean' } }, ['sessionId', 'target']),
-  tool('code', 'Batch guarded Playwright-style locator actions and visible reads in a short async JavaScript body. Return a JSON value. Supports page.goto, locator/getByRole/getByLabel/getByText, mouse and keyboard. Use url or sessionId.',
+  tool('code', 'Batch async Playwright-style locators, actions and visible reads. Return JSON. Use url or sessionId.',
     { ...source, code: string }, ['code']),
-  tool('run', 'Complete a dry form from URL, goal and data. Stops at submit and reports cache reuse and read-back proof. Use sources and limit for background job-board runs.',
+  tool('run', 'Use first for forms. Fill data keyed by visible label and stop before submit. Or batch labeled steps from a URL, with optional schema for the final page.',
     { url: string, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
+      steps: { type: 'array', items: { type: 'object', required: ['op', 'label'], properties: {
+        op: { enum: ['click', 'follow', 'fill', 'choose', 'check', 'date', 'upload'] }, label: string, value: actions.value,
+      } } },
       sources: { type: 'array', items: string }, limit: { type: 'integer', minimum: 1, maximum: 40 }, criteria: object }, ['goal']),
-  tool('extract', 'Read structured values from a URL or session with JSON Schema and cite a page node for each value.',
+  tool('extract', 'Read bare JSON and proof from a URL or session. For JSON answers, return only the JSON value.',
     { ...source, schema: object }, ['schema']),
-  tool('runs', 'List recent run links or check one run by ID. Set task to true for a background run.',
+  tool('runs', 'List runs or read a run by ID. Set task for background runs.',
     { id: string, limit: { type: 'integer', minimum: 1, maximum: 20 }, task: { type: 'boolean' } }),
 ];
 const versions = new Set(['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25']);
@@ -61,26 +64,25 @@ function render(verb, result) {
       (info.error ? '\n' + JSON.stringify(info.error) : '');
   }
   if (verb === 'act' && data) {
-    return JSON.stringify({ url: data.url, diff: clip(data.diff, 2400), proof,
-      guard: data.guard, error: info.error });
+    return JSON.stringify({ url: data.url, view: data.view && clip(data.view, 2400), diff: data.view ? undefined : clip(data.diff, 2400), proof,
+      guard: data.guard, needs: info.needs, error: info.error });
   }
   if (verb === 'code' || verb === 'point') {
     return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result, diff: data?.diff,
-      guard: data?.guard, proof, error: info.error });
+      guard: data?.guard, proof, needs: info.needs, error: info.error });
   }
-  if (verb === 'extract' || verb === 'run') {
-    info.data = verb === 'extract' ? data : data && { status: data.status, url: data.url, stop: data.stop?.label,
-      step: data.stop?.step, values: data.values, cache: data.cache ?? { plan: false, sections: 0, navigation: 0, extraction: false } };
+  if (verb === 'run') {
+    info.data = data && { sessionId: data.sessionId, status: data.status, url: data.url, stop: data.stop?.label,
+      step: data.stop?.step, values: data.values, view: data.view && clip(data.view, 2400),
+      ...(data.cache && { cache: data.cache }) };
     const extracts = proof.filter(row => row.path !== undefined);
     if (extracts.length) info.sources = extracts.slice(0, 18).map(row => ({
       path: row.path, text: clip(row.text ?? '', 160), node: row.node?.backendNodeId,
     }));
     if (extracts.length > 18) info.totalSources = extracts.length;
-    if (verb === 'run') {
-      const fields = proof.filter(row => row.match !== undefined);
-      info.proof = { matched: fields.filter(row => row.match).length, fields: fields.length,
-        safetyVerified: proof.find(row => 'safetyVerified' in row)?.safetyVerified };
-    }
+    const fields = proof.filter(row => row.match !== undefined);
+    info.proof = { matched: fields.filter(row => row.match).length, fields: fields.length,
+      safetyVerified: proof.find(row => 'safetyVerified' in row)?.safetyVerified ?? data?.guard?.safetyVerified };
   }
   const serialized = JSON.stringify(info);
   if (serialized.length <= 8000) return serialized;
@@ -135,6 +137,10 @@ export async function mcp(flags) {
           { type: 'image', data: image, mimeType },
           { type: 'text', text: JSON.stringify({ url: result.data.url, width, height }) },
         ] };
+      }
+      if (verb === 'extract') {
+        const { data, proof, needs, run, error } = result;
+        return { ...content(JSON.stringify(data), !result.ok), structuredContent: { proof, needs, run, error } };
       }
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }

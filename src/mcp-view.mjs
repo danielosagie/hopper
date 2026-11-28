@@ -1,5 +1,6 @@
 import { clean, textOf } from './observe.mjs';
 import { paginationLink, readUrl } from './navigation-guard.mjs';
+import { continuationLabel } from '../extension/click-policy.js';
 
 const headings = /^h[1-6]$/;
 const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
@@ -37,7 +38,9 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     if (field) {
       const value = field.kind === 'password' ? undefined : field.value;
       const options = field.options?.map(option => typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
-      entry = { kind: 'control', text: [field.id + ' ' + (field.commit ? 'guarded ' : '') + field.kind, field.label,
+      const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
+      entry = { kind: 'control', label: field.label, name: attrs.name, text: [field.id + ' ' +
+        (continuation ? 'step ' : field.commit ? 'guarded ' : '') + field.kind, field.label,
         value !== undefined && value !== '' ? '= ' + String(value) : '', options?.length ? '[' + options.slice(0, 12).join(', ') + ']' : ''].filter(Boolean).join(' ') };
     } else if (tag === 'a' && attrs.href) {
       let href;
@@ -107,7 +110,11 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     if (rows.has(ref)) return { ref, rows: rows.get(ref) };
     const row = rows.get(refOf(tableOf(node) ?? node))?.find(row => row.ref === ref);
     if (row) return row;
-    return { ref, text: textOf(node, 120), ...(entries.get(ref)?.href && { href: entries.get(ref).href }) };
+    const entry = entries.get(ref);
+    if (entry?.kind === 'control') return { ref, label: entry.label, name: entry.name,
+      ...(node.attrs.type && { type: node.attrs.type }),
+      required: 'required' in node.attrs || node.attrs['aria-required'] === 'true' };
+    return { ref, text: textOf(node, 120), ...(entry?.href && { href: entry.href }) };
   };
 
   function line(ref, entry) {
@@ -158,7 +165,15 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     allLines.splice(0, allLines.length, JSON.stringify(value));
   }
   const text = [(title && title !== url ? title + ' · ' : '') + url, ...allLines].join('\n');
-  return { text, nodes, entries, read, url, title };
+  const changed = prior => {
+    if (prior.url !== url) return allLines.join('\n');
+    return ranked.flatMap(([ref, entry]) => {
+      const lines = display.get(ref) ?? render(ref, entry);
+      return lines.join('\n') !== prior.region(ref)?.join('\n') ? lines : [];
+    }).slice(0, 24).join('\n');
+  };
+  const region = ref => entries.has(ref) ? display.get(ref) ?? render(ref, entries.get(ref)) : undefined;
+  return { text, nodes, entries, read, changed, region, url, title };
 }
 
 export function mcpDiff(before, after) {

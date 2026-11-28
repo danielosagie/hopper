@@ -23,6 +23,35 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const origin = createServer((request, response) => {
     requests.push([request.method, request.url, request.headers['sec-fetch-dest']]);
     if (request.url === '/robots.txt') return response.end('User-agent: Hopper\nDisallow: /private');
+    if (request.url === '/embedded') {
+      response.setHeader('Content-Type', 'text/html');
+      return response.end('<body style="margin:0"><button onclick="this.textContent=\'Frame changed\'">Frame button</button></body>');
+    }
+    if (request.url === '/frame-test') {
+      response.setHeader('Content-Type', 'text/html');
+      return response.end('<iframe src="/embedded" style="margin:30px"></iframe>');
+    }
+    if (request.url === '/step-read') return response.end('step contents');
+    if (request.url.startsWith('/wizard/')) {
+      const flavor = request.url.split('/').at(-1);
+      response.setHeader('Content-Type', 'text/html');
+      if (flavor === 'landing') return response.end('<h1>Wizard landing</h1>');
+      const action = {
+        client: '', saving: "fetch('/denied', { method:'POST', body:'test' }).catch(() => {});",
+        reading: "await fetch('/step-read');", navigating: "location.href = '/wizard/landing'; return;",
+        private: "location.href = '/private'; return;", 'after-edit': "await fetch('/step-read?payload=' + document.querySelector('input').value);",
+        native: '', deceptive: '',
+      }[flavor];
+      return response.end(`<h1>Wizard</h1><form method="post" action="/commit">
+        <section id="first"><label>First name <input name="first"></label>
+        <button type="${flavor === 'native' ? 'submit' : 'button'}" ${flavor === 'deceptive' ? 'aria-label="Publish"' : ''}>Next</button></section>
+        <section id="second" hidden><label>Telephone <input name="phone"></label></section>
+        <button type="submit">Submit</button><button type="button">Apply</button>
+        <button type="button">Publish</button><button type="button">Pay</button></form>
+        <script>if (${flavor !== 'native'}) document.querySelector('button').onclick = async () => {
+          ${action} document.querySelector('#first').hidden = true; document.querySelector('#second').hidden = false;
+        };</script>`);
+    }
     if (request.url === '/directory') {
       response.setHeader('Content-Type', 'text/html');
       return response.end('<title>Directory</title><h1>Directory</h1><p>More fixture prose.</p><a href="/directory?page=2" rel="next">Next</a>');
@@ -110,6 +139,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const follow = await call('act', { sessionId, op: 'follow', ref: link });
   assert.equal(follow.isError, undefined, text(follow));
   assert.equal(JSON.parse(text(follow)).url, url + '/directory');
+  assert.match(JSON.parse(text(follow)).view, /More fixture prose/);
   assert.ok(requests.some(([method, path, destination]) => method === 'GET' && path === '/directory' && destination === 'document'));
   const script = code => call('code', { sessionId, code });
   const pageTwo = await script("await page.getByRole('link', {name: /next/i}).click(); await page.waitForLoadState(); return page.url();");
@@ -166,4 +196,54 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
     }
   }
   assert.deepEqual(requests.filter(([method, path]) => method !== 'GET' || ['/commit', '/denied'].includes(path)), []);
+
+  const extracted = await call('extract', { sessionId, schema: { type: 'object', required: ['fileField'],
+    properties: { fileField: { type: 'string' } } } });
+  assert.deepEqual(JSON.parse(text(extracted)), { fileField: 'Resume' });
+  assert.equal(extracted.structuredContent.proof[0].name, 'resume');
+  assert.equal(extracted.structuredContent.proof[0].text, 'Resume');
+  const close = async id => {
+    const { readFile } = await import('node:fs/promises');
+    const token = (await readFile(service.tokenPath, 'utf8')).trim();
+    const response = await fetch(service.url + '/v1/sessions/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+    assert.equal(response.status, 204);
+  };
+  await close(sessionId);
+  const run = (path, args) => call('run', { url: url + path, goal: 'Fill the wizard form', ...args });
+  const client = JSON.parse(text(await run('/wizard/client', { data: { first: 'Taylor', phone: '202-555-0146' } })));
+  assert.equal(client.data.status, 'passed', JSON.stringify(client));
+  assert.equal(client.data.step, 2);
+  assert.equal(client.proof.matched, 2);
+  const saving = JSON.parse(text(await run('/wizard/saving', { data: { first: 'Taylor' } })));
+  assert.equal(saving.data.status, 'needs');
+  assert.match(saving.needs[0], /this step saves to the server; continuing needs approval/i);
+  for (const [flavor, expected] of [['reading', /Telephone/], ['navigating', /Wizard landing/]]) {
+    const result = await run('/wizard/' + flavor, { steps: [{ op: 'click', label: 'Next' }] });
+    assert.equal(result.isError, undefined, text(result));
+    const data = JSON.parse(text(result)).data;
+    assert.match(data.view, expected);
+    await close(data.sessionId);
+  }
+  for (const [flavor, options] of [['private', {}], ['native', {}], ['deceptive', {}], ['after-edit', { edit: true }]]) {
+    const steps = [...(options.edit ? [{ op: 'fill', label: 'First name', value: 'Taylor' }] : []), { op: 'click', label: 'Next' }];
+    const result = await run('/wizard/' + flavor, { steps });
+    assert.equal(result.isError, true, text(result));
+    const report = JSON.parse(text(result));
+    if (flavor === 'native') assert.match(report.needs[0], /continuing needs approval/);
+    await close(report.data.sessionId);
+  }
+  const boundary = text(await call('see', { url: url + '/wizard/client' })).match(/Session ([-\w]+)/)[1];
+  for (const label of ['Submit', 'Apply', 'Publish', 'Pay']) {
+    const result = await call('act', { sessionId: boundary, op: 'click', label });
+    assert.equal(result.isError, true, label + ' ' + text(result));
+    assert.match(JSON.parse(text(result)).error.message, /Protected control/);
+  }
+  await close(boundary);
+  const framed = text(await call('see', { url: url + '/frame-test' })).match(/Session ([-\w]+)/)[1];
+  const changed = await call('act', { sessionId: framed, op: 'click', at: { x: 82, y: 48 } });
+  assert.equal(changed.isError, undefined, text(changed));
+  assert.match(JSON.parse(text(changed)).view, /Frame changed/);
+  assert.ok(requests.some(([, path]) => path === '/embedded'));
+  assert.ok(requests.some(([, path]) => path === '/step-read'));
+  assert.deepEqual(requests.filter(([method, path]) => method !== 'GET' || ['/commit', '/denied', '/private'].includes(path) || path.includes('payload=')), []);
 });

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { planScope } from '../src/plan-state.mjs';
 import { remember } from '../src/browser.mjs';
 import { compilePage } from '../src/page-view.mjs';
+import { infer } from '../src/infer.mjs';
 import { readUrl } from '../src/navigation-guard.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { createEngine, describeUrl, validateData } from './engine.mjs';
@@ -347,7 +348,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         const gate = compiled?.value?.gate;
         const error = load.error ?? compiled?.error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
         const result = error || gate ? { url: location, gate, error, valid: false, data: null, proof: [], modelCalls: 0 } :
-          await extractPage(compiled.value, plan);
+          await extractPage({ ...compiled.value, controls: infer(compiled.value.observed, new Map()) }, plan);
         const response = { ...result, safety, timings: { ...result.timings, load: load.timing, compile: compiled?.timing, total: timer() } };
         return record(response, site, compiled?.value?.compiled.view);
       } finally { await lease.release(); }
@@ -366,7 +367,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       if (!safety.verified || failure) return { error: failure?.message ?? 'Browser safety could not be verified', errorCode: failure?.code, safety };
       return { ...result, safety };
     },
-    async perform({ url, goal, data = {}, stopAt, schema, adapter }, request, task) {
+    async perform({ url, goal, data = {}, stopAt, schema, adapter, labels }, request, task) {
       if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
       validateData(data, 'dry');
       const site = describeUrl(url);
@@ -384,7 +385,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         store.create({ id, host: site.host, kind: 'do', startedAt, url: site.url });
         await lease.target.startNavigation(task ?? { resolve: resolveEntry, admit: admitNavigation });
         const { response, steps, edges, terminal, plans } = await perform({ id, target: lease.target, engine, site, goal, plan, data,
-          schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task });
+          schema: extraction, extractPage, store, ask: task ? task.ask : ask, bindingAsk: task ? task.ask : bindingAsk ?? ask, diagnostics: navigationDiagnostics, replay: navigationReplay?.(), task, labels });
         let capture = response.stop && await measured(() => lease.target.screenshot(task ? { fullPage: true, timeout: 5000 } : undefined));
         if (task && capture?.error) capture = await measured(() => lease.target.screenshot({ timeout: 4000 }));
         await lease.release();

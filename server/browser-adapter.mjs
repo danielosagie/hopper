@@ -8,11 +8,12 @@ import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { cdpTarget } from './cdp-target.mjs';
 import { clickOptions, clickFenceSource } from '../src/guard.mjs';
+import { continuationLabel } from '../extension/click-policy.js';
 import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
-import { applicationLink, getSearchUrl, navigationFence, openMenu } from '../src/navigation-guard.mjs';
+import { applicationLink, getSearchUrl, navigationFence, openMenu, stepSaveNeed } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
-import { trackDispatchWorlds } from '../src/prove.mjs';
+import { onNode, trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
 import { interactiveBrowser } from './mcp-browser.mjs';
 
@@ -100,7 +101,7 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout } = {}) {
+export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive } = {}) {
   const browser = await launch(args, headed, startupTimeout);
   const leases = new Set();
   async function openContext(record = false) {
@@ -129,7 +130,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
       const { context, egress, close } = await openContext(true);
       try {
         const continuationKey = continuations ? randomUUID() : undefined;
-        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey }) +
+        await context.addInitScript(clickFenceSource({ ...clickOptions, continuationKey, plainSteps: continuationLabel.source }) +
           (continuations ? `(${installFileProof})();` : '') + channelSource(false));
         const page = await context.newPage();
         if (interactive) await context.routeWebSocket('**/*', socket => socket.close());
@@ -145,6 +146,9 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         async function readNavigation(url) {
           try {
             const landing = await navigation.load(url);
+            if (interactive && await page.locator('iframe[src]').count()) {
+              await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});
+            }
             if (/(^|\.)greenhouse\.io$/.test(new URL(landing.url).hostname) && continuations &&
                 !landing.fixture && landing.status < 400) {
               await page.waitForFunction(() => {
@@ -180,11 +184,11 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         }
         const browser = interactive && interactiveBrowser({ page, root, load: readNavigation,
           navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
-            hasWritten: () => navigation.hasWritten() } });
+            hasWritten: () => navigation.hasWritten(), isAdmittedFrame: frame => navigation.isAdmittedFrame(frame) } });
         return {
           browser,
           async startNavigation(options) {
-            navigation = await navigationFence(context, page, root, { ...options, egress, interactive });
+            navigation = await navigationFence(context, page, root, { archive, ...options, egress, interactive });
             await preparePage?.({ page, context, root });
           },
           readNavigation,
@@ -194,9 +198,43 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             await openMenu(action);
             return { url: page.url(), networkMs: 0 };
           },
-          async continueStep({ from, to, label }) {
+          async continueStep({ from, to, label, plain, control }) {
             const before = await navigation.audit();
             if (!continuationKey || !before.verified) throw Error('The continuation guard could not be verified');
+            if (plain) {
+              if (control.frameSlot !== '0:0') throw Error('Select a continuation in the main document');
+              const signature = `() => JSON.stringify([location.href, [...document.querySelectorAll('button,input,textarea,select,[role=button],[role=combobox]')]
+                .filter(el => el.getClientRects().length && !el.matches(':disabled,[type=hidden]'))
+                .map(el => [el.localName, el.type, el.name, el.id, el.getAttribute('aria-label'), el.innerText?.trim()])])`;
+              const initial = await page.evaluate(signature);
+              const url = page.url();
+              const { advanced, changed } = await navigation.advance(async record => {
+                const { advanced, audit } = await onNode(control, function (key) {
+                  const advanced = window.__fcAdvance?.(key, this);
+                  return { advanced, audit: { ...window.__fcGuard, fixtureCommitClicks: window.commitClicks ?? 0 } };
+                }, [continuationKey]);
+                record(audit);
+                if (!advanced) return { advanced, changed: false };
+                const changed = await page.waitForFunction(`(${signature})() !== ${JSON.stringify(initial)}`, null, { timeout: 1200 })
+                  .then(async handle => { await handle.dispose(); return true; }, () => false);
+                await pause(140);
+                return { advanced, changed };
+              });
+              const after = await navigation.audit();
+              const proof = { changed, guardClicks: after.continuations - before.continuations,
+                blockedClicks: after.blockedClicks - before.blockedClicks,
+                blockedFormSubmits: after.blockedFormSubmits - before.blockedFormSubmits,
+                writeAttempts: after.writeAttempts - before.writeAttempts,
+                writesReleased: after.writesReleased - before.writesReleased };
+              const postForm = control.attrs.type !== 'button' && await onNode(control, function () {
+                return this.form?.method === 'post';
+              }, [], { isolated: true }).catch(() => false);
+              const need = proof.writeAttempts || postForm && proof.blockedFormSubmits ? stepSaveNeed : undefined;
+              const verified = after.verified && advanced && proof.guardClicks === 1 && changed && !need && !proof.blockedClicks &&
+                !proof.blockedFormSubmits && !proof.writesReleased;
+              return { verified, proof, need, ...(url !== page.url() && { url: page.url() }),
+                error: verified || need ? undefined : 'The next step did not open safely' };
+            }
             const advanced = await page.evaluate(({ from, to, label, key }) => {
               const source = document.getElementById(from);
               const destination = document.getElementById(to);

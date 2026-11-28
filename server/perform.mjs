@@ -5,6 +5,8 @@ import { describeUrl } from './engine.mjs';
 import { extractionSchema } from './extraction.mjs';
 import { taskFieldAnswers } from './task-questions.mjs';
 import { maxGoalModelCalls, navigate } from './navigation.mjs';
+import { continuationLabel } from '../extension/click-policy.js';
+import { stepSaveNeed } from '../src/navigation-guard.mjs';
 
 const maxFormSteps = 10;
 const terminalName = /\b(?:submit|publish|apply|send|finish|done|complete|confirm|post|list\s+(?:this\s+item|it)|place\s+order|pay|delete|remove|discard|withdraw)\b/i;
@@ -22,15 +24,23 @@ export function declaredStep(compiled) {
   return { from, to, label: clean(textOf(node)), node: { backendNodeId: node.backend, frame: node.frame } };
 }
 
+export function plainStep(control) {
+  if (!control?.visible || control.kind !== 'button' || control.popup ||
+      !continuationLabel.test(control.own || control.label) || 'data-fc-continue' in control.node.attrs) return;
+  const { node, label } = control;
+  return { plain: true, control: node, label, node: { backendNodeId: node.backend, frame: node.frame } };
+}
+
 export function finalControl(controls, nodes = []) {
-  const intermediate = /^(?:(?:next|continue|save)(?:\b|$))/i;
+  const intermediate = /^(?:next|continue|save)\b/i;
   const submit = controls.find(control => control.visible && !control.popup && !intermediate.test(control.label) &&
     (control.node.attrs.type === 'submit' ||
       control.node.tag === 'button' && !control.node.attrs.type && control.form && terminalName.test(control.label)));
   if (submit) return submit;
   const disabledSubmit = nodes.find(node => node.visible && node.attrs.type === 'submit' &&
     ['button', 'input'].includes(node.tag) && ('disabled' in node.attrs || node.attrs['aria-disabled'] === 'true') &&
-    !intermediate.test(clean(node.attrs['aria-label'] || node.attrs.value || textOf(node))));
+    !intermediate.test(clean(node.attrs['aria-label'] || node.attrs.value || textOf(node))) &&
+    !continuationLabel.test(clean(node.attrs['aria-label'] || node.attrs.value || textOf(node))));
   if (disabledSubmit) return { node: disabledSubmit, label: clean(
     disabledSubmit.attrs['aria-label'] || disabledSubmit.attrs.value || textOf(disabledSubmit)) };
   const buttons = controls.filter(control => control.visible && control.commit && control.kind === 'button' && !control.popup &&
@@ -46,7 +56,7 @@ export function performSchema(schema, plan, goal) {
     properties: Object.fromEntries(fields.map(field => [field, { type: 'string' }])) });
 }
 
-export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, bindingAsk = ask, diagnostics, replay, task }) {
+export async function perform({ id, target, engine, site, goal, plan, data, schema, extractPage, store, ask, bindingAsk = ask, diagnostics, replay, task, labels }) {
   const total = clock();
   const path = [];
   const proof = [];
@@ -64,6 +74,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   let error;
   let errorCode;
   let changedAt;
+  let plainStepWrites;
   let partial = false;
   const counted = model => model && (async (prompt, requested, request) => {
     if (modelCalls >= maxGoalModelCalls) {
@@ -76,6 +87,14 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const boundAsk = counted(ask);
   const bindModel = counted(bindingAsk);
   const fillGoal = fillsGoal(plan, goal);
+  const supplied = labels && new Map(Object.entries(data).map(([label, value]) => [clean(label).toLowerCase(), value]));
+  const explicitAnswer = supplied && ((field, fields) => {
+    const name = clean(field.label).toLowerCase();
+    if (field.rule || !field.visible || field.kind === 'file' || name !== clean(field.question).toLowerCase() ||
+        fields.filter(candidate => clean(candidate.label).toLowerCase() === name).length !== 1) return;
+    const key = name === 'full name' && !supplied.has(name) ? 'name' : name;
+    return supplied.has(key) ? { value: supplied.get(key) } : undefined;
+  });
   try {
     const directGoal = plan.general && (fillGoal || schema && !/\b(?:open|find|reach|navigate)\b/i.test(goal));
     nav = await navigate({ target, url: site.url, goal, plan, store, ask: boundAsk, diagnostics, replay, signal: task?.signal,
@@ -99,11 +118,10 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
       errorCode = nav.errorCode;
       gate = nav.gate;
     } else if (fillGoal) {
-      const url = nav.view.url;
-      const entry = describeUrl(url);
+      let url = nav.view.url;
       const visited = new Set();
       for (let page = 1; page <= maxFormSteps; page++) {
-        const session = await engine.prepare(entry, target, id, { status: nav.pages.at(-1).httpStatus, url });
+        const session = await engine.prepare(describeUrl(url), target, id, { status: nav.pages.at(-1).httpStatus, url });
         if (session.error || session.gate && session.gate !== 'form unavailable') {
           error = session.error;
           gate = session.gate;
@@ -115,6 +133,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         visited.add(step);
         task?.signal.throwIfAborted();
         const fill = await engine.fill(session, data, { model: (page === 1 ? bindModel : boundAsk) ?? null, onStep: entry => steps.push(entry),
+          explicitAnswer: explicitAnswer || undefined,
           ...(task && taskFieldAnswers(task.answers, step, task.questionVersion, task.answerBank, { role: task.role, profile: data })) });
         const fields = task ? fill.proof : fill.proof.filter(field => field.asked !== undefined || field.required);
         if (fill.cache) cache.push({ step, ...fill.cache });
@@ -126,20 +145,32 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
         if (fields.length) path.push({ op: 'fill', step, proof: fields });
         if (fill.error || cap) { error = cap ?? fill.error; break; }
         const compiled = compilePage(session.observed, url);
-        const continuation = declaredStep(compiled);
+        const declared = declaredStep(compiled);
+        const control = finalControl(session.controls.filter(control => !plainStep(control)), session.observed.nodes);
+        const choices = control && session.controls.filter(candidate => candidate.form === control.form && candidate.node.frame === control.node.frame);
+        const plain = (choices || session.controls).map(plainStep).filter(Boolean);
+        const continuation = declared ?? (plain.length === 1 ? plain[0] : undefined);
         if (continuation) {
           if (needDetails.some(need => need.required) || partial) break;
           if (page >= maxFormSteps || visited.has(continuation.to)) throw Error('The form reached its continuation limit');
-          changedAt ??= (await target.navigationAudit()).frozenAttempts;
+          const audit = await target.navigationAudit();
+          if (continuation.plain) plainStepWrites ??= { count: audit.writeAttempts, step, label: continuation.label };
+          else changedAt ??= audit.frozenAttempts;
           const attempt = await measured(() => target.continueStep(continuation));
-          const action = { op: 'continue', id: continuation.node.backendNodeId, ...continuation, ...attempt.value,
+          const { control: _control, ...destination } = continuation;
+          const action = { op: 'continue', id: continuation.node.backendNodeId, ...destination, ...attempt.value,
             error: attempt.error ?? attempt.value?.error };
           path.push(action);
           steps.push({ phase: 'continue', view: compiled.view, actions: [action], timing: attempt.timing });
+          if (action.need) {
+            needs.push({ step, field: continuation.label });
+            needDetails.push({ step, field: continuation.label, question: action.need, kind: 'step_approval', required: true });
+            break;
+          }
           if (!action.verified) { error = action.error; break; }
+          url = action.url ?? url;
           continue;
         }
-        const control = finalControl(session.controls, session.observed.nodes);
         if (control) {
           stop = { url, step, label: control.label, id: control.id, node: { backendNodeId: control.node.backend, frame: control.node.frame },
             verified: true };
@@ -147,7 +178,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
           steps.push({ phase: 'stop', view: compiled.view, actions: [{ op: 'stop', id: control.id, onPage: control.label, verified: true }] });
           if (schema) result = await extractPage({ compiled, observed: session.observed, controls: session.controls }, schema, boundAsk);
         } else if (!needs.length && !partial) {
-          error = 'No declared continuation or final submit control is visible';
+          error = 'No unambiguous next step or final submit control is visible';
         }
         break;
       }
@@ -166,6 +197,13 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
     errorCode = cause.code;
   }
   const safety = await target.navigationAudit().catch(error => ({ verified: false, error: String(error) }));
+  if (plainStepWrites && safety.writeAttempts > plainStepWrites.count && !needDetails.some(need => need.kind === 'step_approval')) {
+    const { step, label } = plainStepWrites;
+    needs.push({ step, field: label });
+    needDetails.push({ step, field: label, question: stepSaveNeed, kind: 'step_approval', required: true });
+    stop = undefined;
+    error = undefined;
+  }
   if (changedAt !== undefined && safety.frozenAttempts > changedAt && !error) {
     error = 'The form attempted a network request after a continuation';
   }

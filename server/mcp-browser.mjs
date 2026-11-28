@@ -37,14 +37,41 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       throw Error('Point outside the viewport');
     }
     // Native input still passes through the document-start click guard.
-    const blocked = await page.evaluate(({ x, y }) => {
+    const element = await page.evaluateHandle(({ x, y }) => {
       let el = document.elementFromPoint(x, y);
       while (el?.shadowRoot?.elementFromPoint(x, y) && el.shadowRoot.elementFromPoint(x, y) !== el) {
         el = el.shadowRoot.elementFromPoint(x, y);
       }
-      return Boolean(el?.closest('iframe,frame,object,embed,input[type=file],input[type=password],[data-sitekey]'));
+      return el;
     }, { x, y });
-    if (blocked) throw Error('Protected pointer target');
+    try {
+      const match = element.asElement();
+      if (!match) return;
+      const blocked = await match.evaluate(el => el.closest('iframe,frame,object,embed,input[type=file],input[type=password],[data-sitekey]')?.localName);
+      if (!blocked) return;
+      if (blocked === 'iframe') {
+        const frame = await match.contentFrame();
+        if (frame && navigation.isAdmittedFrame(frame)) {
+          const point = await match.evaluate((el, { x, y }) => {
+            for (let parent = el; parent; parent = parent.parentElement) {
+              const { transform, perspective, zoom } = getComputedStyle(parent);
+              if (transform !== 'none' || perspective !== 'none' || Number(zoom) !== 1) return null;
+            }
+            const rect = el.getBoundingClientRect();
+            return { x: x - rect.left - el.clientLeft, y: y - rect.top - el.clientTop };
+          }, { x, y });
+          const safe = point && await frame.evaluate(({ x, y }) => {
+            let el = document.elementFromPoint(x, y);
+            while (el?.shadowRoot?.elementFromPoint(x, y) && el.shadowRoot.elementFromPoint(x, y) !== el) {
+              el = el.shadowRoot.elementFromPoint(x, y);
+            }
+            return el && !el.closest('iframe,frame,object,embed,input[type=file],input[type=password],[data-sitekey]');
+          }, point);
+          if (safe) return;
+        }
+      }
+      throw Error('Protected pointer target');
+    } finally { await element.dispose(); }
   }
 
   function vision(options) {
@@ -58,7 +85,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
 
   async function point({ target, cloud = false }) {
     const publicRead = cloud === true && hopperEnv('HOPPER_VISION_CLOUD') === '1' && !navigation.hasWritten() &&
-      !await page.locator('input, textarea, [contenteditable]').count();
+      !(await Promise.all(page.frames().map(frame => frame.locator('input, textarea, [contenteditable]').count().catch(() => 1)))).some(Boolean);
     const endpoint = hopperEnv('HOPPER_VISION_URL');
     return vision({ model: endpoint ? localVision(endpoint) : undefined, ocr: image => screenshotOcr(image).catch(() => []),
       fallback: publicRead ? opusVision : undefined, publicRead }).point(text(target, 200), { useOcr: true });

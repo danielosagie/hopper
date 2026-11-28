@@ -83,6 +83,14 @@ export function extractionView(compiled, observed, controls = []) {
   }
   if (documentTitle && compiled.view.title) put(rows, fact('document title', documentTitle, compiled.view.title));
   for (const control of controls) {
+    if (control.visible && control.kind === 'file' && control.attribute) {
+      const row = fact('file field', control.node, control.label);
+      row.proof.name = control.node.attrs.name;
+      put(rows, row);
+      if ('required' in control.node.attrs || control.node.attrs['aria-required'] === 'true') {
+        put(rows, { ...row, label: 'required file field' });
+      }
+    }
     if (!control.visible || control.commit || !['text', 'dropdown', 'toggle'].includes(control.kind) ||
         control.value == null || control.value === '') continue;
     const { label, node, value } = control;

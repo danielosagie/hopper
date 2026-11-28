@@ -52,9 +52,11 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       throw badRequest('Provide 1 to 24 browser actions.');
     }
     const result = await service.interact(sessionId, verb, { ...input, actions });
-    return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, result: result.result, guard: result.guard },
+    return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard },
+      needs: result.needs,
       proof: result.receipts, timings: { action: result.timing },
-      error: result.failed ? issue('browser_action_failed', result.receipts.find(r => r.error)?.error ?? 'Hopper could not verify the action.') : null };
+      error: result.failed ? issue('browser_action_failed', result.needs[0]?.question ??
+        result.receipts.find(r => r.error)?.error ?? 'Hopper could not verify the action.') : null };
   }
   if (verb === 'act') {
     const { sessionId, intents } = input;
@@ -70,6 +72,20 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       error: result.valid ? null : pageError(result, result.error ? 'page_read_failed' : 'extraction_incomplete',
         result.error ? 'Hopper could not read the page.' : 'The proved values do not satisfy the schema.') };
   }
+  if (input.steps !== undefined) {
+    const { url, goal, steps, schema } = input;
+    if (typeof goal !== 'string' || !goal.trim() || input.sources !== undefined || input.data !== undefined ||
+        !Array.isArray(steps) || !steps.length || steps.length > 24 || steps.some(step => !step || typeof step.label !== 'string')) {
+      throw badRequest('Provide a URL, a goal and 1 to 24 labeled steps. Use data alone for automatic form filling.');
+    }
+    const options = { service, tasks, source, admit };
+    const opened = await callVerb('see', { url, interactive: true }, options);
+    if (opened.error) return opened;
+    const acted = await callVerb('act', { sessionId: opened.id, actions: steps }, options);
+    if (acted.error || !schema) return acted;
+    const extracted = await callVerb('extract', { sessionId: opened.id, schema }, options);
+    return { ...extracted, data: { ...acted.data, values: extracted.data }, proof: [...acted.proof, ...extracted.proof] };
+  }
   const { url, goal, data, stopAt = 'submit', sources, limit, schema, adapter, criteria, perCompanyCap, profileId, answerBank } = input;
   if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
   if (sources !== undefined || limit !== undefined) {
@@ -78,8 +94,9 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
     const task = tasks.create({ goal, profile: data ?? {}, sources, limit, criteria, perCompanyCap, profileId, answerBank });
     return { id: task.id, task: true, data: { status: task.status, progress: task.progress }, accepted: true };
   }
-  const result = await service.perform({ url, goal, data, stopAt, schema, adapter }, source);
-  return { id: result.runId, data: { status: result.status, url: result.path?.filter(step => step.op === 'navigate').at(-1)?.to ?? result.url,
+  const result = await service.perform({ url, goal, data, stopAt, schema, adapter, labels: true }, source);
+  const lastUrl = result.path?.filter(step => step.op === 'navigate' || step.op === 'continue' && step.url).at(-1);
+  return { id: result.runId, data: { status: result.status, url: lastUrl?.url ?? lastUrl?.to ?? result.url,
     stop: result.stop, values: result.result?.data, proposal: result.proposal, proposalRefusal: result.proposalRefusal,
     cache: { plan: [result.cache].flat().filter(Boolean).some(hit => hit.whole),
       sections: [result.cache].flat().filter(Boolean).reduce((total, hit) => total + (hit.sections?.length ?? 0), 0),
