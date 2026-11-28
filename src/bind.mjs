@@ -5,9 +5,12 @@ const kinds = new Set(['text', 'dropdown', 'toggle', 'choice', 'file']);
 const normalized = value => clean(value).toLowerCase().replace(/\s*\(required\)\s*$/i, '').replace(/[*✱∗]+\s*$/, '').trim();
 const words = value => normalized(String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' '));
 const aliases = {
-  first: /^(?:(?:legal|preferred) )?(?:first|given)(?: name)?$/,
+  first: /^(?:legal )?(?:first|given)(?: name)?$/,
   preferredName: /^preferred name$/,
-  last: /^(?:(?:legal|preferred) )?(?:last|family|sur)(?: name)?$/,
+  preferredFirstName: /^preferred (?:first|given)(?: name)?$/,
+  preferredLastName: /^preferred (?:last|family)(?: name)?$|^preferred surname$/,
+  preferredFullName: /^preferred full name$/,
+  last: /^(?:legal )?(?:last|family|sur)(?: name)?$/,
   full: /^(?:your |legal )?(?:full )?name$/,
   email: /^(?:your |primary )?e ?mail(?: address)?$/,
   phone: /^(?:(?:your|cell|mobile|contact) )?(?:phone|mobile|telephone)(?: number)?$/,
@@ -68,7 +71,6 @@ const modelLabels = {
   website: /\b(?:link to (?:some of |examples of )?your work|where (?:can we see|is) (?:what you built|your work))\b/i,
   github: /\b(?:link to (?:some of |examples of )?your work|where (?:can we see|is) (?:what you built|your work))\b/i,
   company: /^(?:employer name|name of your (?:current |most recent )?employer)$/,
-  full: /^preferred full name$/,
   authorized: /\b(?:legally eligible|legally entitled|legally allowed) to work\b/,
   availability: /^(?:what is your notice period|when would you be available to start)\??$/,
 };

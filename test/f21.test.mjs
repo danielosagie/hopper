@@ -105,6 +105,11 @@ test('a preferred name and future sponsorship use the corresponding profile fact
   const bindName = values => bindingFields({ family: 'ashby' }, [name], [node], values).fields[0].rule;
   assert.equal(bindName(data), undefined);
   assert.equal(bindName({ ...data, preferredName: 'Mo' }), 'preferredName');
+  const preferredLast = { ...name, label: 'Preferred Last Name *' };
+  assert.equal(bindingFields({ family: 'greenhouse' }, [preferredLast], [node], { last: 'Example' }).fields[0].rule, undefined);
+  assert.equal(bindingFields({ family: 'greenhouse' }, [preferredLast], [node], {
+    last: 'Example', preferredLastName: 'Sample',
+  }).fields[0].rule, 'preferredLastName');
   const future = controlFor('Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States? *', ['Yes', 'No']);
   assert.equal(compatible(future, 'authorized', data), false);
   assert.equal(compatible(future, 'sponsor', data), true);
