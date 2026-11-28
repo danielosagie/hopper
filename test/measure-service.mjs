@@ -8,7 +8,7 @@ import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { createEngine } from '../server/engine.mjs';
 import { startServer } from '../server/index.mjs';
 import { browserPool } from '../server/pool.mjs';
-import { clock, load, swapReady } from '../src/timing.mjs';
+import { clock, load, swapReady, swapUsage, unavailable } from '../src/timing.mjs';
 import { offline, resolveOffline } from './support/offline.mjs';
 
 const args = process.argv.slice(2);
@@ -26,24 +26,29 @@ function quantile(values, p) {
 }
 
 function browserPss() {
-  function children(pid) {
-    try {
-      return readFileSync(`/proc/${pid}/task/${pid}/children`, 'utf8').trim().split(/\s+/).filter(Boolean);
-    } catch { return []; }
-  }
-  const descendants = pid => [pid, ...children(pid).flatMap(descendants)];
-  return children(process.pid).flatMap(descendants).reduce((size, pid) => {
+  if (process.platform !== 'linux') return unavailable;
+  const children = pid => readFileSync(`/proc/${pid}/task/${pid}/children`, 'utf8').trim().split(/\s+/).filter(Boolean);
+  function pss(pid) {
     try {
       const rollup = readFileSync(`/proc/${pid}/smaps_rollup`, 'utf8');
-      return size + Number(rollup.match(/^Pss:\s+(\d+)/m)?.[1] ?? 0);
-    } catch { return size; }
-  }, 0);
+      const value = Number(rollup.match(/^Pss:\s+(\d+)/m)?.[1]);
+      return children(pid).reduce((total, child) => total + pss(child), value);
+    } catch (error) {
+      if (error.code === 'ENOENT' || error.code === 'ESRCH') return 0;
+      throw error;
+    }
+  }
+  try {
+    const pids = children(process.pid);
+    const total = pids.reduce((size, pid) => size + pss(pid), 0);
+    return total > 0 ? total : unavailable;
+  } catch { return unavailable; }
 }
 
-function warmMemory(targets) {
-  const mem = readFileSync('/proc/meminfo', 'utf8');
-  return { targets, pssKiB: browserPss(), load: load(), swapUsedKiB:
-    Number(mem.match(/^SwapTotal:\s+(\d+)/m)[1]) - Number(mem.match(/^SwapFree:\s+(\d+)/m)[1]) };
+async function warmMemory(targets) {
+  const swap = await swapUsage();
+  return { targets, pssKiB: browserPss(), load: load(),
+    swapUsedKiB: swap === unavailable ? unavailable : (swap.totalBytes - swap.freeBytes) / 1024 };
 }
 
 async function withServer(maxSessions, run) {
@@ -223,15 +228,18 @@ const memory = [];
 try {
   browser = await playwrightBrowser();
   await new Promise(resolve => setTimeout(resolve, 500));
-  memory.push(warmMemory(0));
+  memory.push(await warmMemory(0));
   for (let index = 1; index <= limit; index++) {
     await swapReady();
     await browser.createTarget();
     await new Promise(resolve => setTimeout(resolve, 180));
-    memory.push(warmMemory(index));
+    memory.push(await warmMemory(index));
   }
 } finally { await browser?.close(); }
-const warmContextMiB = +((memory.at(-1).pssKiB - memory[0].pssKiB) / limit / 1024).toFixed(2);
+const firstPss = memory[0].pssKiB;
+const lastPss = memory.at(-1).pssKiB;
+const warmContextMiB = firstPss === unavailable || lastPss === unavailable
+  ? unavailable : +((lastPss - firstPss) / limit / 1024).toFixed(2);
 const report = { metadata, concurrency, firstDouble: doubled?.size ?? null, limit, throughput, overhead, engine, memory, warmContextMiB };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ limit, throughput: throughput.fillsPerMinute, directMs: overhead.medianDirectMs,

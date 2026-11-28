@@ -261,7 +261,10 @@ function timingTable(timings) {
   const samples = Object.entries(timings).filter(([, timing]) => timing?.start);
   return table(['Timing', 'Elapsed', 'Start load', 'End load', 'Start / end I/O pressure'],
     samples.map(([name, timing]) => [name, ms(timing.ms), timing.start.loadavg, timing.end.loadavg,
-      [timing.start, timing.end].map(point => (point.ioAvg10?.some ?? '–') + '%').join(' / ')]));
+      [timing.start, timing.end].map(point => {
+        const some = point.ioAvg10?.some ?? point.ioAvg10;
+        return typeof some === 'number' ? some + '%' : 'unavailable';
+      }).join(' / ')]));
 }
 
 function screenshotStep(step) {

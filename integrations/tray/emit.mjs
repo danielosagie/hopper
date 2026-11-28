@@ -176,7 +176,7 @@ async function compile(page, cdp, item, entryUrl, site) {
 
 export async function emitTray(input, item, directory = process.cwd()) {
   validateItem(item);
-  await swapReady();
+  const resources = await swapReady();
   const stop = clock();
   const urlInput = /^https?:\/\//i.test(input);
   const html = urlInput ? undefined : await readFile(input, 'utf8');
@@ -235,7 +235,7 @@ export async function emitTray(input, item, directory = process.cwd()) {
     const task = await compile(page, await context.newCDPSession(page), item, entry.href, site);
     await writeFile(join(directory, 'post.ts'), task.source);
     await writeFile(join(directory, 'post.json'), JSON.stringify(task.definition, null, 2) + '\n');
-    return { site, fields: task.definition.fields.map(field => field.field), timing: stop() };
+    return { site, fields: task.definition.fields.map(field => field.field), timing: { ...stop(), ...resources } };
   } finally {
     await browser.close();
   }

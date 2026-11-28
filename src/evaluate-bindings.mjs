@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { compatible, validateBinding } from './bind.mjs';
+import { readGpu } from './gpu.mjs';
 import { bindingRequest, opus, opusProbe, qwen3, qwen35, startLocal } from './model.mjs';
 import { measured, swapReady } from './timing.mjs';
 
@@ -14,9 +14,7 @@ for (const [index, label] of labels.entries()) {
   batches.set(label.source, fields);
 }
 const warmSchema = { type: 'object', properties: { ready: { const: 'skip' } }, required: ['ready'], additionalProperties: false };
-const gpu = () => execFileSync('/usr/lib/wsl/lib/nvidia-smi', [
-  '--query-gpu=memory.used,memory.free', '--format=csv,noheader,nounits',
-], { encoding: 'utf8' }).trim();
+const gpu = () => readGpu('memory.used,memory.free');
 
 async function evaluate(receipt, ask) {
   for (const [source, fields] of batches) {

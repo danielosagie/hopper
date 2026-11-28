@@ -1,8 +1,7 @@
-import { execFile } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
-import { promisify } from 'node:util';
+import { readGpu } from './gpu.mjs';
 import { bindingRequest, opus, qwen35, startLocal } from './model.mjs';
-import { measured, swapReady } from './timing.mjs';
+import { measured, swapReady, unavailable } from './timing.mjs';
 
 const dir = process.env.FC_EVIDENCE ?? 'evidence/f2';
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -32,9 +31,9 @@ for (const entry of corpus) {
 }
 
 const gpu = () => measured(async () => {
-  const bin = process.env.FC_NVIDIA_SMI ?? '/usr/lib/wsl/lib/nvidia-smi';
-  const { stdout } = await promisify(execFile)(bin, ['--query-gpu=name,memory.used,memory.total', '--format=csv,noheader,nounits']);
-  const [name, used, total] = stdout.trim().split(', ');
+  const output = readGpu('name,memory.used,memory.total');
+  if (output === unavailable) return unavailable;
+  const [name, used, total] = output.split(', ');
   return { name, usedMiB: +used, totalMiB: +total };
 });
 

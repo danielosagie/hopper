@@ -160,8 +160,10 @@ def chapter_load(samples, start, stop):
         window.insert(0, lead)
     if not window:
         return {}
-    return {'load1Min': min(row['load1'] for row in window), 'load1Max': max(row['load1'] for row in window),
-            'swapMax': max(row['swap'] for row in window)}
+    load = [row['load1'] for row in window if isinstance(row['load1'], (int, float))]
+    swap = [row['swap'] for row in window if isinstance(row['swap'], (int, float))]
+    return {'load1Min': min(load, default=None), 'load1Max': max(load, default=None),
+            'swapMax': max(swap, default=None)}
 
 
 def composite(path, pane, dashboard_begin, begin, intervals, output, directory, samples=()):
@@ -175,7 +177,9 @@ def composite(path, pane, dashboard_begin, begin, intervals, output, directory, 
         rate = draw(f'{speed}× speed' if speed > 1 else 'Real time', 22, 823, 22, '0xb2c3bf')
         load = chapter_load(samples, start, stop)
         if load:
-            text = f"1-minute load {load['load1Min']:.2f} to {load['load1Max']:.2f}   /   Swap up to {load['swapMax']:.0%}"
+            averages = 'unavailable' if load['load1Min'] is None else f"{load['load1Min']:.2f} to {load['load1Max']:.2f}"
+            swap = 'unavailable' if load['swapMax'] is None else f"up to {load['swapMax']:.0%}"
+            text = f'1-minute load {averages}   /   Swap {swap}'
             rate += ',' + draw(text, 205, 823, 22, '0xb2c3bf')
         solo = label.startswith(('Review', 'Compare'))
         dashboard_source = ['-ss', f'{(start-dashboard_begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', path]

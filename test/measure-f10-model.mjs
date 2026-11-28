@@ -5,22 +5,24 @@ import { join } from 'node:path';
 import { openDemo } from '../cli/demo.mjs';
 import { createClient } from '../sdk/index.mjs';
 import { facebookUrl, listingFields } from '../fixtures/f8/demo.mjs';
+import { startLocal } from '../src/model.mjs';
 import { clock, pause } from '../src/timing.mjs';
 
 const output = process.argv[2] ?? 'evidence/f10/model.json';
 const directory = await mkdtemp(join(tmpdir(), 'fc-f10-model-probe-'));
 const start = clock();
-const service = await openDemo(directory, 0);
+const ownedModels = new Set();
+const service = await openDemo(directory, 0, { async startModel(options) {
+  const runtime = await startLocal(options);
+  if (runtime.pid !== undefined) {
+    ownedModels.add(runtime.pid);
+    runtime.exited.then(() => ownedModels.delete(runtime.pid));
+  }
+  return runtime;
+} });
 const listening = start();
 const token = (await readFile(service.tokenPath, 'utf8')).trim();
 const client = createClient({ baseUrl: service.url, token });
-const ownedModels = async () => {
-  const children = await readFile(`/proc/${process.pid}/task/${process.pid}/children`, 'utf8');
-  const rows = await Promise.all(children.trim().split(/\s+/).filter(Boolean).map(async pid =>
-    [Number(pid), (await readFile('/proc/' + pid + '/comm', 'utf8').catch(() => '')).trim()]));
-  return rows.filter(([, name]) => name === 'llama-server').map(([pid]) => pid);
-};
-
 const report = { listening, early: (await client.health()).model, requests: [] };
 try {
   await assert.rejects(client.extract(facebookUrl, listingFields), { status: 503, code: 'model_loading' });
@@ -37,7 +39,7 @@ try {
     assert.equal(receipt.modelCalls, 1);
     report.requests.push({ wall: timer(), ...receipt });
   }
-  const [first, ...other] = await ownedModels();
+  const [first, ...other] = ownedModels;
   assert.ok(first);
   assert.equal(other.length, 0);
   const recovery = clock();
@@ -53,7 +55,7 @@ try {
   }
   assert.ok(report.reloading);
   assert.ok(report.recovered);
-  const [second, ...extra] = await ownedModels();
+  const [second, ...extra] = ownedModels;
   assert.ok(second && second !== first);
   assert.equal(extra.length, 0);
   const timer = clock();
@@ -63,7 +65,7 @@ try {
   report.afterCrash = { wall: timer(), ...after };
 } finally {
   await service.close();
-  report.childrenAfterShutdown = await ownedModels();
+  report.childrenAfterShutdown = [...ownedModels];
   await writeFile(output, JSON.stringify(report, null, 2) + '\n');
   await rm(directory, { recursive: true, force: true });
 }

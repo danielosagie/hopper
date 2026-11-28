@@ -14,6 +14,6 @@ export function passBudget({ boards = 0, applications = 0, ranking = 0, clusteri
 }
 
 export function pressureSlots({ load1, swap }, concurrency) {
-  if (swap > 0.9) return 0;
-  return load1 >= 6 || swap >= 0.5 ? 1 : concurrency;
+  if (typeof swap === 'number' && swap > 0.9) return 0;
+  return (typeof load1 === 'number' && load1 >= 6) || (typeof swap === 'number' && swap >= 0.5) ? 1 : concurrency;
 }

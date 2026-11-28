@@ -148,7 +148,7 @@ export async function local(input, endpoint, schema, model = qwen3, signal) {
 }
 
 export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log', signal } = {}) {
-  await swapReady();
+  await swapReady(signal);
   signal?.throwIfAborted();
   const root = process.env.FC_LLAMA_HOME ?? join(homedir(), '.local/share/form-compiler-f1');
   const build = 'b12814';
@@ -193,5 +193,5 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   if (timing.error) await stop();
   const endpoint = (path, options) => socketRequest(socketPath, path,
     { ...options, headers: { ...options.headers, Authorization: 'Bearer ' + apiKey } });
-  return { ask: (input, schema, signal) => local(input, endpoint, schema, model, signal), socketPath, timing, exited: exit, stop };
+  return { ask: (input, schema, signal) => local(input, endpoint, schema, model, signal), socketPath, timing, pid: child?.pid, exited: exit, stop };
 }

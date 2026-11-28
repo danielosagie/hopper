@@ -100,13 +100,16 @@ test('the work budget scales by workload and the measured browser slots', () => 
   assert.equal(pressureSlots({ load1: 6, swap: 0.49 }, 3), 1);
   assert.equal(pressureSlots({ load1: 5, swap: 0.5 }, 3), 1);
   assert.equal(pressureSlots({ load1: 5, swap: 0.91 }, 3), 0);
+  assert.equal(pressureSlots({ load1: 'unavailable', swap: 0.91 }, 3), 0);
+  assert.equal(pressureSlots({ load1: 6, swap: 'unavailable' }, 3), 1);
+  assert.equal(pressureSlots({ load1: 'unavailable', swap: 'unavailable' }, 3), 3);
 });
 
 test('the task waits under swap pressure and resumes with its work budget', async t => {
   let pressure = { load1: 8, swap: 0.91 };
   let boards = 0;
   const tasks = createTasks({
-    directory: '/tmp', concurrency: 3, pressure: () => pressure,
+    directory: '/tmp', concurrency: 3, pressure: async () => pressure,
     store: { tasks: () => [], profileAnswers: () => [], saveTask() {} },
     service: { async discoverTaskBoard() { boards++; return { roles: [] }; } },
   });

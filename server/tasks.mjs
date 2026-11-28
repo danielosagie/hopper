@@ -136,6 +136,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   const controllers = new Map();
   const sampled = new Map();
   let waking;
+  let sampling = false;
   let closing = false;
 
   function save(task, entries) {
@@ -337,12 +338,17 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
     runningUnit.finally(() => { running.delete(runningUnit); schedule(); }).catch(() => {});
   }
 
-  function pump() {
+  async function pump() {
     waking = undefined;
+    if (closing || ![...tasks.values()].some(task => !terminal(task))) return;
+    sampling = true;
+    let currentPressure;
+    try { currentPressure = await pressure(); }
+    finally { sampling = false; }
     if (closing) return;
     let wakeAt = Infinity;
     const now = Date.now();
-    const slots = pressureSlots(pressure(), concurrency);
+    const slots = pressureSlots(currentPressure, concurrency);
     for (const task of tasks.values()) {
       if (terminal(task)) continue;
       const pass = task.passes.at(-1);
@@ -378,7 +384,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
   }
 
   function schedule(ms = 0) {
-    if (closing) return;
+    if (closing || sampling) return;
     clearTimeout(waking);
     waking = setTimeout(pump, ms);
     waking.unref();

@@ -5,10 +5,10 @@ import { startServer } from '../server/index.mjs';
 import { clock } from '../src/timing.mjs';
 import { applicationUrl, facebookUrl, jobGoal, listingFields, profile, resolveF8 } from '../fixtures/f8/demo.mjs';
 
-export async function openDemo(root, port) {
+export async function openDemo(root, port, { startModel } = {}) {
   await mkdir(root, { recursive: true, mode: 0o700 });
   const directory = await mkdtemp(join(root, 'demo-'));
-  return startServer({ directory, port, migrate: false, maxSessions: 1, verify: null,
+  return startServer({ directory, port, migrate: false, maxSessions: 1, verify: null, startModel,
     resolveEntry(url) {
       const fixture = resolveF8(url);
       if (!fixture) throw Error('The offline demo only opens bundled fixtures.');

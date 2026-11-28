@@ -1,16 +1,14 @@
-import { execFileSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { launch, run } from '../src/browser.mjs';
+import { readGpu } from '../src/gpu.mjs';
 import { startLocal } from '../src/model.mjs';
-import { load, measured } from '../src/timing.mjs';
+import { load, measured, unavailable } from '../src/timing.mjs';
 
 function gpu() {
-  try {
-    const executable = process.platform === 'linux' ? '/usr/lib/wsl/lib/nvidia-smi' : 'nvidia-smi';
-    const driver = execFileSync(executable, ['--query-gpu=name,memory.used,memory.total', '--format=csv,noheader,nounits'],
-      { encoding: 'utf8', timeout: 3500 }).trim().split(', ');
-    return { gpu: driver[0], usedMiB: Number(driver[1]), totalMiB: Number(driver[2]), host: load() };
-  } catch { return null; }
+  const output = readGpu('name,memory.used,memory.total');
+  if (output === unavailable) return unavailable;
+  const [name, used, total] = output.split(', ');
+  return { gpu: name, usedMiB: Number(used), totalMiB: Number(total), host: load() };
 }
 
 const before = gpu();

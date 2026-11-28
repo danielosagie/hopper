@@ -7,7 +7,7 @@ import { networkInterfaces } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { pause, swapReady } from '../src/timing.mjs';
+import { pause, swapReady, unavailable } from '../src/timing.mjs';
 import { openEgress } from './network.mjs';
 
 export const probes = ['image', 'beacon', 'websocket', 'webtransport', 'dns-prefetch', 'prefetch', 'preconnect',
@@ -32,8 +32,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   assert.equal(directTcp, 'ENETUNREACH');
   assert.equal(directUdp, 'ENETUNREACH');
   assert.equal(directDns, 'ENETUNREACH');
-  console.log(JSON.stringify({ interfaces, uid: process.getuid(), directTcp, directUdp, directDns,
-    routes: (await readFile('/proc/net/route', 'utf8')).trim().split('\n') }));
+  const routes = process.platform === 'linux'
+    ? await readFile('/proc/net/route', 'utf8').then(text => text.trim().split('\n'), () => unavailable)
+    : unavailable;
+  console.log(JSON.stringify({ interfaces, uid: process.getuid?.() ?? unavailable, directTcp, directUdp, directDns, routes }));
 
   const browser = await chromium.launch();
   try {

@@ -10,7 +10,7 @@ import { createClient } from '../sdk/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
 import { hostPressure, pause, swapReady } from '../src/timing.mjs';
-import { passBudget } from '../server/task-timing.mjs';
+import { passBudget, pressureSlots } from '../server/task-timing.mjs';
 
 const clustered = process.argv.includes('--clustered');
 if (!process.env.DISPLAY || !clustered && process.env.DISPLAY !== ':0') throw Error('Use a dedicated display for the headed recording.');
@@ -122,8 +122,8 @@ function recordedAnswers(task, key) {
 
 async function waitForRecording(deadline, stage) {
   for (;;) {
-    const pressure = hostPressure();
-    const ready = pressure.load1 < 6 && pressure.swap < 0.5;
+    const pressure = await hostPressure();
+    const ready = pressureSlots(pressure, 2) === 2;
     const expired = Date.now() >= deadline;
     await append('start-gate.jsonl', { at: new Date().toISOString(), stage, ...pressure, ready, expired });
     if (ready || expired) return;
@@ -197,7 +197,7 @@ try {
   console.log('Model:', health.status);
   if (!revisit && health.status !== 'ready') throw Error(health.error ?? 'The recording requires the local model.');
   if (clustered) {
-    const sample = () => event('load-sample', hostPressure()).catch(console.error);
+    const sample = () => hostPressure().then(pressure => event('load-sample', pressure)).catch(console.error);
     await sample();
     loadTimer = setInterval(sample, 5000);
     loadTimer.unref();
