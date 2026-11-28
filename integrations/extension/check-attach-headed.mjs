@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { once } from 'node:events';
+import { on, once } from 'node:events';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -181,28 +181,56 @@ async function clickIcon(app, color) {
   return Number(stdout);
 }
 
-async function pairFromPopup(app) {
+async function pairFromPopup(app, extensionId) {
+  const base = `chrome-extension://${extensionId}/`;
+  const port = new URL(service.url).port;
   await clickIcon(app, [99, 113, 122]);
-  let popup;
-  try {
-    popup = await app.context.waitForEvent('page', { predicate: page => page.url().endsWith('/popup.html'), timeout: 2500 });
-  } catch {
-    // Playwright versions that omit browser action popups still expose the target through CDP.
+  // Chromium exposes the native toolbar popup as a CDP target, outside Playwright's pages.
+  const target = await eventually(async () => {
     const { targetInfos } = await app.cdp.send('Target.getTargets');
-    const target = targetInfos.find(row => row.url.endsWith('/popup.html'));
-    assert.ok(target, 'Chrome did not open the toolbar popup.');
-    const { sessionId } = await app.cdp.send('Target.attachToTarget', { targetId: target.targetId, flatten: false });
-    const evaluate = (expression, id) => app.cdp.send('Target.sendMessageToTarget', {
-      sessionId, message: JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression } }),
+    return targetInfos.find(row => row.url === base + 'popup.html');
+  }, 'Hopper toolbar popup');
+  const { sessionId } = await app.cdp.send('Target.attachToTarget', { targetId: target.targetId, flatten: false });
+  const replies = on(app.cdp, 'Target.receivedMessageFromTarget', { signal: AbortSignal.timeout(20000) });
+  const expression = `new Promise((resolve, reject) => {
+    const observer = new MutationObserver(submitWhenReady);
+    function submitWhenReady() {
+      if (document.readyState === 'loading') return;
+      const status = document.querySelector('[role=status]').textContent;
+      const form = document.querySelector('form');
+      if (!status && form.hidden) return;
+      observer.disconnect();
+      if (status) return reject(Error(status));
+      form.port.value = ${JSON.stringify(port)};
+      form.querySelector('button[value=attach]').click();
+      resolve();
+    }
+    observer.observe(document, { subtree: true, attributes: true, childList: true });
+    document.addEventListener('DOMContentLoaded', submitWhenReady, { once: true });
+    submitWhenReady();
+  })`;
+  try {
+    const id = 1;
+    await app.cdp.send('Target.sendMessageToTarget', {
+      sessionId, message: JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, awaitPromise: true } }),
     });
-    await evaluate(`document.querySelector('[name=port]').value = ${JSON.stringify(new URL(service.url).port)}`, 1);
-    await evaluate("document.querySelector('[value=attach]').click()", 2);
+    for await (const [event] of replies) {
+      if (event.sessionId !== sessionId) continue;
+      const response = JSON.parse(event.message);
+      if (response.id !== id) continue;
+      if (response.error) throw Error(response.error.message);
+      const failure = response.result.exceptionDetails;
+      if (failure) throw Error(failure.exception?.description ?? failure.text);
+      break;
+    }
+  } catch (error) {
+    throw Error('Could not submit the Hopper pairing form.', { cause: error });
+  } finally {
+    await replies.return();
+    await app.cdp.send('Target.detachFromTarget', { sessionId }).catch(() => {});
   }
-  if (popup) {
-    await popup.getByLabel('Service port').fill(new URL(service.url).port);
-    await popup.getByRole('button', { name: 'Pair for supervised tabs' }).click();
-  }
-  return eventually(() => app.context.pages().find(candidate => candidate.url().includes('/connect.html?')), 'pairing tab', 20000);
+  const url = base + 'connect.html?' + new URLSearchParams({ mode: 'attach', port });
+  return eventually(() => app.context.pages().find(candidate => candidate.url() === url), 'pairing tab', 20000);
 }
 
 function worker(app) {
@@ -227,7 +255,7 @@ async function setup(app) {
   await page.bringToFront();
   await eventually(() => chromeRules(extensionWorker, 'dynamic').then(rules => rules.length === 0), 'fresh profile has no dynamic rules');
   const fromPopup = mode === 'proof' || mode === 'check' || recordVideo;
-  const pairing = await (fromPopup ? pairFromPopup(app) : app.context.newPage());
+  const pairing = await (fromPopup ? pairFromPopup(app, id) : app.context.newPage());
   if (!fromPopup) await pairing.goto(`chrome-extension://${id}/connect.html?mode=attach&port=${new URL(service.url).port}`);
   const code = pairing.getByLabel('Pairing code');
   await code.waitFor();

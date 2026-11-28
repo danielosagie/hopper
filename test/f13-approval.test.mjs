@@ -208,14 +208,24 @@ test('held and in-progress proposals reserve one slot, and rejection or expiry f
   assert.ok(ordinary.every(run => run.proof.some(field => field.match)));
   assert.equal((await approval(held.proposal.id, 'DELETE')).status, 204);
   assert.ok((await client.runs.get(held.runId)).steps.some(step => step.approval?.status === 'rejected'));
+  async function fillAfterRelease() {
+    const deadline = performance.now() + 15000;
+    while (true) {
+      try {
+        return await fill({ adapter: 'extension' });
+      } catch (error) {
+        if (error.code !== 'proposal_limit' || performance.now() >= deadline) throw error;
+        await pause(50);
+      }
+    }
+  }
   const next = await fill({ adapter: 'extension' });
   const approved = await approve(next.proposal.id);
-  await pause(approved.ttlMs + 100);
-  const unapproved = await fill({ adapter: 'extension' });
-  await pause(4100);
+  const unapproved = await fillAfterRelease();
+  assert.ok(unapproved.proposal);
+  assert.ok((await fillAfterRelease()).proposal);
   assert.equal((await approval(unapproved.proposal.id)).status, 410);
   await assert.rejects(client.commit(approved.token), { status: 410, code: 'approval_expired' });
-  assert.ok((await fill({ adapter: 'extension' })).proposal);
   assert.deepEqual(server.fixtures.writes(), []);
 });
 

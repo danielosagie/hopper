@@ -10,7 +10,7 @@ Use the [Chromium extension](../extension/README.md) and choose **Pair for super
 
 Use `see` with the exact open URL and `adapter: "extension"`. Pass the returned session ID to `act`. The v1 SDK also supports dry `fill` with this adapter. Keep the browser in view while Hopper is attached. End a session with `close` or use the toolbar icon or page banner to detach the whole tab. Reload the page after detaching to restore ordinary browsing.
 
-The default example runs a signed-in fixture in a scratch Chromium profile on Linux. Install Chromium with `npx playwright install chromium`. The rehearsal uses X11 and libXtst. With no display, it starts Xvfb using `xvfb-run` and requires `xauth`. The `--live URL` path uses a tab you have already attached and a running service.
+The default example runs a signed-in fixture in a scratch Chromium profile on Linux. From the checkout, run `npm ci` and `npx playwright install chromium` first. The rehearsal uses Python 3, X11 and libXtst. Without a display, it starts Xvfb with `xvfb-run`. On Debian or Ubuntu, install these prerequisites with `sudo apt-get install python3 libx11-6 libxtst6 xvfb xauth`. The `--live URL` path uses a tab you have already attached and a running service.
 
 ```bash
 node examples/attach-tab.mjs

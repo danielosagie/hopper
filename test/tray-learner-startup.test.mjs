@@ -37,17 +37,23 @@ test('the learner reports the listener and waits separately for warm', async () 
   assert.equal(worker.listenerCount('message'), 0);
 });
 
-test('the startup tripwire includes the elapsed time and last reported stage and stops the worker', async () => {
+test('the startup tripwire includes the elapsed time and last reported stage and stops the worker', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
   const worker = new Worker();
-  const ready = waitForLearner(worker, performance.now(), { limitMs: 75 });
+  const ready = waitForLearner(worker, now, { limitMs: 75 });
   worker.emit('message', listening);
   worker.emit('message', { type: 'fc-learner-phase', phase: 'judgeImport' });
-  await assert.rejects(ready, error => {
-    assert.equal(error.code, 'FC_LEARNER_STARTUP_TIMEOUT');
-    assert.equal(error.stage, 'judgeImport');
-    assert.ok(error.elapsedMs >= 74);
-    return true;
+  const rejected = assert.rejects(ready, {
+    code: 'FC_LEARNER_STARTUP_TIMEOUT', stage: 'judgeImport', elapsedMs: 75,
   });
+  now = 74;
+  t.mock.timers.tick(75);
+  assert.equal(worker.killed, false, 'An early timer must leave the worker running.');
+  now = 75;
+  t.mock.timers.tick(1);
+  await rejected;
   assert.equal(worker.killed, true);
 });
 

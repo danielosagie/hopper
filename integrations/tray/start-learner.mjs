@@ -72,15 +72,23 @@ export function waitForLearner(child, startedAt, { limitMs = FC_LEARNER_STARTUP_
       cleanup();
       reject(startupError(code, elapsed(), stage, detail));
     };
-    const pastDeadline = () => performance.now() - startedAt >= limitMs;
+    const remaining = () => limitMs - (performance.now() - startedAt);
+    const pastDeadline = () => remaining() <= 0;
     const timedOut = () => {
       fail('FC_LEARNER_STARTUP_TIMEOUT', `Startup limit ${limitMs} ms.`);
       child.kill();
     };
-    const deadline = setTimeout(timedOut, Math.max(0, limitMs - (performance.now() - startedAt)));
+    let deadline;
+    const armDeadline = () => {
+      deadline = setTimeout(() => {
+        if (pastDeadline()) timedOut();
+        else armDeadline();
+      }, Math.max(0, Math.ceil(remaining())));
+    };
     child.on('message', onMessage);
     child.once('exit', onExit);
     child.once('error', onError);
+    armDeadline();
   });
 }
 
