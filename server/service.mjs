@@ -13,7 +13,9 @@ import { fillsGoal, finalControl, perform, performSchema } from './perform.mjs';
 import { verificationQueue } from './verification.mjs';
 import { discoverBoard } from './task-boards.mjs';
 import { badRequest, notFound } from './errors.mjs';
-import { approvals, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
+import { approvals, commitIssue, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
+import { stagePostingFiles } from './posting-files.mjs';
+import { postingEndpoint } from './posting-browser.mjs';
 import { interact } from './mcp-session.mjs';
 
 function disposition(result, safety, id) {
@@ -30,15 +32,15 @@ function disposition(result, safety, id) {
 
 export function createService({ directory, pool, store, traces, ask, bindingAsk, verify, resolveEntry, admitNavigation, navigationDiagnostics,
   navigationReplay, sampleExtraction, sessionIdleMs = 300000, fixtureRegistry = () => undefined, approvalTtlMs, proposalHoldMs, proposalLimit,
-  hosted = false }) {
+  allowPosting, hosted = false }) {
   const engine = createEngine({ pool, cache: store.cache, recipes: store.recipes, ask, resolveEntry });
   const extractPage = createExtractor(store, ask);
   const checks = verificationQueue(store, verify);
-  const approval = approvals({ store, engine, fixtureRegistry, ttl: approvalTtlMs, holdMs: proposalHoldMs, limit: proposalLimit });
+  const approval = approvals({ store, engine, fixtureRegistry, allowPosting, writeImage, ttl: approvalTtlMs, holdMs: proposalHoldMs, limit: proposalLimit });
   const sessions = new Map();
   const closingSessions = new Set();
 
-  async function open(url, kind, request, adapter = 'playwright', fixture, page) {
+  async function open(url, kind, request, adapter = 'playwright', fixture, page, posting, postingFiles) {
     if (!(hosted ? ['playwright', 'hosted'] : ['playwright', 'extension']).includes(adapter)) {
       throw badRequest(hosted ? 'Set adapter to hosted.' : 'Set adapter to playwright or extension.');
     }
@@ -48,9 +50,9 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     const start = clock();
     let started;
     const browserAdapter = page?.interactive && adapter === 'playwright' && !hosted ? 'interactive' : adapter;
-    const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture,
-      admitDocument: page && adapter === 'playwright' && !hosted && admitNavigation ? url => {
-        if (!readUrl(url)) throw badRequest('Provide a permitted read-only page URL.');
+    const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture, posting, postingFiles,
+      admitDocument: (page || posting) && adapter === 'playwright' && !hosted && admitNavigation ? url => {
+        if (!posting && !readUrl(url)) throw badRequest('Provide a permitted read-only page URL.');
         return admitNavigation(url);
       } : undefined,
       onAcquire: () => {
@@ -282,6 +284,105 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     }
   }
 
+  async function postingAccess(url, adapter) {
+    try {
+      const posting = await allowPosting?.(url);
+      return posting && adapter && adapter !== 'playwright' ? { refusal: commitIssue('commit_adapter_unsupported') } : { posting };
+    } catch (error) {
+      return { refusal: { code: error.code, message: error.message } };
+    }
+  }
+
+  async function preparePosting(run, posting, data, staged, terminal) {
+    const { session } = run;
+    const control = finalControl(session.controls);
+    const rows = terminal.proof.filter(row => row.asked !== undefined || row.required);
+    if (terminal.error || terminal.gate || terminal.needs.length || !rows.length || rows.some(row => !row.match) ||
+        Object.entries(data).some(([key, value]) => value != null && !rows.some(row => row.key === key))) {
+      return { refusal: commitIssue('commit_proof_incomplete') };
+    }
+    if (!control) return { refusal: commitIssue('commit_form_unsupported') };
+    const expected = await session.target.proposePosting(control.node).catch(() => undefined);
+    const browserClock = { local: performance.now(), remote: expected?.time };
+    if (expected?.error) return { refusal: commitIssue(expected.error) };
+    if (!expected || expected.url !== posting.url || !Number.isFinite(browserClock.remote)) {
+      return { refusal: commitIssue('commit_form_unsupported') };
+    }
+    if (!postingEndpoint(posting, expected.endpoint)) return { refusal: commitIssue('commit_endpoint_not_allowlisted') };
+    // Each selected file must match a proved upload and the bytes copied for this run.
+    const files = expected.fields.filter(field => field[2] === 'file').flatMap(field => field[3])
+      .map(([name, size]) => JSON.stringify([name, size])).sort();
+    const provedFiles = rows.filter(row => row.kind === 'file upload')
+      .map(row => JSON.stringify([row.asked, row.file?.expected?.size])).sort();
+    const digestsMatch = expected.files.length === files.length && expected.files.every(file => {
+      const stagedFile = staged?.uploads.get(file.name);
+      return stagedFile?.size === file.size && stagedFile?.sha256 === file.sha256;
+    });
+    if (hash(files) !== hash(provedFiles) || !digestsMatch || files.length && expected.enctype !== 'multipart/form-data') {
+      return { refusal: commitIssue('commit_proof_incomplete') };
+    }
+    await step(run, { phase: 'stop', actions: [] });
+    const capture = await measured(() => engine.capture(session, { fullPage: true }));
+    const audit = await measured(() => engine.audit(session));
+    const safety = audit.value;
+    if (!capture.value || !safety?.verified || safety.approvedClicks || safety.approvedSubmits) {
+      return { refusal: commitIssue('commit_blocked') };
+    }
+    const image = await writeImage(run.id, run.sequence, capture);
+    if (!image.screenshot) return { refusal: commitIssue('commit_blocked') };
+    Object.assign(run.steps.at(-1)[2], image);
+    const proposal = { ...commitProposal(run.id, expected, rows, run.sequence), mode: 'dry' };
+    Object.assign(proposal.document, { enctype: expected.enctype, native: expected.native });
+    return { proposal, browserClock, safety, auditTiming: audit.timing };
+  }
+
+  async function postingRun(posting, data, request, kind, goal) {
+    const releaseSlot = approval.reserve();
+    let run, discard, retained, staged;
+    try {
+      staged = await stagePostingFiles(directory, data);
+      ({ run } = await open(posting.url, kind, request, 'playwright', undefined, undefined, posting, staged?.uploads));
+      const { session } = run;
+      if (staged) {
+        const release = session.release;
+        session.release = () => release().finally(staged.close);
+      }
+      const target = session.target;
+      let terminal = { proof: [], needs: [], needDetails: [], timings: {} };
+      let checked;
+      if (!target.postingChallenge) checked = { refusal: commitIssue('commit_adapter_unsupported') };
+      else if (await target.postingChallenge().catch(() => false)) checked = { refusal: commitIssue('captcha_interactive') };
+      else if (session.entry.html || session.error || session.gate) checked = { refusal: commitIssue('commit_form_unsupported') };
+      else {
+        terminal = await engine.fill(session, data, { model: bindingAsk ?? ask, onStep: entry => step(run, entry) });
+        checked = await preparePosting(run, posting, data, staged, terminal);
+      }
+      const { refusal, proposal, safety, auditTiming, browserClock } = checked;
+      const persist = async (safety, audit) => {
+        const status = proposal ? 'passed' : refusal?.code === 'captcha_interactive' ? 'finish_manually' :
+          !safety?.verified ? 'error' : terminal.needs.length ? 'needs' : 'partial';
+        const response = { runId: run.id, url: posting.url, goal, status, proof: terminal.proof, needs: terminal.needs,
+          needDetails: terminal.needDetails, safety, proposal, proposalRefusal: refusal, modelCalls: terminal.rounds?.filter(round => round.model).length ?? 0,
+          path: kind === 'do' ? [] : undefined, stop: proposal && { url: posting.url, step: 1, label: proposal.control.label, verified: true } };
+        const timings = await save(run, status, { ...response, timings: { ...terminal.timings, audit } },
+          refusal ? { runId: run.id, reason: refusal.message, code: refusal.code } : null);
+        return { ...response, timings };
+      };
+      if (!proposal) return await finish(run, persist);
+      discard = approval.hold(proposal, session, browserClock, releaseSlot, true);
+      const response = await persist(safety, auditTiming);
+      queueImages(run, run.failedImages.splice(0));
+      retained = true;
+      return response;
+    } finally {
+      if (!retained) {
+        if (discard) await discard();
+        else if (run) await engine.close(run.session).finally(releaseSlot);
+        else { await staged?.close(); releaseSlot(); }
+      }
+    }
+  }
+
   return {
     async approve(id) {
       await traces.flush();
@@ -368,12 +469,18 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     },
     async perform({ url, goal, data = {}, stopAt, schema, adapter }, request, task) {
       if (stopAt !== 'submit') throw badRequest('Set stopAt to "submit".');
-      validateData(data, 'dry');
+      validateData(data, 'dry', true);
       const site = describeUrl(url);
       const plan = navigationGoal(goal, data);
       const extraction = performSchema(schema, plan, goal);
       const fixture = !task && fixtureRegistry()?.page(site.url);
-      if (fixture && !plan.refused && fillsGoal(plan, goal)) return fixtureRun(fixture, data, request, adapter, 'do', goal, extraction);
+      if (fixture && !plan.refused && fillsGoal(plan, goal)) {
+        validateData(data, 'dry');
+        return fixtureRun(fixture, data, request, adapter, 'do', goal, extraction);
+      }
+      const permit = !task && !plan.refused && !extraction && fillsGoal(plan, goal) ? await postingAccess(site.url, adapter) : {};
+      if (permit.posting) return postingRun(permit.posting, data, request, 'do', goal);
+      validateData(data, 'dry');
       if (adapter !== undefined && adapter !== 'playwright' && !(hosted && adapter === 'hosted')) {
         throw badRequest('The do adapter requires a registered approval fixture.');
       }
@@ -397,7 +504,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
           response.proof.find(field => field.asked !== undefined && !field.match)?.reason;
         const failure = reason ? { runId: id, reason, kind: null } : null;
         const provedPlans = !task && response.status === 'passed' ? plans : [];
-        if (response.stop) response.proposalRefusal = proposalRefusal;
+        if (response.stop) response.proposalRefusal = permit.refusal ?? proposalRefusal;
         if (task) response.taskId = task.id;
         if (task && capture) {
           const image = await writeImage(id, steps.length, capture);
@@ -450,9 +557,16 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       return response;
     },
     async fill(url, data, mode, request, adapter) {
+      validateData(data, mode, true);
+      const site = describeUrl(url);
+      const fixture = fixtureRegistry()?.page(site.url);
+      if (fixture) {
+        validateData(data, mode);
+        return fixtureRun(fixture, data, request, adapter, 'fill');
+      }
+      const permit = await postingAccess(site.url, adapter);
+      if (permit.posting) return postingRun(permit.posting, data, request, 'fill');
       validateData(data, mode);
-      const fixture = fixtureRegistry()?.page(describeUrl(url).url);
-      if (fixture) return fixtureRun(fixture, data, request, adapter, 'fill');
       const { run } = await open(url, 'fill', request, adapter);
       const scope = planScope(url, data);
       const previous = store.latestPlan(scope);
@@ -465,7 +579,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
       const { proof, needs, needDetails, error, sections, rounds, cache, managed } = result;
       const repairs = managed?.repairs ?? [];
       const boundary = !error && !result.gate && finalControl(run.session.controls);
-      const refusal = boundary ? proposalRefusal : undefined;
+      const refusal = boundary ? permit.refusal ?? proposalRefusal : undefined;
       const timings = await finish(run, (safety, audit) => {
         const { status, failure } = disposition(result, safety, run.id);
         if (safety.verified && !error && run.fingerprint && managed) {

@@ -41,7 +41,7 @@ Run the example scripts from a checkout with `npm ci` complete.
 [Headless, attach a tab, dedicated profile, and hosted](docs/modes.md).
 
 - Hopper checks robots.txt for agent-selected pages and bulk reads.
-- Browser fences block public writes, and runs stop at submit.
-- Only registered loopback fixtures can submit with separate approval. [Threat model](docs/safety.md)
+- Dry runs stop before submit and block browser writes.
+- The dashboard can submit an explicitly allowlisted application after you review its proof and enter the separate approver credential. [Application approvals](docs/safety.md#application-approvals)
 
 [Quickstart](docs/quickstart.md) · [Concepts](docs/concepts.md) · [API](docs/api.md) · [MCP](docs/mcp.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md)

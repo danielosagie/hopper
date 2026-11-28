@@ -257,13 +257,14 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         throw error;
       }
     },
-    async createTarget({ fixture } = {}) {
+    async createTarget({ fixture, posting } = {}) {
       const { context, egress, close } = await openContext();
       try {
         await context.routeWebSocket('**/*', socket => socket.close());
         const page = await context.newPage();
         return await cdpTarget(playwrightCdp(await context.newCDPSession(page)), {
           close, egress, fixtureKey: fixture ? randomUUID() : undefined,
+          postingKey: posting && !egress ? randomUUID() : undefined,
         });
       } catch (error) {
         await close();
