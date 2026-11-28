@@ -1,7 +1,7 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { scoreRoles } from '../server/task-ranking.mjs';
 import { postingDetails } from '../server/task-postings.mjs';
-import { robotsAdmission } from '../src/robots.mjs';
+import { robotsAdmission, robotsUserAgent } from '../src/robots.mjs';
 import { swapReady } from '../src/timing.mjs';
 import { campaignLoads } from './campaign-loads.mjs';
 
@@ -47,7 +47,7 @@ for (const candidate of slugs) {
       await swapReady();
       await robots(feed);
       await campaign.reserve(feed, { purpose: 'Count eligible roles before choosing a fresh board' });
-      const response = await fetch(feed, { redirect: 'error', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'FormCompiler' } });
+      const response = await fetch(feed, { redirect: 'error', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': robotsUserAgent } });
       receipt.status = response.status;
       if (!response.ok) { await response.body?.cancel(); continue; }
       const roles = postingDetails(source, await response.json());

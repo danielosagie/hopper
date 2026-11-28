@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { appendFile, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -17,7 +18,7 @@ import { clock, pause, swapReady } from '../src/timing.mjs';
 import { launchExtension } from './support/extension.mjs';
 import { scoreForm } from './score-f17.mjs';
 
-const directory = (process.env.FC_F18_EVIDENCE ?? 'evidence/f18') + '/';
+const directory = (hopperEnv('HOPPER_F18_EVIDENCE') ?? 'evidence/f18') + '/';
 const read = file => readFile(directory + file, 'utf8');
 const readJson = async file => JSON.parse(await read(file));
 const reserve = (file, row) => appendFile(directory + file + '.jsonl', JSON.stringify(row) + '\n');
@@ -30,7 +31,7 @@ const profile = { ...JSON.parse(await readFile('fixtures/profile.json', 'utf8'))
   first: 'Taylor', last: 'Fixture', full: 'Taylor Fixture', email: 'form-compiler@example.com' };
 const used = new Map();
 const seenAdapters = new Set();
-for (const root of ['evidence', 'hosted/evidence']) {
+for (const root of ['evidence']) {
   for (const file of (await readdir(root, { recursive: true })).filter(file => file.endsWith('load-budget.jsonl'))) {
     for (const line of (await readFile(root + '/' + file, 'utf8')).trim().split('\n').filter(Boolean)) {
       const { url, adapter } = JSON.parse(line);

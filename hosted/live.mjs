@@ -3,13 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { appendFile, mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createClient } from '../sdk/index.mjs';
+import { createHopperClient } from '../sdk/index.mjs';
 import { startServer as headless } from '../server/index.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 import { startServer as hosted } from './serve.mjs';
 
-const output = process.argv[2] ?? 'hosted/evidence';
+const output = process.argv[2] ?? 'evidence/f15';
 const goals = [
   ['Grafana Labs', 'grafanalabs', '6107502004', '6103685004'],
   ['Reddit', 'reddit', '8131228', '8049901'],
@@ -56,7 +56,7 @@ try {
   boxed = await hosted({ directory: join(directory, 'hosted'), port: 0, maxSessions: 1 });
   plain = await headless({ directory: join(directory, 'headless'), port: 0, maxSessions: 1,
     model: false, migrate: false, resolveEntry: () => ({ admitDocument: admit, admitRead: admit }) });
-  const connect = async server => createClient({
+  const connect = async server => createHopperClient({
     baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim(),
   });
   const [remote, direct] = await Promise.all([connect(boxed), connect(plain)]);

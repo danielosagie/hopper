@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -120,8 +121,8 @@ test('the two browser adapters compile and prove the same forms and block writes
     assert.equal(otherTab.isClosed(), false);
   });
 
-  if (process.env.FC_EXTENSION_EVIDENCE) {
-    const path = process.env.FC_EXTENSION_EVIDENCE;
+  if (hopperEnv('HOPPER_EXTENSION_EVIDENCE')) {
+    const path = hopperEnv('HOPPER_EXTENSION_EVIDENCE');
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, JSON.stringify(report, null, 2) + '\n');
   }

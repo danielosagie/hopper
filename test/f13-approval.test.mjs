@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
@@ -83,7 +84,7 @@ test('dashboard reviews all field values and the full page before it can commit'
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1200, height: 1100 } });
-  await page.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
+  await page.addInitScript(value => sessionStorage.setItem('hopper-dashboard-token', value), token);
   await page.goto(server.url + '/#runs/' + proposal.id);
   const height = await page.evaluate(async ({ screenshot, token }) => {
     const response = await fetch(screenshot, { headers: { Authorization: 'Bearer ' + token } });
@@ -112,7 +113,7 @@ test('dashboard reviews all field values and the full page before it can commit'
   assert.ok(await view.getByText('Publish listing', { exact: true }).isVisible());
   const credential = view.getByLabel('Approver credential');
   const commit = view.getByRole('button', { name: 'Approve and commit' });
-  const screenshot = process.env.FC_DASHBOARD_EVIDENCE;
+  const screenshot = hopperEnv('HOPPER_DASHBOARD_EVIDENCE');
   if (screenshot) {
     await mkdir(dirname(screenshot), { recursive: true });
     await view.screenshot({ path: screenshot });

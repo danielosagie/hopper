@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -8,7 +9,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright';
-import { createClient } from '../../sdk/index.mjs';
+import { createHopperClient } from '../../sdk/index.mjs';
 import { startServer } from '../../server/index.mjs';
 import { pause, swapReady } from '../../src/timing.mjs';
 
@@ -23,7 +24,7 @@ await mkdir(output, { recursive: true });
 const scratch = await mkdtemp(join(tmpdir(), 'fc-headed-chromium-'));
 const profile = join(scratch, 'profile');
 const extension = join(scratch, 'extension');
-await cp(process.env.FC_EXTENSION_SOURCE ?? fileURLToPath(new URL('../../extension', import.meta.url)), extension, { recursive: true });
+await cp(hopperEnv('HOPPER_EXTENSION_SOURCE') ?? fileURLToPath(new URL('../../extension', import.meta.url)), extension, { recursive: true });
 const manifestPath = join(extension, 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const fixtureRoot = fileURLToPath(new URL('../../fixtures', import.meta.url));
@@ -46,9 +47,9 @@ const site = createServer((request, response) => {
   } else if (type === 'form') {
     loads.push({ test, time: now() });
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
-    response.end(`<!doctype html><title>Form Compiler resilience test</title>
+    response.end(`<!doctype html><title>Hopper resilience test</title>
       <style>body{font:24px system-ui;margin:48px;background:#eef3fa;color:#163258}input{font-size:24px}p{font-size:18px}</style>
-      <h1>Form Compiler resilience test</h1><p>Loopback-only canary with synthetic form data</p>
+      <h1>Hopper resilience test</h1><p>Loopback-only canary with synthetic form data</p>
       <form><label>Title <input name="title"></label> <button type="submit">Publish</button></form>
       <p id="status">Canary timer active</p>
       <script>
@@ -208,12 +209,12 @@ const report = { display, chromium: '', version: manifest.version, repeats, case
 try {
   service = await startServer({ directory: join(scratch, 'service'), port: 0, model: false, sessionIdleMs: 120000 });
   app = await launch();
-  if (!process.env.FC_DIAGNOSE_RELOAD) await enableDeveloperMode(app);
+  if (!hopperEnv('HOPPER_DIAGNOSE_RELOAD')) await enableDeveloperMode(app);
   report.chromium = app.browser.version();
   report.executable = app.executable;
   const id = await pair(app);
   report.pairing = 'Paired.';
-  const fc = createClient({ baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() });
+  const fc = createHopperClient({ baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() });
   const control = await app.context.newPage();
   if (manifest.action?.default_popup) {
     const worker = app.context.serviceWorkers().find(worker => worker.url().endsWith('/worker.js'));
@@ -299,8 +300,8 @@ try {
         const attempt = requests.get(requestId);
         if (attempt) failures.push({ ...attempt, error: errorText });
       });
-      const result = await session.act([{ id: title.id, op: 'fill', value: 'Form Compiler test' }]);
-      assert.equal(await page.locator('input').inputValue(), 'Form Compiler test');
+      const result = await session.act([{ id: title.id, op: 'fill', value: 'Hopper test' }]);
+      assert.equal(await page.locator('input').inputValue(), 'Hopper test');
       row.fill = result.actions?.[0]?.proof ?? 'Synthetic value read back from the working tab';
       const worker = await eventually(() => app.context.serviceWorkers().find(worker => worker.url() === 'chrome-extension://' + id + '/worker.js'), 'paired worker');
       const onWorker = candidate => {
@@ -425,7 +426,7 @@ try {
       const lastArrival = Math.max(row.lastEscapedArrivalMs ?? 0, row.reopenedDocumentMs?.at(-1) ?? 0);
       row.networkCutoffByMs = lastArrival === 0 ? 0 :
         closed === undefined ? null : Math.max(row.restoredTabAbsentByMs ?? row.closedMs, lastArrival);
-      if (!closed && name === 'reload' && process.env.FC_DIAGNOSE_RELOAD) {
+      if (!closed && name === 'reload' && hopperEnv('HOPPER_DIAGNOSE_RELOAD')) {
         const diagnostics = await app.context.newPage();
         await diagnostics.goto('chrome://extensions/?id=' + id);
         row.reloadDiagnostic = await diagnostics.evaluate(async id => {

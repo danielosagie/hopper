@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { rm, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -11,7 +12,7 @@ const out = 'evidence/f33';
 const log = row => console.log(JSON.stringify(row));
 const exec = promisify(execFile);
 const browser = await visionBrowser({ headed: true, paceMs: 1110, launchTimeout: 90000,
-  videoDir: process.env.FC_F33_VIDEO ?? '/tmp/fc-f33-video',
+  videoDir: hopperEnv('HOPPER_F33_VIDEO') ?? '/tmp/fc-f33-video',
   record: row => log(row.policy ? { robots: row.policy.url, status: row.policy.status } : row) });
 const tab = await browser.tab();
 const page = tab.page;
@@ -65,7 +66,7 @@ async function closeAnnouncement() {
 }
 async function search(query, first = false) {
   try {
-    if (!process.env.FC_F33_EARTH_DIRECT) {
+    if (!hopperEnv('HOPPER_F33_EARTH_DIRECT')) {
       await dismissTips();
       await click(179, 57);
       if (!first) await click(407, 57);
@@ -82,7 +83,7 @@ async function search(query, first = false) {
     if (!/Protected control/.test(error.message)) throw error;
   }
   const slug = () => decodeURIComponent(new URL(page.url()).pathname.split('/')[3] ?? '').replaceAll('+', ' ');
-  let until = Date.now() + (process.env.FC_F33_EARTH_DIRECT ? 0 : 4200);
+  let until = Date.now() + (hopperEnv('HOPPER_F33_EARTH_DIRECT') ? 0 : 4200);
   while (Date.now() < until && slug() !== query) {
     await tab.healthy();
     await wait(550);

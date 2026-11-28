@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { createHash } from 'node:crypto';
 import { appendFile, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -14,8 +15,8 @@ import { passBudget, pressureSlots } from '../server/task-timing.mjs';
 
 const clustered = process.argv.includes('--clustered');
 if (!process.env.DISPLAY || !clustered && process.env.DISPLAY !== ':0') throw Error('Use a dedicated display for the headed recording.');
-const scratch = process.env.FC_F20_SCRATCH ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
-const directory = resolve(process.env.FC_F20_EVIDENCE ?? 'evidence/f20');
+const scratch = hopperEnv('HOPPER_F20_SCRATCH') ?? await mkdtemp(join(tmpdir(), 'fc-f20-live-'));
+const directory = resolve(hopperEnv('HOPPER_F20_EVIDENCE') ?? 'evidence/f20');
 const followup = process.argv.includes('--followup');
 const prefilled = clustered || process.argv.includes('--prefilled');
 const continued = prefilled && process.argv.includes('--continue');
@@ -25,7 +26,7 @@ const campaign = prefilled ? await campaignLoads(join(directory, 'load-budget.js
 await mkdir(scratch, { recursive: true });
 const boardInput = join(directory, 'task.json');
 const record = resolve(scratch, 'video');
-const state = process.env.FC_F20_STATE ?? resolve(scratch, 'state');
+const state = hopperEnv('HOPPER_F20_STATE') ?? resolve(scratch, 'state');
 const json = async name => JSON.parse(await readFile(join(directory, name), 'utf8'));
 const save = (name, data) => writeFile(join(directory, name), JSON.stringify(data, null, 2) + '\n');
 const append = (name, data) => appendFile(join(directory, name), JSON.stringify(data) + '\n');
@@ -35,7 +36,7 @@ console.log('Scratch:', scratch);
 
 const ledgers = new Set();
 const used = new Map();
-if (!campaign) for (const root of ['../fc/evidence', '../fc/hosted/evidence', '../fc-extsafe/evidence', '../fc-service/evidence']) {
+if (!campaign) for (const root of ['../fc/evidence', '../fc-extsafe/evidence', '../fc-service/evidence']) {
   for (const file of (await readdir(root, { recursive: true })).filter(file => file.endsWith('load-budget.jsonl'))) {
     const raw = await readFile(join(root, file), 'utf8');
     const hash = createHash('sha256').update(raw).digest('hex');

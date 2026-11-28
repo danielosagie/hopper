@@ -1,12 +1,12 @@
 # Form compiler F5
 
-The site map completed 14 replays with every step matched. All 14 made zero model calls and finished under 3 s excluding document loads. Median processing time was 0.581 s and median document load time was 0.519 s. [Run receipts](evidence/f5/goals.jsonl)
+The site map completed 14 replays with every step matched. All 14 made zero model calls and finished under 3 s excluding document loads. Median processing time was 0.581 s and median document load time was 0.519 s. [Run receipts](../../evidence/f5/goals.jsonl)
 
 ## Page kinds and view sizes
 
-The compiler reads visible elements from CDP snapshots and numbers eligible links, GET searches, pagination links, menus and tabs. It folds repeated rows into a template with a count, the first four rows and the first title match when it falls later. The planner can still match a row outside those examples. The page kind hashes the host family, normalized URL pattern and structural flags. Company slugs, posting IDs, form values and search parameter values stay out of the kind. [Page compiler](src/page-view.mjs)
+The compiler reads visible elements from CDP snapshots and numbers eligible links, GET searches, pagination links, menus and tabs. It folds repeated rows into a template with a count, the first four rows and the first title match when it falls later. The planner can still match a row outside those examples. The page kind hashes the host family, normalized URL pattern and structural flags. Company slugs, posting IDs, form values and search parameter values stay out of the kind. [Page compiler](../../src/page-view.mjs)
 
-The table counts sampled states with a compiled view, including failed routes and verification passes. Token counts use o200k_base. HTML is rendered document markup and AX is Playwright's accessibility snapshot. The compact column counts the numbered text. The JSON response also carries link references and application field labels. [Receipts](evidence/f5/goals.jsonl)
+The table counts sampled states with a compiled view, including failed routes and verification passes. Token counts use o200k_base. HTML is rendered document markup and AX is Playwright's accessibility snapshot. The compact column counts the numbered text. The JSON response also carries link references and application field labels. [Receipts](../../evidence/f5/goals.jsonl)
 
 | Family | Kind | URL pattern | Samples | Compact median and range | HTML median | AX median |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -44,7 +44,7 @@ The table counts sampled states with a compiled view, including failed routes an
 
 ## Live goals
 
-Each cell gives outcome, then total/document load/processing seconds, one-minute host load at start and end, action steps, model calls, matching map steps over attempted steps, compact tokens in page order, and document load numbers in request order. The document load clock spans browser navigation through DOM readiness. Processing excludes that clock and HTML and AX token diagnostics. Redirect hops count as document loads. The receipts include per-stage timings and I/O pressure. Cold runs bypassed map lookup and still wrote observed edges. Cross-company first visits enabled the map. [Receipts](evidence/f5/goals.jsonl), [load ledger](evidence/f5/load-budget.jsonl)
+Each cell gives outcome, then total/document load/processing seconds, one-minute host load at start and end, action steps, model calls, matching map steps over attempted steps, compact tokens in page order, and document load numbers in request order. The document load clock spans browser navigation through DOM readiness. Processing excludes that clock and HTML and AX token diagnostics. Redirect hops count as document loads. The receipts include per-stage timings and I/O pressure. Cold runs bypassed map lookup and still wrote observed edges. Cross-company first visits enabled the map. [Receipts](../../evidence/f5/goals.jsonl), [load ledger](../../evidence/f5/load-budget.jsonl)
 
 | Goal | First visit | Map replay |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Each cell gives outcome, then total/document load/processing seconds, one-minute
 - Lever. The saved Wealthfront route matched both steps on Palantir, Zoox and CMGX. SEP matched both on its first visit. The posting and application are separate GET pages.
 - Ashby. Replay matched both links at hex, workos, claylabs. The application routes loaded as shells without the form fields. Ashby contributed zero rendered applications to the target.
 
-The planner resolves a stored locator in the current document and checks the next page kind. It ranks mapped paths by distance to a previously reached goal. If the current view has no reusable action or applicable rule, one schema-constrained model call can choose a numbered action. [Planner](server/navigation.mjs), [site map data](evidence/f5/site-map.json)
+The planner resolves a stored locator in the current document and checks the next page kind. It ranks mapped paths by distance to a previously reached goal. If the current view has no reusable action or applicable rule, one schema-constrained model call can choose a numbered action. [Planner](../../server/navigation.mjs), [site map data](../../evidence/f5/site-map.json)
 
 ## Navigate API
 
@@ -127,20 +127,20 @@ const run = await fc.navigate(
 console.log(run.status, run.runId, run.view?.url, run.path, run.modelCalls);
 ```
 
-The response includes `view`, `path`, `pages`, `reached`, `modelCalls`, `timings`, `map`, `safety` and `runId`. `GET /v1/runs/:id` opens the stored trace. `GET /v1/site-map` returns transitions and recent navigation runs. The dashboard opens the run trace from the Site map page. [SDK](sdk/index.mjs), [dashboard screenshot](evidence/f5/site-map.png)
+The response includes `view`, `path`, `pages`, `reached`, `modelCalls`, `timings`, `map`, `safety` and `runId`. `GET /v1/runs/:id` opens the stored trace. `GET /v1/site-map` returns transitions and recent navigation runs. The dashboard opens the run trace from the Site map page. [SDK](../../sdk/index.mjs), [dashboard screenshot](../../evidence/f5/site-map.png)
 
 ## Safety and load budget
 
 The ledger records 186 document load reservations across 90 URLs. The highest URL count was 3. The runner spaces document loads on each origin by at least 900 ms during a pass. It checks robots before each document and dynamic read. It checks HTTP redirects before loading their targets. It stops on account and verification gates. The local Qwen server shut down after the benchmark.
 
-The browser builds GET search URLs from observed forms and opens public application links using GET. It leaves forms untouched and closes the request fence while opening a menu or tab. The 89 goal receipts recorded zero released writes, zero commit clicks and zero submissions. Offline tests verify that a POST form and a redirect to a protected purchase URL never reach the server. [Browser guard](src/navigation-guard.mjs), [robots receipts](evidence/f5/robots.jsonl), [denied paths](evidence/f5/denials.jsonl), [load ledger](evidence/f5/load-budget.jsonl)
+The browser builds GET search URLs from observed forms and opens public application links using GET. It leaves forms untouched and closes the request fence while opening a menu or tab. The 89 goal receipts recorded zero released writes, zero commit clicks and zero submissions. Offline tests verify that a POST form and a redirect to a protected purchase URL never reach the server. [Browser guard](../../src/navigation-guard.mjs), [robots receipts](../../evidence/f5/robots.jsonl), [denied paths](../../evidence/f5/denials.jsonl), [load ledger](../../evidence/f5/load-budget.jsonl)
 
 ## What broke
 
-- Ashby's initial HTML contained the job data, but Chromium classified the Vite manifest as an `other` resource. Allowing the specific CDN manifest over GET restored the job board and posting. Hex, Perplexity, WorkOS and Clay reached a public application URL. Each returned a shell without form fields when the guard blocked POST. Ashby's robots rules disallow its `/api/` paths. [Browser diagnostics](evidence/f5/ashby-follow-up.json), [robots rules](https://jobs.ashbyhq.com/robots.txt)
-- eBay's robots file requires permission for automated access. Both search terms recorded zero document loads. New York Craigslist rendered its for-sale page without an eligible GET search field in the compiled view. The run stopped there. [eBay robots.txt](https://www.ebay.com/robots.txt), [live receipts](evidence/f5/goals.jsonl)
-- eCrater returned search results and then HTTP 403 at the first listing. Mercari returned a verification page at its home URL. Pinkbike's robots file returned HTTP 403. Bonanza disallowed its search endpoint. BikeZap returned a category page and no public listing for the query. The earlier planner revisited its search URL until the load budget stopped it. The final guard refuses a second load of the same document in one run. [Live receipts](evidence/f5/goals.jsonl), [robots decisions](evidence/f5/denials.jsonl)
-- Several Greenhouse URLs redirected to company-owned career pages. They did not share the hosted board's structure. The first two pilot runs also hit a SQLite error when saving a navigation run without a form fingerprint. The service now stores a null fingerprint for navigation runs. The pilot visits remain in the load ledger. [Pilot receipts](evidence/f5/pilot.jsonl), [store](server/store.mjs)
+- Ashby's initial HTML contained the job data, but Chromium classified the Vite manifest as an `other` resource. Allowing the specific CDN manifest over GET restored the job board and posting. Hex, Perplexity, WorkOS and Clay reached a public application URL. Each returned a shell without form fields when the guard blocked POST. Ashby's robots rules disallow its `/api/` paths. [Browser diagnostics](../../evidence/f5/ashby-follow-up.json), [robots rules](https://jobs.ashbyhq.com/robots.txt)
+- eBay's robots file requires permission for automated access. Both search terms recorded zero document loads. New York Craigslist rendered its for-sale page without an eligible GET search field in the compiled view. The run stopped there. [eBay robots.txt](https://www.ebay.com/robots.txt), [live receipts](../../evidence/f5/goals.jsonl)
+- eCrater returned search results and then HTTP 403 at the first listing. Mercari returned a verification page at its home URL. Pinkbike's robots file returned HTTP 403. Bonanza disallowed its search endpoint. BikeZap returned a category page and no public listing for the query. The earlier planner revisited its search URL until the load budget stopped it. The final guard refuses a second load of the same document in one run. [Live receipts](../../evidence/f5/goals.jsonl), [robots decisions](../../evidence/f5/denials.jsonl)
+- Several Greenhouse URLs redirected to company-owned career pages. They did not share the hosted board's structure. The first two pilot runs also hit a SQLite error when saving a navigation run without a form fingerprint. The service now stores a null fingerprint for navigation runs. The pilot visits remain in the load ledger. [Pilot receipts](../../evidence/f5/pilot.jsonl), [store](../../server/store.mjs)
 
 ## Next build
 
@@ -151,5 +151,5 @@ The browser builds GET search URLs from observed forms and opens public applicat
 
 - `265387d` merges F3 into F4 and preserves the F4 file-selection proof and binding schema. The merged suite passed 24 tests.
 - `2f95eb0` adds navigation, the SQLite site map, the dashboard, the benchmark runner and the navigation tests.
-- The final `npm test` passed all 27 tests in 37.09 s. An earlier run concurrent with the live benchmark missed a blocked upload request in the F4 fixture. The final suite ran after the live browser jobs ended. [Test log](evidence/f5/tests.log)
-- The benchmark receipts include the early runs and later fixes. The verification rows rerun the final route checks for Greenhouse, Lever and MDN. [Receipts](evidence/f5/goals.jsonl)
+- The final `npm test` passed all 27 tests in 37.09 s. An earlier run concurrent with the live benchmark missed a blocked upload request in the F4 fixture. The final suite ran after the live browser jobs ended. [Test log](../../evidence/f5/tests.log)
+- The benchmark receipts include the early runs and later fixes. The verification rows rerun the final route checks for Greenhouse, Lever and MDN. [Receipts](../../evidence/f5/goals.jsonl)

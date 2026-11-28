@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,7 +47,7 @@ if (process.argv.includes('--fixtures')) {
   const exact = groupQuestions(fixtures);
   const batches = questionBatches(exact);
   const previous = [];
-  const scratch = process.env.FC_F24_SCORE_SCRATCH ?? '/tmp/fc-f24-fixture-score';
+  const scratch = hopperEnv('HOPPER_F24_SCORE_SCRATCH') ?? '/tmp/fc-f24-fixture-score';
   mkdirSync(scratch, { recursive: true });
   const model = await startLocal({ logPath: join(scratch, 'model.log') });
   try {

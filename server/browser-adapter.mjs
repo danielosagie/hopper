@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { cdpTarget } from './cdp-target.mjs';
@@ -11,7 +12,7 @@ import { pause } from '../src/timing.mjs';
 
 export async function launch(args = [], headed = false) {
   const { chromium } = await import('playwright');
-  return chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath: process.env.FC_CHROMIUM,
+  return chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath: hopperEnv('HOPPER_CHROMIUM'),
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
       '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });

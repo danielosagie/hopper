@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,7 +12,7 @@ import { bindingRequest } from '../../src/model.mjs';
 import { createEngine } from '../../server/engine.mjs';
 import { finalControl } from '../../server/perform.mjs';
 
-const scratch = process.env.FC_F14_SCOUT_SCRATCH;
+const scratch = hopperEnv('HOPPER_F14_SCOUT_SCRATCH');
 const content = await readFile(resolve(scratch, 'f14-content.js'), 'utf8');
 const runtime = pathToFileURL(resolve(scratch, 'f14-worker.mjs'));
 const world = 'F14 Scout content';

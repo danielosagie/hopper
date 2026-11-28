@@ -8,11 +8,11 @@ import { startLocal } from '../src/model.mjs';
 
 test('managed inference uses a private socket and a random in-memory API key', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'fc-model-test-'));
-  const previous = process.env.FC_LLAMA_HOME;
-  process.env.FC_LLAMA_HOME = directory;
+  const previous = process.env.HOPPER_LLAMA_HOME;
+  process.env.HOPPER_LLAMA_HOME = directory;
   t.after(async () => {
-    if (previous === undefined) delete process.env.FC_LLAMA_HOME;
-    else process.env.FC_LLAMA_HOME = previous;
+    if (previous === undefined) delete process.env.HOPPER_LLAMA_HOME;
+    else process.env.HOPPER_LLAMA_HOME = previous;
     await rm(directory, { recursive: true, force: true });
   });
   const bin = join(directory, 'bin', 'llama-b12814');

@@ -30,7 +30,8 @@ let retry;
 let pairing;
 let browsing = false;
 let commands = Promise.resolve();
-const groupPrefix = 'Form Compiler ';
+const groupPrefix = 'Hopper ';
+const groupPrefixes = [groupPrefix, 'Form Compiler '];
 
 function queue(operation) {
   const next = commands.then(() => operation());
@@ -71,8 +72,8 @@ async function ownedTabs({ ownership, session }) {
   const ids = new Set();
   if (Number.isInteger(workingId)) ids.add(workingId);
   if (owned && validNonce(owned.marker)) {
-    const title = groupPrefix + owned.marker;
-    for (const group of await chrome.tabGroups.query({ title })) {
+    const groups = await Promise.all(groupPrefixes.map(prefix => chrome.tabGroups.query({ title: prefix + owned.marker })));
+    for (const group of groups.flat()) {
       for (const tab of await chrome.tabs.query({ groupId: group.id })) ids.add(tab.id);
     }
     const tab = Number.isInteger(owned.id) ? await chrome.tabs.get(owned.id).catch(() => null) : null;
@@ -83,7 +84,7 @@ async function ownedTabs({ ownership, session }) {
 }
 
 async function removeOrphanGroup({ id, title }) {
-  if (!title?.startsWith(groupPrefix) || !validNonce(title.slice(groupPrefix.length))) return;
+  if (!groupPrefixes.some(prefix => title?.startsWith(prefix) && validNonce(title.slice(prefix.length)))) return;
   const tabs = await chrome.tabs.query({ groupId: id });
   await Promise.all(tabs.filter(tab => !tabById(tab.id)).map(tab => remove(tab.id)));
 }
@@ -351,7 +352,7 @@ function connect(settings, attempt = 0) {
     peer.addEventListener('open', () => clear({ method: 'hello', client }), { once: true });
     peer.addEventListener('close', () => {
       clearTimeout(timeout);
-      reject(Error('Could not authenticate the Form Compiler service.'));
+      reject(Error('Could not authenticate the Hopper service.'));
     }, { once: true });
     peer.addEventListener('message', async event => {
       if (socket !== peer) return;

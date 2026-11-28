@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { appendFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -8,8 +9,8 @@ import { readUrl } from '../src/navigation-guard.mjs';
 import { robotsAdmission } from '../src/robots.mjs';
 import { clock, pause, swapReady } from '../src/timing.mjs';
 
-const output = process.env.FC_F10_EVIDENCE ?? 'evidence/f10';
-const cases = process.env.FC_LIVE_CASES ? JSON.parse(await readFile(process.env.FC_LIVE_CASES, 'utf8')) : [
+const output = hopperEnv('HOPPER_F10_EVIDENCE') ?? 'evidence/f10';
+const cases = hopperEnv('HOPPER_LIVE_CASES') ? JSON.parse(await readFile(hopperEnv('HOPPER_LIVE_CASES'), 'utf8')) : [
   ['Vercel', 'greenhouse', 'https://job-boards.greenhouse.io/vercel/jobs/6270483004'],
   ['Wealthfront', 'lever', 'https://jobs.lever.co/wealthfront/eccc8bc6-81e4-4d43-af11-b246ba28c56e/apply'],
   ['Figma', 'greenhouse', 'https://job-boards.greenhouse.io/figma/jobs/6233040004'],

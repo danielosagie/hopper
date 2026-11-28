@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { chromium } from 'playwright';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -8,8 +9,8 @@ import { leadCsv, saveLeads } from '../../src/lead-evidence.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 import { visionBrowser } from '../../src/vision-browser.mjs';
 
-const out = process.env.FC_F30_EVIDENCE || 'evidence/f30';
-const videoDir = process.env.FC_F30_VIDEO || '/tmp/fc-f30-live';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const logger = record => console.log(JSON.stringify(record));
 const candidates = JSON.parse(await readFile(new URL('./leads-input.json', import.meta.url)));
 const osmData = JSON.parse(await readFile(join(out, 'overpass.json')));
@@ -34,7 +35,7 @@ try {
     args: ['--ozone-platform=x11', '--window-size=1220,900'] });
   const context = await dashboard.newContext({ viewport: { width: 1200, height: 780 }, recordVideo: { dir: videoDir, size: { width: 1200, height: 780 } } });
   const panel = await context.newPage();
-  await panel.addInitScript(token => sessionStorage.setItem('fc-dashboard-token', token), credential);
+  await panel.addInitScript(token => sessionStorage.setItem('hopper-dashboard-token', token), credential);
   await panel.goto(service.url + '/#leads');
   logger({ started: Date.now(), pressure: await hostPressure() });
   for (const candidate of candidates) {

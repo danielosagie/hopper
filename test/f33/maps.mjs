@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { visionBrowser } from '../../src/vision-browser.mjs';
@@ -5,7 +6,7 @@ import { robotsAdmission } from '../../src/robots.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
 const out = 'evidence/f33';
-const videoDir = process.env.FC_F33_VIDEO ?? '/tmp/fc-f33-video';
+const videoDir = hopperEnv('HOPPER_F33_VIDEO') ?? '/tmp/fc-f33-video';
 const query = 'https://www.google.com/maps?q=specialty+coffee+roasters+Atlanta';
 const log = row => console.log(JSON.stringify(row));
 const admit = robotsAdmission({ record: ({ url, status }) => log({ robots: url, status }) });

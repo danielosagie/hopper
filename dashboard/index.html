@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Form Compiler</title>
+  <title>Hopper</title>
   <link rel="stylesheet" href="/dashboard.css">
   <script type="module" src="/dashboard.mjs"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#sites">Form Compiler</a>
+    <a class="brand" href="#sites">Hopper</a>
     <nav aria-label="Main navigation"><a href="#sites">Sites</a><a href="#site-map">Site map</a><a href="#runs">Runs</a><a href="#tasks">Tasks</a><a href="#leads">Leads</a></nav>
     <button id="lock" type="button" hidden>Lock dashboard</button>
   </header>
@@ -19,7 +19,7 @@
       <label for="token">Local bearer token</label>
       <input id="token" type="password" autocomplete="off" required>
       <button type="submit">Open</button>
-      <p>Use the token file at the path shown by <code>fc serve</code>.</p>
+      <p>Use the token file at the path shown by <code>hopper serve</code>.</p>
     </form>
     <p id="message" role="status" hidden></p>
     <div id="screen"></div>

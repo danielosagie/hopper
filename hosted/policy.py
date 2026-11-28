@@ -20,7 +20,7 @@ from mitmproxy import http
 
 RUNTIME = Path("/run/fc")
 PROXY_PORT = 8080
-FIXTURES = os.environ.get("FC_HOSTED_FIXTURES") == "1"
+FIXTURES = os.environ.get("HOPPER_HOSTED_FIXTURES") == "1"
 FIXTURE_HOSTS = {"fixture.test", "receiver.test"}
 DOMAIN = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}$")
 PROTECTED_HOST = re.compile(r"(?:^|[.-])(?:auth|login|signin|accounts|captcha|recaptcha|hcaptcha|challenges|turnstile)(?:[.-]|$)")
@@ -139,7 +139,7 @@ def read_robots(scheme, host, port):
         request = http_client.HTTPConnection(host, port, timeout=4)
     request._create_connection = lambda _target, *args: socket.create_connection((address, port), *args)
     try:
-        request.request("GET", "/robots.txt", headers={"User-Agent": "FormCompiler"})
+        request.request("GET", "/robots.txt", headers={"User-Agent": "Hopper"})
         response = request.getresponse()
         receipt("allow", "robots-fetch", method="GET",
                 url=f"{scheme}://{host}/robots.txt", status=response.status)
@@ -167,12 +167,14 @@ def robots_rules(data):
             groups[-1][0].append(value.lower())
         elif key in ("allow", "disallow") and groups:
             groups[-1][1].append((key == "allow", value))
-    exact = [rules for agents, rules in groups if "formcompiler" in agents]
-    rules = exact or [rules for agents, rules in groups if "*" in agents]
-    return sorted(((len(value.rstrip("$").replace("*", "")), allow, re.compile(
+    exact = [rules for agents, rules in groups if "hopper" in agents]
+    legacy = [rules for agents, rules in groups if "formcompiler" in agents]
+    wildcard = [rules for agents, rules in groups if "*" in agents]
+    sets = [exact, legacy] if exact else [legacy or wildcard]
+    return [sorted(((len(value.rstrip("$").replace("*", "")), allow, re.compile(
         "^" + ".*".join(re.escape(robots_path(piece)) for piece in value.rstrip("$").split("*")) +
         ("$" if value.endswith("$") else ""))) for group in rules for allow, value in group if value),
-        key=lambda rule: (rule[0], rule[1]), reverse=True)
+        key=lambda rule: (rule[0], rule[1]), reverse=True) for rules in sets]
 
 
 def robots_path(value):
@@ -234,7 +236,7 @@ class Policy:
         if isinstance(rules, bool):
             return rules
         path = robots_path(url.path + ("?" + url.query if url.query else ""))
-        return next((allow for _, allow, pattern in rules if pattern.search(path)), True)
+        return all(next((allow for _, allow, pattern in group if pattern.search(path)), True) for group in rules)
 
     async def command(self, reader, writer):
         try:

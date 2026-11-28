@@ -4,6 +4,7 @@ import { open } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { hopperEnv } from '../../src/env.mjs';
 
 const exec = promisify(execFile);
 const pinHeader = '// fc-learner-sha: ';
@@ -26,7 +27,7 @@ export async function checkLearnerPin(bundle, root, timeout = FC_LEARNER_STARTUP
   const { stdout } = await exec('git', ['rev-parse', 'HEAD'], { cwd: root, timeout, windowsHide: true });
   const expected = stdout.trim();
   if (actual !== expected)
-    throw Object.assign(new Error(`FC_LEARNER_PIN_MISMATCH: Bundle uses fc ${actual}, checkout is ${expected}.`), {
+    throw Object.assign(new Error(`FC_LEARNER_PIN_MISMATCH: Bundle uses Hopper ${actual}, checkout is ${expected}.`), {
       code: 'FC_LEARNER_PIN_MISMATCH', expected, actual,
     });
   return actual;
@@ -86,8 +87,9 @@ export function waitForLearner(child, startedAt, { limitMs = FC_LEARNER_STARTUP_
 async function main(args) {
   if (args.length && (args[0] !== '--' || !args[1]))
     throw new Error('Usage: node integrations/tray/start-learner.mjs [-- <command> [args...]]');
-  if (!process.env.ANORHA_FC_ROOT) throw new Error('Set ANORHA_FC_ROOT to the fc checkout.');
-  const root = resolve(process.env.ANORHA_FC_ROOT);
+  const checkout = hopperEnv('ANORHA_HOPPER_ROOT', 'ANORHA_FC_ROOT');
+  if (!checkout) throw new Error('Set ANORHA_HOPPER_ROOT to the Hopper checkout.');
+  const root = resolve(checkout);
   const bundle = join(root, 'build', 'fc-learner.mjs');
   const startedAt = performance.now();
   const elapsed = () => Math.round(performance.now() - startedAt);

@@ -1,3 +1,4 @@
+import { hopperEnv } from './env.mjs';
 import { appendFile, mkdir, open, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { getEncoding } from 'js-tiktoken';
 import { emptyCache, launch, remember, run } from './browser.mjs';
@@ -10,11 +11,11 @@ if (modes.some(mode => !['local', 'opus', 'cache', 'probe'].includes(mode))) thr
 const selection = args.find(arg => arg.startsWith('--only='))?.split('=')[1]?.split(',');
 const f4 = args.includes('--f4');
 const laneDir = f4 ? 'evidence/f4' : 'evidence/f2';
-const evidenceDir = process.env.FC_EVIDENCE ?? laneDir;
+const evidenceDir = hopperEnv('HOPPER_EVIDENCE') ?? laneDir;
 const ledgerFile = laneDir + '/load-budget.jsonl';
-const localModel = process.env.FC_LOCAL_MODEL === 'qwen35' ? qwen35 : qwen3;
+const localModel = hopperEnv('HOPPER_LOCAL_MODEL') === 'qwen35' ? qwen35 : qwen3;
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
-const corpus = (await json(process.env.FC_CORPUS ?? `fixtures/corpus-${f4 ? 'f4' : 'f2'}.json`)).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
+const corpus = (await json(hopperEnv('HOPPER_CORPUS') ?? `fixtures/corpus-${f4 ? 'f4' : 'f2'}.json`)).filter(entry => !selection || selection.some(s => entry.id.includes(s)));
 const profile = await json('fixtures/profile.json');
 const items = await json('fixtures/items.json');
 const poshmark = await json('fixtures/items-f2-poshmark.json');

@@ -1,6 +1,6 @@
 # Form Compiler F12
 
-Playwright and the Chrome extension each committed one synthetic listing and one synthetic application to the service's 127.0.0.1 fixtures. Each dry run released zero writes. Each commit released exactly one POST with the proved values. The median traced fill stayed above the F8 budget on both adapters. [Approval receipts](evidence/f12/approvals.json), [timing receipts](evidence/f12/timings-f12.jsonl)
+Playwright and the Chrome extension each committed one synthetic listing and one synthetic application to the service's 127.0.0.1 fixtures. Each dry run released zero writes. Each commit released exactly one POST with the proved values. The median traced fill stayed above the F8 budget on both adapters. [Approval receipts](../../evidence/f12/approvals.json), [timing receipts](../../evidence/f12/timings-f12.jsonl)
 
 ## Approval flow
 
@@ -8,7 +8,7 @@ A dry run returns a proposal when it stops at a commit control and has a screens
 
 The fixture session stays frozen for up to 60 seconds. The approval endpoint issues one token per proposal, valid for 15 seconds or until the session expires, whichever comes first. SQLite stores the token hash. The commit endpoint consumes the token before it asks the browser to recheck the URL, fingerprint, control, and values. Concurrent callers using the same token race on one SQLite update.
 
-The document-start guard clicks the retained control once, captures its native submit event, and checks the values again. It prevents the default submit. The service waits for the fenced browser teardown and audit. It then sends one direct POST to the registered fixture endpoint and records the response. That request uses the same 127.0.0.1 listener and port as the service. The relay has no redirect or retry. The normal service starts with fixtures disabled, and the non-loopback flag has no HTTP, CLI, or environment override. [Approval API](server/approvals.mjs), [fixture server](server/approval-fixtures.mjs), [browser guard](extension/fixture-policy.js), [threat model](THREAT-MODEL.md)
+The document-start guard clicks the retained control once, captures its native submit event, and checks the values again. It prevents the default submit. The service waits for the fenced browser teardown and audit. It then sends one direct POST to the registered fixture endpoint and records the response. That request uses the same 127.0.0.1 listener and port as the service. The relay has no redirect or retry. The normal service starts with fixtures disabled, and the non-loopback flag has no HTTP, CLI, or environment override. [Approval API](../../server/approvals.mjs), [fixture server](../../server/approval-fixtures.mjs), [browser guard](../../extension/fixture-policy.js), [threat model](../../THREAT-MODEL.md)
 
 ### Example requests and responses
 
@@ -85,7 +85,7 @@ HTTP/1.1 409 Conflict
 {"error":{"code":"approval_used","message":"The approval token has already been used."}}
 ```
 
-The last response comes from repeating the commit request. The run detail shows the proposal, approval time and expiry, each commit result, and the recorded network outcome. The approval token stays out of the trace. [Dashboard](dashboard/dashboard.mjs), [integration tests](test/f12-approval.test.mjs)
+The last response comes from repeating the commit request. The run detail shows the proposal, approval time and expiry, each commit result, and the recorded network outcome. The approval token stays out of the trace. [Dashboard](../../dashboard/dashboard.mjs), [integration tests](../../test/f12-approval.test.mjs)
 
 ## End-to-end results
 
@@ -96,7 +96,7 @@ The last response comes from repeating the commit request. The run detail shows 
 | Chrome extension | Listing | `/v1/fill` | Title, description, price and blank SKU | 0 | 1, HTTP 204 |
 | Chrome extension | Application | `/v1/do` | First name, last name, email and portfolio URL | 0 | 1, HTTP 204 |
 
-The extension paired with a disposable Chrome 148.0.7778.96 profile. The worker kept its all-resource DNR block installed while the tab was frozen and through removal. In each run the browser audit recorded one approved click, one captured native submit, and zero released tab writes. During the full test suite, the listing and application rechecks and clicks took 69.66 ms and 224.50 ms. Their teardown audits took 19.11 ms and 53.63 ms. The fixture server received exactly the values in the receipt. The integration test opened the application run in the dashboard and verified that the committed result and replay refusal appeared together. [Browser and server receipts](evidence/f12/approvals.json), [adapter parity and fence probes](evidence/f12/parity.json)
+The extension paired with a disposable Chrome 148.0.7778.96 profile. The worker kept its all-resource DNR block installed while the tab was frozen and through removal. In each run the browser audit recorded one approved click, one captured native submit, and zero released tab writes. During the full test suite, the listing and application rechecks and clicks took 69.66 ms and 224.50 ms. Their teardown audits took 19.11 ms and 53.63 ms. The fixture server received exactly the values in the receipt. The integration test opened the application run in the dashboard and verified that the committed result and replay refusal appeared together. [Browser and server receipts](../../evidence/f12/approvals.json), [adapter parity and fence probes](../../evidence/f12/parity.json)
 
 ## Refusals
 
@@ -116,13 +116,13 @@ The extension paired with a disposable Chrome 148.0.7778.96 profile. The worker 
 | Direct POST to the fixture without the relay secret | HTTP 403 | 0 |
 | `/v1/submit` with a malformed body | HTTP 403 | 0 |
 
-The full suite passed 74 tests. The earlier F9 and F11 safety tests passed without changes. Five offline fixture forms matched across the adapters on initial and final views, fingerprints, and field proof. The existing live loopback probe blocked native submit and synthetic upload on both adapters. [Test log](evidence/f12/tests.log), [parity receipt](evidence/f12/parity.json)
+The full suite passed 74 tests. The earlier F9 and F11 safety tests passed without changes. Five offline fixture forms matched across the adapters on initial and final views, fingerprints, and field proof. The existing live loopback probe blocked native submit and synthetic upload on both adapters. [Test log](../../evidence/f12/tests.log), [parity receipt](../../evidence/f12/parity.json)
 
 ## Latency
 
-The benchmark replayed the same five offline fixtures six times per adapter and revision. Each adapter proved 90 fields across 30 fills. The same Facebook photo remained unproved because the site supplied no selection UI. Every benchmark fill reported a verified dry audit and zero writes. F11 is `dbdbee3` with timing observers applied. F12 includes the transport changes. Start load is the median of the one-minute host load in the receipt. The raw receipts also include I/O pressure. [F8 receipts](evidence/f10/timings-f8.jsonl), [F11 profile](evidence/f12/timings-f11-profile.jsonl), [F12 profile](evidence/f12/timings-f12.jsonl), [benchmark](test/measure-f10.mjs), [F11 profiler patch](evidence/f12/f11-profiler.patch)
+The benchmark replayed the same five offline fixtures six times per adapter and revision. Each adapter proved 90 fields across 30 fills. The same Facebook photo remained unproved because the site supplied no selection UI. Every benchmark fill reported a verified dry audit and zero writes. F11 is `dbdbee3` with timing observers applied. F12 includes the transport changes. Start load is the median of the one-minute host load in the receipt. The raw receipts also include I/O pressure. [F8 receipts](../../evidence/f10/timings-f8.jsonl), [F11 profile](../../evidence/f12/timings-f11-profile.jsonl), [F12 profile](../../evidence/f12/timings-f12.jsonl), [benchmark](../../test/measure-f10.mjs), [F11 profiler patch](../../evidence/f12/f11-profiler.patch)
 
-F10 recorded medians of 91.00 ms for Playwright and 165.62 ms for the extension at median start loads of 10.02 and 9.45. [F10 receipts](evidence/f10/timings-f10.jsonl)
+F10 recorded medians of 91.00 ms for Playwright and 165.62 ms for the extension at median start loads of 10.02 and 9.45. [F10 receipts](../../evidence/f10/timings-f10.jsonl)
 
 | Adapter | F8 median / p90 | F11 median / p90 | F12 median / p90 | 10% median ceiling | F12 over F8 | Start load F8 / F11 / F12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -149,7 +149,7 @@ Times below are medians in milliseconds. Overlapping command durations measure t
 
 Both adapters reuse the isolated world until its context ends. F12 sends one screenshot command and includes the URL in the readiness check. The extension worker batches node resolution with listener inspection or the allowlisted field operation, and it checks that the tab reached about:blank inside one request. The F12 extension isolated-dispatch time includes node resolution within the same round trip. F11 recorded node resolution separately. The number of isolated dispatch calls stayed the same.
 
-F12 exceeded the ceilings by 26.57 ms in Playwright and 44.55 ms in the extension. Across individual runs, the final screenshot and teardown audit together took a median of 33.99 ms in Playwright and 47.45 ms in the extension. F8 audited before teardown in 0.60 ms and 0.79 ms and returned while screenshot and disposal could still be running. F12 keeps the final screenshot and waits for the guarded teardown audit before returning a traced fill. [F8 timings](evidence/f10/timings-f8.jsonl), [F12 timings](evidence/f12/timings-f12.jsonl)
+F12 exceeded the ceilings by 26.57 ms in Playwright and 44.55 ms in the extension. Across individual runs, the final screenshot and teardown audit together took a median of 33.99 ms in Playwright and 47.45 ms in the extension. F8 audited before teardown in 0.60 ms and 0.79 ms and returned while screenshot and disposal could still be running. F12 keeps the final screenshot and waits for the guarded teardown audit before returning a traced fill. [F8 timings](../../evidence/f10/timings-f8.jsonl), [F12 timings](../../evidence/f12/timings-f12.jsonl)
 
 To reproduce the F11 profile, apply the profiler patch with `git apply --unidiff-zero` to a checkout of `dbdbee3` with the same dependencies installed. Run the benchmark with `FC_BROWSER_PROFILE=1` and pass the revision label, checkout path and `fixtures` as arguments. Use `fence` as the third argument for the loopback request and response timings.
 

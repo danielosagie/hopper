@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createClient } from '../sdk/index.mjs';
+import { createHopperClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { clock } from '../src/timing.mjs';
 import { applicationUrl, facebookUrl, jobGoal, listingFields, profile, resolveF8 } from '../fixtures/f8/demo.mjs';
@@ -19,7 +19,7 @@ export async function openDemo(root, port, { startModel } = {}) {
 }
 
 export async function runDemo(server, report) {
-  const client = createClient({ baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() });
+  const client = createHopperClient({ baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() });
   await server.modelReady;
   const { model } = await client.health();
   if (model.status !== 'ready') throw Error(model.error ?? 'The demo needs the local model.');

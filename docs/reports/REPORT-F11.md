@@ -1,6 +1,6 @@
 # Form Compiler F11
 
-The full suite passed 70 tests. Five offline fixtures matched across Playwright and the extension on the initial and final views, fingerprints and field proof. The loopback probe in each adapter blocked native form submission and file transfer. Three public dry goals through the fill engine proved 33 of 40 supplied values. Their audits recorded zero commit clicks, submissions and released writes. [Tests](evidence/f11/tests.log), [adapter parity and loopback audits](evidence/f11/parity.json), [public receipts](evidence/f11/live.jsonl)
+The full suite passed 70 tests. Five offline fixtures matched across Playwright and the extension on the initial and final views, fingerprints and field proof. The loopback probe in each adapter blocked native form submission and file transfer. Three public dry goals through the fill engine proved 33 of 40 supplied values. Their audits recorded zero commit clicks, submissions and released writes. [Tests](../../evidence/f11/tests.log), [adapter parity and loopback audits](../../evidence/f11/parity.json), [public receipts](../../evidence/f11/live.jsonl)
 
 ## Findings
 
@@ -19,11 +19,11 @@ The full suite passed 70 tests. Five offline fixtures matched across Playwright 
 
 ## Threat model summary
 
-The Playwright adapter uses a disposable browser and admits only declared reads after typing. The extension runs in a shared browser, so it uses Chrome's tab-scoped DNR cutoff before a write. Those rules cover ordinary autosaves, analytics, draft requests and uploads. The threat model documents browser-level reports, WebRTC over TURN, parser and DNS behavior, other installed extensions and the update window. A dedicated profile and independent egress controls would close the corresponding gaps for work with real data. [Threat model and CDP command inventory](THREAT-MODEL.md)
+The Playwright adapter uses a disposable browser and admits only declared reads after typing. The extension runs in a shared browser, so it uses Chrome's tab-scoped DNR cutoff before a write. Those rules cover ordinary autosaves, analytics, draft requests and uploads. The threat model documents browser-level reports, WebRTC over TURN, parser and DNS behavior, other installed extensions and the update window. A dedicated profile and independent egress controls would close the corresponding gaps for work with real data. [Threat model and CDP command inventory](../../THREAT-MODEL.md)
 
 ## Public dry fills
 
-The published job lists provided three URLs absent from the earlier load ledgers. Each URL used one document load and stopped at Apply. Each form made one successful declared location lookup. The receipts use synthetic profiles and include the remaining unmatched fields. [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html#list-jobs), [one-load ledger](evidence/f11/load-budget.jsonl), [robots checks](evidence/f11/robots.jsonl), [run receipts](evidence/f11/live.jsonl)
+The published job lists provided three URLs absent from the earlier load ledgers. Each URL used one document load and stopped at Apply. Each form made one successful declared location lookup. The receipts use synthetic profiles and include the remaining unmatched fields. [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html#list-jobs), [one-load ledger](../../evidence/f11/load-budget.jsonl), [robots checks](../../evidence/f11/robots.jsonl), [run receipts](../../evidence/f11/live.jsonl)
 
 | Public form | Proved | Wall time | Start load |
 | --- | ---: | ---: | ---: |
@@ -33,7 +33,7 @@ The published job lists provided three URLs absent from the earlier load ledgers
 
 ## Latency
 
-The comparison uses the same five fixtures, six fills per fixture and adapter, and five listing goals with one warm model call each. Start load is the median one-minute load at the start of the samples. Start load was lower in F11. All three p90s stayed within the 10% regression budget. [F10 receipts](evidence/f10/timings-f10.jsonl), [F11 receipts](evidence/f11/timings-f11.jsonl)
+The comparison uses the same five fixtures, six fills per fixture and adapter, and five listing goals with one warm model call each. Start load is the median one-minute load at the start of the samples. Start load was lower in F11. All three p90s stayed within the 10% regression budget. [F10 receipts](../../evidence/f10/timings-f10.jsonl), [F11 receipts](../../evidence/f11/timings-f11.jsonl)
 
 | Operation | F10 median / p90 | F11 median / p90 | Median change | F10 / F11 start load |
 | --- | ---: | ---: | ---: | ---: |
@@ -41,7 +41,7 @@ The comparison uses the same five fixtures, six fills per fixture and adapter, a
 | Extension fixture fill | 165.63 / 2,318.29 ms | 146.32 / 2,283.57 ms | -11.7% | 9.45 / 5.35 |
 | Listing goal, one warm model call | 671.09 / 679.73 ms | 651.44 / 657.07 ms | -2.9% | 7.61 / 4.35 |
 
-The offline CLI demo completed and shut down in 4.28 s at a starting load of 0.71. Extract took 574.62 ms and one model call. Navigation took 104.22 ms, the two-step fill took 281.73 ms, and replay took 257.46 ms. The last three steps made zero model calls. Both fills stopped at the submit boundary and the second reused both form plans. [CLI receipt](evidence/f11/demo-cli.json)
+The offline CLI demo completed and shut down in 4.28 s at a starting load of 0.71. Extract took 574.62 ms and one model call. Navigation took 104.22 ms, the two-step fill took 281.73 ms, and replay took 257.46 ms. The last three steps made zero model calls. Both fills stopped at the submit boundary and the second reused both form plans. [CLI receipt](../../evidence/f11/demo-cli.json)
 
 ## Commits
 

@@ -171,7 +171,7 @@ def composite(path, pane, dashboard_begin, begin, intervals, output, directory, 
     for index, (start, stop, speed, label) in enumerate(intervals):
         duration = (stop - start) / 1000
         result = directory / f'chapter-{index:02d}.mp4'
-        title = draw('Form Compiler  /  Task dashboard', 22, 30, 24)
+        title = draw('Hopper  /  Task dashboard', 22, 30, 24)
         browser = draw('Chromium on Xvfb  /  Application' if samples else 'Chromium on WSLg  /  Application', 964, 30, 24)
         note = draw(label, 22, 774, 30)
         rate = draw(f'{speed}× speed' if speed > 1 else 'Real time', 22, 823, 22, '0xb2c3bf')

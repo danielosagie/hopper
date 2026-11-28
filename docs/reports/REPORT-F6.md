@@ -4,11 +4,11 @@ The Playwright and extension adapters produced identical initial and final views
 
 ## Extension and adapter
 
-The Manifest V3 worker connects to `ws://127.0.0.1:<port>/v1/extension`. The service checks the upgrade host, Chrome extension origin, protocol version and the separate pairing token. The authenticated API still uses its bearer token. The extension's options page stores the port and pairing token in extension-local storage. The worker sends a heartbeat and reconnects after interruption. It creates one blank working tab, attaches `chrome.debugger`, relays the allowed CDP commands and events, and closes the tab on release, detach or disconnect. Its tab-scoped WebSocket and WebTransport rules cover only that tab. The test verified that an existing tab stayed open at `about:blank`. [Manifest](extension/manifest.json), [worker](extension/worker.js), [service bridge](server/extension-adapter.mjs)
+The Manifest V3 worker connects to `ws://127.0.0.1:<port>/v1/extension`. The service checks the upgrade host, Chrome extension origin, protocol version and the separate pairing token. The authenticated API still uses its bearer token. The extension's options page stores the port and pairing token in extension-local storage. The worker sends a heartbeat and reconnects after interruption. It creates one blank working tab, attaches `chrome.debugger`, relays the allowed CDP commands and events, and closes the tab on release, detach or disconnect. Its tab-scoped WebSocket and WebTransport rules cover only that tab. The test verified that an existing tab stayed open at `about:blank`. [Manifest](../../extension/manifest.json), [worker](../../extension/worker.js), [service bridge](../../server/extension-adapter.mjs)
 
-`POST /v1/sessions` takes `{"url":"https://example.com/form","adapter":"extension"}`. `POST /v1/fill` accepts the same `adapter` alongside the dry-fill data. Omit it for Playwright. The service limit is three active sessions across both adapters. The extension can have one working tab at a time. [API and SDK examples](README.md)
+`POST /v1/sessions` takes `{"url":"https://example.com/form","adapter":"extension"}`. `POST /v1/fill` accepts the same `adapter` alongside the dry-fill data. Omit it for Playwright. The service limit is three active sessions across both adapters. The extension can have one working tab at a time. [API and SDK examples](../../README.md)
 
-The browser interface provides `createTarget()` and `close()`. Each target supplies `navigate(entry)`, `snapshot(withListeners)`, `inspectGate()`, `audit()`, `screenshot()` and `close()`. A CDP channel sends commands, subscribes to events and attaches child iframe sessions. Each observed node carries its own `send(method, params)` channel. The binder, actor and proof use the same code on both transports, including `DOM.setFileInputFiles` for the local synthetic fixtures. [Playwright adapter](server/browser-adapter.mjs), [shared target](server/cdp-target.mjs), [engine](server/engine.mjs)
+The browser interface provides `createTarget()` and `close()`. Each target supplies `navigate(entry)`, `snapshot(withListeners)`, `inspectGate()`, `audit()`, `screenshot()` and `close()`. A CDP channel sends commands, subscribes to events and attaches child iframe sessions. Each observed node carries its own `send(method, params)` channel. The binder, actor and proof use the same code on both transports, including `DOM.setFileInputFiles` for the local synthetic fixtures. [Playwright adapter](../../server/browser-adapter.mjs), [shared target](../../server/cdp-target.mjs), [engine](../../server/engine.mjs)
 
 | Former direct Playwright call | Adapter replacement |
 | --- | --- |
@@ -21,11 +21,11 @@ The browser interface provides `createTarget()` and `close()`. Each target suppl
 | `page.screenshot()`, `context.close()` | The target captures a JPEG with `Page.captureScreenshot` and delegates disposal to its browser owner. |
 | `page.content()`, `locator('body').ariaSnapshot()` | The historical corpus runner uses the Playwright adapter's `diagnostics()` method for its HTML and accessibility size comparisons. |
 
-The historical corpus runner also uses adapter methods for its original routing and readiness rules. The service uses the new CDP target for both transports. [Corpus adapter](server/browser-adapter.mjs), [historical fence](server/benchmark-fence.mjs)
+The historical corpus runner also uses adapter methods for its original routing and readiness rules. The service uses the new CDP target for both transports. [Corpus adapter](../../server/browser-adapter.mjs), [historical fence](../../server/benchmark-fence.mjs)
 
 ## Fixture parity and latency
 
-I used Playwright Chromium 148.0.7778.96. The extension ran in full Chromium's headless mode with `--load-extension` and a fresh persistent profile. The Playwright adapter used the headless shell and clean contexts. I ran each fixture once on each adapter and alternated which adapter went first. The equality checks cover view text and JSON before and after filling, the fingerprint, and the complete proof records. The comparison omits timestamps and timings. [Parity and timing receipts](evidence/f6/extension.json), [Playwright extension test setup](https://playwright.dev/docs/chrome-extensions)
+I used Playwright Chromium 148.0.7778.96. The extension ran in full Chromium's headless mode with `--load-extension` and a fresh persistent profile. The Playwright adapter used the headless shell and clean contexts. I ran each fixture once on each adapter and alternated which adapter went first. The equality checks cover view text and JSON before and after filling, the fingerprint, and the complete proof records. The comparison omits timestamps and timings. [Parity and timing receipts](../../evidence/f6/extension.json), [Playwright extension test setup](https://playwright.dev/docs/chrome-extensions)
 
 | Fixture | Initial and final view | Fingerprint on both | Proof identical, matched fields |
 | --- | --- | --- | ---: |
@@ -55,33 +55,33 @@ Before navigation, the service enables `Fetch` interception for all request URLs
 | Playwright | 1 | 1 | 1 | 1 | 0 |
 | Extension | 1 | 1 | 1 | 1 | 0 |
 
-The loopback page tried a POST at load time, called `requestSubmit()` and tried a submit POST after email input, then tried a multipart POST when the synthetic PDF was selected. Both adapters recorded `Fetch.failRequest` decisions for all three POSTs. The test also checked that a typed intent aimed at the submit control was refused. The receiving server recorded only GETs. [Fence test](test/extension.test.mjs), [request audit and server arrivals](evidence/f6/extension.json)
+The loopback page tried a POST at load time, called `requestSubmit()` and tried a submit POST after email input, then tried a multipart POST when the synthetic PDF was selected. Both adapters recorded `Fetch.failRequest` decisions for all three POSTs. The test also checked that a typed intent aimed at the submit control was refused. The receiving server recorded only GETs. [Fence test](../../test/extension.test.mjs), [request audit and server arrivals](../../evidence/f6/extension.json)
 
 ## Public forms
 
-I selected two posting IDs from public job board feeds and checked them against the earlier visit receipts. I loaded each form once in the disposable extension profile. The runs used the bundled synthetic applicant profile and rule or cached bindings. Both returned HTTP 200 and verified zero submits, zero commit clicks and zero writes released. [Posting discovery](evidence/f6/discovery.json), [live receipts](evidence/f6/live.json)
+I selected two posting IDs from public job board feeds and checked them against the earlier visit receipts. I loaded each form once in the disposable extension profile. The runs used the bundled synthetic applicant profile and rule or cached bindings. Both returned HTTP 200 and verified zero submits, zero commit clicks and zero writes released. [Posting discovery](../../evidence/f6/discovery.json), [live receipts](../../evidence/f6/live.json)
 
 | Form | Run ID | Fields matched / asked | Required questions unanswered | HTTP time | 1-minute load, start to end | I/O pressure `some` avg10, start to end |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | Greenhouse, Scale AI | `fe52c693-fb9d-4549-82d2-c5869d99b629` | 10 / 12 | 6 | 6.51 s | 12.59 to 11.63 | 62.21% to 46.74% |
 | Lever, Palantir | `11fa5d77-e032-474a-a66b-195a331885a0` | 9 / 10 | 40 | 5.74 s | 11.63 to 10.86 | 39.72% to 23.86% |
 
-Scale AI's city picker and attachment control were missing at proof. Palantir's current location field stayed empty. The fence blocked Palantir's `parseResume` POST. The published receipt truncates Cloudflare challenge request paths. [Live proof and audit](evidence/f6/live.json)
+Scale AI's city picker and attachment control were missing at proof. Palantir's current location field stayed empty. The fence blocked Palantir's `parseResume` POST. The published receipt truncates Cloudflare challenge request paths. [Live proof and audit](../../evidence/f6/live.json)
 
 ## Trace cost and crash recovery
 
 The service keeps step views, diffs and timings as text. It captures a small JPEG at the end of a run and before moving past a failed action. Successful final captures run outside the request's critical path. Playwright starts captures during a lull or when its retained context queue approaches its bound. Failed actions capture before the next action changes the page. File writes and capture references run in the background. The screenshot endpoint also reads existing PNG traces.
 
-A worker thread batches trace checkpoints into `trace_queue` in SQLite WAL mode. The service acknowledges a result after SQLite commits its text checkpoint. The worker applies queued checkpoints to the run tables in a transaction that also removes them from the queue. Startup replays pending checkpoints before marking abandoned sessions interrupted. The crash test killed the process before projection, found both rows in the journal, and recovered the completed proof and the interrupted run on restart. WAL `synchronous=NORMAL` covers a service process crash. An operating system crash or power loss can roll back work since the last checkpoint, and a service crash can interrupt a pending JPEG. [Writer](server/trace-writer.mjs), [recovery test](test/trace-writer.test.mjs), [SQLite synchronous modes](https://www.sqlite.org/pragma.html#pragma_synchronous)
+A worker thread batches trace checkpoints into `trace_queue` in SQLite WAL mode. The service acknowledges a result after SQLite commits its text checkpoint. The worker applies queued checkpoints to the run tables in a transaction that also removes them from the queue. Startup replays pending checkpoints before marking abandoned sessions interrupted. The crash test killed the process before projection, found both rows in the journal, and recovered the completed proof and the interrupted run on restart. WAL `synchronous=NORMAL` covers a service process crash. An operating system crash or power loss can roll back work since the last checkpoint, and a service crash can interrupt a pending JPEG. [Writer](../../server/trace-writer.mjs), [recovery test](../../test/trace-writer.test.mjs), [SQLite synchronous modes](https://www.sqlite.org/pragma.html#pragma_synchronous)
 
-I reran F3's benchmark on the Ryzen 5 5600X with Node 22.23.3. Each row includes 24 bare and 24 traced fills. The runner alternated the order of two 12-fill windows on the same warmed host at each concurrency. Bare calls used the same step observations, proof and audit. Traced calls went through HTTP and queued the text before replying. The benchmark timed the responses and let capture jobs drain between windows. [Benchmark](test/measure-service.mjs), [raw timings and load](evidence/f6/transport.json)
+I reran F3's benchmark on the Ryzen 5 5600X with Node 22.23.3. Each row includes 24 bare and 24 traced fills. The runner alternated the order of two 12-fill windows on the same warmed host at each concurrency. Bare calls used the same step observations, proof and audit. Traced calls went through HTTP and queued the text before replying. The benchmark timed the responses and let capture jobs drain between windows. [Benchmark](../../test/measure-service.mjs), [raw timings and load](../../evidence/f6/transport.json)
 
 | Concurrent fills | Bare median / p90 | Traced HTTP median / p90 | Traced median change | 1-minute load, bare / traced | I/O pressure `some` avg10, bare / traced |
 | ---: | --- | --- | ---: | --- | --- |
 | 1 | 125.71 / 191.48 ms | 114.03 / 179.79 ms | −9.29% | 11.01 to 12.58 / 12.29 to 12.29 | 47.59% to 55.94% / 47.59% to 51.28% |
 | 3 | 146.92 / 214.87 ms | 148.70 / 182.93 ms | +1.21% | 12.38 to 12.83 / 12.38 to 12.38 | 64.41% to 66.14% / 64.41% to 66.14% |
 
-Both measured medians landed within 10%. The sequential gap includes normal variation between runs and synchronous context disposal in the bare path. The traced path holds its fenced context until the background capture completes. The HTTP response rate was 502 fills per minute sequentially and 1,058 at three simultaneous fills during the measured windows. These rates exclude the capture drain, and continuous traffic can wait for a capture when the retained context queue fills. Median HTTP time outside the service invocation was 1.91 ms sequentially and 2.75 ms at three. [Window samples](evidence/f6/transport.json)
+Both measured medians landed within 10%. The sequential gap includes normal variation between runs and synchronous context disposal in the bare path. The traced path holds its fenced context until the background capture completes. The HTTP response rate was 502 fills per minute sequentially and 1,058 at three simultaneous fills during the measured windows. These rates exclude the capture drain, and continuous traffic can wait for a capture when the retained context queue fills. Median HTTP time outside the service invocation was 1.91 ms sequentially and 2.75 ms at three. [Window samples](../../evidence/f6/transport.json)
 
 ## What blocks an install
 
@@ -91,7 +91,7 @@ Both measured medians landed within 10%. The sequential gap includes normal vari
 
 ## Verification and commits
 
-`npm test` passed 24 tests. [Test log](evidence/f6/tests.log)
+`npm test` passed 24 tests. [Test log](../../evidence/f6/tests.log)
 
 - `877da4d` adds the extension, the shared CDP fence, the trace writer and verification code.
 - `Record browser adapter and trace measurements` adds this report and the recorded evidence.

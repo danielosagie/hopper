@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { appendFile, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
@@ -19,7 +20,7 @@ const lines = async file => (await readFile(file, 'utf8').catch(error => {
   return '';
 })).trim().split('\n').filter(Boolean).map(JSON.parse);
 const add = (file, row) => appendFile(join(output, file + '.jsonl'), JSON.stringify(row) + '\n');
-const cases = JSON.parse(await readFile(process.env.FC_F14_CASES ?? join(output, 'cases.json'), 'utf8'));
+const cases = JSON.parse(await readFile(hopperEnv('HOPPER_F14_CASES') ?? join(output, 'cases.json'), 'utf8'));
 const profile = { ...JSON.parse(await readFile('fixtures/profile.json', 'utf8')),
   first: 'Taylor', last: 'Fixture', full: 'Taylor Fixture', email: 'form-compiler@example.com' };
 const [arm, ...args] = process.argv.slice(2);

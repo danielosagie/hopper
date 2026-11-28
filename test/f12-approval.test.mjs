@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { browse } from './support/f19-browse.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -107,10 +108,12 @@ test('two-step listing and application proposals release exactly one proven POST
   await dashboard.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
   await dashboard.goto(server.url + '/#runs/' + evidence.at(-1).proposal.runId);
   await dashboard.getByRole('heading', { name: 'Commit proposal' }).waitFor();
+  assert.equal(await dashboard.title(), 'Hopper');
+  assert.equal(await dashboard.evaluate(() => sessionStorage.getItem('fc-dashboard-token')), null);
   assert.equal(await dashboard.getByText('approval_used', { exact: true }).count(), 1);
   assert.equal(await dashboard.getByText('committed', { exact: true }).count(), 1);
-  if (process.env.FC_APPROVAL_EVIDENCE) {
-    const filename = process.env.FC_APPROVAL_EVIDENCE;
+  if (hopperEnv('HOPPER_APPROVAL_EVIDENCE')) {
+    const filename = hopperEnv('HOPPER_APPROVAL_EVIDENCE');
     await mkdir(dirname(filename), { recursive: true });
     await writeFile(filename, JSON.stringify({ chromium: extension.browser, evidence }, null, 2) + '\n');
   }

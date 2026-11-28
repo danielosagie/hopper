@@ -1,9 +1,11 @@
+import { hopperEnv } from './env.mjs';
 import { execFileSync } from 'node:child_process';
 import { unavailable } from './timing.mjs';
 
 export function readGpu(fields) {
-  const executables = process.env.FC_NVIDIA_SMI ? [process.env.FC_NVIDIA_SMI] : ['nvidia-smi'];
-  if (!process.env.FC_NVIDIA_SMI && process.platform === 'linux') executables.push('/usr/lib/wsl/lib/nvidia-smi');
+  const configured = hopperEnv('HOPPER_NVIDIA_SMI');
+  const executables = configured ? [configured] : ['nvidia-smi'];
+  if (!configured && process.platform === 'linux') executables.push('/usr/lib/wsl/lib/nvidia-smi');
   for (const executable of executables) {
     try {
       const output = execFileSync(executable, [`--query-gpu=${fields}`, '--format=csv,noheader,nounits'],

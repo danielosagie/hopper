@@ -65,7 +65,7 @@ try {
 
   const stills = await browser.newContext({ viewport: { width: 1240, height: 910 } });
   const still = await stills.newPage();
-  await still.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
+  await still.addInitScript(value => sessionStorage.setItem('hopper-dashboard-token', value), token);
   async function screenshot(hash, heading, file) {
     await still.goto(server.url + '/' + hash);
     await still.getByRole('heading', { name: heading, exact: true }).waitFor();

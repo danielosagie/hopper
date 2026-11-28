@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { chromium } from 'playwright';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -7,8 +8,8 @@ import { startServer } from '../../server/index.mjs';
 import { saveLeads } from '../../src/lead-evidence.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
-const out = process.env.FC_F30_EVIDENCE || 'evidence/f30';
-const videoDir = process.env.FC_F30_VIDEO || '/tmp/fc-f30-live';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const reviewed = JSON.parse(await readFile(join(out, 'leads.json'), 'utf8'));
 const directory = await mkdtemp(join(tmpdir(), 'fc-leads-replay-'));
 const path = join(directory, 'leads.json');
@@ -21,7 +22,7 @@ try {
   const viewport = { width: 1200, height: 780 };
   const context = await browser.newContext({ viewport, recordVideo: { dir: videoDir, size: viewport } });
   const page = await context.newPage();
-  await page.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
+  await page.addInitScript(value => sessionStorage.setItem('hopper-dashboard-token', value), token);
   const started = Date.now();
   const pressure = await hostPressure();
   await page.goto(server.url + '/#leads');

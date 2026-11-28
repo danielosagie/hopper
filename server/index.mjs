@@ -215,7 +215,7 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
 }
 
 export async function startServer({
-  directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
+  directory, port = defaultPort, maxSessions = defaultMaxSessions,
   model = true, modelUrl, ask, cloudVerification = model && !ask, verify = cloudVerification ? verifyWithOpus : undefined, resolveEntry, sessionIdleMs, migrate = true,
   admitNavigation = robotsAdmission(), navigationDiagnostics = false, navigationReplay, sampleExtraction, startModel,
   approvalFixtures = false, approvalTtlMs, proposalHoldMs,
@@ -223,6 +223,7 @@ export async function startServer({
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
   if (!Number.isSafeInteger(maxSessions) || maxSessions < 1) throw Error('maxSessions must be a positive integer.');
+  directory ??= await defaultDirectory();
   await swapReady();
   const tokenPath = join(directory, 'token');
   const token = await readOrCreateToken(tokenPath);

@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -5,7 +6,7 @@ import { resolve, join } from 'node:path';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-const out = resolve(process.env.FC_F30_EVIDENCE || 'evidence/f30');
+const out = resolve(hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30');
 const timeline = JSON.parse(await readFile(join(out, 'timeline.json'), 'utf8'));
 const work = await mkdtemp(join(tmpdir(), 'fc-f30-cut-'));
 const text = (file, size, y, color, font = 'DejaVuSans') =>

@@ -1,14 +1,14 @@
-export class FormCompilerError extends Error {
+export class HopperError extends Error {
   constructor(status, error) {
-    super(error?.message ?? `Form Compiler HTTP ${status}`);
-    this.name = 'FormCompilerError';
+    super(error?.message ?? `Hopper HTTP ${status}`);
+    this.name = 'HopperError';
     this.status = status;
     this.code = error?.code;
     this.details = error;
   }
 }
 
-export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: fetcher = globalThis.fetch } = {}) {
+export function createHopperClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: fetcher = globalThis.fetch } = {}) {
   const base = baseUrl.replace(/\/$/, '');
   async function request(path, method = 'GET', body) {
     const headers = token ? { Authorization: 'Bearer ' + token } : {};
@@ -18,7 +18,7 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     });
     if (response.status === 204) return;
     const result = await response.json().catch(() => null);
-    if (!response.ok) throw new FormCompilerError(response.status, result?.error);
+    if (!response.ok) throw new HopperError(response.status, result?.error);
     return result;
   }
   return {
@@ -56,3 +56,5 @@ export function createClient({ baseUrl = 'http://127.0.0.1:4747', token, fetch: 
     },
   };
 }
+
+export { createHopperClient as createClient, HopperError as FormCompilerError };

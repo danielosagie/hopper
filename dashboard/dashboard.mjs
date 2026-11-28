@@ -3,7 +3,12 @@ const auth = document.querySelector('#auth');
 const tokenInput = document.querySelector('#token');
 const lock = document.querySelector('#lock');
 const message = document.querySelector('#message');
-const tokenKey = 'fc-dashboard-token';
+const tokenKey = 'hopper-dashboard-token';
+const legacyToken = sessionStorage.getItem('fc-dashboard-token');
+if (legacyToken !== null) {
+  if (sessionStorage.getItem(tokenKey) === null) sessionStorage.setItem(tokenKey, legacyToken);
+  sessionStorage.removeItem('fc-dashboard-token');
+}
 const statusNames = {
   passed: 'Passed', partial: 'Partial proof', needs: 'Unanswered fields', gated: 'Gated',
   fast: 'Fast', verified: 'Verified', corrected: 'Corrected', repaired: 'Repaired', broken: 'Broken',

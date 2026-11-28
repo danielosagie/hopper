@@ -1,10 +1,10 @@
 # Form Compiler F13
 
-The dashboard shows the target URL, commit control, fields and full-page screenshot before it can approve and commit. The approver enters a separate credential from the local `approver-token` file. The service limits commits to its two registered loopback fixtures. [Approval documentation](README.md#fixture-approvals)
+The dashboard shows the target URL, commit control, fields and full-page screenshot before it can approve and commit. The approver enters a separate credential from the local `approver-token` file. The service limits commits to its two registered loopback fixtures. [Approval documentation](../../README.md#fixture-approvals)
 
 ## Findings
 
-I ran the eight new tests against the starting commit `d4939b9` and the implementation. All eight failed on the starting commit and passed with the fixes. [Regression tests](test/f13-approval.test.mjs)
+I ran the eight new tests against the starting commit `d4939b9` and the implementation. All eight failed on the starting commit and passed with the fixes. [Regression tests](../../test/f13-approval.test.mjs)
 
 | Finding | Fix | Regression test | Before | After |
 | --- | --- | --- | --- | --- |
@@ -17,16 +17,16 @@ I ran the eight new tests against the starting commit `d4939b9` and the implemen
 | Page scripts could replace re-proof methods and getters | Bind native DOM getters, collection access, array operations and the form-data iterator at document start. | Document-start fixture re-proof uses captured methods and element getters. | Replacing array methods and native getters made commit return `commit_blocked`. | After the same replacements, the browser records one guarded click and submit. The fixture receives the proven payload once. |
 | Submit path variants reached normal routing | Normalize the API prefix and path before routing. | Submit route variants are forbidden before host, auth and body checks. | With an invalid Host header, `/v1/submit` returned 403 and the three variants returned 400. | All four paths return 403 `submit_disabled`, even with an invalid Host, bearer credential and JSON body. |
 
-The dashboard relies on keeping the approver file outside the agent's access. A process running as the same OS user can read the file. [Threat model](THREAT-MODEL.md#approval-fixtures)
+The dashboard relies on keeping the approver file outside the agent's access. A process running as the same OS user can read the file. [Threat model](../../THREAT-MODEL.md#approval-fixtures)
 
 ## Dashboard review
 
-![Dashboard approval view for the synthetic listing, with asked and on-page values, the fixture screenshot, and approval controls](evidence/f13/dashboard-approval.png)
+![Dashboard approval view for the synthetic listing, with asked and on-page values, the fixture screenshot, and approval controls](../../evidence/f13/dashboard-approval.png)
 
 ## Verification
 
 - `npm test` passed all 83 tests.
-- `node --test test/f12-approval.test.mjs test/f13-approval.test.mjs` passed all 12 tests. Playwright and the Chrome extension each committed a synthetic listing and application. Each dry run released zero writes. Each approved commit sent one POST with the expected fields and received HTTP 204. The second call with the same token returned `approval_used`. [End-to-end tests](test/f12-approval.test.mjs)
+- `node --test test/f12-approval.test.mjs test/f13-approval.test.mjs` passed all 12 tests. Playwright and the Chrome extension each committed a synthetic listing and application. Each dry run released zero writes. Each approved commit sent one POST with the expected fields and received HTTP 204. The second call with the same token returned `approval_used`. [End-to-end tests](../../test/f12-approval.test.mjs)
 - `./cli/fc.mjs demo --port 0` completed all four offline steps. Extraction took 619.36 ms with one local model call. Navigation took 102.97 ms, the two-step fill took 310.57 ms, and cache replay took 281.89 ms. Those three steps used zero model calls. The model process stopped when the demo exited.
 
 ## Commits

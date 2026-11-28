@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { appendFile, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -167,12 +168,12 @@ async function pass(entry, phase) {
 let client;
 try {
   app = await startServer({ directory: work, port: 0, maxSessions: 1, migrate: false,
-    model: process.env.FC_NAV_NO_MODEL !== '1', admitNavigation: admit, navigationDiagnostics: true,
+    model: hopperEnv('HOPPER_NAV_NO_MODEL') !== '1', admitNavigation: admit, navigationDiagnostics: true,
     navigationReplay: () => receipt.phase !== 'cold' });
   const token = (await readFile(app.tokenPath, 'utf8')).trim();
   client = createClient({ baseUrl: app.url, token });
-  if (process.env.FC_NAV_PHASE) {
-    for (const entry of entries) await pass(entry, process.env.FC_NAV_PHASE);
+  if (hopperEnv('HOPPER_NAV_PHASE')) {
+    for (const entry of entries) await pass(entry, hopperEnv('HOPPER_NAV_PHASE'));
   } else {
     for (const entry of entries) await pass(entry, entry.firstPhase ?? 'cold');
     for (const entry of entries) await pass(entry, 'map');

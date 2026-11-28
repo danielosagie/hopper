@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { createClient } from '../sdk/index.mjs';
+import { createHopperClient } from '../sdk/index.mjs';
 import { startServer as headless } from '../server/index.mjs';
 import { clock, swapReady } from '../src/timing.mjs';
 import { modelFixture, offline, resolveEntry } from './offline.mjs';
@@ -12,7 +12,7 @@ import { probes } from './probe.mjs';
 import { startServer as hosted } from './serve.mjs';
 
 const docker = promisify(execFile);
-const output = process.argv[2] ?? 'hosted/evidence';
+const output = process.argv[2] ?? 'evidence/f15';
 await mkdir(output, { recursive: true });
 const records = text => text.trim().split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line));
 const save = (name, data) => writeFile(join(output, name + '.json'), JSON.stringify(data, null, 2) + '\n');
@@ -31,7 +31,7 @@ try {
   await swapReady();
   isolated = await hosted({ directory: join(directory, 'hosted'), port: 0, maxSessions: 2, fixtures: true });
   local = await headless({ directory: join(directory, 'headless'), port: 0, maxSessions: 1, model: false, resolveEntry });
-  const connect = async server => createClient({
+  const connect = async server => createHopperClient({
     baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim(),
   });
   const [remote, direct] = await Promise.all([connect(isolated), connect(local)]);

@@ -1,7 +1,6 @@
 import { join } from 'node:path';
 import { access, chmod, open } from 'node:fs/promises';
-import { homedir } from 'node:os';
-import { local, qwen3, startLocal } from '../src/model.mjs';
+import { llamaHome, local, qwen3, startLocal } from '../src/model.mjs';
 import { clock } from '../src/timing.mjs';
 
 export function localBinder(directory, { model = true, modelUrl, start = startLocal, injected = false } = {}) {
@@ -41,9 +40,9 @@ export function localBinder(directory, { model = true, modelUrl, start = startLo
     health = { ...base, status: starts === 1 ? 'starting' : 'reloading' };
     let next;
     try {
-      const root = process.env.FC_LLAMA_HOME ?? join(homedir(), '.local/share/form-compiler-f1');
+      const root = llamaHome();
       await access(join(root, qwen3.file)).catch(() => {
-        throw Error('Local Qwen weights are missing. Set FC_LLAMA_HOME or start the service with --no-model.');
+        throw Error('Local Qwen weights are missing. Set HOPPER_LLAMA_HOME or start the service with --no-model.');
       });
       const logPath = join(directory, 'model.log');
       await (await open(logPath, 'a', 0o600)).close();

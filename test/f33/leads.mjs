@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { chromium } from 'playwright';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ import { hostPressure, swapReady } from '../../src/timing.mjs';
 import { visionBrowser } from '../../src/vision-browser.mjs';
 
 const out = 'evidence/f33';
-const videoDir = process.env.FC_F33_VIDEO ?? '/tmp/fc-f33-video';
+const videoDir = hopperEnv('HOPPER_F33_VIDEO') ?? '/tmp/fc-f33-video';
 const log = row => console.log(JSON.stringify(row));
 const all = JSON.parse(await readFile(out + '/maps-cards.json', 'utf8'));
 const cards = all.filter(row => row.name === row.card.name);
@@ -111,7 +112,7 @@ try {
   const context = await dashboard.newContext({ viewport: { width: 1200, height: 780 },
     recordVideo: { dir: videoDir, size: { width: 1200, height: 780 } } });
   panel = await context.newPage();
-  await panel.addInitScript(value => sessionStorage.setItem('fc-dashboard-token', value), token);
+  await panel.addInitScript(value => sessionStorage.setItem('hopper-dashboard-token', value), token);
   await panel.goto(server.url + '/#leads');
   await panel.getByText('No businesses recorded.').waitFor();
   log({ start: Date.now(), pressure: await hostPressure() });

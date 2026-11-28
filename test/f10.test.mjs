@@ -23,12 +23,12 @@ async function serverFor(t, settings) {
 
 test('the service warms one model, gates work during startup and replaces a crashed process', async t => {
   const weights = await mkdtemp(join(tmpdir(), 'fc-f10-fake-weights-'));
-  const prior = process.env.FC_LLAMA_HOME;
-  process.env.FC_LLAMA_HOME = weights;
+  const prior = process.env.HOPPER_LLAMA_HOME;
+  process.env.HOPPER_LLAMA_HOME = weights;
   await writeFile(join(weights, 'model.gguf'), '');
   t.after(async () => {
-    if (prior === undefined) delete process.env.FC_LLAMA_HOME;
-    else process.env.FC_LLAMA_HOME = prior;
+    if (prior === undefined) delete process.env.HOPPER_LLAMA_HOME;
+    else process.env.HOPPER_LLAMA_HOME = prior;
     await rm(weights, { recursive: true, force: true });
   });
   const started = Promise.withResolvers();

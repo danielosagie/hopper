@@ -1,9 +1,10 @@
+import { hopperEnv } from './env.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { cityLocation, matches } from './prove.mjs';
 
 const f4 = process.argv.includes('--f4');
 const lane = f4 ? 'f4' : 'f2';
-const dir = process.env.FC_EVIDENCE ?? 'evidence/' + lane;
+const dir = hopperEnv('HOPPER_EVIDENCE') ?? 'evidence/' + lane;
 async function json(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }

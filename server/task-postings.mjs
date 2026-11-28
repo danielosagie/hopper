@@ -1,4 +1,5 @@
 import { clean } from '../src/observe.mjs';
+import { robotsUserAgent } from '../src/robots.mjs';
 import { documentKey } from './task-boards.mjs';
 
 function feedFor(source) {
@@ -67,7 +68,7 @@ async function readFeed(feed, { signal, admit, archive }) {
   await admit(feed);
   const response = await fetch(feed, { method: 'GET', redirect: 'error', credentials: 'omit',
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-    headers: { Accept: 'application/json', 'User-Agent': 'FormCompiler' } });
+    headers: { Accept: 'application/json', 'User-Agent': robotsUserAgent } });
   if (!response.ok || !/^application\/json\b/i.test(response.headers.get('content-type') ?? '')) {
     await response.body?.cancel();
     throw Error('Public posting feed returned HTTP ' + response.status);

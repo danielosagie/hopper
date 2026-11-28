@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import assert from 'node:assert/strict';
 import { appendFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ const { createClient } = await loadModule('sdk/index.mjs');
 const { testExtension } = await loadModule('test/support/extension.mjs');
 const { offline, resolveOffline } = await loadModule('test/support/offline.mjs');
 const fixtures = await loadModule('test/support/f8.mjs');
-const output = process.env.FC_F10_EVIDENCE ?? 'evidence/f10';
+const output = hopperEnv('HOPPER_F10_EVIDENCE') ?? 'evidence/f10';
 const directory = await mkdtemp(join(tmpdir(), 'fc-f10-measure-'));
 await mkdir(output, { recursive: true });
 const save = row => appendFile(join(output, 'timings-' + revision + '.jsonl'), JSON.stringify(row) + '\n');

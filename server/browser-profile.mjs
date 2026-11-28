@@ -1,5 +1,6 @@
+import { hopperEnv } from '../src/env.mjs';
 export function browserProfile() {
-  if (process.env.FC_BROWSER_PROFILE !== '1') return;
+  if (hopperEnv('HOPPER_BROWSER_PROFILE') !== '1') return;
   const rows = {};
   return {
     rows,

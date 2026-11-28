@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { join } from 'node:path';
@@ -6,8 +7,8 @@ import { visionSession, screenshotOcr } from '../../src/vision.mjs';
 import { opusVision } from '../../src/vision-model.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
-const out = process.env.FC_F30_EVIDENCE || 'evidence/f30';
-const videoDir = process.env.FC_F30_VIDEO || '/tmp/fc-f30-live';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const url = 'https://excalidraw.com/';
 const log = row => console.log(JSON.stringify(row));
 const browser = await visionBrowser({ headed: true, videoDir, record: log, allowCloudScreenshots: true });

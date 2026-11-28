@@ -12,7 +12,7 @@ import { pause, swapReady } from '../src/timing.mjs';
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL('..', import.meta.url));
-const image = 'form-compiler-hosted:local';
+const image = 'hopper-hosted:local';
 const docker = (...args) => exec('docker', args, { maxBuffer: 8 * 1024 * 1024 });
 
 export async function buildImage() {
@@ -43,7 +43,7 @@ async function waitFor(runtime, file, container) {
 }
 
 export async function startServer({
-  directory = defaultDirectory(), port = defaultPort, maxSessions = defaultMaxSessions,
+  directory, port = defaultPort, maxSessions = defaultMaxSessions,
   model = true, modelUrl, fixtures = false,
 } = {}) {
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw Error('Port must be between 0 and 65535.');
@@ -54,7 +54,7 @@ export async function startServer({
   await docker('info', '--format', '{{.ServerVersion}}');
   if (!await docker('image', 'inspect', image).catch(() => false)) await buildImage();
 
-  directory = resolve(directory);
+  directory = resolve(directory ?? await defaultDirectory());
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const runtime = await mkdtemp(join(tmpdir(), 'fc-hosted-'));
   const project = 'fc-hosted-' + randomUUID().slice(0, 12);
@@ -102,13 +102,13 @@ export async function startServer({
       await waitFor(runtime, 'fixture-ca.pem', origin);
     }
     await launch(proxy, [
-      '--network', internal, ...(!fixtures ? ['--network', internet] : ['-e', 'FC_HOSTED_FIXTURES=1']),
+      '--network', internal, ...(!fixtures ? ['--network', internet] : ['-e', 'HOPPER_HOSTED_FIXTURES=1']),
     ], ['sh', 'hosted/run-proxy.sh']);
     await waitFor(runtime, 'egress.sock', proxy);
     await launch(browser, [
       '--network', 'none', '--shm-size', '256m', '-e', 'HOME=/tmp/fc-browser',
-      '-e', `FC_MAX_SESSIONS=${maxSessions}`,
-      ...(fixtures ? ['-e', 'FC_HOSTED_FIXTURES=1'] : []),
+      '-e', `HOPPER_MAX_SESSIONS=${maxSessions}`,
+      ...(fixtures ? ['-e', 'HOPPER_HOSTED_FIXTURES=1'] : []),
       '--mount', `type=bind,source=${browserRuntime},target=/run/fc-browser`,
     ], ['node', 'hosted/browser-server.mjs']);
     await waitFor(browserRuntime, 'browser.sock', browser);

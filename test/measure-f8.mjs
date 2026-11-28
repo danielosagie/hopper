@@ -1,3 +1,4 @@
+import { hopperEnv } from '../src/env.mjs';
 import { appendFile, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,7 +9,7 @@ import { pause, swapReady } from '../src/timing.mjs';
 import * as fixtures from './support/f8.mjs';
 
 const out = process.argv[2] ?? 'evidence/f8';
-const captured = process.env.FC_F8_CAPTURED_DIR;
+const captured = hopperEnv('HOPPER_F8_CAPTURED_DIR');
 const state = await mkdtemp(join(tmpdir(), 'form-compiler-f8-'));
 await mkdir(out, { recursive: true });
 console.log('State directory', state);
@@ -120,7 +121,7 @@ async function run(series, id, info, operation) {
 
 try {
   const { client, token } = await app(state);
-  const only = process.env.FC_F8_ONLY;
+  const only = hopperEnv('HOPPER_F8_ONLY');
   if (!only || only === 'extract' || only === 'extract-first') {
     for (const [name, url, schema] of extract) {
       await run('extract', name, { source: url, captured: saved.has(url) }, () => client.extract(url, schema));
@@ -130,10 +131,10 @@ try {
     finally { await session.close(); }
   }
   if (!only || only === 'first' || only === 'extract-first') {
-    for (const [name, url, title] of first.filter(([name]) => !process.env.FC_F8_FIRST_SITE || process.env.FC_F8_FIRST_SITE === name)) {
+    for (const [name, url, title] of first.filter(([name]) => !hopperEnv('HOPPER_F8_FIRST_SITE') || hopperEnv('HOPPER_F8_FIRST_SITE') === name)) {
       await run('first', name, { source: url }, () => client.navigate(url, 'Reach the documentation page for ' + title, { title }));
     }
-    if (!process.env.FC_F8_FIRST_SITE) {
+    if (!hopperEnv('HOPPER_F8_FIRST_SITE')) {
       await run('first', 'bikezap-offline', { source: fixtures.bikeZapUrl },
         () => client.navigate(fixtures.bikeZapUrl, 'Search for "bike" and open the first listing.'));
     }

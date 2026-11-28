@@ -1,9 +1,10 @@
+import { hopperEnv } from '../../src/env.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { leadCsv, leadFields } from '../../src/lead-evidence.mjs';
 
-const out = process.env.FC_F30_EVIDENCE || 'evidence/f30';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
 const initial = process.argv[2];
 if (!initial) throw Error('Pass the dashboard snapshot from the live collection');
 const snapshot = JSON.parse(await readFile(initial, 'utf8'));

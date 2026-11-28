@@ -1,3 +1,4 @@
+import { hopperEnv } from '../../src/env.mjs';
 import { execFile } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,8 +9,8 @@ import { visionSession } from '../../src/vision.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
 const exec = promisify(execFile);
-const out = process.env.FC_F30_EVIDENCE || 'evidence/f30';
-const videoDir = process.env.FC_F30_VIDEO || '/tmp/fc-f30-live';
+const out = hopperEnv('HOPPER_F30_EVIDENCE') || 'evidence/f30';
+const videoDir = hopperEnv('HOPPER_F30_VIDEO') || '/tmp/fc-f30-live';
 const log = row => console.log(JSON.stringify(row));
 const browser = await visionBrowser({ headed: true, videoDir, record: log });
 const url = 'https://www.photopea.com/';

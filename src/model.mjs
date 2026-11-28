@@ -1,5 +1,6 @@
+import { hopperEnv } from './env.mjs';
 import { spawn } from 'node:child_process';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { request } from 'node:http';
@@ -12,6 +13,15 @@ import { measured, pause, swapReady } from './timing.mjs';
 const model = 'claude-opus-5-5';
 export const qwen3 = { name: 'Qwen3-4B-Instruct-2507-Q4_K_M', file: 'model.gguf' };
 export const qwen35 = { name: 'Qwen3.5-4B-Q4_K_M', file: 'qwen3.5-4b.gguf' };
+
+export function llamaHome(model = qwen3) {
+  const configured = hopperEnv('HOPPER_LLAMA_HOME');
+  if (configured !== undefined) return configured;
+  const share = join(homedir(), '.local', 'share');
+  const directory = join(share, 'hopper');
+  const legacy = join(share, 'form-compiler-f1');
+  return !existsSync(join(directory, model.file)) && existsSync(join(legacy, model.file)) ? legacy : directory;
+}
 
 const valueFreeRequests = new WeakSet();
 
@@ -150,7 +160,7 @@ export async function local(input, endpoint, schema, model = qwen3, signal) {
 export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime.log', signal } = {}) {
   await swapReady(signal);
   signal?.throwIfAborted();
-  const root = process.env.FC_LLAMA_HOME ?? join(homedir(), '.local/share/form-compiler-f1');
+  const root = llamaHome(model);
   const build = 'b12814';
   const exe = join(root, 'bin', 'llama-' + build);
   const lib = join(root, 'bin', `cudart-llama-${build}-bin-ubuntu-cuda-12.8-x64`);
@@ -162,7 +172,7 @@ export async function startLocal({ model = qwen3, logPath = 'evidence/f2/runtime
   let exit;
   const timing = await measured(async () => {
     child = spawn(join(exe, 'llama-server'), ['-m', join(root, model.file), '--alias', model.name, '--host', socketPath,
-      '--cors-origins', 'https://form-compiler.invalid', '--no-cors-credentials', '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '99', '--no-warmup', '--no-webui'],
+      '--cors-origins', 'https://hopper.invalid', '--no-cors-credentials', '--ctx-size', '4096', '--parallel', '1', '--n-gpu-layers', '99', '--no-warmup', '--no-webui'],
     // LLAMA_API_KEY sets --api-key without placing the key in argv or a file.
     { env: { ...process.env, LLAMA_API_KEY: apiKey, LD_LIBRARY_PATH: [exe, lib, '/usr/lib/wsl/lib'].join(':') }, stdio: ['ignore', 'pipe', 'pipe'] });
     const writeLog = chunk => log.write(String(chunk).replaceAll(apiKey, '[redacted]'));

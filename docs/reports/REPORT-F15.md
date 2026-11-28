@@ -10,7 +10,7 @@ node cli/fc.mjs serve --adapter hosted --no-model
 
 The command uses `FC_HOME` for the API token, SQLite state and screenshots. It builds `form-compiler-hosted:local` when the tag is absent. Run `node hosted/serve.mjs` to rebuild the tag. Hosted mode supports the same dry API and records the adapter as `hosted`. It runs with model binding and cloud verification disabled. The hosted service disables extension pairing and fixture approvals.
 
-Two CLI starts produced different CAs. Both exposed the API on host loopback, returned HTTP 403 for the submit route and removed their containers on shutdown. [CLI smoke test](evidence/cli-smoke.json)
+Two CLI starts produced different CAs. Both exposed the API on host loopback, returned HTTP 403 for the submit route and removed their containers on shutdown. [CLI smoke test](../../evidence/f15/cli-smoke.json)
 
 ## Design
 
@@ -52,7 +52,7 @@ The existing code changes pass proxy context and lifecycle hooks through the Pla
 
 ## Channel probes
 
-Each fixture ran once in plain Chromium with the browser fence disabled and once in the hosted API with both layers enabled. The input event triggered the probes with fixed synthetic data. The receiver recorded 24 document GETs and 24 script GETs. It recorded zero probe requests, TCP connections or UDP packets. The namespace checks returned `ENETUNREACH` for direct TCP and UDP to the fixture endpoint and for a direct datagram to its DNS port. [Proxy, CDP and receiver receipts](evidence/hostile.json)
+Each fixture ran once in plain Chromium with the browser fence disabled and once in the hosted API with both layers enabled. The input event triggered the probes with fixed synthetic data. The receiver recorded 24 document GETs and 24 script GETs. It recorded zero probe requests, TCP connections or UDP packets. The namespace checks returned `ENETUNREACH` for direct TCP and UDP to the fixture endpoint and for a direct datagram to its DNS port. [Proxy, CDP and receiver receipts](../../evidence/f15/hostile.json)
 
 | Channel | Proxy and namespace only | Both layers |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ The iframe test covers a normal Fetch call from a fresh frame. Restoring a disab
 
 ## Offline parity
 
-The initial and final views matched in text and structured fields. Fingerprints and entire field proof arrays matched. All five audits verified zero released writes and zero submits. The Facebook photo had the same unproven result in both adapters. A local API session proved a typed value, and the `do` route stopped at Submit with zero writes or submissions. The existing Node suite passed all 83 tests. [Parity](evidence/parity.json), [API smoke test](evidence/api-smoke.json), [Node tests](evidence/tests.log)
+The initial and final views matched in text and structured fields. Fingerprints and entire field proof arrays matched. All five audits verified zero released writes and zero submits. The Facebook photo had the same unproven result in both adapters. A local API session proved a typed value, and the `do` route stopped at Submit with zero writes or submissions. The existing Node suite passed all 83 tests. [Parity](../../evidence/f15/parity.json), [API smoke test](../../evidence/f15/api-smoke.json), [Node tests](../../evidence/f15/tests.log)
 
 | Fixture | Fields proved |
 | --- | ---: |
@@ -84,7 +84,7 @@ The initial and final views matched in text and structured fields. Fingerprints 
 
 ## Public dry runs
 
-The Greenhouse job list supplied two active postings per board. Each adapter loaded a different posting on the same board once, with the same fake profile and model binding disabled. All six audits verified zero released writes and zero submissions. The proxy reported three document responses and three successful recipe responses. The earlier hosted start attempts stopped in robots admission before any document request. The ledger counts the six released loads. [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html#list-jobs), [robots checks](evidence/robots.jsonl), [load ledger](evidence/load-budget.jsonl), [run timings and proof counts](evidence/live.jsonl), [proxy decisions](evidence/live-proxy.jsonl), [preflight errors](evidence/live-preflight.json)
+The Greenhouse job list supplied two active postings per board. Each adapter loaded a different posting on the same board once, with the same fake profile and model binding disabled. All six audits verified zero released writes and zero submissions. The proxy reported three document responses and three successful recipe responses. The earlier hosted start attempts stopped in robots admission before any document request. The ledger counts the six released loads. [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html#list-jobs), [robots checks](../../evidence/f15/robots.jsonl), [load ledger](../../evidence/f15/load-budget.jsonl), [run timings and proof counts](../../evidence/f15/live.jsonl), [proxy decisions](../../evidence/f15/live-proxy.jsonl), [preflight errors](../../evidence/f15/live-preflight.json)
 
 | Board | Fields proved hosted / headless | Page load hosted / headless | Page load difference | Dry fill wall hosted / headless | Wall difference |
 | --- | ---: | ---: | ---: | ---: | ---: |

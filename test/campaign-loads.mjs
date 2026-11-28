@@ -4,7 +4,7 @@ import { documentKey } from '../server/task-boards.mjs';
 
 export async function campaignLoads(ledger) {
   const events = new Map();
-  const roots = ['evidence', 'hosted/evidence', '../fc-extsafe/evidence', '../fc-service/evidence'];
+  const roots = ['evidence', '../fc-extsafe/evidence', '../fc-service/evidence'];
   for (const root of roots) {
     const files = await readdir(root, { recursive: true }).catch(error => {
       if (error.code !== 'ENOENT') throw error;

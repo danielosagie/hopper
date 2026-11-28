@@ -9,7 +9,7 @@ test('product copy states the question or next step directly', async () => {
   for (const directory of ['cli', 'dashboard', 'extension', 'hosted', 'integrations', 'sdk', 'server', 'src']) {
     const root = new URL('../' + directory + '/', import.meta.url);
     for (const file of await readdir(root, { recursive: true })) {
-      if (!/\.(?:html|m?js|css|py)$/.test(file)) continue;
+      if (!/\.(?:html|m?js|css|py|json)$/.test(file)) continue;
       const lines = (await readFile(new URL(file, root), 'utf8')).split('\n');
       lines.forEach((line, index) => {
         if (banned.test(line)) matches.push(directory + '/' + file + ':' + (index + 1));

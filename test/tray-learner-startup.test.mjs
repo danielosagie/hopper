@@ -82,7 +82,7 @@ test('the launcher checks the embedded fc pin and only runs the CLI after warm',
   const bundle = join(root, 'build', 'fc-learner.mjs');
   const launch = () => exec(process.execPath, [launcher, '--', process.execPath, '-e',
     'if (!require("node:fs").existsSync(process.argv[1])) process.exit(7); console.log("cli")', marker], {
-    cwd: root, env: { ...process.env, ANORHA_FC_ROOT: root }, timeout: 7_000,
+    cwd: root, env: { ...process.env, ANORHA_HOPPER_ROOT: root }, timeout: 7_000,
   });
   try {
     git('init');
