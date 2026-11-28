@@ -84,6 +84,10 @@ export async function interact(session, engine, verb, input, trace) {
       }
       const fields = named.filter(([, entry]) => entry.kind === 'control');
       if (op === 'read' && fields.length === 1) named.splice(0, named.length, fields[0]);
+      if (op === 'follow' && value === undefined && named.length > 1) {
+        const href = named[0][1].href;
+        if (href && named.every(([, entry]) => !entry.guarded && entry.href === href)) named.length = 1;
+      }
       if (named.length !== 1) throw Error('Select a unique visible label: ' + label);
       ref = named[0][0];
     }
