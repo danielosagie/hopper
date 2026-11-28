@@ -448,7 +448,8 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         const safety = await target.navigationAudit();
         const gate = compiled?.value?.gate;
         const error = load.error ?? compiled?.error ?? (!safety.verified ? 'Browser safety could not be verified' : undefined);
-        const result = error || gate ? { url: location, gate, error, valid: false, data: null, proof: [], modelCalls: 0 } :
+        const result = error || gate ? { url: location, gate, error, errorCode: load.errorCode,
+          valid: false, data: null, proof: [], modelCalls: 0 } :
           await extractPage({ ...compiled.value, controls: infer(compiled.value.observed, new Map()) }, plan);
         const response = { ...result, safety, timings: { ...result.timings, load: load.timing, compile: compiled?.timing, total: timer() } };
         return record(response, site, compiled?.value?.compiled.view);

@@ -120,6 +120,21 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const call = (name, args) => rpc('tools/call', { name: 'hopper_' + name, arguments: args });
   const text = result => result.content[0].text;
   await rpc('initialize', { protocolVersion: '2025-11-25' });
+  const protectedUrl = url + '/offers/checkout';
+  for (const [tool, args] of [
+    ['run', { goal: 'Fill the form', data: { name: 'Fixture Taylor' } }],
+    ['extract', { schema: { type: 'object', properties: { title: { type: 'string' } } } }],
+  ]) {
+    const denied = await call(tool, { url: protectedUrl, ...args });
+    assert.ok(denied.isError, text(denied));
+    assert.deepEqual(JSON.parse(text(denied)).error, {
+      code: 'protected_destination',
+      message: 'Hopper blocked this URL under its read-only policy.',
+      fix: 'Use a permitted read-only page URL.',
+    });
+  }
+  assert.deepEqual(requests, []);
+
   const opening = await call('see', { url });
   const initial = text(opening);
   const fixture = { url: url + '/', title: 'Fixture' };

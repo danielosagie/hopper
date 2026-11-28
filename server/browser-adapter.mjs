@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { HttpError } from './errors.mjs';
+import { HttpError, protectedDestination } from './errors.mjs';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { cdpTarget } from './cdp-target.mjs';
@@ -11,7 +11,7 @@ import { clickOptions, clickFenceSource } from '../src/guard.mjs';
 import { continuationLabel } from '../extension/click-policy.js';
 import { channelSource } from '../extension/browser-policy.js';
 import { installFileProof } from '../src/file-proof.mjs';
-import { applicationLink, getSearchUrl, navigationFence, openMenu, stepSaveNeed } from '../src/navigation-guard.mjs';
+import { applicationLink, getSearchUrl, navigationFence, openMenu, readUrl, stepSaveNeed } from '../src/navigation-guard.mjs';
 import { accessibility, observeSessions } from '../src/observe.mjs';
 import { onNode, trackDispatchWorlds } from '../src/prove.mjs';
 import { pause } from '../src/timing.mjs';
@@ -145,6 +145,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         let closing;
         async function readNavigation(url) {
           try {
+            if (!readUrl(url)) throw protectedDestination();
             const landing = await navigation.load(url);
             if (interactive && await page.locator('iframe[src]').count()) {
               await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});

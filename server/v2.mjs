@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks';
-import { badRequest, HttpError, issue } from './errors.mjs';
+import { badRequest, HttpError, issue, protectedDestination, publicError } from './errors.mjs';
 import { checkVisits, requiredVisits } from './required-visits.mjs';
 
 const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code']);
@@ -16,6 +16,7 @@ export function envelope({ data = null, proof = [], needs = [], id, task, timing
 function pageError(result, fallback, message) {
   if (result.safety?.verified === false) return issue('browser_unverified', 'Hopper could not verify browser safety.');
   if (result.gate) return issue('page_gated', 'Hopper stopped at ' + result.gate + '.');
+  if (result.errorCode === 'protected_destination') return publicError(protectedDestination());
   return issue(result.errorCode ?? fallback, message);
 }
 

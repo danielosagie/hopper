@@ -8,6 +8,8 @@ export class HttpError extends Error {
 }
 
 export const badRequest = message => new HttpError(400, 'invalid_request', message, { fix: message });
+export const protectedDestination = () => new HttpError(400, 'protected_destination',
+  'Hopper blocked this URL under its read-only policy.');
 export const notFound = resource => new HttpError(404, 'not_found', resource + ' was not found.', {
   fix: resource === 'Session' ? 'Open a session with see and use its new ID.' : 'Check the URL or ID and try again.',
 });
@@ -53,6 +55,7 @@ const fixes = {
   tasks_unavailable: 'Start the local Playwright service to run background tasks.',
   offline_only: 'Use a bundled fixture URL or restart Hopper without --offline.',
   robots_denied: 'Use a URL whose robots.txt permits Hopper to read it.',
+  protected_destination: 'Use a permitted read-only page URL.',
   page_gated: 'Open an accessible page or use an already paired dedicated browser if a sign-in is required.',
   browser_unverified: 'Check the browser audit in the dashboard and retry after resolving the failed check.',
   page_read_failed: 'Check that the URL opens in Chromium and try again.',
