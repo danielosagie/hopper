@@ -11,6 +11,8 @@ import { clock, swapReady } from '../../src/timing.mjs';
 import { fencedHeaders } from '../../extension/browser-policy.js';
 
 const facebook = 'https://www.facebook.com/marketplace/create/item';
+// Windows replay can spend more than three seconds dispatching a picker click.
+const facebookClick = { timeout: 10_000 };
 const market = 'div[role=form][aria-label="Marketplace"]';
 const photoSelector = 'input[type="file"][accept="image/*,image/heif,image/heic"][multiple]';
 const selected = ' div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62';
@@ -73,7 +75,7 @@ async function pickFacebook(page, opener, role, value, key) {
   if (await trigger.count() !== 1 || await trigger.getAttribute('aria-expanded') !== 'false' || await popup.count()) {
     throw Error('Expected a closed ' + opener + ' control.');
   }
-  await trigger.click({ timeout: 3000 });
+  await trigger.click(facebookClick);
   const names = key === 'category' ? [value + ' Shipping available', value] : [value];
   let name;
   for (const candidate of names) {
@@ -83,7 +85,7 @@ async function pickFacebook(page, opener, role, value, key) {
     }
   }
   if (!name || await page.getByRole(role, { name, exact: true }).count() !== 1) throw Error('Could not resolve ' + opener + ' choice.');
-  await popup.getByRole(role, { name, exact: true }).click({ timeout: 3000 });
+  await popup.getByRole(role, { name, exact: true }).click(facebookClick);
   if (await trigger.getAttribute('aria-expanded') !== 'false') throw Error(opener + ' did not close.');
   const nameExpression = name === value ? 'item.' + key : '${item.' + key + '} Shipping available';
   const argument = name === value ? nameExpression : '`' + nameExpression + '`';
@@ -119,7 +121,7 @@ async function compile(page, cdp, item, entryUrl, site) {
   for (const key of listingKeys.filter(key => Object.hasOwn(item, key))) {
     let current = key === 'sku' ? await snapshot() : first;
     if (key === 'sku' && disclosure && !current.bound.some(control => control.rule === key)) {
-      await page.getByRole('button', { name: disclosure.label, exact: true, expanded: false }).click({ timeout: 3000 });
+      await page.getByRole('button', { name: disclosure.label, exact: true, expanded: false }).click(facebookClick);
       current = await snapshot();
     }
     const field = key === 'photoPaths'
