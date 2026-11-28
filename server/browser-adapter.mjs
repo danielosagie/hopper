@@ -220,23 +220,24 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
                 }, [continuationKey]);
                 record(audit);
                 if (!advanced) return { advanced, changed: false };
-                const changed = await page.waitForFunction(`(${signature})() !== ${JSON.stringify(initial)}`, null, { timeout: 1200 })
-                  .then(async handle => { await handle.dispose(); return true; }, () => false);
+                await page.waitForFunction(`(${signature})() !== ${JSON.stringify(initial)}`, null, { timeout: 1200 })
+                  .then(handle => handle.dispose(), () => {});
                 await pause(140);
-                return { advanced, changed };
+                return { advanced, changed: await page.evaluate(signature) !== initial };
               });
               const after = await navigation.audit();
               const proof = { changed, guardClicks: after.continuations - before.continuations,
                 blockedClicks: after.blockedClicks - before.blockedClicks,
                 blockedFormSubmits: after.blockedFormSubmits - before.blockedFormSubmits,
                 writeAttempts: after.writeAttempts - before.writeAttempts,
+                frozenAttempts: after.frozenAttempts - before.frozenAttempts,
                 writesReleased: after.writesReleased - before.writesReleased };
               const postForm = proof.blockedFormSubmits && await onNode(control, function () {
                 return this.form?.method === 'post';
               }, [], { isolated: true }).catch(() => false);
               const need = proof.writeAttempts || postForm && proof.blockedFormSubmits ? stepSaveNeed : undefined;
               const verified = after.verified && advanced && proof.guardClicks === 1 && changed && !need && !proof.blockedClicks &&
-                !proof.blockedFormSubmits && !proof.writesReleased;
+                !proof.blockedFormSubmits && !proof.writesReleased && !(navigation.hasWritten() && proof.frozenAttempts);
               return { verified, proof, need, ...(url !== page.url() && { url: page.url() }),
                 error: verified || need ? undefined : 'The next step did not open safely' };
             }

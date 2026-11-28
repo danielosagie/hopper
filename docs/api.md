@@ -30,7 +30,7 @@ Each `POST /v2` route accepts JSON and the service's bearer token. The default l
 - `see` takes a `url` or `sessionId`. For a URL, set `keepOpen: false` for a one-off read or choose an `adapter`.
 - `act` takes `sessionId` and `intents`, using the numbered controls from `see`.
 - `interact` calls `act`, `code`, `point` or `screenshot` by verb. Browser actions return the updated view of changed regions.
-- `run` takes a `goal`. Supply `url` and `data` to fill a form, `url` or `sessionId` with `steps` for labeled browser actions, or `sources` and `limit` for a background task. The only supported `stopAt` is `submit`.
+- `run` takes a `goal`. Supply `url` and `data` to fill a form, `url` or `sessionId` with `steps` or guarded `code` to run browser actions, or `sources` and `limit` for a background task. The only supported `stopAt` is `submit`.
 - `extract` takes a `url` or `sessionId` and a JSON `schema` with explicit types and named properties.
 
 A single-URL `run` returns navigation and field proof, its stop control, and any missing answers. Pass ordered page URLs, paths or titles in `requiredVisits` to check that each document appears in `visited`. A background `run` with `sources` and `limit` returns HTTP 202 and a task link. Set the limit to 1 through 40. Successful schema-backed runs and extractions include `answer`, the proved JSON value. An incomplete extraction can return HTTP 200 with `ok: false` and the missing paths.
