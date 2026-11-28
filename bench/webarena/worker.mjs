@@ -97,6 +97,8 @@ function judge(command, args, input) {
   return new Promise((resolve, reject) => {
     const subprocess = spawn(python, [official, command, ...args], { cwd: upstream,
       env: { ...process.env, ...env, DATASET: dataset, PYTHONPATH: upstream, HF_HUB_OFFLINE: '1',
+        // VisualWebArena constructs its OpenAI client at import time, even for deterministic evaluators.
+        ...(dataset === 'visualwebarena' && { OPENAI_API_KEY: 'unconfigured', OPENAI_BASE_URL: 'http://127.0.0.1:1/v1' }),
         PYTHONUNBUFFERED: '1' },
       stdio: ['pipe', 'pipe', 'pipe'], timeout: command === 'account' ? 30000 : 180000 });
     let stdout = '';
