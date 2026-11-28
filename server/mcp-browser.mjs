@@ -23,7 +23,7 @@ const describe = node => onNode(node, function () {
     href: this.closest('a[href]')?.href };
 }, [], { isolated: true });
 
-export function interactiveBrowser({ page, root, load, navigation }) {
+export function interactiveBrowser({ page, root, load, navigation, benchmark, visionModel }) {
   const history = [];
   const visits = [];
   const pendingCanvasEdits = new Set();
@@ -37,7 +37,15 @@ export function interactiveBrowser({ page, root, load, navigation }) {
   }
 
   async function goto(raw, offset = 0, label) {
-    const href = offset ? history[index + offset] : readUrl(text(raw, 3000), page.url(), { allowShoppingPage: true })?.href;
+    if (benchmark && offset) {
+      const response = await (offset < 0 ? page.goBack() : page.goForward());
+      if (!benchmark.url(page.url())) throw Error('No benchmark page in that direction');
+      const landing = { url: page.url(), status: response?.status() };
+      await recordVisit(landing, label);
+      return landing;
+    }
+    const href = offset ? history[index + offset] : (benchmark?.url ?? readUrl)
+      (text(raw, 3000), page.url(), { allowShoppingPage: true })?.href;
     if (!href) throw Error(offset ? 'No page in that direction' : 'Protected navigation destination');
     const landing = await load(href);
     if (history[index]?.split('#')[0] !== landing.url.split('#')[0]) pendingCanvasEdits.clear();
@@ -103,7 +111,7 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     const publicRead = cloud === true && hopperEnv('HOPPER_VISION_CLOUD') === '1' && !navigation.hasWritten() &&
       !(await Promise.all(page.frames().map(frame => frame.locator('input, textarea, [contenteditable]').count().catch(() => 1)))).some(Boolean);
     const endpoint = hopperEnv('HOPPER_VISION_URL');
-    return vision({ model: endpoint ? localVision(endpoint) : undefined, ocr: image => screenshotOcr(image).catch(() => []),
+    return vision({ model: endpoint ? localVision(endpoint, { model: visionModel }) : undefined, ocr: image => screenshotOcr(image).catch(() => []),
       fallback: publicRead ? opusVision : undefined, publicRead }).point(text(target, 200), { useOcr: true });
   }
 
@@ -128,9 +136,9 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     if (['click', 'follow'].includes(action.op) && target?.tag === 'a' && paginationLink(target.label, target.attrs, target.href, page.url())) {
       return { landing: await goto(target.href, 0, target.label) };
     }
-    if (target && (target.submit || blockedControl(target.label, target.attrs, target.button))) throw Error('Protected control');
+    if (!benchmark && target && (target.submit || blockedControl(target.label, target.attrs, target.button))) throw Error('Protected control');
     if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
-    if (action.op === 'follow' || action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
+    if (action.op === 'follow' || !benchmark && action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
       if (!target?.href || 'download' in target.attrs) throw Error('Select a read-only link');
       return { landing: await goto(target.href, 0, target.label) };
     }
@@ -173,14 +181,14 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       throw Error('Unsupported keyboard shortcut');
     }
     if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
-    const blocked = await page.evaluate(key => {
+    const blocked = await page.evaluate(({ key, benchmark }) => {
       let el = document.activeElement;
       while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
       if (!el) return false;
       if (el.matches('iframe,input[type=password],input[type=file]')) return true;
-      if (!/(?:^|\+)(?:Enter|Space)$/i.test(key)) return false;
+      if (benchmark || !/(?:^|\+)(?:Enter|Space)$/i.test(key)) return false;
       return Boolean(el.form || el.closest('form,button,input,a,[role=button],[role=menuitem]'));
-    }, key);
+    }, { key, benchmark: Boolean(benchmark) });
     if (blocked) throw Error('Protected key target');
     await page.keyboard.press(key);
   }
@@ -453,11 +461,11 @@ export function interactiveBrowser({ page, root, load, navigation }) {
       if (method === 'click' && paginationLink(match.label, match.attrs, match.href, page.url())) {
         return { landing: await goto(match.href, 0, match.label) };
       }
-      if (blockedControl(match.label, match.attrs, match.button) || match.download ||
-          match.activeForm && ['submit', 'image'].includes(match.type) || ['file', 'password'].includes(match.type)) {
+      if (match.download || ['file', 'password'].includes(match.type) || !benchmark &&
+          (blockedControl(match.label, match.attrs, match.button) || match.activeForm && ['submit', 'image'].includes(match.type))) {
         throw Error('Protected control');
       }
-      if (method === 'click' && match.href && !['', '#'].includes(match.rawHref)) {
+      if (!benchmark && method === 'click' && match.href && !['', '#'].includes(match.rawHref)) {
         return { landing: await goto(match.href, 0, match.label) };
       }
       await checkPoint(x, y);

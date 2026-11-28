@@ -46,6 +46,7 @@ export async function interact(session, engine, verb, input, trace) {
     await refresh();
     session.gate = await engine.gate(session);
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page gated: ' + session.gate);
+    if (session.target.benchmark) await browser.recordVisit(landing);
   }
 
   async function act(action, scripted = false) {
@@ -112,7 +113,7 @@ export async function interact(session, engine, verb, input, trace) {
       }
       return proof;
     }
-    if (op === 'click' && node) {
+    if (op === 'click' && node && !session.target.benchmark) {
       const continuation = Object.hasOwn(node.attrs, 'data-fc-continue') ?
         declaredStep({ nodes: session.observed.nodes.filter(n => n.visible) }) : plainStep(control);
       if (continuation) {
@@ -131,9 +132,14 @@ export async function interact(session, engine, verb, input, trace) {
         !(node && search(node, new URL(view.url)))) {
       throw Error('Select a read-only search control');
     }
-    const { landing, ...proof } = await browser.primitive(action, node);
+    const previous = browser.url();
+    const { landing = benchmarkLanding(previous), ...proof } = await browser.primitive(action, node);
     await landed(landing);
     return actionNeed({ ...(landing && { url: landing.url, status: landing.status }), ...proof }, label);
+  }
+
+  function benchmarkLanding(previous) {
+    if (session.target.benchmark && previous !== browser.url()) return { url: browser.url() };
   }
 
   async function scriptCall(command, ...args) {
@@ -150,8 +156,9 @@ export async function interact(session, engine, verb, input, trace) {
       return proof;
     }
     if (command === 'locator') {
+      const previous = browser.url();
       const result = await browser.locatorOperation(...args);
-      const landing = result?.landing;
+      const landing = result?.landing ?? benchmarkLanding(previous);
       if (landing) {
         await landed(landing);
         receipts.push({ op: 'follow', url: landing.url, status: landing.status });
