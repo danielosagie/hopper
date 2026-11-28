@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "hopperRevision": "d59677790654a6033237fa20ced5161a1e72b284",
+  "comparatorRunnerRevision": "8eefcedafa4284b3dc1bdc29837327a98c945e6a",
+  "model": "claude-opus-5-5",
+  "claude": "2.1.332 (Claude Code)",
+  "chromium": "Google Chrome for Testing 158.0.8127.18",
+  "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+  "tasksSha256": "975652227b446dd49bc8c5574464e574ad104e4695c37d14973595ee218ba065",
+  "checkSha256": "80799aacf4baa04eb3a78eb16df30dc561398ccb985fc870561462439f127e71",
+  "replayManifestSha256": "80f39ad24dfcb28fcef49fd77cf87e7e255523a7e948cf1caeb437f0fdce0324",
+  "tools": {
+    "playwriterMcp": "0.13.0",
+    "playwriterExtension": "0.0.180",
+    "playwrightMcp": "0.0.86"
+  },
+  "repeatsPerTaskAndTool": 3,
+  "retriedInfrastructure": [
+    {
+      "tool": "playwriter",
+      "task": "excalidraw",
+      "repeat": 2,
+      "reason": "Playwriter MCP startup: Timed out waiting for a benchmark service"
+    },
+    {
+      "tool": "playwriter",
+      "task": "photopea",
+      "repeat": 2,
+      "reason": "Playwriter MCP startup: Timed out waiting for a benchmark service"
+    },
+    {
+      "tool": "playwriter",
+      "task": "bakery",
+      "repeat": 2,
+      "reason": "Playwriter MCP startup: Timed out waiting for a benchmark service"
+    }
+  ]
+}
