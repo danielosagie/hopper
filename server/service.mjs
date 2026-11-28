@@ -355,7 +355,7 @@ export function createService({ directory, pool, store, traces, ask, verify, res
       } catch (error) { failure = error; }
       finally { await lease.release(); }
       const safety = await target.navigationAudit();
-      if (!safety.verified || failure) return { error: failure?.message ?? 'Browser safety could not be verified', safety };
+      if (!safety.verified || failure) return { error: failure?.message ?? 'Browser safety could not be verified', errorCode: failure?.code, safety };
       return { ...result, safety };
     },
     async perform({ url, goal, data = {}, stopAt, schema, adapter }, request, task) {

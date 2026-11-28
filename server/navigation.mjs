@@ -161,6 +161,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
   let loadPage = () => target.readNavigation(url);
   let gate;
   let error;
+  let errorCode;
   let reached = false;
   let rounds = 0;
   let networkMs = 0;
@@ -187,7 +188,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
       });
       const row = { url: transfer.value?.url, load: transfer.timing, httpStatus: transfer.value?.status };
       pages.push(row);
-      if (transfer.error) throw Error(transfer.error);
+      if (transfer.error) throw Object.assign(Error(transfer.error), { code: transfer.errorCode });
       const location = transfer.value.url;
       const document = location.split('#')[0];
       visitedDocuments.add(document);
@@ -259,7 +260,7 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
         const id = answer.value?.bindings?.id;
         row.model = { timing: answer.timing, usage: answer.value?.usage, error: answer.error,
           id, startupTiming: answer.value?.startupTiming };
-        if (answer.error) throw Error(answer.error);
+        if (answer.error) throw Object.assign(Error(answer.error), { code: answer.errorCode });
         if (id === 0) throw Error('No relevant navigation action');
         if (id === -1 && !destination && plan.general) { reached = true; break; }
         action = request.ids.includes(id) && compiled.actions.find(a => a.id === id);
@@ -280,9 +281,10 @@ export async function navigate({ target, url, goal, plan, store, ask, diagnostic
     }
   } catch (cause) {
     error = String(cause);
+    errorCode = cause.code;
   }
   const total = runClock();
-  return { view: compiled?.view ?? null, path, pages, goal, reached, gate, error, modelCalls: rounds,
+  return { view: compiled?.view ?? null, path, pages, goal, reached, gate, error, errorCode, modelCalls: rounds,
     map: { matched: mapped, steps: path.length },
     timings: { total, network: { ...total, ms: +networkMs.toFixed(2) },
       processing: { ...total, ms: +Math.max(0, total.ms - networkMs - diagnosticMs).toFixed(2) } },

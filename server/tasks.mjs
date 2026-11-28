@@ -283,7 +283,7 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
       stopAt: 'submit' }, request, { ...page, id: task.id, runId: attempt.runId, questionVersion: task.questionVersion, answerBank: task.answerBank, role: application.role,
       ask: phase === 'refilling' ? undefined : model, answers: [...answers.values()] });
     const result = resultFor(run);
-    if (!result.commitControl || run.error) return { error: run.error ?? run.gate ?? 'Submit control was unavailable', result };
+    if (!result.commitControl || run.error) return { error: run.error ?? run.gate ?? 'Submit control was unavailable', errorCode: run.errorCode, result };
     return { result };
   }
 
@@ -302,9 +302,11 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
         attempt.finishedAt = Date.now();
         attempt.status = output.error ? 'failed' : 'done';
         delete unit.error;
+        delete unit.errorCode;
         Object.assign(unit, output);
         if (output.error) {
           attempt.error = output.error;
+          attempt.errorCode = output.errorCode;
           attempt.safety = output.safety ?? output.result?.safety;
         }
         unit.status = output.error && unit.attempts.length < 2 && phase !== 'clustering' ? 'pending' : attempt.status;
@@ -319,8 +321,9 @@ export function createTasks({ directory, store, service, admit, reserveDocument,
           unit.waitUntil = Date.now() + 250;
           unit.status = 'pending';
         } else {
-          Object.assign(attempt, { status: 'failed', error: error.message, finishedAt: Date.now() });
+          Object.assign(attempt, { status: 'failed', error: error.message, errorCode: error.code, finishedAt: Date.now() });
           unit.error = error.message;
+          unit.errorCode = error.code;
           unit.status = unit.attempts.length < 2 && phase !== 'clustering' ? 'pending' : 'failed';
         }
       }

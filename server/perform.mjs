@@ -62,6 +62,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   let stop;
   let gate;
   let error;
+  let errorCode;
   let changedAt;
   let partial = false;
   const boundAsk = ask && (async (prompt, requested) => {
@@ -93,6 +94,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
     }
     if (!nav.reached) {
       error = nav.error;
+      errorCode = nav.errorCode;
       gate = nav.gate;
     } else if (fillGoal) {
       const url = nav.view.url;
@@ -159,6 +161,7 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
     }
   } catch (cause) {
     error = String(cause);
+    errorCode = cause.code;
   }
   const safety = await target.navigationAudit().catch(error => ({ verified: false, error: String(error) }));
   if (changedAt !== undefined && safety.frozenAttempts > changedAt && !error) {
@@ -168,5 +171,5 @@ export async function perform({ id, target, engine, site, goal, plan, data, sche
   const status = error ? 'error' : gate ? 'gated' : partial ? 'partial' : needs.length ? 'needs' : 'passed';
   const timings = { total: total(), navigate: nav?.timings.total, network: nav?.timings.network, extract: result?.timings.extract };
   return { response: { runId: id, status, url: site.url, goal, stopAt: 'submit', stop, path, proof, needs, needDetails, result, timings,
-    safety, modelCalls, cache, gate, error }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
+    safety, modelCalls, cache, gate, error, errorCode }, steps, plans: stop ? plans : [], edges: nav?.edges ?? [], terminal: nav?.terminal };
 }

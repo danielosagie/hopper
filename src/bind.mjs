@@ -379,6 +379,7 @@ export function bindingFields(entry, controls, nodes, data, explicitAnswer) {
     const answer = explicitAnswer(field, result);
     field.taskAnswer = answer?.value;
     if (answer?.options?.length) field.taskOptions = answer.options;
+    if (answer?.exactOption) field.taskExactOption = true;
     if (compatible(field, taskAnswerKey, data)) field.rule = taskAnswerKey;
   }
   return { fields: result, expected };

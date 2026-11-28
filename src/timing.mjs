@@ -21,7 +21,7 @@ export function clock() {
 export async function measured(operation) {
   const stop = clock();
   try { return { value: await operation(), timing: stop() }; }
-  catch (error) { return { error: String(error), timing: stop() }; }
+  catch (error) { return { error: String(error), errorCode: error?.code, timing: stop() }; }
 }
 
 export function swapFraction() {

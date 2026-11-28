@@ -87,7 +87,7 @@ export async function discoverBoard({ target, url, store, signal }) {
   const goal = 'Read open roles on the job board';
   const nav = await navigate({ target, url, goal, plan: { key: 'task board' }, replay: false, store,
     destination: () => true, signal });
-  if (!nav.reached) throw Error(nav.gate ?? nav.error);
+  if (!nav.reached) throw Object.assign(Error(nav.gate ?? nav.error), { code: nav.errorCode });
   let pageUrl = nav.view.url;
   const byRole = new Map();
   const seen = new Set();

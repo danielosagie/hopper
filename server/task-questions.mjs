@@ -92,7 +92,7 @@ export function taskFieldAnswers(answers = [], step, version, saved = [], scope)
         if (!answer.clustered || !['choice', 'dropdown'].includes(control.kind)) return { value: answer.value };
         const options = optionsFor(control);
         if ((options.length ? options : answer.options)?.includes(answer.value)) {
-          return { value: answer.value, options: answer.options };
+          return { value: answer.value, options: answer.options, exactOption: true };
         }
       }
       const scoped = scopedAnswer(control);

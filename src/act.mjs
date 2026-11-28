@@ -167,7 +167,7 @@ export class Actor {
       await call(target, 'date', value);
       recipe = this.remember(widget, 'setDate', 'calendar value');
     } else if (kind === 'choice') {
-      let option = best(field.choices, key, value, this.entry);
+      let option = field.taskExactOption ? field.choices.find(choice => choice.label === value) : best(field.choices, key, value, this.entry);
       if (!option && key === 'source' && field.sourceDetail && typeof value === 'string' && !/^other$/i.test(value)) {
         option = best(field.choices, key, 'Other', this.entry);
         if (option) {
@@ -181,6 +181,7 @@ export class Actor {
       proofTarget = option.node;
     } else if (kind === 'dropdown') {
       if (target.tag === 'select' && dropdownFamily(this.entry, field, controls) === 'native select') {
+        if (field.taskExactOption && !field.options.includes(value)) throw Error('The answer is missing from the choices');
         const labels = [...variants(key, value, this.entry.company),
           ...field.options.filter(label => matches(key, value, label, family, this.entry.company))];
         await call(target, 'choose', value, labels);
@@ -299,7 +300,8 @@ export class Actor {
     };
     const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     const completeLocation = key === 'city' && cityLocation(value, this.data);
-    const pick = (candidates, part) => best(candidates, key, part, this.entry) ??
+    const pick = (candidates, part) => field.taskExactOption ? candidates.find(option => option.label === part) :
+      best(candidates, key, part, this.entry) ??
       (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';

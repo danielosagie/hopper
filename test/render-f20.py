@@ -41,7 +41,8 @@ def join(outputs, destination, directory):
 
 def key(url):
     parsed = urlsplit(url)
-    return parsed.hostname, parsed.path.rstrip('/')
+    path = parsed.path.rstrip('/')
+    return parsed.hostname, path, parsed.query if path == '/embed/job_app' else ''
 
 
 def measured_panes(events, dashboard, runs, begin, end):
@@ -119,13 +120,17 @@ def sections(anchors, begin, end, first_form, speed):
         return_intervals = [(begin, split, label),
                             (split, proof, 'Review companies, ranking reasons and unanswered questions'),
                             (proof, end, 'Compare answers with the page and check the audit')]
-    else:
+    elif 'type-answers' in anchors:
         label = 'Continue filling the saved queue' if anchors.get('continuation') else 'Read job boards, rank roles and fill applications'
         return_intervals = [(begin, split, label),
                  (split, typed, 'Review the queue and enter shared answers'),
                  (typed, refilled, 'Refill from captured pages and check the answers'),
                  (refilled, proof, 'Review the updated approval queue'),
                  (proof, end, 'Compare answers with the page and check the audit')]
+    else:
+        return_intervals = [(begin, split, 'Read job boards, rank roles and fill applications'),
+                            (split, proof, 'Review the queue and application questions'),
+                            (proof, end, 'Compare answers with the page and check the audit')]
     over = speed > 1
     for first, last, label in return_intervals:
         if last <= first:
@@ -147,15 +152,30 @@ def sections(anchors, begin, end, first_form, speed):
             yield first, last, 1, label
 
 
-def composite(path, pane, dashboard_begin, begin, intervals, output, directory):
+def chapter_load(samples, start, stop):
+    window = [row for row in samples if start <= row['at'] < stop]
+    lead = next((row for row in reversed(samples) if row['at'] < start), None)
+    if lead:
+        window.insert(0, lead)
+    if not window:
+        return {}
+    return {'load1Min': min(row['load1'] for row in window), 'load1Max': max(row['load1'] for row in window),
+            'swapMax': max(row['swap'] for row in window)}
+
+
+def composite(path, pane, dashboard_begin, begin, intervals, output, directory, samples=()):
     renders = []
     for index, (start, stop, speed, label) in enumerate(intervals):
         duration = (stop - start) / 1000
         result = directory / f'chapter-{index:02d}.mp4'
         title = draw('Form Compiler  /  Task dashboard', 22, 30, 24)
-        browser = draw('Chromium on WSLg  /  Application', 964, 30, 24)
+        browser = draw('Chromium on Xvfb  /  Application' if samples else 'Chromium on WSLg  /  Application', 964, 30, 24)
         note = draw(label, 22, 774, 30)
         rate = draw(f'{speed}× speed' if speed > 1 else 'Real time', 22, 823, 22, '0xb2c3bf')
+        load = chapter_load(samples, start, stop)
+        if load:
+            text = f"1-minute load {load['load1Min']:.2f} to {load['load1Max']:.2f}   /   Swap up to {load['swapMax']:.0%}"
+            rate += ',' + draw(text, 205, 823, 22, '0xb2c3bf')
         solo = label.startswith(('Review', 'Compare'))
         dashboard_source = ['-ss', f'{(start-dashboard_begin)/1000:.3f}', '-t', f'{duration:.3f}', '-i', path]
         if solo:
@@ -207,6 +227,7 @@ def main():
     args.evidence.mkdir(parents=True, exist_ok=True)
     runs = json.loads((args.evidence / 'runs.json').read_text())
     events, anchors, started, dashboard, begin, end = session(args.scratch)
+    samples = sorted((row for row in events if row['name'] == 'load-sample'), key=lambda row: row['at'])
     has_followup = (args.scratch / 'video-followup.jsonl').is_file()
     duration = end - begin
     if has_followup:
@@ -227,7 +248,7 @@ def main():
         directory = Path(work)
         pane = build_pane(clips, directory)
         main_cut = directory / 'initial.mp4' if has_followup else output
-        composite(dashboard, pane, started, begin, intervals, main_cut, directory)
+        composite(dashboard, pane, started, begin, intervals, main_cut, directory, samples)
         if has_followup:
             second_dir = directory / 'followup'
             second_dir.mkdir()
@@ -266,7 +287,7 @@ def main():
     for name, at in stills:
         ffmpeg('-ss', f'{at:.3f}', '-i', output, '-frames:v', 1, args.evidence / (name + '.png'))
     receipt = {'videoSeconds': probe(output), 'highlightSeconds': probe(args.evidence / 'highlight.mp4'),
-               'chapters': [{'from': start, 'to': stop, 'speed': rate, 'label': label}
+               'chapters': [{'from': start, 'to': stop, 'speed': rate, 'label': label, **chapter_load(samples, start, stop)}
                             for start, stop, rate, label in intervals + extra_intervals]}
     (args.evidence / 'video-timeline.json').write_text(json.dumps(receipt, indent=2) + chr(10))
 

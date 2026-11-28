@@ -589,7 +589,7 @@ function taskPage(first, request) {
   const queue = element('div');
   const answers = element('div');
   const results = element('div');
-  columns.append(section('Approval queue', [queue]), section('Answers needed', [answers]));
+  columns.append(section('Approval queue', [queue]), section('Application questions', [answers]));
   screen.append(columns, results);
 
   let revision;
