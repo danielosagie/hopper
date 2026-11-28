@@ -316,12 +316,14 @@ test('proves a pending file selection after replacement and rejects a different 
       <input id="resume" type="file"><span></span></div></form>
       <script>document.querySelector('#resume').onchange = e => {
         const input = e.target;
-        fetch('/upload', {method: 'PUT', body: input.files[0]}).catch(() => {
-          input.nextElementSibling.textContent = 'Uploading resume';
-          queueMicrotask(() => {
-            ${action}
-            document.querySelector('span').textContent = 'Could not upload';
-          });
+        // Deliver the write attempt to the fence before the fixture changes its field.
+        const upload = new XMLHttpRequest();
+        upload.open('PUT', '/upload', false);
+        try { upload.send(input.files[0]); } catch {}
+        input.nextElementSibling.textContent = 'Uploading resume';
+        queueMicrotask(() => {
+          ${action}
+          document.querySelector('span').textContent = 'Could not upload';
         });
       };</script>`;
     const contents = [
@@ -332,7 +334,7 @@ test('proves a pending file selection after replacement and rejects a different 
       const receipt = await run(browser, entry('file-lifecycle', html(action)), { resume: 'anorha-test.pdf' }, {
         mode: 'local', tokenizer, reserveLoad: load, ask: async () => assert.fail('Resume should bind by rule'),
       });
-      assert.equal(receipt.steps[0].file.state, 'selected-not-sent');
+      assert.equal(receipt.steps[0].file.state, 'selected-not-sent', JSON.stringify(receipt.steps[0].file));
       assert.equal(receipt.fields[0].state, match ? 'selected-not-sent' : 'unproven');
       assert.equal(receipt.fields[0].match, match);
       assert.equal(receipt.safety.writesReleased, 0);
