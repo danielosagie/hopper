@@ -33,6 +33,22 @@ The run uses the loaded document. Its network rule applies only to that tab. The
 
 Ending a run drops the service's lease and leaves the page open. Detaching revokes the lease before removing the debugger and the tab rule. The in-page guards and policy remain until the next document load. A worker restart never grants a new lease without a toolbar click. A fresh restored document has no injected policy. Session DNR rules can disappear on restart, reload, disable, or update. [Chrome rule lifetimes](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#dynamic-and-session-scoped-rulesets)
 
+The headed attach trials used scratch Chromium 148.0.7778.96 on WSLg. A loopback form attempted an image GET and a fetch POST every 26 ms after the field was filled. The unfenced control delivered both methods. The server saw zero probes from the fenced tab before each fault. The tab stayed open or Chrome restored it in each trial. The existing session lost access, and the service refused to open another.
+
+| Fault | Observation, seconds | Form GET | Canary GET | Canary POST | Tab rule after fault |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Debugger Cancel | 2.33 | 0 | 0 | 0 | Retained |
+| Stop extension worker | 2.37 | 0 | 0 | 0 | Retained |
+| Reload extension | 12.04 | 0 | 0 | 0 | Removed |
+| Disable and re-enable extension | 2.90 | 0 | 0 | 0 | Removed |
+| Update extension version | 2.37 | 0 | 0 | 0 | Removed |
+| Crash Chromium and restore the tab | 3.40 | 1 | 0 | 0 | Removed |
+| Reload extension, then reload signed-in page | 2.40 | 1 | 90 | 90 | Removed |
+
+Chrome fetched the restored document 1,045.7 ms after the crash. In the signed-in reload trial, the new document arrived 64.7 ms after the fault. Its last canary arrived at 2,394.3 ms. The retained policy covered the loaded document in the in-place reload trial. A fresh document with a valid sign-in sent both request types. The POST body was a synthetic probe. [Attach fault receipts](evidence/h3/attach-faults.json)
+
+The unchanged F19 runner saw zero canary or restored-document requests across six dedicated-mode trials. Chrome closed each working tab or removed it on restore. [Dedicated fault receipts](evidence/h3/dedicated-faults.json)
+
 First-run pairing compares an eight-digit code derived from a short-lived ECDH exchange between the extension and the loopback service. The person approves on the service page. The service encrypts a separate extension credential and issues it once. Mutual HMAC still authenticates connections and each sequenced bridge frame. The approval page refuses cross-origin submissions and requires the one-time confirmation value.
 
 ## A site designed to defeat the fence

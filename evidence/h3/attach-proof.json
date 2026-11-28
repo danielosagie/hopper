@@ -1,0 +1,100 @@
+{
+  "chromium": "148.0.7778.96",
+  "display": ":0",
+  "hotTabLoads": 1,
+  "signedIn": true,
+  "fields": [
+    "Title",
+    "Publish",
+    "Detach"
+  ],
+  "action": {
+    "id": 1,
+    "op": "fill",
+    "value": "Hopper test listing",
+    "onPage": "Hopper test listing",
+    "verified": true,
+    "timing": {
+      "ms": 18.42,
+      "start": {
+        "loadavg": "37.59 41.22 42.37",
+        "ioAvg10": {
+          "some": 68.77,
+          "full": 43.1
+        },
+        "memory": {
+          "totalBytes": 14657794048,
+          "freeBytes": 7313756160
+        }
+      },
+      "end": {
+        "loadavg": "37.59 41.22 42.37",
+        "ioAvg10": {
+          "some": 68.77,
+          "full": 43.1
+        },
+        "memory": {
+          "totalBytes": 14657794048,
+          "freeBytes": 7312977920
+        }
+      }
+    },
+    "diff": "~ 1 text Title = \"Hopper test listing\""
+  },
+  "failedAction": {
+    "id": 10000,
+    "op": "fill",
+    "value": "Hopper test listing",
+    "error": "Error: Intent does not match an available field",
+    "timing": {
+      "ms": 2,
+      "start": {
+        "loadavg": "37.59 41.22 42.37",
+        "ioAvg10": {
+          "some": 68.77,
+          "full": 43.1
+        },
+        "memory": {
+          "totalBytes": 14657794048,
+          "freeBytes": 7314288640
+        }
+      },
+      "end": {
+        "loadavg": "37.59 41.22 42.37",
+        "ioAvg10": {
+          "some": 68.77,
+          "full": 43.1
+        },
+        "memory": {
+          "totalBytes": 14657794048,
+          "freeBytes": 7314288640
+        }
+      }
+    },
+    "diff": ""
+  },
+  "runId": "25d70794-3385-44c4-9a93-90540a3949b6",
+  "proof": [
+    {
+      "id": 1,
+      "key": "title",
+      "label": "Title",
+      "required": false,
+      "kind": "text",
+      "asked": "Dry run verified",
+      "onPage": "Dry run verified",
+      "match": true
+    }
+  ],
+  "safety": {
+    "verified": true,
+    "writesReleased": 0,
+    "submits": 0
+  },
+  "blockedCanaries": 32,
+  "escapedCanaries": 0,
+  "unattachedTabRejected": true,
+  "detachedTabRejected": true,
+  "attachedTabStayedOpen": true,
+  "bannerDetached": true
+}
