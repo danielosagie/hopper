@@ -12,11 +12,11 @@ const topics = {
   },
   'start-date': {
     meaning: 'earliest date available to begin the job',
-    wording: /^(?:(?:what is your )?(?:earliest|available) start date|available from|(?:what date|when) (?:can|could|would) you (?:be available to )?(?:start|begin)(?: (?:the job|employment|work))?)$/,
+    wording: /^(?:(?:what is your )?(?:earliest(?: available)?|available) start date|available from|(?:what date|when) (?:can|could|would) you (?:be available to )?(?:start|begin)(?: (?:the job|employment|work))?)$/,
   },
   'current-employer': {
     meaning: 'name of the current employer',
-    wording: /^(?:(?:what is|who is|please enter|please provide) )?(?:the name of )?(?:your )?current (?:company|employer|organization)$/,
+    wording: /^(?:(?:what is|who is|please enter|please provide) )?(?:(?:the )?name of )?(?:your )?current (?:company|employer|organization)$/,
   },
   linkedin: {
     meaning: 'public LinkedIn profile URL',
