@@ -3,6 +3,7 @@ set -eu
 
 site=${1:?Pass shopping_admin, gitlab or reddit.}
 operation=${2:-start}
+variant=${3:-canonical}
 name="f31-$site"
 network=f31-isolated
 
@@ -11,6 +12,11 @@ case "$site" in
   gitlab) port=8023; image=gitlab-populated-final-port8023; target=8023 ;;
   reddit) port=9999; image=postmill-populated-exposed-withimg; target=80 ;;
   *) echo "Unknown benchmark site: $site" >&2; exit 2 ;;
+esac
+case "$variant" in
+  canonical) ;;
+  verified) image="am1n3e/webarena-verified-$site" ;;
+  *) echo 'Pass canonical or verified.' >&2; exit 2 ;;
 esac
 
 if [ "$operation" = stop ]; then
@@ -42,7 +48,7 @@ fi
 if docker container inspect "$name" >/dev/null 2>&1; then
   docker start "$name" >/dev/null
 else
-  if [ "$site" = gitlab ]; then
+  if [ "$site" = gitlab ] && [ "$variant" = canonical ]; then
     set -- /opt/gitlab/embedded/bin/runsvdir-start
   else
     set --
@@ -64,8 +70,8 @@ wait_for_http() {
   done
 }
 
-case "$site" in
-  shopping_admin)
+case "$site/$variant" in
+  shopping_admin/canonical)
     wait_for_http 120
     docker exec "$name" /var/www/magento2/bin/magento setup:store-config:set --base-url="http://127.0.0.1:$port"
     docker exec "$name" mysql -u magentouser -pMyPassword magentodb -e "UPDATE core_config_data SET value='http://127.0.0.1:$port/' WHERE path = 'web/secure/base_url';"
@@ -73,7 +79,7 @@ case "$site" in
     docker exec "$name" /var/www/magento2/bin/magento config:set admin/security/password_lifetime 0
     docker exec "$name" /var/www/magento2/bin/magento cache:flush
     ;;
-  gitlab)
+  gitlab/canonical)
     docker exec "$name" update-permissions
     docker exec "$name" sed -i "s|^external_url.*|external_url 'http://127.0.0.1:$port'|" /etc/gitlab/gitlab.rb
     docker exec "$name" gitlab-ctl reconfigure

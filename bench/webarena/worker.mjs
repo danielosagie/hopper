@@ -19,6 +19,8 @@ const cli = fileURLToPath(new URL('../../cli/hopper.mjs', import.meta.url));
 const official = fileURLToPath(new URL('./official.py', import.meta.url));
 process.env.XDG_CACHE_HOME = join(directory, 'cache');
 process.env.XDG_CONFIG_HOME = directory;
+process.env.DBUS_SESSION_BUS_ADDRESS = 'unix:path=' + join(sockets, 'no-dbus');
+process.env.DBUS_SYSTEM_BUS_ADDRESS = process.env.DBUS_SESSION_BUS_ADDRESS;
 if (visionPort) process.env.HOPPER_VISION_URL = 'http://127.0.0.1:' + visionPort;
 await mkdir(state, { recursive: true });
 const probe = await fetch('http://192.0.2.1/', { signal: AbortSignal.timeout(1200) })
@@ -143,7 +145,7 @@ async function preparePage({ page }) {
 const debugPort = 29222;
 const browser = () => playwrightBrowser({ preparePage, benchmark: { origins, proxyPort: proxy.address().port,
   visionModel: visionPort ? 'qwen2.5-vl-3b-q4_k_m' : undefined },
-  args: ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=' + debugPort], startupTimeout: 25000,
+  args: ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=' + debugPort], startupTimeout: 90000,
   recordVideo: recordVideo ? { dir: join(directory, 'video'), size: { width: 1280, height: 800 } } : undefined });
 const service = await startServer({ directory: state, port: 0, migrate: false, maxSessions: 2, browser,
   admitNavigation: url => {
@@ -161,6 +163,10 @@ try {
   const opened = await api.see({ url: startUrl, interactive: true });
   if (!opened.ok) throw Error(JSON.stringify(opened.error));
   const sessionId = opened.data.sessionId;
+  const documents = new Set([scoredPage.url()]);
+  scoredPage.on('framenavigated', frame => {
+    if (frame === scoredPage.mainFrame() && policy.url(frame.url())) documents.add(frame.url());
+  });
   hub = createSocketServer(socket => {
     const mcp = spawn(process.execPath, [cli, 'mcp', '--no-model'], { env: { ...process.env,
       HOPPER_URL: service.url, HOPPER_HOME: state }, stdio: ['pipe', 'pipe', 'inherit'] });
@@ -173,9 +179,10 @@ try {
     requests.on('close', () => mcp.stdin.end());
     requests.on('line', line => {
       const call = JSON.parse(line);
-      if (call.method === 'tools/call' && !tools.has(call.params?.name)) {
+      if (call.method === 'tools/call' && (!tools.has(call.params?.name) ||
+          call.params?.arguments?.sessionId !== sessionId || call.params?.arguments?.url !== undefined)) {
         socket.write(JSON.stringify({ jsonrpc: '2.0', id: call.id,
-          error: { code: -32602, message: 'Tool is unavailable in the benchmark.' } }) + '\n');
+          error: { code: -32602, message: 'Use a benchmark tool with the open session ID.' } }) + '\n');
         return;
       }
       pending.set(call.id, call);
@@ -205,13 +212,14 @@ try {
   for await (const line of control) {
     const { answer } = JSON.parse(line);
     const url = scoredPage.url();
+    const visited = [...documents].map(address => new URL(address).pathname.replace(/\/key\/[^/]+/g, ''));
     let verdict;
     try {
       if (!policy.url(url)) throw Error('The final page is outside the benchmark allowlist.');
       const { score } = await judge('eval', [join(directory, 'config.json'), 'http://127.0.0.1:' + debugPort, url], answer);
       verdict = { score };
     } catch (error) { verdict = { evaluatorError: error.message }; }
-    console.log(JSON.stringify({ ...verdict, url, localVisionCalls, judgedAt: Date.now() }));
+    console.log(JSON.stringify({ ...verdict, url, visited, localVisionCalls, judgedAt: Date.now() }));
     break;
   }
 } finally {
