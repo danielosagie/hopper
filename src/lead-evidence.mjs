@@ -3,7 +3,7 @@ import { rename, rm, writeFile } from 'node:fs/promises';
 
 export const leadFields = ['name', 'location', 'website', 'osm', 'email', 'phone', 'contactForm'];
 
-export function leadCsv(rows) {
+export function leadCsv(rows, fields = leadFields) {
   const quote = value => {
     const text = String(value ?? '');
     // Spreadsheet imports can treat a public phone number or page text as a formula.
@@ -11,8 +11,8 @@ export function leadCsv(rows) {
     return '"' + safe.replaceAll('"', '""') + '"';
   };
   const keys = ['value', 'url', 'proof'];
-  const headers = leadFields.flatMap(field => [field, field + '_source', field + '_proof']).join(',');
-  return [headers, ...rows.map(row => leadFields.flatMap(field => keys.map(key => quote(row[field]?.[key]))).join(','))].join('\r\n') + '\r\n';
+  const headers = fields.flatMap(field => [field, field + '_source', field + '_proof']).join(',');
+  return [headers, ...rows.map(row => fields.flatMap(field => keys.map(key => quote(row[field]?.[key]))).join(','))].join('\r\n') + '\r\n';
 }
 
 export async function saveLeads(path, snapshot) {

@@ -2,6 +2,8 @@
 
 Form Compiler runs public forms with synthetic data and stops before submit. The local service, browser build, extension package, pairing screen, recipes and files under the paired fixture folder are trusted. The remote page, its dependencies and requests, and messages sent to the extension's debugger bridge cannot change the bridge's network rules. The local service itself receives the profile from its HTTP client. Someone who can read that process, its files, or its bearer token is outside the browser fence.
 
+Robots rules apply to agent-selected documents and their redirects, and to bulk reads such as APIs, feeds, sitemaps and list traversal. Page-initiated scripts, styles, fonts, images, tiles and XHR GETs load under the applicable browser fence. The vision browser treats one same-origin handoff from the admitted Google Earth launcher to its versioned renderer as part of loading that page. An agent that opens a renderer URL directly still goes through robots admission. Vision blocks submissions, requests with bodies, other HTTP methods, and unapproved document navigations. The form service continues to freeze its document after hydration and keeps the existing controls on recipe reads and writes.
+
 ## Normal sites
 
 | Behavior | Playwright | Extension |

@@ -50,6 +50,16 @@ export function blockedControl(label, attrs) {
       .some(key => isCommitAttribute(attrs[key]) || looksCommit(attrs[key]) || mutations.test(attrs[key] ?? ''));
 }
 
+export function isEarthRenderer(launcher, destination) {
+  if (!launcher) return false;
+  const source = new URL(launcher);
+  const target = new URL(destination);
+  return source.origin === 'https://earth.google.com' && /^\/web(?:\/|$)/.test(source.pathname) &&
+    target.origin === source.origin &&
+    /^\/static\/(?:multi|single)-threaded\/versions\/[\w-]+\/index\.html$/.test(target.pathname) &&
+    !target.search && !target.username && !target.password;
+}
+
 export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal }) {
   let expected;
   let tearingDown = false;
@@ -117,7 +127,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
         return abort(route, 'unsolicited navigation');
       }
       expected = undefined;
-    } else if (!['script', 'stylesheet', 'font', 'fetch', 'xhr'].includes(type) &&
+    } else if (!['script', 'stylesheet', 'font', 'image', 'fetch', 'xhr'].includes(type) &&
         !(type === 'other' && (/\.m?js$/i.test(url.pathname) || ashbyManifest))) {
       return abort(route, 'resource type');
     }
@@ -138,10 +148,12 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
 
     if (!request.isNavigationRequest()) {
       if (fixtureEntry?.html !== undefined) return abort(route, 'offline fixture');
-      try { await admit?.(url.href, true); }
-      catch {
-        if (graphRow) graphRow.reason = 'resource policy';
-        return abort(route, 'resource policy');
+      if (post) {
+        try { await admit?.(url.href, true); }
+        catch {
+          if (graphRow) graphRow.reason = 'resource policy';
+          return abort(route, 'resource policy');
+        }
       }
     }
     try {

@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { setTimeout as wait } from 'node:timers/promises';
-import { blockedControl, readUrl } from './navigation-guard.mjs';
+import { blockedControl, isEarthRenderer, readUrl } from './navigation-guard.mjs';
 import { robotsAdmission } from './robots.mjs';
 import { swapReady } from './timing.mjs';
 
@@ -13,17 +13,35 @@ function publicUrl(raw) {
     !/\.(?:local|localhost|internal|test|invalid|example)\.?$/i.test(url.hostname);
 }
 
+function earthFont(raw, type) {
+  return ['font', 'other'].includes(type) &&
+    /^https:\/\/earth\.google\.com\/static\/(?:multi|single)-threaded\/versions\/[\w-]+\/assets\/GoogleSymbols%255BFILL,GRAD,ROND,opsz,wght%255D\.ttf$/.test(raw);
+}
+
 // A separate browser has no form session, profile data, extension or approval path.
 export async function visionBrowser({ headed = false, viewport = { width: 1200, height: 780 }, videoDir,
-  record, paceMs = 2500, executablePath, offline, allowCloudScreenshots = false,
+  record, paceMs = 2500, executablePath, offline, allowCloudScreenshots = false, launchTimeout = 25000,
   admit = robotsAdmission({ record: policy => record?.({ policy }) }) } = {}) {
   await swapReady();
-  const browser = await chromium.launch({ headless: !headed, executablePath, timeout: 25000,
+  const browser = await chromium.launch({ headless: !headed, executablePath, timeout: launchTimeout,
     ...(headed ? { env: { ...process.env, DISPLAY: process.env.DISPLAY || ':0' } } : {}),
     args: headed ? ['--ozone-platform=x11', '--window-size=1220,900'] : [] });
-  const counts = { documents: [], denied: {}, released: {}, writesReleased: 0 };
+  const counts = { documents: [], actions: [], denied: {}, released: {}, writesReleased: 0 };
   const contexts = new Set();
-  const last = new Map();
+  let nextAction = 0;
+  let pending = Promise.resolve();
+  function paced(kind, fn) {
+    if (offline) return fn();
+    const run = pending.then(async () => {
+      await swapReady();
+      await wait(Math.max(0, nextAction - performance.now()));
+      nextAction = performance.now() + Math.max(1000, paceMs);
+      counts.actions.push({ kind, time: new Date().toISOString() });
+      return fn();
+    });
+    pending = run.catch(() => {});
+    return run;
+  }
 
   async function tab({ cursor = Boolean(videoDir), downloadOnly = false } = {}) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block',
@@ -33,7 +51,7 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
       const video = page.video();
-      let expected, redirect, gate, closing;
+      let expected, redirect, launcher, gate, closing;
       const deny = async (route, reason) => {
         counts.denied[reason] = (counts.denied[reason] ?? 0) + 1;
         await route.abort('blockedbyclient').catch(() => {});
@@ -72,15 +90,14 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
           return deny(route, 'method');
         }
         const main = request.isNavigationRequest() && request.frame() === page.mainFrame();
-        if (request.isNavigationRequest() && (!main || request.url() !== expected)) {
+        const chosen = main && request.url() === expected;
+        const renderer = main && !chosen && isEarthRenderer(launcher, request.url()) &&
+          [request.frame().url(), request.headers().referer].includes(launcher);
+        if (renderer || chosen) launcher = undefined;
+        if (request.isNavigationRequest() && !chosen && !renderer) {
           if (gateUrl.test(request.url())) gate = 'Account or human verification navigation';
-          let reason = 'unsolicited document';
-          if (!offline && main && !gate && publicUrl(request.url())) {
-            try { await admit(request.url()); }
-            catch (error) { reason = error.message; }
-          }
-          await record?.({ url: request.url(), allowed: false, error: reason });
-          return deny(route, reason === 'unsolicited document' ? reason : 'robots');
+          await record?.({ url: request.url(), allowed: false, error: 'unsolicited document' });
+          return deny(route, 'unsolicited document');
         }
         let url = request.url();
         if (offline) {
@@ -95,42 +112,44 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
               if (main) gate = 'Account or human verification navigation';
               return deny(route, 'account or human verification');
             }
-            if (!publicUrl(url)) {
-              await record?.({ url, allowed: false, error: 'protected URL' });
+            if (!publicUrl(url) && (main || !earthFont(url, request.resourceType()))) {
+              await record?.({ url: new URL(url).origin + new URL(url).pathname, allowed: false, error: 'protected URL' });
               return deny(route, 'protected URL');
             }
-            await admit(url);
             if (closing || gate) return deny(route, 'stopped');
             if (main) {
-              await swapReady();
-              const origin = new URL(url).origin;
-              const next = Math.max(Date.now(), (last.get(origin) ?? 0) + paceMs);
-              last.set(origin, next);
-              await wait(next - Date.now());
-              await record?.({ url, allowed: true });
+              await record?.({ url, allowed: true, kind: renderer ? 'earth renderer' : 'document' });
             }
-            const document = main ? { url, time: new Date().toISOString() } : undefined;
+            const document = main ? { url, kind: renderer ? 'earth renderer' : 'document', time: new Date().toISOString() } : undefined;
             if (document) counts.documents.push(document);
             counts.released.GET = (counts.released.GET ?? 0) + 1;
-            const response = await route.fetch({ url, maxRedirects: 0, timeout: 14000 });
+            const response = await route.fetch({ url, maxRedirects: 0, timeout: 45000 });
             try {
               const status = response.status();
               if (document) document.status = status;
               const location = response.headers().location;
               if (status >= 300 && status < 400 && location) {
                 url = new URL(location, url).href.split('#')[0];
+                if (renderer) return deny(route, 'renderer redirect');
                 if (!main) continue;
                 redirect = url;
                 return await route.fulfill({ status: 200, body: '' });
               }
-              if (/\battachment\b/i.test(response.headers()['content-disposition'] ?? '')) return deny(route, 'remote download');
+              const headers = response.headers();
+              if (/\battachment\b/i.test(headers['content-disposition'] ?? '')) {
+                if (main) return deny(route, 'remote download');
+                delete headers['content-disposition'];
+                return await route.fulfill({ response, headers });
+              }
+              if (chosen && response.ok()) launcher = url;
               return await route.fulfill({ response });
             } finally { await response.dispose(); }
           }
           return deny(route, 'redirect limit');
         } catch (error) {
-          if (main || /robots\.txt/.test(error.message)) await record?.({ url, allowed: false, error: error.message });
-          return deny(route, /robots\.txt/.test(error.message) ? 'robots' : 'request failed');
+          if (!closing && !page.isClosed()) await record?.({ url: new URL(url).origin + new URL(url).pathname,
+            allowed: false, error: error.message.split('\n')[0] });
+          return deny(route, 'request failed');
         }
       });
       async function healthy() {
@@ -156,12 +175,16 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
           if (gateUrl.test(destination.href)) throw Error(gate = 'Account or human verification navigation');
           if (!offline) {
             if (!publicUrl(destination.href)) throw Error('Public HTTPS URL required');
-            await admit(destination.href);
+            try { await admit(destination.href); }
+            catch (error) {
+              await record?.({ url: destination.href, allowed: false, error: error.message });
+              throw error;
+            }
           }
           expected = destination.href.split('#')[0];
           redirect = undefined;
           let response;
-          try { response = await page.goto(destination.href, { waitUntil: 'domcontentloaded', timeout: 22000 }); }
+          try { response = await page.goto(destination.href, { waitUntil: 'domcontentloaded', timeout: 50000 }); }
           finally { expected = undefined; if (gate) throw Error(gate); }
           if (!redirect) {
             await healthy();
@@ -174,7 +197,7 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
         throw Error('Document redirect limit');
       }
 
-      async function checkPoint(x, y) {
+      async function checkPoint(x, y, { navigation = false } = {}) {
         await healthy();
         if (!(x >= 0 && x < viewport.width && y >= 0 && y < viewport.height)) throw Error('Point outside the viewport');
         const nodes = await page.evaluate(({ x, y }) => {
@@ -192,9 +215,14 @@ export async function visionBrowser({ headed = false, viewport = { width: 1200, 
             blockedControl(label, attrs) && !/^(?:save as png|export image|download png|save to disk)$/i.test(label))) {
           throw Error('Protected control at the requested point');
         }
+        if (navigation && !offline) {
+          const link = nodes.find(({ tag, attrs }) => tag === 'a' && attrs.href && !/^(#|blob:)/.test(attrs.href));
+          if (link) await admit(new URL(link.attrs.href, page.url()).href);
+        }
       }
 
-      return { page, cdp, viewport, open, healthy, checkPoint, video, publicRead: !offline && allowCloudScreenshots, cursor,
+      return { page, cdp, viewport, open: raw => paced('document', () => open(raw)), healthy, checkPoint, video,
+        act: fn => paced('input', fn), publicRead: !offline && allowCloudScreenshots, cursor,
         async close() {
           closing = true;
           await context.close();

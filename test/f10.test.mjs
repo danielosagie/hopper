@@ -139,7 +139,7 @@ test('a frozen navigation releases only a single recorded top-frame picker looku
   await intercept(make(location));
   await intercept(make(location));
   assert.deepEqual(released, [location]);
-  assert.deepEqual(admitted.slice(1), [location]);
+  assert.deepEqual(admitted, ['https://jobs.lever.co/fixture/aabbccdd-abcd-abcd-abcd-000000000001/apply']);
   assert.equal(nav.optionReads().filter(row => row.outcome === 'response').length, 1);
   assert.equal(cityLocation('San Francisco', { city: 'San Francisco', state: 'California', country: 'United States' }),
     'San Francisco, California, United States');

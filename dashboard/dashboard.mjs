@@ -657,7 +657,8 @@ function showMessage(text = '') {
 }
 
 function leadsPage(first, request) {
-  const fields = ['name', 'location', 'osm', 'email', 'phone', 'contactForm'];
+  const columns = [['name', 'Business'], ['location', 'Location'], ['rating', 'Rating'], ['website', 'Website'],
+    ['osm', 'OpenStreetMap'], ['email', 'Email'], ['phone', 'Phone'], ['contactForm', 'Contact form']];
   function proof(cell) {
     if (!cell?.value) return '';
     const url = URL.parse(cell.url ?? '');
@@ -672,9 +673,10 @@ function leadsPage(first, request) {
     if (key === previous) return;
     previous = key;
     const rows = result.rows ?? [];
+    const visibleColumns = columns.filter(([key]) => !['rating', 'website'].includes(key) || rows.some(row => row[key]?.value));
     panel.replaceChildren(element('p', result.status || rows.length + ' businesses', 'meta'),
-      rows.length ? table(['Business', 'Location', 'OpenStreetMap', 'Email', 'Phone', 'Contact form'],
-        rows.map(row => fields.map(field => proof(row[field])))) : empty('No businesses recorded.'));
+      rows.length ? table(visibleColumns.map(([, label]) => label),
+        rows.map(row => visibleColumns.map(([key]) => proof(row[key])))) : empty('No businesses recorded.'));
   }
   async function refresh() {
     if (request !== generation) return;

@@ -43,7 +43,7 @@ export async function screenshotOcr(image, { mode = '11' } = {}) {
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
-export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready, settleMs = 400 } = {}) {
+export function visionSession(tab, { model, fallback, ocr = screenshotOcr, evidence, ready, settleMs = 400 } = {}) {
   const { page, cdp, viewport } = tab;
   const mouse = (type, position, params = {}) => cdp.send('Input.dispatchMouseEvent', { type, ...position, ...params });
   const center = { x: viewport.width / 2, y: viewport.height / 2 };
@@ -104,24 +104,34 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
     return ocr(image);
   }
 
-  async function ground(target, { useOcr = false, forceModel = false, image } = {}) {
+  async function ground(target, { useOcr = false, forceModel = false, useFallback = false, image } = {}) {
     if (typeof target !== 'string' || !target.trim() || target.length > 200) throw Error('Supply a target label of up to 200 characters');
-    if (!forceModel) {
+    if (!forceModel && !useFallback) {
       const match = await domPoint(target, await compile());
       if (match) return match;
     }
     const screen = image ?? await capture();
-    if (useOcr && !forceModel) {
+    if (useOcr && !forceModel && !useFallback) {
       const boxes = (await readOcr(screen)).filter(row => normalized(row.text) === normalized(target));
       if (boxes.length === 1 && inside(point(boxes[0].box))) return { ...point(boxes[0].box), by: 'ocr', reason: boxes[0].text };
     }
-    if (!model) throw Error('Target not found and no vision model is configured');
-    modelCalls++;
-    const found = await model({ target, image: screen, ...viewport, publicRead: tab.publicRead });
-    if (!found || !inside(found) || typeof found.reason !== 'string' || !found.reason.trim() || found.reason.length > 300) {
-      throw Error('Vision model did not return a valid viewport point');
+    const cloud = tab.publicRead && fallback;
+    async function ask(provider, providerName) {
+      modelCalls++;
+      const found = await provider({ target, image: screen, ...viewport, publicRead: tab.publicRead });
+      if (!found || !inside(found) || typeof found.reason !== 'string' || !found.reason.trim() || found.reason.length > 300) {
+        throw Error('Vision model did not return a valid viewport point');
+      }
+      return { x: found.x, y: found.y, by: 'model', provider: providerName, reason: found.reason, model: found.model };
     }
-    return { x: found.x, y: found.y, by: 'model', reason: found.reason, model: found.model };
+    if (useFallback && cloud) return ask(cloud, 'fallback');
+    if (!model) {
+      if (cloud) return ask(cloud, 'fallback');
+      throw Error('Target not found and no vision model is configured');
+    }
+    try { return await ask(model, 'local'); }
+    catch (error) { if (!cloud) throw error; }
+    return ask(cloud, 'fallback');
   }
 
   async function pixels(image, region) {
@@ -191,7 +201,7 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
       const start = origin ?? (target ? await ground(target) : intent.at ?? center);
       if (!inside(start)) throw Error('Point outside the viewport');
       const at = { x: start.x, y: start.y };
-      await tab.checkPoint(at.x, at.y);
+      await tab.checkPoint(at.x, at.y, { navigation: op === 'click' });
       await mouse('mouseMoved', at);
       if (op === 'click') {
         const count = intent.count ?? 1;
@@ -224,7 +234,7 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
         if (!finite(intent.scale) || intent.scale < 0.25 || intent.scale > 4) throw Error('Invalid pinch scale');
         await cdp.send('Input.synthesizePinchGesture', { ...at, scaleFactor: intent.scale, gestureSourceType: 'touch' });
       }
-      return { ...at, by: start.by ?? 'coordinates', reason: start.reason };
+      return { ...at, by: start.by ?? 'coordinates', provider: start.provider, model: start.model, reason: start.reason };
     }
 
     if (op !== 'key' && op !== 'text') throw Error('Unknown vision operation');
@@ -271,7 +281,7 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
       const check = intent.check ? await verify(intent.check, before, before) : undefined;
       return { op, ...await labels(before), check, modelCalls: 0, ms: Math.round(performance.now() - start),
         receipt: await evidence?.({ before, op, check }) };
-    } else action = await input(intent, origin);
+    } else action = await (tab.act ? tab.act(() => input(intent, origin)) : input(intent, origin));
     await wait(settleMs);
     const after = await capture();
     const check = await verify(intent.check ?? (action?.by === 'url' ? { url: action.expected } : undefined), before, after);
@@ -286,6 +296,14 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
         step.offset && (!Array.isArray(step.offset) || step.offset.length !== 2 || !finite(...step.offset)))) {
       throw Error('Each skill step needs a text, URL or visual region check and valid offsets');
     }
+  }
+
+  async function checkedAction(intent, located, target, offset = [0, 0]) {
+    const result = await perform(intent, located);
+    if (!fallback || !tab.publicRead || intent.op !== 'click' || !intent.check || !target ||
+        result.check.pass || !result.unchanged || result.action.provider !== 'local') return result;
+    const point = await ground(target, { useFallback: true });
+    return perform(intent, { ...point, x: point.x + offset[0], y: point.y + offset[1] });
   }
 
   async function runSkill(skill, replay) {
@@ -305,11 +323,11 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
         located = await ground(anchor, { useOcr: replay });
         located = { ...located, x: located.x + offset[0], y: located.y + offset[1] };
       }
-      let result = await perform(intent, located);
+      let result = await checkedAction(intent, located, anchor ?? intent.target, offset);
       // Only retry a failed check if the action left the original pixels in place.
       if (replay && anchor && located?.by !== 'model' && !result.check.pass && result.unchanged) {
         const verified = await ground(anchor, { forceModel: true });
-        result = await perform(intent, { ...verified, x: verified.x + offset[0], y: verified.y + offset[1] });
+        result = await checkedAction(intent, { ...verified, x: verified.x + offset[0], y: verified.y + offset[1] }, anchor, offset);
       }
       result.modelCalls = modelCalls - stepCalls;
       result.ms = Math.round(performance.now() - stepStart);
@@ -322,7 +340,11 @@ export function visionSession(tab, { model, ocr = screenshotOcr, evidence, ready
 
   return { compile: () => serial(compile), capture: () => serial(capture),
     open: url => serial(() => tab.open(url)), resolve: target => serial(() => ground(target)),
-    act: intent => serial(() => perform(intent)),
+    act: intent => serial(async () => {
+      const calls = modelCalls;
+      const result = await checkedAction(intent, undefined, intent.target);
+      return { ...result, modelCalls: modelCalls - calls };
+    }),
     learn: (url, steps, path) => serial(async () => {
       const skill = { version: 1, url: new URL(url).href, viewport, steps };
       const result = await runSkill(skill, false);

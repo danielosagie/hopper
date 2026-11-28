@@ -389,7 +389,7 @@ class Policy:
             self.deny(flow, identifier, "navigation" if session.phase == "loading" else "frozen")
             return
         try:
-            if not await self.permitted(url):
+            if reason == "document" and not await self.permitted(url):
                 self.deny(flow, identifier, "robots")
                 return
             port = request.port
