@@ -1,10 +1,11 @@
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { check } from './check.mjs';
-import { tasks } from './tasks.mjs';
 
-const [directory, output] = process.argv.slice(2);
+const [directory, output, suite] = process.argv.slice(2);
 if (!directory || !output) throw Error('Pass the benchmark directory and the report data directory.');
+if (suite && suite !== '--heldout') throw Error('Unknown benchmark suite: ' + suite);
+const { check } = await import(suite ? './heldout-check.mjs' : './check.mjs');
+const { tasks } = await import(suite ? './heldout/tasks.mjs' : './tasks.mjs');
 const labels = { hopper: 'Hopper', playwriter: 'Playwriter', playwright: 'Playwright MCP' };
 const phases = ['cold', 'warm'];
 const tools = Object.keys(labels);

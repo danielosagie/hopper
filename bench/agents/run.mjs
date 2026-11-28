@@ -7,18 +7,20 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
-import { check } from './check.mjs';
 import { apps } from './replay.mjs';
 import { poll } from './audit.mjs';
-import { origin, tasks, data } from './tasks.mjs';
+import { origin, tasks as tunedTasks, data } from './tasks.mjs';
 import { swapReady } from '../../src/timing.mjs';
 
 const { values } = parseArgs({ options: {
   directory: { type: 'string' }, chromium: { type: 'string' }, jobs: { type: 'string', default: String(Math.min(6, availableParallelism())) },
   task: { type: 'string' }, repeat: { type: 'string' }, tool: { type: 'string' }, phase: { type: 'string', default: 'all' },
   'retry-infrastructure': { type: 'boolean' }, reps: { type: 'string', default: '3' }, claude: { type: 'string', default: 'claude' },
+  heldout: { type: 'boolean' },
 } });
 if (!values.directory || !values.chromium) throw Error('Pass --directory and --chromium with absolute paths.');
+const { check } = await import(values.heldout ? './heldout-check.mjs' : './check.mjs');
+const tasks = values.heldout ? (await import('./heldout/tasks.mjs')).tasks : tunedTasks;
 const directory = resolve(values.directory);
 const replay = join(directory, 'replay');
 const source = new URL('./', import.meta.url);
@@ -41,12 +43,14 @@ function prompt(task, files) {
   const url = new URL(task.path, apps[task.app]?.mirror ?? origin).href;
   let text = `Start at ${url}\n${task.directions}`;
   if (task.fields) {
-    const fields = Object.fromEntries(Object.entries(task.fields).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
+    const fields = values.heldout ? task.fields : Object.fromEntries(Object.entries(task.fields)
+      .map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
     text += '\nUse this fake data (field keys and values): ' + JSON.stringify(fields) +
       '\nFor form tools use the plain values shown. Stop before the final Submit control.';
-    if (task.id === 'resume') text += '\nThe local synthetic PDF is at ' + join(files, data.resume);
+    if (!values.heldout && task.id === 'resume') text += '\nThe local synthetic PDF is at ' + join(files, data.resume);
   }
-  if (task.expected) text += '\nReturn only JSON with these keys: ' + Object.keys(task.expected).join(', ') + '.';
+  const keys = task.keys ?? (task.expected && Object.keys(task.expected));
+  if (keys) text += '\nReturn only JSON with these keys: ' + keys.join(', ') + '.';
   return text;
 }
 function rows(path) {
@@ -73,7 +77,7 @@ async function trial(row) {
   }
   await mkdir(path, { recursive: true });
   await writeFile(join(path, 'audit.jsonl'), '');
-  await copyFile(local('../../fixtures/anorha-test.pdf'), join(path, data.resume));
+  if (!values.heldout) await copyFile(local('../../fixtures/anorha-test.pdf'), join(path, data.resume));
   let warmSeed;
   if (phase === 'warm') {
     for (const n of [repeat, ...Array.from({ length: repetitions }, (_, i) => i + 1).filter(n => n !== repeat)]) {
@@ -101,7 +105,8 @@ async function trial(row) {
   await rm(join(path, 'worker-done'), { force: true });
   await rm(join(path, 'mcp-ready'), { force: true });
   const worker = spawn('unshare', ['-Urnp', '--mount-proc', '--fork', '--kill-child',
-    local('isolated.sh'), local('worker.mjs'), tool, task.id, path, directory, replay, resolve(values.chromium), socket],
+    local('isolated.sh'), local('worker.mjs'), tool, task.id, path, directory, replay, resolve(values.chromium), socket,
+    ...(values.heldout ? ['heldout'] : [])],
     { stdio: ['ignore', 'ignore', 'pipe'], env: { PATH: process.env.PATH, LANG: 'C.UTF-8', DO_NOT_TRACK: '1' } });
   const closed = new Promise(resolve => worker.once('close', resolve));
   let workerErrors = '';
@@ -204,14 +209,29 @@ async function trial(row) {
 }
 
 const git = args => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const frozenFiles = ['bench/agents/heldout/tasks.mjs', 'bench/agents/heldout/fixtures.mjs'];
+const freeze = values.heldout && git(['log', '-1', '--format=%H', '--', ...frozenFiles]);
+if (values.heldout && (!freeze || git(['diff', '--name-only', freeze, '--', ...frozenFiles]))) {
+  throw Error('Commit the held-out tasks and fixtures before running the benchmark.');
+}
 const metadata = {
   base: git(['rev-parse', 'HEAD']), model, claude: execFileSync(values.claude, ['--version'], { encoding: 'utf8' }).trim(),
   chromium: execFileSync(resolve(values.chromium), ['--version'], { encoding: 'utf8' }).trim(),
-  systemPromptSha256: createHash('sha256').update(system).digest('hex'),
-  tasksSha256: createHash('sha256').update(await readFile(local('tasks.mjs'))).digest('hex'),
-  checkSha256: createHash('sha256').update(await readFile(local('check.mjs'))).digest('hex'),
+  systemPromptSha256: sha256(system),
+  tasksSha256: sha256(await readFile(local(values.heldout ? 'heldout/tasks.mjs' : 'tasks.mjs'))),
+  checkSha256: sha256(await readFile(local(values.heldout ? 'heldout-check.mjs' : 'check.mjs'))),
+  ...(freeze && {
+    freeze,
+    fixturesSha256: sha256(await readFile(local('heldout/fixtures.mjs'))),
+    replayManifestSha256: sha256(await readFile(join(replay, 'manifest.json'))),
+  }),
 };
-if (!await present(join(directory, 'metadata.json'))) await writeFile(join(directory, 'metadata.json'), JSON.stringify(metadata, null, 2) + '\n');
+const metadataPath = join(directory, 'metadata.json');
+if (!await present(metadataPath)) await writeFile(metadataPath, JSON.stringify(metadata, null, 2) + '\n');
+else if (values.heldout && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringify(metadata)) {
+  throw Error('The held-out run metadata changed. Use a fresh directory for a new run.');
+}
 for (const phase of phases) {
   const selected = tasks.filter(task => !values.task || task.id === values.task);
   const queue = [];

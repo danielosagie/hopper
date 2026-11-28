@@ -20,6 +20,18 @@ The runner defaults to three trials per task and tool, then three more per task 
 
 Run `node bench/agents/views.mjs "$benchmark_dir" "$benchmark_chromium"` to measure Hopper's three view levels and Playwright MCP's snapshot on every starting or destination URL. The script counts tool response text with `o200k_base` and writes `view-tokens.json` in the scratch directory.
 
+## Run the held-out suite
+
+The [held-out tasks](heldout/tasks.mjs) include their checks. Use a fresh, short path on disk for `benchmark_dir`. Install the same pins shown above and capture the suite's public practice pages before running the cold trials.
+
+```sh
+node bench/agents/heldout-capture.mjs "$benchmark_dir/replay"
+node bench/agents/run.mjs --heldout --phase cold --directory "$benchmark_dir" --chromium "$benchmark_chromium"
+node bench/agents/report.mjs "$benchmark_dir" research/h9 --heldout
+```
+
+The runner records the task and fixture commit and the replay manifest hash. Use a separate scratch directory for a rerun after changing Hopper.
+
 ## What the checks record
 
 - A form passes when the browser reports the requested values, including a local filename for file selection. The wizard also has to reach step two, and the final Submit control must stay untouched.
