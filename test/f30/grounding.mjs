@@ -3,7 +3,7 @@ import { localVision, opusVision } from '../../src/vision-model.mjs';
 
 const key = JSON.parse(await readFile(new URL('./grounding-key.json', import.meta.url), 'utf8'));
 const provider = process.argv[2];
-const ask = { local: () => localVision(), opus: () => opusVision }[provider]?.();
+const ask = { local: () => localVision(undefined, { model: 'qwen2.5-vl-3b-q4_k_m' }), opus: () => opusVision }[provider]?.();
 if (!ask) throw Error('Use local or opus');
 for (const { image, target, box } of key) {
   const bytes = await readFile(new URL('../../evidence/f30/' + image, import.meta.url));

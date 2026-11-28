@@ -54,7 +54,7 @@ export function parseGrounding(model, raw, { width, height }) {
   return { x: x * width / limit, y: y * height / limit, reason: 'Point from ' + model };
 }
 
-export function localVision(endpoint = 'http://127.0.0.1:49130', { apiKey, model = qwen } = {}) {
+export function localVision(endpoint = 'http://127.0.0.1:49130', { apiKey, model = showui } = {}) {
   if (![qwen, showui, uitars].includes(model)) throw Error('Unknown local grounding model');
   const base = new URL(endpoint);
   if (base.protocol !== 'http:' || base.hostname !== '127.0.0.1' || base.username || base.password) {

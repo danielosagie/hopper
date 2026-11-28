@@ -1,0 +1,36 @@
+TAP version 13
+# (node:1331704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a frozen navigation releases only a single recorded top-frame picker lookup
+ok 1 - a frozen navigation releases only a single recorded top-frame picker lookup
+  ---
+  duration_ms: 9.821805
+  type: 'test'
+  ...
+# Subtest: documents and bulk fetches check robots while browser resources still load
+ok 2 - documents and bulk fetches check robots while browser resources still load
+  ---
+  duration_ms: 44.908619
+  type: 'test'
+  ...
+# Subtest: Earth renderer handoff is limited to the same-origin versioned launcher resource
+ok 3 - Earth renderer handoff is limited to the same-origin versioned launcher resource
+  ---
+  duration_ms: 1.141401
+  type: 'test'
+  ...
+# Subtest: native GUI model points convert into screenshot pixels and reject invalid output
+ok 4 - native GUI model points convert into screenshot pixels and reject invalid output
+  ---
+  duration_ms: 0.6649
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12129.276382

@@ -60,7 +60,7 @@ Use `--steps steps.json --learn skill.json` to save a verified sequence and `fc 
 
 Fc checks robots.txt for each agent-chosen document URL, its redirects, and automated reads such as APIs, feeds, sitemaps and lists. The browser loads the page's rendering requests, including scripts, images, map tiles and XHR GETs, under the network fence. Google Earth's admitted launcher can load its same-origin renderer once. Live vision actions run in sequence at least one second apart. Keep each live session to a few minutes.
 
-The dashboard's **Leads** page reads `leads.json` from the service's state directory. Each row holds fields with a `value`, `url` and `proof`. `src/lead-evidence.mjs` writes the snapshot atomically and exports per-value proof to CSV. The runner in `test/f30/leads.mjs` records the Atlanta example. [Canvas and map results](REPORT-F30.md)
+The dashboard's **Leads** page reads `leads.json` from the service's state directory. Each row holds fields with a `value`, `url` and `proof`. `src/lead-evidence.mjs` writes the snapshot atomically and exports per-value proof to CSV. [Atlanta Maps and Earth results](REPORT-F33.md) · [Earlier canvas and map results](REPORT-F30.md)
 
 ## Application tasks
 

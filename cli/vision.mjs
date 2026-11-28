@@ -27,7 +27,7 @@ export async function runVision(args) {
     if (directory) await mkdir(directory, { recursive: true, mode: 0o700 });
     let index = 0;
     const session = visionSession(tab, {
-      model: localVision(values['model-url'], { model: values['local-model'] ?? 'showui-2b-q4_k_m' }),
+      model: localVision(values['model-url'], { model: values['local-model'] }),
       fallback: values['cloud-fallback'] ? opusVision : undefined,
       async evidence({ before, after }) {
         if (!directory) return;
