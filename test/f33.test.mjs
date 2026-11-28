@@ -23,10 +23,13 @@ test('documents and bulk fetches check robots while browser resources still load
     const request = {
       url: () => url, frame: () => main, method: () => method, resourceType: () => type,
       headers: () => ({}), postData: () => method === 'POST' ? 'write' : undefined,
+      allHeaders: async () => ({ 'sec-fetch-mode': 'navigate' }),
       isNavigationRequest: () => type === 'document',
     };
     return { request: () => request, abort: async () => blocked.push(url), fulfill: async () => {},
-      fetch: async () => {
+      fetch: async options => {
+        assert.deepEqual(options.headers, type === 'document' ?
+          { 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document' } : undefined);
         released.push(url);
         const redirect = url.endsWith('/redirect');
         return { status: () => redirect ? 302 : 200, headers: () => redirect ? { location: '/static/landing' } : {}, dispose: async () => {} };

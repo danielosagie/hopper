@@ -36,7 +36,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
       <form method="post" action="/commit"><label>Full name <input name="name"></label>
       <label>Resume <input type="file" name="resume"></label><button type="submit">Submit form</button></form>
       <button id="fetch-test">Test fetch</button><button id="beacon-test">Test beacon</button>
-      <button id="native-test">Test form path</button>
+      <button id="native-test">Test form path</button><button>Commit</button>
       <script>
       const canvas = document.querySelector('canvas');
       canvas.onclick = () => {
@@ -101,6 +101,11 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   assert.equal(image.content[0].type, 'image', text(image));
   assert.equal(image.content[0].mimeType, 'image/jpeg');
   assert.ok(Buffer.from(image.content[0].data, 'base64').length > 1000);
+  const point = await call('point', { sessionId, target: 'Directory' });
+  assert.equal(point.isError, undefined, text(point));
+  const { result: { x, y, by } } = JSON.parse(text(point));
+  assert.equal(by, 'dom');
+  assert.ok(x >= 0 && x < 640 && y >= 0 && y < 480);
 
   const follow = await call('act', { sessionId, op: 'follow', ref: link });
   assert.equal(follow.isError, undefined, text(follow));
@@ -116,6 +121,11 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const disallowed = await call('act', { sessionId, op: 'goto', url: url + '/private' });
   assert.ok(disallowed.isError, text(disallowed));
   assert.ok(!requests.some(([, path]) => path === '/private'));
+  for (const code of ["return await page.goto('/commit');", "await page.getByRole('button', { name: 'Commit' }).click();"]) {
+    const result = await script(code);
+    assert.ok(result.isError, text(result));
+    assert.match(JSON.parse(text(result)).error.message, /Protected/);
+  }
 
   const paint = await script("const box = await page.locator('canvas').boundingBox(); await page.mouse.click(box.x + 20, box.y + 20);");
   assert.equal(paint.isError, undefined, text(paint));

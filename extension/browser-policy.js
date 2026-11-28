@@ -12,7 +12,7 @@ export function protectedRead(raw, { allowApplication = false } = {}) {
     const path = decodeURIComponent(url.pathname);
     const segments = path.split(/[\/\\;]+/).filter(Boolean);
     if (/%[\da-f]{2}/i.test(path) || segments.some((part, index) => changePart.test(part) ||
-      /^(?:submit(?:-application)?|publish|createAccount|signIn)$/i.test(part) ||
+      /^(?:commit|submit(?:-application)?|publish|createAccount|signIn)$/i.test(part) ||
       /^api\/listings(?:\/|$)/i.test(segments.slice(index, index + 2).join('/')) ||
       /^applications?$/i.test(part) && !(allowApplication ||
         index === segments.length - 1 && /^application$/i.test(part)))) return true;
