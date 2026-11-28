@@ -79,6 +79,11 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
     const fences = [...source.matchAll(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm)];
     assert.equal((source.match(/^```/gm) ?? []).length, fences.length * 2, file);
     for (const [, label, code] of fences) {
+      if (file === 'docs/mcp.md' && label === 'js') {
+        const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+        assert.doesNotThrow(() => new AsyncFunction('page', code));
+        continue;
+      }
       assert.match(label, /^bash(?: install| serve)?$/, file);
       commands.push({ file, label, code });
     }

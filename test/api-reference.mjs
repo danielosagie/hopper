@@ -9,7 +9,11 @@ function declaration(header) {
   return declarations.slice(start + header.length + 3).split('\n}')[0].trim().split('\n').map(line => line.trim());
 }
 
-const methods = declaration('export interface Hopper');
+const methods = [];
+for (const line of declaration('export interface Hopper')) {
+  if (/^\w+(?:<[^>]+>)?\(/.test(line)) methods.push(line);
+  else methods[methods.length - 1] += ' ' + line;
+}
 const envelope = declaration('export interface Result<Data, Proof, Need = never>');
 const code = value => '`' + value.replaceAll('|', '\\|') + '`';
 const rows = methods.map(line => {

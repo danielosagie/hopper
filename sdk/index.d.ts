@@ -36,6 +36,7 @@ export interface Control {
   id: number;
   kind: string;
   label: string;
+  name?: string;
   section?: string;
   visible: boolean;
   value?: Scalar;
@@ -70,6 +71,7 @@ export interface ValueProof {
   path: string;
   node: { backendNodeId: number; frame: string; tag: string };
   text: string;
+  name?: string;
   attribute?: string;
   attributeValue?: string;
 }
@@ -88,7 +90,7 @@ export interface FieldProof {
 export interface SafetyProof { safetyVerified: boolean }
 export interface NavigationProof { op: 'navigate' | 'continue'; from?: string; to?: string; verified?: boolean; proof?: unknown }
 export type RunProof = FieldProof | ValueProof | SafetyProof | NavigationProof;
-export type RunNeed = string | { field?: string; question?: string; required?: boolean; step?: string | number };
+export type RunNeed = string | { field?: string; question?: string; kind?: string; required?: boolean; step?: string | number };
 
 export interface RunOptions {
   url: string;
@@ -112,6 +114,15 @@ export interface BackgroundOptions {
   url?: never;
 }
 
+export interface GuidedRunOptions {
+  url: string;
+  steps: Array<{ op: 'click' | 'follow' | Intent['op']; label: string; value?: Exclude<Scalar, null> }>;
+  schema?: JsonSchema;
+  data?: never;
+  sources?: never;
+  limit?: never;
+}
+
 export interface RunData<T = unknown> {
   status: 'passed' | 'partial' | 'needs' | 'error' | 'gated';
   url: string;
@@ -123,6 +134,16 @@ export interface RunData<T = unknown> {
 }
 
 export interface BackgroundData { status: string; progress: Record<string, number> }
+export interface BrowserActionData {
+  sessionId: string;
+  url: string;
+  diff: string;
+  view?: string;
+  result?: unknown;
+  guard: Record<string, unknown>;
+}
+export type BrowserActionResult = Result<BrowserActionData, Record<string, unknown>, RunNeed>;
+export type GuidedRunResult<T = unknown> = Result<BrowserActionData & { values?: T }, Record<string, unknown>, RunNeed>;
 export type SeeResult = Result<CompiledView, SafetyProof>;
 export type ActResult = Result<{ diff: string; url: string }, ActionProof>;
 export type RunResult<T = unknown> = Result<RunData<T>, RunProof, RunNeed>;
@@ -134,8 +155,8 @@ export interface Hopper {
   see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean;
     detail?: 'brief' | 'normal' | 'full'; focus?: string }): Promise<SeeResult>;
   act(session: Session, intents: Intent[]): Promise<ActResult>;
-  interact(verb: 'act' | 'code' | 'point' | 'screenshot', options: Record<string, unknown>):
-    Promise<Result<{ sessionId: string; url: string; diff: string; result?: unknown; guard: Record<string, unknown> }, Record<string, unknown>>>;
+  interact(verb: 'act' | 'code' | 'point' | 'screenshot', options: Record<string, unknown>): Promise<BrowserActionResult>;
+  run<T = unknown>(goal: string, options: GuidedRunOptions): Promise<GuidedRunResult<T>>;
   run<T = unknown>(goal: string, options: RunOptions): Promise<RunResult<T>>;
   run(goal: string, options: BackgroundOptions): Promise<BackgroundResult>;
   extract<T = unknown>(source: PageSource, schema: JsonSchema): Promise<ExtractResult<T>>;
