@@ -1,0 +1,6 @@
+{"op":"flyTo","action":{"by":"url","expected":"https://www.openstreetmap.org/#map=12/33.75/-84.39","url":"https://www.openstreetmap.org/#map=12/33.75/-84.39"},"check":{"pass":true,"by":"url","url":"https://www.openstreetmap.org/#map=12/33.75/-84.39"},"unchanged":true,"ms":216,"modelCalls":0}
+{"op":"zoom","action":{"by":"url","expected":"https://www.openstreetmap.org/#map=14/33.75/-84.39","url":"https://www.openstreetmap.org/#map=14/33.75/-84.39"},"check":{"pass":true,"by":"url","url":"https://www.openstreetmap.org/#map=14/33.75/-84.39"},"unchanged":true,"ms":213,"modelCalls":0}
+{"op":"pan","action":{"by":"url","expected":"https://www.openstreetmap.org/#map=14/33.750714/-84.391717","url":"https://www.openstreetmap.org/#map=14/33.750714/-84.391717"},"check":{"pass":true,"by":"url","url":"https://www.openstreetmap.org/#map=14/33.750714/-84.391717"},"unchanged":true,"ms":216,"modelCalls":0}
+{"op":"wheel","action":{"x":275,"y":230,"by":"coordinates"},"check":{"pass":true,"by":"dom","text":"Wheel checked"},"unchanged":false,"ms":238,"modelCalls":0}
+{"op":"pinch","action":{"x":275,"y":230,"by":"coordinates"},"check":{"pass":true,"by":"dom","text":"Pinch checked"},"unchanged":false,"ms":404,"modelCalls":0}
+{"op":"readVisibleLabels","by":"dom","labels":["Map labels"],"check":{"pass":true,"by":"dom","text":"Map labels"},"modelCalls":0,"ms":7}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "url": "https://www.photopea.com/",
+  "viewport": {
+    "width": 1200,
+    "height": 780
+  },
+  "steps": [
+    {
+      "op": "click",
+      "anchor": "Image",
+      "check": {
+        "text": "Adjustments"
+      }
+    },
+    {
+      "op": "click",
+      "anchor": "Image",
+      "offset": [
+        50,
+        68
+      ],
+      "check": {
+        "text": "Invert"
+      }
+    },
+    {
+      "op": "click",
+      "anchor": "Image",
+      "offset": [
+        231,
+        424
+      ],
+      "check": {
+        "region": [
+          245,
+          340,
+          275,
+          160
+        ],
+        "minChange": 0.95
+      }
+    }
+  ]
+}
