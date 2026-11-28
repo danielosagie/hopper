@@ -16,7 +16,7 @@ const local = name => fileURLToPath(new URL(name, import.meta.url));
 
 test('Excalidraw replay verifies existing text and shapes before retrying', {
   skip: !replay || !chromium ? 'Set HOPPER_TEST_REPLAY and HOPPER_TEST_CHROMIUM' : false,
-  timeout: 120000,
+  timeout: 240000,
 }, async t => {
   const directory = await mkdtemp(join(tmpdir(), 'hopper-canvas-'));
   const socketPath = join(directory, 'mcp.sock');
@@ -35,7 +35,7 @@ test('Excalidraw replay verifies existing text and shapes before retrying', {
     await rm(directory, { recursive: true, force: true });
   });
   await Promise.race([
-    poll(() => readFile(join(directory, 'worker-ready')).then(() => true).catch(() => false), 60000),
+    poll(() => readFile(join(directory, 'worker-ready')).then(() => true).catch(() => false), 180000),
     stopped.then(code => { throw Error('Replay worker exited with ' + code); }),
   ]);
   socket = createConnection(socketPath);

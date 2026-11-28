@@ -18,8 +18,9 @@ export function requiredVisits(goal, supplied, startUrl) {
     try { return { name: value, url: documentUrl(value, startUrl) }; }
     catch { throw badRequest('Use absolute URLs or paths relative to the starting origin.'); }
   });
-  const phrase = /\b(?:follow\s+(?:its|their|the)\s+(website)(?:\s+link)?|follow\s+(?:the\s+)?["“]?([\p{L}\p{N} -]{1,50}?)["”]?\s+link|(?:open|visit|read|go to|navigate to)\s+(?:the\s+)?["“]?([\p{L}\p{N} -]{0,50}?(?:\bguide|\bhome\s*page))\b)/giu;
-  const implied = [...String(goal ?? '').matchAll(phrase)].map(match => ({ name: match[1] ?? match[2] ?? match[3] }));
+  const phrase = /\b(?:follow\s+(?:its|their|the)\s+(website)(?:\s+link)?|follow\s+(?:the\s+)?["“]?([\p{L}\p{N} -]{1,50}?)["”]?\s+link|(?:open|visit|read|go to|navigate to)\s+(?:the\s+)?(?:["“]([^"”\n]{1,120})["”]|(contact)\b|([\p{L}\p{N} -]{0,50}?(?:\bguide|\bhome\s*page))\b))/giu;
+  const implied = [...String(goal ?? '').matchAll(phrase)].map(([, website, link, title, contact, page]) =>
+    ({ name: website ?? link ?? title ?? contact ?? page, exact: Boolean(title) }));
   return { explicit, implied };
 }
 

@@ -266,6 +266,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   for (const args of [
     { goal: 'Visit the guide', steps: [{ op: 'follow', label: 'Directory' }] },
     { goal: 'Visit the business home page, then open Contact', steps: [{ op: 'follow', label: 'Directory' }] },
+    { goal: 'Follow its website, then open Contact', steps: [{ op: 'follow', label: 'Website' }] },
     { goal: 'Read the title', requiredVisits: ['/guide', '/store'], steps: [{ op: 'follow', label: 'Website' }] },
   ]) {
     const result = await run('/', { ...args, schema });

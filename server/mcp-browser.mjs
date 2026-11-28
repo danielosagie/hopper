@@ -369,9 +369,10 @@ export function interactiveBrowser({ page, root, load, navigation }) {
     if (!await found.isVisible()) throw Error('Locator does not match a visible element');
     if (method === 'field') return found.evaluate(el => {
       if (!el.matches('input:not([type=hidden],[type=password]),select,textarea')) throw Error('Select a visible form field');
-      const labels = [...(el.labels ?? [])].map(label => label.innerText);
+      const visibleText = node => node?.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '';
+      const labels = [...(el.labels ?? [])].map(visibleText);
       const refs = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
-        .map(id => el.getRootNode().getElementById?.(id)?.innerText ?? '');
+        .map(id => visibleText(el.getRootNode().getElementById?.(id)));
       const label = [labels.join(' '), refs.join(' '), el.getAttribute('aria-label'), el.title]
         .find(value => value?.trim())?.trim().replace(/\s+/g, ' ');
       return { label: label ?? null, required: el.required || el.getAttribute('aria-required') === 'true', type: el.type };
