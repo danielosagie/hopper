@@ -1,0 +1,1190 @@
+{
+  "task": "63f6518b-f4f6-4c6a-8a33-c52141e8ab22",
+  "status": "complete",
+  "progress": {
+    "boards": 15,
+    "boardsDone": 15,
+    "boardsRead": 15,
+    "rolesFound": 587,
+    "rolesKept": 40,
+    "applicationsDone": 40,
+    "atBoundary": 39,
+    "refillsDone": 0,
+    "refills": 0
+  },
+  "wallMs": 264348,
+  "companies": [
+    "Dropzone AI",
+    "LendingTree",
+    "Keeper Security",
+    "NMI",
+    "Prove",
+    "verygoodsecurity",
+    "nextgenfed",
+    "diamondfoundry",
+    "ion",
+    "Backblaze External Website",
+    "Maven Clinic",
+    "metabase",
+    "pointclickcare",
+    "Zip Co Limited",
+    "emburse"
+  ],
+  "companiesAtSubmit": [
+    "Dropzone AI",
+    "LendingTree",
+    "Keeper Security",
+    "NMI",
+    "Prove",
+    "verygoodsecurity",
+    "nextgenfed",
+    "diamondfoundry",
+    "ion",
+    "Backblaze External Website",
+    "Maven Clinic",
+    "metabase",
+    "pointclickcare",
+    "Zip Co Limited",
+    "emburse"
+  ],
+  "proof": {
+    "asked": 406,
+    "proved": 380,
+    "missed": {
+      "site selection UI missing": 22,
+      "value differs": 4
+    }
+  },
+  "sample": {
+    "applications": 10,
+    "assignments": 113,
+    "byStatus": {
+      "wrong": 0,
+      "uncovered": 3,
+      "proved": 102,
+      "unproved": 8
+    },
+    "review": [
+      {
+        "rank": 1,
+        "company": "Dropzone AI",
+        "applicationId": "https://job-boards.greenhouse.io/dropzoneai/jobs/4472146009",
+        "title": "Senior Software Engineer - Integrations",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Are you legally authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          },
+          {
+            "question": "Do you now or in the future require any type of sponsorship to work in the United States? *",
+            "expectedKey": "sponsor",
+            "wanted": "No",
+            "asked": "No",
+            "onPage": "No",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "company": "LendingTree",
+        "applicationId": "https://job-boards.greenhouse.io/lendingtree/jobs/8234149",
+        "title": "Software Engineer",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Are you authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "company": "Keeper Security",
+        "applicationId": "https://job-boards.greenhouse.io/keepersecurity/jobs/4364199009",
+        "title": "Senior Software Engineer, Identity & Access Discovery",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Are you currently legally authorized to work in the United States for our company? *",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "company": "Keeper Security",
+        "applicationId": "https://job-boards.greenhouse.io/keepersecurity/jobs/4253690009",
+        "title": "Senior Software Engineer, Browser Extension",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Are you authorized to work in the United States for any employer? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "company": "LendingTree",
+        "applicationId": "https://job-boards.greenhouse.io/lendingtree/jobs/8347762",
+        "title": "Senior Software Engineer",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Are you authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "company": "NMI",
+        "applicationId": "https://job-boards.greenhouse.io/nmi/jobs/5452396008",
+        "title": "Senior Software Engineer",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Are you authorized to work in the United States, without being sponsored? *",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "uncovered"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "company": "Prove",
+        "applicationId": "https://job-boards.greenhouse.io/prove/jobs/6256215004",
+        "title": "Senior Software Engineer, Agentic",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Are you currently authorized to work in the US for any employer? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "company": "Keeper Security",
+        "applicationId": "https://job-boards.greenhouse.io/keepersecurity/jobs/4185758009",
+        "title": "Senior Software Engineer, Business Intelligence",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Casey",
+            "asked": "Casey",
+            "onPage": "Casey",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "(212) 555-0151",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Are you currently legally authorized to work in the United States for our company? *",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "company": "verygoodsecurity",
+        "applicationId": "https://jobs.lever.co/verygoodsecurity/8ea0979b-8ebd-45b6-9e88-7f1f87700d65/apply",
+        "title": "Sr. Software Engineer",
+        "fields": [
+          {
+            "question": "Resume/CV ✱",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "proved"
+          },
+          {
+            "question": "Full name ✱",
+            "expectedKey": "full",
+            "wanted": "Casey Example",
+            "asked": "Casey Example",
+            "onPage": "Casey Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email ✱",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Phone ✱",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "2125550151",
+            "status": "proved"
+          },
+          {
+            "question": "Current location",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, NY, USA",
+            "status": "proved"
+          },
+          {
+            "question": "Current company",
+            "expectedKey": "company",
+            "wanted": "Fictional Example Systems",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn URL ✱",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub URL",
+            "expectedKey": "github",
+            "wanted": "https://github.com/casey-f24-example",
+            "asked": "https://github.com/casey-f24-example",
+            "onPage": "https://github.com/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Will you now or in the future require employer sponsorship to work in the United States, Greece or Canada (e.g., H-1B visa status)? ✱",
+            "expectedKey": "sponsor",
+            "wanted": "No",
+            "asked": "No",
+            "onPage": "No",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "company": "nextgenfed",
+        "applicationId": "https://jobs.lever.co/nextgenfed/7d001c9b-7dc3-4a80-9cb3-0b7586db0a28/apply",
+        "title": "Senior Software Engineer",
+        "fields": [
+          {
+            "question": "Resume/CV ✱",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "proved"
+          },
+          {
+            "question": "Full name ✱",
+            "expectedKey": "full",
+            "wanted": "Casey Example",
+            "asked": "Casey Example",
+            "onPage": "Casey Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email ✱",
+            "expectedKey": "email",
+            "wanted": "casey.f24@example.com",
+            "asked": "casey.f24@example.com",
+            "onPage": "casey.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Phone ✱",
+            "expectedKey": "phone",
+            "wanted": "2125550151",
+            "asked": "2125550151",
+            "onPage": "2125550151",
+            "status": "proved"
+          },
+          {
+            "question": "Current location ✱",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, NY, USA",
+            "status": "proved"
+          },
+          {
+            "question": "Current company ✱",
+            "expectedKey": "company",
+            "wanted": "Fictional Example Systems",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn URL ✱",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/casey-f24-example",
+            "asked": "https://www.linkedin.com/in/casey-f24-example",
+            "onPage": "https://www.linkedin.com/in/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub URL",
+            "expectedKey": "github",
+            "wanted": "https://github.com/casey-f24-example",
+            "asked": "https://github.com/casey-f24-example",
+            "onPage": "https://github.com/casey-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Portfolio URL",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Other website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Race",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Veteran status",
+            "expectedKey": "saved answer",
+            "wanted": "I decline to self-identify for protected veteran status",
+            "asked": "I decline to self-identify for protected veteran status",
+            "onPage": "I decline to self-identify for protected veteran status",
+            "status": "proved"
+          },
+          {
+            "question": "Disability status",
+            "expectedKey": "saved answer",
+            "wanted": "I do not want to answer",
+            "asked": "I do not want to answer",
+            "onPage": "I do not want to answer",
+            "status": "proved"
+          },
+          {
+            "question": "Name",
+            "expectedKey": "full",
+            "wanted": "Casey Example",
+            "asked": "Casey Example",
+            "onPage": "Casey Example",
+            "status": "proved"
+          }
+        ]
+      }
+    ]
+  },
+  "beforeRefill": {
+    "forms": 39,
+    "exactGroups": 241,
+    "panelGroups": 234,
+    "occurrences": 283,
+    "perApplication": 7.256410256410256,
+    "groupsPerApplication": 6,
+    "employerPerApplication": 4.82051282051282,
+    "classifications": {
+      "profile": 4,
+      "previous_answer": 0,
+      "demographic_or_consent": 91,
+      "employer": 188
+    },
+    "clustering": {
+      "clusters": 1,
+      "offered": 1,
+      "fits": 0,
+      "uncovered": 1,
+      "reviews": [
+        {
+          "id": "b3eac6bc2dcc7f262a770271",
+          "question": "Twitter URL",
+          "labels": [
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Twitter URL"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "final": {
+    "forms": 39,
+    "exactGroups": 241,
+    "panelGroups": 234,
+    "occurrences": 283,
+    "perApplication": 7.256410256410256,
+    "groupsPerApplication": 6,
+    "employerPerApplication": 4.82051282051282,
+    "classifications": {
+      "profile": 4,
+      "previous_answer": 0,
+      "demographic_or_consent": 91,
+      "employer": 188
+    },
+    "clustering": {
+      "clusters": 1,
+      "offered": 1,
+      "fits": 0,
+      "uncovered": 1,
+      "reviews": [
+        {
+          "id": "b3eac6bc2dcc7f262a770271",
+          "question": "Twitter URL",
+          "labels": [
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Twitter URL"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "midRunModelCalls": 47,
+  "modelCalls": 47,
+  "clusterCalls": 3,
+  "passes": [
+    {
+      "kind": "initial",
+      "startedAt": 1795824889498,
+      "workloads": {
+        "boards": 15,
+        "applications": 40,
+        "ranking": 5,
+        "clustering": 3
+      },
+      "activeMs": 123539.6666666667,
+      "throttledMs": 140593.33333333337,
+      "finishedAt": 1795825153846,
+      "wallMs": 264348,
+      "status": "complete"
+    }
+  ],
+  "wallBudget": 1209000,
+  "measuredApplicationTime": {
+    "samples": 39,
+    "medianMs": 2934.28,
+    "p90Ms": 4616.22
+  },
+  "starts": [
+    {
+      "at": "2026-11-28T00:12:53.840Z",
+      "load1": 4.89,
+      "swap": 0.26421117782592773,
+      "ready": true,
+      "expired": false
+    }
+  ],
+  "loads": {
+    "count": 70,
+    "max": 1
+  },
+  "audit": {
+    "count": 56,
+    "verified": 56,
+    "submits": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "writesReleased": 0
+  },
+  "reviewKeySha256": "41ab5b44c8f51a7ef1e12dac0e38117f9c6404b1579c22eb7a6606d6c9ab4a2d"
+}

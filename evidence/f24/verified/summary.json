@@ -1,0 +1,1191 @@
+{
+  "task": "fdef3ebd-d858-486b-8be1-bf7ef8163549",
+  "status": "complete",
+  "progress": {
+    "boards": 15,
+    "boardsDone": 15,
+    "boardsRead": 14,
+    "rolesFound": 1094,
+    "rolesKept": 40,
+    "applicationsDone": 40,
+    "atBoundary": 39,
+    "refillsDone": 6,
+    "refills": 6
+  },
+  "wallMs": 428587,
+  "companies": [
+    "Alpaca",
+    "NinjaOne",
+    "ExtraHop",
+    "xsolla",
+    "Pindrop",
+    "filevine",
+    "nitra",
+    "Xometry",
+    "magnetforensics",
+    "Pendo",
+    "Tripadvisor",
+    "clearedge",
+    "DoorDash Canada",
+    "Contentful"
+  ],
+  "companiesAtSubmit": [
+    "Alpaca",
+    "NinjaOne",
+    "ExtraHop",
+    "xsolla",
+    "Pindrop",
+    "filevine",
+    "nitra",
+    "Xometry",
+    "magnetforensics",
+    "Pendo",
+    "Tripadvisor",
+    "clearedge",
+    "DoorDash Canada",
+    "Contentful"
+  ],
+  "proof": {
+    "asked": 419,
+    "proved": 390,
+    "missed": {
+      "site selection UI missing": 26,
+      "value differs": 3
+    }
+  },
+  "sample": {
+    "applications": 10,
+    "assignments": 113,
+    "byStatus": {
+      "wrong": 0,
+      "uncovered": 1,
+      "proved": 105,
+      "unproved": 7
+    },
+    "review": [
+      {
+        "rank": 1,
+        "company": "Alpaca",
+        "applicationId": "https://job-boards.greenhouse.io/alpaca/jobs/6162101004",
+        "title": "Senior Full-Stack Engineer - Alpaca Connect",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "company": "Alpaca",
+        "applicationId": "https://job-boards.greenhouse.io/alpaca/jobs/6231747004",
+        "title": "Senior Software Engineer - Identity",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "company": "Alpaca",
+        "applicationId": "https://job-boards.greenhouse.io/alpaca/jobs/6115753004",
+        "title": "Senior Software Engineer - Trading",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "company": "NinjaOne",
+        "applicationId": "https://job-boards.greenhouse.io/ninjaone/jobs/4471831009",
+        "title": "Sr. Software Engineer, Front End React | Platform & Asset Management",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "preferredFirstName",
+            "wanted": "Jordy",
+            "asked": "Jordy",
+            "onPage": "Jordy",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Current City *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York",
+            "status": "proved"
+          },
+          {
+            "question": "Current State *",
+            "asked": "New York",
+            "onPage": "New York",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "company": "ExtraHop",
+        "applicationId": "https://job-boards.greenhouse.io/extrahopnetworks/jobs/6249904004",
+        "title": "Software Engineer III | Security",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "preferredFirstName",
+            "wanted": "Jordy",
+            "asked": "Jordy",
+            "onPage": "Jordy",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "company": "xsolla",
+        "applicationId": "https://jobs.lever.co/xsolla/c9c49abc-ce9e-4d30-a70b-531b8a0ea6f6/apply",
+        "title": "Senior Software Engineer, Marketing Tools (React Native / Web)",
+        "fields": [
+          {
+            "question": "Resume/CV ✱",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "proved"
+          },
+          {
+            "question": "Full name ✱",
+            "expectedKey": "full",
+            "wanted": "Jordan Example",
+            "asked": "Jordan Example",
+            "onPage": "Jordan Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email ✱",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "2125550165",
+            "status": "proved"
+          },
+          {
+            "question": "Current location",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, NY, USA",
+            "status": "proved"
+          },
+          {
+            "question": "Current company",
+            "expectedKey": "company",
+            "wanted": "Fictional Example Systems",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn URL ✱",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub URL",
+            "expectedKey": "github",
+            "wanted": "https://github.com/jordan-f24-example",
+            "asked": "https://github.com/jordan-f24-example",
+            "onPage": "https://github.com/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Portfolio URL",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Other website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Race",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Veteran status",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "What is your location?",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "United States",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "company": "ExtraHop",
+        "applicationId": "https://job-boards.greenhouse.io/extrahopnetworks/jobs/6220030004",
+        "title": "Software Engineer III | Framework",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "preferredFirstName",
+            "wanted": "Jordy",
+            "asked": "Jordy",
+            "onPage": "Jordy",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Location *",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub",
+            "expectedKey": "github",
+            "wanted": "https://github.com/jordan-f24-example",
+            "asked": "https://github.com/jordan-f24-example",
+            "onPage": "https://github.com/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "company": "xsolla",
+        "applicationId": "https://jobs.lever.co/xsolla/c2cf774d-e285-480b-96a3-3f133a243eff/apply",
+        "title": "Software Engineer",
+        "fields": [
+          {
+            "question": "Resume/CV ✱",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "proved"
+          },
+          {
+            "question": "Full name ✱",
+            "expectedKey": "full",
+            "wanted": "Jordan Example",
+            "asked": "Jordan Example",
+            "onPage": "Jordan Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email ✱",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "2125550165",
+            "status": "proved"
+          },
+          {
+            "question": "Current location",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, NY, USA",
+            "status": "proved"
+          },
+          {
+            "question": "Current company",
+            "expectedKey": "company",
+            "wanted": "Fictional Example Systems",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn URL ✱",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub URL",
+            "expectedKey": "github",
+            "wanted": "https://github.com/jordan-f24-example",
+            "asked": "https://github.com/jordan-f24-example",
+            "onPage": "https://github.com/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Portfolio URL",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Other website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Race",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Veteran status",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "What is your location?",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "United States",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "company": "Pindrop",
+        "applicationId": "https://job-boards.greenhouse.io/pindropsecurity/jobs/8415376",
+        "title": "Software Engineer II (BotStopper)",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Jordan",
+            "asked": "Jordan",
+            "onPage": "Jordan",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Example",
+            "asked": "Example",
+            "onPage": "Example",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "preferredFirstName",
+            "wanted": "Jordy",
+            "asked": "Jordy",
+            "onPage": "Jordy",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "(212) 555-0165",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline To Self Identify",
+            "onPage": "Decline To Self Identify",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "company": "xsolla",
+        "applicationId": "https://jobs.lever.co/xsolla/159174f3-b2d4-4d17-819b-53e6722b8e51/apply",
+        "title": "Senior Software Engineer",
+        "fields": [
+          {
+            "question": "Resume/CV ✱",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "proved"
+          },
+          {
+            "question": "Full name ✱",
+            "expectedKey": "full",
+            "wanted": "Jordan Example",
+            "asked": "Jordan Example",
+            "onPage": "Jordan Example",
+            "status": "proved"
+          },
+          {
+            "question": "Email ✱",
+            "expectedKey": "email",
+            "wanted": "jordan.f24@example.com",
+            "asked": "jordan.f24@example.com",
+            "onPage": "jordan.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550165",
+            "asked": "2125550165",
+            "onPage": "2125550165",
+            "status": "proved"
+          },
+          {
+            "question": "Current location",
+            "expectedKey": "location",
+            "wanted": "New York, New York, United States",
+            "asked": "New York, New York, United States",
+            "onPage": "New York, NY, USA",
+            "status": "proved"
+          },
+          {
+            "question": "Current company",
+            "expectedKey": "company",
+            "wanted": "Fictional Example Systems",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "proved"
+          },
+          {
+            "question": "LinkedIn URL ✱",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/jordan-f24-example",
+            "asked": "https://www.linkedin.com/in/jordan-f24-example",
+            "onPage": "https://www.linkedin.com/in/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "GitHub URL",
+            "expectedKey": "github",
+            "wanted": "https://github.com/jordan-f24-example",
+            "asked": "https://github.com/jordan-f24-example",
+            "onPage": "https://github.com/jordan-f24-example",
+            "status": "proved"
+          },
+          {
+            "question": "Portfolio URL",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Other website",
+            "expectedKey": "website",
+            "wanted": "https://example.com",
+            "asked": "https://example.com",
+            "onPage": "https://example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Gender",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Race",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "Veteran status",
+            "expectedKey": "saved answer",
+            "wanted": "Decline to self-identify",
+            "asked": "Decline to self-identify",
+            "onPage": "Decline to self-identify",
+            "status": "proved"
+          },
+          {
+            "question": "What is your location?",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "United States",
+            "status": "proved"
+          }
+        ]
+      }
+    ]
+  },
+  "beforeRefill": {
+    "forms": 39,
+    "exactGroups": 223,
+    "panelGroups": 223,
+    "occurrences": 269,
+    "perApplication": 6.897435897435898,
+    "groupsPerApplication": 5.717948717948718,
+    "employerPerApplication": 4.743589743589744,
+    "classifications": {
+      "profile": 15,
+      "previous_answer": 0,
+      "demographic_or_consent": 69,
+      "employer": 185
+    },
+    "clustering": {
+      "clusters": 0,
+      "offered": 0,
+      "fits": 0,
+      "uncovered": 0,
+      "reviews": []
+    }
+  },
+  "final": {
+    "forms": 39,
+    "exactGroups": 230,
+    "panelGroups": 230,
+    "occurrences": 278,
+    "perApplication": 7.128205128205129,
+    "groupsPerApplication": 5.897435897435898,
+    "employerPerApplication": 4.743589743589744,
+    "classifications": {
+      "profile": 15,
+      "previous_answer": 0,
+      "demographic_or_consent": 78,
+      "employer": 185
+    },
+    "clustering": {
+      "clusters": 0,
+      "offered": 0,
+      "fits": 0,
+      "uncovered": 0,
+      "reviews": []
+    }
+  },
+  "midRunModelCalls": 47,
+  "modelCalls": 47,
+  "clusterCalls": 1,
+  "passes": [
+    {
+      "kind": "initial",
+      "startedAt": 1795825424861,
+      "workloads": {
+        "boards": 15,
+        "applications": 40,
+        "ranking": 9,
+        "clustering": 1
+      },
+      "activeMs": 119271.6666666665,
+      "throttledMs": 137273.33333333343,
+      "finishedAt": 1795825681412,
+      "wallMs": 256551,
+      "status": "complete"
+    },
+    {
+      "kind": "proof replay",
+      "startedAt": 1795825824108,
+      "workloads": {
+        "applications": 6
+      },
+      "activeMs": 7835.666666666664,
+      "throttledMs": 13673.33333333333,
+      "finishedAt": 1795825853448,
+      "wallMs": 29340,
+      "status": "complete"
+    }
+  ],
+  "wallBudget": 1235000,
+  "measuredApplicationTime": {
+    "samples": 45,
+    "medianMs": 3640.73,
+    "p90Ms": 5282.35
+  },
+  "starts": [
+    {
+      "at": "2026-11-28T00:22:01.487Z",
+      "stage": "launch",
+      "load1": 7.33,
+      "swap": 0.27889156341552734,
+      "ready": false,
+      "expired": false
+    },
+    {
+      "at": "2026-11-28T00:23:01.539Z",
+      "stage": "launch",
+      "load1": 5.65,
+      "swap": 0.2781200408935547,
+      "ready": true,
+      "expired": false
+    },
+    {
+      "at": "2026-11-28T00:23:44.831Z",
+      "stage": "task",
+      "load1": 5.68,
+      "swap": 0.27811288833618164,
+      "ready": true,
+      "expired": false
+    }
+  ],
+  "loads": {
+    "count": 69,
+    "max": 1
+  },
+  "audit": {
+    "count": 64,
+    "verified": 64,
+    "submits": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "writesReleased": 0
+  },
+  "reviewKeySha256": "acb8478d7e8f856a3484a8ca6b349ce89fdb40aba824c5cf9131ef5ac7e47199"
+}

@@ -261,7 +261,7 @@ try {
   }).slice(0, 5);
   if (!prefilled || clustered && !proofReplay) await save('typed-answers.json', { ...previous, ...Object.fromEntries(chosen.map(({ group, value }) => [group.id,
     { question: group.question, options: group.options, value, variants: group.variants, occurrences: group.occurrences }])) });
-  if (!prefilled || clustered) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
+  if ((!prefilled || clustered) && chosen.length) console.log('Shared questions and typed answers:', chosen.map(({ group, value }) => [group.question, value]).join(' | '));
   if (chosen.length && initial.status === 'complete') {
     await event('type-answers');
     const more = page.locator('form.task-answers > details');

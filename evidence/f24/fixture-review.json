@@ -1,0 +1,210 @@
+{
+  "modelCalls": 1,
+  "questions": 26,
+  "employers": 3,
+  "before": 26,
+  "after": 18,
+  "clusters": 8,
+  "offered": 7,
+  "fits": 7,
+  "uncovered": 0,
+  "reviews": [
+    {
+      "id": "a3e997f0fb02726635688084",
+      "question": "Are you 18 years of age or older?",
+      "labels": [
+        "adult-age",
+        "adult-age"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "Yes",
+      "variants": [
+        {
+          "question": "Are you 18 years of age or older?",
+          "options": [
+            "No",
+            "Yes"
+          ]
+        },
+        {
+          "question": "Are you at least 18 years old?",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f11ae41eefde1199014e7e4d",
+      "question": "Are you willing to relocate?",
+      "labels": [
+        "relocation",
+        "relocation"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "No",
+      "variants": [
+        {
+          "question": "Are you willing to relocate?",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "question": "Would you be open to relocating if needed?",
+          "options": [
+            "Yes",
+            "No",
+            "Maybe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceca39dc77b8f4a9f967d9c4",
+      "question": "Available from",
+      "labels": [
+        "start-date",
+        "start-date",
+        "start-date"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "2027-02-01",
+      "variants": [
+        {
+          "question": "Available from"
+        },
+        {
+          "question": "What is your earliest start date?"
+        },
+        {
+          "question": "When can you start?"
+        }
+      ]
+    },
+    {
+      "id": "a4fa3eb1c73ca0eb57cc6ff3",
+      "question": "How did you first hear about this role?",
+      "labels": [
+        "posting-source",
+        "posting-source"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "Company website",
+      "variants": [
+        {
+          "question": "How did you first hear about this role?",
+          "options": [
+            "Company website",
+            "Job board"
+          ]
+        },
+        {
+          "question": "Where did you find this job posting?",
+          "options": [
+            "Company website",
+            "Referral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb2ffc948194356836817cca",
+      "question": "How did you first learn about our company?",
+      "labels": [
+        "employer-source",
+        "employer-source",
+        "employer-source"
+      ],
+      "status": "choice_conflict",
+      "offered": false,
+      "answer": "Company website",
+      "variants": [
+        {
+          "question": "How did you first learn about our company?",
+          "options": [
+            "Company website",
+            "Event"
+          ]
+        },
+        {
+          "question": "How did you hear about our company?",
+          "options": [
+            "Referral",
+            "Event"
+          ]
+        },
+        {
+          "question": "How did you hear about us?",
+          "options": [
+            "Company website",
+            "Referral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "88842ed3123fde528c2cc753",
+      "question": "LinkedIn URL",
+      "labels": [
+        "linkedin",
+        "linkedin"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "https://www.linkedin.com/in/taylor-f24-sample",
+      "variants": [
+        {
+          "question": "LinkedIn URL"
+        },
+        {
+          "question": "Please share your LinkedIn profile."
+        }
+      ]
+    },
+    {
+      "id": "9d4a1ab9d3e40c84a80de718",
+      "question": "Name of your current employer",
+      "labels": [
+        "current-employer",
+        "current-employer"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "Fictional Example Systems",
+      "variants": [
+        {
+          "question": "Name of your current employer"
+        },
+        {
+          "question": "What is your current company?"
+        }
+      ]
+    },
+    {
+      "id": "8651d5f1d8e80189ecc0a210",
+      "question": "What base salary are you seeking in USD?",
+      "labels": [
+        "base-salary",
+        "base-salary"
+      ],
+      "status": "fits",
+      "offered": true,
+      "answer": "165000",
+      "variants": [
+        {
+          "question": "What base salary are you seeking in USD?"
+        },
+        {
+          "question": "What is your expected annual base salary in USD?"
+        }
+      ]
+    }
+  ]
+}

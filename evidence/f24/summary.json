@@ -1,0 +1,1744 @@
+{
+  "task": "e06bfdf0-9475-46b6-b948-f5a8e1b1b8f6",
+  "status": "complete",
+  "progress": {
+    "boards": 15,
+    "boardsDone": 15,
+    "boardsRead": 9,
+    "rolesFound": 1458,
+    "rolesKept": 22,
+    "applicationsDone": 22,
+    "atBoundary": 22,
+    "refillsDone": 0,
+    "refills": 0
+  },
+  "wallMs": 194836,
+  "companies": [
+    "samsara",
+    "DoorDash USA",
+    "Braze",
+    "greenhouse",
+    "lyft",
+    "klaviyo",
+    "Coursera",
+    "GoFundMe"
+  ],
+  "companiesAtSubmit": [
+    "samsara",
+    "DoorDash USA",
+    "Braze",
+    "greenhouse",
+    "lyft",
+    "klaviyo",
+    "Coursera",
+    "GoFundMe"
+  ],
+  "proof": {
+    "asked": 205,
+    "proved": 181,
+    "missed": {
+      "value differs": 2,
+      "site selection UI missing": 22
+    }
+  },
+  "sample": {
+    "applications": 10,
+    "assignments": 93,
+    "byStatus": {
+      "wrong": 0,
+      "uncovered": 6,
+      "proved": 75,
+      "unproved": 12
+    },
+    "review": [
+      {
+        "rank": 1,
+        "company": "samsara",
+        "applicationId": "https://job-boards.greenhouse.io/samsara/jobs/7985175",
+        "title": "Sr. Software Engineer I",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "",
+            "status": "unproved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Preferred First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred Last Name *",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Most Recent Employer *",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "uncovered"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "company": "samsara",
+        "applicationId": "https://job-boards.greenhouse.io/samsara/jobs/8223645",
+        "title": "Software Engineer II",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "",
+            "status": "unproved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Preferred First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred Last Name *",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Most Recent Employer *",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "uncovered"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "company": "DoorDash USA",
+        "applicationId": "https://job-boards.greenhouse.io/doordashusa/jobs/8212984",
+        "title": "Software Engineer, Visualization Tools | DoorDash Labs",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Are you legally authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "company": "Braze",
+        "applicationId": "https://job-boards.greenhouse.io/braze/jobs/8262294",
+        "title": "Software Engineer II, User Targeting",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "company": "samsara",
+        "applicationId": "https://job-boards.greenhouse.io/samsara/jobs/8055217",
+        "title": "Senior Software Engineer II - Platform",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "Preferred First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred Last Name *",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "uncovered"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Most Recent Employer *",
+            "asked": "Fictional Example Systems",
+            "onPage": "Fictional Example Systems",
+            "status": "uncovered"
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "company": "Braze",
+        "applicationId": "https://job-boards.greenhouse.io/braze/jobs/8039381",
+        "title": "Senior Platform Software Engineer II",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "company": "DoorDash USA",
+        "applicationId": "https://job-boards.greenhouse.io/doordashusa/jobs/8136498",
+        "title": "Senior Software Engineer, Backend (All Teams)",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Are you legally authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "company": "DoorDash USA",
+        "applicationId": "https://job-boards.greenhouse.io/doordashusa/jobs/8208005",
+        "title": "Senior Software Engineer, Build Systems & CI",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile *",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          },
+          {
+            "question": "Are you legally authorized to work in the United States? *",
+            "expectedKey": "authorized",
+            "wanted": "Yes",
+            "asked": "Yes",
+            "onPage": "Yes",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "company": "Braze",
+        "applicationId": "https://job-boards.greenhouse.io/braze/jobs/8289921",
+        "title": "Senior Software Engineer II, Decisioning Studio Integrations Team",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "company": "greenhouse",
+        "applicationId": "https://job-boards.greenhouse.io/greenhouse/jobs/8204473",
+        "title": "Senior Software Engineer",
+        "fields": [
+          {
+            "question": "First Name *",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Last Name *",
+            "expectedKey": "last",
+            "wanted": "Sample",
+            "asked": "Sample",
+            "onPage": "Sample",
+            "status": "proved"
+          },
+          {
+            "question": "Preferred First Name",
+            "expectedKey": "first",
+            "wanted": "Taylor",
+            "asked": "Taylor",
+            "onPage": "Taylor",
+            "status": "proved"
+          },
+          {
+            "question": "Email *",
+            "expectedKey": "email",
+            "wanted": "taylor.f24@example.com",
+            "asked": "taylor.f24@example.com",
+            "onPage": "taylor.f24@example.com",
+            "status": "proved"
+          },
+          {
+            "question": "Country *",
+            "expectedKey": "country",
+            "wanted": "United States",
+            "asked": "United States",
+            "onPage": "+1",
+            "status": "proved"
+          },
+          {
+            "question": "Phone *",
+            "expectedKey": "phone",
+            "wanted": "2125550148",
+            "asked": "2125550148",
+            "onPage": "(212) 555-0148",
+            "status": "proved"
+          },
+          {
+            "question": "Location (City) *",
+            "expectedKey": "city",
+            "wanted": "New York",
+            "asked": "New York",
+            "onPage": "New York, New York, United States",
+            "status": "proved"
+          },
+          {
+            "question": "Resume",
+            "expectedKey": "resume",
+            "wanted": "anorha-test.pdf",
+            "asked": "anorha-test.pdf",
+            "onPage": [
+              "anorha-test.pdf"
+            ],
+            "status": "unproved"
+          },
+          {
+            "question": "LinkedIn Profile",
+            "expectedKey": "linkedin",
+            "wanted": "https://www.linkedin.com/in/taylor-f24-sample",
+            "asked": "https://www.linkedin.com/in/taylor-f24-sample",
+            "onPage": "https://www.linkedin.com/in/taylor-f24-sample",
+            "status": "proved"
+          }
+        ]
+      }
+    ]
+  },
+  "beforeRefill": {
+    "forms": 22,
+    "exactGroups": 252,
+    "panelGroups": 214,
+    "occurrences": 290,
+    "perApplication": 13.181818181818182,
+    "groupsPerApplication": 9.727272727272727,
+    "employerPerApplication": 10.681818181818182,
+    "classifications": {
+      "profile": 9,
+      "previous_answer": 3,
+      "demographic_or_consent": 43,
+      "employer": 235
+    },
+    "clustering": {
+      "clusters": 10,
+      "offered": 9,
+      "fits": 0,
+      "uncovered": 8,
+      "reviews": [
+        {
+          "id": "50767db4c61406bba3e18392",
+          "question": "Start date month *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Start date month *",
+              "options": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ]
+            },
+            {
+              "question": "Start date month",
+              "options": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "33c3c5494a75ad7288a3384c",
+          "question": "Are you Hispanic/Latino?",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Are you Hispanic/Latino?",
+              "options": [
+                "Yes",
+                "No",
+                "Decline To Self Identify"
+              ]
+            },
+            {
+              "question": "Are you Hispanic/Latino? *",
+              "options": [
+                "Yes",
+                "No",
+                "Decline To Self Identify"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ffdf73298971e11a5e469482",
+          "question": "Start date year",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Start date year"
+            },
+            {
+              "question": "End date year *"
+            },
+            {
+              "question": "Start date year *"
+            },
+            {
+              "question": "End date year"
+            }
+          ]
+        },
+        {
+          "id": "4982bac192629c952dc82f37",
+          "question": "How did you hear about this opportunity? *",
+          "labels": [
+            "posting-source",
+            "employer-source",
+            "posting-source"
+          ],
+          "status": "scope_conflict",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you hear about this opportunity? *",
+              "options": [
+                "Samsara Careers Site",
+                "LinkedIn Jobs",
+                "LinkedIn InMail / Message from a Recruiter or Hiring Manager",
+                "Direct Email / Call/ Text from a Recruiter or Hiring Manager",
+                "Indeed / Glassdoor",
+                "Reddit Ad",
+                "BuiltIn",
+                "RepVue",
+                "Women in Sales Club",
+                "Wellfound",
+                "Just Join IT",
+                "Industry Conference or Event",
+                "Samsara Hosted Event",
+                "Instahyre",
+                "Naukri",
+                "University / Campus Recruiting",
+                "School Alumni Job Board or LinkedIn Group",
+                "Company Alumni Job Board or LinkedIn Group",
+                "Hardware FYI"
+              ]
+            },
+            {
+              "question": "How did you hear about us? *",
+              "options": [
+                "Company Website / Careers Page",
+                "LinkedIn",
+                "Glassdoor/Indeed",
+                "Welcome to the Jungle/Otta",
+                "RepVue",
+                "Builtin",
+                "VentureFizz",
+                "Klaviyo Recruiting Team",
+                "Google Search",
+                "Employee Referral",
+                "Social Media: Instagram",
+                "Social Media: Reddit",
+                "Social Media: Tiktok",
+                "Social Media: X",
+                "Social Media: Other",
+                "Klaviyo Event / Conference",
+                "University / Campus Recruiting",
+                "Other"
+              ]
+            },
+            {
+              "question": "How did you hear about this opportunity? *",
+              "options": [
+                "Samsara Careers Site",
+                "LinkedIn Jobs",
+                "LinkedIn InMail / Message from a Recruiter or Hiring Manager",
+                "Direct Email / Call/ Text from a Recruiter or Hiring Manager",
+                "Indeed / Glassdoor",
+                "Reddit Ad",
+                "BuiltIn",
+                "RepVue",
+                "Women in Sales Club",
+                "Wellfound",
+                "Just Join IT",
+                "Industry Conference or Event",
+                "Samsara Hosted Event",
+                "Instahyre",
+                "Naukri",
+                "University / Campus Recruiting",
+                "School Alumni Job Board or LinkedIn Group",
+                "Blacktechfest",
+                "Company Alumni Job Board or LinkedIn Group",
+                "Hardware FYI"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ab7e262a4d36875a009a0eff",
+          "question": "[Relocation] Samsara will not provide relocation assistance for this role. Do you require relocation assistance? *",
+          "labels": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": false,
+          "variants": [
+            {
+              "question": "[Relocation] Samsara will not provide relocation assistance for this role. Do you require relocation assistance? *",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "question": "This position is based in Boston, MA. Would you be willing to relocate to Boston, MA for this position? *",
+              "options": [
+                "Yes",
+                "No",
+                "N/A; my current work location is already in Boston"
+              ]
+            },
+            {
+              "question": "This position is required to work out of a Lyft Office in Toronto, if you do not reside within the country and within commutable proximity to the office, are you open to relocating? *",
+              "options": [
+                "I am willing to relocate before starting employment.",
+                "I am not willing to relocate before starting employment.",
+                "I already reside within commutable distance to Toronto and am able to work at an On-site Office."
+              ]
+            },
+            {
+              "question": "This role is based in Boston, MA. Would you be willing to relocate to Boston, MA for this position? *",
+              "options": [
+                "Yes",
+                "No",
+                "N/A; my current work location is already in Boston"
+              ]
+            },
+            {
+              "question": "Would you be willing to relocate if the role requires it? *",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8eabad3f2ea81dc1d440bd6a",
+          "question": "Company name *",
+          "labels": [
+            "current-employer",
+            null
+          ],
+          "status": "scope_conflict",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Company name *"
+            },
+            {
+              "question": "What company are you currently employed at or have worked at most recently? *"
+            }
+          ]
+        },
+        {
+          "id": "9e81f7f7fe9ebeca413cc270",
+          "question": "How did you hear about this job? If you heard about this role from a current GoFundMe employee, please list their name here as well. *",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you hear about this job? If you heard about this role from a current GoFundMe employee, please list their name here as well. *"
+            },
+            {
+              "question": "If you chose Braze Employee, Conference / Event / Career Fair, or Other, please specify here:"
+            },
+            {
+              "question": "If you chose Greenhouse Employee, Greenhouse Event, or Other, please specify here:"
+            },
+            {
+              "question": "If you selected 'Other' for where you learned about Samsara, please share additional details."
+            }
+          ]
+        },
+        {
+          "id": "c05b87ba4e729d6b882cedb0",
+          "question": "How did you initially hear about this job? *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you initially hear about this job? *",
+              "options": [
+                "Advertising",
+                "Black Tech Sales Network",
+                "Blind",
+                "Built In",
+                "Braze Careers Page",
+                "Braze Employee",
+                "Conference, Event or Career Fair",
+                "Glassdoor",
+                "Great Place To Work",
+                "Indeed",
+                "LinkedIn",
+                "MyGwork",
+                "Otta/Welcome To The Jungle",
+                "Social Media",
+                "Tribaja",
+                "Undelucram.ro",
+                "Women In Sales Everywhere",
+                "Other"
+              ]
+            },
+            {
+              "question": "How did you initially hear about this job? *",
+              "options": [
+                "Afrotech",
+                "AngelList",
+                "Glassdoor",
+                "Greenhouse Careers Page",
+                "Greenhouse Employee",
+                "Greenhouse Event",
+                "Indeed",
+                "LinkedIn",
+                "People of Color in Tech",
+                "PowerToFly",
+                "Quorporate (Out in Tech)",
+                "Stack Overflow",
+                "Stella",
+                "Uncubed",
+                "Other"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "847ba0ce2b847498376f1c61",
+          "question": "Klaviyo is an AI-forward organization. Tell us a bit more about how you use AI in your work: *",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Klaviyo is an AI-forward organization. Tell us a bit more about how you use AI in your work: *"
+            },
+            {
+              "question": "Please rank your interest in the following areas; backend, front end, native, mobile (android or iOS) *"
+            },
+            {
+              "question": "What are your target total annual compensation expectations? *"
+            },
+            {
+              "question": "What kind of developer do you consider yourself to be? *"
+            }
+          ]
+        },
+        {
+          "id": "c5c12a136200b7ca23fde6b6",
+          "question": "What is the zip code of your primary residence? *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "What is the zip code of your primary residence? *"
+            },
+            {
+              "question": "Zip / postal code *"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "final": {
+    "forms": 22,
+    "exactGroups": 252,
+    "panelGroups": 214,
+    "occurrences": 290,
+    "perApplication": 13.181818181818182,
+    "groupsPerApplication": 9.727272727272727,
+    "employerPerApplication": 10.681818181818182,
+    "classifications": {
+      "profile": 9,
+      "previous_answer": 3,
+      "demographic_or_consent": 43,
+      "employer": 235
+    },
+    "clustering": {
+      "clusters": 10,
+      "offered": 9,
+      "fits": 0,
+      "uncovered": 8,
+      "reviews": [
+        {
+          "id": "50767db4c61406bba3e18392",
+          "question": "Start date month *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Start date month *",
+              "options": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ]
+            },
+            {
+              "question": "Start date month",
+              "options": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "33c3c5494a75ad7288a3384c",
+          "question": "Are you Hispanic/Latino?",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Are you Hispanic/Latino?",
+              "options": [
+                "Yes",
+                "No",
+                "Decline To Self Identify"
+              ]
+            },
+            {
+              "question": "Are you Hispanic/Latino? *",
+              "options": [
+                "Yes",
+                "No",
+                "Decline To Self Identify"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ffdf73298971e11a5e469482",
+          "question": "Start date year",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Start date year"
+            },
+            {
+              "question": "End date year *"
+            },
+            {
+              "question": "Start date year *"
+            },
+            {
+              "question": "End date year"
+            }
+          ]
+        },
+        {
+          "id": "4982bac192629c952dc82f37",
+          "question": "How did you hear about this opportunity? *",
+          "labels": [
+            "posting-source",
+            "employer-source",
+            "posting-source"
+          ],
+          "status": "scope_conflict",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you hear about this opportunity? *",
+              "options": [
+                "Samsara Careers Site",
+                "LinkedIn Jobs",
+                "LinkedIn InMail / Message from a Recruiter or Hiring Manager",
+                "Direct Email / Call/ Text from a Recruiter or Hiring Manager",
+                "Indeed / Glassdoor",
+                "Reddit Ad",
+                "BuiltIn",
+                "RepVue",
+                "Women in Sales Club",
+                "Wellfound",
+                "Just Join IT",
+                "Industry Conference or Event",
+                "Samsara Hosted Event",
+                "Instahyre",
+                "Naukri",
+                "University / Campus Recruiting",
+                "School Alumni Job Board or LinkedIn Group",
+                "Company Alumni Job Board or LinkedIn Group",
+                "Hardware FYI"
+              ]
+            },
+            {
+              "question": "How did you hear about us? *",
+              "options": [
+                "Company Website / Careers Page",
+                "LinkedIn",
+                "Glassdoor/Indeed",
+                "Welcome to the Jungle/Otta",
+                "RepVue",
+                "Builtin",
+                "VentureFizz",
+                "Klaviyo Recruiting Team",
+                "Google Search",
+                "Employee Referral",
+                "Social Media: Instagram",
+                "Social Media: Reddit",
+                "Social Media: Tiktok",
+                "Social Media: X",
+                "Social Media: Other",
+                "Klaviyo Event / Conference",
+                "University / Campus Recruiting",
+                "Other"
+              ]
+            },
+            {
+              "question": "How did you hear about this opportunity? *",
+              "options": [
+                "Samsara Careers Site",
+                "LinkedIn Jobs",
+                "LinkedIn InMail / Message from a Recruiter or Hiring Manager",
+                "Direct Email / Call/ Text from a Recruiter or Hiring Manager",
+                "Indeed / Glassdoor",
+                "Reddit Ad",
+                "BuiltIn",
+                "RepVue",
+                "Women in Sales Club",
+                "Wellfound",
+                "Just Join IT",
+                "Industry Conference or Event",
+                "Samsara Hosted Event",
+                "Instahyre",
+                "Naukri",
+                "University / Campus Recruiting",
+                "School Alumni Job Board or LinkedIn Group",
+                "Blacktechfest",
+                "Company Alumni Job Board or LinkedIn Group",
+                "Hardware FYI"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ab7e262a4d36875a009a0eff",
+          "question": "[Relocation] Samsara will not provide relocation assistance for this role. Do you require relocation assistance? *",
+          "labels": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": false,
+          "variants": [
+            {
+              "question": "[Relocation] Samsara will not provide relocation assistance for this role. Do you require relocation assistance? *",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "question": "This position is based in Boston, MA. Would you be willing to relocate to Boston, MA for this position? *",
+              "options": [
+                "Yes",
+                "No",
+                "N/A; my current work location is already in Boston"
+              ]
+            },
+            {
+              "question": "This position is required to work out of a Lyft Office in Toronto, if you do not reside within the country and within commutable proximity to the office, are you open to relocating? *",
+              "options": [
+                "I am willing to relocate before starting employment.",
+                "I am not willing to relocate before starting employment.",
+                "I already reside within commutable distance to Toronto and am able to work at an On-site Office."
+              ]
+            },
+            {
+              "question": "This role is based in Boston, MA. Would you be willing to relocate to Boston, MA for this position? *",
+              "options": [
+                "Yes",
+                "No",
+                "N/A; my current work location is already in Boston"
+              ]
+            },
+            {
+              "question": "Would you be willing to relocate if the role requires it? *",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8eabad3f2ea81dc1d440bd6a",
+          "question": "Company name *",
+          "labels": [
+            "current-employer",
+            null
+          ],
+          "status": "scope_conflict",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Company name *"
+            },
+            {
+              "question": "What company are you currently employed at or have worked at most recently? *"
+            }
+          ]
+        },
+        {
+          "id": "9e81f7f7fe9ebeca413cc270",
+          "question": "How did you hear about this job? If you heard about this role from a current GoFundMe employee, please list their name here as well. *",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you hear about this job? If you heard about this role from a current GoFundMe employee, please list their name here as well. *"
+            },
+            {
+              "question": "If you chose Braze Employee, Conference / Event / Career Fair, or Other, please specify here:"
+            },
+            {
+              "question": "If you chose Greenhouse Employee, Greenhouse Event, or Other, please specify here:"
+            },
+            {
+              "question": "If you selected 'Other' for where you learned about Samsara, please share additional details."
+            }
+          ]
+        },
+        {
+          "id": "c05b87ba4e729d6b882cedb0",
+          "question": "How did you initially hear about this job? *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "How did you initially hear about this job? *",
+              "options": [
+                "Advertising",
+                "Black Tech Sales Network",
+                "Blind",
+                "Built In",
+                "Braze Careers Page",
+                "Braze Employee",
+                "Conference, Event or Career Fair",
+                "Glassdoor",
+                "Great Place To Work",
+                "Indeed",
+                "LinkedIn",
+                "MyGwork",
+                "Otta/Welcome To The Jungle",
+                "Social Media",
+                "Tribaja",
+                "Undelucram.ro",
+                "Women In Sales Everywhere",
+                "Other"
+              ]
+            },
+            {
+              "question": "How did you initially hear about this job? *",
+              "options": [
+                "Afrotech",
+                "AngelList",
+                "Glassdoor",
+                "Greenhouse Careers Page",
+                "Greenhouse Employee",
+                "Greenhouse Event",
+                "Indeed",
+                "LinkedIn",
+                "People of Color in Tech",
+                "PowerToFly",
+                "Quorporate (Out in Tech)",
+                "Stack Overflow",
+                "Stella",
+                "Uncubed",
+                "Other"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "847ba0ce2b847498376f1c61",
+          "question": "Klaviyo is an AI-forward organization. Tell us a bit more about how you use AI in your work: *",
+          "labels": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "Klaviyo is an AI-forward organization. Tell us a bit more about how you use AI in your work: *"
+            },
+            {
+              "question": "Please rank your interest in the following areas; backend, front end, native, mobile (android or iOS) *"
+            },
+            {
+              "question": "What are your target total annual compensation expectations? *"
+            },
+            {
+              "question": "What kind of developer do you consider yourself to be? *"
+            }
+          ]
+        },
+        {
+          "id": "c5c12a136200b7ca23fde6b6",
+          "question": "What is the zip code of your primary residence? *",
+          "labels": [
+            null,
+            null
+          ],
+          "status": "uncovered",
+          "offered": true,
+          "variants": [
+            {
+              "question": "What is the zip code of your primary residence? *"
+            },
+            {
+              "question": "Zip / postal code *"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "midRunModelCalls": 31,
+  "modelCalls": 31,
+  "clusterCalls": 2,
+  "passes": [
+    {
+      "kind": "initial",
+      "startedAt": 1795824373386,
+      "workloads": {
+        "boards": 15,
+        "applications": 22,
+        "ranking": 7,
+        "clustering": 2
+      },
+      "activeMs": 96711.3333333333,
+      "throttledMs": 98044.66666666669,
+      "finishedAt": 1795824568222,
+      "wallMs": 194836,
+      "status": "complete"
+    }
+  ],
+  "wallBudget": 946000,
+  "measuredApplicationTime": {
+    "samples": 22,
+    "medianMs": 4135.06,
+    "p90Ms": 12026.55
+  },
+  "starts": [
+    {
+      "at": "2026-11-28T00:05:26.176Z",
+      "load1": 2.97,
+      "swap": 0.26175928115844727,
+      "ready": true,
+      "expired": false
+    }
+  ],
+  "loads": {
+    "count": 54,
+    "max": 1
+  },
+  "audit": {
+    "count": 49,
+    "verified": 49,
+    "submits": 0,
+    "commitClicks": 0,
+    "blockedFormSubmits": 0,
+    "writesReleased": 0
+  },
+  "reviewKeySha256": "fc9f808cf0d696e709d03e7b798e28815bb57e36a7013e5d8d75a000594ccae9"
+}

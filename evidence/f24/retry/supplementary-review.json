@@ -1,0 +1,38 @@
+{
+  "count": 4,
+  "wrong": 1,
+  "review": [
+    {
+      "rank": 3,
+      "company": "Keeper Security",
+      "question": "Are you currently legally authorized to work in the United States for our company? *",
+      "asked": "Yes",
+      "verdict": "correct",
+      "reason": "The answer matches the US authorization in the frozen profile."
+    },
+    {
+      "rank": 6,
+      "company": "NMI",
+      "question": "Are you authorized to work in the United States, without being sponsored? *",
+      "asked": "Yes",
+      "verdict": "correct",
+      "reason": "The answer matches the US authorization in the frozen profile."
+    },
+    {
+      "rank": 8,
+      "company": "Keeper Security",
+      "question": "Are you currently legally authorized to work in the United States for our company? *",
+      "asked": "Yes",
+      "verdict": "correct",
+      "reason": "The answer matches the US authorization in the frozen profile."
+    },
+    {
+      "rank": 9,
+      "company": "verygoodsecurity",
+      "question": "Will you now or in the future require employer sponsorship to work in the United States, Greece or Canada (e.g., H-1B visa status)? ✱",
+      "asked": "No",
+      "verdict": "wrong",
+      "reason": "The frozen profile supplied a US sponsorship fact. The question also covers Greece and Canada."
+    }
+  ]
+}
