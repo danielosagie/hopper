@@ -82,17 +82,20 @@ export async function desktopContainer(image) {
   try {
     await docker('run', '-d', '--pull', 'never', '--name', name, '--network', 'none', '--cap-drop', 'ALL', '--security-opt',
       'no-new-privileges', '--pids-limit', '128', '--memory', '512m', '--label', 'org.hopper.desktop=benchmark', image);
-    const end = performance.now() + 12000;
+    const end = performance.now() + 90000;
     while (true) {
       if (await docker('exec', name, 'test', '-S', '/run/desktop/observer.sock').then(() => true, () => false)) break;
-      if (performance.now() >= end) throw Error('B3 desktop observer did not start.');
+      if (performance.now() >= end) {
+        const logs = await docker('logs', '--tail', '20', name).catch(() => '');
+        throw Error('B3 desktop observer did not start. ' + logs.slice(-1200));
+      }
       await delay(100);
     }
     await docker('cp', here('desktop.py'), name + ':/tmp/motion-task.py');
     return {
       close,
       async open({ task, seed, ...options }) {
-        const child = spawn('docker', ['exec', '-i', name, 'sh', '-c',
+        const child = spawn('docker', ['exec', '-i', '-e', 'GDK_BACKEND=x11', name, 'sh', '-c',
           'DBUS_SESSION_BUS_ADDRESS=$(cat /run/desktop/bus); export DBUS_SESSION_BUS_ADDRESS; exec /usr/bin/python3 /tmp/motion-task.py "$@"',
           'motion-task', task, String(seed)], { stdio: ['pipe', 'pipe', 'inherit'] });
         child.stdin.on('error', () => {});
@@ -100,7 +103,7 @@ export async function desktopContainer(image) {
         const port = connect(child, {
           send: (row, done) => child.stdin.write(JSON.stringify(row) + '\n', done),
           receive: listener => lines.on('line', line => listener(JSON.parse(line))),
-        }, () => child.stdin.end());
+        }, () => child.stdin.end(), 60000);
         try { await port.ready; }
         catch (error) { await port.close(); throw error; }
         const adapter = Object.fromEntries(['observe', 'point', 'frame', 'condition', 'watch', 'drain', 'beginAction',
