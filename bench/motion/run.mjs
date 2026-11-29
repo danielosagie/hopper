@@ -235,7 +235,7 @@ async function runWorker() {
         await trial(job, worker, desktop);
       if (signal.aborted) break;
       await save(path, row);
-      const unusableBrowser = row.closeError ||
+      const unusableBrowser = browserError || row.closeError ||
         /Motion worker (?:timed out|exited)|Close the current browser episode/.test(row.infrastructureError ?? '');
       if (worker && task.engine === 'browser' && unusableBrowser) {
         await worker.close();
