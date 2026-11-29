@@ -24,6 +24,7 @@ async function atomic(path, value) {
 const { values } = parseArgs({ options: {
   checkout: { type: 'string' }, python: { type: 'string' }, out: { type: 'string' },
   model: { type: 'string', multiple: true }, 'luna-probe': { type: 'string' }, parallel: { type: 'string', default: '1' },
+  'only-model': { type: 'string', multiple: true },
   'retry-infrastructure': { type: 'boolean' }, smoke: { type: 'boolean' },
 } });
 if (!values.checkout || !values.python || !values.out || !values.model?.length) {
@@ -108,8 +109,11 @@ function browser() {
   };
 }
 
-const specs = values.model.map(spec => ({ ...modelSpec(spec), spec }));
-if (new Set(specs.map(({ provider, name }) => provider + '/' + name)).size !== specs.length) throw Error('Supply each model once.');
+const models = values.model.map(spec => ({ ...modelSpec(spec), spec }));
+if (new Set(models.map(({ provider, name }) => provider + '/' + name)).size !== models.length) throw Error('Supply each model once.');
+const selected = new Set(values['only-model'] ?? values.model);
+if ([...selected].some(spec => !values.model.includes(spec))) throw Error('Every --only-model value must also be supplied with --model.');
+const specs = models.filter(model => selected.has(model.spec));
 const tasks = values.smoke ? [{ task: 'click-button', type: 'smoke' }] : sample.tasks;
 if (values.smoke && sample.tasks.some(row => row.task === tasks[0].task)) throw Error('Use an unscored smoke task.');
 
