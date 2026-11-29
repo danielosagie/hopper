@@ -1,6 +1,7 @@
 """Expose B3's Observer through the shared desktop transport."""
 import json
 import os
+import subprocess
 import sys
 
 if 'DBUS_SESSION_BUS_ADDRESS' not in os.environ:
@@ -213,7 +214,7 @@ def main():
 
             try:
                 adapter.call(request, send)
-            except (KeyError, ValueError, GLib.Error, OSError) as error:
+            except (KeyError, ValueError, GLib.Error, OSError, subprocess.SubprocessError) as error:
                 send({'error': str(error)})
         return GLib.SOURCE_CONTINUE
 

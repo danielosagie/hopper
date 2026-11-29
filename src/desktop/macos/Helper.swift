@@ -276,7 +276,7 @@ final class Helper {
             case "collapse": try write(requested, "AXExpanded", kCFBooleanFalse)
             case "check":
                 let prior = scalar(requested, "AXValue") as? NSNumber
-                let desired = request["value"] as? Bool ?? prior?.boolValue != true
+                let desired = request["value"] as? Bool ?? (prior?.boolValue != true)
                 if prior?.boolValue != desired {
                     if actions.contains("AXPress") { try perform(requested, "AXPress") }
                     else { try write(requested, "AXValue", NSNumber(value: desired)) }
