@@ -49,6 +49,21 @@ function group(rows, model, arm, split, expected) {
   };
 }
 
+export function pairedAgainstBaseline(rows) {
+  const scored = rows.filter(row => typeof row.success === 'boolean');
+  const id = row => JSON.stringify([row.model, row.task, row.seed]);
+  const baseline = new Map(scored.filter(row => row.arm === 'A').map(row => [id(row), row]));
+  return ['development', 'held-out'].flatMap(split => inventory.arms.filter(arm => arm !== 'A').map(arm => {
+    const pairs = scored.filter(row => row.split === split && row.arm === arm && baseline.has(id(row)))
+      .map(row => [row, baseline.get(id(row))]);
+    return {
+      split, arm, pairs: pairs.length,
+      wins: pairs.filter(([trial, reference]) => trial.success && !reference.success).length,
+      losses: pairs.filter(([trial, reference]) => reference.success && !trial.success).length,
+    };
+  }));
+}
+
 export function summarize(rows) {
   const scripted = [...new Set(rows.map(row => row.model).filter(model => model.startsWith('scripted-')))];
   const groups = ['development', 'held-out'].flatMap(split => [...inventory.models, ...scripted].flatMap(model =>
@@ -61,7 +76,7 @@ export function summarize(rows) {
       errors.set(category, 1 + (errors.get(category) ?? 0));
     }
   }
-  return { groups, errors: Object.fromEntries(errors) };
+  return { groups, paired: pairedAgainstBaseline(rows), errors: Object.fromEntries(errors) };
 }
 
 export function markdown(groups, split) {

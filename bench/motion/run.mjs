@@ -132,7 +132,7 @@ async function trial(job, worker, desktop) {
   try {
     await swapReady(signal);
     if (task.engine === 'browser') {
-      await worker.request('open', args);
+      await worker.request('open', args, 90000);
       port = { observe: () => worker.request('observe'), act: plan => worker.request('act', plan, 85000),
         request: worker.request, close: () => worker.request('close') };
       resourceEnd = processResources(worker.pid);
@@ -235,7 +235,9 @@ async function runWorker() {
         await trial(job, worker, desktop);
       if (signal.aborted) break;
       await save(path, row);
-      if (worker && task.engine === 'browser' && /Motion worker (?:timed out|exited)/.test(row.infrastructureError ?? '')) {
+      const unusableBrowser = row.closeError ||
+        /Motion worker (?:timed out|exited)|Close the current browser episode/.test(row.infrastructureError ?? '');
+      if (worker && task.engine === 'browser' && unusableBrowser) {
         await worker.close();
         worker = undefined;
         browserError = undefined;
