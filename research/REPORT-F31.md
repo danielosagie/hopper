@@ -18,12 +18,12 @@ Docker reported these image sizes. RAM is the highest sample while each app was 
 
 | App | Docker size, GB | Peak sampled RAM | Setup observed |
 | --- | ---: | ---: | --- |
-| Canonical store admin | 9.64 | Unavailable | Docker registered the image about 41 minutes after the import started. The container launch stalled. |
+| Canonical store admin | 9.64 | Unavailable | Docker registered the image about 41 minutes after the import started. The import command finished in 87m 23.75s. The earlier container launch stalled. |
 | Optimized store admin | 1.25 | 282.3 MiB | Docker created the fallback in 272.90 s. Its HTTP port refused the last probe. |
 | Optimized GitLab | 22.01 | 586.3 MiB | GitLab returned HTTP 502 at least 20 minutes after its container started. |
 | Optimized Reddit | 4.57 | 251.6 MiB | Docker took 3m 05s from create to start. The favicon responded after startup and a dynamic request returned HTTP 504. |
 
-WSL had about 368 GiB available at the start and 268 GiB near cleanup. This is a shared filesystem measurement. Peak sampled swap use was 7.7%. Linux's ten-second I/O pressure reached 100.0%. [Setup receipt](../evidence/f31/setup.json)
+WSL had about 368 GiB available at the start and 269 GiB near cleanup. This is a shared filesystem measurement. Peak sampled swap use was 7.7%. Linux's ten-second I/O pressure reached 100.0%. [Setup receipt](../evidence/f31/setup.json)
 
 ## Hopper adapter
 
@@ -78,3 +78,4 @@ GitLab, Reddit and the store-admin fallback all exited. The four Docker images a
 - `75706b8` Wait for benchmark writes before checking the page
 - `578b30c` Expose private benchmark apps through loopback relays
 - `Record WebArena setup and verification results` records this report, the trial summary and the focused regression check.
+- `Record the completed Magento image import` adds the final import duration and cleanup disk reading.
