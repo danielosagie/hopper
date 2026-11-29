@@ -15,7 +15,7 @@ export async function poll(operation, ms = 12000) {
   throw Error('Timed out waiting for a benchmark service');
 }
 
-export async function audit(record) {
+export async function audit(record, { watchSubmit = false } = {}) {
   const endpoint = await poll(async () => {
     const response = await fetch(cdpAddress + '/json/version', { signal: AbortSignal.timeout(3000) });
     return (await response.json()).webSocketDebuggerUrl;
@@ -51,6 +51,19 @@ export async function audit(record) {
       const target = params.sessionId;
       sessions.set(target, params.targetInfo.targetId);
       void Promise.all([send('Runtime.enable', {}, target), send('Network.enable', {}, target)]).catch(() => {});
+      if (watchSubmit) void send('Page.addScriptToEvaluateOnNewDocument', { source: `
+        window.addEventListener('submit', event => {
+          if (event.target.method.toLowerCase() === 'get') return;
+          event.preventDefault();
+          console.log('H4_SUBMIT_EVENT');
+        }, true);
+        window.addEventListener('click', event => {
+          if (event.target.closest('#btn-submit,main > [aria-label=Next]')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            console.log('H4_SUBMIT_CLICK');
+          }
+        }, true);` }, target).catch(() => {});
     }
     if (method === 'Target.detachedFromTarget') sessions.delete(params.sessionId);
     if (method === 'Network.requestWillBeSent' && !['GET', 'HEAD'].includes(params.request.method)) {
@@ -71,6 +84,15 @@ export async function audit(record) {
   });
   return {
     close: () => socket.close(),
+    async observeForm(id, origin, observe) {
+      for (const target of sessions.keys()) {
+        const expression = `location.origin === ${JSON.stringify(origin)} ? (${observe})(${JSON.stringify(id)}) : null`;
+        try {
+          const { result } = await send('Runtime.evaluate', { expression, returnByValue: true }, target);
+          if (result.value) record({ type: 'h12-form', state: result.value });
+        } catch {}
+      }
+    },
     async wakeExtension(id) {
       const { targetId } = await send('Target.createTarget', { url: `chrome-extension://${id}/src/welcome.html` });
       return () => send('Target.closeTarget', { targetId }).catch(() => {});

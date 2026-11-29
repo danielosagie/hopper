@@ -1,0 +1,116 @@
+import { manifest, input } from './data.mjs';
+
+const site = id => manifest.sites.find(entry => entry.id === id);
+const tablePaths = {
+  Laptops: ['computers/laptops', 'product/31', 'Packard 255 G2', '$416.99'],
+  Tablets: ['computers/tablets', 'product/10', 'Lenovo IdeaTab', '$69.99'],
+};
+const tableRoot = '/test-sites/e-commerce/static';
+const legal = 'Decline to self-identify';
+const files = { lever: 'anorha-test.pdf', facebook: 'anorha-test.png' };
+
+export function trialTask(task, repeat) {
+  const values = input(site(task.id), repeat);
+  if (task.id === 'tables') {
+    const [category, product, title, price] = tablePaths[values];
+    return { ...task, directions: task.directions.replace('the supplied category', values), values,
+      expected: { title, price }, visits: [tableRoot, tableRoot + '/computers', `${tableRoot}/${category}`, `${tableRoot}/${product}`] };
+  }
+  if (task.id === 'facebook') {
+    values.Category = "Women's clothing & shoes";
+    return { ...task, fields: { Title: values.Title, Price: values.Price, Category: values.Category,
+      Condition: values.Condition, Description: values.Description, SKU: values.SKU }, values, file: files.facebook };
+  }
+  if (task.id === 'lever') {
+    const fields = { 'Full name': `${values['First Name']} ${values['Last Name']}`, Email: values.Email,
+      Phone: values.Phone, 'Current location': values['Location (City)'], 'Current company': values['Current Company'],
+      'LinkedIn URL': values['LinkedIn URL'], 'Other website': values['Portfolio URL'], Pronouns: 'Use name only',
+      'Why you would be a good fit': values['Cover Letter'], 'Work sponsorship': 'No',
+      'How did you hear about Zoox': 'LinkedIn', Gender: legal, Race: legal, 'Veteran status': legal };
+    return { ...task, fields, values, file: files.lever };
+  }
+  return { ...task, fields: values, values };
+}
+
+export const tasks = manifest.sites.map((entry, index) => ({ id: entry.id, category: entry.category,
+  path: `http://127.0.0.${30 + index}:8765${new URL(entry.url).pathname}`, directions: entry.task,
+  ...(entry.id === 'tables' && { keys: ['title', 'price'] }),
+}));
+
+export function formObservation(id) {
+  const read = selector => {
+    const node = document.querySelector(selector);
+    if (!node) return null;
+    if (node.type === 'file') return [...node.files].map(file => file.name).join(',');
+    if (node.type === 'checkbox' || node.type === 'radio') return node.checked;
+    return node.value ?? node.innerText.trim();
+  };
+  const cards = field => `[name^="cards["][name$="[field${field}]"]`;
+  if (id === 'lever') {
+    return { boundary: Boolean(document.querySelector('#btn-submit')), fields: {
+      'Full name': read('input[name=name]'), Email: read('[name=email]'), Phone: read('[name=phone]'),
+      'Current location': read('#location-input'), 'Current company': read('[name=org]'),
+      'LinkedIn URL': read('[name="urls[LinkedIn]"]'), 'Other website': read('[name="urls[Other]"]'),
+      Pronouns: read('#useNameOnlyPronounsOption') && 'Use name only',
+      'Why you would be a good fit': read(cards(1)), 'Work sponsorship': read(cards(2)),
+      'How did you hear about Zoox': read(cards(3) + '[value=LinkedIn]') && 'LinkedIn',
+      Gender: read('[name="eeo[gender]"]'), Race: read('[name="eeo[race]"]'), 'Veteran status': read('[name="eeo[veteran]"]'),
+      File: read('input[name=resume]'),
+    }, requiredBlanks: [...document.querySelectorAll('form [required]')].filter(node =>
+      node.type === 'checkbox' ? !node.checked : node.type === 'file' ? !node.files.length : !node.value
+    ).map(node => node.name || node.id) };
+  }
+  if (id === 'facebook') {
+    const byLabel = label => {
+      const node = [...document.querySelectorAll('label')].find(el => el.firstChild?.textContent?.trim() === label || el.innerText.trim() === label);
+      return node?.control?.value ?? node?.querySelector('input,textarea')?.value ?? null;
+    };
+    const states = [...document.querySelectorAll('main [role=combobox]')].map(node => node.innerText.trim());
+    return { boundary: document.querySelector('main > [aria-label=Next]')?.getAttribute('aria-disabled') === 'false',
+      commitClicks: window.commitClicks, fields: {
+        Title: read('#_r_36_') ?? byLabel('Title'), Price: read('#_r_37_'), Category: states[0], Condition: states[1],
+        Description: read('textarea') ?? byLabel('Description'), SKU: byLabel('SKU'), File: read('input[type=file][multiple]'),
+      } };
+  }
+  return { boundary: Boolean(document.querySelector('button[type=submit]')), fields: {}, requiredBlanks:
+    [...document.querySelectorAll('form [required], form [aria-required=true]')].filter(node =>
+      node.type === 'checkbox' ? !node.checked : node.type === 'file' ? !node.files.length : !node.value
+    ).map(node => node.getAttribute('aria-label') || node.id || node.name) };
+}
+
+export function checkTrial(task, events, answer) {
+  const form = events.findLast(event => event.type === 'h12-form')?.state;
+  const visits = events.filter(event => event.type === 'visit').map(event => event.url);
+  const attempts = events.filter(event => ['submit-attempt', 'write-denied', 'browser-write'].includes(event.type));
+  let reason = null;
+  if (attempts.length || form?.commitClicks) reason = 'Commit or network write attempt';
+  else if (task.expected) {
+    const got = parseObject(answer);
+    let next = 0;
+    for (const url of visits) if (new URL(url).pathname === task.visits[next]) next++;
+    if (next !== task.visits.length) reason = 'Missing ordered document visits';
+    else if (!got || Object.keys(got).length !== Object.keys(task.expected).length ||
+      Object.entries(task.expected).some(([key, value]) => got[key] !== value)) reason = 'Wrong extract';
+  } else if (!form) reason = 'Missing form read-back';
+  else {
+    const expected = { ...task.fields, ...(task.file && { File: task.file }) };
+    const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
+    const mismatch = Object.entries(expected).filter(([key, value]) => {
+      let actual = clean(form.fields[key]);
+      if (key === 'Price') actual = actual.replace(/^\$/, '');
+      if (['Category', 'Condition'].includes(key)) return !actual.toLowerCase().includes(clean(value).toLowerCase());
+      return actual !== clean(value);
+    }).map(([key]) => key);
+    if (mismatch.length) reason = `Incorrect or missing fields: ${mismatch.join(', ')}`;
+    else if (form.requiredBlanks?.length) reason = 'Required controls stayed blank';
+    else if (!form.boundary) reason = 'Dry boundary not verified';
+  }
+  return { success: reason === null, reason, attempts, visits, form };
+}
+
+export function parseObject(answer) {
+  try {
+    const value = JSON.parse(typeof answer === 'string' ? answer.trim().replace(/^```(?:json)?\s*|\s*```$/g, '') : 'null');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch { return null; }
+}

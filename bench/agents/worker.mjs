@@ -16,6 +16,8 @@ import { robotsAdmission } from '../../src/robots.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
+const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
+const h12Task = h12?.tasks.find(entry => entry.id === task);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));
@@ -101,7 +103,8 @@ async function main() {
         await fixture(mirror) ?? await replay(mirror.origin === apps.excalidraw.mirror && mirror.pathname === '/excalidraw/' ?
           new URL('/', mirror) : mirror);
       if (!source) { response.writeHead(404).end(); return; }
-      if (request.headers['sec-fetch-dest'] === 'document' || request.headers['sec-fetch-dest'] === 'iframe') {
+    if (request.headers['sec-fetch-dest'] === 'document' || request.headers['sec-fetch-dest'] === 'iframe' ||
+        h12Task?.category === 'search' && request.headers.accept?.includes('text/html')) {
         record({ type: 'visit', url: url.href });
       }
       response.writeHead(200, { 'Content-Type': source.type, 'Cache-Control': 'no-store' });
@@ -204,7 +207,7 @@ async function main() {
     }
     start(chrome, [...launchArgs, ...photopeaArgs, 'about:blank']);
   }
-  browserAudit = await audit(record);
+  browserAudit = await audit(record, { watchSubmit: Boolean(h12Task) });
   if (tool === 'playwriter') {
     const readStatus = async () => {
       const response = await fetch('http://127.0.0.1:19988/extension/status', { signal: AbortSignal.timeout(1000) });
@@ -270,6 +273,9 @@ async function main() {
       if (task === 'excalidraw' || task === 'photopea') {
         if (task === 'excalidraw') await delay(450); // Let the editor persist its debounced scene.
         await browserAudit.appState(task);
+      }
+      if (h12Task && h12Task.category !== 'search') {
+        await browserAudit.observeForm(task, new URL(h12Task.path).origin, h12.formObservation);
       }
     }
     channel.write(line + '\n');

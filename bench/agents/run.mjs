@@ -17,10 +17,13 @@ const { values } = parseArgs({ options: {
   task: { type: 'string' }, repeat: { type: 'string' }, tool: { type: 'string' }, phase: { type: 'string', default: 'all' },
   'retry-infrastructure': { type: 'boolean' }, reps: { type: 'string', default: '3' }, claude: { type: 'string', default: 'claude' },
   heldout: { type: 'boolean' }, 'heldout-set': { type: 'string' },
+  learn: { type: 'boolean' },
 } });
 if (!values.directory || !values.chromium) throw Error('Pass --directory and --chromium with absolute paths.');
 const suite = values['heldout-set'] ?? (values.heldout ? 'heldout' : undefined);
-if (suite && !['heldout', 'heldout-h10b'].includes(suite)) throw Error('Unknown held-out task set.');
+if (suite && !['heldout', 'heldout-h10b', 'heldout-h12'].includes(suite)) throw Error('Unknown held-out task set.');
+const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
+if (values.learn && (!h12 || values.tool !== 'hopper' || values.phase !== 'cold')) throw Error('Learning requires the H12 cold Hopper runner.');
 const { check } = await import(suite ? './heldout-check.mjs' : './check.mjs');
 const tasks = suite ? (await import('./' + suite + '/tasks.mjs')).tasks : tunedTasks;
 const directory = resolve(values.directory);
@@ -39,7 +42,7 @@ const model = 'claude-opus-5-5';
 const phases = (values.phase === 'all' ? ['cold', 'warm'] : [values.phase]);
 const present = path => access(path).then(() => true, () => false);
 const loadJson = async path => JSON.parse(await readFile(path, 'utf8'));
-const rowDir = ({ task, tool, phase, repeat }) => join(directory, phase, task.id, tool, String(repeat));
+const rowDir = ({ task, tool, phase, repeat }) => join(directory, values.learn ? 'learn' : phase, task.id, tool, String(repeat));
 
 function prompt(task, files) {
   const url = new URL(task.path, apps[task.app]?.mirror ?? origin).href;
@@ -50,9 +53,16 @@ function prompt(task, files) {
     text += '\nUse this fake data (field keys and values): ' + JSON.stringify(fields) +
       '\nFor form tools use the plain values shown. Stop before the final Submit control.';
     if (!suite && task.id === 'resume') text += '\nThe local synthetic PDF is at ' + join(files, data.resume);
+    if (h12 && task.file) text += '\nAttach the local synthetic file at ' + join(files, task.file) + '. Hopper takes its filename.';
   }
   const keys = task.keys ?? (task.expected && Object.keys(task.expected));
   if (keys) text += '\nReturn only JSON with these keys: ' + keys.join(', ') + '.';
+  if (values.learn) text += '\n\nLearn a reusable guarded Hopper script by observing and attempting the task through Hopper. ' +
+    'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
+    'code is an async Hopper code body. It receives the next trial\'s inputs in a variable named data. ' +
+    'Use variables instead of the sample values. Use data for the category name on a search and fields keyed by their displayed names on a form. ' +
+    'The script must return the extraction object for a search. For a form with a file, give uploadLabel as the upload control reference or visible label. ' +
+    'Set answer to the extraction object you actually proved, or null for forms.';
   return text;
 }
 function rows(path) {
@@ -80,6 +90,7 @@ async function trial(row) {
   await mkdir(path, { recursive: true });
   await writeFile(join(path, 'audit.jsonl'), '');
   if (!suite) await copyFile(local('../../fixtures/anorha-test.pdf'), join(path, data.resume));
+  if (h12 && task.file) await copyFile(local('../../fixtures/' + task.file), join(path, task.file));
   let warmSeed;
   if (phase === 'warm') {
     for (const n of [repeat, ...Array.from({ length: repetitions }, (_, i) => i + 1).filter(n => n !== repeat)]) {
@@ -129,6 +140,12 @@ async function trial(row) {
     await closed;
     if (workerErrors) await writeFile(join(path, 'worker.stderr'), workerErrors);
     await rm(socketDir, { recursive: true, force: true });
+    if (h12) {
+      const { readdir } = await import('node:fs/promises');
+      for (const entry of await readdir(path)) {
+        if (entry === 'cache' || entry.startsWith('chromium-profile-')) await rm(join(path, entry), { recursive: true, force: true });
+      }
+    }
   }
 
   async function recordResult(result) {
@@ -170,7 +187,9 @@ async function trial(row) {
     const usage = final?.usage;
     const assistantCalls = output.flatMap(event => event.type === 'assistant' ? event.message.content.filter(block => block.type === 'tool_use') : []);
     const unique = [...new Map(assistantCalls.map(call => [call.id, call])).values()];
-    const verification = check(task, events, final?.result ?? '');
+    const plan = values.learn ? h12.parseObject(final?.result) : undefined;
+    const answer = values.learn ? JSON.stringify(plan?.answer) : final?.result;
+    const verification = h12 ? h12.checkTrial(task, events, answer) : check(task, events, answer ?? '');
     const namespace = events.find(event => event.type === 'namespace');
     const extension = events.find(event => event.type === 'extension-connected');
     const mcpConnected = init?.mcp_servers?.length === 1 && init.mcp_servers[0].status === 'connected' &&
@@ -182,6 +201,9 @@ async function trial(row) {
       exitCode: code, turns: final?.num_turns ?? null,
       inputTokens: usage ? usage.input_tokens + usage.cache_creation_input_tokens + usage.cache_read_input_tokens : null,
       outputTokens: usage?.output_tokens ?? null,
+      ...(h12 && { modelCalls: usage?.iterations?.length || final?.num_turns || null,
+        listCostUsd: final?.modelUsage?.[model]?.costBasis === 'list' ? final.modelUsage[model].costUSD : null,
+        ...(plan && { plan }) }),
       toolCalls: unique.length, deliveredCalls: events.filter(event => event.type === 'tool-call').length,
       toolErrors: events.filter(event => event.type === 'tool-result' && event.error).length,
       mcp: init?.mcp_servers, tools: init?.tools, warmSeed, namespace, extension, ...verification,
@@ -212,7 +234,8 @@ async function trial(row) {
 
 const git = args => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const sha256 = value => createHash('sha256').update(value).digest('hex');
-const frozenFiles = suite && ['bench/agents/' + suite + '/tasks.mjs', 'bench/agents/' + suite + '/fixtures.mjs'];
+const frozenFiles = suite && ['bench/agents/' + suite + '/tasks.mjs', 'bench/agents/' + suite + '/fixtures.mjs',
+  ...(h12 ? ['bench/agents/heldout-h12/sites.json', 'bench/agents/heldout-h12/data.mjs'] : [])];
 const freeze = suite && git(['log', '-1', '--format=%H', '--', ...frozenFiles]);
 if (suite && (!freeze || git(['diff', '--name-only', freeze, '--', ...frozenFiles]))) {
   throw Error('Commit the held-out tasks and fixtures before running the benchmark.');
@@ -235,13 +258,17 @@ else if (suite && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringif
   throw Error('The held-out run metadata changed. Use a fresh directory for a new run.');
 }
 for (const phase of phases) {
-  const selected = tasks.filter(task => !values.task || task.id === values.task);
+  const captured = h12 && (await loadJson(join(replay, 'manifest.json'))).status;
+  const selected = tasks.filter(task => (!values.task || task.id === values.task) &&
+    (!h12 || ['captured', 'prior-capture'].includes(captured[task.id]?.status)));
   const queue = [];
   for (let repeat = 1; repeat <= repetitions; repeat++) {
     if (values.repeat && repeat !== Number(values.repeat)) continue;
     for (const [index, task] of selected.entries()) {
       const order = phase === 'warm' ? ['hopper'] : [...tools.slice(index % 3), ...tools.slice(0, index % 3)];
-      for (const tool of order) if (!values.tool || tool === values.tool) queue.push({ task, tool, phase, repeat });
+      for (const tool of order) if (!values.tool || tool === values.tool) queue.push({
+        task: h12 ? h12.trialTask(task, values.learn ? 0 : repeat) : task, tool, phase, repeat,
+      });
     }
   }
   await Promise.all(Array.from({ length: concurrency }, async () => {
