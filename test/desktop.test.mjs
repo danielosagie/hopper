@@ -35,6 +35,15 @@ test('AX recording compiles editable controls and retains their IDs when reorder
   assert.deepEqual(proof, { verified: true, method: 'ax-value', proof: 'final' });
 });
 
+test('AX window recording keeps the window bounds and collapses empty wrappers', async () => {
+  const snapshot = JSON.parse(await readFile(new URL('fixtures/desktop/macos-ax-window.json', import.meta.url)));
+  const backend = new MacSource({ call: async () => snapshot });
+  const view = await new DesktopSession(backend).see();
+  assert.equal(view.title, 'Untitled');
+  assert.deepEqual(view.bounds, { x: 214, y: 119, width: 586, height: 476 });
+  assert.equal(view.view, '');
+});
+
 test('desktop view prunes controls outside the window and merges bounded vision points', async () => {
   const raw = { window: 'one', revision: 1, bounds, tree: [{
     role: 'pane', children: [
