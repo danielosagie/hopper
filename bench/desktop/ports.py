@@ -150,7 +150,8 @@ def plan(task):
     if (result.get('type') != 'vm_file' or result.get('multi') or result.get('time_suffix')
             or not isinstance(result.get('path'), str)):
         raise ValueError('No result transport for these checker files')
-    if expected and (expected.get('type') not in ('cloud_file', 'local_file', 'rule') or expected.get('multi')):
+    if expected and (expected.get('type') not in ('cloud_file', 'local_file', 'rule')
+                     or (expected.get('multi') and expected.get('type') != 'cloud_file')):
         raise ValueError('No expected data transport for this evaluator')
     if not any(row['type'] == 'launch' for row in opening):
         raise ValueError('Setup opens no local application')
@@ -176,16 +177,28 @@ def expected_arg(root, expected, cache, directory):
         source = (root / expected['path']).resolve(strict=True)
         if not source.is_relative_to(root):
             raise ValueError('Expected file is outside the pinned checkout')
-    elif kind == 'cloud_file':
-        source = file_for(expected['path'], cache)
-        if expected.get('sha256') and asset_digest(source) != expected['sha256'].lower():
-            raise ValueError('Upstream reference failed SHA-256 verification')
-    else:
+        output = directory / Path(expected['dest']).name
+        shutil.copyfile(source, output)
+        return str(output)
+    if kind != 'cloud_file':
         raise ValueError('Unknown expected data type')
-    name = Path(expected['dest']).name
-    output = directory / name
-    shutil.copyfile(source, output)
-    return str(output)
+
+    if expected.get('multi'):
+        paths, names = expected['path'], expected['dest']
+        checksums = expected.get('sha256') or [None] * len(paths)
+    else:
+        paths, names, checksums = [expected['path']], [expected['dest']], [expected.get('sha256')]
+    selected = set(expected.get('gives', [0]))
+    files = []
+    for index, (path, name, checksum) in enumerate(zip(paths, names, checksums, strict=True)):
+        source = file_for(path, cache)
+        if checksum and asset_digest(source) != checksum.lower():
+            raise ValueError('Upstream reference failed SHA-256 verification')
+        output = directory / Path(name).name
+        shutil.copyfile(source, output)
+        if index in selected:
+            files.append(str(output))
+    return files[0] if len(files) == 1 else files
 
 
 def task_at(root, entry):
