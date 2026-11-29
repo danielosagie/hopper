@@ -9,7 +9,7 @@ node bench/desktop-d1/run.mjs --directory /mnt/f/hopper-d1/run-one
 node bench/desktop-d1/summary.mjs /mnt/f/hopper-d1/run-one
 ```
 
-Use `--model`, `--mode`, `--split` or `--task` to run a subset. A receipt directory records the sample, helper digest and build commit. Rerun from that build to resume. If the direct Calculator launch fails, supply the exact launch error to `--block-calculator` to record the setup exclusions. Tree mode uses numbered controls. Hybrid mode allows a cropped image and merges grounded points into the view. By default, the driving model finds the point. Provide a loopback llama.cpp ShowUI endpoint with `--vision` for local grounding. Screen mode uses window captures and coordinate clicks.
+Use `--model`, `--mode`, `--split` or `--task` to run a subset. A receipt directory records the sample, helper digest and build commit. Rerun from that build to resume. Pass retry directories after the original directory to summarize their replacement results. If the direct Calculator launch fails, supply the exact launch error to `--block-calculator` to record the setup exclusions. Tree mode uses numbered controls. Hybrid mode allows a cropped image and merges grounded points into the view. By default, the driving model finds the point. Provide a loopback llama.cpp ShowUI endpoint with `--vision` for local grounding. Screen mode uses window captures and coordinate clicks.
 
 ## Desktop MCP
 

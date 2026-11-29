@@ -1,11 +1,25 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const directory = process.argv[2];
-if (!directory) throw Error('Pass the Windows receipt directory.');
+const directories = process.argv.slice(2);
+if (!directories.length) throw Error('Pass the Windows receipt directory.');
 const sample = JSON.parse(await readFile(new URL('sample.json', import.meta.url)));
-const files = (await readdir(directory)).filter(name => name.endsWith('.json') && name !== 'manifest.json');
-const receipts = await Promise.all(files.map(async name => JSON.parse(await readFile(join(directory, name), 'utf8'))));
+const read = async path => JSON.parse(await readFile(path, 'utf8'));
+const runs = new Map();
+let original;
+for (const directory of directories) {
+  const manifest = await read(join(directory, 'manifest.json'));
+  original ??= manifest;
+  for (const field of ['freeze', 'artifact', 'timeout', 'steps', 'vision']) {
+    if (original[field] !== manifest[field]) throw Error('Combine only receipts from the same Windows benchmark build.');
+  }
+  const files = (await readdir(directory)).filter(name => name.endsWith('.json') && name !== 'manifest.json');
+  for (const trial of await Promise.all(files.map(name => read(join(directory, name))))) {
+    if (trial.freeze !== manifest.freeze) throw Error('The receipt task sample differs from its manifest.');
+    runs.set([trial.model, trial.task, trial.mode].join(':'), trial);
+  }
+}
+const receipts = [...runs.values()];
 
 const percentile = (values, p) => {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
