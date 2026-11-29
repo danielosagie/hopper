@@ -151,7 +151,7 @@ export const development = [
         const context = canvas.getContext('2d');
         const target = arena.appendChild(document.createElement('div'));
         target.setAttribute('aria-label', 'Green target');
-        target.style.cssText = 'pointer-events:none;position:absolute;width:84px;height:84px';
+        target.style.cssText = 'pointer-events:none;position:absolute;left:0;top:0;width:84px;height:84px';
         let x = -100, y = -100, inside = 0, acted = false;
         arena.addEventListener('pointermove', event => {
           x = event.clientX - arena.getBoundingClientRect().left;
