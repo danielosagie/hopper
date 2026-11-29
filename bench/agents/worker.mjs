@@ -181,8 +181,9 @@ async function main() {
       '--password-store=basic', '--use-mock-keychain', '--window-size=1280,800', '--remote-debugging-port=9222',
       '--user-data-dir=' + profile];
     if (tool === 'playwriter') {
+      const relayUrl = 'http://127.0.0.1:19988';
       env = { PLAYWRITER_LOG_FILE_PATH: join(directory, 'relay.log'),
-        ...(h12Task && { PLAYWRITER_HOST: 'http://127.0.0.1:19988' }),
+        ...(h12Task && { PLAYWRITER_HOST: relayUrl }),
         PLAYWRITER_CDP_LOG_FILE_PATH: join(directory, 'relay-cdp.jsonl') };
       Object.assign(process.env, env);
       const packageModule = name => pathToFileURL(join(nodeModules, 'playwriter/dist', name + '.js')).href;
@@ -197,8 +198,13 @@ async function main() {
       command = process.execPath;
       const module = pathToFileURL(join(nodeModules, 'playwriter/dist/mcp.js')).href;
       const marker = JSON.stringify(join(directory, 'mcp-ready'));
+      const preflight = h12Task
+        ? 'const response = await fetch(' + JSON.stringify(relayUrl + '/version') +
+          ', { signal: AbortSignal.timeout(30000) }); if (!response.ok) throw Error("Relay version probe failed"); await response.arrayBuffer(); '
+        : '';
       args = ['--input-type=module', '--eval', 'import { writeFileSync } from "node:fs"; ' +
-        'import { startMcp } from ' + JSON.stringify(module) + '; await startMcp(); writeFileSync(' + marker + ', "")'];
+        'import { startMcp } from ' + JSON.stringify(module) + '; ' + preflight +
+        'await startMcp(); writeFileSync(' + marker + ', "")'];
     } else if (tool === 'playwright') {
       command = process.execPath;
       args = [join(nodeModules, '@playwright/mcp/cli.js'), '--cdp-endpoint', cdpAddress,
@@ -233,7 +239,7 @@ async function main() {
         poll(async () => {
           await readFile(join(directory, 'mcp-ready'));
           return true;
-        }, 120000),
+        }, h12Task ? 240000 : 120000),
         closed.then(code => { throw Error('Playwriter MCP exited during startup: ' + code); }),
       ]);
     } catch (error) {
