@@ -143,6 +143,15 @@ static class Win32 {
             throw new InvalidOperationException("The editor did not accept the text.");
     }
 
+    public static bool IsForeground(IntPtr window, int pid) {
+        return GetForegroundWindow() == window && Pid(window) == pid;
+    }
+
+    public static bool SaveMfcDocument(IntPtr window, int pid) {
+        const int fileSaveCommand = 0xe103;
+        return Pid(window) == pid && PostMessage(window, 0x0111, new IntPtr(fileSaveCommand), IntPtr.Zero);
+    }
+
     public static bool SaveFromMenu(IntPtr window, int pid) {
         if (Pid(window) != pid) return false;
         var menu = GetSubMenu(GetMenu(window), 0);
@@ -158,7 +167,7 @@ static class Win32 {
     }
 
     public static void RequireForeground(IntPtr window, int pid) {
-        if (GetForegroundWindow() != window || Pid(window) != pid)
+        if (!IsForeground(window, pid))
             throw new InvalidOperationException("Focus the Hopper window before using input.");
         foreach (var code in new[] { 0x10, 0x11, 0x12, 0x5b, 0x5c })
             if (GetAsyncKeyState(code) < 0) throw new InvalidOperationException("Release the modifier keys before using input.");
@@ -166,7 +175,7 @@ static class Win32 {
 
     static void Inject(IntPtr window, int pid, Input[] inputs) {
         RequireForeground(window, pid);
-        if (GetForegroundWindow() != window || Pid(window) != pid)
+        if (!IsForeground(window, pid))
             throw new InvalidOperationException("Focus the Hopper window before using input.");
         if (SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(Input))) != inputs.Length)
             throw new Win32Exception();

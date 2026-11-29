@@ -466,6 +466,17 @@ sealed class Observer : IDisposable {
         using (var hash = SHA256.Create()) return Convert.ToBase64String(hash.ComputeHash(input));
     }
 
+    bool SaveBackground() {
+        return app == "notepad" && Win32.SaveFromMenu(window, owned.Pid) ||
+            app == "wordpad" && Win32.SaveMfcDocument(window, owned.Pid);
+    }
+
+    void GuardPattern() {
+        // Legacy WPF/MSAA client proxies can synthesize a focus hotkey.
+        // Apply the same ownership check before handing an action to a proxy.
+        Win32.RequireForeground(window, owned.Pid);
+    }
+
     string Dispatch(AutomationElement element, Json request) {
         object pattern;
         var op = StringValue(request, "op");
@@ -474,15 +485,20 @@ sealed class Observer : IDisposable {
             if (!Owns(element) || element.Current.IsOffscreen || !element.Current.IsEnabled ||
                 element.Current.IsPassword || Blocked(element)) throw new InvalidOperationException("This control is unavailable.");
             if (op == "click" && Pattern(element, InvokePattern.Pattern, out pattern)) {
+                if (file != null && window == primary && element.Current.Name == "Save" &&
+                    !Win32.IsForeground(window, owned.Pid) && SaveBackground()) return "win32-menu-save";
+                GuardPattern();
                 ((InvokePattern)pattern).Invoke();
                 return "uia-invoke";
             }
             if (op == "fill" && !(app == "wordpad" && EditorElement(element)) &&
                     Pattern(element, ValuePattern.Pattern, out pattern)) {
+                GuardPattern();
                 ((ValuePattern)pattern).SetValue(value);
                 return "uia-value";
             }
             if (op == "set" && Pattern(element, RangeValuePattern.Pattern, out pattern)) {
+                GuardPattern();
                 ((RangeValuePattern)pattern).SetValue(Convert.ToDouble(Get(request, "value"), CultureInfo.InvariantCulture));
                 return "uia-range-value";
             }
@@ -490,21 +506,27 @@ sealed class Observer : IDisposable {
                 var toggle = (TogglePattern)pattern;
                 var desired = Get(request, "value");
                 if (desired != null && !(desired is bool)) throw new InvalidOperationException("Use a boolean checkbox value.");
-                if (desired == null || (toggle.Current.ToggleState == ToggleState.On) != (bool)desired) toggle.Toggle();
+                if (desired == null || (toggle.Current.ToggleState == ToggleState.On) != (bool)desired) {
+                    GuardPattern();
+                    toggle.Toggle();
+                }
                 return "uia-toggle";
             }
             if ((op == "expand" || op == "collapse") && Pattern(element, ExpandCollapsePattern.Pattern, out pattern)) {
                 var expand = (ExpandCollapsePattern)pattern;
+                GuardPattern();
                 if (op == "expand") expand.Expand();
                 else expand.Collapse();
                 return "uia-expand-collapse";
             }
             if (op == "choose" && Pattern(element, SelectionItemPattern.Pattern, out pattern)) {
+                GuardPattern();
                 ((SelectionItemPattern)pattern).Select();
                 return "uia-selection-item";
             }
             if (op == "scroll" && Pattern(element, ScrollPattern.Pattern, out pattern)) {
                 var amount = Convert.ToDouble(Get(request, "dy"), CultureInfo.InvariantCulture);
+                GuardPattern();
                 ((ScrollPattern)pattern).Scroll(ScrollAmount.NoAmount, amount > 0 ? ScrollAmount.LargeIncrement : ScrollAmount.LargeDecrement);
                 return "uia-scroll";
             }
@@ -546,11 +568,13 @@ sealed class Observer : IDisposable {
             var ctrl = key == "ctrl+a" || key == "ctrl+s" || key == "ctrl+home" || key == "ctrl+end";
             if (key == "ctrl+s") {
                 if (file == null || window != primary) throw new InvalidOperationException("Save is available for the open benchmark file.");
-                if (!screenshotOnly && app == "notepad" && Win32.SaveFromMenu(window, owned.Pid)) return "win32-menu-save";
+                if (!screenshotOnly && (!Win32.IsForeground(window, owned.Pid) || app == "notepad") &&
+                    SaveBackground()) return "win32-menu-save";
                 if (!screenshotOnly) {
                     var save = nodes.Values.FirstOrDefault(node => Owns(node.Element) &&
                         StringValue(node.Data, "name") == "Save" && StringValue(node.Data, "role") == "button");
                     if (save != null && Pattern(save.Element, InvokePattern.Pattern, out pattern)) {
+                        GuardPattern();
                         ((InvokePattern)pattern).Invoke();
                         return "uia-invoke-save";
                     }
