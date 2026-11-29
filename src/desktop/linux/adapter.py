@@ -3,8 +3,11 @@ import json
 import os
 import sys
 
-os.environ['DBUS_SESSION_BUS_ADDRESS'] = open('/run/desktop/bus', encoding='utf-8').read().strip()
-sys.path.insert(0, '/opt/hopper/bench/desktop')
+if 'DBUS_SESSION_BUS_ADDRESS' not in os.environ:
+    with open('/run/desktop/bus', encoding='utf-8') as bus:
+        os.environ['DBUS_SESSION_BUS_ADDRESS'] = bus.read().strip()
+observer_directory = sys.argv[1] if len(sys.argv) > 1 else '/opt/hopper/bench/desktop'
+sys.path.insert(0, observer_directory)
 from observer import Atspi, GLib, Observer, optional, state
 
 ROLES = {
