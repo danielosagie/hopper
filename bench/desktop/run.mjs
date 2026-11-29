@@ -98,7 +98,7 @@ async function taskTrial({ image, task, model, directory, schemaPath, limit, por
   await mkdir(dirname(output), { recursive: true });
   const steps = [];
   const start = now();
-  const result = { label: 'OSWorld-derived container', task: task.id, domain: task.domain, model, steps, status: 'infrastructure' };
+  const result = { label: 'OSWorld-derived container', task: task.id, domain: task.domain, model, image, steps, status: 'infrastructure' };
   let bridge;
   let containerStarted = false;
   let phase = 'prepare';
@@ -152,6 +152,8 @@ async function taskTrial({ image, task, model, directory, schemaPath, limit, por
       row.actMs = ms(act);
     }
     result.taskMs = ms(taskStart);
+    result.resources = { start: initialResources, end: await resources(name).catch(() => null) };
+    result.observer = await bridge.call('metrics').catch(() => null);
     phase = 'postconfig';
     for (const row of spec.post) await apply(name, row);
     phase = 'evaluate';
@@ -159,8 +161,6 @@ async function taskTrial({ image, task, model, directory, schemaPath, limit, por
     await captureResult(name, spec.result, artifact);
     result.check = await ports('evaluate', task.id, join(directory, 'assets'), artifact);
     result.status = 'scored';
-    result.resources = { start: initialResources, end: await resources(name) };
-    result.observer = await bridge.call('metrics');
   } catch (error) {
     result.phase = phase;
     result.error = (error.stderr?.toString().trim() || error.message).slice(-1100);

@@ -68,7 +68,7 @@ export async function startContainer(image, name) {
   await swapReady();
   const start = now();
   await docker('run', '-d', '--name', name, ...sandbox, image);
-  const deadline = now() + 30000;
+  const deadline = now() + 60000;
   while (now() < deadline) {
     const ready = await guest(name, 'test', '-S', '/run/desktop/observer.sock').then(() => true, () => false);
     if (ready) return ms(start);
@@ -107,10 +107,12 @@ export async function apply(container, row) {
   else if (row.type === 'type') await code(container, 'type', '--clearmodifiers', '--', row.text);
   else if (row.type === 'activate') {
     const desktop = await code(container, 'search', '--onlyvisible', '--name', '.*');
-    const needle = row.title.toLowerCase();
+    const normalize = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
+    const needle = normalize(row.title);
     for (const id of desktop.split('\n').reverse()) {
-      const title = (await code(container, 'getwindowname', id).catch(() => '')).toLowerCase();
-      if (row.strict ? title === needle : title.includes(needle)) {
+      const title = normalize(await code(container, 'getwindowname', id).catch(() => ''));
+      const gimp = !row.strict && needle === 'gnu image manipulation program' && /(?:^|[ -])gimp$/.test(title);
+      if ((row.strict ? title === needle : title.includes(needle)) || gimp) {
         await code(container, 'windowactivate', '--sync', id);
         return;
       }
@@ -120,7 +122,7 @@ export async function apply(container, row) {
 }
 
 export async function waitForWindow(bridge) {
-  const end = now() + 20000;
+  const end = now() + 60000;
   do {
     const view = await bridge.call('observe', { nativeOnly: true });
     if (view.window && view.title) return;
