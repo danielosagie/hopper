@@ -1,0 +1,214 @@
+[
+  {
+    "task": "dev-moving-badge",
+    "split": "development",
+    "engine": "browser",
+    "seed": 1967,
+    "arm": "A",
+    "model": "scripted-3000ms",
+    "success": false,
+    "wallMs": 36330.907647,
+    "modelCalls": 0,
+    "scriptedSteps": 12,
+    "marks": [
+      {
+        "event": "visible",
+        "name": "Claim parcel",
+        "at": 3057.2000000001863
+      },
+      {
+        "event": "closed",
+        "name": "Claim parcel",
+        "at": 4352
+      }
+    ],
+    "reactionMs": [],
+    "missed": 0,
+    "expired": 1,
+    "decisions": [
+      {
+        "plan": {
+          "action": {
+            "op": "click",
+            "target": "Start delivery"
+          }
+        },
+        "ok": true,
+        "completed": 1
+      },
+      {
+        "plan": {
+          "action": {
+            "op": "click",
+            "target": "Claim parcel"
+          }
+        },
+        "ok": false,
+        "reason": "No unique visible target: Claim parcel",
+        "completed": 0
+      }
+    ],
+    "resources": {
+      "cpuMs": 1950,
+      "peakBytes": 606449664
+    }
+  },
+  {
+    "task": "dev-moving-badge",
+    "split": "development",
+    "engine": "browser",
+    "seed": 1967,
+    "arm": "E",
+    "model": "scripted-3000ms",
+    "success": true,
+    "wallMs": 3351.1483590000003,
+    "modelCalls": 0,
+    "scriptedSteps": 1,
+    "marks": [
+      {
+        "event": "visible",
+        "name": "Claim parcel",
+        "at": 3127
+      },
+      {
+        "event": "acted",
+        "name": "Claim parcel",
+        "at": 3363.2000000001863
+      },
+      {
+        "event": "closed",
+        "name": "Claim parcel",
+        "at": 3363.4000000003725
+      }
+    ],
+    "reactionMs": [
+      236.20000000018626
+    ],
+    "missed": 0,
+    "expired": 0,
+    "decisions": [
+      {
+        "plan": {
+          "action": {
+            "op": "reflex",
+            "kind": "catch-click",
+            "trigger": "Start delivery",
+            "target": "Claim parcel"
+          }
+        },
+        "ok": true,
+        "completed": 1
+      }
+    ],
+    "resources": {
+      "cpuMs": 110,
+      "peakBytes": 589295616
+    }
+  },
+  {
+    "task": "dev-undo-toast",
+    "split": "development",
+    "engine": "browser",
+    "seed": 1967,
+    "arm": "A",
+    "model": "scripted-3000ms",
+    "success": false,
+    "wallMs": 36301.436545000004,
+    "modelCalls": 0,
+    "scriptedSteps": 12,
+    "marks": [
+      {
+        "event": "visible",
+        "name": "Undo archive",
+        "at": 3034
+      },
+      {
+        "event": "closed",
+        "name": "Undo archive",
+        "at": 3931.399999999441
+      }
+    ],
+    "reactionMs": [],
+    "missed": 0,
+    "expired": 1,
+    "decisions": [
+      {
+        "plan": {
+          "action": {
+            "op": "click",
+            "target": "Archive draft"
+          }
+        },
+        "ok": true,
+        "completed": 1
+      },
+      {
+        "plan": {
+          "action": {
+            "op": "click",
+            "target": "Undo archive"
+          }
+        },
+        "ok": false,
+        "reason": "No unique visible target: Undo archive",
+        "completed": 0
+      }
+    ],
+    "resources": {
+      "cpuMs": 620,
+      "peakBytes": 603176960
+    }
+  },
+  {
+    "task": "dev-undo-toast",
+    "split": "development",
+    "engine": "browser",
+    "seed": 1967,
+    "arm": "E",
+    "model": "scripted-3000ms",
+    "success": true,
+    "wallMs": 3409.0504600000004,
+    "modelCalls": 0,
+    "scriptedSteps": 1,
+    "marks": [
+      {
+        "event": "visible",
+        "name": "Undo archive",
+        "at": 3113.4000000003725
+      },
+      {
+        "event": "acted",
+        "name": "Undo archive",
+        "at": 3431.100000000559
+      },
+      {
+        "event": "closed",
+        "name": "Undo archive",
+        "at": 3431.2000000001863
+      }
+    ],
+    "reactionMs": [
+      317.70000000018626
+    ],
+    "missed": 0,
+    "expired": 0,
+    "decisions": [
+      {
+        "plan": {
+          "action": {
+            "op": "reflex",
+            "kind": "catch-click",
+            "trigger": "Archive draft",
+            "target": "Undo archive"
+          }
+        },
+        "ok": true,
+        "completed": 1
+      }
+    ],
+    "resources": {
+      "cpuMs": 90,
+      "peakBytes": 584454144
+    }
+  }
+]
