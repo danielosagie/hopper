@@ -6,11 +6,10 @@ import { test } from 'node:test';
 import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { openStore } from '../server/store.mjs';
+import { readyFixture } from './support/ready-fixture.mjs';
 
-test('HTTP returns the fast binding and the next visit uses the persisted correction', { timeout: 25000 }, async t => {
+const verificationTest = readyFixture(async t => {
   const directory = await mkdtemp(join(tmpdir(), 'fc-verify-test-'));
-  const url = 'https://health.fixture.test/verify';
-  const data = { github: 'https://example.com/code', website: 'https://example.com/portfolio' };
   const html = '<form><label>Where can we see what you built?<input required></label></form>';
   let app;
   let checks = 0;
@@ -25,13 +24,22 @@ test('HTTP returns the fast binding and the next visit uses the persisted correc
     return createClient({ baseUrl: app.url, token: (await readFile(app.tokenPath, 'utf8')).trim() });
   };
   t.after(async () => { allow(); await app?.close(); await rm(directory, { recursive: true, force: true }); });
+  return {
+    client: await start(),
+    async verify() { allow(); await app.service.waitForVerification(); },
+    async restart() { await app.close(); return start(); },
+    counts: () => ({ calls, checks }),
+  };
+});
 
-  let client = await start();
+verificationTest('HTTP returns the fast binding and the next visit uses the persisted correction', { timeout: 25000 },
+  async ({ client, verify, restart, counts }) => {
+  const url = 'https://health.fixture.test/verify';
+  const data = { github: 'https://example.com/code', website: 'https://example.com/portfolio' };
   const first = await client.fill(url, data);
   assert.equal(first.proof[0].onPage, data.github);
   assert.equal((await client.sites.get('health.fixture.test')).oldestUnverified.question, 'Where can we see what you built?');
-  allow();
-  await app.service.waitForVerification();
+  await verify();
   const health = await client.sites.get('health.fixture.test');
   assert.deepEqual(health.states, { fast: 0, verified: 0, corrected: 1 });
   assert.equal(health.oldestUnverified, null);
@@ -40,13 +48,11 @@ test('HTTP returns the fast binding and the next visit uses the persisted correc
   assert.ok(health.bindings[0].verification.reason);
   assert.equal(health.planVersions.length, 2);
 
-  await app.close();
-  client = await start();
-  const replay = await client.fill(url, data);
+  const restarted = await restart();
+  const replay = await restarted.fill(url, data);
   assert.equal(replay.proof[0].onPage, data.website, JSON.stringify(replay));
   assert.equal(replay.cache.whole, true);
-  assert.equal(calls, 1);
-  assert.equal(checks, 1);
+  assert.deepEqual(counts(), { calls: 1, checks: 1 });
 });
 
 test('repairs a replay value mismatch in its own section and keeps the failed receipt', { timeout: 25000 }, async t => {
