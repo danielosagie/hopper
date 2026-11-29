@@ -1,4 +1,4 @@
-import { manifest, input } from './data.mjs';
+import { manifest, input, replayUrl } from './data.mjs';
 
 const site = id => manifest.sites.find(entry => entry.id === id);
 const tablePaths = {
@@ -25,7 +25,7 @@ export function trialTask(task, repeat) {
     const fields = { 'Full name': `${values['First Name']} ${values['Last Name']}`, Email: values.Email,
       Phone: values.Phone, 'Current location': values['Location (City)'], 'Current company': values['Current Company'],
       'LinkedIn URL': values['LinkedIn URL'], 'Other website': values['Portfolio URL'], Pronouns: 'Use name only',
-      'Why you would be a good fit': values['Cover Letter'], 'Work sponsorship': 'No',
+      'Citizenship and year obtained': 'United States, citizen since birth in 1995', 'Work sponsorship': 'No',
       'How did you hear about Zoox': 'LinkedIn', Gender: legal, Race: legal, 'Veteran status': legal };
     return { ...task, fields, values, file: files.lever };
   }
@@ -33,7 +33,7 @@ export function trialTask(task, repeat) {
 }
 
 export const tasks = manifest.sites.map((entry, index) => ({ id: entry.id, category: entry.category,
-  path: `http://127.0.0.${30 + index}:8765${new URL(entry.url).pathname}`, directions: entry.task,
+  path: replayUrl(entry, index), directions: entry.task,
   ...(entry.id === 'tables' && { keys: ['title', 'price'] }),
 }));
 
@@ -52,7 +52,7 @@ export function formObservation(id) {
       'Current location': read('#location-input'), 'Current company': read('[name=org]'),
       'LinkedIn URL': read('[name="urls[LinkedIn]"]'), 'Other website': read('[name="urls[Other]"]'),
       Pronouns: read('#useNameOnlyPronounsOption') && 'Use name only',
-      'Why you would be a good fit': read(cards(1)), 'Work sponsorship': read(cards(2)),
+      'Citizenship and year obtained': read(cards(1)), 'Work sponsorship': read(cards(2)),
       'How did you hear about Zoox': read(cards(3) + '[value=LinkedIn]') && 'LinkedIn',
       Gender: read('[name="eeo[gender]"]'), Race: read('[name="eeo[race]"]'), 'Veteran status': read('[name="eeo[veteran]"]'),
       File: read('input[name=resume]'),

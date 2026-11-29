@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { robotsAdmission, robotsUserAgent } from '../../../src/robots.mjs';
 import { swapReady } from '../../../src/timing.mjs';
-import { manifest } from './data.mjs';
+import { manifest, replayUrl } from './data.mjs';
 
 const [output, campaign] = process.argv.slice(2);
 if (!output || !campaign) throw Error('Pass the output and campaign directories.');
@@ -73,7 +73,8 @@ function hrefs(body) {
 async function capture(site, index) {
   const mirror = mirrorFor(index);
   const entry = new URL(site.url);
-  status[site.id] = { entry: mirror + entry.pathname + entry.search };
+  status[site.id] = { entry: replayUrl(site, index) };
+  const replayPath = new URL(status[site.id].entry);
   const result = status[site.id];
   const pages = new Map();
   async function get(raw) {
@@ -81,7 +82,7 @@ async function capture(site, index) {
     if (url.origin !== entry.origin) throw Error(`Cross-origin capture hand-off to ${url.origin}${url.pathname}`);
     if (pages.has(url.href)) return pages.get(url.href);
     const original = await document(url);
-    const replay = await save(url, mirror, original, localHtml(original, url, mirror), url.href);
+    const replay = await save(url.href === entry.href ? replayPath : url, mirror, original, localHtml(original, url, mirror), url.href);
     const page = { url, replay, original };
     pages.set(url.href, page);
     return page;
@@ -90,7 +91,7 @@ async function capture(site, index) {
     const bundle = resolve(campaign, site.capture);
     const rendered = resolve(bundle, '..', '..', 'pipeline', 'replay.html');
     const [capture, body] = await Promise.all([readFile(bundle), readFile(rendered, 'utf8')]);
-    await save(entry, mirror, body, body, 'C8 capture-rendered Chromium fixture');
+    await save(replayPath, mirror, body, body, 'C8 capture-rendered Chromium fixture');
     Object.assign(result, { status: 'prior-capture', captureSha256: hash(capture), live: 'Facebook listing access requires sign-in and robots.txt disallows the path.' });
     return;
   }

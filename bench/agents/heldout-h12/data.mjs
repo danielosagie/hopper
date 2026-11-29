@@ -39,3 +39,8 @@ export function input(site, repeat) {
     'Cover Letter': `Synthetic application ${code} for a dry browser benchmark.`,
   };
 }
+
+export function replayUrl(site, index) {
+  const path = site.category === 'search' ? new URL(site.url).pathname : '/forms/' + site.id;
+  return `http://127.0.0.${30 + index}:8765${path}`;
+}

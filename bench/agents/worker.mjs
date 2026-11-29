@@ -14,7 +14,7 @@ import { audit, cdpAddress, poll } from './audit.mjs';
 import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
 
-const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite] = process.argv.slice(2);
+const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite, mode] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
 const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
 const h12Task = h12?.tasks.find(entry => entry.id === task);
@@ -253,6 +253,13 @@ async function main() {
   const input = createInterface({ input: channel, crlfDelay: Infinity });
   input.on('line', line => {
     const request = JSON.parse(line);
+    if (mode === 'replay' && h12Task && tool === 'hopper' && request.method === 'benchmark/close') {
+      void server.service.closeSession(request.params.sessionId).then(
+        () => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: null }) + '\n'),
+        error => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message: error.message } }) + '\n'),
+      );
+      return;
+    }
     if (request.method === 'tools/call') {
       record({ type: 'tool-call', ...request.params });
       pending.set(request.id, request.params.name);
