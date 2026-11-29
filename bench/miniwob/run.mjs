@@ -286,7 +286,7 @@ async function runBatch(model, phase, episodes, lane) {
     if (['codex', 'claude'].includes(model.provider)) {
       result = await runAgentSession(model, 'Complete this batch of ' + episodes.length + ' episodes.', {
         tools: benchmarkTools, instructions, invoke, ready, signal,
-        maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, step: () => {},
+        maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, mcpStartupSeconds: 300, step: () => {},
         start,
       });
     } else {
@@ -329,7 +329,8 @@ async function runBatch(model, phase, episodes, lane) {
     });
     await startupWrite;
     await atomic(path, { ...manifest, finishedAt: new Date().toISOString(), completed: batch.complete,
-      tokens: result?.tokens, modelCalls: result?.modelCalls, costUsd: result?.costUsd, error });
+      tokens: result?.tokens, modelCalls: result?.modelCalls, costUsd: result?.costUsd,
+      ...(error && { error, answer: result?.answer }) });
     console.log(JSON.stringify({ event: 'batch', id, phase, model: model.spec, startupMs: manifest.startupMs ?? null,
       completed: batch.complete, planned: episodes.length, error }));
   }
