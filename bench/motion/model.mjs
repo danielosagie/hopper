@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { motionModes } from '../../src/motion.mjs';
+import { codexBenchmarkHome, codexBenchmarkModel } from '../codex.mjs';
 
 const opus = 'claude-opus-5-5';
 const rules = '{ "target": "visible label or text", "state": "visible|hidden|enabled|text|count", "min": 2 } (min only for count, which means at least min matching items).';
@@ -31,7 +32,8 @@ export async function modelRunner() {
   delete env.CODEX_THREAD_ID;
   function call(file, args, input, timeoutMs) {
     return new Promise((resolve, reject) => {
-      const child = spawn(file, args, { cwd, env, timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'] });
+      const childEnv = file === 'codex' ? { ...env, CODEX_HOME: codexBenchmarkHome } : env;
+      const child = spawn(file, args, { cwd, env: childEnv, timeout: timeoutMs, stdio: ['pipe', 'pipe', 'pipe'] });
       const out = [];
       const errors = [];
       child.stdout.on('data', chunk => out.push(chunk));
@@ -60,11 +62,12 @@ export async function modelRunner() {
         output = response.result;
         usage = response.usage;
       } else {
+        const { name, serviceTier } = codexBenchmarkModel(model);
         const rows = (await call('codex', ['exec', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--json',
           '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps', '--disable', 'plugins',
-          '-m', model, '-c', 'model_reasoning_effort="low"', '-c', 'web_search="disabled"',
+          '-m', name, '-c', 'model_reasoning_effort="low"', '-c', 'web_search="disabled"',
           '-c', 'sqlite_home=' + JSON.stringify(join(cwd, 'state')), '-c', 'log_dir=' + JSON.stringify(join(cwd, 'logs')),
-          ...(model === 'gpt-6.2-sol' ? ['-c', 'service_tier="ultrafast"'] : []), '-'], prompt, timeoutMs))
+          ...(serviceTier ? ['-c', 'service_tier=' + JSON.stringify(serviceTier)] : []), '-'], prompt, timeoutMs))
           .split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line));
         if (rows.some(row => /^(?:command_execution|mcp_tool_call|web_search|file_change)$/.test(row.item?.type ?? ''))) {
           throw Error('The planner invoked a tool outside the motion executor.');

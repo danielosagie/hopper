@@ -5,6 +5,7 @@ import { resolve, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
 import { swapReady, load } from '../../src/timing.mjs';
+import { solDefault } from '../codex.mjs';
 import { calibrate } from './calibrate.mjs';
 import { development } from './development.mjs';
 import { tasks as heldOut } from './held-out.mjs';
@@ -17,6 +18,7 @@ const { values } = parseArgs({ options: {
   out: { type: 'string' }, calibration: { type: 'string' }, image: { type: 'string', default: 'hopper-motion-b3:local' },
   parallel: { type: 'string', default: '1' }, model: { type: 'string', multiple: true }, arm: { type: 'string', multiple: true },
   task: { type: 'string', multiple: true }, seed: { type: 'string', multiple: true }, engine: { type: 'string' },
+  split: { type: 'string' },
   scripted: { type: 'boolean' }, 'script-delay': { type: 'string', default: '1800' }, 'retry-infrastructure': { type: 'boolean' }, 'record-video': { type: 'string' },
   'skip-probe': { type: 'boolean' },
 } });
@@ -54,11 +56,12 @@ const scoped = (selected, allowed) => {
 const taskIds = scoped(values.task, tasks.map(task => task.id));
 const scriptDelay = Number(values['script-delay']);
 if (!Number.isInteger(scriptDelay) || scriptDelay < 1000 || scriptDelay > 10000) throw Error('Script delay must be 1000 to 10000 ms.');
-const models = values.scripted ? ['scripted-' + scriptDelay + 'ms'] : scoped(values.model, inventory.models);
+const models = values.scripted ? ['scripted-' + scriptDelay + 'ms'] : scoped(values.model ?? inventory.models, [...inventory.models, solDefault]);
 const arms = scoped(values.arm, inventory.arms);
 const seeds = scoped(values.seed?.map(Number), inventory.seeds);
+const splits = scoped(values.split && [values.split], ['development', 'held-out']);
 const jobs = tasks.filter(task => taskIds.includes(task.id) && (!values.engine || task.engine === values.engine) &&
-  (!values.scripted || task.split === 'development')).flatMap(task =>
+  splits.includes(task.split) && (!values.scripted || task.split === 'development')).flatMap(task =>
   models.flatMap(model => arms.flatMap(arm => seeds.map(seed => ({ task, model, arm, seed })))));
 let rng = inventory.selectionSeed;
 for (let i = jobs.length - 1; i > 0; i--) {

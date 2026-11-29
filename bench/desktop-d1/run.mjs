@@ -15,6 +15,7 @@ import { desktopToolReply, desktopTools } from '../../src/desktop/tools.mjs';
 import { WindowsSource, windowsHelper } from '../../src/desktop/windows.mjs';
 import { swapReady } from '../../src/timing.mjs';
 import { localVision } from '../../src/vision-model.mjs';
+import { codexBenchmarkHome, codexBenchmarkModel, solDefault } from '../codex.mjs';
 
 const sampleFile = new URL('sample.json', import.meta.url);
 const sampleText = await readFile(sampleFile, 'utf8');
@@ -28,7 +29,7 @@ if (!freeze || await git('show', freeze + ':' + samplePath) !== sampleText) thro
 const { values } = parseArgs({ options: {
   directory: { type: 'string' }, model: { type: 'string', multiple: true }, mode: { type: 'string', multiple: true },
   split: { type: 'string', multiple: true }, task: { type: 'string', multiple: true }, vision: { type: 'string' },
-  'block-calculator': { type: 'string' }, 'model-timeout': { type: 'string', default: '105' },
+  'block-calculator': { type: 'string' }, 'model-timeout': { type: 'string', default: '105' }, 'cleanup-fixtures': { type: 'boolean' },
 } });
 if (!values.directory || !/^(?:\/mnt\/f\/hopper-d1\/|F:\\hopper-d1\\)[a-z0-9-]+$/i.test(values.directory)) {
   throw Error('Choose a new receipt directory under F:\\hopper-d1.');
@@ -39,7 +40,7 @@ const chosen = (provided, permitted) => {
   if (provided?.some(value => !permitted.includes(value))) throw Error('Unknown benchmark option.');
   return provided ?? permitted;
 };
-const models = chosen(values.model, sample.models);
+const models = chosen(values.model ?? sample.models, [...sample.models, solDefault]);
 const modes = chosen(values.mode, sample.modes);
 const splits = chosen(values.split, ['development', 'held-out']);
 const tasks = chosen(values.task, sample.tasks.map(task => task.id));
@@ -56,11 +57,9 @@ const elapsed = then => +(clock() - then).toFixed(3);
 const receipt = (name, data) => JSON.stringify({ name, ...data });
 
 function modelOptions(name) {
-  const claude = name === 'claude-opus-5-5';
-  return {
-    model: modelSpec((claude ? 'claude:' : 'codex:') + name),
-    ...(name === 'gpt-6.2-sol' && { serviceTier: 'ultrafast' }),
-  };
+  if (name === 'claude-opus-5-5') return { model: modelSpec('claude:' + name) };
+  const config = codexBenchmarkModel(name);
+  return { model: modelSpec('codex:' + config.name), serviceTier: config.serviceTier };
 }
 
 const basePrompt = 'Work inside the open throwaway Windows app using only the Hopper MCP tools. ' +
@@ -146,7 +145,7 @@ async function episode(task, mode, model, helper, hold) {
   await new Promise((resolve, reject) => listener.once('error', reject).listen(socket, resolve));
   try {
     const modelResult = await runCliModel(provider.model, task.instruction, {
-      socket, cwd: root, signal,
+      socket, cwd: root, signal, codexHome: codexBenchmarkHome,
       maxSteps: sample.steps + 16, benchmarkMcpStartupSeconds: 45, toolTimeout: 40, serviceTier: provider.serviceTier,
       instructions: basePrompt + '\n' + modePrompt[mode],
       ready: () => { trial.startupMs = elapsed(began); lastReply = clock(); },
@@ -176,6 +175,7 @@ async function episode(task, mode, model, helper, hold) {
     for (const socket of sockets) socket.destroy();
     await new Promise(resolve => listener.close(resolve));
     await session?.close();
+    if (values['cleanup-fixtures'] && session) await rm(session.source.directory, { recursive: true, force: true });
   }
   trial.elapsedMs = elapsed(began);
   return trial;

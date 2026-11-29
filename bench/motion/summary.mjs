@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { solDefault } from '../codex.mjs';
 
 const inventory = JSON.parse(await readFile(new URL('inventory.json', import.meta.url), 'utf8'));
 const read = path => readFile(path, 'utf8').then(JSON.parse);
@@ -41,6 +42,7 @@ function group(rows, model, arm, split, expected) {
     model, arm, split, expected, attempted: attempted.length, scored: scored.length,
     infrastructure: attempted.length - scored.length, passes: scored.filter(row => row.success).length,
     wallSeconds: m(scored, row => row.wallMs / 1000), modelCalls: m(scored, row => row.modelCalls),
+    modelStepMs: median(numeric(scored.flatMap(row => row.modelMs ?? []))),
     reactionMs: median(reacted), reactions: reacted.length,
     missed: scored.reduce((sum, row) => sum + row.missed, 0),
     expired: scored.reduce((sum, row) => sum + row.expired, 0),
@@ -65,8 +67,8 @@ export function pairedAgainstBaseline(rows) {
 }
 
 export function summarize(rows) {
-  const scripted = [...new Set(rows.map(row => row.model).filter(model => model.startsWith('scripted-')))];
-  const groups = ['development', 'held-out'].flatMap(split => [...inventory.models, ...scripted].flatMap(model =>
+  const alternates = [...new Set(rows.map(row => row.model).filter(model => model === solDefault || model.startsWith('scripted-')))];
+  const groups = ['development', 'held-out'].flatMap(split => [...inventory.models, ...alternates].flatMap(model =>
     inventory.arms.map(arm => group(rows, model, arm, split, (inventory.targetTasks / 2) * inventory.seeds.length))));
   const errors = new Map();
   for (const row of rows) {

@@ -145,10 +145,11 @@ function cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMc
 }
 
 export async function runCliModel(model, prompt, { socket, cwd, signal, ready, step, maxSteps,
-  instructions = agentInstructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier }) {
+  instructions = agentInstructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier, codexHome }) {
   const env = { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
   for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'HOPPER_OPENAI_API_KEY', 'HOPPER_AGENT_LOCAL_KEY',
     'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL']) delete env[key];
+  if (model.provider === 'codex' && codexHome) env.CODEX_HOME = codexHome;
   const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier),
     { cwd, env, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
   const kill = () => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} };

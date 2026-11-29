@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { solDefault } from '../codex.mjs';
 
 const directories = process.argv.slice(2);
 if (!directories.length) throw Error('Pass the Windows receipt directory.');
@@ -32,7 +33,8 @@ const percentile = (values, p) => {
 const stats = values => ({ count: values.filter(Number.isFinite).length, median: percentile(values, 0.5), p95: percentile(values, 0.95) });
 const splits = ['development', 'held-out'];
 const groups = [];
-for (const model of sample.models) {
+const models = receipts.some(row => row.model === solDefault) ? [...sample.models, solDefault] : sample.models;
+for (const model of models) {
   for (const mode of sample.modes) {
     for (const split of splits) {
       const planned = sample.tasks.filter(task => task.split === split).length;

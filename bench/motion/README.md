@@ -19,4 +19,6 @@ node --test --test-concurrency=1 test/motion.test.mjs bench/motion/browser.test.
 
 The first run measures settle timing on development fixtures. Reuse that calibration for every arm and model in a comparison with `--calibration`. The runner validates the task commit, shuffles jobs with the selection seed and writes one receipt per task, arm, model and seed. Rerun with the same directory to resume. Use `--retry-infrastructure` after resolving provider or engine startup errors.
 
-Use `--model`, `--arm`, `--task` and `--seed` to run subsets. For desktop trials use `--engine desktop` and `--image` to select a different local B3 image. `--scripted` runs the development planner with simulated model delay. `--record-video` writes the browser captures to a scratch directory. Scripted trials stay outside the model results.
+Use `--model`, `--arm`, `--split`, `--task` and `--seed` to run subsets. For desktop trials use `--engine desktop` and `--image` to select a different local B3 image. `--scripted` runs the development planner with simulated model delay. `--record-video` writes the browser captures to a scratch directory. Scripted trials stay outside the model results.
+
+Codex uses `~/.codex-bench`. Set up its `auth.json` as a symlink to your existing Codex credentials. `--model gpt-6.2-sol` requests ultrafast. `--model gpt-6.2-sol-default` selects the same model on its default tier. The JSON summary's `modelStepMs` is the median planner call duration, including CLI startup for each call.
