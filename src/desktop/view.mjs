@@ -30,8 +30,7 @@ export class DesktopView {
       this.ids.clear();
       this.window = raw.window;
     }
-    const rows = [];
-    const regions = [];
+    const candidates = [];
     const occurrences = new Map();
     const visit = (nodes, ancestry, group) => {
       for (const node of nodes) {
@@ -49,20 +48,25 @@ export class DesktopView {
         const value = node.value;
         const hasValue = value !== undefined && value !== '';
         const opaque = node.opaque || ['canvas', 'custom'].includes(role) && !children.length;
-        if ((!wrapper && (actions.length || opaque || textRoles.has(role) && (label || hasValue))) && rows.length < MAX_ROWS) {
-          const count = occurrences.get(semanticKey) ?? 0;
-          occurrences.set(semanticKey, count + 1);
-          const key = count ? JSON.stringify([semanticKey, token ?? count]) : semanticKey;
-          const id = this.id(key);
-          rows.push({ id, role, label, value, states, actions, token, bounds: relevantBounds, group, key });
-          if (relevantBounds && (opaque || !label && actions.length && !['edit', 'textarea'].includes(role))) {
-            regions.push({ id, bounds: relevantBounds });
-          }
+        if (!wrapper && (actions.length || opaque || textRoles.has(role) && (label || hasValue))) {
+          occurrences.set(semanticKey, (occurrences.get(semanticKey) ?? 0) + 1);
+          const region = relevantBounds && (opaque || !label && actions.length && !['edit', 'textarea'].includes(role));
+          candidates.push({ role, label, value, states, actions, token, bounds: relevantBounds, group, semanticKey, region });
         }
         visit(children, path, wrapper && label && role !== 'window' ? label : group);
       }
     };
     visit(raw.tree, [], '');
+    const rows = [];
+    const regions = [];
+    for (const { semanticKey, region, ...row } of candidates) {
+      const duplicate = occurrences.get(semanticKey) > 1;
+      if (duplicate && row.token == null) continue;
+      const id = this.id(duplicate ? JSON.stringify([semanticKey, row.token]) : semanticKey);
+      rows.push({ ...row, id });
+      if (region) regions.push({ id, bounds: row.bounds });
+      if (rows.length === MAX_ROWS) break;
+    }
     return { ...raw, rows, regions };
   }
 }

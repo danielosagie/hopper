@@ -44,6 +44,21 @@ test('AX window recording keeps the window bounds and collapses empty wrappers',
   assert.equal(view.view, '');
 });
 
+test('identical AX controls keep their own numbers when their order changes', async () => {
+  const [first, second] = ['earlier', 'later'].map(token => ({ token, role: 'AXButton', title: 'Remove', actions: ['AXPress'] }));
+  const snapshot = { window: 'one', revision: 1, bounds, tree: [first, second] };
+  const backend = new MacSource({ call: async (method, args) => {
+    if (method === 'observe') return snapshot;
+    return { token: args.token };
+  } });
+  const session = new DesktopSession(backend);
+  assert.match((await session.see()).view, /^1 button Remove/);
+  snapshot.tree.reverse();
+  snapshot.revision++;
+  assert.match((await session.see()).view, /^2 button Remove/);
+  assert.deepEqual(await session.act({ window: 'one', id: 1, op: 'click' }), { token: first.token });
+});
+
 test('desktop view prunes controls outside the window and merges bounded vision points', async () => {
   const raw = { window: 'one', revision: 1, bounds, tree: [{
     role: 'pane', children: [
