@@ -56,7 +56,7 @@ export function summarize(rows) {
   const errors = new Map();
   for (const row of rows) {
     if (row.infrastructureError) {
-      const category = row.infrastructureError.includes('Unable to find image') ? 'B3 image unavailable' :
+      const category = /(?:Unable to find image|No such image)/.test(row.infrastructureError) ? 'B3 image unavailable' :
         row.infrastructureError.startsWith('SIGTERM') ? 'Model timed out' : row.infrastructureError.split('\n')[0];
       errors.set(category, 1 + (errors.get(category) ?? 0));
     }

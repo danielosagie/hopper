@@ -63,6 +63,7 @@ export async function modelRunner() {
         const rows = (await call('codex', ['exec', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--json',
           '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps', '--disable', 'plugins',
           '-m', model, '-c', 'model_reasoning_effort="low"', '-c', 'web_search="disabled"',
+          '-c', 'sqlite_home=' + JSON.stringify(join(cwd, 'state')), '-c', 'log_dir=' + JSON.stringify(join(cwd, 'logs')),
           ...(model === 'gpt-6.2-sol' ? ['-c', 'service_tier="ultrafast"'] : []), '-'], prompt, timeoutMs))
           .split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line));
         if (rows.some(row => /^(?:command_execution|mcp_tool_call|web_search|file_change)$/.test(row.item?.type ?? ''))) {

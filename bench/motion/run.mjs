@@ -233,7 +233,13 @@ async function runWorker() {
       reason ??= task.engine === 'browser' ? browserError : desktopError;
       const row = reason ? { task: task.id, split: task.split, engine: task.engine, seed, arm, model, infrastructureError: reason } :
         await trial(job, worker, desktop);
+      if (signal.aborted) break;
       await save(path, row);
+      if (worker && task.engine === 'browser' && /Motion worker (?:timed out|exited)/.test(row.infrastructureError ?? '')) {
+        await worker.close();
+        worker = undefined;
+        browserError = undefined;
+      }
       process.stdout.write(JSON.stringify({ task: row.task, model, arm, seed, success: row.success, error: row.infrastructureError }) + '\n');
     }
   } finally {
