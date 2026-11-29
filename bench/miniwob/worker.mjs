@@ -41,7 +41,7 @@ await new Promise((resolve, reject) => {
   proxy.listen(0, '127.0.0.1', resolve);
 });
 
-let page, service, client, callTool, seed, sessionId, started, terminal;
+let page, service, callTool, sessionId, deadline;
 const chromium = await playwrightBrowser({
   startupTimeout: 240000,
   benchmark: { origins: [origin], proxyPort: proxy.address().port },
@@ -50,11 +50,11 @@ const chromium = await playwrightBrowser({
     await page.setViewportSize({ width: 500, height: 320 });
   },
 });
-async function openTrial(directory, task, episodeSeed) {
+async function openTrial(directory, task, seed, expiresAt) {
   if (service) throw Error('Close the prior trial first.');
   url = origin + '/miniwob/' + task + '.html';
-  seed = episodeSeed;
-  sessionId = started = terminal = page = undefined;
+  deadline = expiresAt;
+  sessionId = page = undefined;
   const targets = new Set();
   const target = method => async options => {
     const lease = await chromium[method](options);
@@ -76,54 +76,71 @@ async function openTrial(directory, task, episodeSeed) {
       return { benchmark: true };
     },
   });
-  client = await connect(service.url, service.tokenPath);
+  const client = await connect(service.url, service.tokenPath);
   callTool = hopperToolCall(() => client, () => service.url);
-  return { url };
+  const opened = await client.api.see({ url, interactive: true });
+  if (!opened.ok) throw Error(JSON.stringify(opened.error));
+  sessionId = opened.data.sessionId;
+  await page.waitForLoadState('load', { timeout: 20000 });
+  await page.evaluate(({ seed, deadline }) => {
+    Math.seedrandom(seed);
+    core.setDataMode('test');
+    core.EPISODE_MAX_TIME = Math.max(1, deadline - Date.now());
+    const endEpisode = core.endEpisode;
+    core.endEpisode = function (...args) {
+      const endedAt = Date.now();
+      if (core.EP_TIMER !== null) window.__hopperEpisodeEndedAt = endedAt;
+      return endEpisode.apply(this, endedAt >= deadline ? [-1, false, 'timed out'] : args);
+    };
+    core.startEpisodeReal();
+  }, { seed, deadline });
+  await page.waitForFunction(() => WOB_TASK_READY, null, { timeout: 10000 });
+  const instruction = await page.evaluate(() => core.getUtterance());
+  const view = await callTool({ name: 'hopper_see', arguments: { sessionId } });
+  if (view.isError) throw Error('Could not read the initial MiniWoB++ view.');
+  if (Date.now() >= deadline) throw Error('MiniWoB++ setup exceeded the episode time limit.');
+  return { instruction, view };
 }
 
 async function closeTrial() {
   try { await service?.close(); } finally { service = undefined; }
 }
+
 async function metadata() {
   return page.evaluate(() => ({
     done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
-    raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON,
+    raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON, endedAt: window.__hopperEpisodeEndedAt,
   }));
 }
 
-async function start() {
-  const opened = await client.api.see({ url, interactive: true });
-  if (!opened.ok) throw Error(JSON.stringify(opened.error));
-  const id = opened.data.sessionId;
-  try {
-    await page.waitForLoadState('load', { timeout: 20000 });
-    await page.evaluate(episodeSeed => {
-      Math.seedrandom(episodeSeed);
-      core.setDataMode('test');
-      core.EPISODE_MAX_TIME = 120000;
-      core.startEpisodeReal();
-    }, seed);
-    await page.waitForFunction(() => WOB_TASK_READY, null, { timeout: 10000 });
-    started = performance.now();
-    sessionId = id;
-  } catch (error) {
-    await client.api.close(id).catch(() => {});
-    throw error;
-  }
-}
-
 async function invoke({ name, arguments: args }) {
-  if (!sessionId) await start();
-  if (terminal) return { content: [{ type: 'text', text: 'The task episode ended. Give your final answer.' }] };
+  if (!service || !sessionId) throw Error('Call bench_next to start an episode.');
+  if (Date.now() >= deadline || (await metadata()).done) {
+    return { content: [{ type: 'text', text: 'The task page stopped. Call bench_submit to record the result.' }] };
+  }
   if (args.url && args.url !== url || args.sources) {
     return { isError: true, content: [{ type: 'text', text: 'Use the supplied MiniWoB++ task session.' }] };
   }
   const { url: startUrl, ...input } = args;
   if (input.keepOpen === false) delete input.keepOpen;
-  const reply = await callTool({ name, arguments: { ...input, sessionId } });
-  const state = await metadata();
-  if (state.done) terminal = { ...state, episodeMs: performance.now() - started };
-  return reply;
+  return callTool({ name, arguments: { ...input, sessionId } });
+}
+
+async function finishTrial(cutoff, timedOut) {
+  try {
+    const state = await metadata();
+    const { endedAt, ...reward } = state;
+    if (endedAt <= cutoff) return reward;
+    if (timedOut) {
+      return page.evaluate(() => {
+        // Use the same terminal event as Farama's timer if the browser has not run it yet.
+        if (!WOB_DONE_GLOBAL) core.endEpisode(-1, false, 'timed out');
+        return { done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
+          raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON };
+      });
+    }
+    return { done: false, raw_reward: 0, env_reward: 0, reason: null };
+  } finally { await closeTrial(); }
 }
 
 async function shutdown() {
@@ -141,11 +158,15 @@ process.on('message', message => {
         process.disconnect?.();
         return;
       }
-      const { directory, task, seed } = message.params ?? {};
-      const value = message.method === 'open' ? await openTrial(directory, task, seed) :
-        message.method === 'finish' ? await closeTrial() :
-        message.method === 'call' ? await invoke(message.params) :
-        sessionId ? terminal ?? { ...await metadata(), episodeMs: performance.now() - started } : null;
+      const { directory, task, seed, deadline, cutoff, timedOut } = message.params ?? {};
+      let value;
+      switch (message.method) {
+        case 'next': value = await openTrial(directory, task, seed, deadline); break;
+        case 'submit': value = await finishTrial(cutoff, timedOut); break;
+        case 'call': value = await invoke(message.params); break;
+        case 'discard': await closeTrial(); break;
+        default: throw Error('Unknown MiniWoB++ worker method.');
+      }
       process.send({ id: message.id, value });
     } catch (error) { process.send({ id: message.id, error: error.message }); }
   });

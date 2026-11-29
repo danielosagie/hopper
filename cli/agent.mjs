@@ -15,13 +15,13 @@ const validator = new Ajv({ strict: false });
 const schemas = new Map(agentTools.map(tool => [tool.name, validator.compile(tool.inputSchema)]));
 const toolError = text => ({ isError: true, content: [{ type: 'text', text }] });
 
-async function startMcp(path, call) {
+async function startMcp(path, tools, call) {
   const sockets = new Set();
   const server = createServer(socket => {
     sockets.add(socket);
     socket.on('error', () => socket.destroy());
     socket.once('close', () => sockets.delete(socket));
-    serveMcp(socket, socket, agentTools, call).catch(() => socket.destroy());
+    serveMcp(socket, socket, tools, call).catch(() => socket.destroy());
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -31,6 +31,20 @@ async function startMcp(path, call) {
     for (const socket of sockets) socket.destroy();
     await new Promise(resolve => server.close(resolve));
   };
+}
+
+export async function runAgentSession(model, prompt, { tools = agentTools, invoke, ...options }) {
+  const workspace = await mkdtemp(join(tmpdir(), 'hopper-agent-'));
+  const socket = join(workspace, 'mcp.sock');
+  let closeMcp;
+  try {
+    closeMcp = await startMcp(socket, tools, invoke);
+    options.start?.();
+    return await runCliModel(model, prompt, { ...options, socket, cwd: workspace });
+  } finally {
+    await closeMcp?.();
+    await rm(workspace, { recursive: true, force: true });
+  }
 }
 
 export async function runAgent({ spec, task, url, directory, callTool, finish, dashboardUrl, maxSteps = 20, timeoutMs = 180000, signal }) {
@@ -101,18 +115,14 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
     return next;
   };
 
-  let workspace, closeMcp, error, result, evaluation, evaluationError;
+  let error, result, evaluation, evaluationError;
   try {
     store.create({ id, host, kind: 'agent', startedAt, url });
     const prompt = [task, url && 'Starting URL: ' + url].filter(Boolean).join('\n');
     const common = { invoke, step, maxSteps, signal: providerSignal, ready };
     try {
       if (['codex', 'claude'].includes(model.provider)) {
-        workspace = await mkdtemp(join(tmpdir(), 'hopper-agent-'));
-        const socket = join(workspace, 'mcp.sock');
-        closeMcp = await startMcp(socket, invoke);
-        providerStarted = performance.now();
-        result = await runCliModel(model, prompt, { ...common, socket, cwd: workspace });
+        result = await runAgentSession(model, prompt, { ...common, start: () => { providerStarted = performance.now(); } });
       } else {
         providerStarted = performance.now();
         result = await runChatModel(model, prompt, common);
@@ -134,8 +144,6 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
       metadata: { url, goal: task, model: spec }, trace: { url, goal: task, agent: summary }, });
     return { id, dashboard, status, ...summary };
   } finally {
-    await closeMcp?.();
-    if (workspace) await rm(workspace, { recursive: true, force: true });
     store.close();
   }
 }

@@ -123,7 +123,7 @@ export async function runChatModel(model, prompt, { invoke, step, maxSteps, sign
   return { answer: '', tokens, modelCalls, costUsd: local ? 0 : null, limited: true };
 }
 
-function cliArgs(model, socket, maxSteps) {
+function cliArgs(model, socket, maxSteps, instructions, toolTimeout) {
   const args = [relay, socket];
   if (model.provider === 'codex') {
     const tomlArgs = args.map(value => JSON.stringify(value)).join(',');
@@ -131,19 +131,22 @@ function cliArgs(model, socket, maxSteps) {
       '--json', '-s', 'read-only', '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps',
       '--disable', 'plugins', '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
       '-c', 'mcp_servers.hopper.command=' + JSON.stringify(process.execPath),
-      '-c', 'mcp_servers.hopper.args=[' + tomlArgs + ']', '-m', model.name, '-'];
+      '-c', 'mcp_servers.hopper.args=[' + tomlArgs + ']',
+      ...(toolTimeout ? ['-c', 'mcp_servers.hopper.tool_timeout_sec=' + toolTimeout] : []), '-m', model.name, '-'];
   }
   const config = { mcpServers: { hopper: { command: process.execPath, args } } };
   return ['-p', '--model', model.name, '--output-format', 'stream-json', '--verbose', '--strict-mcp-config',
     '--mcp-config', JSON.stringify(config), '--tools', '', '--allowedTools', 'mcp__hopper__*', '--setting-sources', '',
-    '--no-session-persistence', '--effort', 'low', '--max-turns', String(maxSteps + 1), '--system-prompt', agentInstructions];
+    '--no-session-persistence', '--effort', 'low', '--max-turns', String(maxSteps + 1), '--system-prompt', instructions];
 }
 
-export async function runCliModel(model, prompt, { socket, cwd, signal, ready, step, maxSteps }) {
+export async function runCliModel(model, prompt, { socket, cwd, signal, ready, step, maxSteps,
+  instructions = agentInstructions, toolTimeout }) {
   const env = { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
   for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'HOPPER_OPENAI_API_KEY', 'HOPPER_AGENT_LOCAL_KEY',
     'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL']) delete env[key];
-  const child = spawn(model.provider, cliArgs(model, socket, maxSteps), { cwd, env, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
+  const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout),
+    { cwd, env, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
   const kill = () => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} };
   signal.addEventListener('abort', kill, { once: true });
   if (signal.aborted) kill();
@@ -155,7 +158,7 @@ export async function runCliModel(model, prompt, { socket, cwd, signal, ready, s
   let stderr = '';
   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-6000); });
   child.stdin.on('error', () => {});
-  child.stdin.end((model.provider === 'codex' ? agentInstructions + '\n\n' : '') + prompt + '\n');
+  child.stdin.end((model.provider === 'codex' ? instructions + '\n\n' : '') + prompt + '\n');
   let answer = '', costUsd = null, modelCalls = null, lastError, finished = false, limited = false;
   const tokens = {};
   try {
