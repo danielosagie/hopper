@@ -17,13 +17,21 @@ const { values } = parseArgs({ options: {
   task: { type: 'string' }, repeat: { type: 'string' }, tool: { type: 'string' }, phase: { type: 'string', default: 'all' },
   'retry-infrastructure': { type: 'boolean' }, reps: { type: 'string', default: '3' }, claude: { type: 'string', default: 'claude' },
   heldout: { type: 'boolean' }, 'heldout-set': { type: 'string' },
-  learn: { type: 'boolean' },
+  learn: { type: 'boolean' }, repair: { type: 'string' },
 } });
 if (!values.directory || !values.chromium) throw Error('Pass --directory and --chromium with absolute paths.');
 const suite = values['heldout-set'] ?? (values.heldout ? 'heldout' : undefined);
 if (suite && !['heldout', 'heldout-h10b', 'heldout-h12'].includes(suite)) throw Error('Unknown held-out task set.');
 const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
 if (values.learn && (!h12 || values.tool !== 'hopper' || values.phase !== 'cold')) throw Error('Learning requires the H12 cold Hopper runner.');
+if (values.repair && (!values.learn || !values.task || values.reps !== '1')) {
+  throw Error('Repair requires a single H12 learning trial and a previous learned receipt.');
+}
+const repairReceipt = values.repair && JSON.parse(await readFile(values.repair, 'utf8'));
+const previousPlan = repairReceipt && (repairReceipt.plan ?? h12.parsePlan(repairReceipt.answer));
+if (repairReceipt && (repairReceipt.task !== values.task || typeof previousPlan?.code !== 'string' || !previousPlan.code.trim())) {
+  throw Error('No usable previous learned plan for this task.');
+}
 const { check } = await import(suite ? './heldout-check.mjs' : './check.mjs');
 const tasks = suite ? (await import('./' + suite + '/tasks.mjs')).tasks : tunedTasks;
 const directory = resolve(values.directory);
@@ -60,9 +68,11 @@ function prompt(task, files) {
   if (values.learn) text += '\n\nLearn a reusable guarded Hopper script by observing and attempting the task through Hopper. ' +
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. It receives the next trial\'s inputs in a variable named data. ' +
-    'Use variables instead of the sample values. Use data for the category name on a search and fields keyed by their displayed names on a form. ' +
+    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On forms it is keyed by displayed field names. ' +
     'The script must return the extraction object for a search. For a form with a file, give uploadLabel as the upload control reference or visible label. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
+  if (previousPlan) text += '\nThe saved plan failed after the page changed. Inspect the changed page, repair the plan, and prove the result. ' +
+    'Here is the previous plan: ' + JSON.stringify(previousPlan);
   return text;
 }
 function rows(path) {
@@ -187,7 +197,7 @@ async function trial(row) {
     const usage = final?.usage;
     const assistantCalls = output.flatMap(event => event.type === 'assistant' ? event.message.content.filter(block => block.type === 'tool_use') : []);
     const unique = [...new Map(assistantCalls.map(call => [call.id, call])).values()];
-    const plan = values.learn ? h12.parseObject(final?.result) : undefined;
+    const plan = values.learn ? h12.parsePlan(final?.result) : undefined;
     const answer = values.learn ? JSON.stringify(plan?.answer) : final?.result;
     const verification = h12 ? h12.checkTrial(task, events, answer) : check(task, events, answer ?? '');
     const namespace = events.find(event => event.type === 'namespace');

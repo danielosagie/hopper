@@ -114,3 +114,7 @@ export function parseObject(answer) {
     return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
   } catch { return null; }
 }
+
+export function parsePlan(answer) {
+  return parseObject(answer) ?? parseObject(answer?.split('\n').findLast(line => line.trim().startsWith('{')));
+}

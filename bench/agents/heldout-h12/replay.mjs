@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { appendFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { appendFile, copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createConnection } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { poll } from '../audit.mjs';
 import { swapReady } from '../../../src/timing.mjs';
-import { checkTrial, parseObject, tasks, trialTask } from './tasks.mjs';
+import { checkTrial, parsePlan, tasks, trialTask } from './tasks.mjs';
 
 const [root, chromium, id, planFile, count = '100', condition = 'original'] = process.argv.slice(2);
 const task = tasks.find(task => task.id === id);
@@ -17,7 +17,7 @@ if (!root || !chromium || !task || !planFile || !Number.isInteger(repeats) || re
 const directory = resolve(root);
 const learned = JSON.parse(await readFile(planFile, 'utf8'));
 // The learning reply can contain prose before its plan. Scored extraction replies still require bare JSON.
-learned.plan ??= parseObject(learned.answer?.split('\n').findLast(line => line.trim().startsWith('{')));
+learned.plan ??= parsePlan(learned.answer);
 if (learned.status !== 'completed' || learned.task !== id || typeof learned.plan?.code !== 'string' ||
     !learned.plan.code.trim() || learned.plan.code.length > 5500 || learned.attempts?.length) throw Error('No usable learned plan');
 const output = join(directory, 'replayed', id, condition);
@@ -30,6 +30,9 @@ const readRows = async path => (await readFile(path, 'utf8').catch(error => {
 })).trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
 const done = new Set((await readRows(resultsFile)).map(row => row.repeat));
 if (done.size === repeats) process.exit(0);
+const { file } = trialTask(task, 0);
+if (file) await copyFile(new URL('../../../fixtures/' + file, import.meta.url), join(output, file));
+await rm(join(output, 'worker-ready'), { force: true });
 await swapReady();
 const socketDir = await mkdtemp(join(tmpdir(), 'h12-mcp-'));
 const socketPath = join(socketDir, 'mcp.sock');

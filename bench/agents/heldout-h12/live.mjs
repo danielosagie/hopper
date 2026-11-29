@@ -7,14 +7,14 @@ import { createHopper } from '../../../sdk/index.mjs';
 import { robotsAdmission } from '../../../src/robots.mjs';
 import { swapReady } from '../../../src/timing.mjs';
 import { manifest } from './data.mjs';
-import { checkTrial, formObservation, tasks, trialTask } from './tasks.mjs';
+import { checkTrial, formObservation, parsePlan, tasks, trialTask } from './tasks.mjs';
 
 const [directory, id, planFile] = process.argv.slice(2);
 const site = manifest.sites.find(site => site.id === id);
 const task = tasks.find(task => task.id === id);
 if (!directory || !task || !planFile || site.capture) throw Error('Pass a public site ID and the verified learned receipt.');
 const receipt = JSON.parse(await readFile(planFile, 'utf8'));
-const { plan } = receipt;
+const plan = receipt.plan ?? parsePlan(receipt.answer);
 if (!plan?.code || receipt.task !== id || receipt.status !== 'completed' || receipt.attempts.length) throw Error('No usable learned plan');
 const entry = new URL(site.url);
 const robots = [];
@@ -43,7 +43,8 @@ try {
   for (let repeat = 1; repeat <= manifest.repeats.live; repeat++) {
     await swapReady();
     const current = trialTask(task, repeat);
-    const code = `const data = ${JSON.stringify(current.fields ?? current.values)};\n${plan.code}`;
+    const data = current.fields ?? (id === 'tables' ? { category: 'Computers', subcategory: current.values } : current.values);
+    const code = `const data = ${JSON.stringify(data)};\n${plan.code}`;
     let result, upload, form, error;
     const start = performance.now();
     try {
