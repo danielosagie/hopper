@@ -13,7 +13,7 @@ async function observe(bridge) {
   return view;
 }
 
-async function ground(bridge, vision, { window, region, target, expect }) {
+async function ground(bridge, vision, { window, region, target, expect }, deadline) {
   const began = now();
   const crop = await bridge.call('crop', { window, region });
   if (crop.error) return desktopReply(crop);
@@ -21,6 +21,7 @@ async function ground(bridge, vision, { window, region, target, expect }) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= crop.width || y >= crop.height) {
     return desktopReply({ error: 'The local vision model did not return a point inside the crop.' });
   }
+  if (now() >= deadline) return desktopReply({ error: 'The episode expired before the click.' });
   const groundingMs = ms(began);
   const reply = await bridge.call('act', { op: 'click', window, expect,
     at: { x: crop.x + Math.floor(x), y: crop.y + Math.floor(y) } });
@@ -89,7 +90,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
       const modelMs = Math.max(0, args.at - active.lastReplyAt);
       const began = now();
       const reply = name === groundTool.name
-        ? await ground(bridge, vision, input).catch(error => desktopReply({ error: error.message }))
+        ? await ground(bridge, vision, input, args.deadline).catch(error => desktopReply({ error: error.message }))
         : await desktopCall(bridge, name, input);
       const result = JSON.parse(reply.content[0].text);
       const action = name === 'hopper_desktop_act' || name === groundTool.name || name === 'hopper_desktop_document' && input.op;
@@ -114,6 +115,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
     if (method !== 'submit') throw Error('Unknown desktop episode operation.');
     trace.submitModelMs = Math.max(0, args.cutoff - active.lastReplyAt);
     trace.resources.end = await resources(container).catch(() => null);
+    const checker = now();
     try {
       for (const row of spec.post) await apply(container, row);
       await mkdir(artifactDirectory, { recursive: true });
@@ -121,8 +123,10 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
       trace.check = await ports('evaluate', task, cache, trace.artifact);
       return trace;
     } catch (error) {
-      return { ...trace, error: (error.stderr?.trim() || error.message).slice(-1800) };
+      trace.error = (error.stderr?.trim() || error.message).slice(-1800);
+      return trace;
     } finally {
+      trace.checkerMs = ms(checker);
       const start = now();
       await discard();
       trace.resetMs = ms(start);

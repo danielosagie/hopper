@@ -40,6 +40,10 @@ try {
   const slider = idFor(view, 'Fixture level');
   const toggle = idFor(view, 'Fixture checkbox');
   const dialog = idFor(view, 'Create dialog');
+  const screenshot = await bridge.call('screenshot', { window });
+  assert.equal(screenshot.mimeType, 'image/jpeg');
+  assert.ok(screenshot.width > 0 && screenshot.height > 0);
+  assert.equal(Buffer.from(screenshot.image, 'base64').subarray(0, 2).toString('hex'), 'ffd8');
   const initial = await bridge.call('metrics');
   const act = async (op, id, args) => {
     const result = await bridge.call('act', { window, op, id, ...args });
@@ -61,10 +65,12 @@ try {
   view = await until(view => view.title === 'Hopper fixture dialog' && view.nodes > 0);
   assert.notEqual(view.window, window);
   assert.equal((await bridge.call('act', { window, op: 'click', id: toggle })).verified, false);
+  assert.ok((await bridge.call('screenshot', { window })).error);
   const closed = await bridge.call('act', { window: view.window, op: 'click', id: idFor(view, 'Close dialog'),
     expect: { title: 'Hopper desktop fixture' } });
   assert.equal(closed.verified, true, JSON.stringify(closed));
   view = await until(view => view.title === 'Hopper desktop fixture' && view.nodes > 0);
+  assert.equal(idFor(view, 'Fixture checkbox'), toggle);
   const plan = await bridge.call('skill_save', { name: 'fixture', steps: ['Click the checkbox.'] });
   assert.ok(plan.windowFingerprint);
   assert.deepEqual((await bridge.call('skill_get', { name: 'fixture' })).steps, plan.steps);

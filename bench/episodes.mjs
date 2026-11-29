@@ -87,7 +87,7 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
     if (name === 'bench_submit') return reply(await submit(at, args.answer));
     if (active.toolCalls >= maxToolCalls) return reply('The tool call limit was reached. Call bench_submit.', true);
     active.toolCalls++;
-    return worker.request('call', { name, arguments: args, at });
+    return worker.request('call', { name, arguments: args, at, deadline: active.deadline });
   }
 
   return {
