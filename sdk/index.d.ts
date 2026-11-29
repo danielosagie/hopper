@@ -219,7 +219,7 @@ export function createHopperClient(options?: ClientOptions): {
   };
   runs: {
     get(id: string): Promise<Record<string, unknown>>;
-    list(options?: { limit?: number; kind?: 'do' | 'extract' }): Promise<{ runs: Record<string, unknown>[] }>;
+    list(options?: { limit?: number; kind?: 'do' | 'extract' | 'agent' }): Promise<{ runs: Record<string, unknown>[] }>;
   };
   sites: {
     list(): Promise<{ sites: Record<string, unknown>[] }>;

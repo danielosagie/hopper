@@ -105,7 +105,6 @@ const requestError = (code, message) => Object.assign(Error(message), { rpcCode:
 export async function mcp(flags) {
   let server;
   let client;
-  let initialized = false;
   const base = hopperEnv('HOPPER_URL');
   const start = () => client ??= (async () => {
     if (base && !flags.offline) return connect(base);
@@ -115,12 +114,18 @@ export async function mcp(flags) {
     return connect(server.url, server.tokenPath);
   })();
 
-  async function runs(args, advanced) {
+  return serveMcp(process.stdin, process.stdout, tools, hopperToolCall(start, () => server?.url ?? base),
+    { signals: true }).finally(() => server?.close());
+}
+
+export const agentTools = tools.filter(({ name }) => name !== 'hopper_runs');
+
+export function hopperToolCall(connectClient, endpoint, onResult) {
+  async function runs(args, advanced, endpoint) {
     const { id, limit = 10, task = false } = args;
     if (!Number.isInteger(limit) || limit < 1 || limit > 20 || id !== undefined && typeof id !== 'string' || typeof task !== 'boolean') {
       return content(JSON.stringify(issue('invalid_request', 'Invalid run ID, task option or limit.', 'Use a string ID and a limit between 1 and 20.')), true);
     }
-    const endpoint = server?.url ?? base;
     const summarize = row => ({ id: row.id, kind: row.kind, status: row.status,
       url: endpoint + (task ? '/#tasks/' : '/#runs/') + encodeURIComponent(row.id),
       ...(task && { progress: row.progress, questions: row.answersNeeded?.length, error: row.error &&
@@ -130,17 +135,18 @@ export async function mcp(flags) {
     return content(JSON.stringify({ runs: rows.slice(0, limit).map(summarize) }));
   }
 
-  async function call({ name, arguments: args = {} } = {}) {
+  return async function call({ name, arguments: args = {} } = {}) {
     if (!tools.some(tool => tool.name === name)) throw requestError(-32602, 'Unknown Hopper tool.');
     if (!args || typeof args !== 'object' || Array.isArray(args)) throw requestError(-32602, 'Provide a tool arguments object.');
     try {
-      const { api, advanced } = await start();
+      const { api, advanced } = await connectClient();
       const verb = name.slice(7);
-      if (verb === 'runs') return runs(args, advanced).catch(toolError);
+      if (verb === 'runs') return runs(args, advanced, endpoint()).catch(toolError);
       const result = verb === 'see' ? await api.see({ ...args, interactive: true }) :
         verb === 'act' && args.intents && args.actions === undefined && args.op === undefined ? await api.act(args.sessionId, args.intents) :
         ['act', 'code', 'screenshot', 'point'].includes(verb) ? await api.interact(verb, args) :
         verb === 'run' ? await api.run(args.goal, args) : await api.extract(args, args.schema);
+      onResult?.(verb, args, result);
       if (verb === 'screenshot' && result.ok) {
         const { image, mimeType, width, height } = result.data.result;
         return { content: [
@@ -156,8 +162,12 @@ export async function mcp(flags) {
       if (verb === 'extract') return { ...content(JSON.stringify({ error: result.error, missing: result.needs }), true), structuredContent: result };
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }
-  }
+  };
 
+}
+
+export async function serveMcp(input, output, definitions, call, { signals = false } = {}) {
+  let initialized = false;
   async function dispatch({ method, params }) {
     if (method === 'initialize') {
       initialized = true;
@@ -166,14 +176,14 @@ export async function mcp(flags) {
     }
     if (method === 'ping') return {};
     if (!initialized) throw requestError(-32002, 'Initialize the MCP connection first.');
-    if (method === 'tools/list') return { tools };
+    if (method === 'tools/list') return { tools: definitions };
     if (method === 'tools/call') return call(params);
     throw requestError(-32601, 'MCP method was not found.');
   }
 
-  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  const lines = createInterface({ input, crlfDelay: Infinity });
   const active = new Set();
-  const send = (id, fields) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, ...fields }) + '\n');
+  const send = (id, fields) => output.write(JSON.stringify({ jsonrpc: '2.0', id, ...fields }) + '\n');
   async function receive(line) {
     let request;
     try { request = JSON.parse(line); }
@@ -191,8 +201,10 @@ export async function mcp(flags) {
   }
 
   const stop = () => lines.close();
-  process.once('SIGINT', stop);
-  process.once('SIGTERM', stop);
+  if (signals) {
+    process.once('SIGINT', stop);
+    process.once('SIGTERM', stop);
+  }
   try {
     for await (const line of lines) {
       if (!line.trim()) continue;
@@ -202,9 +214,10 @@ export async function mcp(flags) {
     }
     await Promise.allSettled(active);
   } finally {
-    process.removeListener('SIGINT', stop);
-    process.removeListener('SIGTERM', stop);
-    await server?.close();
+    if (signals) {
+      process.removeListener('SIGINT', stop);
+      process.removeListener('SIGTERM', stop);
+    }
   }
 }
 

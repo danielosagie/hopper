@@ -191,7 +191,7 @@ function routes({ service, store, directory, token, approverToken, listenPort, t
           const limit = Number(url.searchParams.get('limit') ?? 50);
           if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw badRequest('Set limit between 1 and 200.');
           const kind = url.searchParams.get('kind');
-          if (kind && !['do', 'extract'].includes(kind)) throw badRequest('Set kind to do or extract.');
+          if (kind && !['do', 'extract', 'agent'].includes(kind)) throw badRequest('Set kind to do, extract or agent.');
           return send(response, 200, { runs: store.list(limit, kind) });
         }
         if (id && parts.length === 3) {
