@@ -1,0 +1,38 @@
+{
+  "images": [
+    {
+      "tag": "shopping_admin_final_0719",
+      "image": "sha256:993d1ee9c1355ad56b7e5282cb0308efbe09d74a517213d3f072f28b9409a591",
+      "dockerSizeBytes": 9639932023
+    },
+    {
+      "tag": "am1n3e/webarena-verified-shopping_admin",
+      "image": "sha256:d0531dd27ed98d0c459ff9e88118bf2ed8b660b0ed99c38837db46c065a5be13",
+      "dockerSizeBytes": 1245383149
+    },
+    {
+      "tag": "am1n3e/webarena-verified-gitlab",
+      "image": "sha256:673ba94d757c5b3f4bb55751ad8b745a33bad2b987349322403cbc41035a92e0",
+      "dockerSizeBytes": 22006169082
+    },
+    {
+      "tag": "am1n3e/webarena-verified-reddit",
+      "image": "sha256:0594908059a03e5f610005689440a95c05e776e734006197c7b1eba12734cb46",
+      "dockerSizeBytes": 4572733297
+    }
+  ],
+  "peakSampledMemoryMiB": {
+    "f31-reddit": 251.6,
+    "f31-gitlab": 586.3,
+    "f31-store-fallback": 282.3
+  },
+  "peakSampledSwapPercent": 7.71,
+  "peakIoPressureAvg10Percent": 99.95,
+  "diskAvailableBytes": 288282726400,
+  "verifiedStoreCreateSeconds": 272.9,
+  "checks": {
+    "reddit": "static asset HTTP 200, home page HTTP 504",
+    "gitlab": "explore HTTP 502",
+    "storeAdmin": "TCP connection refused on fallback at last probe"
+  }
+}

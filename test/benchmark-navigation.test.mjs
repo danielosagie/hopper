@@ -26,6 +26,7 @@ test('benchmark navigation preserves writes only on the configured origin', asyn
   }
   const code = `
     import assert from 'node:assert/strict';
+    import { EventEmitter, once } from 'node:events';
     import { benchmarkCommitAllowlist, benchmarkNavigation } from ${JSON.stringify(new URL('../server/benchmark-navigation.mjs', import.meta.url).href)};
 
     const origin = '${loopback}';
@@ -40,7 +41,13 @@ test('benchmark navigation preserves writes only on the configured origin', asyn
       routeWebSocket() {},
       on() {},
     };
-    const fence = await benchmarkNavigation(context, { on() {} }, policy);
+    const page = new EventEmitter();
+    const frame = { url: () => origin + '/done' };
+    let loaded = false;
+    page.mainFrame = () => frame;
+    page.waitForEvent = name => once(page, name).then(([value]) => value);
+    page.waitForLoadState = async state => { loaded = state === 'domcontentloaded'; };
+    const fence = await benchmarkNavigation(context, page, policy);
     async function request(url) {
       let outcome;
       await routeRequest({
@@ -53,6 +60,14 @@ test('benchmark navigation preserves writes only on the configured origin', asyn
     assert.equal(await request(origin + '/save'), 'released');
     assert.equal(await request('http://127.0.0.1:7781/save'), 'blocked');
     assert.equal(await request('http://example.com/save'), 'blocked');
+    await fence.activate(async () => {
+      setImmediate(() => {
+        page.emit('request', { isNavigationRequest: () => true, method: () => 'POST' });
+        page.emit('framenavigated', frame);
+      });
+    }, { navigationExpected: true });
+    assert.equal(loaded, true);
+    assert.equal(page.listenerCount('framenavigated'), 1);
     fence.teardown();
     assert.equal(await request(origin + '/save'), 'blocked');
     const audit = await fence.audit();
