@@ -18,6 +18,18 @@ const publicUrl = 'https://fixture.invalid/engineer';
 const form = '<form><label>Email <input name=email type=email required></label><button type=submit>Submit application</button></form>';
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+async function fillAfterRelease(fill) {
+  const deadline = performance.now() + 15000;
+  while (true) {
+    try {
+      return await fill();
+    } catch (error) {
+      if (error.code !== 'proposal_limit' || performance.now() >= deadline) throw error;
+      await pause(50);
+    }
+  }
+}
+
 async function testServer(t, options = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'fc-f13-'));
   const config = { model: false, migrate: false, port: 0, directory, approvalFixtures: true,
@@ -166,10 +178,9 @@ test('approval lifetime ignores wall-clock jumps and restart invalidates an acti
   const backward = await fill();
   const second = await approve(backward.proposal.id);
   const behind = t.mock.method(Date, 'now', () => now() - 3600000);
-  await pause(second.ttlMs + 25);
+  const pending = await fillAfterRelease(fill);
   await assert.rejects(client.commit(second.token), { status: 410, code: 'approval_expired' });
   behind.mock.restore();
-  const pending = await fill();
   const third = await approve(pending.proposal.id);
   const restarted = await restart();
   const token = (await readFile(restarted.tokenPath, 'utf8')).trim();
@@ -208,22 +219,12 @@ test('held and in-progress proposals reserve one slot, and rejection or expiry f
   assert.ok(ordinary.every(run => run.proof.some(field => field.match)));
   assert.equal((await approval(held.proposal.id, 'DELETE')).status, 204);
   assert.ok((await client.runs.get(held.runId)).steps.some(step => step.approval?.status === 'rejected'));
-  async function fillAfterRelease() {
-    const deadline = performance.now() + 15000;
-    while (true) {
-      try {
-        return await fill({ adapter: 'extension' });
-      } catch (error) {
-        if (error.code !== 'proposal_limit' || performance.now() >= deadline) throw error;
-        await pause(50);
-      }
-    }
-  }
-  const next = await fill({ adapter: 'extension' });
+  const fillExtension = () => fill({ adapter: 'extension' });
+  const next = await fillExtension();
   const approved = await approve(next.proposal.id);
-  const unapproved = await fillAfterRelease();
+  const unapproved = await fillAfterRelease(fillExtension);
   assert.ok(unapproved.proposal);
-  assert.ok((await fillAfterRelease()).proposal);
+  assert.ok((await fillAfterRelease(fillExtension)).proposal);
   assert.equal((await approval(unapproved.proposal.id)).status, 410);
   await assert.rejects(client.commit(approved.token), { status: 410, code: 'approval_expired' });
   assert.deepEqual(server.fixtures.writes(), []);
