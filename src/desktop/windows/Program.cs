@@ -440,6 +440,7 @@ sealed class Observer : IDisposable {
 
     void CheckPointer(int x, int y) {
         Win32.RequireForeground(window, owned.Pid);
+        Win32.RequirePointerTarget(window, owned.Pid, x, y);
         var target = AutomationElement.FromPoint(new System.Windows.Point(x, y));
         for (var depth = 0; depth < 24 && target != null && Owns(target); depth++) {
             if (Blocked(target)) throw new InvalidOperationException("That command is outside the benchmark window scope.");

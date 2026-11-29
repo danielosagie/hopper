@@ -144,6 +144,7 @@ static class Win32 {
     }
 
     public static bool SaveFromMenu(IntPtr window, int pid) {
+        if (Pid(window) != pid) return false;
         var menu = GetSubMenu(GetMenu(window), 0);
         for (int i = 0; i < GetMenuItemCount(menu); i++) {
             var label = new StringBuilder(96);
@@ -165,6 +166,8 @@ static class Win32 {
 
     static void Inject(IntPtr window, int pid, Input[] inputs) {
         RequireForeground(window, pid);
+        if (GetForegroundWindow() != window || Pid(window) != pid)
+            throw new InvalidOperationException("Focus the Hopper window before using input.");
         if (SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(Input))) != inputs.Length)
             throw new Win32Exception();
     }
@@ -173,10 +176,14 @@ static class Win32 {
         return new Input { Data = new InputData { Mouse = new Mouse { Flags = flags, X = x, Y = y, Data = data } } };
     }
 
-    public static void Pointer(IntPtr window, int pid, int x, int y, int wheel) {
+    public static void RequirePointerTarget(IntPtr window, int pid, int x, int y) {
         var hit = WindowFromPoint(new Point { X = x, Y = y });
         if (hit == IntPtr.Zero || Pid(hit) != pid || GetAncestor(hit, 2) != window)
             throw new InvalidOperationException("That point is covered or outside the Hopper window.");
+    }
+
+    public static void Pointer(IntPtr window, int pid, int x, int y, int wheel) {
+        RequirePointerTarget(window, pid, x, y);
         var virtualX = GetSystemMetrics(76);
         var virtualY = GetSystemMetrics(77);
         var width = GetSystemMetrics(78);
