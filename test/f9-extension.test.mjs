@@ -9,8 +9,14 @@ import { frameCodec, nonce, protocol, reconnectDelay, sign, verify } from '../ex
 import { extensionBrowser } from '../server/extension-adapter.mjs';
 import { pause } from '../src/timing.mjs';
 import { launchExtension } from './support/extension.mjs';
+import { readyFixture } from './support/ready-fixture.mjs';
 
 const timeout = { timeout: 30000 };
+const extensionTest = readyFixture(async (t, { speculation }) => {
+  const extension = await launchExtension({ speculation });
+  t.after(extension.close);
+  return extension;
+});
 
 async function listen(t, handler) {
   const server = createServer(handler);
@@ -27,7 +33,7 @@ async function listen(t, handler) {
   return { server, port: server.address().port };
 }
 
-test('pairing rejects a listener without the secret and authenticates each frame', timeout, async t => {
+extensionTest('pairing rejects a listener without the secret and authenticates each frame', timeout, async (extension, t) => {
   const { server, port } = await listen(t);
   const pairing = nonce();
   const wss = new WebSocketServer({ server });
@@ -42,8 +48,6 @@ test('pairing rejects a listener without the secret and authenticates each frame
       socket.send(JSON.stringify({ id: 1, op: 'open' }));
     });
   });
-  const extension = await launchExtension();
-  t.after(extension.close);
   assert.match(await extension.pair(port, pairing), /Could not authenticate/);
   assert.equal(received[0], protocol);
   assert.equal(JSON.parse(received[1]).method, 'hello');
@@ -92,7 +96,8 @@ test('service refuses a replayed extension proof on a new challenge', timeout, a
   await assert.rejects(() => adapter.createTarget(), { code: 'extension_unpaired' });
 });
 
-test('the worker owns interception and refuses a file path outside the paired fixtures', { timeout: 45000 }, async t => {
+extensionTest('the worker owns interception and refuses a file path outside the paired fixtures',
+  { timeout: 45000, speculation: true }, async (extension, t) => {
   const arrivals = [];
   const { server, port } = await listen(t, (req, res) => {
     arrivals.push(req.url);
@@ -151,8 +156,6 @@ test('the worker owns interception and refuses a file path outside the paired fi
       socket.send(JSON.stringify({ method: 'challenge', service, fixtureRoot, proof }));
     });
   });
-  const extension = await launchExtension({ speculation: true });
-  t.after(extension.close);
   assert.equal(await extension.pair(port, pairing), 'Paired.');
   await call('open');
   await assert.rejects(() => call('cdp', 'Page.navigate', { url: 'http://localhost:' + port + '/unapproved' }), /Navigation refused/);
@@ -221,9 +224,7 @@ test('the worker owns interception and refuses a file path outside the paired fi
   t.diagnostic('The tab closed ' + elapsed + ' ms after the unanswered ping.');
 });
 
-test('startup closes a tab marked in local storage after session storage is empty', timeout, async t => {
-  const extension = await launchExtension();
-  t.after(extension.close);
+extensionTest('startup closes a tab marked in local storage after session storage is empty', timeout, async extension => {
   const optionsUrl = `chrome-extension://${extension.id}/pair.html`;
   const options = await extension.context.newPage();
   await options.goto(optionsUrl);
