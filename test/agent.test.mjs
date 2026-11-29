@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { modelSpec } from '../cli/agent-model.mjs';
+import { startServer } from '../server/index.mjs';
+import { createHopperClient } from '../sdk/index.mjs';
+
+const execute = promisify(execFile);
+const cli = fileURLToPath(new URL('../cli/hopper.mjs', import.meta.url));
+
+test('model specs keep the base URL path and port', () => {
+  assert.deepEqual(modelSpec('openai:http://127.0.0.1:3201/custom/v1:lab/model'), {
+    provider: 'openai', name: 'lab/model', endpoint: 'http://127.0.0.1:3201/custom/v1/chat/completions',
+  });
+  assert.throws(() => modelSpec('openai:https://user:pass@example.test/v1:model'), /Use codex/);
+  assert.throws(() => modelSpec('openai:https://example.test/v1'), /Use codex/);
+});
+
+test('agent CLI uses a local OpenAI-compatible mock and makes its trace available to the dashboard', { timeout: 240000 }, async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-agent-test-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const inputs = [];
+  const decisions = [
+    { tool: 'hopper_see', args: {} },
+    { tool: 'hopper_code', args: { code: 'return await page.getByRole("heading").innerText();' } },
+    { tool: 'final', answer: 'Found the mock catalogue heading.' },
+  ];
+  const endpoint = createServer(async (request, response) => {
+    try {
+      assert.equal(request.url, '/v1/chat/completions');
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      inputs.push(JSON.parse(Buffer.concat(chunks)));
+      response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
+        choices: [{ message: { content: JSON.stringify(decisions.shift()) } }],
+        usage: { prompt_tokens: 21, completion_tokens: 9 },
+      }));
+    } catch (error) { response.writeHead(500).end(error.message); }
+  });
+  await new Promise(resolve => endpoint.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => endpoint.close(resolve)));
+  const fixture = createServer((request, response) => {
+    response.writeHead(200, { 'content-type': request.url === '/robots.txt' ? 'text/plain' : 'text/html' })
+      .end(request.url === '/robots.txt' ? 'User-agent: *\nAllow: /' : '<title>Catalogue</title><h1>Mock catalogue</h1>');
+  });
+  await new Promise(resolve => fixture.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => fixture.close(resolve)));
+  const url = 'http://127.0.0.1:' + fixture.address().port + '/';
+  const service = await startServer({ directory, port: 0, migrate: false });
+  t.after(() => service.close());
+  const args = [cli, 'agent', '--model', 'openai:http://127.0.0.1:' + endpoint.address().port + ':mock',
+    '--task', 'Read the visible heading.', '--url', url];
+  const { stdout } = await execute(process.execPath, args, { timeout: 200000, env: { ...process.env,
+    HOPPER_HOME: directory, HOPPER_URL: service.url, HOPPER_OPENAI_API_KEY: '' } });
+  const output = JSON.parse(stdout);
+  assert.equal(output.status, 'completed');
+  assert.equal(output.answer, 'Found the mock catalogue heading.');
+  assert.equal(output.toolCalls, 2);
+  assert.deepEqual(output.tokens, { input: 63, output: 27 });
+  assert.equal(inputs[0].response_format.type, 'json_schema');
+  assert.match(inputs[2].messages.at(-1).content, /Mock catalogue/);
+  const token = (await readFile(service.tokenPath, 'utf8')).trim();
+  const client = createHopperClient({ baseUrl: service.url, token });
+  const run = await client.runs.get(output.id);
+  assert.equal(run.agent.answer, output.answer);
+  assert.deepEqual(run.steps.filter(step => step.tool).map(step => step.tool.name), ['hopper_see', 'hopper_code']);
+  const listed = await client.runs.list({ kind: 'agent' });
+  assert.deepEqual(listed.runs.map(row => row.id), [output.id]);
+});

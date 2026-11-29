@@ -14,10 +14,11 @@ const statusNames = {
   fast: 'Fast', verified: 'Verified', corrected: 'Corrected', repaired: 'Repaired', broken: 'Broken',
   error: 'Error', running: 'Running', open: 'Open', closed: 'Closed', interrupted: 'Interrupted',
   ready: 'Ready', starting: 'Starting', reloading: 'Reloading', unavailable: 'Unavailable',
+  completed: 'Completed', failed: 'Failed', limited: 'Stopped at limit', approval: 'Review approval',
   external: 'External', disabled: 'Disabled', matched: 'Yes',
   submitted: 'Submitted', finish_manually: 'Finish manually', checking: 'Checking the proposal',
 };
-const kindNames = { fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal', extract: 'Extraction' };
+const kindNames = { fill: 'Dry fill', navigate: 'Navigation', session: 'Session', do: 'Goal', extract: 'Extraction', agent: 'Agent' };
 const images = new Set();
 let generation = 0;
 let healthTimer;
@@ -133,8 +134,11 @@ function sitesPage({ sites }, health, request) {
   healthTimer = setTimeout(refreshHealth, 2000);
 }
 
-function goalRunsPage(goals, extractions) {
+function goalRunsPage(goals, extractions, agents) {
   screen.append(element('h1', 'Runs'));
+  screen.append(section('Agent runs', agents.runs.length ? [table(['Run', 'Model', 'Task', 'Status', 'Time', 'Started'],
+    agents.runs.map(run => [runLink(run), run.model, run.goal, status(run.status), ms(run.totalMs), timestamp(run.startedAt)]))] :
+    [], 'No agent runs recorded.'));
   for (const [title, rows, goal] of [['Goals', goals.runs, true], ['Extractions', extractions.runs, false]]) {
     screen.append(section(title, rows.length ? [table(['Run', 'Site', ...(goal ? ['Goal'] : []), 'Status', 'Model calls', 'Time', 'Started'],
       rows.map(run => [runLink(run), Object.assign(link(run.host, hostHash(run.host)), { className: 'host-link' }),
@@ -446,14 +450,38 @@ function approvalTrace(run) {
   return panel;
 }
 
+function agentRunPage(run) {
+  const agent = run.agent;
+  if (!agent) {
+    screen.append(empty(run.error ?? 'The agent run is open.'));
+    return;
+  }
+  const cost = agent.costUsd == null ? null : '$' + agent.costUsd.toFixed(4);
+  screen.append(element('p', agent.task), section('Model and timing', [table(
+    ['Model', 'Startup', 'Task', 'Total', 'Tool calls', 'Input tokens', 'Output tokens', 'Cost estimate'],
+    [[agent.model, ms(agent.startupMs), ms(agent.taskMs), ms(agent.totalMs), agent.toolCalls,
+      agent.tokens.input, agent.tokens.output, cost]])]));
+  if (agent.error || agent.evaluationError) screen.append(section('Failure', [element('p', agent.error ?? agent.evaluationError)]));
+  if (agent.evaluation) screen.append(section('Evaluation', [element('pre', JSON.stringify(agent.evaluation, null, 2))]));
+  if (agent.answer) screen.append(section('Final answer', [element('pre', agent.answer)]));
+  const steps = run.steps.map(step => {
+    const name = step.tool?.name ?? 'Model';
+    const contents = step.tool ?? step.usage ?? step.error;
+    return details(element('span', step.sequence + '. ' + name + ' · ' + ms(step.timing?.ms)),
+      contents ? [element('pre', JSON.stringify(contents, null, 2))] : []);
+  });
+  screen.append(section('Step timeline', steps, 'No steps recorded.'));
+}
+
 function runPage(run) {
   const crumbs = element('p', undefined, 'crumb');
-  crumbs.append(['do', 'extract'].includes(run.kind) ? link('Runs', '#runs') : link('Sites', '#sites'),
+  crumbs.append(['do', 'extract', 'agent'].includes(run.kind) ? link('Runs', '#runs') : link('Sites', '#sites'),
     ' / ', link(run.host, hostHash(run.host)));
   screen.append(crumbs, element('h1', 'Run ' + run.id.slice(0, 8)));
   const meta = element('p', undefined, 'meta');
   meta.append(status(run.status), ' · ', new Date(run.startedAt).toLocaleString(), ' · ', run.url);
   screen.append(meta);
+  if (run.kind === 'agent') return agentRunPage(run);
   if (run.proposal) screen.append(approvalTrace(run));
   const audit = run.safety && section('Submission audit', [table(['Submits', 'Commit clicks', 'Blocked form submits', 'Released writes'],
     [[run.safety.submits, run.safety.commitClicks, run.safety.blockedFormSubmits, run.safety.writesReleased]])]);
@@ -741,9 +769,9 @@ async function render() {
       else link.removeAttribute('aria-current');
     }
     const paths = page === 'leads' ? ['/v1/leads'] : page === 'tasks' ? [id ? '/v1/tasks/' + id : '/v1/tasks'] : page === 'site-map' ? ['/v1/site-map'] : page === 'runs' ?
-      id ? ['/v1/runs/' + id] : ['/v1/runs?kind=do', '/v1/runs?kind=extract'] :
+      id ? ['/v1/runs/' + id] : ['/v1/runs?kind=do', '/v1/runs?kind=extract', '/v1/runs?kind=agent'] :
       page === 'sites' && id ? ['/v1/sites/' + id] : ['/v1/sites', '/v1/health'];
-    const [result, secondary] = await Promise.all(paths.map(path => api(path)));
+    const [result, secondary, tertiary] = await Promise.all(paths.map(path => api(path)));
     if (request !== generation) return;
     showMessage();
     if (page === 'leads') leadsPage(result, request);
@@ -751,7 +779,7 @@ async function render() {
     else if (page === 'tasks') tasksPage(result);
     else if (page === 'site-map') siteMapPage(result);
     else if (page === 'runs' && id) runPage(result);
-    else if (page === 'runs') goalRunsPage(result, secondary);
+    else if (page === 'runs') goalRunsPage(result, secondary, tertiary);
     else if (page === 'sites' && id) sitePage(result);
     else sitesPage(result, secondary, request);
   } catch (error) {

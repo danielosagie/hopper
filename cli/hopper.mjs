@@ -15,6 +15,7 @@ const usage = `Usage
   hopper run <goal> --sources file.json --limit N [--data file.json]
   hopper extract <url> --schema file.json
   hopper mcp [--offline] [--port N]
+  hopper agent --model SPEC --task TEXT [--url START]
   hopper model pull
   hopper serve [--offline] [--adapter playwright|hosted] [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
   hopper demo [--port 4747] [--keep-open]
@@ -69,6 +70,16 @@ async function main() {
   if (command === 'model' && args.length === 1 && args[0] === 'pull') {
     const { pullModel } = await import('./model.mjs');
     console.log(await pullModel());
+    return;
+  }
+  if (command === 'agent') {
+    const { values } = parseArgs({ args, options: {
+      model: { type: 'string' }, task: { type: 'string' }, url: { type: 'string' },
+    } });
+    const { runAgentCommand } = await import('./agent.mjs');
+    const result = await runAgentCommand(values);
+    console.log(JSON.stringify(result, null, 2));
+    if (result.status !== 'completed') process.exitCode = 1;
     return;
   }
   if (command === 'mcp') {

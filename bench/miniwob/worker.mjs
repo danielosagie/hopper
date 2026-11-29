@@ -1,0 +1,180 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { startServer } from '../../server/index.mjs';
+import { playwrightBrowser } from '../../server/browser-adapter.mjs';
+import { benchmarkCommitAllowlist } from '../../server/benchmark-navigation.mjs';
+import { hopperToolCall } from '../../cli/mcp.mjs';
+import { connect } from '../../cli/runtime.mjs';
+
+const [checkout] = process.argv.slice(2);
+const html = resolve(checkout, 'miniwob/html');
+const origin = 'http://127.0.0.1:8765';
+let url;
+const policy = benchmarkCommitAllowlist([origin]);
+const probe = await fetch('http://192.0.2.1/', { signal: AbortSignal.timeout(1200) })
+  .then(() => 'reachable', error => error.cause?.code);
+if (probe !== 'ENETUNREACH') throw Error('The benchmark browser requires a loopback-only worker.');
+
+process.env.DBUS_SESSION_BUS_ADDRESS = 'unix:path=/nonexistent-hopper-miniwob-bus';
+process.env.DBUS_SYSTEM_BUS_ADDRESS = process.env.DBUS_SESSION_BUS_ADDRESS;
+const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.gif': 'image/gif' };
+const proxy = createServer(async (request, response) => {
+  const address = policy.url(request.url);
+  if (!address || request.headers.host !== address.host || !['GET', 'HEAD'].includes(request.method) ||
+      request.headers['sec-fetch-dest'] === 'document' && address.href !== url) {
+    response.writeHead(403).end();
+    return;
+  }
+  try {
+    const path = resolve(html, '.' + decodeURIComponent(address.pathname));
+    if (!path.startsWith(html + sep)) throw Error('Invalid path');
+    const bytes = await readFile(path);
+    response.writeHead(200, { 'cache-control': 'no-store', 'content-type': types[extname(path)] ?? 'application/octet-stream' });
+    response.end(request.method === 'HEAD' ? undefined : bytes);
+  } catch { response.writeHead(404).end(); }
+});
+proxy.on('connect', (request, socket) => socket.destroy());
+await new Promise((resolve, reject) => {
+  proxy.once('error', reject);
+  proxy.listen(0, '127.0.0.1', resolve);
+});
+
+let page, service, callTool, sessionId, deadline;
+const chromium = await playwrightBrowser({
+  startupTimeout: 240000,
+  benchmark: { origins: [origin], proxyPort: proxy.address().port },
+  preparePage: async ({ page: current }) => {
+    page = current;
+    await page.setViewportSize({ width: 500, height: 320 });
+  },
+});
+async function openTrial(directory, task, seed, expiresAt) {
+  if (service) throw Error('Close the prior trial first.');
+  url = origin + '/miniwob/' + task + '.html';
+  deadline = expiresAt;
+  sessionId = page = undefined;
+  const targets = new Set();
+  const target = method => async options => {
+    const lease = await chromium[method](options);
+    targets.add(lease);
+    return { ...lease, async close() {
+      targets.delete(lease);
+      await lease.close();
+    } };
+  };
+  service = await startServer({
+    directory, port: 0, migrate: false, maxSessions: 1,
+    browser: async () => ({
+      createTarget: target('createTarget'),
+      createNavigationTarget: target('createNavigationTarget'),
+      async close() { await Promise.all([...targets].map(lease => lease.close())); },
+    }),
+    admitNavigation: address => {
+      if (!policy.url(address)) throw Error('MiniWoB++ only serves the pinned local task pages.');
+      return { benchmark: true };
+    },
+  });
+  const client = await connect(service.url, service.tokenPath);
+  callTool = hopperToolCall(() => client, () => service.url);
+  const opened = await client.api.see({ url, interactive: true });
+  if (!opened.ok) throw Error(JSON.stringify(opened.error));
+  sessionId = opened.data.sessionId;
+  await page.waitForLoadState('load', { timeout: 20000 });
+  await page.evaluate(({ seed, deadline }) => {
+    Math.seedrandom(seed);
+    core.setDataMode('test');
+    core.EPISODE_MAX_TIME = Math.max(1, deadline - Date.now());
+    const endEpisode = core.endEpisode;
+    core.endEpisode = function (...args) {
+      const endedAt = Date.now();
+      if (core.EP_TIMER !== null) window.__hopperEpisodeEndedAt = endedAt;
+      return endEpisode.apply(this, endedAt >= deadline ? [-1, false, 'timed out'] : args);
+    };
+    core.startEpisodeReal();
+  }, { seed, deadline });
+  await page.waitForFunction(() => WOB_TASK_READY, null, { timeout: 10000 });
+  const instruction = await page.evaluate(() => core.getUtterance());
+  const view = await callTool({ name: 'hopper_see', arguments: { sessionId } });
+  if (view.isError) throw Error('Could not read the initial MiniWoB++ view.');
+  if (Date.now() >= deadline) throw Error('MiniWoB++ setup exceeded the episode time limit.');
+  return { instruction, view };
+}
+
+async function closeTrial() {
+  try { await service?.close(); } finally { service = undefined; }
+}
+
+async function metadata() {
+  return page.evaluate(() => ({
+    done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
+    raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON, endedAt: window.__hopperEpisodeEndedAt,
+  }));
+}
+
+async function invoke({ name, arguments: args }) {
+  if (!service || !sessionId) throw Error('Call bench_next to start an episode.');
+  if (Date.now() >= deadline || (await metadata()).done) {
+    return { content: [{ type: 'text', text: 'The task page stopped. Call bench_submit to record the result.' }] };
+  }
+  if (args.url && args.url !== url || args.sources) {
+    return { isError: true, content: [{ type: 'text', text: 'Use the supplied MiniWoB++ task session.' }] };
+  }
+  const { url: startUrl, ...input } = args;
+  if (input.keepOpen === false) delete input.keepOpen;
+  return callTool({ name, arguments: { ...input, sessionId } });
+}
+
+async function finishTrial(cutoff, timedOut) {
+  try {
+    const state = await metadata();
+    const { endedAt, ...reward } = state;
+    if (endedAt <= cutoff) return reward;
+    if (timedOut) {
+      return page.evaluate(() => {
+        // Use the same terminal event as Farama's timer if the browser has not run it yet.
+        if (!WOB_DONE_GLOBAL) core.endEpisode(-1, false, 'timed out');
+        if (WOB_REWARD_REASON === 'timed out') {
+          return { done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
+            raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON };
+        }
+        return { done: false, raw_reward: 0, env_reward: 0, reason: null };
+      });
+    }
+    return { done: false, raw_reward: 0, env_reward: 0, reason: null };
+  } finally { await closeTrial(); }
+}
+
+async function shutdown() {
+  await closeTrial();
+  await chromium.close();
+  proxy.close();
+}
+let pending = Promise.resolve();
+process.on('message', message => {
+  pending = pending.then(async () => {
+    try {
+      if (message.method === 'close') {
+        await shutdown();
+        process.removeAllListeners('disconnect');
+        process.disconnect?.();
+        return;
+      }
+      const { directory, task, seed, deadline, cutoff, timedOut } = message.params ?? {};
+      let value;
+      switch (message.method) {
+        case 'next': value = await openTrial(directory, task, seed, deadline); break;
+        case 'submit': value = await finishTrial(cutoff, timedOut); break;
+        case 'call': value = await invoke(message.params); break;
+        case 'discard': await closeTrial(); break;
+        default: throw Error('Unknown MiniWoB++ worker method.');
+      }
+      process.send({ id: message.id, value });
+    } catch (error) { process.send({ id: message.id, error: error.message }); }
+  });
+});
+process.on('disconnect', () => {
+  void pending.finally(shutdown).catch(() => { process.exitCode = 1; });
+});
+process.send({ ready: true });

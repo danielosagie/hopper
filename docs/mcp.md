@@ -50,3 +50,14 @@ From a checkout with `npm ci` complete, exercise stdio without an agent account.
 ```bash
 node examples/claude-mcp.mjs
 ```
+
+## Run a model with Hopper
+
+- `hopper agent --model codex:gpt-6-luna --task 'Read the page heading' --url https://example.com`
+- `hopper agent --model claude:claude-opus-5-5 --task 'Read the page heading' --url https://example.com`
+- `hopper agent --model local:Qwen3-4B-Instruct-2507-Q4_K_M --task 'Read the page heading' --url https://example.com`
+
+
+Codex and Claude run their own loops through Hopper's MCP tools. For llama.cpp and OpenAI-compatible endpoints, Hopper asks for a JSON tool call or final answer on each turn. Set `HOPPER_AGENT_LOCAL_URL` to the loopback llama.cpp address. Use `openai:<base-url>:<model>` for a compatible endpoint and set `HOPPER_OPENAI_API_KEY` when it requires a key.
+
+The CLI writes the task, tool calls, token counts the provider returns, and final answer to the Hopper run store. Open **Runs** in the dashboard for the model's startup and task times. Set `HOPPER_HOME` to the same state directory as your dashboard service. Standard Hopper approval rules apply.
