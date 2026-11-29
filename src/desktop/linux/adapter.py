@@ -5,7 +5,7 @@ import sys
 
 os.environ['DBUS_SESSION_BUS_ADDRESS'] = open('/run/desktop/bus', encoding='utf-8').read().strip()
 sys.path.insert(0, '/opt/hopper/bench/desktop')
-from observer import Atspi, GLib, Observer, optional
+from observer import Atspi, GLib, Observer, optional, state
 
 ROLES = {
     'push button': 'button', 'toggle button': 'button', 'check box': 'checkbox',
@@ -38,7 +38,7 @@ class Adapter:
             return row
         obj = obs.objects[token]
         interfaces = optional(obj.get_interfaces, [])
-        if 'get_accessible_id' in dir(obj):
+        if hasattr(obj, 'get_accessible_id'):
             row['automationId'] = optional(obj.get_accessible_id, '')
         actions = []
         if info.get('actions') or role in ('button', 'menuitem'):
@@ -51,6 +51,13 @@ class Adapter:
             actions.append('fill')
         if 'Value' in interfaces:
             actions.append('set')
+        if hasattr(Atspi.StateType, 'EXPANDABLE') and state(obj, 'expandable'):
+            names = {name.casefold() for name in info.get('actions', [])}
+            desired = 'collapse' if 'expanded' in states else 'expand'
+            if desired in names or 'toggle' in names or 'expand or contract' in names:
+                actions.append(desired)
+        if role == 'scrollbar' and 'Value' in interfaces:
+            actions.append('scroll')
         if 'value' in info or 'text' in info:
             row['value'] = info.get('value', info.get('text'))
         row['actions'] = actions
@@ -98,6 +105,37 @@ class Adapter:
                 expectation = {'token': token, 'state': flag}
         elif op == 'press':
             request['op'] = 'key'
+            key = request.get('key', '')
+            request['key'] = {'enter': 'Return', 'return': 'Return', 'esc': 'Escape'}.get(key.lower(), key)
+        elif op == 'scroll':
+            if token not in obs.objects:
+                raise ValueError('Choose a numbered scrollbar.')
+            iface = obs.objects[token].get_value_iface()
+            if iface is None:
+                raise ValueError('This control does not expose a scroll value.')
+            offset = (iface.get_maximum_value() - iface.get_minimum_value()) / 10
+            target = iface.get_current_value() + (offset if request.get('dy', 1) > 0 else -offset)
+            request['op'] = 'set'
+            request['value'] = min(iface.get_maximum_value(), max(iface.get_minimum_value(), target))
+        elif op in ('expand', 'collapse'):
+            if obs.xid != obs.active_xid() or token not in obs.objects or 'showing' not in obs.nodes[token]['states']:
+                raise ValueError('Refresh the focused expander.')
+            obj = obs.objects[token]
+            names = obs.nodes[token].get('actions', [])
+            index = next((i for i, name in enumerate(names) if name.casefold() == op), None)
+            if index is None:
+                index = next((i for i, name in enumerate(names) if name.casefold() in ('toggle', 'expand or contract')), None)
+            if index is None or not optional(lambda: obj.get_action_iface().do_action(index)):
+                raise ValueError('The expander did not accept the action.')
+
+            def read_back():
+                flag = state(obj, 'expanded')
+                send({'verified': flag == (op == 'expand'), 'dispatched': True, 'fallback': False,
+                      'method': 'atspi-action', 'proof': {'expanded': flag}, 'window': str(obs.window_id)})
+                return GLib.SOURCE_REMOVE
+
+            GLib.timeout_add(35, read_back)
+            return None
         if token is not None:
             request['id'] = token
         if expectation is not None:

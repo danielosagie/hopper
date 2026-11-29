@@ -11,7 +11,7 @@ export const desktopRegion = object({ ...pointFields, width: { ...integer, minim
 const point = object(pointFields, ['x', 'y']);
 const id = { ...integer, minimum: 1 };
 const expect = object({ id, value: scalar, state: string, text: string }, ['id']);
-const target = { const: 'desktop' };
+const target = { type: 'string', const: 'desktop' };
 const window = string;
 export const desktopActionFields = { window, op: { enum: desktopOps }, id, at: point, key: string, value: scalar, dy: { type: 'number' }, expect };
 export const desktopFields = {
@@ -38,7 +38,7 @@ export function withDesktopTools(browser) {
   return browser.map(tool => desktopFields[tool.name] ? {
     ...tool,
     description: tool.description + ' For a configured desktop, set target to desktop. ' + descriptions[tool.name],
-    inputSchema: { anyOf: [
+    inputSchema: { type: 'object', anyOf: [
       tool.inputSchema,
       object(desktopFields[tool.name], ['target', ...required[tool.name]]),
     ] },

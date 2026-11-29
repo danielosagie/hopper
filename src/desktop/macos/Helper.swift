@@ -59,7 +59,7 @@ func write(_ element: AXUIElement, _ key: String, _ value: CFTypeRef) throws {
 }
 
 final class Helper {
-    private let child = Process()
+    private let child: Process
     private let pid: pid_t
     private let app: AXUIElement
     private let name: String
@@ -79,12 +79,14 @@ final class Helper {
         let apps = ["textedit": "TextEdit", "calculator": "Calculator"]
         guard let executable = apps[name] else { throw Refusal("Choose TextEdit or Calculator.") }
         self.name = name
-        child.executableURL = URL(fileURLWithPath: "/System/Applications/\(executable).app/Contents/MacOS/\(executable)")
-        child.standardInput = FileHandle.nullDevice
-        child.standardOutput = FileHandle.nullDevice
-        child.standardError = FileHandle.nullDevice
-        try child.run()
-        pid = child.processIdentifier
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/System/Applications/\(executable).app/Contents/MacOS/\(executable)")
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        try process.run()
+        child = process
+        pid = process.processIdentifier
         app = AXUIElementCreateApplication(pid)
         _ = AXUIElementSetMessagingTimeout(app, 0.5)
         var created: AXObserver?
@@ -202,18 +204,56 @@ final class Helper {
         }
     }
 
+    private func key(_ request: Row, _ op: String) throws {
+        let keys: [String: CGKeyCode] = [
+            "a": 0, "s": 1, "tab": 48, "enter": 36, "return": 36, "escape": 53,
+            "backspace": 51, "delete": 117, "home": 115, "end": 119,
+            "left": 123, "right": 124, "down": 125, "up": 126
+        ]
+        let name = (request["key"] as? String ?? "").lowercased()
+        let modified = name.hasPrefix("cmd+") || name.hasPrefix("ctrl+")
+        let keyName = modified ? String(name.split(separator: "+").last ?? "") : name
+        let text = Array((request["value"] as? String ?? "").utf16)
+        guard op == "type" ? !text.isEmpty && text.count <= 2048 : keys[keyName] != nil else {
+            throw Refusal("Provide an editor key or plain text.")
+        }
+        for pressed in [true, false] {
+            guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
+                  let event = CGEvent(keyboardEventSource: nil, virtualKey: keys[keyName] ?? 0, keyDown: pressed) else {
+                throw Refusal("Focus the Hopper window before using input.")
+            }
+            if modified { event.flags = .maskCommand }
+            if op == "type" && pressed {
+                text.withUnsafeBufferPointer { event.keyboardSetUnicodeString(stringLength: $0.count, unicodeString: $0.baseAddress) }
+            }
+            event.postToPid(pid)
+        }
+    }
+
     private func act(_ request: Row) throws -> Row {
-        let (_, frame) = try refresh()
+        let needsTree = request["token"] != nil || request["expect"] != nil
+        let (_, frame) = try refresh(tree: needsTree)
         guard request["window"] as? String == token else { throw Refusal("Refresh the desktop view.") }
         let op = request["op"] as? String ?? ""
         let original = token
         let expectation = request["expect"] as? Row
         let requested = (request["token"] as? String).flatMap { elements[$0] }
         let expected = (expectation?["token"] as? String).flatMap { elements[$0] }
-        let element = requested ?? expected
-        if request["token"] != nil && (requested == nil || !owned(requested!)) {
+        if request["token"] != nil && (requested.map { owned($0) } != true) {
             throw Refusal("This control is no longer visible.")
         }
+        if expectation != nil && (expected.map { owned($0) } != true) {
+            throw Refusal("The expected control is unavailable.")
+        }
+        let textTarget = (op == "press" || op == "type") ? elementAttribute(app, "AXFocusedUIElement") : nil
+        if op == "type" {
+            guard let textTarget, owned(textTarget),
+                  ["AXTextArea", "AXTextField"].contains(scalar(textTarget, "AXRole") as? String ?? ""),
+                  scalar(textTarget, "AXSubrole") as? String != "AXSecureTextField" else {
+                throw Refusal("Focus an editable control inside the Hopper window.")
+            }
+        }
+        let element = expected ?? requested ?? textTarget.flatMap { owned($0) ? $0 : nil }
         let before = element.flatMap { scalar($0, "AXValue") } as? NSObject
         var method = "ax-action"
         if let requested {
@@ -247,12 +287,15 @@ final class Helper {
         } else if op == "click", let at = request["at"] as? Row {
             try pointer(frame, at)
             method = "input-pointer"
+        } else if op == "press" || op == "type" {
+            try key(request, op)
+            method = "input-key"
         } else {
             throw Refusal("Choose a numbered AX control.")
         }
         invalidate()
         RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.035))
-        _ = try? refresh()
+        _ = try? refresh(tree: needsTree)
         let after = element.flatMap { scalar($0, "AXValue") } as? NSObject
         let changed = before != after
         let verification: Bool
@@ -267,14 +310,14 @@ final class Helper {
             } else { verification = false }
         } else {
             switch op {
-            case "fill", "set": verification = after != nil && after == request["value"] as? NSObject
+            case "fill", "set": verification = after != nil && after == (request["value"] as? NSObject)
             case "choose": verification = requested.map { scalar($0, "AXSelected") as? Bool == true } ?? false
             case "expand", "collapse": verification = requested.map { scalar($0, "AXExpanded") as? Bool == (op == "expand") } ?? false
             case "check": verification = (request["value"] as? Bool).map { (after as? NSNumber)?.boolValue == $0 } ?? changed
             default: verification = changed || token != original
             }
         }
-        return ["dispatched": true, "verified": verification, "method": method, "fallback": method == "input-pointer",
+        return ["dispatched": true, "verified": verification, "method": method, "fallback": method.hasPrefix("input-"),
                 "proof": after as Any? ?? NSNull(), "window": token, "revision": revision]
     }
 
