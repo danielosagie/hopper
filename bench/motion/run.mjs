@@ -74,20 +74,22 @@ const controller = new AbortController();
 process.once('SIGTERM', () => controller.abort());
 process.once('SIGINT', () => controller.abort());
 const signal = controller.signal;
-const planner = values.scripted ? undefined : await modelRunner();
 const probes = new Map(models.map(model => [model, (async () => {
-  if (!planner || values['skip-probe']) return { ready: true };
+  if (values.scripted || values['skip-probe']) return { ready: true };
   const path = join(out, model + '.probe.json');
   if (await exists(path)) {
     const previous = await read(path);
     if (previous.ready || !values['retry-infrastructure']) return previous;
   }
   let probe;
+  const runner = await modelRunner();
   try {
-    const response = await planner.ask(model, 'Reply with only {"ok":true}. Do not use tools.', 300000);
+    const response = await runner.ask(model, 'Reply with only {"ok":true}. Do not use tools.', 300000);
     probe = { ready: response.plan?.ok === true, model, response };
   } catch (error) {
     probe = { ready: false, model, error: error.message };
+  } finally {
+    await runner.close();
   }
   await save(path, probe);
   process.stdout.write(JSON.stringify({ probe }) + '\n');
@@ -120,7 +122,7 @@ function reactions(marks, capture) {
   return { reactionMs: latencies, missed, expired };
 }
 
-async function trial(job, worker, desktop) {
+async function trial(job, worker, desktop, planner) {
   const { task, seed, arm, model } = job;
   const recordVideo = values['record-video'] && resolve(values['record-video']);
   const args = { task: task.id, seed, mode: arm, calibration, recordVideo };
@@ -210,7 +212,7 @@ async function trial(job, worker, desktop) {
 
 let next = 0;
 async function runWorker() {
-  let worker, desktop;
+  let worker, desktop, planner;
   let browserError, desktopError;
   try {
     while (next < jobs.length && !signal.aborted) {
@@ -231,8 +233,9 @@ async function runWorker() {
         try { desktop = await desktopContainer(values.image); } catch (error) { desktopError = error.message; }
       }
       reason ??= task.engine === 'browser' ? browserError : desktopError;
+      if (!reason && !values.scripted) planner ??= await modelRunner();
       const row = reason ? { task: task.id, split: task.split, engine: task.engine, seed, arm, model, infrastructureError: reason } :
-        await trial(job, worker, desktop);
+        await trial(job, worker, desktop, planner);
       if (signal.aborted) break;
       await save(path, row);
       const unusableBrowser = browserError || row.closeError ||
@@ -245,12 +248,11 @@ async function runWorker() {
       process.stdout.write(JSON.stringify({ task: row.task, model, arm, seed, success: row.success, error: row.infrastructureError }) + '\n');
     }
   } finally {
-    await Promise.all([worker?.close(), desktop?.close()]);
+    await Promise.all([worker?.close(), desktop?.close(), planner?.close()]);
   }
 }
 try {
   await Promise.all(Array.from({ length: parallel }, runWorker));
 } finally {
   await Promise.allSettled([...probes.values()]);
-  await planner?.close();
 }
