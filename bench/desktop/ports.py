@@ -18,6 +18,9 @@ HOME = PurePosixPath('/home/user')
 LIMIT = 128 * 1024 * 1024
 METRICS = {
     'compare_table': 'table',
+    'compare_zip_files': 'vscode',
+    'compare_result_files': 'vscode',
+    'check_json_settings': 'vscode',
     'compare_pptx_files': 'slides',
     'evaluate_presentation_fill_to_rgb_distance': 'slides',
     'check_tabstops': 'docs',
@@ -30,7 +33,7 @@ METRICS = {
     'check_saturation_increase_and_structure_sim': 'gimp',
 }
 APPS = {'.xlsx': 'libreoffice', '.ods': 'libreoffice', '.pptx': 'libreoffice', '.odp': 'libreoffice',
-        '.docx': 'libreoffice', '.odt': 'libreoffice', '.txt': 'code', '.xcf': 'gimp',
+        '.docx': 'libreoffice', '.odt': 'libreoffice', '.txt': 'code', '.json': 'code', '.xcf': 'gimp',
         '.jpg': 'gimp', '.jpeg': 'gimp', '.png': 'gimp', '.pdf': 'libreoffice'}
 
 
@@ -134,9 +137,20 @@ def plan(task):
             if app is None:
                 raise ValueError('No file association for this setup')
             opening.append({'type': 'launch', 'app': app, 'args': [path]})
-        elif kind == 'launch' and params['command'][0] in ('gimp', 'vlc', 'libreoffice', 'code'):
+        elif kind == 'launch' and isinstance(params['command'], list) and params['command'][0] in (
+                'gimp', 'vlc', 'libreoffice', 'code', 'nautilus'):
             app, *args = params['command']
-            opening.append({'type': 'launch', 'app': app, 'args': [guest(arg) for arg in args]})
+            flags = {'libreoffice': ('--calc', '--writer', '--impress')}
+            app_args = [arg if arg in flags.get(app, ()) else guest(arg) for arg in args]
+            opening.append({'type': 'launch', 'app': 'file-manager' if app == 'nautilus' else app, 'args': app_args})
+        elif kind in ('command', 'execute') and isinstance(params.get('command'), list):
+            command = params['command']
+            if command[:2] == ['mkdir', '-p'] and len(command) == 3:
+                opening.append({'type': 'mkdir', 'path': guest(command[2])})
+            elif command[0] == 'unzip' and len(command) == 4 and command[2] == '-d':
+                opening.append({'type': 'unzip', 'path': guest(command[1]), 'directory': guest(command[3])})
+            else:
+                raise ValueError('No container setup for ' + kind)
         elif kind in ('activate_window', 'sleep'):
             opening.append(post_step(config))
         else:
@@ -165,6 +179,13 @@ def metric(root, name):
         module = types.ModuleType(package)
         module.__path__ = [str(root.joinpath(*package.split('.')))]
         sys.modules[package] = module
+    if METRICS[name] == 'docs':
+        lazy_ocr = types.ModuleType('easyocr')
+        def reader(*args, **kwargs):
+            del sys.modules['easyocr']
+            return importlib.import_module('easyocr').Reader(*args, **kwargs)
+        lazy_ocr.Reader = reader
+        sys.modules['easyocr'] = lazy_ocr
     module = importlib.import_module('desktop_env.evaluators.metrics.' + METRICS[name])
     return getattr(module, name)
 

@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from itertools import islice
 from pathlib import Path
 import uno
 
@@ -51,13 +52,24 @@ def see(doc, request):
         return [f'{i} paragraph {quoted(text)}' for i, text in enumerate(cursor.getString().splitlines()[:80], 1)]
     if doc.supportsService('com.sun.star.presentation.PresentationDocument'):
         pages = doc.getDrawPages()
-        index = request.get('slide', 1)
+        controller = doc.getCurrentController()
+        current_page = controller.getCurrentPage()
+        active = next((i + 1 for i in range(pages.getCount()) if pages.getByIndex(i) == current_page), 1)
+        index = request.get('slide', active)
         if type(index) is not int or not 1 <= index <= pages.getCount():
             raise ValueError('Slide number is outside the presentation.')
         page = pages.getByIndex(index - 1)
-        return [f'slide {index} of {pages.getCount()}', *[
-            f'{i + 1} shape {quoted(item.ShapeType)} {quoted(getattr(item, "String", ""))}'
-            for i in range(min(80, page.getCount())) if (item := page.getByIndex(i)) is not None]]
+        def shapes(container, prefix=''):
+            for i in range(min(40, container.getCount())):
+                item = container.getByIndex(i)
+                pos, size = item.getPosition(), item.getSize()
+                number = prefix + str(i + 1)
+                yield (f'{number} shape {quoted(item.ShapeType)} {quoted(getattr(item, "String", ""))}'
+                       f' [{pos.X},{pos.Y} {size.Width}x{size.Height}]')
+                if item.ShapeType == 'com.sun.star.drawing.GroupShape':
+                    yield from shapes(item, number + '.')
+        return [f'slide {index} of {pages.getCount()}, active {active}, {page.Width}x{page.Height} in 1/100 mm',
+                *islice(shapes(page), 80)]
     raise ValueError('UNO document type is unavailable.')
 
 
@@ -71,15 +83,42 @@ def act(doc, request):
             raise ValueError('Save the document under the task home.')
         doc.store()
         return not doc.isModified() and local.is_file()
-    if op == 'cell':
+    if op in ('cell', 'cells'):
         if not doc.supportsService('com.sun.star.sheet.SpreadsheetDocument'):
-            raise ValueError('Open a Calc document before editing a cell.')
-        target = cell(sheet(doc, request), request['cell'])
-        value = request['value']
-        if not isinstance(value, str) or len(value) > 2000:
-            raise ValueError('Provide a cell string or formula up to 2000 characters.')
-        target.setFormula(value)
-        return target.getFormula() == value
+            raise ValueError('Open a Calc document before editing cells.')
+        current = sheet(doc, request)
+        start = cell(current, request['cell']).getCellAddress()
+        values = [[request.get('value')]] if op == 'cell' else request.get('values', [])
+        if (not isinstance(values, list) or not 1 <= len(values) <= 80
+                or any(not isinstance(row, list) or not 1 <= len(row) <= 30 or len(row) != len(values[0])
+                       or any(type(item) not in (str, int, float) or len(str(item)) > 2000 for item in row)
+                       for row in values)):
+            raise ValueError('Provide a rectangular grid of up to 80 rows and 30 columns.')
+        formulas = tuple(tuple(str(item) for item in row) for row in values)
+        target = current.getCellRangeByPosition(start.Column, start.Row, start.Column + len(formulas[0]) - 1,
+                                                start.Row + len(formulas) - 1)
+        target.setFormulaArray(formulas)
+        actual = target.getFormulaArray()
+        def equivalent(observed, requested):
+            if isinstance(requested, str):
+                return observed == requested
+            try:
+                return float(observed) == requested
+            except ValueError:
+                return False
+        return all(equivalent(a, b) for got, wanted in zip(actual, values, strict=True)
+                   for a, b in zip(got, wanted, strict=True))
+    if op == 'page':
+        if not doc.supportsService('com.sun.star.presentation.PresentationDocument'):
+            raise ValueError('Open an Impress document before selecting a slide.')
+        pages = doc.getDrawPages()
+        index = request.get('slide')
+        if type(index) is not int or not 1 <= index <= pages.getCount():
+            raise ValueError('Slide number is outside the presentation.')
+        controller = doc.getCurrentController()
+        page = pages.getByIndex(index - 1)
+        controller.setCurrentPage(page)
+        return controller.getCurrentPage() == page
     if op == 'replace':
         if not doc.supportsService('com.sun.star.text.TextDocument'):
             raise ValueError('Open a Writer document before replacing text.')

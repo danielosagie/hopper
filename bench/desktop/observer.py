@@ -9,6 +9,7 @@ import resource
 import socket
 import subprocess
 import time
+from itertools import islice
 from pathlib import Path
 
 import gi
@@ -22,6 +23,8 @@ EVENTS = (
     'object:children-changed', 'object:visible-data-changed', 'object:selection-changed',
 )
 WINDOW_ROLES = {'frame', 'window', 'dialog', 'alert', 'file chooser'}
+MENU_ROLES = {'menu', 'menu item', 'check menu item', 'radio menu item'}
+SELECTION_ROLES = {'list item', 'table cell', 'tree item', 'page tab', 'icon'}
 STATES = (
     'showing', 'visible', 'focused', 'active', 'checked', 'selected', 'expanded',
     'editable', 'enabled', 'defunct',
@@ -91,8 +94,14 @@ def describe(obj, number, parent):
     flags = [name for name in STATES if states is not None and states.contains(getattr(Atspi.StateType, name.upper()))]
     kind = role(obj)
     interfaces = set(optional(obj.get_interfaces, []))
-    data = {'id': number, 'parent': parent, 'role': kind, 'name': compact(optional(obj.get_name)),
-            'states': flags}
+    name = compact(optional(obj.get_name))
+    if not name and kind != 'password text':
+        relations = optional(obj.get_relation_set, [])
+        labels = [relation.get_target(0) for relation in relations
+                  if relation.get_relation_type() == Atspi.RelationType.LABELLED_BY
+                  and relation.get_n_targets()]
+        name = compact(optional(labels[0].get_name)) if labels and labels[0] is not None else ''
+    data = {'id': number, 'parent': parent, 'role': kind, 'name': name, 'states': flags}
     if 'Action' in interfaces:
         action = obj.get_action_iface()
         data['actions'] = [optional(lambda: action.get_action_name(i), '')
@@ -178,10 +187,10 @@ class Observer:
             return ''
 
     def walk(self, root, parent=None):
-        stack = [(root, parent, 0)]
+        queue = collections.deque([(root, parent, 0)])
         visited = set()
-        while stack and len(self.nodes) < LIMIT:
-            obj, parent, depth = stack.pop()
+        while queue and len(self.nodes) < LIMIT:
+            obj, parent, depth = queue.popleft()
             key = obj
             if key in visited or depth > 42 or state(obj, 'defunct'):
                 continue
@@ -199,17 +208,22 @@ class Observer:
             self.child_ids[number] = []
             flags = self.nodes[number]['states']
             if depth == 0 or 'showing' in flags or 'focused' in flags:
-                stack.extend((child, number, depth + 1) for child in reversed(list(children(obj))))
+                slots = LIMIT - len(self.nodes) - len(queue)
+                queue.extend((child, number, depth + 1) for child in islice(children(obj), max(0, slots)))
         return self.numbers.get(root)
 
-    def drop(self, number, forget=True):
+    def drop(self, number):
         for child in self.child_ids.pop(number, []):
-            self.drop(child, forget)
+            self.drop(child)
         self.nodes.pop(number, None)
-        obj = self.objects.pop(number, None)
-        if obj is not None and forget:
-            self.numbers.pop(obj, None)
+        self.objects.pop(number, None)
         self.parents.pop(number, None)
+
+    def prune_numbers(self):
+        if len(self.numbers) > 8 * LIMIT:
+            recent = dict(list(self.numbers.items())[-4 * LIMIT:])
+            recent.update((obj, number) for number, obj in self.objects.items())
+            self.numbers = recent
 
     def replace(self, window, xid):
         then = time.monotonic()
@@ -220,7 +234,6 @@ class Observer:
         self.objects.clear()
         self.parents.clear()
         self.child_ids.clear()
-        self.numbers.clear()
         self.app = ''
         self.pid = None
         self.title = ''
@@ -242,6 +255,7 @@ class Observer:
                 except OSError:
                     pass
         self.publish(self.nodes, [], reset=True)
+        self.prune_numbers()
 
     def publish(self, changed, removed, reset=False):
         if not (changed or removed or reset):
@@ -263,7 +277,7 @@ class Observer:
             self.window_dirty = True
         key = source
         number = self.numbers.get(key)
-        if number is not None or self.window_dirty:
+        if number in self.nodes or self.window_dirty:
             structural = kind.startswith(('object:children-changed', 'object:visible-data-changed',
                                           'object:property-change:accessible-parent'))
             prior = self.dirty.get(key)
@@ -311,16 +325,14 @@ class Observer:
                     if parent is not None:
                         position = self.child_ids[parent].index(number)
                         self.child_ids[parent].remove(number)
-                    self.drop(number, forget=False)
+                    self.drop(number)
                     self.walk(obj, parent)
                     if position is not None and number in self.nodes:
                         self.child_ids[parent].insert(position, self.child_ids[parent].pop())
                     lost = old.keys() - self.nodes.keys()
-                    if lost:
-                        self.numbers = {key: value for key, value in self.numbers.items() if value not in lost}
-                        for item in lost:
-                            changed.pop(item, None)
-                        removed.extend(sorted(lost))
+                    for item in lost:
+                        changed.pop(item, None)
+                    removed.extend(sorted(lost))
                     pending = [number] if number in self.nodes else []
                     while pending:
                         item = pending.pop()
@@ -333,6 +345,7 @@ class Observer:
                 if obj == self.window:
                     self.title = updated['name']
             self.publish(changed, removed)
+            self.prune_numbers()
         if self.revision != before:
             self.latencies.extend(elapsed(start) for _, _, start, _ in dirty.values())
         return GLib.SOURCE_REMOVE
@@ -341,12 +354,17 @@ class Observer:
         flags = row['states']
         named = row['name']
         value = row.get('value', row.get('text', ''))
-        if (row['parent'] is not None and 'showing' not in flags and 'focused' not in flags
-                and not (row['role'] in ('menu', 'menu item') and 'visible' in flags)):
+        parent = self.nodes.get(row['parent'], {})
+        hidden_menu = row['role'] in MENU_ROLES and 'showing' not in flags and 'visible' in flags
+        if row['parent'] is not None and not hidden_menu and 'showing' not in flags and 'focused' not in flags:
             return None
         if not (named or value != '' or row.get('actions') or 'focused' in flags or 'editable' in flags):
             return None
         qualifiers = ' '.join(flag for flag in flags if flag in ('focused', 'checked', 'selected', 'expanded'))
+        if hidden_menu and parent.get('name'):
+            qualifiers = f"closed under {parent['id']} {parent['name']}"
+        elif row['role'] in MENU_ROLES and parent.get('role') in MENU_ROLES and parent.get('name'):
+            qualifiers = f"under {parent['id']} {parent['name']} " + qualifiers
         return ' '.join(str(part) for part in (row['id'], row['role'], named,
                         '= ' + str(value) if value not in (named, '') else '', '[' + qualifiers + ']' if qualifiers else '') if part != '')
 
@@ -376,6 +394,7 @@ class Observer:
                     if line:
                         rendered.append(line)
                     pending.extend(reversed(self.child_ids[number]))
+                rendered.sort(key=lambda line: (' [closed under ' in line, '[focused]' not in line))
                 self.rendered = rendered, fingerprint(rows)
             rendered, result['stateFingerprint'] = self.rendered
             focus = compact(request.get('focus')).casefold()
@@ -417,7 +436,7 @@ class Observer:
             window = self.window_id
             if not self.xid or request.get('window') != window:
                 raise ValueError('Refresh the focused window before acting.')
-            if self.xid != self.active_xid() or self.window is not None and self.window != focused_window():
+            if self.xid != self.active_xid():
                 raise ValueError('Window focus changed. Refresh before acting.')
             number = request.get('id')
             if number is not None and (type(number) is not int or number < 1):
@@ -429,8 +448,12 @@ class Observer:
             if (not isinstance(expect, dict) or set(expect) - {'id', 'name', 'text', 'value', 'state', 'title'}
                     or ('id' in expect and type(expect['id']) is not int)):
                 raise ValueError('Invalid tree expectation.')
-            if number is not None and (obj is None or state(obj, 'defunct') or not state(obj, 'showing')):
+            if number is not None and (obj is None or state(obj, 'defunct')):
                 raise ValueError('The numbered control is unavailable.')
+            if obj is not None and not state(obj, 'showing'):
+                parent = self.nodes.get(before['parent'], {})
+                detail = f" Open {parent['id']} {parent['name']} first." if parent.get('role') in MENU_ROLES else ''
+                raise ValueError('The numbered control is hidden.' + detail)
             if op in ('click', 'fill', 'set') and obj is None and 'at' not in request:
                 raise ValueError('Select a numbered control.')
             if before and before['role'] == 'password text':
@@ -451,7 +474,8 @@ class Observer:
                 if set(expect) <= {'title'}:
                     return bool(expect)
                 candidates = [self.nodes.get(expect['id'], {})] if 'id' in expect else self.nodes.values()
-                return any(all(key in ('title', 'id') or (item in row.get('states', []) if key == 'state'
+                return any(('showing' in row.get('states', []) or 'focused' in row.get('states', []))
+                    and all(key in ('title', 'id') or (item in row.get('states', []) if key == 'state'
                     else row.get(key) == item if key == 'value'
                     else str(item).casefold() in row.get(key, '').casefold())
                     for key, item in expect.items()) for row in candidates)
@@ -463,7 +487,7 @@ class Observer:
 
             def verify():
                 updated = self.nodes.get(number)
-                if obj is not None and self.window_id == window and not state(obj, 'defunct'):
+                if obj is not None and updated is not None and self.window_id == window and not state(obj, 'defunct'):
                     # Some toolkits omit value or editable-text events.
                     if op in ('fill', 'set') or (updated == before and not expect):
                         fresh = describe(obj, number, before['parent'])
@@ -474,7 +498,7 @@ class Observer:
                 if expect:
                     verified = matches() and not matched_before
                 elif op == 'fill':
-                    verified = obj is not None and text_is(obj, value)
+                    verified = updated is not None and self.window_id == window and text_is(obj, value)
                 elif op == 'set':
                     verified = updated is not None and updated.get('value') == value
                 else:
@@ -483,7 +507,7 @@ class Observer:
                          [updated.get(k) for k in ('name', 'text', 'value', 'states')] !=
                          [before.get(k) for k in ('name', 'text', 'value', 'states')])))
                 if verified or time.monotonic() >= end:
-                    done({'verified': verified, 'method': method, 'revision': self.revision,
+                    done({'verified': verified, 'dispatched': True, 'method': method, 'revision': self.revision,
                           'changed': self.revision != revision, 'window': self.window_id})
                     return GLib.SOURCE_REMOVE
                 return GLib.SOURCE_CONTINUE
@@ -498,17 +522,36 @@ class Observer:
         if op == 'click' and 'Action' in interfaces:
             action = obj.get_action_iface()
             names = [optional(lambda: action.get_action_name(i), '') for i in range(optional(action.get_n_actions, 0))]
-            index = next((i for i, name in enumerate(names) if name.casefold() in ('click', 'press', 'activate', 'toggle', 'open')),
+            invoke = ('click', 'press', 'activate', 'toggle', 'open')
+            if role(obj) == 'menu':
+                invoke += ('expand', 'show menu')
+            index = next((i for i, name in enumerate(names) if name.casefold() in invoke),
                          0 if len(names) == 1 and names[0].casefold() not in ('collapse', 'expand', 'show menu') else None)
-            if index is not None and action.do_action(index):
+            if index is not None and optional(lambda: action.do_action(index)):
                 return 'atspi-action'
-        if op == 'fill' and 'EditableText' in interfaces and obj.get_editable_text_iface().set_text_contents(value):
+        if op == 'click' and obj is not None and role(obj) in SELECTION_ROLES:
+            parent = optional(obj.get_parent)
+            selection = optional(parent.get_selection_iface) if parent is not None else None
+            index = optional(obj.get_index_in_parent, -1)
+            if selection is not None and index >= 0 and optional(lambda: selection.select_child(index)):
+                return 'atspi-selection'
+        if op == 'drag':
+            if obj is not None:
+                raise ValueError('Drag takes two screenshot coordinates.')
+            x, y = self.inside(request.get('at'))
+            target_x, target_y = self.inside(request.get('to'))
+            xdotool('mousemove', str(x), str(y), 'mousedown', '1', 'sleep', '0.08',
+                    'mousemove', str(target_x), str(target_y), 'sleep', '0.08', 'mouseup', '1')
+            return 'coordinate-drag'
+        if (op == 'fill' and 'EditableText' in interfaces
+                and optional(lambda: obj.get_editable_text_iface().set_text_contents(value))):
             return 'atspi-text'
         if op == 'set':
             if 'Value' in interfaces and obj.get_value_iface().set_current_value(value):
                 return 'atspi-value'
             raise ValueError('This control does not accept a numeric value through AT-SPI.')
-        focused = obj is None or ('Component' in interfaces and obj.get_component_iface().grab_focus())
+        focused = obj is None or (op != 'click' and 'Component' in interfaces
+                                  and optional(obj.get_component_iface().grab_focus))
         if op in ('click', 'fill', 'key', 'type'):
             if focused and (obj is not None or op in ('key', 'type')):
                 if op == 'fill':
@@ -529,40 +572,54 @@ class Observer:
                 point = request.get('at')
                 if obj is not None and 'Component' in interfaces:
                     box = obj.get_component_iface().get_extents(Atspi.CoordType.SCREEN)
+                    if box.width <= 0 or box.height <= 0:
+                        raise ValueError('The numbered control has no visible bounds.')
                     point = {'x': box.x + box.width // 2, 'y': box.y + box.height // 2}
                 x, y = self.inside(point)
                 xdotool('mousemove', str(x), str(y), 'click', '1')
                 return 'coordinate'
         raise ValueError('The selected action is unavailable.')
 
-    def inside(self, point):
+    def bounds(self):
+        output = subprocess.check_output(['xwininfo', '-id', str(self.xid)], timeout=1, text=True,
+                                         env={**os.environ, 'LC_ALL': 'C'}, stderr=subprocess.DEVNULL)
+        fields = re.search(r'Absolute upper-left X:\s*(-?\d+)\s+Absolute upper-left Y:\s*(-?\d+)', output)
+        width = re.search(r'^\s*Width:\s*(\d+)', output, re.M)
+        height = re.search(r'^\s*Height:\s*(\d+)', output, re.M)
+        if not fields or not width or not height:
+            raise ValueError('The focused window has no visible bounds.')
+        x, y = map(int, fields.groups())
+        width, height = int(width[1]), int(height[1])
+        return max(0, x), max(0, y), min(1280, x + width), min(800, y + height)
+
+    def inside(self, point, bounds=None):
         if not isinstance(point, dict):
             raise ValueError('Provide a point inside the focused window.')
         x, y = point.get('x'), point.get('y')
-        if self.window is not None:
-            rect = self.window.get_component_iface().get_extents(Atspi.CoordType.SCREEN)
-            left, top, width, height = rect.x, rect.y, rect.width, rect.height
-        else:
-            geometry = dict(line.split('=', 1) for line in self.x11_info('getwindowgeometry', '--shell').splitlines() if '=' in line)
-            left, top, width, height = (int(geometry.get(key, 0)) for key in ('X', 'Y', 'WIDTH', 'HEIGHT'))
-        if type(x) is not int or type(y) is not int or not (
-                max(0, left) <= x < min(1280, left + width) and
-                max(0, top) <= y < min(800, top + height)):
+        left, top, right, bottom = bounds or self.bounds()
+        if type(x) is not int or type(y) is not int or not (left <= x < right and top <= y < bottom):
             raise ValueError('Point is outside the focused window.')
         return x, y
 
-    def crop(self, request):
-        point = request.get('region', {})
-        x, y = self.inside(point)
-        width, height = point.get('width'), point.get('height')
-        if type(width) is not int or type(height) is not int or not 1 <= width <= 480 or not 1 <= height <= 360:
-            raise ValueError('Crop must be no larger than 480 by 360 pixels.')
-        self.inside({'x': x + width - 1, 'y': y + height - 1})
-        if request.get('window') != self.window_id or self.xid != self.active_xid():
-            raise ValueError('Refresh the focused window before grounding.')
+    def screenshot(self, request, crop=False):
+        if request.get('window') != self.window_id or not self.xid or self.xid != self.active_xid():
+            raise ValueError('Refresh the focused window before taking a screenshot.')
+        bounds = self.bounds()
+        left, top, right, bottom = bounds
+        region = request.get('region', {'x': left, 'y': top, 'width': right - left, 'height': bottom - top})
+        x, y = self.inside(region, bounds)
+        width, height = region.get('width'), region.get('height')
+        max_width, max_height = (480, 360) if crop else (1280, 800)
+        if type(width) is not int or type(height) is not int or not 1 <= width <= max_width or not 1 <= height <= max_height:
+            raise ValueError(f'Image bounds must fit inside {max_width} by {max_height} pixels.')
+        self.inside({'x': x + width - 1, 'y': y + height - 1}, bounds)
+        kind = 'png' if crop else 'jpeg'
         image = subprocess.check_output(['import', '-window', 'root', '-crop',
-                                         f'{width}x{height}+{x}+{y}', 'png:-'], timeout=4)
-        return {'image': base64.b64encode(image).decode(), 'x': x, 'y': y, 'width': width, 'height': height}
+                                         f'{width}x{height}+{x}+{y}', '-quality', '82', kind + ':-'], timeout=4)
+        if self.xid != self.active_xid():
+            raise ValueError('Window focus changed during capture.')
+        return {'image': base64.b64encode(image).decode(), 'mimeType': 'image/' + kind,
+                'x': x, 'y': y, 'width': width, 'height': height, 'window': self.window_id}
 
     def request(self, request, send):
         try:
@@ -571,8 +628,8 @@ class Observer:
                 send(self.snapshot(request))
             elif op == 'metrics':
                 send(self.metrics())
-            elif op == 'crop':
-                send(self.crop(request))
+            elif op in ('crop', 'screenshot'):
+                send(self.screenshot(request, crop=op == 'crop'))
             elif op == 'act':
                 self.action(request, send)
             else:

@@ -101,22 +101,35 @@ export async function apply(container, row) {
   if (row.type === 'sequence') {
     for (const action of row.actions) await apply(container, action);
   } else if (row.type === 'download') await boundedAsset(container, row.asset, row.path);
-  else if (row.type === 'launch') await docker('exec', '-d', container, guestBench + 'launch.sh', row.app, ...row.args);
+  else if (row.type === 'mkdir') await guest(container, 'mkdir', '-p', '--', row.path);
+  else if (row.type === 'unzip') {
+    await guest(container, '/usr/bin/python3', '-c', [
+      'import sys, zipfile', 'from pathlib import Path', 'archive = zipfile.ZipFile(sys.argv[1])',
+      'target = Path(sys.argv[2]).resolve()', 'entries = archive.infolist()',
+      'assert len(entries) <= 5000 and sum(item.file_size for item in entries) <= 128 * 1024 * 1024',
+      'assert all((target / item.filename).resolve().is_relative_to(target) for item in entries)',
+      'archive.extractall(target)',
+    ].join('\n'), row.path, row.directory);
+  } else if (row.type === 'launch') await docker('exec', '-d', container, guestBench + 'launch.sh', row.app, ...row.args);
   else if (row.type === 'sleep') await delay(row.seconds * 1000);
   else if (row.type === 'key') await code(container, 'key', '--clearmodifiers', row.key);
   else if (row.type === 'type') await code(container, 'type', '--clearmodifiers', '--', row.text);
   else if (row.type === 'activate') {
-    const desktop = await code(container, 'search', '--onlyvisible', '--name', '.*');
     const normalize = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
     const needle = normalize(row.title);
-    for (const id of desktop.split('\n').reverse()) {
-      const title = normalize(await code(container, 'getwindowname', id).catch(() => ''));
-      const gimp = !row.strict && needle === 'gnu image manipulation program' && /(?:^|[ -])gimp$/.test(title);
-      if ((row.strict ? title === needle : title.includes(needle)) || gimp) {
-        await code(container, 'windowactivate', '--sync', id);
-        return;
+    const end = now() + 6000;
+    do {
+      const windows = await code(container, 'search', '--onlyvisible', '--name', '.*').catch(() => '');
+      for (const id of windows.split('\n').reverse().filter(Boolean)) {
+        const title = normalize(await code(container, 'getwindowname', id).catch(() => ''));
+        const gimp = !row.strict && needle === 'gnu image manipulation program' && /(?:^|[ -])gimp$/.test(title);
+        if ((row.strict ? title === needle : title.includes(needle)) || gimp) {
+          await code(container, 'windowactivate', '--sync', id);
+          return;
+        }
       }
-    }
+      await delay(100);
+    } while (now() < end);
     throw Error('Evaluator window unavailable. ' + row.title);
   } else throw Error('Unknown setup step.');
 }

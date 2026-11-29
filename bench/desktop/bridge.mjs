@@ -2,7 +2,7 @@ import { createConnection } from 'node:net';
 import { createInterface } from 'node:readline';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { opendir, lstat, mkdir, realpath, readFile, rename, writeFile } from 'node:fs/promises';
+import { opendir, lstat, mkdir, readdir, realpath, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -125,10 +125,18 @@ const skillRoot = process.env.HOPPER_DESKTOP_SKILLS ?? '/home/hopper/.local/stat
 async function skill(method, request) {
   const view = await native({ method: 'observe', limit: 1 });
   if (!view.app) throw Error('Focus an app first.');
+  const directory = resolve(skillRoot, digest(view.app));
+  if (method === 'skill_get' && request.name === undefined) {
+    const names = await readdir(directory).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+      return [];
+    });
+    return { app: view.app, names: names.filter(name => /^[a-z][a-z0-9-]{0,55}\.json$/.test(name))
+      .sort().slice(0, 60).map(name => name.slice(0, -5)) };
+  }
   if (typeof request.name !== 'string' || !/^[a-z][a-z0-9-]{0,55}$/.test(request.name)) {
     throw Error('Provide a lowercase skill name with optional hyphens.');
   }
-  const directory = resolve(skillRoot, digest(view.app));
   const file = resolve(directory, request.name + '.json');
   if (method === 'skill_get') {
     const plan = JSON.parse(await readFile(file, 'utf8'));
@@ -142,10 +150,27 @@ async function skill(method, request) {
   }
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const plan = { app: view.app, windowFingerprint: view.windowFingerprint, stateFingerprint: view.stateFingerprint, steps };
+  await writeSkill(file, plan);
+  return plan;
+}
+
+async function writeSkill(file, plan) {
   const temp = file + '.' + process.pid + '.' + requestId;
   await writeFile(temp, JSON.stringify(plan) + '\n', { mode: 0o600, flag: 'wx' });
   await rename(temp, file);
-  return plan;
+}
+
+async function seedSkills(plans) {
+  for (const { name, app, steps, stateFingerprint, windowFingerprint } of plans.slice(0, 60)) {
+    if (typeof name !== 'string' || !/^[a-z][a-z0-9-]{0,55}$/.test(name) ||
+        typeof app !== 'string' || app.length > 260 || !Array.isArray(steps) || steps.length > 24 ||
+        steps.some(step => typeof step !== 'string' || step.length > 250) ||
+        ![stateFingerprint, windowFingerprint].every(value => /^[a-f0-9]{24}$/.test(value))) continue;
+    const directory = resolve(skillRoot, digest(app));
+    await mkdir(directory, { recursive: true, mode: 0o700 });
+    await writeSkill(resolve(directory, name + '.json'), { app, steps, stateFingerprint, windowFingerprint });
+  }
+  return {};
 }
 
 async function dispatch(request) {
@@ -168,6 +193,7 @@ async function dispatch(request) {
     return view;
   }
   if (request.method === 'files') return files(request);
+  if (request.method === 'skill_seed') return seedSkills(request.plans);
   if (['skill_get', 'skill_save'].includes(request.method)) return skill(request.method, request);
   if (request.method === 'document') {
     const view = await native({ method: 'observe', limit: 1 });
@@ -179,7 +205,7 @@ async function dispatch(request) {
     return { ...result, ...(request.op && { actMs: +(performance.now() - start).toFixed(3),
       verified: result.verified === true && after.window === view.window }) };
   }
-  if (['act', 'metrics', 'crop'].includes(request.method)) return native(request);
+  if (['act', 'metrics', 'crop', 'screenshot'].includes(request.method)) return native(request);
   throw Error('Unknown desktop method.');
 }
 
