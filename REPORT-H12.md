@@ -35,10 +35,10 @@ The pass column uses scored trials. Attempts include infrastructure failures wit
 | Facebook, Playwright MCP | 20 | 12/20 | 65.40 | 87.81 | 288 | 2,761,769 | 27,629 | $9.855 |
 | Facebook, Playwriter | 20 | 10/20 | 58.31 | 78.14 | 205 | 1,329,189 | 39,572 | $8.465 |
 | Lever, Playwright MCP | 20 | 16/16 | 51.70 | 101.67 | 118 | 1,359,291 | 19,289 | $10.716 |
-| Lever, Playwriter | 0 | 0 scored |  |  |  |  |  |  |
+| Lever, Playwriter | 20 | 20/20 | 26.00 | 30.56 | 69 | 531,766 | 22,596 | $6.899 |
 | Hopper, measured sites pooled | 200 | 98/198 | 0.56 | 17.90 | 0 | 0 | 0 | $0.096 |
 | Playwright MCP, measured sites pooled | 60 | 32/50 | 64.50 | 101.67 | 497 | 4,934,419 | 53,270 | $8.892 |
-| Playwriter, measured sites pooled | 40 | 28/38 | 46.54 | 78.14 | 262 | 1,638,287 | 45,977 | $5.594 |
+| Playwriter, measured sites pooled | 60 | 48/58 | 29.14 | 75.61 | 331 | 2,170,053 | 68,573 | $6.044 |
 
 Ten scored catalog Playwright MCP trials failed the ordered-visit check. The scorer required four ordered document visits even when the answer contained the correct price and title. One infrastructure trial also incurred $0.023 in recorded list cost. The completed Lever trials used the revised form fixture and checks. An earlier prototype used a different question and produced 0 passes in 16 scored trials, so that batch stays out of the table. Playwriter recorded 14 infrastructure failures before the restart and 20 during a setup retry. The initial relay setting appended the port twice. Later trials used an explicit loopback URL. The Playwriter catalog row uses the final cohort. The relay readiness change runs before the timed trial. The cold Facebook cohort uses the same C8 capture and form checks as the 100 replays. The safety checks recorded zero write or commit attempts. [Trial receipts](research/h12/trials.jsonl)
 
@@ -69,4 +69,4 @@ After the catalog replays finished, all 5 of 5 live checks matched the offline r
 
 ## Verification
 
-The test runner used one worker. Bench exit 0, 3 passed, 0 failed, 0 cancelled, 1 skipped. Main has no terminal result after 39 passing checks and 7 observed failures. Docs has no terminal result. The first approval test also timed out at 45 seconds on starting commit `d044e54`. The canvas case requires optional local inputs. WSL recorded sustained disk I/O stalls during the run. The pool had 43.9 GB unallocated at the storage check. The serial approval-test timeouts block the merge and push. The commits remain on `h12`.
+The test runner used one worker. Bench exit 0, 3 passed, 0 failed, 0 cancelled, 1 skipped. Main has no terminal result after 83 passing checks and 9 observed failures. Docs has no terminal result. The first approval test also timed out at 45 seconds on starting commit `d044e54`. The canvas case requires optional local inputs. WSL recorded sustained disk I/O stalls during the run. The pool had 43.9 GB unallocated at the storage check. The serial approval-test timeouts block the merge and push. The commits remain on `h12`. [Verification receipts](research/h12/verification.json)

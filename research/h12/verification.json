@@ -1,0 +1,81 @@
+{
+  "startupCommit": "d044e540b865d0896f5663173b94aaf5b98eef77",
+  "bench": {
+    "exitCode": 0,
+    "totals": {
+      "tests": 4,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1
+    },
+    "passedSoFar": 4,
+    "failures": []
+  },
+  "main": {
+    "exitCode": null,
+    "totals": {},
+    "passedSoFar": 83,
+    "failures": [
+      {
+        "test": "two-step listing and application proposals release exactly one proven POST per adapter",
+        "reason": "'test timed out after 45000ms'"
+      },
+      {
+        "test": "commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route",
+        "reason": "'test timed out after 25000ms'"
+      },
+      {
+        "test": "page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval",
+        "reason": "'test timed out after 30000ms'"
+      },
+      {
+        "test": "a value changed by the approved click handler is refused before the write",
+        "reason": "'test timed out after 15000ms'"
+      },
+      {
+        "test": "approval lifetime ignores wall-clock jumps and restart invalidates an active token",
+        "reason": "'test timed out after 25000ms'"
+      },
+      {
+        "test": "held and in-progress proposals reserve one slot, and rejection or expiry frees it",
+        "reason": "'test timed out after 40000ms'"
+      },
+      {
+        "test": "document-start fixture re-proof uses captured methods and element getters",
+        "reason": "'test timed out after 30000ms'"
+      },
+      {
+        "test": "pairing rejects a listener without the secret and authenticates each frame",
+        "reason": "'test timed out after 30000ms'"
+      },
+      {
+        "test": "startup closes a tab marked in local storage after session storage is empty",
+        "reason": "'test timed out after 30000ms'"
+      }
+    ]
+  },
+  "docs": {
+    "exitCode": null,
+    "totals": {},
+    "passedSoFar": 0,
+    "failures": []
+  },
+  "approval-baseline": {
+    "exitCode": 1,
+    "totals": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 0,
+      "cancelled": 1,
+      "skipped": 0
+    },
+    "passedSoFar": 0,
+    "failures": [
+      {
+        "test": "two-step listing and application proposals release exactly one proven POST per adapter",
+        "reason": "'test timed out after 45000ms'"
+      }
+    ]
+  }
+}
