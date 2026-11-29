@@ -231,7 +231,7 @@ function pending(row) {
   return !row.previous || row.previous.score === null && values['retry-infrastructure'];
 }
 
-const instructions = agentInstructions +
+const instructions = agentInstructions.replace('the seven Hopper browser tools', 'the Hopper browser and benchmark tools') +
   '\nThis benchmark is a batch. Call bench_next first. Read its instruction and first view, then work on that episode. ' +
   'Use the current episode only. Call bench_submit when done or blocked. Call bench_next again and repeat until it says Batch complete. ' +
   'Use tool calls for every submission. Give a final response only after the batch completes.';
@@ -286,7 +286,7 @@ async function runBatch(model, phase, episodes, lane) {
     if (['codex', 'claude'].includes(model.provider)) {
       result = await runAgentSession(model, 'Complete this batch of ' + episodes.length + ' episodes.', {
         tools: benchmarkTools, instructions, invoke, ready, signal,
-        maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, mcpStartupSeconds: 300, step: () => {},
+        maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, benchmarkMcpStartupSeconds: 300, step: () => {},
         start,
       });
     } else {

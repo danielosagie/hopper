@@ -123,7 +123,7 @@ export async function runChatModel(model, prompt, { invoke, step, maxSteps, sign
   return { answer: '', tokens, modelCalls, costUsd: local ? 0 : null, limited: true };
 }
 
-function cliArgs(model, socket, maxSteps, instructions, toolTimeout, mcpStartupSeconds) {
+function cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds) {
   const args = [relay, socket];
   if (model.provider === 'codex') {
     const tomlArgs = args.map(value => JSON.stringify(value)).join(',');
@@ -132,8 +132,9 @@ function cliArgs(model, socket, maxSteps, instructions, toolTimeout, mcpStartupS
       '--disable', 'plugins', '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
       '-c', 'mcp_servers.hopper.command=' + JSON.stringify(process.execPath),
       '-c', 'mcp_servers.hopper.args=[' + tomlArgs + ']',
-      ...(mcpStartupSeconds ? ['-c', 'mcp_servers.hopper.required=true',
-        '-c', 'mcp_servers.hopper.startup_timeout_sec=' + mcpStartupSeconds] : []),
+      ...(benchmarkMcpStartupSeconds ? ['-c', 'mcp_servers.hopper.required=true',
+        '-c', 'mcp_servers.hopper.default_tools_approval_mode="approve"',
+        '-c', 'mcp_servers.hopper.startup_timeout_sec=' + benchmarkMcpStartupSeconds] : []),
       ...(toolTimeout ? ['-c', 'mcp_servers.hopper.tool_timeout_sec=' + toolTimeout] : []), '-m', model.name, '-'];
   }
   const config = { mcpServers: { hopper: { command: process.execPath, args } } };
@@ -143,11 +144,11 @@ function cliArgs(model, socket, maxSteps, instructions, toolTimeout, mcpStartupS
 }
 
 export async function runCliModel(model, prompt, { socket, cwd, signal, ready, step, maxSteps,
-  instructions = agentInstructions, toolTimeout, mcpStartupSeconds }) {
+  instructions = agentInstructions, toolTimeout, benchmarkMcpStartupSeconds }) {
   const env = { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
   for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'HOPPER_OPENAI_API_KEY', 'HOPPER_AGENT_LOCAL_KEY',
     'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL']) delete env[key];
-  const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout, mcpStartupSeconds),
+  const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds),
     { cwd, env, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
   const kill = () => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} };
   signal.addEventListener('abort', kill, { once: true });
