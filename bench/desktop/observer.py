@@ -374,6 +374,11 @@ class Observer:
         limit = request.get('limit', 100)
         if not isinstance(limit, int) or not 1 <= limit <= LIMIT:
             raise ValueError('limit must be between 1 and 600')
+        if not self.nodes and self.xid:
+            title = compact(self.x11_info('getwindowname'))
+            if title and title != self.title:
+                self.title = title
+                self.publish({}, [], reset=True)
         result = {'source': 'atspi', 'revision': self.revision, 'window': self.window_id,
                   'app': self.app, 'title': self.title, 'pid': self.pid, 'nodes': len(self.nodes)}
         if (not request.get('focus') and isinstance(cursor, int)
