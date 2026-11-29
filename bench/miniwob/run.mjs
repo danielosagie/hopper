@@ -187,17 +187,17 @@ if (await exists(batchManifest) && JSON.stringify(await read(batchManifest)) !==
 await atomic(batchManifest, configuration);
 
 let pressure, checkedAt;
-async function hostReady() {
-  while (!controller.signal.aborted) {
+async function hostReady(signal = controller.signal) {
+  while (!signal.aborted) {
     if (!pressure || performance.now() - checkedAt >= configuration.loadCheckMs) {
       checkedAt = performance.now();
       pressure = await hostPressure();
       console.log(JSON.stringify({ event: 'host-pressure', at: new Date().toISOString(), ...pressure }));
     }
     if (!(pressure.load1 > configuration.loadLimit || pressure.swap > 0.9)) return;
-    await sleep(configuration.loadCheckMs, undefined, { signal: controller.signal });
+    await sleep(configuration.loadCheckMs, undefined, { signal });
   }
-  controller.signal.throwIfAborted();
+  signal.throwIfAborted();
 }
 
 const plan = tasks.flatMap(row => (values.smoke ? sample.seeds.slice(0, 2) : sample.seeds).map(seed => ({ ...row, seed })));
@@ -240,7 +240,7 @@ async function runBatch(model, phase, episodes, lane) {
   const batchAbort = new AbortController();
   const signal = AbortSignal.any([controller.signal, batchAbort.signal]);
   const batch = episodeBatch({
-    episodes, worker, judge, signal, prepare: hostReady,
+    episodes, worker, judge, signal, prepare: () => hostReady(signal),
     async record(episode, summary) {
       const { task, type, seed, directory: state, cacheBefore, previous, receipt } = episode;
       if (previous) await atomic(receipt + '.attempt-' + id, previous);
@@ -343,7 +343,13 @@ async function runPass(model, phase) {
       }
       const size = gate && scored.length < gate.episodes ? Math.min(batchSize, gate.episodes - scored.length) : batchSize;
       const batch = remaining.slice(0, size);
-      await runBatch(model, phase, batch, lane);
+      try { await runBatch(model, phase, batch, lane); }
+      catch (error) {
+        if (controller.signal.aborted) return;
+        console.error(model.spec + ' ' + phase + ': ' + error.message);
+        await lane.worker?.close();
+        lane.worker = undefined;
+      }
       if (Number.isFinite((await read(batch[0].receipt).catch(error => {
         if (error.code !== 'ENOENT') throw error;
       }))?.score)) failures = 0;

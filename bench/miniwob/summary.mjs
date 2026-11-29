@@ -58,5 +58,6 @@ if (stop) console.log('\n' + stop.model + ' stopped at ' + stop.scored + ' cold 
 console.log('\n### Session startup by batch\n');
 console.log(table(['Started (UTC)', 'Model', 'Pass', 'Scored / queued', 'Startup (s)', 'First next (s)', 'Error'],
   batches.map(batch => [batch.startedAt, batch.model, batch.phase,
-    (batch.completed ?? 'n/a') + ' / ' + batch.episodes.length, seconds(batch.startupMs), seconds(batch.firstNextMs),
+    (batch.completed ?? records.filter(record => record.batchId === batch.id).length) + ' / ' + batch.episodes.length,
+    seconds(batch.startupMs), seconds(batch.firstNextMs),
     (batch.error ?? '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '\\|')])));

@@ -135,8 +135,11 @@ async function finishTrial(cutoff, timedOut) {
       return page.evaluate(() => {
         // Use the same terminal event as Farama's timer if the browser has not run it yet.
         if (!WOB_DONE_GLOBAL) core.endEpisode(-1, false, 'timed out');
-        return { done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
-          raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON };
+        if (WOB_REWARD_REASON === 'timed out') {
+          return { done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
+            raw_reward: WOB_RAW_REWARD_GLOBAL, reason: WOB_REWARD_REASON };
+        }
+        return { done: false, raw_reward: 0, env_reward: 0, reason: null };
       });
     }
     return { done: false, raw_reward: 0, env_reward: 0, reason: null };
