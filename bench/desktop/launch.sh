@@ -6,7 +6,7 @@ app="$1"
 shift
 case "$app" in
   chrome) exec google-chrome --no-sandbox --no-first-run --disable-background-networking \
-    --remote-debugging-port=9222 --user-data-dir=/home/hopper/.config/google-chrome "$@" ;;
+    --remote-debugging-port=9222 --user-data-dir=/home/hopper/.local/state/hopper/chrome-session "$@" ;;
   code) exec code --no-sandbox --disable-workspace-trust --skip-welcome \
     --remote-debugging-port=9223 --force-renderer-accessibility "$@" ;;
   libreoffice) exec libreoffice --nologo --norestore --nodefault \

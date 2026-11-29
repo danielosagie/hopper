@@ -90,7 +90,9 @@ async function python(name, args) {
 async function source(view, request) {
   const command = await commandLine(view.pid);
   const app = view.app.toLowerCase();
-  if (command.includes('--remote-debugging-port=9222')) return cdp(view, 9222);
+  const executable = command.split(' ', 1)[0].split('/').at(-1);
+  if (command.includes('--remote-debugging-port=9222') || /^(?:google[- ]chrome|chrome|chromium(?:-browser)?)$/.test(app) ||
+      /^(?:chrome|chromium)$/.test(executable)) return cdp(view, 9222);
   if (command.includes('--remote-debugging-port=9223') || app === 'code' || app === 'visual studio code') return cdp(view, 9223);
   if (/soffice|libreoffice/.test(command) || app.startsWith('soffice')) {
     return python('documents.py', { title: view.title, sheet: request.sheet, cell: request.cell, slide: request.slide });
@@ -153,12 +155,15 @@ async function dispatch(request) {
     if (view.error || request.nativeOnly === true) return view;
     try {
       const detail = await source(view, request);
+      if (detail?.error) view.detailError = detail.error;
       if (detail?.view !== undefined) {
         const fingerprint = digest(detail.view);
         view.detail = { ...detail, stateFingerprint: fingerprint };
         if (request.detailFingerprint === fingerprint) delete view.detail.view;
       }
-    } catch {}
+    } catch (error) {
+      view.detailError = String(error.message).slice(0, 320);
+    }
     view.observeMs = +(performance.now() - start).toFixed(3);
     return view;
   }

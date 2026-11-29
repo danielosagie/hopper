@@ -13,12 +13,14 @@ const see = args => bridge.call('observe', { nativeOnly: true, ...args });
 const idFor = (view, name) => Number(view.view.split('\n').find(line => line.includes(name))?.split(' ')[0]);
 async function until(check, observe = see) {
   const deadline = now() + 16000;
+  let view;
   do {
-    const view = await observe();
+    view = await observe();
     if (check(view)) return view;
     await delay(60);
   } while (now() < deadline);
-  throw Error('The expected fixture window did not appear.');
+  throw Error('The expected fixture observation did not appear. ' +
+    JSON.stringify({ title: view?.title, app: view?.app, source: view?.detail?.source, error: view?.detailError ?? view?.error }));
 }
 
 try {

@@ -199,7 +199,11 @@ def asset_digest(path):
 
 def run(root, mode, args):
     sample = json.loads((HERE / 'sample.json').read_text())
-    if subprocess.check_output(['git', '-C', root, 'rev-parse', 'HEAD'], text=True).strip() != sample['upstream']:
+    head_file = root / '.git/HEAD'
+    head = head_file.read_text().strip() if head_file.is_file() else ''
+    if not re.fullmatch(r'[0-9a-f]{40}', head):
+        head = subprocess.check_output(['git', '-C', root, 'rev-parse', 'HEAD'], text=True).strip()
+    if head != sample['upstream']:
         raise ValueError('Check out the frozen OSWorld revision')
     if mode == 'inventory':
         result = []

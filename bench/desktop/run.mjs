@@ -200,8 +200,9 @@ if (!freeze || frozen !== await readFile(join(bench, 'sample.json'), 'utf8')) th
 const commit = (await execute('git', ['rev-parse', 'HEAD'], gitOptions)).stdout.trim();
 const schemaPath = join(directory, 'action.schema.json');
 await writeFile(schemaPath, JSON.stringify(schema));
-const ports = (mode, ...args) => execute(values.evaluator, [join(bench, 'ports.py'), resolve(values.upstream), mode, ...args],
-  { ...options, timeout: 150000 }).then(({ stdout }) => JSON.parse(stdout.trim().split('\n').at(-1)));
+const ports = (mode, ...args) => execute(mode === 'evaluate' ? values.evaluator : 'python3',
+  [join(bench, 'ports.py'), resolve(values.upstream), mode, ...args],
+  { ...options, timeout: 300000 }).then(({ stdout }) => JSON.parse(stdout.trim().split('\n').at(-1)));
 const inventory = await ports('inventory');
 const tasks = inventory.filter(row => row.eligible && (!values.task || values.task.includes(row.id)));
 if (!tasks.length) throw Error('No eligible tasks selected.');

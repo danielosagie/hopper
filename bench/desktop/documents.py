@@ -46,7 +46,8 @@ def see(doc, request):
     if doc.supportsService('com.sun.star.text.TextDocument'):
         cursor = doc.Text.createTextCursor()
         cursor.gotoStart(False)
-        cursor.goRight(6000, True)
+        if not cursor.goRight(6000, True):
+            cursor.gotoEnd(True)
         return [f'{i} paragraph {quoted(text)}' for i, text in enumerate(cursor.getString().splitlines()[:80], 1)]
     if doc.supportsService('com.sun.star.presentation.PresentationDocument'):
         pages = doc.getDrawPages()
