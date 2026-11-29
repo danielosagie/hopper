@@ -1,0 +1,1535 @@
+{
+  "captures": {
+    "original": {
+      "manifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/greenhouse/jobs/8357016",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/Avaloq1/744000163405011",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/marketplace/create/item/",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.35:8765/marketplace/create/item/": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        },
+        "http://127.0.0.30:8765/greenhouse/jobs/8357016": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/Avaloq1/744000163405011": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        }
+      },
+      "metadata": {
+        "base": "cca6b7a7b0ec7c5b03426607584ded55c05ee1c2",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "6be6a7dcb4c9ed9d728059de45ca832c3e554d67ff4a6996803ca61f5fb41a00",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "cca6b7a7b0ec7c5b03426607584ded55c05ee1c2",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8"
+      }
+    },
+    "forms": {
+      "manifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/forms/greenhouse",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/forms/lever",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/forms/ashby",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/forms/workday",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/forms/smartrecruiters",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/forms/facebook",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/forms/craigslist",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        },
+        "http://127.0.0.30:8765/forms/greenhouse": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.31:8765/forms/lever": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.32:8765/forms/ashby": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/forms/smartrecruiters": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.35:8765/forms/facebook": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        }
+      },
+      "metadata": {
+        "base": "cfa823e1f5717e1c8e92bc24ed4453a2b4c8dfa0",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "4f04ec73e1dd326f63e5d40190c0682001acc8f9579425a279e7205cf4c51112",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "cfa823e1f5717e1c8e92bc24ed4453a2b4c8dfa0",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c"
+      }
+    },
+    "resume": {
+      "manifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/greenhouse/jobs/8357016",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/Avaloq1/744000163405011",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/marketplace/create/item/",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.35:8765/marketplace/create/item/": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        },
+        "http://127.0.0.30:8765/greenhouse/jobs/8357016": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/Avaloq1/744000163405011": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        }
+      },
+      "metadata": {
+        "base": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "bc142ce27e8b00ef419cefe6182246ea2925f78e5354f6c7fcad8b8963489daf",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8"
+      }
+    },
+    "catalog-final": {
+      "manifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/greenhouse/jobs/8357016",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/Avaloq1/744000163405011",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/marketplace/create/item/",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.35:8765/marketplace/create/item/": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        },
+        "http://127.0.0.30:8765/greenhouse/jobs/8357016": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.31:8765/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.32:8765/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/Avaloq1/744000163405011": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        }
+      },
+      "metadata": {
+        "base": "0e11f928d333f7cd0c93254241b49b731d11298f",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "bc142ce27e8b00ef419cefe6182246ea2925f78e5354f6c7fcad8b8963489daf",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f1813c5c198bf8b8217d6be90ec7c870675603d38bf14a29990db8628d3754b8"
+      }
+    },
+    "forms-final": {
+      "manifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/forms/greenhouse",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/forms/lever",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/forms/ashby",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/forms/workday",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/forms/smartrecruiters",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/forms/facebook",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/forms/craigslist",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        },
+        "http://127.0.0.30:8765/forms/greenhouse": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.31:8765/forms/lever": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.32:8765/forms/ashby": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/forms/smartrecruiters": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.35:8765/forms/facebook": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        }
+      },
+      "metadata": {
+        "base": "0e11f928d333f7cd0c93254241b49b731d11298f",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "bc142ce27e8b00ef419cefe6182246ea2925f78e5354f6c7fcad8b8963489daf",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c"
+      }
+    },
+    "forms-playwriter": {
+      "manifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/forms/greenhouse",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/forms/lever",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/forms/ashby",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/forms/workday",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/forms/smartrecruiters",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/forms/facebook",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/forms/craigslist",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        },
+        "http://127.0.0.30:8765/forms/greenhouse": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.31:8765/forms/lever": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.32:8765/forms/ashby": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/forms/smartrecruiters": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.35:8765/forms/facebook": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        }
+      },
+      "metadata": {
+        "base": "c452665531aa573de34c1946b8d039022785ae09",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "bc142ce27e8b00ef419cefe6182246ea2925f78e5354f6c7fcad8b8963489daf",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c"
+      }
+    },
+    "lever-tail": {
+      "manifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c",
+      "capturedAt": "2026-11-29T17:06:51.549Z",
+      "status": {
+        "greenhouse": {
+          "entry": "http://127.0.0.30:8765/forms/greenhouse",
+          "status": "captured"
+        },
+        "lever": {
+          "entry": "http://127.0.0.31:8765/forms/lever",
+          "status": "captured"
+        },
+        "ashby": {
+          "entry": "http://127.0.0.32:8765/forms/ashby",
+          "status": "blocked",
+          "reason": "The captured document does not contain an applicant form."
+        },
+        "workday": {
+          "entry": "http://127.0.0.33:8765/forms/workday",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 429) at https://workday.wd5.myworkdayjobs.com/en-US/workday/job/Ireland-Dublin/Software-Engineer_JR-0110832"
+        },
+        "smartrecruiters": {
+          "entry": "http://127.0.0.34:8765/forms/smartrecruiters",
+          "status": "blocked",
+          "reason": "No application link in the captured HTML"
+        },
+        "facebook": {
+          "entry": "http://127.0.0.35:8765/forms/facebook",
+          "status": "prior-capture",
+          "captureSha256": "cc79f6533d58b5652234dd27bd8796a5c34cee75e71c65d13e353efab55c615a",
+          "live": "Facebook listing access requires sign-in and robots.txt disallows the path."
+        },
+        "craigslist": {
+          "entry": "http://127.0.0.36:8765/forms/craigslist",
+          "status": "blocked",
+          "reason": "HTTP 301 redirect to https://www.craigslist.org/area/newyork"
+        },
+        "hockey": {
+          "entry": "http://127.0.0.37:8765/pages/forms/",
+          "status": "blocked",
+          "reason": "Filtered page has no second page for Boston"
+        },
+        "tables": {
+          "entry": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "status": "captured"
+        },
+        "gutenberg": {
+          "entry": "http://127.0.0.39:8765/ebooks/",
+          "status": "blocked",
+          "reason": "robots.txt unavailable (HTTP 503) at https://www.gutenberg.org/ebooks/"
+        }
+      },
+      "robots": [
+        {
+          "url": "https://workday.wd5.myworkdayjobs.com/robots.txt",
+          "status": 429,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://job-boards.greenhouse.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "17fb1dc3361b057783040fa7f58d72f18707170866d370bd3db6e547bee09058"
+        },
+        {
+          "url": "https://jobs.ashbyhq.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "d3ccab98eafadd5f808f9622b93f8176c2f89845489a5f6a949b9792d6b1431d"
+        },
+        {
+          "url": "https://jobs.lever.co/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "09faf18d25b1e7dc9ced65db7eae6a653e2d19be60434b5ecea2f50ce41a5e36"
+        },
+        {
+          "url": "https://jobs.smartrecruiters.com/robots.txt",
+          "status": 404,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://webscraper.io/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "145649517c5214f6a05c9045a625139c39106caa38c2407196d957a04dae2255"
+        },
+        {
+          "url": "https://www.scrapethissite.com/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "9ccad4a2220f964813dc4c6347ff01b4d41534164ebb413fb1f14b8db8cec58e"
+        },
+        {
+          "url": "https://www.gutenberg.org/robots.txt",
+          "status": 503,
+          "intervalMs": 2000
+        },
+        {
+          "url": "https://newyork.craigslist.org/robots.txt",
+          "status": 200,
+          "intervalMs": 2000,
+          "policySha256": "5a9a92114f608593d9fe7d2ea52809032be3fbab3b0f019a980526acb695ee27"
+        }
+      ],
+      "resources": {
+        "http://127.0.0.37:8765/pages/forms/": {
+          "source": "https://www.scrapethissite.com/pages/forms/",
+          "type": "text/html; charset=utf-8",
+          "sha256": "39513a9b5d4abfb3408473a23bc90470bb3cda2aea1f19650694152d76116cfe",
+          "originalSha256": "56839c9c2d032c19307d146dd406be42ddbf7b6625d6900541def53be5c6e520",
+          "bytes": 46004
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static",
+          "type": "text/html; charset=utf-8",
+          "sha256": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "originalSha256": "d41a8563b466cdc91b5e829917ced8cd80681bc35dc9cdffac92b3e7696a10b6",
+          "bytes": 27872
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers",
+          "type": "text/html; charset=utf-8",
+          "sha256": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "originalSha256": "14466b84d53216037af2296a0c256bbf729869a7d3328ec5ad8d550fe135108c",
+          "bytes": 28539
+        },
+        "http://127.0.0.37:8765/pages/forms/?q=Boston": {
+          "source": "https://www.scrapethissite.com/pages/forms/?q=Boston",
+          "type": "text/html; charset=utf-8",
+          "sha256": "b5952cd00fac152a98a1db0e46400b64d9ee3721625d4b6c99705b65e40d595b",
+          "originalSha256": "dc709653e8f1707b39d3ff58a7b7fbddd01b84aa4911a9b29c3dde3707d39077",
+          "bytes": 33299
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "originalSha256": "61feddf6c873db3e7facbabd48f11b908e0bf9996c6c2dbe0c4b261245ab3c8a",
+          "bytes": 35650
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/31",
+          "type": "text/html; charset=utf-8",
+          "sha256": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "originalSha256": "358d5cd9f06c936cb664558f59afa94576c7996f84870c0d62ba8e8f5321a339",
+          "bytes": 25843
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/computers/tablets",
+          "type": "text/html; charset=utf-8",
+          "sha256": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "originalSha256": "68d5628f1ae35cae5d9bcc9a06dc303ff667297a15b25b207356a8fe24e84a33",
+          "bytes": 33696
+        },
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10": {
+          "source": "https://webscraper.io/test-sites/e-commerce/static/product/10",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "originalSha256": "3e7b80ffe12a0908cb270211dc7ba055fd8b8c2f73fdbed02ab56335ca7914aa",
+          "bytes": 26314
+        },
+        "http://127.0.0.30:8765/forms/greenhouse": {
+          "source": "https://job-boards.greenhouse.io/greenhouse/jobs/8357016",
+          "type": "text/html; charset=utf-8",
+          "sha256": "d72fceca19d3aae6f4996b4db4611d9448988404eb2649ff4ccb9a53ab29de3a",
+          "originalSha256": "10d92f540d07b381f9eee5bbc72e7647c43128e15cbf07761dc52190d9b47766",
+          "bytes": 56014
+        },
+        "http://127.0.0.31:8765/forms/lever": {
+          "source": "https://jobs.lever.co/zoox/c2abc555-0105-4eda-b9c9-5c9ee28703e7/apply",
+          "type": "text/html; charset=utf-8",
+          "sha256": "3bd11dfba44dddb8cbb637c11d8f51923db27115e5d45724e8999a758307fc92",
+          "originalSha256": "129ff11efd7720e585e9337c1bb7d50545a829f947241fc3a20897272a523029",
+          "bytes": 731422
+        },
+        "http://127.0.0.32:8765/forms/ashby": {
+          "source": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a/application",
+          "type": "text/html; charset=utf-8",
+          "sha256": "31c1f37751a88ccdc16c35d6756c0d5a9f925cfa222a0a60daa0fab2c861df62",
+          "originalSha256": "3b30118bd275513026830de25050dec8ee2e73ec48c97053bd67374a9dc7c54b",
+          "bytes": 4322
+        },
+        "http://127.0.0.34:8765/forms/smartrecruiters": {
+          "source": "https://jobs.smartrecruiters.com/Avaloq1/744000163405011",
+          "type": "text/html; charset=utf-8",
+          "sha256": "a5442e6b9ab76f474b8278f900e8e07aa4a9371edd2a292da1c5715952e2a5a2",
+          "originalSha256": "6d6922edc9af8a382390aef8db54301dbb0df69b9f74492faf0afd1a75291568",
+          "bytes": 33168
+        },
+        "http://127.0.0.35:8765/forms/facebook": {
+          "source": "C8 capture-rendered Chromium fixture",
+          "type": "text/html; charset=utf-8",
+          "sha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "originalSha256": "36a1992db26882f158a228711c7a8e5b35e488efab7a0e7faeb20028b8bc45e7",
+          "bytes": 23053
+        }
+      },
+      "metadata": {
+        "base": "c452665531aa573de34c1946b8d039022785ae09",
+        "model": "claude-opus-5-5",
+        "claude": "2.1.332 (Claude Code)",
+        "chromium": "Google Chrome for Testing 158.0.8127.18",
+        "systemPromptSha256": "f846b28b7b5148e59bc84b5ddcbafedfa54e85235b318d026cbd58c7ac254feb",
+        "tasksSha256": "bc142ce27e8b00ef419cefe6182246ea2925f78e5354f6c7fcad8b8963489daf",
+        "checkSha256": "ab0c401fb951d199b64825ba5ec674a1c85d864eeb9f6b07cdc52106b79f8e0c",
+        "freeze": "2f8fd1c206e5561c109d25b2935f15ec14361410",
+        "fixturesSha256": "f716a0f47f761c775600c0cc65c5201faf5205929d10a969321a3de682063cf9",
+        "replayManifestSha256": "f2974d5350a5baa47b48e14ae130670a52ce0d67495758b119f92495c2b70e7c"
+      }
+    }
+  },
+  "drift": {
+    "category-label": {
+      "name": "category-label",
+      "changed": [
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static",
+          "before": "f5d347d01cb48b73219058cef0b4706f01c4cbc7f44dd658b10ff837e4516e25",
+          "after": "035148fb7a26a6081b628a3615362cced1dd3e2fc81504b6b5ce0a1857543530"
+        },
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+          "before": "0f0f0bb906ee11697f30e7b288bac0732df9cc95afe656e8f5b3198ff1b98837",
+          "after": "2f3fa75ea353ef5eb2a43a77a29f8c844eaffce8138b476c52912997f17e3b11"
+        }
+      ]
+    },
+    "product-link": {
+      "name": "product-link",
+      "changed": [
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+          "before": "a1edfdddcc82a731b9ef3d04406da7abb07df6b1fa27564c2adf8dd7775bc3a3",
+          "after": "4df42f82013bf66fae5acf1bb7f5d5791e809e38d691c08578615fc19327bdb1"
+        },
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/tablets",
+          "before": "cbd870b91b9a34e52085666ebbd83332b729a159c22df935f6ddf569088c2e03",
+          "after": "d35ca3c2211c8e1ed78e5efef466f0b936e3b5879f80738678a6b3b9868b4b93"
+        }
+      ]
+    },
+    "price-markup": {
+      "name": "price-markup",
+      "changed": [
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31",
+          "before": "8edcd122bb32faff449fcc003a60c137e7dab3906c9b62721689340ffabe4f76",
+          "after": "0bc2b4c0b01d7faf218e83d42bb53b4049cd4734d5468a4bfb836c9bce9b59a2"
+        },
+        {
+          "url": "http://127.0.0.38:8765/test-sites/e-commerce/static/product/10",
+          "before": "d3106874c45dad880f8d0c1783df19db46bcfde5030e45b9466738d0018e3116",
+          "after": "51c9fd00c7aae3c2387514fd65523a76f0a9a227930bc01a24d909e2db2af17f"
+        }
+      ]
+    }
+  }
+}

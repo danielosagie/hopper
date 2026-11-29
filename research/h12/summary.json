@@ -1,0 +1,578 @@
+{
+  "catalog-hopper": {
+    "recorded": 100,
+    "eligible": 98,
+    "passed": 98,
+    "medianMs": 1607.5,
+    "p95Ms": 26922,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "catalog-playwright": {
+    "recorded": 20,
+    "eligible": 14,
+    "passed": 4,
+    "medianMs": 67923.0,
+    "p95Ms": 119116,
+    "totals": {
+      "modelCalls": 91,
+      "inputTokens": 813359,
+      "outputTokens": 6352,
+      "listCostUsd": 0.7603178
+    },
+    "usdPer100": 5.430841428571428,
+    "infrastructureUsd": 0.022896000000000003,
+    "writeAttemptTrials": 0
+  },
+  "catalog-playwriter-first": {
+    "recorded": 14,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "catalog-playwriter-invalid-url": {
+    "recorded": 20,
+    "eligible": 4,
+    "passed": 4,
+    "medianMs": 22962.0,
+    "p95Ms": 44848,
+    "totals": {
+      "modelCalls": 12,
+      "inputTokens": 62047,
+      "outputTokens": 1280,
+      "listCostUsd": 0.1394616
+    },
+    "usdPer100": 3.4865399999999998,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "catalog-playwriter": {
+    "recorded": 20,
+    "eligible": 18,
+    "passed": 18,
+    "medianMs": 13269.0,
+    "p95Ms": 65126,
+    "totals": {
+      "modelCalls": 57,
+      "inputTokens": 309098,
+      "outputTokens": 6405,
+      "listCostUsd": 0.4328782
+    },
+    "usdPer100": 2.404878888888889,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "lever-playwright": {
+    "recorded": 20,
+    "eligible": 16,
+    "passed": 16,
+    "medianMs": 51696.0,
+    "p95Ms": 101675,
+    "totals": {
+      "modelCalls": 118,
+      "inputTokens": 1359291,
+      "outputTokens": 19289,
+      "listCostUsd": 1.7146284
+    },
+    "usdPer100": 10.7164275,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "lever-playwriter-first": {
+    "recorded": 2,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "lever-playwright-prototype": {
+    "recorded": 20,
+    "eligible": 16,
+    "passed": 0,
+    "medianMs": 67982.5,
+    "p95Ms": 131067,
+    "totals": {
+      "modelCalls": 103,
+      "inputTokens": 1196896,
+      "outputTokens": 19193,
+      "listCostUsd": 1.6275734
+    },
+    "usdPer100": 10.17233375,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "facebook-hopper": {
+    "recorded": 100,
+    "eligible": 100,
+    "passed": 0,
+    "medianMs": 287.0,
+    "p95Ms": 965,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "facebook-diagnostic": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 2505.5,
+    "p95Ms": 3843,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "facebook-playwright": {
+    "recorded": 20,
+    "eligible": 20,
+    "passed": 12,
+    "medianMs": 65404.0,
+    "p95Ms": 87805,
+    "totals": {
+      "modelCalls": 288,
+      "inputTokens": 2761769,
+      "outputTokens": 27629,
+      "listCostUsd": 1.9710848
+    },
+    "usdPer100": 9.855424000000001,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "facebook-playwriter": {
+    "recorded": 20,
+    "eligible": 20,
+    "passed": 10,
+    "medianMs": 58307.0,
+    "p95Ms": 78145,
+    "totals": {
+      "modelCalls": 205,
+      "inputTokens": 1329189,
+      "outputTokens": 39572,
+      "listCostUsd": 1.6930004
+    },
+    "usdPer100": 8.465002,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "lever-playwriter": {
+    "recorded": 0,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "catalog-live-first": {
+    "recorded": 5,
+    "eligible": 5,
+    "passed": 1,
+    "medianMs": 25563,
+    "p95Ms": 33521,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "catalog-live": {
+    "recorded": 5,
+    "eligible": 5,
+    "passed": 5,
+    "medianMs": 9918,
+    "p95Ms": 10795,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-changed": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 2094.5,
+    "p95Ms": 3073,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-repaired": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 2302.5,
+    "p95Ms": 4038,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-repaired-retry": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 1,
+    "medianMs": 6734.5,
+    "p95Ms": 8720,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-verify-warm": {
+    "recorded": 6,
+    "eligible": 6,
+    "passed": 6,
+    "medianMs": 939.5,
+    "p95Ms": 8788,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-verify-first": {
+    "recorded": 0,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "category-label-verify-retry": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 1,
+    "medianMs": 4599.0,
+    "p95Ms": 8386,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-changed": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 3878.0,
+    "p95Ms": 6743,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-repaired": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 2024.5,
+    "p95Ms": 3728,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-repaired-retry": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 1,
+    "medianMs": 4864.5,
+    "p95Ms": 8959,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-verify-warm": {
+    "recorded": 6,
+    "eligible": 6,
+    "passed": 5,
+    "medianMs": 905.5,
+    "p95Ms": 5705,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-verify-first": {
+    "recorded": 0,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "product-link-verify-retry": {
+    "recorded": 0,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-changed": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 3753.0,
+    "p95Ms": 6225,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-repaired": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 1,
+    "medianMs": 3313.5,
+    "p95Ms": 5351,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-repaired-retry": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 1,
+    "medianMs": 5112.5,
+    "p95Ms": 7937,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-verify-warm": {
+    "recorded": 6,
+    "eligible": 6,
+    "passed": 6,
+    "medianMs": 2130.5,
+    "p95Ms": 5888,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-verify-first": {
+    "recorded": 2,
+    "eligible": 2,
+    "passed": 0,
+    "medianMs": 7446.0,
+    "p95Ms": 8131,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "price-markup-verify-retry": {
+    "recorded": 0,
+    "eligible": 0,
+    "passed": 0,
+    "medianMs": null,
+    "p95Ms": null,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": null,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "pooled-hopper": {
+    "recorded": 200,
+    "eligible": 198,
+    "passed": 98,
+    "medianMs": 561.0,
+    "p95Ms": 17902,
+    "totals": {
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "listCostUsd": 0
+    },
+    "usdPer100": 0.0,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  },
+  "pooled-playwright": {
+    "recorded": 60,
+    "eligible": 50,
+    "passed": 32,
+    "medianMs": 64496.0,
+    "p95Ms": 101675,
+    "totals": {
+      "modelCalls": 497,
+      "inputTokens": 4934419,
+      "outputTokens": 53270,
+      "listCostUsd": 4.4460310000000005
+    },
+    "usdPer100": 8.892062000000001,
+    "infrastructureUsd": 0.022896000000000003,
+    "writeAttemptTrials": 0
+  },
+  "pooled-playwriter": {
+    "recorded": 40,
+    "eligible": 38,
+    "passed": 28,
+    "medianMs": 46537.5,
+    "p95Ms": 78145,
+    "totals": {
+      "modelCalls": 262,
+      "inputTokens": 1638287,
+      "outputTokens": 45977,
+      "listCostUsd": 2.1258786
+    },
+    "usdPer100": 5.594417368421053,
+    "infrastructureUsd": 0,
+    "writeAttemptTrials": 0
+  }
+}
