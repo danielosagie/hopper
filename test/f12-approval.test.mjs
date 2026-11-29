@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { beforeEach, test } from 'node:test';
 import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { pause } from '../src/timing.mjs';
 import { testExtension } from './support/extension.mjs';
+import { readyFixture } from './support/ready-fixture.mjs';
 
 const listing = { title: 'Fixture shirt', description: 'Synthetic listing', price: 35 };
 const application = { first: 'Taylor', last: 'Fixture', email: 'applicant@example.test', website: 'https://example.test/' };
@@ -48,19 +48,11 @@ async function compiler(t, options = {}) {
   return { server, client, approve, url, authorization, token, async pair() { return extension = await testExtension(server); } };
 }
 
-const setup = new Map();
-const ready = new WeakMap();
-beforeEach(async t => {
-  const { config, pair } = setup.get(t.name);
+const approvalTest = readyFixture(async (t, { config, pair }) => {
   const fixture = await compiler(t, config);
   if (pair) fixture.extension = await fixture.pair();
-  ready.set(t, fixture);
+  return fixture;
 });
-
-function approvalTest(name, { timeout, config, pair }, run) {
-  setup.set(name, { config, pair });
-  test(name, { timeout }, t => run(ready.get(t)));
-}
 
 approvalTest('two-step listing and application proposals release exactly one proven POST per adapter',
   { timeout: 45000, pair: true }, async ({ server, client, approve, url, authorization, token, extension }) => {

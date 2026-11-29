@@ -12,6 +12,7 @@ import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { pause } from '../src/timing.mjs';
 import { testExtension } from './support/extension.mjs';
+import { readyFixture } from './support/ready-fixture.mjs';
 
 const listing = { title: 'Fixture shirt', description: 'Synthetic listing', price: 35 };
 const publicUrl = 'https://fixture.invalid/engineer';
@@ -34,15 +35,15 @@ async function testServer(t, options = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'fc-f13-'));
   const config = { model: false, migrate: false, port: 0, directory, approvalFixtures: true,
     resolveEntry: () => ({ html: form }), admitNavigation: async () => ({ allowed: true }), ...options };
-  const server = await startServer(config);
-  let extension, restarted;
+  let server, extension, restarted;
   t.after(async () => {
     try { await extension?.close(); }
     finally {
-      await Promise.all([server.close(), restarted?.close()]);
-      await rm(directory, { recursive: true, force: true });
+      try { await Promise.all([server?.close(), restarted?.close()]); }
+      finally { await rm(directory, { recursive: true, force: true }); }
     }
   });
+  server = await startServer(config);
   const token = (await readFile(server.tokenPath, 'utf8')).trim();
   const approver = (await readFile(server.approverTokenPath ?? server.tokenPath, 'utf8')).trim();
   const client = createClient({ baseUrl: server.url, token });
@@ -67,6 +68,17 @@ async function testServer(t, options = {}) {
   };
 }
 
+const approvalTest = readyFixture(async (t, { config, pair, dashboard }) => {
+  const fixture = await testServer(t, config);
+  if (pair) fixture.extension = await fixture.pair();
+  if (dashboard) {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    fixture.dashboard = browser;
+  }
+  return fixture;
+});
+
 test('approval requires a private credential distinct from API and pairing tokens', async t => {
   const { server, client, fill, token, approver, request, approval } = await testServer(t);
   const { proposal } = await fill();
@@ -84,17 +96,16 @@ test('approval requires a private credential distinct from API and pairing token
   assert.ok(!JSON.stringify(await client.runs.get(proposal.id)).includes(approver));
 });
 
-test('dashboard reviews all field values and the full page before it can commit', { timeout: 30000 }, async t => {
-  const { server, fill, token, approver } = await testServer(t, { approvalFixtures: {
+approvalTest('dashboard reviews all field values and the full page before it can commit', {
+  timeout: 30000, dashboard: true, config: { approvalFixtures: {
     script: `document.querySelector('main').style.minHeight = '1200px';
       document.querySelector('#fixture-second').style.cssText = 'padding: 32px; font: 22px system-ui';
       for (const element of document.querySelectorAll('#fixture-second label, #fixture-commit')) {
         element.style.cssText = 'display: block; margin: 18px 0';
       }`,
-  } });
+  } },
+}, async ({ server, fill, token, approver, dashboard: browser }) => {
   const { proposal } = await fill();
-  const browser = await chromium.launch();
-  t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1200, height: 1100 } });
   await page.addInitScript(value => sessionStorage.setItem('hopper-dashboard-token', value), token);
   await page.goto(server.url + '/#runs/' + proposal.id);
@@ -167,8 +178,8 @@ test('commit rejects changes to the persisted proof and document, including upda
   }
 });
 
-test('approval lifetime ignores wall-clock jumps and restart invalidates an active token', { timeout: 25000 }, async t => {
-  const { client, fill, approve, restart } = await testServer(t, { approvalTtlMs: 2000 });
+approvalTest('approval lifetime ignores wall-clock jumps and restart invalidates an active token',
+  { timeout: 25000, config: { approvalTtlMs: 2000 } }, async ({ client, fill, approve, restart }, t) => {
   const now = Date.now.bind(Date);
   const forward = await fill();
   const first = await approve(forward.proposal.id);
@@ -202,9 +213,9 @@ test('public dry fill and do return the commit refusal without a proposal or app
   }
 });
 
-test('held and in-progress proposals reserve one slot, and rejection or expiry frees it', { timeout: 40000 }, async t => {
-  const { server, client, fill, approve, approval, pair } = await testServer(t, { approvalTtlMs: 1200, proposalHoldMs: 4000 });
-  await pair();
+approvalTest('held and in-progress proposals reserve one slot, and rejection or expiry frees it', {
+  timeout: 40000, pair: true, config: { approvalTtlMs: 1200, proposalHoldMs: 4000 },
+}, async ({ server, client, fill, approve, approval }) => {
   const simultaneous = await Promise.allSettled([fill(), fill()]);
   const accepted = simultaneous.find(result => result.status === 'fulfilled');
   assert.ok(accepted?.value.proposal);
@@ -230,8 +241,8 @@ test('held and in-progress proposals reserve one slot, and rejection or expiry f
   assert.deepEqual(server.fixtures.writes(), []);
 });
 
-test('document-start fixture re-proof uses captured methods and element getters', { timeout: 30000 }, async t => {
-  const { server, client, fill, approve, pair } = await testServer(t, { approvalFixtures: { script: `
+approvalTest('document-start fixture re-proof uses captured methods and element getters', {
+  timeout: 30000, pair: true, config: { approvalFixtures: { script: `
     document.addEventListener('replace-builtins', () => {
       Object.defineProperty(HTMLFormElement.prototype, 'elements', { get() { throw Error('page elements'); } });
       Object.defineProperty(HTMLInputElement.prototype, 'value', { get() { throw Error('page value'); } });
@@ -240,8 +251,8 @@ test('document-start fixture re-proof uses captured methods and element getters'
         Array.prototype[name] = () => { throw Error('page ' + name); };
       }
     });
-  ` } });
-  const extension = await pair();
+  ` } },
+}, async ({ server, client, fill, approve, extension }) => {
   const run = await fill({ adapter: 'extension' });
   assert.ok(run.proposal);
   const approval = await approve(run.proposal.id);
