@@ -1,6 +1,7 @@
 import { spawn, execFile } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { randomUUID } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -79,13 +80,21 @@ export async function startContainer(image, name) {
 }
 
 async function boundedAsset(container, asset, path) {
-  const folder = dirname(path);
-  await guest(container, 'mkdir', '-p', folder);
-  const intermediate = '/tmp/hopper-asset-' + randomUUID();
-  await docker('cp', asset, container + ':' + intermediate);
-  await docker('exec', '--user', 'root', container, 'install', '-o', 'hopper', '-g', 'hopper',
-    '-m', '0600', intermediate, path);
-  await docker('exec', '--user', 'root', container, 'rm', '--', intermediate);
+  await guest(container, 'mkdir', '-p', dirname(path));
+  const copy = spawn('docker', ['exec', '-i', container, 'python3', '-c',
+    'import os, shutil, sys; os.umask(0o77); target=open(sys.argv[1],"wb"); shutil.copyfileobj(sys.stdin.buffer,target)',
+    path], { ...options, stdio: ['pipe', 'ignore', 'pipe'] });
+  let error = '';
+  copy.stderr.setEncoding('utf8');
+  copy.stderr.on('data', text => { error = (error + text).slice(-1000); });
+  const finished = new Promise((resolve, reject) => {
+    copy.once('error', reject);
+    copy.once('close', (code, signal) => {
+      if (code === 0) resolve();
+      else reject(Error(error || 'Asset copy exited ' + (signal ?? code)));
+    });
+  });
+  await Promise.all([finished, pipeline(createReadStream(asset), copy.stdin)]);
 }
 
 export async function apply(container, row) {
