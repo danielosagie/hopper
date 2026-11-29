@@ -20,11 +20,22 @@ ROLES = {
 class Adapter:
     def __init__(self):
         self.observer = Observer()
-        self.geometry = {}
+        self.details = {}
 
     def describe(self, token):
         obs = self.observer
         info = obs.nodes[token]
+        saved = self.details.get(token)
+        if saved is None or saved[0] is not info:
+            saved = info, self.read(token, info)
+            self.details[token] = saved
+        row = saved[1]
+        if row['offscreen'] or row['password']:
+            return row
+        return {**row, 'children': [self.describe(child) for child in obs.child_ids[token]]}
+
+    def read(self, token, info):
+        obs = self.observer
         states = info['states']
         native_role = info['role']
         role = ROLES.get(native_role, native_role)
@@ -51,32 +62,26 @@ class Adapter:
             actions.append('fill')
         if 'Value' in interfaces:
             actions.append('set')
-        if hasattr(Atspi.StateType, 'EXPANDABLE') and state(obj, 'expandable'):
-            names = {name.casefold() for name in info.get('actions', [])}
-            desired = 'collapse' if 'expanded' in states else 'expand'
-            if desired in names or 'toggle' in names or 'expand or contract' in names:
-                actions.append(desired)
+        names = {name.casefold() for name in info.get('actions', [])}
+        desired = 'collapse' if 'expanded' in states else 'expand'
+        if names.intersection({desired, 'toggle', 'expand or contract'}) and hasattr(Atspi.StateType, 'EXPANDABLE') and state(obj, 'expandable'):
+            actions.append(desired)
         if role == 'scrollbar' and 'Value' in interfaces:
             actions.append('scroll')
         if 'value' in info or 'text' in info:
             row['value'] = info.get('value', info.get('text'))
         row['actions'] = actions
         if role == 'canvas' or not info['name'] and actions and role != 'edit':
-            prior = self.geometry.get(token)
-            if prior is None or prior[0] is not info:
-                component = obj.get_component_iface()
-                extents = optional(lambda: component.get_extents(Atspi.CoordType.SCREEN)) if component else None
-                box = {key: getattr(extents, key) for key in ('x', 'y', 'width', 'height')} if extents else None
-                self.geometry[token] = (info, box)
-            row['bounds'] = self.geometry[token][1]
-        row['children'] = [self.describe(child) for child in obs.child_ids[token]]
+            component = obj.get_component_iface()
+            extents = optional(lambda: component.get_extents(Atspi.CoordType.SCREEN)) if component else None
+            row['bounds'] = {key: getattr(extents, key) for key in ('x', 'y', 'width', 'height')} if extents else None
         return row
 
     def observe(self):
         obs = self.observer
         if not obs.xid or obs.xid != obs.active_xid():
             raise ValueError('Focus a window in the benchmark container.')
-        self.geometry = {token: box for token, box in self.geometry.items() if token in obs.nodes}
+        self.details = {token: row for token, row in self.details.items() if token in obs.nodes}
         left, top, right, bottom = obs.bounds()
         bounds = {'x': left, 'y': top, 'width': right - left, 'height': bottom - top}
         roots = [token for token, parent in obs.parents.items() if parent is None]
