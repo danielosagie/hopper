@@ -25,6 +25,7 @@ const { values } = parseArgs({ options: {
   checkout: { type: 'string' }, python: { type: 'string' }, out: { type: 'string' },
   model: { type: 'string', multiple: true }, 'luna-probe': { type: 'string' }, parallel: { type: 'string', default: '1' },
   'only-model': { type: 'string', multiple: true },
+  'startup-seconds': { type: 'string', default: '1800' },
   'retry-infrastructure': { type: 'boolean' }, smoke: { type: 'boolean' },
 } });
 if (!values.checkout || !values.python || !values.out || !values.model?.length) {
@@ -168,7 +169,11 @@ async function cacheEntries(directory) {
   } finally { db.close(); }
 }
 
-const providerStartupMs = 300000;
+const providerStartupSeconds = Number(values['startup-seconds']);
+if (!Number.isInteger(providerStartupSeconds) || providerStartupSeconds < 1 || providerStartupSeconds > 3600) {
+  throw Error('Set startup seconds between 1 and 3600.');
+}
+const providerStartupMs = providerStartupSeconds * 1000;
 const configuration = {
   sampleCommit, sample, models: values.model, smoke: !!values.smoke, episodeMaxMs, maxToolCalls, batchSize,
   providerStartupMs, loadLimit: 40, loadCheckMs: 300000, localGate: { episodes: 50, rate: 0.05 },
@@ -185,10 +190,11 @@ if (await exists(manifest)) {
     throw Error('Use the original campaign models or a new output directory.');
   }
 } else await atomic(manifest, configuration);
-if (await exists(batchManifest) && JSON.stringify(await read(batchManifest)) !== JSON.stringify(configuration)) {
+const frozen = ({ providerStartupMs, ...rest }) => rest;
+if (await exists(batchManifest) && JSON.stringify(frozen(await read(batchManifest))) !== JSON.stringify(frozen(configuration))) {
   throw Error('The batched campaign configuration changed.');
 }
-await atomic(batchManifest, configuration);
+if (!(await exists(batchManifest))) await atomic(batchManifest, configuration);
 
 let pressure, checkedAt;
 async function hostReady(signal = controller.signal) {
@@ -239,8 +245,9 @@ async function runBatch(model, phase, episodes, lane) {
   const startedAt = new Date().toISOString();
   const id = Date.now() + '-' + randomUUID();
   const path = join(output, 'batches', id + '.json');
-  const manifest = { id, model: model.spec, phase, startedAt, episodes: episodes.map(({ task, seed }) => ({ task, seed })) };
-  let providerStarted, startupWrite, result, error;
+  const manifest = { id, model: model.spec, phase, startedAt, providerStartupMs,
+    episodes: episodes.map(({ task, seed }) => ({ task, seed })) };
+  let providerStarted, startupWrite, startupTimer, sessionTimer, result, error;
   const batchAbort = new AbortController();
   const signal = AbortSignal.any([controller.signal, batchAbort.signal]);
   const batch = episodeBatch({
@@ -254,8 +261,11 @@ async function runBatch(model, phase, episodes, lane) {
       console.log(JSON.stringify({ phase, model: model.spec, task, seed, score: summary.score, outcome: summary.outcome }));
     },
   });
-  const startupTimer = setTimeout(() => batchAbort.abort(Error('The model did not request an episode within five minutes.')), providerStartupMs);
-  const sessionTimer = setTimeout(() => batchAbort.abort(Error('The model batch exceeded its time limit.')), 4800000);
+  function start() {
+    providerStarted = performance.now();
+    startupTimer = setTimeout(() => batchAbort.abort(
+      Error('The model did not request an episode within ' + providerStartupSeconds + ' seconds.')), providerStartupMs);
+  }
   function ready() {
     if (startupWrite) return;
     manifest.startupMs = performance.now() - providerStarted;
@@ -266,6 +276,7 @@ async function runBatch(model, phase, episodes, lane) {
     if (input.name === 'bench_next' && manifest.firstNextMs === undefined) {
       clearTimeout(startupTimer);
       manifest.firstNextMs = performance.now() - providerStarted;
+      sessionTimer = setTimeout(() => batchAbort.abort(Error('The model batch exceeded its time limit.')), 4800000);
     }
     return batch.invoke(input);
   }
@@ -276,10 +287,10 @@ async function runBatch(model, phase, episodes, lane) {
       result = await runAgentSession(model, 'Complete this batch of ' + episodes.length + ' episodes.', {
         tools: benchmarkTools, instructions, invoke, ready, signal,
         maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, step: () => {},
-        start: () => { providerStarted = performance.now(); },
+        start,
       });
     } else {
-      providerStarted = performance.now();
+      start();
       ready();
       const tokens = {};
       let modelCalls = 0;
