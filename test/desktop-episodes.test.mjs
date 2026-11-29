@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { episodeBatch } from '../bench/episodes.mjs';
+import { waitForWindow } from '../bench/desktop/container.mjs';
 import { desktopCall, desktopTools, tool } from '../bench/desktop/tools.mjs';
 
 test('desktop episodes start timing after reset and preserve screenshot attachments', async t => {
@@ -48,4 +49,22 @@ test('desktop episodes start timing after reset and preserve screenshot attachme
     await call('bench_submit');
   }
   assert.deepEqual(receipts.map(({ score, taskMs, toolCalls }) => [score, taskMs, toolCalls]), [[1, 100, 1], [1, 100, 1]]);
+});
+
+test('desktop setup waits for the document window after a splash screen', async () => {
+  const launches = [
+    ['libreoffice', 'LibreOffice 24.2', 'Workbook.xlsx - LibreOffice Calc'],
+    ['gimp', 'GNU Image Manipulation Program', '[Picture] (imported) - GIMP'],
+  ];
+  for (const [app, splash, document] of launches) {
+    const titles = [splash, document];
+    const bridge = {
+      async call() {
+        assert.ok(titles.length);
+        return { window: 2, title: titles.shift(), nodes: 0 };
+      },
+    };
+    await waitForWindow(bridge, { app, args: ['/home/hopper/document'] });
+    assert.equal(titles.length, 0);
+  }
 });

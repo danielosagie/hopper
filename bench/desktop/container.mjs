@@ -134,14 +134,17 @@ export async function apply(container, row) {
   } else throw Error('Unknown setup step.');
 }
 
-export async function waitForWindow(bridge) {
+export async function waitForWindow(bridge, launch) {
   const end = now() + 60000;
+  const openingGimpFile = launch?.app === 'gimp' && launch.args.some(argument => argument.startsWith('/home/hopper/'));
   do {
     const view = await bridge.call('observe', { nativeOnly: true });
-    if (view.window && view.title) return;
+    const officeSplash = launch?.app === 'libreoffice' && /^LibreOffice(?: \d+(?:\.\d+)*)?$/.test(view.title ?? '');
+    const gimpSplash = openingGimpFile && view.title === 'GNU Image Manipulation Program' && !view.nodes;
+    if (view.window && view.title && !officeSplash && !gimpSplash) return;
     await delay(150);
   } while (now() < end);
-  throw Error('No active AT-SPI window.');
+  throw Error('No active application window finished opening.');
 }
 
 export async function resources(container) {

@@ -68,7 +68,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
         trace.startMs = await startContainer(image, container);
         const bridge = active.bridge = new Bridge(container);
         for (const row of spec.setup) await apply(container, row);
-        await waitForWindow(bridge);
+        await waitForWindow(bridge, spec.setup.findLast(row => row.type === 'launch'));
         if (skills.length) await bridge.call('skill_seed', { plans: skills });
         trace.resources.start = await resources(container).catch(() => null);
         trace.setupMs = ms(setup);
