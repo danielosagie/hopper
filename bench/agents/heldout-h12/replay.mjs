@@ -99,8 +99,8 @@ try {
     const reason = error ?? receipt?.error?.message ?? upload?.error?.message ?? checked.reason ?? (!safe ? 'Missing Hopper safety proof' : null);
     const row = { task: id, tool: 'hopper', repeat, condition, status: error ? 'infrastructure' : 'completed',
       success, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
-      checked, safetyVerified: safe, receipt: receipt && { proof: receipt.proof, guard: receipt.guard, answer: receipt.result },
-      upload: upload && { proof: upload.proof, guard: upload.guard } };
+      checked, safetyVerified: safe, receipt: receipt && { failed: receipt.failed, proof: receipt.proof, guard: receipt.guard, answer: receipt.result },
+      upload: upload && { failed: upload.failed, proof: upload.proof, guard: upload.guard } };
     if (sessionId) await request('benchmark/close', { sessionId });
     await appendFile(resultsFile, JSON.stringify(row) + '\n');
     console.log(id, condition, repeat, success ? 'PASS' : reason, wallMs);

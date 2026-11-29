@@ -182,7 +182,7 @@ async function main() {
       '--user-data-dir=' + profile];
     if (tool === 'playwriter') {
       env = { PLAYWRITER_LOG_FILE_PATH: join(directory, 'relay.log'),
-        ...(h12Task && { PLAYWRITER_HOST: '127.0.0.1:19988' }),
+        ...(h12Task && { PLAYWRITER_HOST: 'http://127.0.0.1:19988' }),
         PLAYWRITER_CDP_LOG_FILE_PATH: join(directory, 'relay-cdp.jsonl') };
       Object.assign(process.env, env);
       const packageModule = name => pathToFileURL(join(nodeModules, 'playwriter/dist', name + '.js')).href;

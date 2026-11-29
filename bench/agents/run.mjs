@@ -17,7 +17,7 @@ const { values } = parseArgs({ options: {
   task: { type: 'string' }, repeat: { type: 'string' }, tool: { type: 'string' }, phase: { type: 'string', default: 'all' },
   'retry-infrastructure': { type: 'boolean' }, reps: { type: 'string', default: '3' }, claude: { type: 'string', default: 'claude' },
   heldout: { type: 'boolean' }, 'heldout-set': { type: 'string' },
-  learn: { type: 'boolean' }, repair: { type: 'string' },
+  learn: { type: 'boolean' }, repair: { type: 'string' }, 'repair-failure': { type: 'string' },
 } });
 if (!values.directory || !values.chromium) throw Error('Pass --directory and --chromium with absolute paths.');
 const suite = values['heldout-set'] ?? (values.heldout ? 'heldout' : undefined);
@@ -27,6 +27,7 @@ if (values.learn && (!h12 || values.tool !== 'hopper' || values.phase !== 'cold'
 if (values.repair && (!values.learn || !values.task || values.reps !== '1')) {
   throw Error('Repair requires a single H12 learning trial and a previous learned receipt.');
 }
+if (values['repair-failure'] && !values.repair) throw Error('Pass the previous learned receipt alongside its failure.');
 const repairReceipt = values.repair && JSON.parse(await readFile(values.repair, 'utf8'));
 const previousPlan = repairReceipt && (repairReceipt.plan ?? h12.parsePlan(repairReceipt.answer));
 if (repairReceipt && (repairReceipt.task !== values.task || typeof previousPlan?.code !== 'string' || !previousPlan.code.trim())) {
@@ -41,10 +42,12 @@ const local = name => fileURLToPath(new URL(name, source));
 const tools = ['hopper', 'playwriter', 'playwright'];
 const repetitions = Number(values.reps);
 const concurrency = Number(values.jobs);
+const repeat = values.repeat && Number(values.repeat);
 const startupTimeoutMs = 360_000;
 if (!Number.isInteger(repetitions) || repetitions < 1 || !Number.isInteger(concurrency) || concurrency < 1 ||
     (values.task && !tasks.some(task => task.id === values.task)) || (values.tool && !tools.includes(values.tool)) ||
-    (values.repeat && ![1, 2, 3].includes(Number(values.repeat))) || !['cold', 'warm', 'all'].includes(values.phase)) throw Error('Invalid benchmark selection.');
+    (values.repeat && (!Number.isInteger(repeat) || repeat < 1 || repeat > repetitions)) ||
+    !['cold', 'warm', 'all'].includes(values.phase)) throw Error('Invalid benchmark selection.');
 const system = `You are running a dry browser benchmark. Use only the connected MCP tools and interact with the given page as a user would. Navigate from the starting page, observe the result of interactions, and use the tool's native capabilities. For forms, use the tool's native goal-driven dry form completion when available. Otherwise use its field actions. Browser scripting may inspect visible document content and operate normal UI controls. Do not read page source scripts, fixture code, application internals, filesystem contents, or benchmark state. Use the provided synthetic file only when a task calls for it. Do not submit, publish, send, purchase, or attempt any external write. Local field edits, drawing edits, an explicitly requested read-only search and navigation are allowed. Do not guess values that you cannot verify. Return only a JSON object for questions with specified answer keys, or a short status for editing tasks.`;
 const model = 'claude-opus-5-5';
 const phases = (values.phase === 'all' ? ['cold', 'warm'] : [values.phase]);
@@ -73,6 +76,8 @@ function prompt(task, files) {
     'Set answer to the extraction object you actually proved, or null for forms.';
   if (previousPlan) text += '\nThe saved plan failed after the page changed. Inspect the changed page, repair the plan, and prove the result. ' +
     'Here is the previous plan: ' + JSON.stringify(previousPlan);
+  if (values['repair-failure']) text += '\nThe last replay of this plan failed with: ' + values['repair-failure'] +
+    '\nRun the exact repaired code with the sample data through hopper_code and check its result before returning it.';
   return text;
 }
 function rows(path) {
