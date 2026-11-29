@@ -1,6 +1,7 @@
 import { spawn, execFile } from 'node:child_process';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs, promisify } from 'node:util';
@@ -97,6 +98,47 @@ if (specs.some(({ provider }) => provider === 'openai')) throw Error('MiniWoB++ 
 const tasks = values.smoke ? [{ task: 'click-button', type: 'smoke' }] : sample.tasks;
 if (values.smoke && sample.tasks.some(row => row.task === tasks[0].task)) throw Error('Use an unscored smoke task.');
 
+function evaluator() {
+  const child = spawn(python, [here('evaluate.py'), join(checkout, 'miniwob/reward.py')],
+    { stdio: ['pipe', 'pipe', 'inherit'] });
+  const pending = new Map();
+  let sequence = 0, stopped;
+  const fail = error => {
+    stopped = error;
+    for (const { reject } of pending.values()) reject(error);
+    pending.clear();
+  };
+  child.on('error', fail);
+  child.stdin.on('error', fail);
+  const closed = new Promise(resolve => child.on('close', code => {
+    fail(Error('The Farama reward process stopped with exit ' + code + '.'));
+    resolve();
+  }));
+  createInterface({ input: child.stdout }).on('line', line => {
+    try {
+      const { id, reward } = JSON.parse(line);
+      const reply = pending.get(id);
+      pending.delete(id);
+      if ([-1, 0, 1].includes(reward)) reply?.resolve(reward);
+      else reply?.reject(Error('Farama returned an invalid binary reward.'));
+    } catch (error) { fail(error); }
+  });
+  return {
+    score(metadata) {
+      if (stopped) return Promise.reject(stopped);
+      return new Promise((resolve, reject) => {
+        const id = ++sequence;
+        pending.set(id, { resolve, reject });
+        child.stdin.write(JSON.stringify({ id, metadata }) + '\n');
+      });
+    },
+    close() {
+      child.stdin.end();
+      return closed;
+    },
+  };
+}
+
 async function cacheEntries(directory) {
   const database = join(directory, 'runs.sqlite');
   if (!(await exists(database))) return 0;
@@ -134,8 +176,7 @@ async function trial(model, row, seed, phase, lane) {
       finish: async () => {
         const metadata = await worker.request('score');
         if (!metadata) return null;
-        const { stdout } = await execute(python, [here('evaluate.py'), join(checkout, 'miniwob/reward.py'), JSON.stringify(metadata)], { timeout: 120000 });
-        return { ...metadata, binaryReward: Number(stdout.trim()) };
+        return { ...metadata, binaryReward: await judge.score(metadata) };
       },
     });
   } catch (failure) { error = failure.message; }
@@ -166,21 +207,28 @@ if (await exists(metadataPath) && JSON.stringify(await read(metadataPath)) !== J
 }
 await writeFile(metadataPath, JSON.stringify(metadata, null, 2) + '\n');
 
-for (const phase of values.smoke ? ['cold'] : ['cold', 'warm']) {
-  const local = [];
-  const remote = [];
-  for (const row of tasks) {
-    for (const seed of values.smoke ? [sample.seeds[0]] : sample.seeds) {
-      for (const model of specs) {
-        (model.provider === 'local' ? local : remote).push(lane => trial(model, row, seed, phase, lane));
+const judge = evaluator();
+try {
+  if (await judge.score({ done: true, raw_reward: 1 }) !== 1 ||
+      await judge.score({ done: true, raw_reward: 0.9 }) !== -1) {
+    throw Error('Farama binary reward preflight failed.');
+  }
+  for (const phase of values.smoke ? ['cold'] : ['cold', 'warm']) {
+    const local = [];
+    const remote = [];
+    for (const row of tasks) {
+      for (const seed of values.smoke ? [sample.seeds[0]] : sample.seeds) {
+        for (const model of specs) {
+          (model.provider === 'local' ? local : remote).push(lane => trial(model, row, seed, phase, lane));
+        }
       }
     }
+    const drain = async jobs => {
+      const lane = {};
+      try {
+        while (jobs.length && !controller.signal.aborted) await jobs.shift()(lane);
+      } finally { await lane.worker?.close(); }
+    };
+    await Promise.all([drain(local), ...Array.from({ length: maxParallel }, () => drain(remote))]);
   }
-  const drain = async jobs => {
-    const lane = {};
-    try {
-      while (jobs.length && !controller.signal.aborted) await jobs.shift()(lane);
-    } finally { await lane.worker?.close(); }
-  };
-  await Promise.all([drain(local), ...Array.from({ length: maxParallel }, () => drain(remote))]);
-}
+} finally { await judge.close(); }

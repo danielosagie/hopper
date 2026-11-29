@@ -5,4 +5,6 @@ import runpy
 import sys
 
 reward = runpy.run_path(sys.argv[1])["get_binary_reward"]
-print(reward(json.loads(sys.argv[2])))
+for line in sys.stdin:
+    request = json.loads(line)
+    print(json.dumps({"id": request["id"], "reward": reward(request["metadata"])}), flush=True)
