@@ -1,5 +1,5 @@
 import { spawn, execFile } from 'node:child_process';
-import { createConnection, createServer } from 'node:net';
+import { createConnection, createServer, isIPv4 } from 'node:net';
 import { access, appendFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -69,16 +69,23 @@ async function inspectContainer() {
   const { stdout } = await execute('docker', ['inspect', values.container]);
   const [container] = JSON.parse(stdout);
   const bindings = Object.values(container.HostConfig.PortBindings ?? {}).flat();
+  const target = Object.entries(container.HostConfig.PortBindings ?? {}).find(([, list]) =>
+    list.some(binding => Number(binding.HostPort) === port))?.[0];
   const networks = Object.keys(container.NetworkSettings.Networks);
-  if (!container.State.Running || !bindings.some(binding => Number(binding.HostPort) === port) ||
+  if (!container.State.Running || !target?.endsWith('/tcp') ||
       bindings.some(binding => binding.HostIp !== '127.0.0.1') || networks.length !== 1) {
     throw Error('Start the benchmark container on one internal network with ports published only on 127.0.0.1.');
   }
   const network = await execute('docker', ['network', 'inspect', '--format', '{{.Internal}}', networks[0]]);
   if (network.stdout.trim() !== 'true') throw Error('The benchmark container network must be internal.');
-  return container.Image;
+  const host = container.NetworkSettings.Networks[networks[0]].IPAddress;
+  if (!isIPv4(host)) throw Error('The benchmark container has no IPv4 address.');
+  const published = container.NetworkSettings.Ports?.[target]?.some(binding =>
+    Number(binding.HostPort) === port && binding.HostIp === '127.0.0.1');
+  return { image: container.Image, host, port: Number(target.split('/')[0]), published };
 }
-const image = await inspectContainer();
+let container = await inspectContainer();
+const { image } = container;
 const engine = (await execute('git', ['rev-parse', 'HEAD'], { cwd: local('../..') })).stdout.trim();
 const receipts = join(directory, 'results.jsonl');
 let paused = false;
@@ -92,6 +99,7 @@ async function monitor() {
       await execute('docker', ['stop', values.container], { timeout: 30000 });
       await swapReady(controller.signal);
       await execute('docker', ['start', values.container], { timeout: 30000 });
+      container = await inspectContainer();
       await waitForSite();
       paused = false;
     }
@@ -129,10 +137,10 @@ async function loadSiteMap() {
   return map;
 }
 
-function bridge(socketPath, targetPort) {
+function relay(listen, destination) {
   const connections = new Set();
   const server = createServer(socket => {
-    const peer = createConnection(targetPort, '127.0.0.1');
+    const peer = createConnection(destination());
     connections.add(socket);
     socket.on('close', () => connections.delete(socket));
     socket.on('error', () => peer.destroy());
@@ -142,7 +150,7 @@ function bridge(socketPath, targetPort) {
   });
   return new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(socketPath, () => resolve(() => {
+    server.listen(...listen, () => resolve(() => {
       for (const socket of connections) socket.destroy();
       server.close();
     }));
@@ -265,7 +273,9 @@ async function trial(row) {
   let opened;
   let start;
   try {
-    for (const target of [port, ...(visionPort ? [visionPort] : [])]) undo.push(await bridge(join(sockets, target + '.sock'), target));
+    for (const target of [port, ...(visionPort ? [visionPort] : [])]) {
+      undo.push(await relay([join(sockets, target + '.sock')], () => ({ port: target, host: '127.0.0.1' })));
+    }
     await writeFile(join(path, 'config.json'), JSON.stringify(config, null, 2));
     await writeFile(join(path, 'worker.json'), JSON.stringify({ origins: [origin], dataset: row.dataset, site: row.site,
       upstream: join(root, row.dataset), python: join(root, row.dataset === 'webarena' ? 'wa-python' : 'vwa-python', 'bin/python'),
@@ -325,7 +335,11 @@ async function trial(row) {
   console.log(row.id, phase, result.score ?? 'unscored', result.wallMs ?? '', result.infrastructure ?? '');
 }
 
+let closeRelay;
 try {
+  // Some Docker versions ignore publish on an internal bridge. Keep the
+  // container private and expose its one benchmark port on host loopback.
+  if (!container.published) closeRelay = await relay([port, '127.0.0.1'], () => ({ host: container.host, port: container.port }));
   await waitForSite();
   await Promise.all(Array.from({ length: jobs }, async () => {
     while (selected.length) {
@@ -336,5 +350,6 @@ try {
   }));
 } finally {
   controller.abort();
+  closeRelay?.();
   await resourceMonitor.catch(() => {});
 }
