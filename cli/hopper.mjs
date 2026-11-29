@@ -14,7 +14,7 @@ const usage = `Usage
   hopper run <goal> --url URL [--data file.json]
   hopper run <goal> --sources file.json --limit N [--data file.json]
   hopper extract <url> --schema file.json
-  hopper mcp [--offline] [--port N]
+  hopper mcp [--offline] [--port N] [--desktop windows|linux|macos]
   hopper agent --model SPEC --task TEXT [--url START]
   hopper model pull
   hopper serve [--offline] [--adapter playwright|hosted] [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
@@ -83,7 +83,9 @@ async function main() {
     return;
   }
   if (command === 'mcp') {
-    const { values } = parseArgs({ args, options: modelFlags });
+    const { values } = parseArgs({ args, options: { ...modelFlags, desktop: { type: 'string' },
+      'desktop-app': { type: 'string' }, 'desktop-container': { type: 'string' },
+      'desktop-mode': { type: 'string' }, 'desktop-vision': { type: 'string' } } });
     const { mcp } = await import('./mcp.mjs');
     await mcp(values);
     return;

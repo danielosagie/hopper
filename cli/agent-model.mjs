@@ -123,13 +123,14 @@ export async function runChatModel(model, prompt, { invoke, step, maxSteps, sign
   return { answer: '', tokens, modelCalls, costUsd: local ? 0 : null, limited: true };
 }
 
-function cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds) {
+function cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier) {
   const args = [relay, socket];
   if (model.provider === 'codex') {
     const tomlArgs = args.map(value => JSON.stringify(value)).join(',');
     return ['exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--skip-git-repo-check',
       '--json', '-s', 'read-only', '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps',
       '--disable', 'plugins', '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
+      ...(serviceTier ? ['-c', 'service_tier=' + JSON.stringify(serviceTier)] : []),
       '-c', 'mcp_servers.hopper.command=' + JSON.stringify(process.execPath),
       '-c', 'mcp_servers.hopper.args=[' + tomlArgs + ']',
       ...(benchmarkMcpStartupSeconds ? ['-c', 'mcp_servers.hopper.required=true',
@@ -144,11 +145,11 @@ function cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMc
 }
 
 export async function runCliModel(model, prompt, { socket, cwd, signal, ready, step, maxSteps,
-  instructions = agentInstructions, toolTimeout, benchmarkMcpStartupSeconds }) {
+  instructions = agentInstructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier }) {
   const env = { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
   for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'HOPPER_OPENAI_API_KEY', 'HOPPER_AGENT_LOCAL_KEY',
     'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'OPENAI_BASE_URL']) delete env[key];
-  const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds),
+  const child = spawn(model.provider, cliArgs(model, socket, maxSteps, instructions, toolTimeout, benchmarkMcpStartupSeconds, serviceTier),
     { cwd, env, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
   const kill = () => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} };
   signal.addEventListener('abort', kill, { once: true });
