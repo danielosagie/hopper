@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { launch } from '../../server/browser-adapter.mjs';
+import { fixturePicker } from './fixture-picker.mjs';
 import { bindingFields } from '../../src/bind.mjs';
 import { infer } from '../../src/infer.mjs';
 import { clickFenceSource } from '../../src/guard.mjs';
@@ -11,8 +12,6 @@ import { clock, swapReady } from '../../src/timing.mjs';
 import { fencedHeaders } from '../../extension/browser-policy.js';
 
 const facebook = 'https://www.facebook.com/marketplace/create/item';
-// Windows replay can spend more than three seconds dispatching a picker click.
-const facebookClick = { timeout: 10_000 };
 const market = 'div[role=form][aria-label="Marketplace"]';
 const photoSelector = 'input[type="file"][accept="image/*,image/heif,image/heic"][multiple]';
 const selected = ' div.xjyslct.xjbqb8w span.x6ikm8r.x10wlt62';
@@ -28,7 +27,8 @@ const facebookReadBack = {
 const listingKeys = ['title', 'price', 'description', 'category', 'condition', 'sku', 'photoPaths'];
 const exact = (role, name) => 'page.getByRole(' + JSON.stringify(role) + ', { name: ' + JSON.stringify(name) + ', exact: true })';
 const css = selector => 'page.locator(' + JSON.stringify(selector) + ')';
-const readMeta = page => page.locator('meta[name="fc-tray-entry"]').getAttribute('content', { timeout: 300 }).catch(() => null);
+const readMeta = page => page.locator('meta[name="fc-tray-entry"]').evaluateAll(tags =>
+  tags.length === 1 ? tags[0].getAttribute('content') : null);
 
 function validateItem(item) {
   if (!item || typeof item !== 'object' || Array.isArray(item)) throw Error('Provide a listing item object.');
@@ -68,32 +68,32 @@ function stableSelectors(field) {
   });
 }
 
-async function pickFacebook(page, opener, role, value, key) {
+async function pickFacebook(page, picker, opener, role, value, key) {
   const trigger = page.getByRole('combobox', { name: opener, exact: true });
   const popup = key === 'category' ? page.getByRole('dialog', { name: 'Dropdown menu', exact: true }) :
     page.getByRole('listbox', { name: opener, exact: true });
   if (await trigger.count() !== 1 || await trigger.getAttribute('aria-expanded') !== 'false' || await popup.count()) {
     throw Error('Expected a closed ' + opener + ' control.');
   }
-  await trigger.click(facebookClick);
+  await picker.click(trigger, opener + ' opener');
   const names = key === 'category' ? [value + ' Shipping available', value] : [value];
-  let name;
-  for (const candidate of names) {
-    if (await popup.getByRole(role, { name: candidate, exact: true }).count() === 1) {
-      name = candidate;
-      break;
-    }
+  const rows = names.map(name => popup.getByRole(role, { name, exact: true }));
+  await picker.settle(rows.reduce((either, row) => either.or(row)), opener + ' choice');
+  const matches = [];
+  for (const name of names) {
+    if (await popup.getByRole(role, { name, exact: true }).count() === 1) matches.push(name);
   }
-  if (!name || await page.getByRole(role, { name, exact: true }).count() !== 1) throw Error('Could not resolve ' + opener + ' choice.');
-  await popup.getByRole(role, { name, exact: true }).click(facebookClick);
-  if (await trigger.getAttribute('aria-expanded') !== 'false') throw Error(opener + ' did not close.');
+  const name = requireOne(matches, opener + ' choice');
+  if (await page.getByRole(role, { name, exact: true }).count() !== 1) throw Error('Could not resolve ' + opener + ' choice.');
+  await picker.dispatch(popup.getByRole(role, { name, exact: true }), opener + ' choice');
+  await picker.settle(page.getByRole('combobox', { name: opener, exact: true, expanded: false }), opener + ' close');
   const nameExpression = name === value ? 'item.' + key : '${item.' + key + '} Shipping available';
   const argument = name === value ? nameExpression : '`' + nameExpression + '`';
   return [exact('combobox', opener) + '.click()', 'page.getByRole(' + JSON.stringify(role) +
     ', { name: ' + argument + ', exact: true }).click()'];
 }
 
-async function compile(page, cdp, item, entryUrl, site) {
+async function compile(page, cdp, item, entryUrl, site, signal, onStage) {
   const isFacebook = entryUrl === facebook;
   const registry = new Map();
   const data = Object.fromEntries(listingKeys.filter(key => key !== 'photoPaths' && Object.hasOwn(item, key))
@@ -103,7 +103,9 @@ async function compile(page, cdp, item, entryUrl, site) {
     const controls = infer(observed, registry);
     return { controls, bound: bindingFields({ family: 'public' }, controls, observed.nodes, data).fields };
   }
+  onStage('observe listing controls');
   const first = await snapshot();
+  const picker = isFacebook ? await fixturePicker(page, signal, onStage) : undefined;
   const fields = [];
   const params = {};
   const valueKinds = {};
@@ -119,9 +121,11 @@ async function compile(page, cdp, item, entryUrl, site) {
   }
   const notOnForm = Object.keys(item).filter(key => !listingKeys.includes(key));
   for (const key of listingKeys.filter(key => Object.hasOwn(item, key))) {
+    signal?.throwIfAborted();
+    onStage('compile field ' + key);
     let current = key === 'sku' ? await snapshot() : first;
     if (key === 'sku' && disclosure && !current.bound.some(control => control.rule === key)) {
-      await page.getByRole('button', { name: disclosure.label, exact: true, expanded: false }).click(facebookClick);
+      await picker.click(page.getByRole('button', { name: disclosure.label, exact: true, expanded: false }), 'More details');
       current = await snapshot();
     }
     const field = key === 'photoPaths'
@@ -147,7 +151,7 @@ async function compile(page, cdp, item, entryUrl, site) {
       lines = [css(await uniqueSelector(page, selectors, key)) + '.selectOption(item.' + key + ')'];
     } else if (isFacebook && field.kind === 'dropdown' && ['category', 'condition'].includes(key)) {
       read = 'text';
-      lines = await pickFacebook(page, name, key === 'category' ? 'button' : 'option', String(item[key]), key);
+      lines = await pickFacebook(page, picker, name, key === 'category' ? 'button' : 'option', String(item[key]), key);
     } else {
       throw Error('Unsupported listing control for ' + key);
     }
@@ -164,6 +168,7 @@ async function compile(page, cdp, item, entryUrl, site) {
     step(key.toLowerCase(), (kind === 'media' ? 'Attach ' : read === 'value' ? 'Fill ' : 'Choose ') + name, lines.map(line =>
       /^(?:const |if |\s|})/.test(line) ? line : 'await ' + line));
   }
+  onStage('resolve dry boundary');
   const boundaryName = isFacebook ? 'Next' : requireOne(first.controls.filter(control =>
     control.kind === 'button' && control.commit && /^(?:post|publish|list)(?: (?:this )?(?:item|listing))?$/i.test(control.label)), 'listing boundary').label;
   const boundary = page.getByRole('button', { name: boundaryName, exact: true });
@@ -176,12 +181,15 @@ async function compile(page, cdp, item, entryUrl, site) {
   return { definition, source: source.concat('}', '').join('\n') };
 }
 
-export async function emitTray(input, item, directory = process.cwd()) {
+export async function emitTray(input, item, directory = process.cwd(),
+  { signal, openBrowser = launch, closeBrowser = true, onStage = () => {} } = {}) {
   validateItem(item);
-  const resources = await swapReady();
+  onStage('check swap availability');
+  const resources = await swapReady(signal);
   const stop = clock();
   const urlInput = /^https?:\/\//i.test(input);
-  const html = urlInput ? undefined : await readFile(input, 'utf8');
+  onStage('read emitter input');
+  const html = urlInput ? undefined : await readFile(input, { encoding: 'utf8', signal });
   const url = urlInput ? readUrl(input) : new URL('http://127.0.0.1/tray-fixture');
   if (!url) throw Error('Provide a public HTTP or HTTPS form URL or a captured HTML fixture.');
   if (urlInput && (url.hostname === 'facebook.com' || url.hostname.endsWith('.facebook.com'))) {
@@ -190,9 +198,13 @@ export async function emitTray(input, item, directory = process.cwd()) {
   const documentUrl = url.href.split('#')[0];
   const admit = robotsAdmission();
   if (urlInput) await admit(url.href);
-  const browser = await launch();
+  onStage('launch isolated Chromium');
+  const browser = await openBrowser();
+  let context;
   try {
-    const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
+    signal?.throwIfAborted();
+    onStage('set up emitter browser context');
+    context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false });
     await context.routeWebSocket('**/*', socket => socket.close());
     await context.addInitScript(clickFenceSource());
     const page = await context.newPage();
@@ -223,7 +235,12 @@ export async function emitTray(input, item, directory = process.cwd()) {
       }
       return route.abort();
     });
-    const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 12000 });
+    onStage('load saved form');
+    const navigationTimeoutMs = 12_000;
+    const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: navigationTimeoutMs }).catch(error => {
+      if (error.name === 'TimeoutError') throw new Error(`FC_NAVIGATION_TIMEOUT: load listing form exceeded ${navigationTimeoutMs} ms.`, { cause: error });
+      throw error;
+    });
     frozen = true;
     if (!response?.ok() || page.url() !== url.href) throw Error('Could not open the listing form.');
     if (await page.locator('input[type=password],#challenge-form').count()) throw Error('The listing form requires an account or challenge.');
@@ -234,11 +251,14 @@ export async function emitTray(input, item, directory = process.cwd()) {
     const hostId = entry.hostname.replace(/^www\./, '').replace(/[^a-z0-9-]+/g, '_');
     const site = entry.href === facebook ? 'facebook_marketplace' :
       (/^[a-z]/.test(hostId) ? hostId : 'site_' + hostId).slice(0, 80);
-    const task = await compile(page, await context.newCDPSession(page), item, entry.href, site);
-    await writeFile(join(directory, 'post.ts'), task.source);
-    await writeFile(join(directory, 'post.json'), JSON.stringify(task.definition, null, 2) + '\n');
+    const task = await compile(page, await context.newCDPSession(page), item, entry.href, site, signal, onStage);
+    onStage('write emitted task');
+    signal?.throwIfAborted();
+    await writeFile(join(directory, 'post.ts'), task.source, { signal });
+    await writeFile(join(directory, 'post.json'), JSON.stringify(task.definition, null, 2) + '\n', { signal });
     return { site, fields: task.definition.fields.map(field => field.field), timing: { ...stop(), ...resources } };
   } finally {
-    await browser.close();
+    if (closeBrowser) await browser.close();
+    else if (!signal?.aborted) await context?.close();
   }
 }
