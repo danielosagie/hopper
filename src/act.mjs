@@ -158,7 +158,8 @@ export class Actor {
     const family = this.entry.family;
     if (key === 'value' && family === 'lever' && target.attrs.id === 'location-input' && kind === 'dropdown') key = 'location';
     if (family === 'greenhouse' && kind === 'dropdown') {
-      if (target.attrs.id === 'candidate-location' && key === 'value') key = 'location';
+      if (target.attrs.id === 'candidate-location' &&
+          (key === 'value' || key === 'city' && typeof value === 'string' && value.includes(','))) key = 'location';
       if (target.attrs.id === 'country') key = 'country';
     }
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
