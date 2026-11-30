@@ -1,0 +1,143 @@
+{
+  "source": "ef779eee2208c9187d1f7db03aa6eff638558c62",
+  "executor": "C+E+F",
+  "planner": "scripted-1000ms",
+  "engine": "B3 desktop-base build stage",
+  "trials": [
+    {
+      "task": "dev-gtk-toast",
+      "mode": "C+E+F",
+      "seed": 1967,
+      "elapsedMs": 2047.0467449999996,
+      "success": true,
+      "marks": [
+        {
+          "event": "visible",
+          "name": "Reference",
+          "at": 4162991.928709
+        },
+        {
+          "event": "closed",
+          "name": "Reference",
+          "at": 4163909.908363
+        }
+      ],
+      "history": [
+        {
+          "observedText": "\nDraft editor\nSave draft",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "task": "dev-gtk-hover",
+      "mode": "C+E+F",
+      "seed": 1967,
+      "elapsedMs": 1037.861628999999,
+      "success": true,
+      "marks": [
+        {
+          "event": "visible",
+          "name": "Export text",
+          "at": 4165227.5900000003
+        },
+        {
+          "event": "acted",
+          "name": "Export text",
+          "at": 4165260.938264
+        },
+        {
+          "event": "closed",
+          "name": "Export text",
+          "at": 4165261.1648640004
+        }
+      ],
+      "history": [
+        {
+          "observedText": "\nReport actions\nMore actions",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "task": "dev-gtk-drag",
+      "mode": "C+E+F",
+      "seed": 1967,
+      "elapsedMs": 1189.3383609999983,
+      "success": true,
+      "marks": [
+        {
+          "event": "visible",
+          "name": "Drop zone",
+          "at": 4166480.208379
+        },
+        {
+          "event": "acted",
+          "name": "Drop zone",
+          "at": 4166647.517801
+        }
+      ],
+      "history": [
+        {
+          "observedText": "\nFile sorter\nSource\nDrop zone",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "task": "dev-gtk-confirm",
+      "mode": "C+E+F",
+      "seed": 1967,
+      "elapsedMs": 1265.1163010000018,
+      "success": true,
+      "marks": [
+        {
+          "event": "visible",
+          "name": "Approve transfer",
+          "at": 4168079.813221
+        },
+        {
+          "event": "acted",
+          "name": "Approve transfer",
+          "at": 4168112.0386889996
+        },
+        {
+          "event": "closed",
+          "name": "Approve transfer",
+          "at": 4168112.2531889994
+        }
+      ],
+      "history": [
+        {
+          "observedText": "\nTransfer station\nStart transfer",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "task": "dev-gtk-loading",
+      "mode": "C+E+F",
+      "seed": 1967,
+      "elapsedMs": 1811.3723180000015,
+      "success": true,
+      "marks": [
+        {
+          "event": "visible",
+          "name": "Orchid",
+          "at": 4170107.3998780004
+        },
+        {
+          "event": "acted",
+          "name": "Orchid",
+          "at": 4170124.684809
+        }
+      ],
+      "history": [
+        {
+          "observedText": "\nRecord index\nLoad records",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

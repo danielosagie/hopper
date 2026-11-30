@@ -1,0 +1,371 @@
+{
+  "seed": "hopper-windows-d1-2026-11-29",
+  "inventory": "windows-inventory.json",
+  "steps": 12,
+  "models": [
+    "claude-opus-5-5",
+    "gpt-6.2-sol",
+    "gpt-6-luna"
+  ],
+  "modes": [
+    "tree",
+    "hybrid",
+    "screen"
+  ],
+  "tasks": [
+    {
+      "id": "c-multiply",
+      "app": "calculator",
+      "instruction": "Calculate 17 × 23 and leave the result displayed.",
+      "checker": {
+        "result": 391
+      },
+      "split": "development"
+    },
+    {
+      "id": "n-replace",
+      "app": "notepad",
+      "instruction": "Replace all text with \"Meeting moved to Tuesday\". Save the already open document in place.",
+      "fixture": {
+        "text": "Old draft"
+      },
+      "checker": {
+        "text": "Meeting moved to Tuesday"
+      },
+      "split": "development"
+    },
+    {
+      "id": "c-add",
+      "app": "calculator",
+      "instruction": "Calculate 318 + 274 and leave the result displayed.",
+      "checker": {
+        "result": 592
+      },
+      "split": "development"
+    },
+    {
+      "id": "n-insert",
+      "app": "notepad",
+      "instruction": "Add \"Inventory\" on a new first line. Save the already open document in place.",
+      "fixture": {
+        "text": "Desk\nLamp"
+      },
+      "checker": {
+        "text": "Inventory\nDesk\nLamp"
+      },
+      "split": "development"
+    },
+    {
+      "id": "p-wide",
+      "app": "paint",
+      "instruction": "Resize the white image to 200 pixels wide and 120 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 200,
+        "height": 120,
+        "color": "#ffffff"
+      },
+      "split": "development"
+    },
+    {
+      "id": "w-append",
+      "app": "wordpad",
+      "instruction": "Add a third line containing \"Green\". Save the already open document in place.",
+      "fixture": {
+        "text": "Red\nBlue"
+      },
+      "checker": {
+        "text": "Red\nBlue\nGreen"
+      },
+      "split": "development"
+    },
+    {
+      "id": "c-decimal",
+      "app": "calculator",
+      "instruction": "Calculate 3.75 + 1.6 and leave the result displayed.",
+      "checker": {
+        "result": 5.35
+      },
+      "split": "development"
+    },
+    {
+      "id": "p-double",
+      "app": "paint",
+      "instruction": "Resize the white image to 320 pixels wide and 240 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 320,
+        "height": 240,
+        "color": "#ffffff"
+      },
+      "split": "development"
+    },
+    {
+      "id": "n-append",
+      "app": "notepad",
+      "instruction": "Add a third line containing \"Plums\". Save the already open document in place.",
+      "fixture": {
+        "text": "Apples\nPears"
+      },
+      "checker": {
+        "text": "Apples\nPears\nPlums"
+      },
+      "split": "development"
+    },
+    {
+      "id": "n-delete",
+      "app": "notepad",
+      "instruction": "Delete the middle line. Save the already open document in place.",
+      "fixture": {
+        "text": "Keep\nDelete this line\nEnd"
+      },
+      "checker": {
+        "text": "Keep\nEnd"
+      },
+      "split": "development"
+    },
+    {
+      "id": "w-delete",
+      "app": "wordpad",
+      "instruction": "Delete the middle line. Save the already open document in place.",
+      "fixture": {
+        "text": "First\nRemove me\nLast"
+      },
+      "checker": {
+        "text": "First\nLast"
+      },
+      "split": "development"
+    },
+    {
+      "id": "c-divide",
+      "app": "calculator",
+      "instruction": "Calculate 144 ÷ 12 and leave the result displayed.",
+      "checker": {
+        "result": 12
+      },
+      "split": "development"
+    },
+    {
+      "id": "p-half",
+      "app": "paint",
+      "instruction": "Resize the white image to 80 pixels wide and 60 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 80,
+        "height": 60,
+        "color": "#ffffff"
+      },
+      "split": "development"
+    },
+    {
+      "id": "w-insert",
+      "app": "wordpad",
+      "instruction": "Add \"Directions\" on a new first line. Save the already open document in place.",
+      "fixture": {
+        "text": "North\nEast"
+      },
+      "checker": {
+        "text": "Directions\nNorth\nEast"
+      },
+      "split": "development"
+    },
+    {
+      "id": "w-replace",
+      "app": "wordpad",
+      "instruction": "Replace all text with \"Delivery confirmed\". Save the already open document in place.",
+      "fixture": {
+        "text": "Initial text"
+      },
+      "checker": {
+        "text": "Delivery confirmed"
+      },
+      "split": "development"
+    },
+    {
+      "id": "p-held-tall",
+      "app": "paint",
+      "instruction": "Resize the white image to 160 pixels wide and 180 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 160,
+        "height": 180,
+        "color": "#ffffff"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "w-held-append",
+      "app": "wordpad",
+      "instruction": "Add a third line containing \"Orange\". Save the already open document in place.",
+      "fixture": {
+        "text": "Lime\nLemon"
+      },
+      "checker": {
+        "text": "Lime\nLemon\nOrange"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "c-held-multiply",
+      "app": "calculator",
+      "instruction": "Calculate 19 × 34 and leave the result displayed.",
+      "checker": {
+        "result": 646
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "c-held-subtract",
+      "app": "calculator",
+      "instruction": "Calculate 702 − 469 and leave the result displayed.",
+      "checker": {
+        "result": 233
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "n-held-delete",
+      "app": "notepad",
+      "instruction": "Delete the middle line. Save the already open document in place.",
+      "fixture": {
+        "text": "Alpha\nRemove Beta\nGamma"
+      },
+      "checker": {
+        "text": "Alpha\nGamma"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "w-held-insert",
+      "app": "wordpad",
+      "instruction": "Add \"Hardware\" on a new first line. Save the already open document in place.",
+      "fixture": {
+        "text": "Screws\nNails"
+      },
+      "checker": {
+        "text": "Hardware\nScrews\nNails"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "w-held-delete",
+      "app": "wordpad",
+      "instruction": "Delete the middle line. Save the already open document in place.",
+      "fixture": {
+        "text": "Header\nDiscard\nFooter"
+      },
+      "checker": {
+        "text": "Header\nFooter"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "w-held-replace",
+      "app": "wordpad",
+      "instruction": "Replace all text with \"Order ready for pickup\". Save the already open document in place.",
+      "fixture": {
+        "text": "Previous status"
+      },
+      "checker": {
+        "text": "Order ready for pickup"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "p-held-three-quarter",
+      "app": "paint",
+      "instruction": "Resize the white image to 120 pixels wide and 90 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 120,
+        "height": 90,
+        "color": "#ffffff"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "c-held-decimal",
+      "app": "calculator",
+      "instruction": "Calculate 9.25 − 3.8 and leave the result displayed.",
+      "checker": {
+        "result": 5.45
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "c-held-divide",
+      "app": "calculator",
+      "instruction": "Calculate 225 ÷ 15 and leave the result displayed.",
+      "checker": {
+        "result": 15
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "n-held-replace",
+      "app": "notepad",
+      "instruction": "Replace all text with \"Room 204 is reserved\". Save the already open document in place.",
+      "fixture": {
+        "text": "Temporary note"
+      },
+      "checker": {
+        "text": "Room 204 is reserved"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "p-held-three-halves",
+      "app": "paint",
+      "instruction": "Resize the white image to 240 pixels wide and 180 pixels tall. Keep it white and save the already open PNG in place.",
+      "fixture": {
+        "width": 160,
+        "height": 120
+      },
+      "checker": {
+        "width": 240,
+        "height": 180,
+        "color": "#ffffff"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "n-held-insert",
+      "app": "notepad",
+      "instruction": "Add \"Travel\" on a new first line. Save the already open document in place.",
+      "fixture": {
+        "text": "Bus\nTrain"
+      },
+      "checker": {
+        "text": "Travel\nBus\nTrain"
+      },
+      "split": "held-out"
+    },
+    {
+      "id": "n-held-append",
+      "app": "notepad",
+      "instruction": "Add a third line containing \"Tin\". Save the already open document in place.",
+      "fixture": {
+        "text": "Copper\nZinc"
+      },
+      "checker": {
+        "text": "Copper\nZinc\nTin"
+      },
+      "split": "held-out"
+    }
+  ]
+}

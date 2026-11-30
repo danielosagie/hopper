@@ -1,0 +1,26 @@
+{
+  "recorded": "2026-11-29",
+  "windowsBuild": "10.0.19045.0",
+  "launchEntries": {
+    "notepad": "%WINDIR%\\System32\\notepad.exe",
+    "calculator": "%WINDIR%\\System32\\calc.exe",
+    "paint": "%WINDIR%\\System32\\mspaint.exe",
+    "wordpad": "%ProgramFiles%\\Windows NT\\Accessories\\wordpad.exe",
+    "explorer": "%WINDIR%\\explorer.exe",
+    "characterMap": "%WINDIR%\\System32\\charmap.exe"
+  },
+  "packages": {
+    "Microsoft.WindowsCalculator": "11.2607.0.0",
+    "Microsoft.MSPaint": "6.2410.13017.0",
+    "Microsoft.ScreenSketch": "10.2008.3001.0",
+    "Microsoft.Windows.Photos": "2026.11090.22001.0"
+  },
+  "classicFileVersions": {
+    "notepad": "10.0.19041.1",
+    "explorer": "10.0.19041.6159"
+  },
+  "excludedApps": {
+    "explorer": "Windows can hand off to a pre-existing shell process.",
+    "characterMap": "The selected app set already covers editor, numeric and image work."
+  }
+}

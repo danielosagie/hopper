@@ -5,6 +5,7 @@ import { defaultDirectory } from '../server/config.mjs';
 import { hopperEnv } from '../src/env.mjs';
 import { connect, modelOptions, openService } from './runtime.mjs';
 import { actionOps } from '../src/mcp-ops.mjs';
+import { desktopToolReply, withDesktopTools } from '../src/desktop/tools.mjs';
 
 const string = { type: 'string' };
 const object = { type: 'object' };
@@ -114,8 +115,16 @@ export async function mcp(flags) {
     return connect(server.url, server.tokenPath);
   })();
 
-  return serveMcp(process.stdin, process.stdout, tools, hopperToolCall(start, () => server?.url ?? base),
-    { signals: true }).finally(() => server?.close());
+  const desktop = flags.desktop && await (await import('../src/desktop/open.mjs')).openDesktop(flags.desktop, flags);
+  const browser = hopperToolCall(start, () => server?.url ?? base);
+  const call = request => desktop && request.arguments?.target === 'desktop' &&
+    !(request.name === 'hopper_point' && request.arguments.sessionId)
+    ? desktopToolReply(desktop, request.name, request.arguments) : browser(request);
+  try {
+    return await serveMcp(process.stdin, process.stdout, desktop ? withDesktopTools(tools) : tools, call, { signals: true });
+  } finally {
+    await Promise.all([server?.close(), desktop?.close()]);
+  }
 }
 
 export const agentTools = tools.filter(({ name }) => name !== 'hopper_runs');

@@ -11,6 +11,7 @@ import { runAgentSession } from '../../cli/agent.mjs';
 import { agentInstructions, modelSpec, runChatModel } from '../../cli/agent-model.mjs';
 import { hostPressure } from '../../src/timing.mjs';
 
+import { codexBenchmarkHome } from '../codex.mjs';
 import { batchSize, benchmarkTools, episodeBatch, episodeMaxMs, maxToolCalls } from './episodes.mjs';
 
 const here = name => fileURLToPath(new URL(name, import.meta.url));
@@ -287,7 +288,7 @@ async function runBatch(model, phase, episodes, lane) {
       result = await runAgentSession(model, 'Complete this batch of ' + episodes.length + ' episodes.', {
         tools: benchmarkTools, instructions, invoke, ready, signal,
         maxSteps: episodes.length * (maxToolCalls + 4), toolTimeout: 420, benchmarkMcpStartupSeconds: 300, step: () => {},
-        start,
+        start, codexHome: codexBenchmarkHome,
       });
     } else {
       start();

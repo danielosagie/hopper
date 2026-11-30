@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/eeejay/pyax#examining-the-accessible-tree",
+  "note": "The published Safari form dump is transcribed here with local handles. Settable flags are replay inputs.",
+  "window": "replay-ax:1",
+  "revision": 1,
+  "app": "safari-example",
+  "title": "Form sample",
+  "tree": [{
+    "role": "AXWebArea",
+    "children": [
+      {
+        "role": "AXGroup",
+        "children": [
+          {"role": "AXStaticText", "value": "Name:"},
+          {"role": "AXTextField", "title": "Name:", "value": "John", "token": "name", "settableValue": true}
+        ]
+      },
+      {
+        "role": "AXGroup",
+        "children": [
+          {"role": "AXStaticText", "value": "Email:"},
+          {"role": "AXTextField", "title": "Email:", "value": "john@example.com", "token": "email", "settableValue": true}
+        ]
+      },
+      {
+        "role": "AXGroup",
+        "children": [
+          {"role": "AXStaticText", "value": "Message:"},
+          {"role": "AXTextArea", "title": "Message:", "value": "hi its me", "token": "message", "settableValue": true}
+        ]
+      }
+    ]
+  }]
+}

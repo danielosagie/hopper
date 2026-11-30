@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { test } from 'node:test';
 import { createClient } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { pause } from '../src/timing.mjs';
 import { testExtension } from './support/extension.mjs';
+import { readyFixture } from './support/ready-fixture.mjs';
 
 const listing = { title: 'Fixture shirt', description: 'Synthetic listing', price: 35 };
 const application = { first: 'Taylor', last: 'Fixture', email: 'applicant@example.test', website: 'https://example.test/' };
@@ -18,18 +18,18 @@ const fakeForm = '<form><label>Email <input name=email type=email required></lab
 
 async function compiler(t, options = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'fc-approval-'));
-  const server = await startServer({
-    model: false, migrate: false, port: 0, directory, approvalFixtures: true,
-    resolveEntry: url => [publicUrl, otherLoopback].includes(url) ? { html: fakeForm } : undefined,
-    ...options,
-  });
-  let extension;
+  let server, extension;
   t.after(async () => {
     try { await extension?.close(); }
     finally {
-      await server.close();
+      await server?.close();
       await rm(directory, { recursive: true, force: true });
     }
+  });
+  server = await startServer({
+    model: false, migrate: false, port: 0, directory, approvalFixtures: true,
+    resolveEntry: url => [publicUrl, otherLoopback].includes(url) ? { html: fakeForm } : undefined,
+    ...options,
   });
   const token = (await readFile(server.tokenPath, 'utf8')).trim();
   const client = createClient({ baseUrl: server.url, token });
@@ -48,9 +48,14 @@ async function compiler(t, options = {}) {
   return { server, client, approve, url, authorization, token, async pair() { return extension = await testExtension(server); } };
 }
 
-test('two-step listing and application proposals release exactly one proven POST per adapter', { timeout: 45000 }, async t => {
-  const { server, client, approve, url, authorization, token, pair } = await compiler(t);
-  const extension = await pair();
+const approvalTest = readyFixture(async (t, { config, pair }) => {
+  const fixture = await compiler(t, config);
+  if (pair) fixture.extension = await fixture.pair();
+  return fixture;
+});
+
+approvalTest('two-step listing and application proposals release exactly one proven POST per adapter',
+  { timeout: 45000, pair: true }, async ({ server, client, approve, url, authorization, token, extension }) => {
   const evidence = [];
   const incomplete = await client.fill(url('listing'), { title: listing.title });
   assert.equal(incomplete.status, 'needs');
@@ -121,8 +126,8 @@ test('two-step listing and application proposals release exactly one proven POST
   await browse(extension, false);
 });
 
-test('commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route', { timeout: 25000 }, async t => {
-  const { server, client, approve, url, authorization } = await compiler(t, { approvalTtlMs: 400 });
+approvalTest('commit refuses an expired or unknown token, a non-fixture host or port, and the old submit route',
+  { timeout: 25000, config: { approvalTtlMs: 400 } }, async ({ server, client, approve, url, authorization }) => {
   await assert.rejects(approve('unknown'), { status: 404, code: 'proposal_not_found' });
   const dry = await client.fill(url('listing'), listing);
   const expired = await approve(dry.proposal.id);
@@ -144,8 +149,7 @@ test('commit refuses an expired or unknown token, a non-fixture host or port, an
   assert.deepEqual(server.fixtures.writes(), []);
 });
 
-test('page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval', { timeout: 30000 }, async t => {
-  const script = `document.addEventListener('fixture-mutation', ({detail}) => {
+const changeOnRequest = `document.addEventListener('fixture-mutation', ({detail}) => {
     const button = document.querySelector('#fixture-commit');
     if (detail === 'first') document.querySelector('[name=title]').value = 'Changed by a page script';
     if (detail === 'optional') document.querySelector('[name=sku]').value = 'EXTRA';
@@ -153,8 +157,9 @@ test('page script changes to a prior-stage field, an unasked field, the control 
     if (detail === 'replace') button.replaceWith(button.cloneNode(true));
     if (detail === 'page') document.querySelector('h1').textContent = 'A different page';
   });`;
-  const { server, client, approve, url, pair } = await compiler(t, { approvalFixtures: { script } });
-  const extension = await pair();
+approvalTest('page script changes to a prior-stage field, an unasked field, the control or the page invalidate approval',
+  { timeout: 30000, config: { approvalFixtures: { script: changeOnRequest } }, pair: true },
+  async ({ server, client, approve, url, extension }) => {
   for (const [mutation, code] of [
     ['first', 'field_changed'], ['optional', 'field_changed'], ['control', 'control_moved'],
     ['replace', 'control_moved'], ['page', 'page_changed'],
@@ -172,10 +177,9 @@ test('page script changes to a prior-stage field, an unasked field, the control 
   }
 });
 
-test('a value changed by the approved click handler is refused before the write', { timeout: 15000 }, async t => {
-  const { server, client, approve, url } = await compiler(t, { approvalFixtures: { script:
-    "document.querySelector('#fixture-commit').onclick = () => document.querySelector('[name=title]').value = 'Changed on click';",
-  } });
+const changeOnClick = "document.querySelector('#fixture-commit').onclick = () => document.querySelector('[name=title]').value = 'Changed on click';";
+approvalTest('a value changed by the approved click handler is refused before the write',
+  { timeout: 15000, config: { approvalFixtures: { script: changeOnClick } } }, async ({ server, client, approve, url }) => {
   const dry = await client.fill(url('listing'), listing);
   const approval = await approve(dry.proposal.id);
   await assert.rejects(client.commit(approval.token), { status: 409, code: 'field_changed' });
