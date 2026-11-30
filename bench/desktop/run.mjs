@@ -9,6 +9,7 @@ import { parseArgs, promisify } from 'node:util';
 import { runAgentSession } from '../../cli/agent.mjs';
 import { modelSpec } from '../../cli/agent-model.mjs';
 import { episodeBatch } from '../episodes.mjs';
+import { swapReady } from '../../src/timing.mjs';
 import { localVision } from '../../src/vision-model.mjs';
 import { docker, now, options } from './container.mjs';
 import { desktopTools, groundTool, tool } from './tools.mjs';
@@ -98,17 +99,20 @@ const stop = () => controller.abort(Error('Desktop benchmark interrupted.'));
 process.once('SIGTERM', stop);
 process.once('SIGINT', stop);
 const resultPath = (model, phase, entry) => join(directory, phase, model, entry.id + '.json');
-let highIoSince;
-async function measureIo() {
-  const io = await readFile('/proc/pressure/io', 'utf8').catch(() => '');
-  const average = Number(io.match(/^some .*?avg60=([\d.]+)/m)?.[1]);
-  if (average > 90) highIoSince ??= now();
-  else highIoSince = undefined;
-}
-const pressureMonitor = setInterval(() => void measureIo(), 10000).unref();
-await measureIo();
-async function waitForIo(signal) {
-  while (highIoSince !== undefined && now() - highIoSince >= 300000) {
+const storageStatus = '/mnt/c/Users/Katie/pc-kit/storage-protection-status.json';
+async function waitForHost(signal) {
+  while (true) {
+    await swapReady(signal);
+    let status;
+    try {
+      status = await read(storageStatus);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      // The Windows guard can rewrite the file while the runner reads it.
+      await delay(250, undefined, { signal });
+      status = await read(storageStatus);
+    }
+    if (!status || status.Phase === 'healthy') return;
     await delay(10000, undefined, { signal });
   }
 }
@@ -126,7 +130,7 @@ async function runBatch(model, phase, batchTasks) {
   const worker = desktopWorker({ image, cache, ports, vision, artifactDirectory: join(directory, 'artifacts', id),
     episodes: new Map(batchTasks.map(row => [row.task, row])), phase,
     guestSource: values['stage-runtime'] ? bench : undefined });
-  const batch = episodeBatch({ tools, worker, episodes: batchTasks, signal, prepare: () => waitForIo(signal), limitMs,
+  const batch = episodeBatch({ tools, worker, episodes: batchTasks, signal, prepare: () => waitForHost(signal), limitMs,
     maxToolCalls: limit, clock: now, clockAfterReset: true, skipSetupErrors: true,
     evaluate: async evaluation => ({ evaluation, score: evaluation.check?.score ?? null }),
     async record(episode, data) {
@@ -206,7 +210,7 @@ async function runPass(model, phase) {
       skills: cold ? transferredSkills(entry.id, cold, coldResults.values()) : [], readCache: async () => null });
   }
   for (let index = 0; index < queued.length && !controller.signal.aborted; index += batchSize) {
-    await waitForIo(controller.signal);
+    await waitForHost(controller.signal);
     await runBatch(model, phase, queued.slice(index, index + batchSize));
   }
 }
@@ -226,7 +230,6 @@ try {
     }
   }
 } finally {
-  clearInterval(pressureMonitor);
   process.removeListener('SIGTERM', stop);
   process.removeListener('SIGINT', stop);
 }

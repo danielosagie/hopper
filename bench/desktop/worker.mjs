@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { Bridge, apply, dockerLifecycle, ms, now, options, resources, startContainer, waitForWindow } from './container.mjs';
+import { Bridge, apply, docker, ms, now, options, resources, startContainer, waitForWindow } from './container.mjs';
 import { learnedSkills } from './skills.mjs';
 import { desktopCall, desktopReply, groundTool } from './tools.mjs';
 
@@ -48,7 +48,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
   async function discard() {
     if (!active) return;
     active.bridge?.close();
-    await dockerLifecycle('rm', '-f', active.container).catch(error => {
+    await docker('rm', '-f', active.container).catch(error => {
       if (!/No such container/.test(error.stderr ?? '')) throw error;
     });
     active = undefined;

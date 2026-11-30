@@ -14,10 +14,8 @@ const sandbox = ['--label', 'org.hopper.desktop=benchmark', '--network', 'none',
   '--shm-size', '192m', '--memory', '2304m', '--pids-limit', '512'];
 const env = { ...process.env };
 delete env.CLAUDECODE;
-export const options = { cwd: tmpdir(), env, timeout: 45000, maxBuffer: 6 * 1024 * 1024 };
+export const options = { cwd: tmpdir(), env, timeout: 600000, maxBuffer: 6 * 1024 * 1024 };
 export const docker = (...args) => execute('docker', args, options).then(({ stdout }) => stdout.trim());
-export const dockerLifecycle = (...args) => execute('docker', args, { ...options, timeout: 300000 })
-  .then(({ stdout }) => stdout.trim());
 export const guest = (container, ...args) => docker('exec', container, ...args);
 const code = (name, ...args) => guest(name, 'xdotool', ...args);
 export const now = () => performance.now();
@@ -70,14 +68,14 @@ export async function startContainer(image, name, guestSource) {
   await swapReady();
   const start = now();
   if (guestSource) {
-    await dockerLifecycle('create', '--name', name, ...sandbox, image);
-    await dockerLifecycle('cp', guestSource + '/.', name + ':' + guestBench);
-    await dockerLifecycle('start', name);
+    await docker('create', '--name', name, ...sandbox, image);
+    await docker('cp', guestSource + '/.', name + ':' + guestBench);
+    await docker('start', name);
   } else {
-    await dockerLifecycle('run', '-d', '--name', name, ...sandbox, image);
+    await docker('run', '-d', '--name', name, ...sandbox, image);
   }
   try {
-    await dockerLifecycle('exec', name, 'timeout', '120', 'sh', '-c',
+    await docker('exec', name, 'timeout', '120', 'sh', '-c',
       'until test -S /run/desktop/observer.sock; do sleep 1; done');
   } catch (error) {
     throw Error('Desktop did not start. ' + (await logs(name).catch(() => error.message)));
