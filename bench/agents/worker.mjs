@@ -199,9 +199,7 @@ async function main() {
       '--password-store=basic', '--use-mock-keychain', '--window-size=1280,800', '--remote-debugging-port=9222',
       '--user-data-dir=' + profile];
     if (tool === 'playwriter') {
-      const relayUrl = 'http://127.0.0.1:19988';
       env = { PLAYWRITER_LOG_FILE_PATH: join(directory, 'relay.log'),
-        ...(h12Task && { PLAYWRITER_HOST: relayUrl }),
         PLAYWRITER_CDP_LOG_FILE_PATH: join(directory, 'relay-cdp.jsonl') };
       Object.assign(process.env, env);
       const packageModule = name => pathToFileURL(join(nodeModules, 'playwriter/dist', name + '.js')).href;
