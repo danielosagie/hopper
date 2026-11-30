@@ -72,6 +72,7 @@ function prompt(task, files) {
   }
   const keys = task.keys ?? (task.expected && Object.keys(task.expected));
   if (keys) text += '\nReturn only JSON with these keys: ' + keys.join(', ') + '.';
+  if (task.id === 'hockey') text += '\nUse strings for team, year and wins, with surrounding whitespace removed.';
   if (values.learn) text += '\n\nLearn a reusable guarded Hopper script by observing and attempting the task through Hopper. ' +
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. The benchmark declares data with the sample values for each hopper_code call. It declares the next trial\'s values during replay. ' +
