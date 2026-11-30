@@ -21,7 +21,8 @@ const learned = JSON.parse(await readFile(planFile, 'utf8'));
 // The learning reply can contain prose before its plan. Scored extraction replies still require bare JSON.
 learned.plan ??= parsePlan(learned.answer);
 if (learned.status !== 'completed' || learned.task !== id || typeof learned.plan?.code !== 'string' ||
-    !learned.plan.code.trim() || learned.plan.code.length > 5500 || learned.attempts?.length) throw Error('No usable learned plan');
+    !learned.plan.code.trim() || learned.plan.code.length > 5500 ||
+    (learned.attempts?.length && condition !== 'diagnostic')) throw Error('No usable learned plan');
 const output = join(directory, 'replayed', id, condition);
 await mkdir(output, { recursive: true });
 const resultsFile = join(output, 'results.jsonl');

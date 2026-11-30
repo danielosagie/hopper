@@ -1,9 +1,10 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { robotsAdmission, robotsUserAgent } from '../../../src/robots.mjs';
 import { swapReady } from '../../../src/timing.mjs';
+import { readUrl } from '../../../src/navigation-guard.mjs';
 import { manifest } from './data.mjs';
 import { fulfill, readMethod, requestKey, responseHeaders, sha256 } from './network-replay.mjs';
 
@@ -86,6 +87,7 @@ try {
           if (/recaptcha|hcaptcha|captcha-delivery|\/cdn-cgi\/challenge-platform\//i.test(url.origin + url.pathname)) {
             throw Error('Verification requests are outside the capture');
           }
+          if (!readUrl(url.href)) throw Error('Protected capture destination');
           if (resourceType === 'Document' && (url.origin !== entry.origin ||
             /\b(?:login|sign-in|sign-up|captcha|checkout|submit)\b/i.test(url.pathname))) {
             throw Error('Outside the public capture path');
@@ -133,7 +135,9 @@ try {
       await Promise.allSettled(pending);
     }
     console.log(site.id, result.status, result.reason ?? '', Object.keys(entries).length, 'responses', result.denied.length, 'denied');
-    await writeFile(join(directory, 'manifest.json'), JSON.stringify({ status, robots, network, resources: {} }, null, 2) + '\n');
+    const pendingManifest = join(directory, 'manifest.pending.json');
+    await writeFile(pendingManifest, JSON.stringify({ status, robots, network, resources: {} }, null, 2) + '\n');
+    await rename(pendingManifest, join(directory, 'manifest.json'));
   }
 } finally { await browser.close(); }
 
