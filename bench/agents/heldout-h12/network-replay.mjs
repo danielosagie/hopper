@@ -18,6 +18,7 @@ export const responseHeaders = headers => Object.fromEntries([...headers].filter
 export function openNetworkReplay(directory, entries, record) {
   return {
     replayOnly: true,
+    exactRequestUrl: true,
     has(method, url) {
       const stored = entries[requestKey(method, url)];
       return readMethod(method) && Boolean(stored && !stored.ambiguous);
