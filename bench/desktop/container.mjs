@@ -16,6 +16,8 @@ const env = { ...process.env };
 delete env.CLAUDECODE;
 export const options = { cwd: tmpdir(), env, timeout: 45000, maxBuffer: 6 * 1024 * 1024 };
 export const docker = (...args) => execute('docker', args, options).then(({ stdout }) => stdout.trim());
+export const dockerLifecycle = (...args) => execute('docker', args, { ...options, timeout: 300000 })
+  .then(({ stdout }) => stdout.trim());
 export const guest = (container, ...args) => docker('exec', container, ...args);
 const code = (name, ...args) => guest(name, 'xdotool', ...args);
 export const now = () => performance.now();
@@ -64,19 +66,23 @@ async function logs(name) {
   return (stderr + stdout).trim().slice(-2400);
 }
 
-export async function startContainer(image, name) {
+export async function startContainer(image, name, guestSource) {
   await swapReady();
   const start = now();
-  await docker('run', '-d', '--name', name, ...sandbox, image);
-  const deadline = now() + 60000;
-  while (now() < deadline) {
-    const ready = await guest(name, 'test', '-S', '/run/desktop/observer.sock').then(() => true, () => false);
-    if (ready) return ms(start);
-    const running = await docker('inspect', '--format', '{{.State.Running}}', name);
-    if (running !== 'true') throw Error(await logs(name));
-    await delay(100);
+  if (guestSource) {
+    await dockerLifecycle('create', '--name', name, ...sandbox, image);
+    await dockerLifecycle('cp', guestSource + '/.', name + ':' + guestBench);
+    await dockerLifecycle('start', name);
+  } else {
+    await dockerLifecycle('run', '-d', '--name', name, ...sandbox, image);
   }
-  throw Error('Desktop did not start. ' + (await logs(name)));
+  try {
+    await dockerLifecycle('exec', name, 'timeout', '120', 'sh', '-c',
+      'until test -S /run/desktop/observer.sock; do sleep 1; done');
+  } catch (error) {
+    throw Error('Desktop did not start. ' + (await logs(name).catch(() => error.message)));
+  }
+  return ms(start);
 }
 
 async function boundedAsset(container, asset, path) {

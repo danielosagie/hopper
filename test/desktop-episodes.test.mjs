@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { episodeBatch } from '../bench/episodes.mjs';
 import { waitForWindow, windowMatches } from '../bench/desktop/container.mjs';
+import { learnedSkills, transferredSkills } from '../bench/desktop/skills.mjs';
 import { desktopCall, desktopTools, tool } from '../bench/desktop/tools.mjs';
 
 test('desktop episodes start timing after reset and preserve screenshot attachments', async t => {
@@ -19,7 +20,15 @@ test('desktop episodes start timing after reset and preserve screenshot attachme
       async request(method, params) {
         if (method === 'next') {
           clock += 10000;
-          return { instruction: 'Read the window', view: { window: params.task, view: '1 button Save' } };
+          const [text, ...images] = (await desktopCall({
+            async call(operation, { window }) {
+              if (operation === 'observe') return { window: params.task, title: 'GIMP', nodes: 0 };
+              assert.equal(operation, 'screenshot');
+              assert.equal(window, params.task);
+              return { window, x: 5, y: 10, image, mimeType: 'image/jpeg' };
+            },
+          }, 'hopper_desktop_see', {})).content;
+          return { instruction: 'Read the window', view: JSON.parse(text.text), images };
         }
         if (method === 'submit') return { score: 1, cutoff: params.cutoff };
         if (method === 'discard') return;
@@ -39,8 +48,9 @@ test('desktop episodes start timing after reset and preserve screenshot attachme
   for (const window of windows) {
     const next = await call('bench_next');
     assert.deepEqual(JSON.parse(next.content[0].text), {
-      instruction: 'Read the window', view: { window, view: '1 button Save' },
+      instruction: 'Read the window', view: { window, title: 'GIMP', nodes: 0, visual: { window, x: 5, y: 10 } },
     });
+    assert.deepEqual(next.content[1], { type: 'image', data: image, mimeType: 'image/jpeg' });
     clock += 50;
     const screenshot = await call('hopper_desktop_screenshot', { window });
     assert.deepEqual(JSON.parse(screenshot.content[0].text), { window, x: 5, y: 10 });
@@ -77,4 +87,65 @@ test('checker save finds the same LibreOffice document across title variants', (
   assert.equal(windowMatches(save, 'results - LibreOffice Calc'), false);
   assert.equal(windowMatches(save, 'other-results.docx - LibreOffice Writer'), false);
   assert.equal(windowMatches(save, 'Untitled 1 - LibreOffice Writer'), false);
+});
+
+test('a desktop script stops before dispatching steps after a window transition', async () => {
+  const bridge = {
+    async call(method, request) {
+      assert.equal(method, 'act');
+      assert.equal(request.window, 4);
+      assert.equal(request.id, 1);
+      return { verified: true, window: 5 };
+    },
+  };
+  const reply = await desktopCall(bridge, 'hopper_desktop_run', {
+    window: 4, steps: [{ tool: 'act', op: 'click', id: 1 }, { tool: 'act', op: 'click', id: 2 }],
+  });
+  assert.deepEqual(JSON.parse(reply.content[0].text), {
+    results: [{ verified: true, window: 5 }], verified: false, stopped: 'window changed',
+  });
+});
+
+test('a warm Calc episode applies a workflow from a different task', async t => {
+  const initialView = { app: 'soffice', windowFingerprint: 'a'.repeat(24), stateFingerprint: 'b'.repeat(24) };
+  const steps = [{ name: 'hopper_desktop_document', input: { op: 'cells', cell: 'K8', values: [['old data']] },
+    result: { verified: true } }];
+  const donor = { task: 'first', score: 1, evaluation: { skills: learnedSkills({ initialView, steps }) } };
+  const cold = { task: 'second', score: 0, evaluation: { initialView } };
+  assert.deepEqual(transferredSkills('first', cold, [donor]), []);
+  const [skill] = transferredSkills('second', cold, [donor]);
+  assert.equal(skill.name, 'edit-cells');
+  assert.equal(skill.fromTask, 'first');
+  assert.doesNotMatch(JSON.stringify(skill), /old data|K8/);
+
+  const bridge = {
+    async call(method, input) {
+      assert.equal(method, 'document');
+      assert.equal(input.op, 'cells');
+      assert.equal(input.cell, 'B3:C3');
+      assert.deepEqual(input.values, [[5, '=B3*2']]);
+      return { verified: true, window: 8 };
+    },
+  };
+  const batch = episodeBatch({
+    episodes: [{ task: 'second', path: new URL('..', import.meta.url), readCache: async () => null }],
+    tools: [tool('bench_next', 'Reset desktop'), tool('bench_submit', 'Check desktop'), ...desktopTools],
+    signal: new AbortController().signal, prepare: async () => {}, limitMs: 1000, maxToolCalls: 2,
+    worker: {
+      available: () => true,
+      async request(method, params) {
+        if (method === 'next') return { instruction: 'Edit B3:C3', view: { ...initialView, window: 8 }, skills: [skill] };
+        if (method === 'call') return desktopCall(bridge, params.name, params.arguments);
+        if (method === 'submit') return { score: 1 };
+      },
+    },
+    evaluate: async evaluation => ({ score: evaluation.score, evaluation }), record: async () => {},
+  });
+  t.after(() => batch.close());
+  const next = await batch.invoke({ name: 'bench_next' });
+  assert.match(JSON.parse(next.content[0].text).skills[0].steps.join(' '), /op cells/);
+  const result = await batch.invoke({ name: 'hopper_desktop_document',
+    arguments: { window: 8, op: 'cells', cell: 'B3:C3', values: [[5, '=B3*2']] } });
+  assert.equal(JSON.parse(result.content[0].text).verified, true);
+  assert.deepEqual(JSON.parse((await batch.invoke({ name: 'bench_submit' })).content[0].text), { score: 1 });
 });

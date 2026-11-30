@@ -28,28 +28,61 @@ def sheet(doc, request):
     return doc.Sheets.getByName(name) if name is not None else controller.getActiveSheet()
 
 
-def cell(sheet, name):
-    if not isinstance(name, str) or not re.fullmatch(r'[A-Z]{1,3}[1-9][0-9]{0,5}', name):
-        raise ValueError('Provide one A1-style cell reference.')
-    return sheet.getCellRangeByName(name)
+A1 = r'[A-Z]{1,3}[1-9][0-9]{0,6}'
+MAX_ROWS, MAX_COLUMNS = 80, 30
+
+
+def selected_range(current, reference):
+    if not isinstance(reference, str) or not re.fullmatch(A1 + '(?::' + A1 + ')?', reference, re.I):
+        raise ValueError('Provide an A1 cell or range such as B2:D10.')
+    target = current.getCellRangeByName(reference.upper())
+    address = target.getRangeAddress()
+    rows = address.EndRow - address.StartRow + 1
+    columns = address.EndColumn - address.StartColumn + 1
+    if not (1 <= rows <= MAX_ROWS and 1 <= columns <= MAX_COLUMNS):
+        raise ValueError('Provide a range of up to 80 rows and 30 columns.')
+    return target, address, rows, columns
+
+
+def writer_paragraphs(doc):
+    contents = doc.Text.createEnumeration()
+    while contents.hasMoreElements():
+        element = contents.nextElement()
+        if element.supportsService('com.sun.star.text.Paragraph'):
+            yield element
 
 
 def see(doc, request):
     if doc.supportsService('com.sun.star.sheet.SpreadsheetDocument'):
         current = sheet(doc, request)
-        start = cell(current, request.get('cell', 'A1')).getCellAddress()
-        body = current.getCellRangeByPosition(start.Column, start.Row, min(16383, start.Column + 8),
-                                              min(1048575, start.Row + 17)).getFormulaArray()
-        lines = [f'{start.Row + index + 1} row ' + ' | '.join(quoted(item) for item in row)
-                 for index, row in enumerate(body) if any(row)]
-        return ['sheet ' + quoted(current.Name) + ' from ' + request.get('cell', 'A1'),
+        reference = request.get('cell', 'A1')
+        target, address, _, _ = selected_range(current, reference)
+        if ':' not in reference:
+            target = current.getCellRangeByPosition(address.StartColumn, address.StartRow,
+                                                    min(16383, address.StartColumn + 8),
+                                                    min(1048575, address.StartRow + 17))
+        body = target.getFormulaArray()
+        lines = []
+        available = 18000
+        for index, row in enumerate(body, address.StartRow + 1):
+            if any(row) or ':' in reference:
+                line = f'{index} row ' + ' | '.join(quoted(item) for item in row)
+                if len(line) > available:
+                    lines.append('Read a smaller range to see the remaining cells.')
+                    break
+                lines.append(line)
+                available -= len(line)
+        return ['sheet ' + quoted(current.Name) + ' from ' + reference,
                 'sheets ' + ', '.join(doc.Sheets.getElementNames()[:30]), *lines]
     if doc.supportsService('com.sun.star.text.TextDocument'):
-        cursor = doc.Text.createTextCursor()
-        cursor.gotoStart(False)
-        if not cursor.goRight(6000, True):
-            cursor.gotoEnd(True)
-        return [f'{i} paragraph {quoted(text)}' for i, text in enumerate(cursor.getString().splitlines()[:80], 1)]
+        start = request.get('paragraph', 1)
+        if type(start) is not int or not 1 <= start <= 10000:
+            raise ValueError('Provide a paragraph number between 1 and 10000.')
+        styles = doc.getStyleFamilies().getByName('ParagraphStyles').getElementNames()
+        lines = ['paragraph styles ' + ', '.join(styles[:80])]
+        for i, paragraph in enumerate(islice(writer_paragraphs(doc), start - 1, start + 39), start):
+            lines.append(f'{i} paragraph {quoted(paragraph.String)} style {quoted(paragraph.ParaStyleName)}')
+        return lines
     if doc.supportsService('com.sun.star.presentation.PresentationDocument'):
         pages = doc.getDrawPages()
         controller = doc.getCurrentController()
@@ -87,7 +120,8 @@ def act(doc, request):
         if not doc.supportsService('com.sun.star.sheet.SpreadsheetDocument'):
             raise ValueError('Open a Calc document before editing cells.')
         current = sheet(doc, request)
-        start = cell(current, request['cell']).getCellAddress()
+        reference = request.get('cell')
+        target, address, rows, columns = selected_range(current, reference)
         values = [[request.get('value')]] if op == 'cell' else request.get('values', [])
         if (not isinstance(values, list) or not 1 <= len(values) <= 80
                 or any(not isinstance(row, list) or not 1 <= len(row) <= 30 or len(row) != len(values[0])
@@ -95,8 +129,12 @@ def act(doc, request):
                        for row in values)):
             raise ValueError('Provide a rectangular grid of up to 80 rows and 30 columns.')
         formulas = tuple(tuple(str(item) for item in row) for row in values)
-        target = current.getCellRangeByPosition(start.Column, start.Row, start.Column + len(formulas[0]) - 1,
-                                                start.Row + len(formulas) - 1)
+        shape = (len(formulas), len(formulas[0]))
+        if ':' in reference and shape != (rows, columns):
+            raise ValueError('The cell grid must match the specified range.')
+        if ':' not in reference:
+            target = current.getCellRangeByPosition(address.StartColumn, address.StartRow,
+                                                    address.StartColumn + shape[1] - 1, address.StartRow + shape[0] - 1)
         target.setFormulaArray(formulas)
         actual = target.getFormulaArray()
         def equivalent(observed, requested):
@@ -108,6 +146,23 @@ def act(doc, request):
                 return False
         return all(equivalent(a, b) for got, wanted in zip(actual, values, strict=True)
                    for a, b in zip(got, wanted, strict=True))
+    if op == 'paragraphs':
+        if not doc.supportsService('com.sun.star.text.TextDocument'):
+            raise ValueError('Open a Writer document before styling paragraphs.')
+        start = request.get('paragraph')
+        end = request.get('endParagraph', start)
+        style = request.get('style')
+        if type(start) is not int or type(end) is not int or not (1 <= start <= end <= 10000 and end - start < 80):
+            raise ValueError('Provide a range of up to 80 paragraph numbers.')
+        styles = doc.getStyleFamilies().getByName('ParagraphStyles')
+        if not isinstance(style, str) or not styles.hasByName(style):
+            raise ValueError('Provide an existing Writer paragraph style name.')
+        paragraphs = list(islice(writer_paragraphs(doc), start - 1, end))
+        if len(paragraphs) != end - start + 1:
+            raise ValueError('The paragraph range extends beyond the document.')
+        for paragraph in paragraphs:
+            paragraph.setPropertyValue('ParaStyleName', style)
+        return all(paragraph.getPropertyValue('ParaStyleName') == style for paragraph in paragraphs)
     if op == 'page':
         if not doc.supportsService('com.sun.star.presentation.PresentationDocument'):
             raise ValueError('Open an Impress document before selecting a slide.')

@@ -79,7 +79,7 @@ async function python(name, args) {
   // execFile has no stdin option. Send bounded JSON over the child pipe.
   let child;
   const promise = new Promise((resolve, reject) => {
-    child = execFile('/usr/bin/python3', [script(name)], { timeout: 2800, maxBuffer: 512 * 1024 },
+    child = execFile('/usr/bin/python3', [script(name)], { timeout: 7000, maxBuffer: 512 * 1024 },
       (error, output) => error ? reject(error) : resolve(JSON.parse(output)));
   });
   child.stdin.on('error', () => {});
@@ -95,7 +95,8 @@ async function source(view, request) {
       /^(?:chrome|chromium)$/.test(executable)) return cdp(view, 9222);
   if (command.includes('--remote-debugging-port=9223') || app === 'code' || app === 'visual studio code') return cdp(view, 9223);
   if (/soffice|libreoffice/.test(command) || app.startsWith('soffice')) {
-    return python('documents.py', { title: view.title, sheet: request.sheet, cell: request.cell, slide: request.slide });
+    return python('documents.py', { title: view.title, sheet: request.sheet, cell: request.cell,
+      paragraph: request.paragraph, slide: request.slide });
   }
   if (view.title === 'Hopper terminal') return python('terminal.py', {});
   return null;
@@ -202,7 +203,7 @@ async function dispatch(request) {
     }
     const result = await python('documents.py', { ...request, title: view.title });
     const after = await native({ method: 'observe', limit: 1 });
-    return { ...result, ...(request.op && { actMs: +(performance.now() - start).toFixed(3),
+    return { ...result, window: after.window, ...(request.op && { actMs: +(performance.now() - start).toFixed(3),
       verified: result.verified === true && after.window === view.window }) };
   }
   if (['act', 'metrics', 'crop', 'screenshot'].includes(request.method)) return native(request);
