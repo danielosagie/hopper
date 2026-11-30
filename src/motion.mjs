@@ -51,6 +51,38 @@ function diff(before, after) {
   };
 }
 
+export async function settleMotion(adapter, calibration, signal) {
+  const end = performance.now() + calibration.timeoutMs;
+  const signals = { frame: [], dom: [], animations: [], network: [], pixels: [] };
+  let prior;
+  let seen;
+  let stable = false;
+  async function measure(signal, read) {
+    const started = performance.now();
+    try { return await read(); }
+    finally { signals[signal].push(performance.now() - started); }
+  }
+  do {
+    signal?.throwIfAborted();
+    await measure('frame', () => adapter.frame());
+    const dom = await measure('dom', () => adapter.mutations());
+    const animations = await measure('animations', () => adapter.animations());
+    const network = await measure('network', () => adapter.pending());
+    seen = { dom, animations, network };
+    if (dom.quietMs >= calibration.quietMs && animations === 0 && network === 0) {
+      const pixels = await measure('pixels', () => adapter.pixels(dom.region));
+      const revision = await measure('dom', () => adapter.mutations());
+      const running = await measure('animations', () => adapter.animations());
+      const pending = await measure('network', () => adapter.pending());
+      const unchanged = revision.count === dom.count && running === 0 && pending === 0;
+      stable = unchanged && pixels !== undefined && pixels === prior;
+      if (stable) break;
+      prior = unchanged ? pixels : undefined;
+    } else prior = undefined;
+  } while (performance.now() < end);
+  return { ok: stable, signals, seen };
+}
+
 // The adapter owns input admission. The executor only accepts bounded, typed
 // commands and never evaluates model-provided code or browser selectors.
 export function motionExecutor(adapter, { mode, calibration } = {}) {
@@ -131,37 +163,6 @@ export function motionExecutor(adapter, { mode, calibration } = {}) {
     await adapter.input({ op: 'click', target: first });
   }
 
-  async function settle() {
-    const end = performance.now() + calibration.timeoutMs;
-    const signals = { frame: [], dom: [], animations: [], network: [], pixels: [] };
-    let prior;
-    let seen;
-    let stable = false;
-    async function measure(signal, read) {
-      const started = performance.now();
-      try { return await read(); }
-      finally { signals[signal].push(performance.now() - started); }
-    }
-    do {
-      await measure('frame', () => adapter.frame());
-      const dom = await measure('dom', () => adapter.mutations());
-      const animations = await measure('animations', () => adapter.animations());
-      const network = await measure('network', () => adapter.pending());
-      seen = { dom, animations, network };
-      if (dom.quietMs >= calibration.quietMs && animations === 0 && network === 0) {
-        const pixels = await measure('pixels', () => adapter.pixels(dom.region));
-        const revision = await measure('dom', () => adapter.mutations());
-        const running = await measure('animations', () => adapter.animations());
-        const pending = await measure('network', () => adapter.pending());
-        const unchanged = revision.count === dom.count && running === 0 && pending === 0;
-        stable = unchanged && pixels === prior;
-        if (stable) break;
-        prior = unchanged ? pixels : undefined;
-      } else prior = undefined;
-    } while (performance.now() < end);
-    return { ok: stable, signals, seen };
-  }
-
   function validateStep(step, chunk) {
     if (!step || typeof step !== 'object') throw Error('Provide an action step.');
     if (step.expect !== undefined) {
@@ -213,7 +214,7 @@ export function motionExecutor(adapter, { mode, calibration } = {}) {
           if (!result.ok) { outcome = { ...result, reason: 'expectation' }; break; }
         }
         if (step.action && enabled('settle')) {
-          calibrationSample = await settle();
+          calibrationSample = await settleMotion(adapter, calibration);
           if (!calibrationSample.ok) { outcome = { ok: false, reason: 'settle timeout', seen: calibrationSample.seen }; break; }
         } else if (step.action && !step.expect && !chunk && step.action.op !== 'reflex') {
           await delay(motionBaselineMs);
