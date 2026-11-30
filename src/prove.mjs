@@ -65,7 +65,7 @@ export function matches(key, asked, actual, family, company) {
       key === 'sponsor' && /^(?:no sponsorship required|i do not require sponsorship)$/.test(text) && /^no$/i.test(asked);
   }
   if (key === 'location') {
-    const expected = fullUsLocation(asked);
+    const expected = fullUsLocation(asked) ?? (family === 'lever' ? fullUsLocation(asked + ', USA') : undefined);
     if (expected !== undefined && expected === fullUsLocation(actual)) return true;
   }
   if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;

@@ -38,7 +38,8 @@ export async function launch(args = [], headed = false, timeout) {
   const launch = () => chromium.launch({ headless: !headed, handleSIGINT: false, handleSIGTERM: false, executablePath, timeout,
     args: ['--disable-background-networking', '--dns-prefetch-disable', '--disable-quic',
       '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
-      '--disable-features=Prerender2,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache', ...args] });
+      '--disable-features=Prerender2,Prerender2FallbackPrefetchSpecRules,SpeculationRulesPrefetch,Reporting,NetworkErrorLogging,BackForwardCache',
+      ...args] });
   try { return await launch(); }
   catch (error) {
     if (!executablePath && /Executable doesn't exist/.test(error.message)) {

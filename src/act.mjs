@@ -4,6 +4,7 @@ import { basename, join } from 'node:path';
 import { realpath } from 'node:fs/promises';
 import { cityLocation, matches, onNode, readControl, variants } from './prove.mjs';
 import { clean, parents, textOf } from './observe.mjs';
+import { looksCommit } from './infer.mjs';
 import { selectDryFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
 import { pause } from './timing.mjs';
@@ -46,6 +47,17 @@ const samePickerOptions = (saved, visible) => {
   const normalized = options => bankOptions(options).map(label => label.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase()).sort();
   return JSON.stringify(normalized(saved)) === JSON.stringify(normalized(visible));
 };
+
+const dropdownMenu = node => node?.attrs.role === 'dialog' && node.attrs['aria-label'] === 'Dropdown menu';
+
+// The tray permits button-like rows only inside a popup opened by the current disclosure.
+function allowedOpenedPickerRow(option, before) {
+  const { node, popup } = option;
+  return dropdownMenu(popup) && !before.has(popup.backend) && option.label.trim() &&
+    !['formaction', 'formtarget', 'href'].some(name => name in node.attrs) &&
+    !/\b(?:requestSubmit|submit|open)\s*\(/.test(node.attrs.onclick ?? '') &&
+    !looksCommit(option.label) && !/\b(?:purchase|payment|promote|boost|upgrade|agree|consent)\b|[$€£]\s*[1-9]/i.test(option.label);
+}
 
 const read = target => onNode(target, readControl);
 async function call(node, operation, value, labels = [], recordValue) {
@@ -144,6 +156,7 @@ export class Actor {
     const target = field.backing ?? field.node;
     const { kind } = field;
     const family = this.entry.family;
+    if (key === 'value' && family === 'lever' && target.attrs.id === 'location-input' && kind === 'dropdown') key = 'location';
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
       kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
     const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
@@ -197,7 +210,12 @@ export class Actor {
     const readBack = op === 'fill' ? filled : await read(proofTarget);
     const onPage = kind === 'choice' && proofTarget.attrs.type === 'checkbox' && readBack
       ? field.choices.find(option => option.node === proofTarget)?.label : readBack;
-    const verified = matches(key, applied, onPage, family, this.entry.company) ||
+    const display = typeof onPage === 'string' && onPage.split('\n').map(clean);
+    const pickerValue = kind === 'dropdown' && target.attrs.role === 'combobox' &&
+      target.attrs['aria-expanded'] === 'false' && display?.length === 2 && word(display[0]) === word(field.label) ?
+      display[1] : onPage;
+    const proofKey = key === 'value' && /^price$/i.test(field.label) ? 'price' : key;
+    const verified = matches(proofKey, applied, pickerValue, family, this.entry.company) ||
       sourceDetail !== undefined && /^other$/i.test(onPage) ||
       key === 'city' && matches('location', cityLocation(applied, this.data), onPage, family);
     return { op, onPage: sourceDetail === undefined ? onPage : { option: onPage, detail: sourceDetail }, verified, recipe };
@@ -223,6 +241,9 @@ export class Actor {
     const trace = { family, openOptions: 0, searches: [], timeoutMs: leverLocation ? 1350 : 800, reads: [] };
     this.pickers.set(field.id, trace);
     const before = new Set(controls.filter(c => c.visible).map(c => c.key));
+    const visibleMenus = new Set(controls.filter(c => c.visible && c.popup).map(c => c.popup.backend));
+    const categoryDialog = field.node.attrs.role === 'combobox' && field.node.attrs['aria-expanded'] === 'false' &&
+      word(field.label) === 'category';
     const live = () => this.refresh();
     const owns = (current, option) => {
       const control = current.find(c => c.key === field.key) ?? field;
@@ -234,6 +255,10 @@ export class Actor {
       const visible = current.filter(c => c.kind === 'option' && c.popup && c.visible &&
         c.node.frame === field.node.frame && !c.commit && !before.has(c.key) &&
         (!leverLocation || /\bdropdown-location\b/.test(cssClass(c.node))));
+      if (categoryDialog && visible.some(c => dropdownMenu(c.popup))) {
+        const rows = visible.filter(c => allowedOpenedPickerRow(c, visibleMenus));
+        return new Set(rows.map(c => c.popup.backend)).size === 1 ? rows : [];
+      }
       const owned = visible.filter(c => owns(current, c));
       if (owned.length) return owned;
       const owner = current.find(c => c.key === field.key) ?? field;
@@ -302,7 +327,7 @@ export class Actor {
     const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     const completeLocation = key === 'city' && cityLocation(value, this.data);
     const pick = (candidates, part) => field.taskExactOption ? candidates.find(option => option.label === part) :
-      best(candidates, key, part, this.entry) ??
+      best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
       (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';
@@ -358,7 +383,8 @@ export class Actor {
       trace.labels = options.slice(0, 8).map(item => item.label);
       trace.visibleOptions = [...new Set([...trace.visibleOptions, ...options.map(item => item.label)])];
       trace.ms = Math.round(performance.now() - started);
-      if (options.length) recipe = this.remember(family, opener, optionStyle(option ?? options[0]), trace.searches.length > 0, trace.arrival);
+      if (options.length) recipe = this.remember(option && dropdownMenu(option.popup) ? 'Facebook picker' : family,
+        opener, optionStyle(option ?? options[0]), trace.searches.length > 0, trace.arrival);
       if (!option) {
         if (trace.arrival === 'after-typing-blocked-post') {
           trace.recipe = this.remember(family, opener, 'autocomplete popup', true, trace.arrival);

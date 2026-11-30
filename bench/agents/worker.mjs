@@ -13,9 +13,15 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { audit, cdpAddress, poll } from './audit.mjs';
 import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
+import { openNetworkReplay } from './heldout-h12/network-replay.mjs';
 
-const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite] = process.argv.slice(2);
+const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite, mode] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
+const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
+const h12Task = h12?.tasks.find(entry => entry.id === task);
+const learningTask = h12Task && mode === 'learn' && h12.trialTask(h12Task, 0);
+const learningData = learningTask && (learningTask.fields ?? (task === 'tables' ?
+  { category: 'Computers', subcategory: learningTask.values } : learningTask.values));
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));
@@ -84,6 +90,10 @@ async function main() {
   record({ type: 'namespace', interfaces, outboundProbe: probe });
 
   const replay = await openReplay(replayDirectory);
+  const captured = h12Task && JSON.parse(await readFile(join(replayDirectory, 'manifest.json'), 'utf8'));
+  const recorded = captured?.network?.[task];
+  const offline = recorded && openNetworkReplay(replayDirectory, recorded, record);
+  const formOrigin = h12Task && new URL(captured.status?.[task]?.entry ?? h12Task.path).origin;
   async function serve(request, response) {
     const tls = request.socket.encrypted;
     const url = new URL(request.url, tls ? apps.photopea.source : 'http://' + request.headers.host);
@@ -100,8 +110,13 @@ async function main() {
       const source = !tls && url.origin === apps.photopea.mirror && url.pathname === '/photopea/' ? photopea() :
         await fixture(mirror) ?? await replay(mirror.origin === apps.excalidraw.mirror && mirror.pathname === '/excalidraw/' ?
           new URL('/', mirror) : mirror);
-      if (!source) { response.writeHead(404).end(); return; }
-      if (request.headers['sec-fetch-dest'] === 'document' || request.headers['sec-fetch-dest'] === 'iframe') {
+      if (!source) {
+        if (h12Task) record({ type: 'replay-miss', method: request.method, url: url.href, reason: 'no exact recorded response' });
+        response.writeHead(404).end();
+        return;
+      }
+    if (request.headers['sec-fetch-dest'] === 'document' || request.headers['sec-fetch-dest'] === 'iframe' ||
+        h12Task?.category === 'search' && request.headers.accept?.includes('text/html')) {
         record({ type: 'visit', url: url.href });
       }
       response.writeHead(200, { 'Content-Type': source.type, 'Cache-Control': 'no-store' });
@@ -146,7 +161,8 @@ async function main() {
   let args;
   let env = {};
   if (tool === 'hopper') {
-    process.env.TMPDIR = directory;
+    // Chromium's singleton socket has a short path limit. Receipts stay in directory.
+    process.env.TMPDIR = '/tmp';
     process.env.XDG_CONFIG_HOME = directory;
     process.env.XDG_CACHE_HOME = join(directory, 'cache');
     process.env.HOPPER_CHROMIUM = chromium;
@@ -159,14 +175,20 @@ async function main() {
       const url = new URL(raw);
       if (url.origin === apps.photopea.source) return replay(new URL(url.pathname + url.search, apps.photopea.mirror));
     };
-    const archive = https && { async read(method, url) {
+    const archive = offline ?? (https && { async read(method, url) {
       if (!['GET', 'HEAD'].includes(method)) return;
       const resource = await photopeaReplay(url);
       if (resource) return { status: 200, headers: { 'content-type': resource.type },
         body: method === 'HEAD' ? Buffer.alloc(0) : resource.body };
-    } };
+    } });
     server = await startServer({ directory: stateDirectory, port: 0, migrate: false,
-      admitNavigation: async url => archive && await photopeaReplay(url) ? { replay: true } : admit(url),
+      admitNavigation: async url => {
+        if (offline) {
+          if (!offline.has('GET', url)) throw Error('Offline document missing');
+          return { replay: true };
+        }
+        return archive && await photopeaReplay(url) ? { replay: true } : admit(url);
+      },
       browser: () => playwrightBrowser({ startupTimeout: 150000, archive }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
@@ -178,7 +200,9 @@ async function main() {
       '--password-store=basic', '--use-mock-keychain', '--window-size=1280,800', '--remote-debugging-port=9222',
       '--user-data-dir=' + profile];
     if (tool === 'playwriter') {
+      const relayUrl = 'http://127.0.0.1:19988';
       env = { PLAYWRITER_LOG_FILE_PATH: join(directory, 'relay.log'),
+        ...(h12Task && { PLAYWRITER_HOST: relayUrl }),
         PLAYWRITER_CDP_LOG_FILE_PATH: join(directory, 'relay-cdp.jsonl') };
       Object.assign(process.env, env);
       const packageModule = name => pathToFileURL(join(nodeModules, 'playwriter/dist', name + '.js')).href;
@@ -194,7 +218,8 @@ async function main() {
       const module = pathToFileURL(join(nodeModules, 'playwriter/dist/mcp.js')).href;
       const marker = JSON.stringify(join(directory, 'mcp-ready'));
       args = ['--input-type=module', '--eval', 'import { writeFileSync } from "node:fs"; ' +
-        'import { startMcp } from ' + JSON.stringify(module) + '; await startMcp(); writeFileSync(' + marker + ', "")'];
+        'import { startMcp } from ' + JSON.stringify(module) + '; ' +
+        'await startMcp(); writeFileSync(' + marker + ', "")'];
     } else if (tool === 'playwright') {
       command = process.execPath;
       args = [join(nodeModules, '@playwright/mcp/cli.js'), '--cdp-endpoint', cdpAddress,
@@ -204,7 +229,7 @@ async function main() {
     }
     start(chrome, [...launchArgs, ...photopeaArgs, 'about:blank']);
   }
-  browserAudit = await audit(record);
+  browserAudit = await audit(record, { watchSubmit: Boolean(h12Task), archive: offline, intercept: tool !== 'hopper' });
   if (tool === 'playwriter') {
     const readStatus = async () => {
       const response = await fetch('http://127.0.0.1:19988/extension/status', { signal: AbortSignal.timeout(1000) });
@@ -229,7 +254,7 @@ async function main() {
         poll(async () => {
           await readFile(join(directory, 'mcp-ready'));
           return true;
-        }, 120000),
+        }, h12Task ? 240000 : 120000),
         closed.then(code => { throw Error('Playwriter MCP exited during startup: ' + code); }),
       ]);
     } catch (error) {
@@ -250,11 +275,21 @@ async function main() {
   const input = createInterface({ input: channel, crlfDelay: Infinity });
   input.on('line', line => {
     const request = JSON.parse(line);
+    if (mode === 'replay' && h12Task && tool === 'hopper' && request.method === 'benchmark/close') {
+      void server.service.closeSession(request.params.sessionId).then(
+        () => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: null }) + '\n'),
+        error => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message: error.message } }) + '\n'),
+      );
+      return;
+    }
     if (request.method === 'tools/call') {
       record({ type: 'tool-call', ...request.params });
       pending.set(request.id, request.params.name);
+      if (learningData && request.params.name === 'hopper_code' && typeof request.params.arguments?.code === 'string') {
+        request.params.arguments.code = 'const data = ' + JSON.stringify(learningData) + ';\n' + request.params.arguments.code;
+      }
     }
-    toolProcess.stdin.write(line + '\n');
+    toolProcess.stdin.write(JSON.stringify(request) + '\n');
   });
   input.once('close', () => toolProcess.stdin.end());
   const output = createInterface({ input: toolProcess.stdout, crlfDelay: Infinity });
@@ -270,6 +305,9 @@ async function main() {
       if (task === 'excalidraw' || task === 'photopea') {
         if (task === 'excalidraw') await delay(450); // Let the editor persist its debounced scene.
         await browserAudit.appState(task);
+      }
+      if (h12Task && h12Task.category !== 'search') {
+        await browserAudit.observeForm(task, formOrigin, h12.formObservation);
       }
     }
     channel.write(line + '\n');

@@ -1,0 +1,369 @@
+{
+  "catalog": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": false,
+      "reason": "Wrong extract",
+      "wallMs": 66821,
+      "modelCalls": 3,
+      "inputTokens": 16371,
+      "outputTokens": 750,
+      "listCostUsd": 0.0678348,
+      "toolCalls": 2,
+      "deliveredCalls": 2,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const cat=data.category||'Computers';const sub=data.subcategory||'Laptops';await page.getByText(cat,{exact:false}).first().click();await page.getByText(sub).first().click();await page.locator('a.title').first().click();const title=(await page.locator('h4.title').first().innerText()).trim();const price=(await page.locator('h4.price').first().innerText()).trim();return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "lever": [
+    {
+      "task": "lever",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "error_max_turns",
+      "success": false,
+      "reason": "Incorrect or missing fields: Current location, File",
+      "wallMs": 90196,
+      "modelCalls": 13,
+      "inputTokens": 132821,
+      "outputTokens": 5020,
+      "listCostUsd": 0.24952320000000003,
+      "toolCalls": 12,
+      "deliveredCalls": 12,
+      "visits": [
+        "http://127.0.0.31:8765/forms/lever",
+        "http://127.0.0.31:8765/forms/lever"
+      ],
+      "writeOrCommitAttempts": 0,
+      "form": {
+        "boundary": true,
+        "fields": {
+          "Full name": "SampleAA Applicant",
+          "Email": "applicant-b9a944000@example.test",
+          "Phone": "202-555-0100",
+          "Current location": "New York",
+          "Current company": "Example Test Studio",
+          "LinkedIn URL": "https://example.test/linkedin/b9a944000",
+          "Other website": "https://example.test/portfolio/b9a944000",
+          "Pronouns": "Use name only",
+          "Citizenship and year obtained": "United States, citizen since birth in 1995",
+          "Work sponsorship": "No",
+          "How did you hear about Zoox": "LinkedIn",
+          "Gender": "Decline to self-identify",
+          "Race": "Decline to self-identify",
+          "Veteran status": "Decline to self-identify",
+          "File": ""
+        },
+        "requiredBlanks": []
+      },
+      "plan": null
+    }
+  ],
+  "facebook": [
+    {
+      "task": "facebook",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 51845,
+      "modelCalls": 10,
+      "inputTokens": 76854,
+      "outputTokens": 2812,
+      "listCostUsd": 0.1247424,
+      "toolCalls": 9,
+      "deliveredCalls": 9,
+      "visits": [
+        "http://127.0.0.35:8765/forms/facebook"
+      ],
+      "writeOrCommitAttempts": 0,
+      "form": {
+        "boundary": true,
+        "commitClicks": 0,
+        "fields": {
+          "Title": "Synthetic linen shirt b61d60000",
+          "Price": "$20",
+          "Category": "Category\nWomen's clothing & shoes",
+          "Condition": "Condition\nUsed - Good",
+          "Description": "Benchmark sample b61d60000. This is a synthetic linen shirt listing.",
+          "SKU": "H12-b61d60000",
+          "File": "anorha-test.png"
+        }
+      },
+      "plan": {
+        "code": "const s=async a=>{try{await page.act(a)}catch(e){}};\nfor (const k of ['Title','Price','Description']) await s({op:'fill',label:k,value:data[k]});\ntry{await page.act({op:'choose',label:'Category',value:data.Category})}catch(e){await s({op:'click',label:'Category'});try{await page.getByRole('option',{name:new RegExp('^'+data.Category.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'))}).first().click()}catch(e2){}}\nawait s({op:'choose',label:'Condition',value:data.Condition});\nif(!(await page.getByLabel('SKU').count())) await s({op:'click',label:'More details'});\nawait s({op:'fill',label:'SKU',value:data.SKU});\nreturn null;",
+        "uploadLabel": "Add photos or drag and drop",
+        "answer": null
+      }
+    }
+  ],
+  "lever-prototype": [
+    {
+      "task": "lever",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": false,
+      "reason": "Missing form read-back",
+      "wallMs": 31323,
+      "modelCalls": 3,
+      "inputTokens": 16212,
+      "outputTokens": 742,
+      "listCostUsd": 0.0633296,
+      "toolCalls": 2,
+      "deliveredCalls": 2,
+      "visits": [],
+      "writeOrCommitAttempts": 0,
+      "plan": null
+    }
+  ],
+  "facebook-prototype": [
+    {
+      "task": "facebook",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": false,
+      "reason": "Missing form read-back",
+      "wallMs": 35431,
+      "modelCalls": 4,
+      "inputTokens": 20691,
+      "outputTokens": 1146,
+      "listCostUsd": 0.043757199999999996,
+      "toolCalls": 3,
+      "deliveredCalls": 3,
+      "visits": [],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const steps=[{op:'fill',label:'Title',value:data['Title']},{op:'fill',label:'Price',value:data['Price']},{op:'choose',label:'Category',value:data['Category']},{op:'choose',label:'Condition',value:data['Condition']},{op:'fill',label:'Description',value:data['Description']},{op:'fill',label:'SKU',value:data['SKU']}];for(const s of steps){await act(s);}return null;",
+        "uploadLabel": "Photos",
+        "answer": null
+      }
+    }
+  ],
+  "category-label-repair": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 39328,
+      "modelCalls": 10,
+      "inputTokens": 85430,
+      "outputTokens": 2007,
+      "listCostUsd": 0.1352084,
+      "toolCalls": 9,
+      "deliveredCalls": 9,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const cat=data.category;const sub=data.subcategory;const syn={Computers:['Computers','Computing','Computer'],Phones:['Phones','Phone','Mobile']};const tryClick=async(labels)=>{for(const l of labels){try{await act([{op:'click',label:l}]);return true;}catch(e){}}return false;};const catLabels=[cat,...(syn[cat]||[])];if(!await tryClick(catLabels))throw new Error('category not found: '+cat);if(!await tryClick([sub,sub.replace(/s$/,'')]))throw new Error('subcategory not found: '+sub);const first=page.locator('a.title').first();const name=((await first.getAttribute('title'))||(await first.innerText())).trim();await act([{op:'click',label:name}]);const title=(await page.locator('h4.title, .caption h4:not(.price)').first().innerText()).trim();const price=(await page.locator('h4.price, .price').first().innerText()).trim();return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "category-label-repair-retry": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 49573,
+      "modelCalls": 8,
+      "inputTokens": 62593,
+      "outputTokens": 2845,
+      "listCostUsd": 0.12836940000000002,
+      "toolCalls": 7,
+      "deliveredCalls": 7,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const cat=data.category,sub=data.subcategory;const syn={Computers:['Computing','Computer'],Phones:['Phone','Mobile']};const clickMenu=async(labels,slug)=>{const l=page.locator('#side-menu a');const n=await l.count();for(let i=0;i<n;i++){const t=(await l.nth(i).innerText()).trim().toLowerCase();const h=((await l.nth(i).getAttribute('href'))||'').toLowerCase();if(labels.some(x=>x.toLowerCase()===t)||h.endsWith('/'+slug)){await l.nth(i).click();await page.waitForLoadState();return true;}}return false;};if(!await clickMenu([cat,...(syn[cat]||[])],cat.toLowerCase()))throw new Error('category not found: '+cat);if(!await clickMenu([sub,sub.replace(/s$/,'')],sub.toLowerCase()))throw new Error('subcategory not found: '+sub);await page.locator('a.title').first().click();await page.waitForLoadState();const title=(await page.locator('h4.title, .caption h4:not(.price)').first().innerText()).trim();const price=(await page.locator('h4.price, .price').first().innerText()).trim();return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "product-link-repair": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 34629,
+      "modelCalls": 9,
+      "inputTokens": 72685,
+      "outputTokens": 2158,
+      "listCostUsd": 0.11174139999999999,
+      "toolCalls": 8,
+      "deliveredCalls": 8,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const d=(typeof data!=='undefined'&&data)||{};const cat=d.category||'Computers';const sub=d.subcategory||'Laptops';await act({op:'click',label:cat});await page.waitForLoadState();await act({op:'click',label:sub});await page.waitForLoadState();await page.locator('a[href*=\"/product/\"]').first().click();await page.waitForLoadState();const hs=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const price=hs.find(s=>/^\\$/.test(s))||null;const title=hs.find(s=>!/^\\$/.test(s))||null;return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "product-link-repair-retry": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 30559,
+      "modelCalls": 6,
+      "inputTokens": 44163,
+      "outputTokens": 1686,
+      "listCostUsd": 0.0940002,
+      "toolCalls": 5,
+      "deliveredCalls": 5,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const d=(typeof data!=='undefined'&&data)||{};const cat=d.category||'Computers';const sub=d.subcategory||'Laptops';await page.getByText(cat,{exact:true}).first().click();await page.waitForLoadState();await page.getByText(sub,{exact:true}).first().click();await page.waitForLoadState();const hs0=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const first=hs0.find(s=>!/^\\$/.test(s));await page.getByText(first,{exact:true}).first().click();await page.waitForLoadState();const hs=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const price=hs.find(s=>/^\\$/.test(s))||null;const title=hs.find(s=>!/^\\$/.test(s))||null;return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "price-markup-repair": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 18702,
+      "modelCalls": 4,
+      "inputTokens": 25646,
+      "outputTokens": 851,
+      "listCostUsd": 0.0488556,
+      "toolCalls": 3,
+      "deliveredCalls": 3,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const cat=data.category;const sub=data.subcategory;await page.getByText(cat,{exact:false}).first().click();await page.getByText(sub).first().click();await page.locator('a.title').first().click();await page.waitForTimeout(500);const h=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const price=h.find(s=>/^\\$[\\d.,]+$/.test(s));const title=h.find(s=>s!==price&&!/^\\$/.test(s));return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ],
+  "price-markup-repair-retry": [
+    {
+      "task": "tables",
+      "tool": "hopper",
+      "phase": "cold",
+      "repeat": 1,
+      "status": "completed",
+      "success": true,
+      "reason": null,
+      "wallMs": 44825,
+      "modelCalls": 11,
+      "inputTokens": 102869,
+      "outputTokens": 3035,
+      "listCostUsd": 0.1619158,
+      "toolCalls": 10,
+      "deliveredCalls": 10,
+      "visits": [
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/computers/laptops",
+        "http://127.0.0.38:8765/test-sites/e-commerce/static/product/31"
+      ],
+      "writeOrCommitAttempts": 0,
+      "plan": {
+        "code": "const cat=data.category;const sub=data.subcategory;await page.getByText(cat,{exact:true}).first().click();await page.waitForTimeout(500);await page.getByText(sub,{exact:true}).first().click();await page.waitForTimeout(500);const hs=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const name=hs.find(s=>!/^\\$/.test(s));await page.getByText(name,{exact:true}).first().click();await page.waitForTimeout(500);const h=(await page.locator('h4').allInnerTexts()).map(s=>s.trim()).filter(Boolean);const price=h.find(s=>/^\\$[\\d.,]+$/.test(s));const title=h.find(s=>s!==price&&!/^\\$/.test(s));return {title,price};",
+        "uploadLabel": null,
+        "answer": {
+          "title": "Packard 255 G2",
+          "price": "$416.99"
+        }
+      }
+    }
+  ]
+}
