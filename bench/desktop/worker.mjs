@@ -4,13 +4,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { Bridge, apply, docker, ms, now, options, resources, startContainer, waitForWindow } from './container.mjs';
+import { learnedSkills } from './skills.mjs';
 import { desktopCall, desktopReply, groundTool } from './tools.mjs';
 
 const execute = promisify(execFile);
 
 async function observe(bridge) {
-  const { id, pid, ...view } = await bridge.call('observe', { limit: 65 });
-  return view;
+  const [text, ...images] = (await desktopCall(bridge, 'hopper_desktop_see', { limit: 65 })).content;
+  return { view: JSON.parse(text.text), images };
 }
 
 async function ground(bridge, vision, { window, region, target, expect }, deadline) {
@@ -42,7 +43,7 @@ async function capture(container, path, output) {
   return output;
 }
 
-export function desktopWorker({ image, ports, cache, episodes, artifactDirectory, vision }) {
+export function desktopWorker({ image, ports, cache, episodes, artifactDirectory, vision, guestSource, phase }) {
   let active;
   async function discard() {
     if (!active) return;
@@ -58,14 +59,14 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
     if (method === 'next') {
       if (active) throw Error('Submit the current desktop episode first.');
       const { skills } = episodes.get(args.task);
-      const container = 'hopper-b3b-' + randomUUID().slice(0, 12);
+      const container = 'hopper-b4-' + randomUUID().slice(0, 12);
       const setup = now();
       const spec = await ports('prepare', args.task, cache);
       const trace = { assets: spec.setup.filter(row => row.type === 'download').map(({ path, sha256 }) => ({ path, sha256 })),
-        steps: [], resources: {}, skills: [] };
+        steps: [], resources: {}, skills: [], providedSkills: skills.map(({ name, fromTask }) => ({ name, fromTask })) };
       active = { container, trace, spec, task: args.task };
       try {
-        trace.startMs = await startContainer(image, container);
+        trace.startMs = await startContainer(image, container, guestSource);
         const bridge = active.bridge = new Bridge(container);
         for (const row of spec.setup) await apply(container, row);
         await waitForWindow(bridge, spec.setup.findLast(row => row.type === 'launch'));
@@ -73,12 +74,14 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
         trace.resources.start = await resources(container).catch(() => null);
         trace.setupMs = ms(setup);
         const start = now();
-        const view = await observe(bridge);
+        const { view, images } = await observe(bridge);
         if (view.error) throw Error(view.error);
         trace.initialView = view;
+        trace.initialImages = images.map(image => image.mimeType);
         trace.initialObserveMs = ms(start);
         active.lastReplyAt = now();
-        return { instruction: spec.instruction, view };
+        return { instruction: spec.instruction, view, images,
+          skills: skills.map(({ name, steps }) => ({ name, steps })) };
       } catch (error) {
         await discard();
         throw error;
@@ -91,24 +94,23 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
       const began = now();
       const reply = name === groundTool.name
         ? await ground(bridge, vision, input, args.deadline).catch(error => desktopReply({ error: error.message }))
-        : await desktopCall(bridge, name, input);
+        : await desktopCall(bridge, name, input, { deadline: args.deadline });
       const result = JSON.parse(reply.content[0].text);
-      const action = name === 'hopper_desktop_act' || name === groundTool.name || name === 'hopper_desktop_document' && input.op;
+      const action = name === 'hopper_desktop_act' || name === 'hopper_desktop_run' ||
+        name === groundTool.name || name === 'hopper_desktop_document' && input.op;
       const read = !action && name !== 'hopper_desktop_save_skill';
       const step = { name, input, modelMs, [read ? 'observeMs' : 'actMs']: ms(began), result,
         ...(reply.content[1] && { image: reply.content[1].mimeType }) };
       if (action && !reply.isError) {
         const readBegan = now();
-        const view = await observe(bridge).catch(error => ({ error: error.message }));
+        const { view, images } = await observe(bridge);
         step.observeMs = ms(readBegan);
         step.view = view;
+        if (images.length) step.image = images[0].mimeType;
+        reply.content.push(...images);
         reply.content[0].text = JSON.stringify({ ...result, view });
       }
       trace.steps.push(step);
-      if (name === 'hopper_desktop_save_skill' && !reply.isError) {
-        trace.skills = trace.skills.filter(plan => plan.name !== input.name || plan.app !== result.app);
-        trace.skills.push({ name: input.name, ...result });
-      }
       active.lastReplyAt = now();
       return reply;
     }
@@ -117,10 +119,14 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
     trace.resources.end = await resources(container).catch(() => null);
     const checker = now();
     try {
-      for (const row of spec.post) await apply(container, row);
+      for (const row of spec.post) {
+        const applied = await apply(container, row);
+        if (row.type === 'save-result') trace.checkerSave = applied ? 'dispatched' : 'no matching active document';
+      }
       await mkdir(artifactDirectory, { recursive: true });
       trace.artifact = await capture(container, spec.result, join(artifactDirectory, task + '-' + spec.result.split('/').at(-1)));
       trace.check = await ports('evaluate', task, cache, trace.artifact);
+      if (phase === 'cold' && trace.check.score === 1) trace.skills = learnedSkills(trace);
       return trace;
     } catch (error) {
       trace.error = (error.stderr?.trim() || error.message).slice(-1800);

@@ -3,8 +3,8 @@ import Ajv from 'ajv';
 
 const ajv = new Ajv({ strict: false });
 
-function reply(value, isError = false) {
-  return { content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }],
+function reply(value, isError = false, images = []) {
+  return { content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }, ...images],
     ...(isError && { isError }) };
 }
 
@@ -74,7 +74,8 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
         if (active === episode && !signal.aborted) await submit(episode.deadline);
       }).catch(() => {});
     }, Math.max(0, episode.deadline - clock()));
-    return reply({ instruction, view: view.content ? view.content.map(part => part.text).join('\n') : view });
+    return reply({ instruction, view: view.content ? view.content.map(part => part.text).join('\n') : view,
+      ...(initial.skills?.length && { skills: initial.skills }) }, false, initial.images);
   }
 
   async function call(name, args, at) {

@@ -3,11 +3,15 @@ set -euo pipefail
 export XDG_RUNTIME_DIR=/run/desktop
 export HOPPER_DESKTOP_SOCKET="$XDG_RUNTIME_DIR/observer.sock"
 Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp &
-for attempt in {1..100}; do
-    if xdpyinfo >/dev/null 2>&1; then break; fi
-    sleep 0.05
+xvfb=$!
+deadline=$((SECONDS + 180))
+until xdpyinfo >/dev/null 2>&1; do
+    if ! kill -0 "$xvfb" 2>/dev/null || (( SECONDS >= deadline )); then
+        printf 'Xvfb did not open display %s.\n' "$DISPLAY" >&2
+        exit 1
+    fi
+    sleep 0.25
 done
-xdpyinfo >/dev/null
 openbox >/dev/null 2>&1 &
 dbus-send --session --dest=org.a11y.Bus --type=method_call --print-reply \
     /org/a11y/bus org.a11y.Bus.GetAddress >/dev/null

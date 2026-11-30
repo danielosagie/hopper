@@ -18,9 +18,12 @@ HOME = PurePosixPath('/home/user')
 LIMIT = 128 * 1024 * 1024
 METRICS = {
     'compare_table': 'table',
+    'compare_csv': 'table',
     'compare_zip_files': 'vscode',
     'compare_result_files': 'vscode',
     'check_json_settings': 'vscode',
+    'check_json_keybindings': 'vscode',
+    'compare_text_file': 'vscode',
     'compare_pptx_files': 'slides',
     'evaluate_presentation_fill_to_rgb_distance': 'slides',
     'check_tabstops': 'docs',
@@ -28,12 +31,30 @@ METRICS = {
     'compare_unique_train_records': 'docs',
     'compare_docx_files': 'docs',
     'compare_docx_files_and_ignore_new_lines': 'docs',
+    'compare_font_names': 'docs',
+    'has_page_numbers_in_footers': 'docs',
+    'is_first_line_centered': 'docs',
+    'compare_docx_tables': 'docs',
+    'compare_docx_images': 'docs',
+    'check_highlighted_words': 'docs',
+    'evaluate_strike_through_last_paragraph': 'docs',
+    'evaluate_colored_words_in_tables': 'docs',
+    'compare_line_spacing': 'docs',
+    'contains_page_break': 'docs',
     'check_file_exists_and_structure_sim': 'gimp',
     'check_image_mirror': 'gimp',
     'check_saturation_increase_and_structure_sim': 'gimp',
+    'check_brightness_decrease_and_structure_sim': 'gimp',
+    'check_contrast_increase_and_structure_sim': 'gimp',
+    'check_structure_sim': 'gimp',
+    'check_triangle_position': 'gimp',
+    'check_palette_and_structure_sim': 'gimp',
+    'check_textbox_on_leftside': 'gimp',
+    'check_green_background': 'gimp',
 }
 APPS = {'.xlsx': 'libreoffice', '.ods': 'libreoffice', '.pptx': 'libreoffice', '.odp': 'libreoffice',
         '.docx': 'libreoffice', '.odt': 'libreoffice', '.txt': 'code', '.json': 'code', '.xcf': 'gimp',
+        '.code-workspace': 'code', '.py': 'code',
         '.jpg': 'gimp', '.jpeg': 'gimp', '.png': 'gimp', '.pdf': 'libreoffice'}
 
 
@@ -122,6 +143,17 @@ def post_step(config):
     return {'type': 'sequence', 'actions': operations}
 
 
+def post_plan(config, result):
+    steps = [post_step(row) for row in config]
+    actions = [action for row in steps for action in (row['actions'] if row['type'] == 'sequence' else [row])]
+    if (actions and actions[0]['type'] == 'activate'
+            and all(row['type'] == 'sleep' or row == {'type': 'key', 'key': 'ctrl+s'} for row in actions[1:])
+            and sum(row['type'] == 'key' for row in actions[1:]) == 1
+            and Path(result).name.casefold() in actions[0]['title'].casefold()):
+        return [{**actions[0], 'type': 'save-result', 'path': result, 'actions': actions[1:]}]
+    return steps
+
+
 def plan(task):
     opening = []
     for config in task['config']:
@@ -149,10 +181,21 @@ def plan(task):
                 opening.append({'type': 'mkdir', 'path': guest(command[2])})
             elif command[0] == 'unzip' and len(command) == 4 and command[2] == '-d':
                 opening.append({'type': 'unzip', 'path': guest(command[1]), 'directory': guest(command[3])})
+            elif command[:2] == ['/bin/bash', '-c'] and len(command) == 3:
+                match = re.fullmatch(r'cd (/home/user/[a-zA-Z0-9_./-]+) && unzip -q ([a-zA-Z0-9_.-]+\.zip)', command[2])
+                if not match:
+                    raise ValueError('No container setup for ' + kind)
+                directory, archive = match.groups()
+                opening.append({'type': 'unzip', 'path': guest(str(PurePosixPath(directory) / archive)),
+                                'directory': guest(directory)})
             else:
                 raise ValueError('No container setup for ' + kind)
         elif kind in ('activate_window', 'sleep'):
-            opening.append(post_step(config))
+            row = post_step(config)
+            launch = next((row for row in reversed(opening) if row['type'] == 'launch'), None)
+            if row['type'] == 'activate' and row['title'] == 'Visual Studio Code' and launch and launch['app'] == 'code':
+                row['app'] = 'code'
+            opening.append(row)
         else:
             raise ValueError('No container setup for ' + kind)
     eval_config = task['evaluator']
@@ -169,8 +212,9 @@ def plan(task):
         raise ValueError('No expected data transport for this evaluator')
     if not any(row['type'] == 'launch' for row in opening):
         raise ValueError('Setup opens no local application')
-    post = [post_step(config) for config in (eval_config.get('postconfig') or [])]
-    return {'setup': opening, 'post': post, 'result': guest(result['path']), 'func': func}
+    path = guest(result['path'])
+    post = post_plan(eval_config.get('postconfig') or [], path)
+    return {'setup': opening, 'post': post, 'result': path, 'func': func}
 
 
 def metric(root, name):
@@ -231,8 +275,8 @@ def asset_digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def run(root, mode, args):
-    sample = json.loads((HERE / 'sample.json').read_text())
+def run(root, mode, args, sample_path):
+    sample = json.loads(sample_path.read_text())
     head_file = root / '.git/HEAD'
     head = head_file.read_text().strip() if head_file.is_file() else ''
     if not re.fullmatch(r'[0-9a-f]{40}', head):
@@ -245,7 +289,7 @@ def run(root, mode, args):
             try:
                 port = plan(task_at(root, entry))
                 result.append({**entry, 'eligible': True, 'metric': port['func']})
-            except (ValueError, SyntaxError, TypeError) as error:
+            except (ValueError, SyntaxError, TypeError, KeyError) as error:
                 result.append({**entry, 'eligible': False, 'reason': str(error)})
         return result
     ident, cache = args[:2]
@@ -276,4 +320,8 @@ def run(root, mode, args):
 
 if __name__ == '__main__':
     root, mode, *args = sys.argv[1:]
-    print(json.dumps(run(Path(root).resolve(), mode, args)))
+    sample_path = HERE / 'sample.json'
+    if args[:1] == ['--sample']:
+        sample_path = Path(args[1])
+        args = args[2:]
+    print(json.dumps(run(Path(root).resolve(), mode, args, sample_path)))

@@ -370,6 +370,9 @@ class Observer:
 
     def snapshot(self, request):
         start = time.monotonic()
+        xid = self.active_xid()
+        if xid != self.xid:
+            self.reconcile(xid)
         cursor = request.get('since')
         limit = request.get('limit', 100)
         if not isinstance(limit, int) or not 1 <= limit <= LIMIT:
@@ -620,7 +623,7 @@ class Observer:
         self.inside({'x': x + width - 1, 'y': y + height - 1}, bounds)
         kind = 'png' if crop else 'jpeg'
         image = subprocess.check_output(['import', '-window', 'root', '-crop',
-                                         f'{width}x{height}+{x}+{y}', '-quality', '82', kind + ':-'], timeout=4)
+                                         f'{width}x{height}+{x}+{y}', '-quality', '82', kind + ':-'], timeout=8)
         if self.xid != self.active_xid():
             raise ValueError('Window focus changed during capture.')
         return {'image': base64.b64encode(image).decode(), 'mimeType': 'image/' + kind,

@@ -2,7 +2,7 @@ import { spawn, execFile } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { createReadStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
-import { dirname } from 'node:path';
+import { basename, dirname, extname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
@@ -14,7 +14,7 @@ const sandbox = ['--label', 'org.hopper.desktop=benchmark', '--network', 'none',
   '--shm-size', '192m', '--memory', '2304m', '--pids-limit', '512'];
 const env = { ...process.env };
 delete env.CLAUDECODE;
-export const options = { cwd: tmpdir(), env, timeout: 45000, maxBuffer: 6 * 1024 * 1024 };
+export const options = { cwd: tmpdir(), env, timeout: 600000, maxBuffer: 6 * 1024 * 1024 };
 export const docker = (...args) => execute('docker', args, options).then(({ stdout }) => stdout.trim());
 export const guest = (container, ...args) => docker('exec', container, ...args);
 const code = (name, ...args) => guest(name, 'xdotool', ...args);
@@ -37,13 +37,13 @@ export class Bridge {
     this.child.stdin.on('error', () => {});
   }
 
-  async call(method, args = {}) {
+  async call(method, args = {}, timeout = 16000) {
     const rpcId = ++this.next;
     let timer;
     try {
       return await new Promise((resolve, reject) => {
         this.inflight.set(rpcId, { resolve, reject });
-        timer = setTimeout(() => reject(Error('Desktop bridge did not respond.')), 16000);
+        timer = setTimeout(() => reject(Error('Desktop bridge did not respond.')), timeout);
         this.child.stdin.write(JSON.stringify({ ...args, rpcId, method }) + '\n', error => {
           if (error) reject(error);
         });
@@ -64,19 +64,23 @@ async function logs(name) {
   return (stderr + stdout).trim().slice(-2400);
 }
 
-export async function startContainer(image, name) {
+export async function startContainer(image, name, guestSource) {
   await swapReady();
   const start = now();
-  await docker('run', '-d', '--name', name, ...sandbox, image);
-  const deadline = now() + 60000;
-  while (now() < deadline) {
-    const ready = await guest(name, 'test', '-S', '/run/desktop/observer.sock').then(() => true, () => false);
-    if (ready) return ms(start);
-    const running = await docker('inspect', '--format', '{{.State.Running}}', name);
-    if (running !== 'true') throw Error(await logs(name));
-    await delay(100);
+  if (guestSource) {
+    await docker('create', '--name', name, ...sandbox, image);
+    await docker('cp', guestSource + '/.', name + ':' + guestBench);
+    await docker('start', name);
+  } else {
+    await docker('run', '-d', '--name', name, ...sandbox, image);
   }
-  throw Error('Desktop did not start. ' + (await logs(name)));
+  try {
+    await docker('exec', name, 'timeout', '300', 'sh', '-c',
+      'until test -S /run/desktop/observer.sock; do sleep 1; done');
+  } catch (error) {
+    throw Error('Desktop did not start. ' + (await logs(name).catch(() => error.message)));
+  }
+  return ms(start);
 }
 
 async function boundedAsset(container, asset, path) {
@@ -114,31 +118,63 @@ export async function apply(container, row) {
   else if (row.type === 'sleep') await delay(row.seconds * 1000);
   else if (row.type === 'key') await code(container, 'key', '--clearmodifiers', row.key);
   else if (row.type === 'type') await code(container, 'type', '--clearmodifiers', '--', row.text);
-  else if (row.type === 'activate') {
-    const normalize = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
-    const needle = normalize(row.title);
-    const end = now() + 6000;
-    do {
-      const windows = await code(container, 'search', '--onlyvisible', '--name', '.*').catch(() => '');
-      for (const id of windows.split('\n').reverse().filter(Boolean)) {
-        const title = normalize(await code(container, 'getwindowname', id).catch(() => ''));
-        const gimp = !row.strict && needle === 'gnu image manipulation program' && /(?:^|[ -])gimp$/.test(title);
-        if ((row.strict ? title === needle : title.includes(needle)) || gimp) {
-          await code(container, 'windowactivate', '--sync', id);
-          return;
-        }
-      }
-      await delay(100);
-    } while (now() < end);
-    throw Error('Evaluator window unavailable. ' + row.title);
+  else if (row.type === 'activate' || row.type === 'save-result') {
+    const id = await activateWindow(container, row);
+    if (row.type === 'activate') {
+      if (!id) throw Error('Window unavailable. ' + row.title);
+      return;
+    }
+    for (const action of row.actions) {
+      if (!id || (action.type === 'key' && await code(container, 'getactivewindow') !== id)) return false;
+      await apply(container, action);
+    }
+    return true;
   } else throw Error('Unknown setup step.');
 }
 
+const normalizeTitle = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
+
+export function windowMatches(row, title) {
+  const needle = normalizeTitle(row.title);
+  const seen = normalizeTitle(title);
+  if (row.strict ? seen === needle : seen.includes(needle)) return true;
+  if (!row.strict && needle === 'gnu image manipulation program') return /(?:^|[ -])gimp$/.test(seen);
+  if (row.type !== 'save-result') return false;
+  // A LibreOffice build can hide the extension or add a modified marker.
+  const document = basename(row.path).toLowerCase();
+  const suffix = needle.slice(document.length);
+  if (!needle.startsWith(document) || !/^ - libreoffice (writer|calc|impress)$/.test(suffix)
+      || !seen.endsWith(suffix)) return false;
+  const seenDocument = seen.slice(0, -suffix.length).replace(/^\*\s*|\s*\*$/g, '');
+  return seenDocument === document || seenDocument === basename(document, extname(document));
+}
+
+async function activateWindow(container, row) {
+  const end = now() + (row.app === 'code' ? 120000 : 6000);
+  do {
+    const clients = await guest(container, 'xprop', '-root', '_NET_CLIENT_LIST_STACKING');
+    const ids = (clients.match(/0x[0-9a-f]+/gi) ?? []).reverse();
+    const matches = [];
+    for (const id of ids) {
+      const title = await code(container, 'getwindowname', id).catch(() => '');
+      const identity = row.app === 'code' ? await guest(container, 'xprop', '-id', id, 'WM_CLASS').catch(() => '') : '';
+      if (windowMatches(row, title) || /, "Code"\s*$/i.test(identity)) matches.push(id);
+    }
+    if (matches.length && (row.type !== 'save-result' || matches.length === 1)) {
+      const id = String(Number(matches[0]));
+      await code(container, 'windowactivate', '--sync', id);
+      return id;
+    }
+    await delay(250);
+  } while (now() < end);
+  return null;
+}
+
 export async function waitForWindow(bridge, launch) {
-  const end = now() + 60000;
+  const end = now() + 240000;
   const openingGimpFile = launch?.app === 'gimp' && launch.args.some(argument => argument.startsWith('/home/hopper/'));
   do {
-    const view = await bridge.call('observe', { nativeOnly: true });
+    const view = await bridge.call('observe', { nativeOnly: true }, Math.max(1, end - now()));
     const officeSplash = launch?.app === 'libreoffice' && /^LibreOffice(?: \d+(?:\.\d+)*)?$/.test(view.title ?? '');
     const gimpSplash = openingGimpFile && view.title === 'GNU Image Manipulation Program' && !view.nodes;
     if (view.window && view.title && !officeSplash && !gimpSplash) return;
