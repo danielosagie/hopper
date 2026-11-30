@@ -37,13 +37,13 @@ export class Bridge {
     this.child.stdin.on('error', () => {});
   }
 
-  async call(method, args = {}) {
+  async call(method, args = {}, timeout = 16000) {
     const rpcId = ++this.next;
     let timer;
     try {
       return await new Promise((resolve, reject) => {
         this.inflight.set(rpcId, { resolve, reject });
-        timer = setTimeout(() => reject(Error('Desktop bridge did not respond.')), 16000);
+        timer = setTimeout(() => reject(Error('Desktop bridge did not respond.')), timeout);
         this.child.stdin.write(JSON.stringify({ ...args, rpcId, method }) + '\n', error => {
           if (error) reject(error);
         });
@@ -171,10 +171,10 @@ async function activateWindow(container, row) {
 }
 
 export async function waitForWindow(bridge, launch) {
-  const end = now() + 60000;
+  const end = now() + 240000;
   const openingGimpFile = launch?.app === 'gimp' && launch.args.some(argument => argument.startsWith('/home/hopper/'));
   do {
-    const view = await bridge.call('observe', { nativeOnly: true });
+    const view = await bridge.call('observe', { nativeOnly: true }, Math.max(1, end - now()));
     const officeSplash = launch?.app === 'libreoffice' && /^LibreOffice(?: \d+(?:\.\d+)*)?$/.test(view.title ?? '');
     const gimpSplash = openingGimpFile && view.title === 'GNU Image Manipulation Program' && !view.nodes;
     if (view.window && view.title && !officeSplash && !gimpSplash) return;

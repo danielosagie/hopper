@@ -59,6 +59,7 @@ const jobs = Number(values.jobs);
 const batchSize = Number(values['batch-size']);
 const limitMs = Number(values['task-seconds']) * 1000;
 const startupMs = Number(values['startup-seconds']) * 1000;
+const toolTimeout = 600;
 const phases = values.phase ? [values.phase] : ['cold', 'warm'];
 if (selected.some(model => !Object.hasOwn(models, model)) ||
     ![limit, jobs, batchSize, limitMs, startupMs].every(value => Number.isInteger(value) && value > 0) ||
@@ -144,7 +145,7 @@ async function runBatch(model, phase, batchTasks) {
   await atomic(path, summary);
   try {
     const result = await runAgentSession(modelSpec(models[model] + ':' + model), 'Complete this batch of ' + batchTasks.length + ' desktop episodes.', {
-      tools, instructions, signal, maxSteps: batchTasks.length * (limit + 4), toolTimeout: 420,
+      tools, instructions, signal, maxSteps: batchTasks.length * (limit + 4), toolTimeout,
       benchmarkMcpStartupSeconds: 300, step: () => {},
       codexHome: join(homedir(), '.codex-bench'), serviceTier: model === 'gpt-6.2-sol' ? 'ultrafast' : undefined,
       start() {
@@ -157,7 +158,7 @@ async function runBatch(model, phase, batchTasks) {
           summary.firstNextMs = performance.now() - began;
           clearTimeout(timer);
           timer = setTimeout(() => abort.abort(Error('Desktop batch exceeded its time limit.')),
-            batchTasks.length * (limitMs + 420000) + 60000);
+            batchTasks.length * (limitMs + toolTimeout * 1000) + 60000);
         }
         return batch.invoke(input);
       },

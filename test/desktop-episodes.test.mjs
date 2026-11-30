@@ -69,7 +69,10 @@ test('desktop setup waits for the document window after a splash screen', async 
   for (const [app, splash, document] of launches) {
     const titles = [splash, document];
     const bridge = {
-      async call() {
+      async call(method, request, timeout) {
+        assert.equal(method, 'observe');
+        assert.deepEqual(request, { nativeOnly: true });
+        assert.ok(timeout > 16000 && timeout <= 240000);
         assert.ok(titles.length);
         return { window: 2, title: titles.shift(), nodes: 0 };
       },
