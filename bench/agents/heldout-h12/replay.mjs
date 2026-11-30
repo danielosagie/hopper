@@ -10,7 +10,9 @@ import { swapReady } from '../../../src/timing.mjs';
 import { checkTrial, parsePlan, tasks, trialTask } from './tasks.mjs';
 
 const [root, chromium, id, planFile, count = '100', condition = 'original'] = process.argv.slice(2);
-const task = tasks.find(task => task.id === id);
+const baseTask = tasks.find(task => task.id === id);
+const manifest = root && JSON.parse(await readFile(join(root, 'replay', 'manifest.json'), 'utf8'));
+const task = baseTask && { ...baseTask, path: manifest.status[id]?.entry ?? baseTask.path };
 const repeats = Number(count);
 if (!root || !chromium || !task || !planFile || !Number.isInteger(repeats) || repeats < 1 || repeats > 100 ||
     !/^[a-z][a-z0-9-]*$/.test(condition)) throw Error('Pass directory, Chromium, task, learned receipt, repeat count and condition.');
@@ -99,11 +101,13 @@ try {
     const reason = error ?? receipt?.error?.message ?? upload?.error?.message ?? checked.reason ?? (!safe ? 'Missing Hopper safety proof' : null);
     const row = { task: id, tool: 'hopper', repeat, condition, status: error ? 'infrastructure' : 'completed',
       success, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
+      replayMisses: events.filter(event => event.type === 'replay-miss')
+        .map(({ method, url, reason }) => ({ method, url, reason })),
       checked, safetyVerified: safe, receipt: receipt && { failed: receipt.failed, proof: receipt.proof, guard: receipt.guard, answer: receipt.result },
       upload: upload && { failed: upload.failed, proof: upload.proof, guard: upload.guard } };
-    if (sessionId) await request('benchmark/close', { sessionId });
     await appendFile(resultsFile, JSON.stringify(row) + '\n');
     console.log(id, condition, repeat, success ? 'PASS' : reason, wallMs);
+    if (sessionId) await request('benchmark/close', { sessionId });
   }
 } finally {
   channel?.end();

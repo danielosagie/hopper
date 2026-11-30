@@ -178,7 +178,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       return abort(route, 'resource type');
     }
 
-    const archiveUrl = option ? lookup.safeUrl : url.href;
+    const archiveUrl = archive?.replayOnly ? request.url() : option ? lookup.safeUrl : url.href;
     let admission;
     if (embedded || stepDocument) {
       try { admission = await admit?.(url.href); }

@@ -37,6 +37,7 @@ const { check } = await import(suite ? './heldout-check.mjs' : './check.mjs');
 const tasks = suite ? (await import('./' + suite + '/tasks.mjs')).tasks : tunedTasks;
 const directory = resolve(values.directory);
 const replay = join(directory, 'replay');
+const captured = h12 && JSON.parse(await readFile(join(replay, 'manifest.json'), 'utf8')).status;
 const source = new URL('./', import.meta.url);
 const local = name => fileURLToPath(new URL(name, source));
 const tools = ['hopper', 'playwriter', 'playwright'];
@@ -72,7 +73,11 @@ function prompt(task, files) {
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. It receives the next trial\'s inputs in a variable named data. ' +
     'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On forms it is keyed by displayed field names. ' +
-    'The script must return the extraction object for a search. For a form with a file, give uploadLabel as the upload control reference or visible label. ' +
+    'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
+    'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
+    'Use page.locator, getByRole, getByLabel, inputValue and innerText. Hopper code does not expose locator.evaluate or setInputFiles. ' +
+    'For a form with a file, attach it after code with hopper_act actions [{op:"upload",label:"the file input label",value:"the provided filename"}]. ' +
+    'Save that same file input label as uploadLabel. Use the file input label rather than the attachment button or a fresh session reference. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
   if (previousPlan) text += '\nThe saved plan failed after the page changed. Inspect the changed page, repair the plan, and prove the result. ' +
     'Here is the previous plan: ' + JSON.stringify(previousPlan);
@@ -218,7 +223,8 @@ async function trial(row) {
       outputTokens: usage?.output_tokens ?? null,
       ...(h12 && { modelCalls: usage?.iterations?.length || final?.num_turns || null,
         listCostUsd: final?.modelUsage?.[model]?.costBasis === 'list' ? final.modelUsage[model].costUSD : null,
-        ...(plan && { plan }) }),
+        ...(plan && { plan }), replayMisses: events.filter(event => event.type === 'replay-miss')
+          .map(({ method, url, reason }) => ({ method, url, reason })) }),
       toolCalls: unique.length, deliveredCalls: events.filter(event => event.type === 'tool-call').length,
       toolErrors: events.filter(event => event.type === 'tool-result' && event.error).length,
       mcp: init?.mcp_servers, tools: init?.tools, warmSeed, namespace, extension, ...verification,
@@ -273,9 +279,9 @@ else if (suite && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringif
   throw Error('The held-out run metadata changed. Use a fresh directory for a new run.');
 }
 for (const phase of phases) {
-  const captured = h12 && (await loadJson(join(replay, 'manifest.json'))).status;
   const selected = tasks.filter(task => (!values.task || task.id === values.task) &&
-    (!h12 || ['captured', 'prior-capture'].includes(captured[task.id]?.status)));
+    (!h12 || ['captured', 'prior-capture'].includes(captured[task.id]?.status)))
+    .map(task => h12 && captured[task.id].entry ? { ...task, path: captured[task.id].entry } : task);
   const queue = [];
   for (let repeat = 1; repeat <= repetitions; repeat++) {
     if (values.repeat && repeat !== Number(values.repeat)) continue;

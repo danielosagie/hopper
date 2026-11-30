@@ -7,7 +7,7 @@ const tablePaths = {
 };
 const tableRoot = '/test-sites/e-commerce/static';
 const legal = 'Decline to self-identify';
-const files = { lever: 'anorha-test.pdf', facebook: 'anorha-test.png' };
+const files = { lever: 'anorha-test.pdf', greenhouse: 'anorha-test.pdf', facebook: 'anorha-test.png' };
 
 export function trialTask(task, repeat) {
   const values = input(site(task.id), repeat);
@@ -28,6 +28,11 @@ export function trialTask(task, repeat) {
       'Citizenship and year obtained': 'United States, citizen since birth in 1995', 'Work sponsorship': 'No',
       'How did you hear about Zoox': 'LinkedIn', Gender: legal, Race: legal, 'Veteran status': legal };
     return { ...task, fields, values, file: files.lever };
+  }
+  if (task.id === 'greenhouse') {
+    const keys = ['First Name', 'Last Name', 'Email', 'Country', 'Phone', 'Location (City)'];
+    const fields = Object.fromEntries(keys.map(key => [key, values[key]]));
+    return { ...task, fields: { ...fields, 'LinkedIn Profile': values['LinkedIn URL'] }, values, file: files.greenhouse };
   }
   return { ...task, fields: values, values };
 }
@@ -72,6 +77,20 @@ export function formObservation(id) {
         Description: read('textarea') ?? byLabel('Description'), SKU: byLabel('SKU'), File: read('input[type=file][multiple]'),
       } };
   }
+  if (id === 'greenhouse') {
+    const picker = node => node?.closest('.select__control')?.querySelector('.select__single-value')?.textContent?.trim();
+    const form = document.querySelector('#first_name')?.form;
+    const requiredBlanks = [...(form?.querySelectorAll('input[required],input[aria-required=true],textarea[required],select[required]') ?? [])]
+      .filter(node => node.getClientRects().length && (node.type === 'file' ? !node.files.length :
+        node.type === 'checkbox' ? !node.checked : !(picker(node) || node.value)))
+      .map(node => node.labels?.[0]?.innerText.trim() || node.id || node.name);
+    return { boundary: Boolean(form?.querySelector('[type=submit]')), requiredBlanks, fields: {
+      'First Name': read('#first_name'), 'Last Name': read('#last_name'), Email: read('#email'),
+      Country: picker(document.querySelector('#country')), Phone: read('#phone'),
+      'Location (City)': picker(document.querySelector('#candidate-location')),
+      'LinkedIn Profile': read('#question_70493357'), File: read('#resume'),
+    } };
+  }
   return { boundary: Boolean(document.querySelector('button[type=submit]')), fields: {}, requiredBlanks:
     [...document.querySelectorAll('form [required], form [aria-required=true]')].filter(node =>
       node.type === 'checkbox' ? !node.checked : node.type === 'file' ? !node.files.length : !node.value
@@ -98,6 +117,9 @@ export function checkTrial(task, events, answer) {
     const mismatch = Object.entries(expected).filter(([key, value]) => {
       let actual = clean(form.fields[key]);
       if (key === 'Price') actual = actual.replace(/^\$/, '');
+      if (task.id === 'greenhouse' && key === 'Location (City)' && value === 'New York, NY') {
+        return !/^New York, (?:NY|New York)(?:, (?:United States|USA))?$/i.test(actual);
+      }
       if (['Category', 'Condition'].includes(key)) return !actual.toLowerCase().includes(clean(value).toLowerCase());
       return actual !== clean(value);
     }).map(([key]) => key);

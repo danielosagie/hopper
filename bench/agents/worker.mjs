@@ -13,6 +13,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { audit, cdpAddress, poll } from './audit.mjs';
 import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
+import { openNetworkReplay } from './heldout-h12/network-replay.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite, mode] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
@@ -86,6 +87,10 @@ async function main() {
   record({ type: 'namespace', interfaces, outboundProbe: probe });
 
   const replay = await openReplay(replayDirectory);
+  const captured = h12Task && JSON.parse(await readFile(join(replayDirectory, 'manifest.json'), 'utf8'));
+  const recorded = captured?.network?.[task];
+  const offline = recorded && openNetworkReplay(replayDirectory, recorded, record);
+  const formOrigin = h12Task && new URL(captured.status?.[task]?.entry ?? h12Task.path).origin;
   async function serve(request, response) {
     const tls = request.socket.encrypted;
     const url = new URL(request.url, tls ? apps.photopea.source : 'http://' + request.headers.host);
@@ -102,7 +107,11 @@ async function main() {
       const source = !tls && url.origin === apps.photopea.mirror && url.pathname === '/photopea/' ? photopea() :
         await fixture(mirror) ?? await replay(mirror.origin === apps.excalidraw.mirror && mirror.pathname === '/excalidraw/' ?
           new URL('/', mirror) : mirror);
-      if (!source) { response.writeHead(404).end(); return; }
+      if (!source) {
+        if (h12Task) record({ type: 'replay-miss', method: request.method, url: url.href, reason: 'no exact recorded response' });
+        response.writeHead(404).end();
+        return;
+      }
     if (request.headers['sec-fetch-dest'] === 'document' || request.headers['sec-fetch-dest'] === 'iframe' ||
         h12Task?.category === 'search' && request.headers.accept?.includes('text/html')) {
         record({ type: 'visit', url: url.href });
@@ -162,14 +171,20 @@ async function main() {
       const url = new URL(raw);
       if (url.origin === apps.photopea.source) return replay(new URL(url.pathname + url.search, apps.photopea.mirror));
     };
-    const archive = https && { async read(method, url) {
+    const archive = offline ?? (https && { async read(method, url) {
       if (!['GET', 'HEAD'].includes(method)) return;
       const resource = await photopeaReplay(url);
       if (resource) return { status: 200, headers: { 'content-type': resource.type },
         body: method === 'HEAD' ? Buffer.alloc(0) : resource.body };
-    } };
+    } });
     server = await startServer({ directory: stateDirectory, port: 0, migrate: false,
-      admitNavigation: async url => archive && await photopeaReplay(url) ? { replay: true } : admit(url),
+      admitNavigation: async url => {
+        if (offline) {
+          if (!offline.has('GET', url)) throw Error('Offline document missing');
+          return { replay: true };
+        }
+        return archive && await photopeaReplay(url) ? { replay: true } : admit(url);
+      },
       browser: () => playwrightBrowser({ startupTimeout: 150000, archive }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
@@ -214,7 +229,7 @@ async function main() {
     }
     start(chrome, [...launchArgs, ...photopeaArgs, 'about:blank']);
   }
-  browserAudit = await audit(record, { watchSubmit: Boolean(h12Task) });
+  browserAudit = await audit(record, { watchSubmit: Boolean(h12Task), archive: offline, intercept: tool !== 'hopper' });
   if (tool === 'playwriter') {
     const readStatus = async () => {
       const response = await fetch('http://127.0.0.1:19988/extension/status', { signal: AbortSignal.timeout(1000) });
@@ -289,7 +304,7 @@ async function main() {
         await browserAudit.appState(task);
       }
       if (h12Task && h12Task.category !== 'search') {
-        await browserAudit.observeForm(task, new URL(h12Task.path).origin, h12.formObservation);
+        await browserAudit.observeForm(task, formOrigin, h12.formObservation);
       }
     }
     channel.write(line + '\n');
