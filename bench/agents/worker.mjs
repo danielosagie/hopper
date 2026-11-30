@@ -19,9 +19,6 @@ const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath,
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
 const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
 const h12Task = h12?.tasks.find(entry => entry.id === task);
-const learningTask = h12Task && mode === 'learn' && h12.trialTask(h12Task, 0);
-const learningData = learningTask && (learningTask.fields ?? (task === 'tables' ?
-  { category: 'Computers', subcategory: learningTask.values } : learningTask.values));
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));
@@ -91,6 +88,8 @@ async function main() {
 
   const replay = await openReplay(replayDirectory);
   const captured = h12Task && JSON.parse(await readFile(join(replayDirectory, 'manifest.json'), 'utf8'));
+  const learningTask = h12Task && mode === 'learn' && h12.trialTask(h12.capturedTask(h12Task, captured.status[task]), 0);
+  const learningData = learningTask && h12.planData(learningTask);
   const recorded = captured?.network?.[task];
   const offline = recorded && openNetworkReplay(replayDirectory, recorded, record);
   const formOrigin = h12Task && new URL(captured.status?.[task]?.entry ?? h12Task.path).origin;
@@ -200,9 +199,7 @@ async function main() {
       '--password-store=basic', '--use-mock-keychain', '--window-size=1280,800', '--remote-debugging-port=9222',
       '--user-data-dir=' + profile];
     if (tool === 'playwriter') {
-      const relayUrl = 'http://127.0.0.1:19988';
       env = { PLAYWRITER_LOG_FILE_PATH: join(directory, 'relay.log'),
-        ...(h12Task && { PLAYWRITER_HOST: relayUrl }),
         PLAYWRITER_CDP_LOG_FILE_PATH: join(directory, 'relay-cdp.jsonl') };
       Object.assign(process.env, env);
       const packageModule = name => pathToFileURL(join(nodeModules, 'playwriter/dist', name + '.js')).href;

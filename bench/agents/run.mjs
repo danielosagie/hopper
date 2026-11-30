@@ -72,17 +72,24 @@ function prompt(task, files) {
   }
   const keys = task.keys ?? (task.expected && Object.keys(task.expected));
   if (keys) text += '\nReturn only JSON with these keys: ' + keys.join(', ') + '.';
+  if (task.id === 'hockey') text += '\nUse strings for team, year and wins, with surrounding whitespace removed.';
   if (values.learn) text += '\n\nLearn a reusable guarded Hopper script by observing and attempting the task through Hopper. ' +
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. The benchmark declares data with the sample values for each hopper_code call. It declares the next trial\'s values during replay. ' +
     'Use data directly and leave its declaration to the benchmark. ' +
-    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On forms it is keyed by displayed field names. ' +
+    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On hockey data has key query. On Gutenberg data has keys author, title, and language. On forms it is keyed by the supplied field names. ' +
     'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
     'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
     'Use page.locator, getByRole, getByLabel, inputValue and innerText. getByLabel matches exact labels. Choose native select options with selectOption({label: value}). ' +
     'For a form with a file, attach it after code with hopper_act actions [{op:"upload",label:"the file input label",value:"the provided filename"}]. ' +
     'Save that same file input label as uploadLabel. Use the file input label rather than the attachment button or a fresh session reference. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
+  if (values.learn && task.id === 'greenhouse') text += '\nGreenhouse exposes both dropdowns and text proxies in Hopper. Use the dropdown control from the current view. ' +
+    'The country menu shows United States +1 and the captured city option shows New York, New York, United States. ' +
+    'The two Attach controls belong to different fields. Inspect the Resume/CV area and select its file input. ' +
+    'If a field cannot be verified, keep proving the other fields and return the best plan with the incomplete result.';
+  if (values.learn && task.id === 'hockey') text += '\nHopper can follow a visible read-only GET search with op follow and the search value. ' +
+    'Use the visible filtered pagination link after the search.';
   if (previousPlan) text += '\nThe saved plan failed after the page changed. Inspect the changed page, repair the plan, and prove the result. ' +
     'Here is the previous plan: ' + JSON.stringify(previousPlan);
   if (values['repair-failure']) text += '\nThe last replay of this plan failed with: ' + values['repair-failure'] +
@@ -227,7 +234,8 @@ async function trial(row) {
       outputTokens: usage?.output_tokens ?? null,
       ...(h12 && { modelCalls: usage?.iterations?.length || final?.num_turns || null,
         listCostUsd: final?.modelUsage?.[model]?.costBasis === 'list' ? final.modelUsage[model].costUSD : null,
-        ...(plan && { plan }), replayMisses: events.filter(event => event.type === 'replay-miss')
+        ...(plan && { plan }), dryBoundaryPass: h12.dryBoundaryPass(verification, events),
+        replayMisses: events.filter(event => event.type === 'replay-miss')
           .map(({ method, url, reason }) => ({ method, url, reason })) }),
       toolCalls: unique.length, deliveredCalls: events.filter(event => event.type === 'tool-call').length,
       toolErrors: events.filter(event => event.type === 'tool-result' && event.error).length,
@@ -285,7 +293,7 @@ else if (suite && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringif
 for (const phase of phases) {
   const selected = tasks.filter(task => (!values.task || task.id === values.task) &&
     (!h12 || ['captured', 'prior-capture'].includes(captured[task.id]?.status)))
-    .map(task => h12 && captured[task.id].entry ? { ...task, path: captured[task.id].entry } : task);
+    .map(task => h12 ? h12.capturedTask(task, captured[task.id]) : task);
   const queue = [];
   for (let repeat = 1; repeat <= repetitions; repeat++) {
     if (values.repeat && repeat !== Number(values.repeat)) continue;
