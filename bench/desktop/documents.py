@@ -106,13 +106,21 @@ def see(doc, request):
     raise ValueError('UNO document type is unavailable.')
 
 
+def save_path(doc):
+    if doc.hasLocation() and doc.URL.startswith('file:'):
+        local = Path(uno.fileUrlToSystemPath(doc.URL)).resolve()
+        if local.is_relative_to(Path('/home/hopper')):
+            return local
+    return None
+
+
 def act(doc, request):
     op = request['op']
     if op == 'save':
         if not doc.hasLocation() or not doc.URL.startswith('file:'):
             raise ValueError('Save As is available through the desktop.')
-        local = Path(uno.fileUrlToSystemPath(doc.URL)).resolve()
-        if not local.is_relative_to(Path('/home/hopper')):
+        local = save_path(doc)
+        if local is None:
             raise ValueError('Save the document under the task home.')
         doc.store()
         return not doc.isModified() and local.is_file()
@@ -201,6 +209,7 @@ if __name__ == '__main__':
             result['verified'] = act(doc, request)
         else:
             result['view'] = '\n'.join(see(doc, request))
+            result['canSave'] = save_path(doc) is not None
     except Exception as error:
         result = {'error': str(error).splitlines()[0][:320]}
     print(json.dumps(result))
