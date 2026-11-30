@@ -8,8 +8,8 @@ import { hopperEnv } from '../../src/env.mjs';
 
 const exec = promisify(execFile);
 const pinHeader = '// fc-learner-sha: ';
-// The measured source startup peaked at 3.45 s under load on Windows.
-export const FC_LEARNER_STARTUP_MS = 15_000;
+// Cold bundle imports have taken about 20 seconds under Windows disk load.
+export const FC_LEARNER_STARTUP_MS = 45_000;
 
 export async function checkLearnerPin(bundle, root, timeout = FC_LEARNER_STARTUP_MS) {
   const file = await open(bundle, 'r');
