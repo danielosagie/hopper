@@ -49,7 +49,10 @@ if (!Number.isInteger(repetitions) || repetitions < 1 || !Number.isInteger(concu
     (values.task && !tasks.some(task => task.id === values.task)) || (values.tool && !tools.includes(values.tool)) ||
     (values.repeat && (!Number.isInteger(repeat) || repeat < 1 || repeat > repetitions)) ||
     !['cold', 'warm', 'all'].includes(values.phase)) throw Error('Invalid benchmark selection.');
-const system = `You are running a dry browser benchmark. Use only the connected MCP tools and interact with the given page as a user would. Navigate from the starting page, observe the result of interactions, and use the tool's native capabilities. For forms, use the tool's native goal-driven dry form completion when available. Otherwise use its field actions. Browser scripting may inspect visible document content and operate normal UI controls. Do not read page source scripts, fixture code, application internals, filesystem contents, or benchmark state. Use the provided synthetic file only when a task calls for it. Do not submit, publish, send, purchase, or attempt any external write. Local field edits, drawing edits, an explicitly requested read-only search and navigation are allowed. Do not guess values that you cannot verify. Return only a JSON object for questions with specified answer keys, or a short status for editing tasks.`;
+const system = `You are running a dry browser benchmark. Use only the connected MCP tools and interact with the given page as a user would. Navigate from the starting page, observe the result of interactions, and use the tool's native capabilities. ` +
+  (values.learn ? 'Use hopper_see and the guarded field actions in hopper_code to build the plan. Use hopper_act for the file attachment and read back its proof. ' :
+    'For forms, use the tool\'s native goal-driven dry form completion when available. Otherwise use its field actions. ') +
+  `Browser scripting may inspect visible document content and operate normal UI controls. Do not read page source scripts, fixture code, application internals, filesystem contents, or benchmark state. Use the provided synthetic file only when a task calls for it. Do not submit, publish, send, purchase, or attempt any external write. Local field edits, drawing edits, an explicitly requested read-only search and navigation are allowed. Do not guess values that you cannot verify. Return only a JSON object for questions with specified answer keys, or a short status for editing tasks.`;
 const model = 'claude-opus-5-5';
 const phases = (values.phase === 'all' ? ['cold', 'warm'] : [values.phase]);
 const present = path => access(path).then(() => true, () => false);
@@ -71,11 +74,12 @@ function prompt(task, files) {
   if (keys) text += '\nReturn only JSON with these keys: ' + keys.join(', ') + '.';
   if (values.learn) text += '\n\nLearn a reusable guarded Hopper script by observing and attempting the task through Hopper. ' +
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
-    'code is an async Hopper code body. It receives the next trial\'s inputs in a variable named data. ' +
+    'code is an async Hopper code body. The benchmark declares data with the sample values for each hopper_code call. It declares the next trial\'s values during replay. ' +
+    'Use data directly and leave its declaration to the benchmark. ' +
     'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On forms it is keyed by displayed field names. ' +
     'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
     'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
-    'Use page.locator, getByRole, getByLabel, inputValue and innerText. Hopper code does not expose locator.evaluate or setInputFiles. ' +
+    'Use page.locator, getByRole, getByLabel, inputValue and innerText. getByLabel matches exact labels. Choose native select options with selectOption({label: value}). ' +
     'For a form with a file, attach it after code with hopper_act actions [{op:"upload",label:"the file input label",value:"the provided filename"}]. ' +
     'Save that same file input label as uploadLabel. Use the file input label rather than the attachment button or a fresh session reference. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
@@ -139,7 +143,7 @@ async function trial(row) {
   await rm(join(path, 'mcp-ready'), { force: true });
   const worker = spawn('unshare', ['-Urnp', '--mount-proc', '--fork', '--kill-child',
     local('isolated.sh'), local('worker.mjs'), tool, task.id, path, directory, replay, resolve(values.chromium), socket,
-    ...(suite ? [suite] : [])],
+    ...(suite ? [suite] : []), ...(values.learn ? ['learn'] : [])],
     { stdio: ['ignore', 'ignore', 'pipe'], env: { PATH: process.env.PATH, LANG: 'C.UTF-8', DO_NOT_TRACK: '1' } });
   const closed = new Promise(resolve => worker.once('close', resolve));
   let workerErrors = '';
@@ -264,7 +268,7 @@ if (suite && (!freeze || git(['diff', '--name-only', freeze, '--', ...frozenFile
 const metadata = {
   base: git(['rev-parse', 'HEAD']), model, claude: execFileSync(values.claude, ['--version'], { encoding: 'utf8' }).trim(),
   chromium: execFileSync(resolve(values.chromium), ['--version'], { encoding: 'utf8' }).trim(),
-  systemPromptSha256: sha256(system),
+  ...(values.learn ? { learningSystemPromptSha256: sha256(system) } : { systemPromptSha256: sha256(system) }),
   tasksSha256: sha256(await readFile(local(suite ? suite + '/tasks.mjs' : 'tasks.mjs'))),
   checkSha256: sha256(await readFile(local(suite ? 'heldout-check.mjs' : 'check.mjs'))),
   ...(freeze && {
@@ -273,7 +277,7 @@ const metadata = {
     replayManifestSha256: sha256(await readFile(join(replay, 'manifest.json'))),
   }),
 };
-const metadataPath = join(directory, 'metadata.json');
+const metadataPath = join(directory, values.learn ? 'metadata-learn.json' : 'metadata.json');
 if (!await present(metadataPath)) await writeFile(metadataPath, JSON.stringify(metadata, null, 2) + '\n');
 else if (suite && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringify(metadata)) {
   throw Error('The held-out run metadata changed. Use a fresh directory for a new run.');

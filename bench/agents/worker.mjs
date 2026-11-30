@@ -19,6 +19,9 @@ const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath,
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
 const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
 const h12Task = h12?.tasks.find(entry => entry.id === task);
+const learningTask = h12Task && mode === 'learn' && h12.trialTask(h12Task, 0);
+const learningData = learningTask && (learningTask.fields ?? (task === 'tables' ?
+  { category: 'Computers', subcategory: learningTask.values } : learningTask.values));
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));
@@ -282,8 +285,11 @@ async function main() {
     if (request.method === 'tools/call') {
       record({ type: 'tool-call', ...request.params });
       pending.set(request.id, request.params.name);
+      if (learningData && request.params.name === 'hopper_code' && typeof request.params.arguments?.code === 'string') {
+        request.params.arguments.code = 'const data = ' + JSON.stringify(learningData) + ';\n' + request.params.arguments.code;
+      }
     }
-    toolProcess.stdin.write(line + '\n');
+    toolProcess.stdin.write(JSON.stringify(request) + '\n');
   });
   input.once('close', () => toolProcess.stdin.end());
   const output = createInterface({ input: toolProcess.stdout, crlfDelay: Infinity });
