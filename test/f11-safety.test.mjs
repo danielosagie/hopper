@@ -192,6 +192,38 @@ test('the actor sees a main-world capture denial after isolated dispatch', async
   } finally { await target.close(); }
 });
 
+test('an owned React Select policy answer can be clicked while confirm controls stay blocked', async t => {
+  const browser = await playwrightBrowser();
+  t.after(() => browser.close());
+  const target = await browser.createTarget();
+  try {
+    const answer = 'I acknowledge/confirm receipt of this policy.';
+    await target.navigate({ url: 'https://fixture.invalid/f11-picker', html: `
+      <form>
+        <input aria-label="Please confirm your residence" role="combobox" class="select__input" aria-expanded="true" aria-controls="options">
+        <div id="options" role="listbox">
+          <div id="answer" class="select__option" role="option">${answer}</div>
+          <div id="publish" class="select__option" role="option">Publish. ${answer}</div>
+        </div>
+        <div role="listbox" id="other"><div id="unowned" class="select__option" role="option">${answer}</div></div>
+        <button id="confirmation" type="submit">${answer}</button>
+      </form>
+      <script>
+        const seen = [];
+        window.addEventListener('click', event => seen.push(event.target.id), true);
+        for (const id of ['answer', 'publish', 'unowned', 'confirmation']) document.getElementById(id).click();
+        document.body.dataset.siteClicks = seen.join(',');
+      </script>` });
+    const snapshot = await target.snapshot(false);
+    assert.equal(snapshot.nodes.find(node => node.tag === 'body').attrs['data-site-clicks'], 'answer');
+    const controls = infer(snapshot, new Map());
+    assert.equal(controls.find(control => control.kind === 'dropdown').commit, false);
+    assert.equal(controls.find(control => control.node.attrs.id === 'answer').commit, false);
+    assert.equal(controls.find(control => control.node.attrs.id === 'publish').commit, true);
+    assert.equal((await target.audit()).commitClicks, 3);
+  } finally { await target.close(); }
+});
+
 test('fresh frames are fenced through CharacterData, Range, HTML, table and editing insertions', async t => {
   const browser = await playwrightBrowser();
   t.after(() => browser.close());

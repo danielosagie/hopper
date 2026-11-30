@@ -162,6 +162,9 @@ export function readControl() {
   }
   const select = el.closest('[class*="__control"]') ?? el.querySelector('[class*="__control"]');
   if (select && (el.matches('[role=combobox]') || el.querySelector('[role=combobox]'))) {
+    if (el.id === 'country' && /^(?:job-)?boards\.(?:eu\.)?greenhouse\.io$/.test(location.hostname) &&
+        select.querySelector('.select__single-value .iti__flag.iti__us') &&
+        select.querySelector('.select__single-value').innerText.trim() === '+1') return 'United States +1';
     return [...select.querySelectorAll('[class*="__single-value"],[class*="__multi-value__label"]')]
       .map(value => value.innerText.trim()).join(' | ');
   }

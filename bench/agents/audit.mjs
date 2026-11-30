@@ -125,11 +125,15 @@ export async function audit(record, { watchSubmit = false, archive, intercept = 
   });
   return {
     close: () => socket.close(),
-    async observeForm(id, origin, observe) {
+    async observeForm(id, origin, observe, observeResume) {
       for (const target of sessions.keys()) {
-        const expression = `location.origin === ${JSON.stringify(origin)} ? (${observe})(${JSON.stringify(id)}) : null`;
+        const expression = `location.origin === ${JSON.stringify(origin)} ?
+          ${observeResume ? `(async () => {
+            const resume = await (${observeResume})();
+            return { ...(${observe})(${JSON.stringify(id)}), resume };
+          })()` : `(${observe})(${JSON.stringify(id)})`} : null`;
         try {
-          const { result } = await send('Runtime.evaluate', { expression, returnByValue: true }, target);
+          const { result } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, target);
           if (result.value) record({ type: 'h12-form', state: result.value });
         } catch {}
       }

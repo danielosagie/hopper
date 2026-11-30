@@ -157,6 +157,10 @@ export class Actor {
     const { kind } = field;
     const family = this.entry.family;
     if (key === 'value' && family === 'lever' && target.attrs.id === 'location-input' && kind === 'dropdown') key = 'location';
+    if (family === 'greenhouse' && kind === 'dropdown') {
+      if (target.attrs.id === 'candidate-location' && key === 'value') key = 'location';
+      if (target.attrs.id === 'country') key = 'country';
+    }
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
       kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
     const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
@@ -238,7 +242,8 @@ export class Actor {
     const started = performance.now();
     const readStart = this.optionReads?.().length ?? 0;
     const leverLocation = family === 'Lever' && field.node.attrs.id === 'location-input';
-    const trace = { family, openOptions: 0, searches: [], timeoutMs: leverLocation ? 1350 : 800, reads: [] };
+    const greenhouseLocation = family === 'Greenhouse' && field.node.attrs.id === 'candidate-location';
+    const trace = { family, openOptions: 0, searches: [], timeoutMs: leverLocation || greenhouseLocation ? 1350 : 800, reads: [] };
     this.pickers.set(field.id, trace);
     const before = new Set(controls.filter(c => c.visible).map(c => c.key));
     const visibleMenus = new Set(controls.filter(c => c.visible && c.popup).map(c => c.popup.backend));
@@ -330,7 +335,7 @@ export class Actor {
       best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
       (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
     const searchFor = async (node, query) => {
-      const geoPicker = leverLocation && ['city', 'location'].includes(key) || family === 'Greenhouse' && key === 'city';
+      const geoPicker = leverLocation && ['city', 'location'].includes(key) || greenhouseLocation;
       const clear = geoPicker && await this.recordOptionQuery?.(query);
       try {
         await call(node, 'search', query, [], this.recordValue);
@@ -345,7 +350,7 @@ export class Actor {
       const search = searchBox(current);
       if (search && (!option || family === 'Select2') && (key !== 'source' || !options.length)) {
         const searchValue = String(key === 'consent' ? variants(key, value)[1] ?? part : part);
-        const prefix = leverLocation ? searchValue.split(',')[0] : searchValue.slice(0, 8).trimEnd();
+        const prefix = leverLocation || greenhouseLocation ? searchValue.split(',')[0].trim() : searchValue.slice(0, 8).trimEnd();
         const query = family === 'Select2' ? searchValue : prefix;
         trace.searches.push(query);
         await searchFor(search.node, query);

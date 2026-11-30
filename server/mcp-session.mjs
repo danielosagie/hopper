@@ -65,7 +65,7 @@ export async function interact(session, engine, verb, input, trace) {
       const wanted = normalize(label);
       const canTarget = entry => {
         if (op === 'follow') return entry.kind === (value === undefined ? 'link' : 'control');
-        if (typed.has(op)) return entry.kind === 'control';
+        if (typed.has(op)) return entry.kind === 'control' && (op !== 'upload' || entry.controlKind === 'file');
         if (op === 'click') return ['control', 'link', 'button', 'canvas'].includes(entry.kind);
         return true;
       };
@@ -85,6 +85,10 @@ export async function interact(session, engine, verb, input, trace) {
       }
       const fields = named.filter(([, entry]) => entry.kind === 'control');
       if (op === 'read' && fields.length === 1) named.splice(0, named.length, fields[0]);
+      if (op === 'choose' && named.length > 1) {
+        const choices = fields.filter(([, entry]) => ['dropdown', 'choice'].includes(entry.controlKind));
+        if (choices.length === 1) named.splice(0, named.length, choices[0]);
+      }
       if (op === 'follow' && value === undefined && named.length > 1) {
         const href = named[0][1].href;
         if (href && named.every(([, entry]) => !entry.guarded && entry.href === href)) named.length = 1;

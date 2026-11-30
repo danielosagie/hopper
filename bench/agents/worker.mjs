@@ -14,6 +14,7 @@ import { audit, cdpAddress, poll } from './audit.mjs';
 import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
 import { openNetworkReplay } from './heldout-h12/network-replay.mjs';
+import { showLocalResume, observeLocalResume, waitForResumeSetup } from './heldout-h12/greenhouse-resume.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite, mode] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
@@ -92,6 +93,7 @@ async function main() {
   const learningData = learningTask && h12.planData(learningTask);
   const recorded = captured?.network?.[task];
   const offline = recorded && openNetworkReplay(replayDirectory, recorded, record);
+  const localResume = offline && tool === 'hopper' && task === 'greenhouse' && ['learn', 'replay'].includes(mode);
   const formOrigin = h12Task && new URL(captured.status?.[task]?.entry ?? h12Task.path).origin;
   async function serve(request, response) {
     const tls = request.socket.encrypted;
@@ -188,7 +190,11 @@ async function main() {
         }
         return archive && await photopeaReplay(url) ? { replay: true } : admit(url);
       },
-      browser: () => playwrightBrowser({ startupTimeout: 150000, archive }) });
+      browser: () => playwrightBrowser({ startupTimeout: 150000, archive,
+        ...(localResume && {
+          preparePage: ({ context }) => context.addInitScript(showLocalResume),
+          replayReady: page => waitForResumeSetup(page, offline),
+        }) }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
     env = { HOPPER_URL: server.url, HOPPER_HOME: stateDirectory };
@@ -304,7 +310,7 @@ async function main() {
         await browserAudit.appState(task);
       }
       if (h12Task && h12Task.category !== 'search') {
-        await browserAudit.observeForm(task, formOrigin, h12.formObservation);
+        await browserAudit.observeForm(task, formOrigin, h12.formObservation, localResume ? observeLocalResume : undefined);
       }
     }
     channel.write(line + '\n');

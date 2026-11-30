@@ -11,6 +11,7 @@ import { apps } from './replay.mjs';
 import { poll } from './audit.mjs';
 import { origin, tasks as tunedTasks, data } from './tasks.mjs';
 import { swapReady } from '../../src/timing.mjs';
+import { writeSummary } from './heldout-h12/write-origin.mjs';
 
 const { values } = parseArgs({ options: {
   directory: { type: 'string' }, chromium: { type: 'string' }, jobs: { type: 'string', default: String(Math.min(6, availableParallelism())) },
@@ -79,14 +80,14 @@ function prompt(task, files) {
     'Use data directly and leave its declaration to the benchmark. ' +
     'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On hockey data has key query. On Gutenberg data has keys author, title, and language. On forms it is keyed by the supplied field names. ' +
     'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
-    'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
+    'Use page.act with op choose for autocomplete controls and the requested value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
     'Use page.locator, getByRole, getByLabel, inputValue and innerText. getByLabel matches exact labels. Choose native select options with selectOption({label: value}). ' +
     'For a form with a file, attach it after code with hopper_act actions [{op:"upload",label:"the file input label",value:"the provided filename"}]. ' +
     'Save that same file input label as uploadLabel. Use the file input label rather than the attachment button or a fresh session reference. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
-  if (values.learn && task.id === 'greenhouse') text += '\nGreenhouse exposes both dropdowns and text proxies in Hopper. Use the dropdown control from the current view. ' +
-    'The country menu shows United States +1 and the captured city option shows New York, New York, United States. ' +
-    'The two Attach controls belong to different fields. Inspect the Resume/CV area and select its file input. ' +
+  if (values.learn && task.id === 'greenhouse') text += '\nGreenhouse exposes both dropdowns and text proxies in Hopper. Use page.act with op choose and the full visible dropdown label. Use the form question for the label and the supplied data key for the value. ' +
+    'Pass data.Country and data["Location (City)"] to their pickers. Hopper reads the selected items, including the archived city suggestion. ' +
+    'The view names each file input after its group. Save the exact visible label of the resume file input and prove that input with hopper_act. ' +
     'If a field cannot be verified, keep proving the other fields and return the best plan with the incomplete result.';
   if (values.learn && task.id === 'hockey') text += '\nHopper can follow a visible read-only GET search with op follow and the search value. ' +
     'Use the visible filtered pagination link after the search.';
@@ -221,6 +222,7 @@ async function trial(row) {
     const plan = values.learn ? h12.parsePlan(final?.result) : undefined;
     const answer = values.learn ? JSON.stringify(plan?.answer) : final?.result;
     const verification = h12 ? h12.checkTrial(task, events, answer) : check(task, events, answer ?? '');
+    const dryPass = h12 && h12.dryBoundaryPass(verification, events);
     const namespace = events.find(event => event.type === 'namespace');
     const extension = events.find(event => event.type === 'extension-connected');
     const mcpConnected = init?.mcp_servers?.length === 1 && init.mcp_servers[0].status === 'connected' &&
@@ -234,7 +236,8 @@ async function trial(row) {
       outputTokens: usage?.output_tokens ?? null,
       ...(h12 && { modelCalls: usage?.iterations?.length || final?.num_turns || null,
         listCostUsd: final?.modelUsage?.[model]?.costBasis === 'list' ? final.modelUsage[model].costUSD : null,
-        ...(plan && { plan }), dryBoundaryPass: h12.dryBoundaryPass(verification, events),
+        ...(plan && { plan }), dryBoundaryPass: dryPass, writes: writeSummary(task.id, verification.attempts, dryPass),
+        locationLookups: events.filter(event => event.type === 'replay-lookup'),
         replayMisses: events.filter(event => event.type === 'replay-miss')
           .map(({ method, url, reason }) => ({ method, url, reason })) }),
       toolCalls: unique.length, deliveredCalls: events.filter(event => event.type === 'tool-call').length,

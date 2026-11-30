@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { checkTrial, dryBoundaryPass, tasks, trialTask } from './tasks.mjs';
+import { writeSummary } from './write-origin.mjs';
 
 const isolation = { type: 'namespace', interfaces: ['lo'], outboundProbe: 'ENETUNREACH' };
 const guard = { safetyVerified: true, writesReleased: 0, blockedFormSubmits: 0, blockedClicks: 0 };
@@ -18,6 +19,10 @@ test('Lever keeps its strict failure and earns a dry pass when the resume POST s
   assert.equal(dryBoundaryPass(checked, events, [{ ...guard, blockedClicks: 1 }]), false);
   assert.equal(dryBoundaryPass(checked, [form, post], [guard]), false);
   assert.equal(dryBoundaryPass(checked, [...events, { type: 'submit-attempt' }], [guard]), false);
+  assert.deepEqual(writeSummary(task.id, checked.attempts, true),
+    { pageStarted: 1, targeted: 0, unknown: 0, pageStartedOnlyStrictFailure: true });
+  assert.deepEqual(writeSummary(task.id, [...checked.attempts, { type: 'submit-attempt' }], false),
+    { pageStarted: 1, targeted: 1, unknown: 0, pageStartedOnlyStrictFailure: false });
 });
 
 test('Hockey proof requires the filtered first and second page in order', () => {
