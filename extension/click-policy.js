@@ -29,6 +29,15 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
     ...(clickable ? ['::before', '::after'].map(pseudo => css(el, pseudo).content)
       .filter(text => text && text !== 'none' && text !== 'normal').map(text => text.replace(/^["']|["']$/g, '')) : []),
   ].filter(text => text?.trim() && /[\p{L}\p{N}]/u.test(text));
+  // An owned text option can describe an acknowledgement without being a commit control.
+  const option = matches.call(el, 'div.select__option[role=option]:not([onclick],[href],[formaction],[formtarget])');
+  const list = option && el.closest('[role=listbox][id]');
+  if (list && Array.from(root.querySelectorAll('input.select__input[role=combobox][aria-expanded=true]'))
+    .some(input => attribute.call(input, 'aria-controls') === list.id)) {
+    for (let i = 0; i < labels.length; i++) {
+      labels[i] = labels[i].replace(/\backnowledge\/confirm receipt of this policy\b/gi, '');
+    }
+  }
 
   const iconOnly = clickable && !/[\p{L}\p{N}]/u.test(el.innerText ?? '') && Boolean(el.querySelector('svg,img'));
   let ambiguous = false;

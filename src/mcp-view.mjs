@@ -44,7 +44,7 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
       const adjustment = ['button', 'input'].includes(tag) && attrs.type === 'button' &&
         !blockedControl(field.own || field.label, attrs, true);
-      entry = { kind: 'control', label: field.label, required, text: [field.id + ' ' +
+      entry = { kind: 'control', controlKind: field.kind, label: field.label, required, text: [field.id + ' ' +
         (continuation ? 'step ' : field.commit && !adjustment ? 'guarded ' : '') + field.kind, field.label,
         search(node, pageUrl) ? '[GET search]' : '',
         field.kind === 'file' && required ? '(required)' : '',

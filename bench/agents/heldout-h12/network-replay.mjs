@@ -38,6 +38,9 @@ export function openNetworkReplay(directory, entries, record) {
         record({ type: 'replay-miss', method, url, reason: error.code ?? error.message });
         return;
       }
+      if (method === 'GET' && new URL(url).origin === 'https://api-geocode-earth-proxy.greenhouse.io') {
+        record({ type: 'replay-lookup', method, url, status: stored.status, sha256: stored.sha256 });
+      }
       return { status: stored.status, headers: stored.headers, body,
         redirect: stored.status >= 300 && stored.status < 400 && stored.headers.location ?
           new URL(stored.headers.location, url).href : undefined };

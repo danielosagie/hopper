@@ -98,12 +98,15 @@ function describe(node, kind, tables) {
   const referenced = (a['aria-labelledby'] ?? '').split(/\s+/).map(id => textOf(resolve(id))).join(' ');
   const wrap = [...parents(node.parent)].find(p => p.tag === 'label');
   const native = textOf(tables.labels.get(node.frame + ':' + a.id)) || textOf(wrap);
+  const fileGroup = kind === 'file' && /^attach$/i.test(clean(native)) &&
+    [...parents(node.parent)].find(p => p.attrs.role === 'group' && p.attrs['aria-labelledby']);
+  const fileLabel = fileGroup && fileGroup.attrs['aria-labelledby'].split(/\s+/).map(id => textOf(resolve(id))).join(' ');
   const nearbyText = kind === 'option' ? '' : nearby(node, tables.texts);
   const own = textOf(node);
   const mutable = kind === 'dropdown' && !/^(input|select)$/.test(node.tag);
-  const attribute = clean(native || referenced || a['aria-label'] || a.title || a.alt);
+  const attribute = clean(fileLabel || native || referenced || a['aria-label'] || a.title || a.alt);
   const literalText = node.tag === 'label' ? node.children.filter(child => child.type === 3).map(child => child.text).join(' ') : '';
-  const stable = clean(native || referenced || a['aria-label'] || a.title || a.alt ||
+  const stable = clean(fileLabel || native || referenced || a['aria-label'] || a.title || a.alt ||
     (mutable ? a['data-key'] || node.parent?.attrs['data-key'] || literalText || nearbyText : '') ||
     a.placeholder || a.name || a['data-vv-name']);
   const label = clean((kind === 'option' ? own : '') || attribute || (mutable ? stable || own : '') || (
@@ -147,10 +150,14 @@ export function infer(observed, registry, { focus = false } = {}) {
     // Frameworks attach delegate listeners to large containers. Their descendant controls get the IDs.
     if (kind === 'button' && !a.role && node.children.some(c => /^(button|label|input|select|textarea)$/.test(c.tag))) continue;
     const info = describe(node, kind, tables);
+    const reactInput = kind === 'dropdown' && node.tag === 'input' && /\bselect__input\b/.test(a.class ?? '');
+    const reactOption = kind === 'option' && node.tag === 'div' && a.role === 'option' && popup?.attrs.role === 'listbox' &&
+      /\bselect__option\b/.test(a.class ?? '') && !['href', 'onclick', 'formaction', 'formtarget'].some(attr => attr in a);
     const commit = /^(submit|image)$/.test(a.type) ||
       node.tag === 'button' && (!a.type || a.type === 'submit') && Boolean(a.form || [...parents(node.parent)].find(p => p.tag === 'form')) ||
       ['button', 'link', 'dropdown', 'option'].includes(kind) && (
-        [info.label, info.own, a['aria-label'], a.value].some(looksCommit) ||
+        !reactInput && [info.label, info.own, a['aria-label'], a.value].some(name =>
+          looksCommit(reactOption ? clean(name).replace(/\backnowledge\/confirm receipt of this policy\b/gi, '') : name)) ||
         [a.id, a.name, a['data-test'], a['data-testid'], a['data-et-name']].some(isCommitAttribute));
     const form = [...parents(node.parent)].find(p => nativeForms.has(p) || p.attrs.role === 'form');
     const key = node.frame + ':' + node.backend;

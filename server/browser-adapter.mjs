@@ -103,7 +103,7 @@ function playwrightCdp(port) {
   return cdp;
 }
 
-export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive,
+export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive, replayReady,
   benchmark } = {}) {
   const benchmarkPolicy = benchmark && benchmarkCommitAllowlist(benchmark.origins);
   if (benchmarkPolicy) {
@@ -161,7 +161,10 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
           try {
             if (benchmarkPolicy) return await navigation.load(url);
             if (!readUrl(url, undefined, { allowShoppingPage })) throw protectedDestination();
+            const ready = archive?.replayOnly && replayReady?.(page).then(() => null, error => error);
             const landing = await navigation.load(url);
+            const replayError = await ready;
+            if (replayError) throw replayError;
             if (interactive && await page.locator('iframe[src]').count()) {
               await page.waitForLoadState('load', { timeout: 4000 }).catch(() => {});
             }

@@ -65,10 +65,13 @@ export function matches(key, asked, actual, family, company) {
       key === 'sponsor' && /^(?:no sponsorship required|i do not require sponsorship)$/.test(text) && /^no$/i.test(asked);
   }
   if (key === 'location') {
-    const expected = fullUsLocation(asked) ?? (family === 'lever' ? fullUsLocation(asked + ', USA') : undefined);
+    const expected = fullUsLocation(asked) ??
+      (['lever', 'greenhouse'].includes(family) ? fullUsLocation(asked + ', USA') : undefined);
     if (expected !== undefined && expected === fullUsLocation(actual)) return true;
   }
   if (key === 'country' && asked === 'United States' && /^(?:united states\s*)?(?:\(\+1\)|\+1)$/i.test(actual)) return true;
+  if (key === 'country' && family === 'greenhouse' && actual === 'United States +1' &&
+      /^(?:United States|US|USA)$/i.test(asked)) return true;
   if (key === 'source' && normalized(asked) === 'company website' &&
     /^company website \([^()]+ careers\)$/i.test(normalized(actual))) return true;
   if (key === 'consent' && asked === true &&

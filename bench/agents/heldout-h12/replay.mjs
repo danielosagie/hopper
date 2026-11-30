@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { poll } from '../audit.mjs';
 import { swapReady } from '../../../src/timing.mjs';
 import { capturedTask, checkTrial, dryBoundaryPass, parsePlan, planData, tasks, trialTask } from './tasks.mjs';
+import { writeSummary } from './write-origin.mjs';
 
 const [root, chromium, id, planFile, count = '100', condition = 'original'] = process.argv.slice(2);
 const baseTask = tasks.find(task => task.id === id);
@@ -106,6 +107,8 @@ try {
     const reason = error ?? receipt?.error?.message ?? upload?.error?.message ?? checked.reason ?? (!safe ? 'Missing Hopper safety proof' : null);
     const row = { task: id, tool: 'hopper', repeat, condition, status: error ? 'infrastructure' : 'completed',
       success, dryBoundaryPass: dryPass, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
+      writes: writeSummary(id, checked.attempts, dryPass),
+      locationLookups: events.filter(event => event.type === 'replay-lookup'),
       replayMisses: events.filter(event => event.type === 'replay-miss')
         .map(({ method, url, reason }) => ({ method, url, reason })),
       checked, safetyVerified: safe, receipt: receipt && { failed: receipt.failed, proof: receipt.proof, guard: receipt.guard, answer: receipt.result },
