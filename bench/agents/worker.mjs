@@ -158,7 +158,8 @@ async function main() {
   let args;
   let env = {};
   if (tool === 'hopper') {
-    process.env.TMPDIR = directory;
+    // Chromium's singleton socket has a short path limit. Receipts stay in directory.
+    process.env.TMPDIR = '/tmp';
     process.env.XDG_CONFIG_HOME = directory;
     process.env.XDG_CACHE_HOME = join(directory, 'cache');
     process.env.HOPPER_CHROMIUM = chromium;
@@ -213,12 +214,8 @@ async function main() {
       command = process.execPath;
       const module = pathToFileURL(join(nodeModules, 'playwriter/dist/mcp.js')).href;
       const marker = JSON.stringify(join(directory, 'mcp-ready'));
-      const preflight = h12Task
-        ? 'const response = await fetch(' + JSON.stringify(relayUrl + '/version') +
-          ', { signal: AbortSignal.timeout(30000) }); if (!response.ok) throw Error("Relay version probe failed"); await response.arrayBuffer(); '
-        : '';
       args = ['--input-type=module', '--eval', 'import { writeFileSync } from "node:fs"; ' +
-        'import { startMcp } from ' + JSON.stringify(module) + '; ' + preflight +
+        'import { startMcp } from ' + JSON.stringify(module) + '; ' +
         'await startMcp(); writeFileSync(' + marker + ', "")'];
     } else if (tool === 'playwright') {
       command = process.execPath;

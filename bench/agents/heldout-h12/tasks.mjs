@@ -52,9 +52,12 @@ export function formObservation(id) {
   };
   const cards = field => `[name^="cards["][name$="[field${field}]"]`;
   if (id === 'lever') {
+    const location = read('#location-input');
+    let selectedLocation;
+    try { selectedLocation = JSON.parse(read('#selected-location'))?.name; } catch {}
     return { boundary: Boolean(document.querySelector('#btn-submit')), fields: {
       'Full name': read('input[name=name]'), Email: read('[name=email]'), Phone: read('[name=phone]'),
-      'Current location': read('#location-input'), 'Current company': read('[name=org]'),
+      'Current location': location === selectedLocation ? location : null, 'Current company': read('[name=org]'),
       'LinkedIn URL': read('[name="urls[LinkedIn]"]'), 'Other website': read('[name="urls[Other]"]'),
       Pronouns: read('#useNameOnlyPronounsOption') && 'Use name only',
       'Citizenship and year obtained': read(cards(1)), 'Work sponsorship': read(cards(2)),
@@ -119,6 +122,9 @@ export function checkTrial(task, events, answer) {
       if (key === 'Price') actual = actual.replace(/^\$/, '');
       if (task.id === 'greenhouse' && key === 'Location (City)' && value === 'New York, NY') {
         return !/^New York, (?:NY|New York)(?:, (?:United States|USA))?$/i.test(actual);
+      }
+      if (task.id === 'lever' && key === 'Current location' && value === 'New York, NY') {
+        return !/^New York, NY(?:, (?:USA|United States))?$/.test(actual);
       }
       if (['Category', 'Condition'].includes(key)) return !actual.toLowerCase().includes(clean(value).toLowerCase());
       return actual !== clean(value);

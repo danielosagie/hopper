@@ -156,6 +156,7 @@ export class Actor {
     const target = field.backing ?? field.node;
     const { kind } = field;
     const family = this.entry.family;
+    if (key === 'value' && family === 'lever' && target.attrs.id === 'location-input' && kind === 'dropdown') key = 'location';
     const op = kind === 'choice' || kind === 'dropdown' ? 'choose' : kind === 'toggle' ? 'check' :
       kind === 'file' ? 'upload' : key === 'date' || target.attrs.type === 'date' ? 'date' : 'fill';
     const applied = op === 'check' ? typeof value === 'boolean' ? value : /^yes$/i.test(value) : value;
@@ -209,9 +210,12 @@ export class Actor {
     const readBack = op === 'fill' ? filled : await read(proofTarget);
     const onPage = kind === 'choice' && proofTarget.attrs.type === 'checkbox' && readBack
       ? field.choices.find(option => option.node === proofTarget)?.label : readBack;
-    const pickerValue = recipe?.family === 'Facebook picker' && typeof onPage === 'string' ?
-      onPage.replace(/^(?:Category|Condition)\s*\n\s*/i, '') : onPage;
-    const verified = matches(key, applied, pickerValue, family, this.entry.company) ||
+    const display = typeof onPage === 'string' && onPage.split('\n').map(clean);
+    const pickerValue = kind === 'dropdown' && target.attrs.role === 'combobox' &&
+      target.attrs['aria-expanded'] === 'false' && display?.length === 2 && word(display[0]) === word(field.label) ?
+      display[1] : onPage;
+    const proofKey = key === 'value' && /^price$/i.test(field.label) ? 'price' : key;
+    const verified = matches(proofKey, applied, pickerValue, family, this.entry.company) ||
       sourceDetail !== undefined && /^other$/i.test(onPage) ||
       key === 'city' && matches('location', cityLocation(applied, this.data), onPage, family);
     return { op, onPage: sourceDetail === undefined ? onPage : { option: onPage, detail: sourceDetail }, verified, recipe };
