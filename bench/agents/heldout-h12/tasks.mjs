@@ -10,7 +10,8 @@ const legal = 'Decline to self-identify';
 const files = { lever: 'anorha-test.pdf', greenhouse: 'anorha-test.pdf', facebook: 'anorha-test.png' };
 
 export function capturedTask(task, capture = {}) {
-  return { ...task, path: capture.entry ?? task.path, search: capture.search };
+  return { ...task, path: capture.entry ?? task.path, search: capture.search, searches: capture.searches,
+    fieldAliases: capture.fieldAliases };
 }
 
 export function planData(task) {
@@ -36,6 +37,13 @@ export function trialTask(task, repeat) {
   if (task.id === 'hockey') {
     if (!task.search?.expected || !task.search.visits?.length) throw Error('Hockey page two has no capture proof');
     return { ...task, ...task.search, values };
+  }
+  if (task.id === 'gutenberg') {
+    const index = repeat % site(task.id).queries.length;
+    const proof = task.searches?.[index];
+    if (!proof?.expected || !proof.visits?.length) throw Error('Gutenberg query has no capture proof');
+    const [author, title] = values;
+    return { ...task, ...proof, values, directions: `${task.directions} Search for author ${author} and title ${title}.` };
   }
   if (task.id === 'lever') {
     const fields = { 'Full name': `${values['First Name']} ${values['Last Name']}`, Email: values.Email,
@@ -151,6 +159,7 @@ export function checkTrial(task, events, answer) {
     const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
     const mismatch = Object.entries(expected).filter(([key, value]) => {
       let actual = clean(form.fields[key]);
+      actual = task.fieldAliases?.[key]?.[actual] ?? actual;
       if (key === 'Price') actual = actual.replace(/^\$/, '');
       if (task.id === 'greenhouse' && key === 'Phone') {
         const nationalNumber = number => number.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');

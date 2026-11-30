@@ -82,7 +82,7 @@ try {
     browser ??= await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-background-networking',
       '--disable-quic', '--disable-sync'] });
     const context = await browser.newContext({ offline: true, serviceWorkers: 'block', userAgent: robotsUserAgent });
-    const signal = AbortSignal.timeout(210000);
+    const signal = AbortSignal.timeout(330000);
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     const send = (method, params) => cdp.send(method, params);
@@ -143,7 +143,8 @@ try {
       await send('Network.enable');
       await send('Network.setCacheDisabled', { cacheDisabled: true });
       await send('Fetch.enable', { patterns: [{ urlPattern: 'http*', requestStage: 'Request' }] });
-      await page.goto(entry.href, { waitUntil: 'domcontentloaded', timeout: 95000 });
+      const response = await page.goto(entry.href, { waitUntil: 'domcontentloaded', timeout: 95000 });
+      if (response && !response.ok()) throw Error(`Public entry returned HTTP ${response.status()}`);
       await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
       await explore(page, site, result);
     } catch (error) {
@@ -199,15 +200,52 @@ async function explore(page, site, result) {
     result.status = 'captured';
     return;
   }
+  if (site.id === 'gutenberg') {
+    const link = page.getByRole('link', { name: /advanced search/i }).first();
+    const href = await link.getAttribute('href', { timeout: 10000 });
+    if (!href) throw Error('No public Advanced Search link');
+    const advanced = new URL(href, page.url()).href;
+    await link.click();
+    await page.waitForURL(advanced);
+    result.searches = [];
+    for (const [author, title] of site.queries) {
+      if (result.searches.length) await page.goto(advanced, { waitUntil: 'domcontentloaded' });
+      await observe(page, result);
+      const authorInput = page.locator('input[name=author]');
+      const form = page.locator('form').filter({ has: authorInput });
+      if (await form.evaluate(node => node.method) !== 'get') throw Error('Advanced Search is not a GET form');
+      await authorInput.fill(author);
+      await form.locator('input[name=title]').fill(title);
+      const languageSelect = form.locator('select[name=lang], select[name=language]');
+      if (await languageSelect.count()) await languageSelect.selectOption({ label: 'English' });
+      else await form.locator('input[name=lang], input[name=language]').fill('English');
+      await form.getByRole('button', { name: /search/i }).click();
+      await page.waitForURL(url => url.searchParams.get('author') === author && url.searchParams.get('title') === title);
+      await observe(page, result);
+      const match = page.locator('.booklink').filter({ has: page.locator('.title').filter({ hasText: title }) }).first();
+      const [matchedTitle, matchedAuthor] = await Promise.all(['title', 'subtitle']
+        .map(name => match.locator('.' + name).innerText({ timeout: 10000 })));
+      result.searches.push({ visits: [site.url, advanced, page.url()],
+        expected: { title: matchedTitle.trim(), author: matchedAuthor.trim() } });
+    }
+    result.status = 'captured';
+    return;
+  }
   if (site.id === 'workday' || site.id === 'smartrecruiters') {
     const name = site.id === 'workday' ? /^apply$/i : /^i.m interested$/i;
-    await page.getByRole('button', { name }).or(page.getByRole('link', { name })).first().click({ timeout: 6000 });
+    const apply = page.getByRole('button', { name }).or(page.getByRole('link', { name })).first();
+    if (site.id === 'workday') await apply.waitFor({ timeout: 120000 });
+    await apply.click({ timeout: 6000 });
     if (site.id === 'workday') {
       await observe(page, result);
-      await page.getByText(/^apply manually$/i).click({ timeout: 6000 });
+      await page.getByText(/^apply manually$/i).click({ timeout: 30000 });
     }
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
     await observe(page, result);
+    if (site.id === 'workday' && await page.getByRole('heading', { name: /^(?:sign in|create account)$/i }).count()) {
+      result.reason = 'Manual application requires signing in or creating an account';
+      return;
+    }
   }
   if (site.category === 'application') {
     const applicant = page.locator('input[autocomplete="given-name"],input[autocomplete="name"],input[name="name"],input[name="firstName"],input[name="first_name"],input#first_name');

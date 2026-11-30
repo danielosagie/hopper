@@ -76,7 +76,7 @@ function prompt(task, files) {
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. The benchmark declares data with the sample values for each hopper_code call. It declares the next trial\'s values during replay. ' +
     'Use data directly and leave its declaration to the benchmark. ' +
-    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On hockey data has key query. On forms it is keyed by the supplied field names. ' +
+    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On hockey data has key query. On Gutenberg data has keys author, title, and language. On forms it is keyed by the supplied field names. ' +
     'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
     'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
     'Use page.locator, getByRole, getByLabel, inputValue and innerText. getByLabel matches exact labels. Choose native select options with selectOption({label: value}). ' +
