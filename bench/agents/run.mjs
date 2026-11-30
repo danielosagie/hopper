@@ -83,6 +83,12 @@ function prompt(task, files) {
     'For a form with a file, attach it after code with hopper_act actions [{op:"upload",label:"the file input label",value:"the provided filename"}]. ' +
     'Save that same file input label as uploadLabel. Use the file input label rather than the attachment button or a fresh session reference. ' +
     'Set answer to the extraction object you actually proved, or null for forms.';
+  if (values.learn && task.id === 'greenhouse') text += '\nGreenhouse exposes both dropdowns and text proxies in Hopper. Use the dropdown control from the current view. ' +
+    'The country menu shows United States +1 and the captured city option shows New York, New York, United States. ' +
+    'The two Attach controls belong to different fields. Inspect the Resume/CV area and select its file input. ' +
+    'If a field cannot be verified, keep proving the other fields and return the best plan with the incomplete result.';
+  if (values.learn && task.id === 'hockey') text += '\nHopper can follow a visible read-only GET search with op follow and the search value. ' +
+    'Use the visible filtered pagination link after the search.';
   if (previousPlan) text += '\nThe saved plan failed after the page changed. Inspect the changed page, repair the plan, and prove the result. ' +
     'Here is the previous plan: ' + JSON.stringify(previousPlan);
   if (values['repair-failure']) text += '\nThe last replay of this plan failed with: ' + values['repair-failure'] +
