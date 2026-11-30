@@ -3,6 +3,21 @@ import { readFileSync } from 'node:fs';
 
 export const manifest = JSON.parse(readFileSync(new URL('./sites.json', import.meta.url)));
 
+export const greenhouseScreening = {
+  'Based in Argentina': 'I am not based in Argentina.',
+  'Right to work in Argentina': 'No',
+  'Visa sponsorship': 'Yes',
+  'Restrictive employment agreements': 'No',
+  'How did you initially hear about this job?': 'LinkedIn',
+  'Guidelines for using AI in our interviewing process': 'Acknowledge/Confirm',
+  'Point of Data Transfer': 'I am not currently based in the UK, EU/EEA, Australia, or Singapore and acknowledge/confirm receipt of this policy.',
+  'Greenhouse Interview Recording Policy (Fraud Detection)': 'Acknowledge / Confirm',
+  'Greenhouse Interview Recording Policy (Candidate Evaluation and Training)': 'I do not consent to my interview recording being used for candidate evaluation, interviewer training, and other purposes described above.',
+};
+
+const voluntaryIdentification = Object.fromEntries(['Gender', 'Race', 'Veteran status', 'Disability status']
+  .map(field => [field, 'Decline to self-identify']));
+
 export function input(site, repeat) {
   if (!Number.isInteger(repeat) || repeat < 0 || repeat > 100) throw Error('Invalid repeat number');
   if (site.queries) return site.queries[repeat % site.queries.length];
@@ -37,6 +52,7 @@ export function input(site, repeat) {
     'GitHub URL': `https://example.test/github/${code}`,
     'Portfolio URL': `https://example.test/portfolio/${code}`,
     'Cover Letter': `Synthetic application ${code} for a dry browser benchmark.`,
+    ...(site.id === 'greenhouse' && { ...greenhouseScreening, ...voluntaryIdentification }),
   };
 }
 
