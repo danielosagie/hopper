@@ -236,7 +236,7 @@ export async function emitTray(input, item, directory = process.cwd(),
       return route.abort();
     });
     onStage('load saved form');
-    const navigationTimeoutMs = 12_000;
+    const navigationTimeoutMs = 30_000;
     const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: navigationTimeoutMs }).catch(error => {
       if (error.name === 'TimeoutError') throw new Error(`FC_NAVIGATION_TIMEOUT: load listing form exceeded ${navigationTimeoutMs} ms.`, { cause: error });
       throw error;
