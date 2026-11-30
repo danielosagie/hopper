@@ -75,7 +75,7 @@ export async function startContainer(image, name, guestSource) {
     await docker('run', '-d', '--name', name, ...sandbox, image);
   }
   try {
-    await docker('exec', name, 'timeout', '120', 'sh', '-c',
+    await docker('exec', name, 'timeout', '300', 'sh', '-c',
       'until test -S /run/desktop/observer.sock; do sleep 1; done');
   } catch (error) {
     throw Error('Desktop did not start. ' + (await logs(name).catch(() => error.message)));
