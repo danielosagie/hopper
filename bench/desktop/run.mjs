@@ -4,14 +4,13 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { setTimeout as delay } from 'node:timers/promises';
 import { parseArgs, promisify } from 'node:util';
 import { runAgentSession } from '../../cli/agent.mjs';
 import { modelSpec } from '../../cli/agent-model.mjs';
 import { episodeBatch } from '../episodes.mjs';
-import { swapReady } from '../../src/timing.mjs';
 import { localVision } from '../../src/vision-model.mjs';
 import { docker, now, options } from './container.mjs';
+import { waitForHost } from './host.mjs';
 import { desktopTools, groundTool, tool } from './tools.mjs';
 import { desktopWorker } from './worker.mjs';
 import { transferredSkills } from './skills.mjs';
@@ -100,23 +99,6 @@ const stop = () => controller.abort(Error('Desktop benchmark interrupted.'));
 process.once('SIGTERM', stop);
 process.once('SIGINT', stop);
 const resultPath = (model, phase, entry) => join(directory, phase, model, entry.id + '.json');
-const storageStatus = '/mnt/c/Users/Katie/pc-kit/storage-protection-status.json';
-async function waitForHost(signal) {
-  while (true) {
-    await swapReady(signal);
-    let status;
-    try {
-      status = await read(storageStatus);
-    } catch (error) {
-      if (!(error instanceof SyntaxError)) throw error;
-      // The Windows guard can rewrite the file while the runner reads it.
-      await delay(250, undefined, { signal });
-      status = await read(storageStatus);
-    }
-    if (!status || status.Phase === 'healthy') return;
-    await delay(10000, undefined, { signal });
-  }
-}
 await atomic(join(directory, 'inventory.json'), inventory);
 await atomic(join(directory, 'config.json'), { freeze, commit, image, limit, jobs, batchSize, limitMs, startupMs, vision: values.vision,
   models: selected, tasks: tasks.map(row => row.id), phases, network: 'none', date: new Date().toISOString(),
