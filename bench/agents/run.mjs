@@ -76,7 +76,7 @@ function prompt(task, files) {
     'Your final reply replaces the normal answer with JSON containing code, uploadLabel, and answer. ' +
     'code is an async Hopper code body. The benchmark declares data with the sample values for each hopper_code call. It declares the next trial\'s values during replay. ' +
     'Use data directly and leave its declaration to the benchmark. ' +
-    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On forms it is keyed by displayed field names. ' +
+    'Use variables instead of the sample values. On the catalog task data has keys category and subcategory. On hockey data has key query. On forms it is keyed by the supplied field names. ' +
     'The script must return the extraction object for a search. Read the page before writing the script and run the exact plan with sample data on a fresh session. ' +
     'Use page.act with op choose for autocomplete controls and the full requested display value. Verify the chosen value, since typing alone leaves the picker unselected. ' +
     'Use page.locator, getByRole, getByLabel, inputValue and innerText. getByLabel matches exact labels. Choose native select options with selectOption({label: value}). ' +
@@ -227,7 +227,8 @@ async function trial(row) {
       outputTokens: usage?.output_tokens ?? null,
       ...(h12 && { modelCalls: usage?.iterations?.length || final?.num_turns || null,
         listCostUsd: final?.modelUsage?.[model]?.costBasis === 'list' ? final.modelUsage[model].costUSD : null,
-        ...(plan && { plan }), replayMisses: events.filter(event => event.type === 'replay-miss')
+        ...(plan && { plan }), dryBoundaryPass: h12.dryBoundaryPass(verification, events),
+        replayMisses: events.filter(event => event.type === 'replay-miss')
           .map(({ method, url, reason }) => ({ method, url, reason })) }),
       toolCalls: unique.length, deliveredCalls: events.filter(event => event.type === 'tool-call').length,
       toolErrors: events.filter(event => event.type === 'tool-result' && event.error).length,
@@ -285,7 +286,7 @@ else if (suite && JSON.stringify(await loadJson(metadataPath)) !== JSON.stringif
 for (const phase of phases) {
   const selected = tasks.filter(task => (!values.task || task.id === values.task) &&
     (!h12 || ['captured', 'prior-capture'].includes(captured[task.id]?.status)))
-    .map(task => h12 && captured[task.id].entry ? { ...task, path: captured[task.id].entry } : task);
+    .map(task => h12 ? h12.capturedTask(task, captured[task.id]) : task);
   const queue = [];
   for (let repeat = 1; repeat <= repetitions; repeat++) {
     if (values.repeat && repeat !== Number(values.repeat)) continue;

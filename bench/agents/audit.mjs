@@ -64,7 +64,8 @@ export async function audit(record, { watchSubmit = false, archive, intercept = 
           console.log('H4_SUBMIT_EVENT');
         }, true);
         window.addEventListener('click', event => {
-          if (event.target.closest('#btn-submit,main > [aria-label=Next]')) {
+          if (event.target.closest('#btn-submit,main > [aria-label=Next]') ||
+              event.target.closest('button[type=submit]')?.form?.querySelector('#first_name')) {
             event.preventDefault();
             event.stopImmediatePropagation();
             console.log('H4_SUBMIT_CLICK');

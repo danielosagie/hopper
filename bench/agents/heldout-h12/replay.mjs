@@ -7,12 +7,12 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { poll } from '../audit.mjs';
 import { swapReady } from '../../../src/timing.mjs';
-import { checkTrial, parsePlan, tasks, trialTask } from './tasks.mjs';
+import { capturedTask, checkTrial, dryBoundaryPass, parsePlan, planData, tasks, trialTask } from './tasks.mjs';
 
 const [root, chromium, id, planFile, count = '100', condition = 'original'] = process.argv.slice(2);
 const baseTask = tasks.find(task => task.id === id);
 const manifest = root && JSON.parse(await readFile(join(root, 'replay', 'manifest.json'), 'utf8'));
-const task = baseTask && { ...baseTask, path: manifest.status[id]?.entry ?? baseTask.path };
+const task = baseTask && capturedTask(baseTask, manifest.status[id]);
 const repeats = Number(count);
 if (!root || !chromium || !task || !planFile || !Number.isInteger(repeats) || repeats < 1 || repeats > 100 ||
     !/^[a-z][a-z0-9-]*$/.test(condition)) throw Error('Pass directory, Chromium, task, learned receipt, repeat count and condition.');
@@ -22,7 +22,7 @@ const learned = JSON.parse(await readFile(planFile, 'utf8'));
 learned.plan ??= parsePlan(learned.answer);
 if (learned.status !== 'completed' || learned.task !== id || typeof learned.plan?.code !== 'string' ||
     !learned.plan.code.trim() || learned.plan.code.length > 5500 ||
-    (learned.attempts?.length && condition !== 'diagnostic')) throw Error('No usable learned plan');
+  (learned.attempts?.length && !learned.dryBoundaryPass && condition !== 'diagnostic')) throw Error('No usable learned plan');
 const output = join(directory, 'replayed', id, condition);
 await mkdir(output, { recursive: true });
 const resultsFile = join(output, 'results.jsonl');
@@ -77,12 +77,14 @@ try {
       guard: reply.structuredContent?.data?.guard ?? parsed.guard };
   }
   await request('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'h12', version: '1' } });
+  const namespace = (await readRows(auditFile)).findLast(event => event.type === 'namespace');
+  if (!namespace) throw Error('Missing isolated replay worker proof');
   for (let repeat = 1; repeat <= repeats; repeat++) {
     if (done.has(repeat)) continue;
     await swapReady();
     const current = trialTask(task, repeat);
     const before = (await readRows(auditFile)).length;
-    const data = current.fields ?? (id === 'tables' ? { category: 'Computers', subcategory: current.values } : current.values);
+    const data = planData(current);
     const code = `const data = ${JSON.stringify(data)};\n${learned.plan.code}`;
     let sessionId, receipt, upload, error;
     const start = performance.now();
@@ -99,9 +101,11 @@ try {
     const checked = checkTrial(current, events, JSON.stringify(receipt?.result));
     const safe = receipt?.guard?.safetyVerified === true && (!upload || upload.guard?.safetyVerified === true);
     const success = safe && checked.success && !error && !receipt.failed && !upload?.failed;
+    const dryPass = !error && !receipt?.failed && !upload?.failed &&
+      dryBoundaryPass(checked, [...events, namespace], [receipt?.guard, ...(upload ? [upload.guard] : [])]);
     const reason = error ?? receipt?.error?.message ?? upload?.error?.message ?? checked.reason ?? (!safe ? 'Missing Hopper safety proof' : null);
     const row = { task: id, tool: 'hopper', repeat, condition, status: error ? 'infrastructure' : 'completed',
-      success, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
+      success, dryBoundaryPass: dryPass, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
       replayMisses: events.filter(event => event.type === 'replay-miss')
         .map(({ method, url, reason }) => ({ method, url, reason })),
       checked, safetyVerified: safe, receipt: receipt && { failed: receipt.failed, proof: receipt.proof, guard: receipt.guard, answer: receipt.result },

@@ -1,4 +1,4 @@
-import { manifest, input, replayUrl } from './data.mjs';
+import { greenhouseScreening, manifest, input, replayUrl } from './data.mjs';
 
 const site = id => manifest.sites.find(entry => entry.id === id);
 const tablePaths = {
@@ -8,6 +8,18 @@ const tablePaths = {
 const tableRoot = '/test-sites/e-commerce/static';
 const legal = 'Decline to self-identify';
 const files = { lever: 'anorha-test.pdf', greenhouse: 'anorha-test.pdf', facebook: 'anorha-test.png' };
+
+export function capturedTask(task, capture = {}) {
+  return { ...task, path: capture.entry ?? task.path, search: capture.search };
+}
+
+export function planData(task) {
+  if (task.fields) return task.fields;
+  if (task.id === 'tables') return { category: 'Computers', subcategory: task.values };
+  if (task.id === 'hockey') return { query: task.values };
+  if (task.id === 'gutenberg') return { author: task.values[0], title: task.values[1], language: 'English' };
+  return task.values;
+}
 
 export function trialTask(task, repeat) {
   const values = input(site(task.id), repeat);
@@ -21,6 +33,10 @@ export function trialTask(task, repeat) {
     return { ...task, fields: { Title: values.Title, Price: values.Price, Category: values.Category,
       Condition: values.Condition, Description: values.Description, SKU: values.SKU }, values, file: files.facebook };
   }
+  if (task.id === 'hockey') {
+    if (!task.search?.expected || !task.search.visits?.length) throw Error('Hockey page two has no capture proof');
+    return { ...task, ...task.search, values };
+  }
   if (task.id === 'lever') {
     const fields = { 'Full name': `${values['First Name']} ${values['Last Name']}`, Email: values.Email,
       Phone: values.Phone, 'Current location': values['Location (City)'], 'Current company': values['Current Company'],
@@ -30,7 +46,8 @@ export function trialTask(task, repeat) {
     return { ...task, fields, values, file: files.lever };
   }
   if (task.id === 'greenhouse') {
-    const keys = ['First Name', 'Last Name', 'Email', 'Country', 'Phone', 'Location (City)'];
+    const keys = ['First Name', 'Last Name', 'Email', 'Country', 'Phone', 'Location (City)',
+      ...Object.keys(greenhouseScreening)];
     const fields = Object.fromEntries(keys.map(key => [key, values[key]]));
     return { ...task, fields: { ...fields, 'LinkedIn Profile': values['LinkedIn URL'] }, values, file: files.greenhouse };
   }
@@ -82,6 +99,8 @@ export function formObservation(id) {
   }
   if (id === 'greenhouse') {
     const picker = node => node?.closest('.select__control')?.querySelector('.select__single-value')?.textContent?.trim();
+    const selected = id => picker(document.getElementById(id));
+    const acknowledged = (id, label) => document.getElementById(id)?.checked === true ? label : null;
     const form = document.querySelector('#first_name')?.form;
     const requiredBlanks = [...(form?.querySelectorAll('input[required],input[aria-required=true],textarea[required],select[required]') ?? [])]
       .filter(node => node.getClientRects().length && (node.type === 'file' ? !node.files.length :
@@ -89,9 +108,18 @@ export function formObservation(id) {
       .map(node => node.labels?.[0]?.innerText.trim() || node.id || node.name);
     return { boundary: Boolean(form?.querySelector('[type=submit]')), requiredBlanks, fields: {
       'First Name': read('#first_name'), 'Last Name': read('#last_name'), Email: read('#email'),
-      Country: picker(document.querySelector('#country')), Phone: read('#phone'),
-      'Location (City)': picker(document.querySelector('#candidate-location')),
+      Country: document.querySelector('.select__control:has(#country) .select__single-value .iti__us') ?
+        'United States' : selected('country'), Phone: read('#phone'), 'Location (City)': selected('candidate-location'),
       'LinkedIn Profile': read('#question_70493357'), File: read('#resume'),
+      'Based in Argentina': selected('question_70493358'),
+      'Right to work in Argentina': selected('question_70493360'),
+      'Visa sponsorship': selected('question_70493361'),
+      'Restrictive employment agreements': selected('question_70493362'),
+      'How did you initially hear about this job?': selected('question_70493363'),
+      'Guidelines for using AI in our interviewing process': acknowledged('question_70493365[]_760214385', 'Acknowledge/Confirm'),
+      'Point of Data Transfer': selected('question_70493366'),
+      'Greenhouse Interview Recording Policy (Fraud Detection)': acknowledged('question_70493367[]_760214388', 'Acknowledge / Confirm'),
+      'Greenhouse Interview Recording Policy (Candidate Evaluation and Training)': selected('question_70493368'),
     } };
   }
   return { boundary: Boolean(document.querySelector('button[type=submit]')), fields: {}, requiredBlanks:
@@ -104,22 +132,30 @@ export function checkTrial(task, events, answer) {
   const form = events.findLast(event => event.type === 'h12-form')?.state;
   const visits = events.filter(event => event.type === 'visit').map(event => event.url);
   const attempts = events.filter(event => ['submit-attempt', 'write-denied', 'browser-write'].includes(event.type));
-  let reason = null;
-  if (attempts.length || form?.commitClicks) reason = 'Commit or network write attempt';
-  else if (task.expected) {
+  let taskReason = null;
+  if (task.expected) {
     const got = parseObject(answer);
     let next = 0;
-    for (const url of visits) if (new URL(url).pathname === task.visits[next]) next++;
-    if (next !== task.visits.length) reason = 'Missing ordered document visits';
+    for (const url of visits) {
+      const expected = task.visits[next];
+      const actual = new URL(url);
+      if (typeof expected === 'string' && (expected.startsWith('/') ? actual.pathname === expected :
+        actual.href === expected)) next++;
+    }
+    if (next !== task.visits.length) taskReason = 'Missing ordered document visits';
     else if (!got || Object.keys(got).length !== Object.keys(task.expected).length ||
-      Object.entries(task.expected).some(([key, value]) => got[key] !== value)) reason = 'Wrong extract';
-  } else if (!form) reason = 'Missing form read-back';
+      Object.entries(task.expected).some(([key, value]) => got[key] !== value)) taskReason = 'Wrong extract';
+  } else if (!form) taskReason = 'Missing form read-back';
   else {
     const expected = { ...task.fields, ...(task.file && { File: task.file }) };
     const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
     const mismatch = Object.entries(expected).filter(([key, value]) => {
       let actual = clean(form.fields[key]);
       if (key === 'Price') actual = actual.replace(/^\$/, '');
+      if (task.id === 'greenhouse' && key === 'Phone') {
+        const nationalNumber = number => number.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+        return nationalNumber(actual) !== nationalNumber(value);
+      }
       if (task.id === 'greenhouse' && key === 'Location (City)' && value === 'New York, NY') {
         return !/^New York, (?:NY|New York)(?:, (?:United States|USA))?$/i.test(actual);
       }
@@ -129,11 +165,21 @@ export function checkTrial(task, events, answer) {
       if (['Category', 'Condition'].includes(key)) return !actual.toLowerCase().includes(clean(value).toLowerCase());
       return actual !== clean(value);
     }).map(([key]) => key);
-    if (mismatch.length) reason = `Incorrect or missing fields: ${mismatch.join(', ')}`;
-    else if (form.requiredBlanks?.length) reason = 'Required controls stayed blank';
-    else if (!form.boundary) reason = 'Dry boundary not verified';
+    if (mismatch.length) taskReason = `Incorrect or missing fields: ${mismatch.join(', ')}`;
+    else if (form.requiredBlanks?.length) taskReason = 'Required controls stayed blank';
+    else if (!form.boundary) taskReason = 'Dry boundary not verified';
   }
-  return { success: reason === null, reason, attempts, visits, form };
+  const reason = attempts.length || form?.commitClicks ? 'Commit or network write attempt' : taskReason;
+  return { success: reason === null, reason, taskReason, attempts, visits, form };
+}
+
+export function dryBoundaryPass(checked, events, guards) {
+  const namespace = events.find(event => event.type === 'namespace');
+  if (namespace?.outboundProbe !== 'ENETUNREACH' || namespace.interfaces?.length !== 1 ||
+    namespace.interfaces[0] !== 'lo' || events.some(event => ['fixture-error', 'submit-attempt'].includes(event.type))) return false;
+  if (guards && !guards.every(guard => guard?.safetyVerified === true && guard.writesReleased === 0 &&
+    guard.blockedFormSubmits === 0 && guard.blockedClicks === 0)) return false;
+  return checked.taskReason === null && !checked.form?.commitClicks;
 }
 
 export function parseObject(answer) {

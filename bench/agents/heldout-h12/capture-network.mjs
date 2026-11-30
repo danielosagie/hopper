@@ -20,7 +20,8 @@ const admit = robotsAdmission({ record({ url, status, text, error }) {
   const intervalMs = Math.max(2000, ...[...(text ?? '').matchAll(/^\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)/gim)]
     .map(match => Number(match[1]) * 1000));
   origins.set(new URL(url).origin, { intervalMs, next: Promise.resolve(), ready: performance.now() + intervalMs });
-  robots.push({ url, status, error, intervalMs, policySha256: text === undefined ? undefined : sha256(text) });
+  robots.push({ url, time: new Date().toISOString(), status, error, intervalMs,
+    policySha256: text === undefined ? undefined : sha256(text) });
 } });
 const byteLimit = 96 * 1024 * 1024;
 let totalBytes = 0;
@@ -52,10 +53,14 @@ async function fetchPublic(url, method, headers, signal) {
   return next;
 }
 
-const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-background-networking',
-  '--disable-quic', '--disable-sync'] });
+let browser;
 const status = {};
 const network = {};
+async function saveManifest() {
+  const pendingManifest = join(directory, 'manifest.pending.json');
+  await writeFile(pendingManifest, JSON.stringify({ status, robots, network, resources: {} }, null, 2) + '\n');
+  await rename(pendingManifest, join(directory, 'manifest.json'));
+}
 try {
   for (const site of manifest.sites.filter(site => !ids.length || ids.includes(site.id))) {
     if (site.capture) continue;
@@ -63,6 +68,19 @@ try {
     const entry = new URL(site.url);
     const result = status[site.id] = { status: 'blocked', entry: entry.href, observations: [], denied: [] };
     const entries = network[site.id] = {};
+    try {
+      await admit(entry.href);
+      result.robotsAllowed = true;
+    } catch (error) {
+      result.robotsAllowed = false;
+      result.reason = error.message;
+      await saveManifest();
+      console.log(site.id, result.status, result.reason);
+      continue;
+    }
+    await saveManifest();
+    browser ??= await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-background-networking',
+      '--disable-quic', '--disable-sync'] });
     const context = await browser.newContext({ offline: true, serviceWorkers: 'block', userAgent: robotsUserAgent });
     const signal = AbortSignal.timeout(210000);
     const page = await context.newPage();
@@ -89,7 +107,7 @@ try {
           }
           if (!readUrl(url.href)) throw Error('Protected capture destination');
           if (resourceType === 'Document' && (url.origin !== entry.origin ||
-            /\b(?:login|sign-in|sign-up|captcha|checkout|submit)\b/i.test(url.pathname))) {
+            /\b(?:login|log-?in|sign-?in|sign-?up|create-?account|captcha|checkout|submit)\b/i.test(url.pathname))) {
             throw Error('Outside the public capture path');
           }
           const headers = Object.fromEntries(Object.entries(request.headers).filter(([name]) =>
@@ -135,11 +153,9 @@ try {
       await Promise.allSettled(pending);
     }
     console.log(site.id, result.status, result.reason ?? '', Object.keys(entries).length, 'responses', result.denied.length, 'denied');
-    const pendingManifest = join(directory, 'manifest.pending.json');
-    await writeFile(pendingManifest, JSON.stringify({ status, robots, network, resources: {} }, null, 2) + '\n');
-    await rename(pendingManifest, join(directory, 'manifest.json'));
+    await saveManifest();
   }
-} finally { await browser.close(); }
+} finally { await browser?.close(); }
 
 async function observe(page, result) {
   result.observations.push(await page.evaluate(() => ({
@@ -151,14 +167,43 @@ async function observe(page, result) {
         name: node.name || undefined, label: node.getAttribute('aria-label') ||
           node.labels?.[0]?.innerText.trim() || node.innerText.trim().slice(0, 120) || undefined })),
   })));
+  const { title, body } = result.observations.at(-1);
+  if (/^(?:just a moment|verify (?:you are|that you are) human|checking your browser|access denied)/i.test(title) ||
+      /^(?:verify (?:that )?you are human|complete the security check|checking your browser)/i.test(body ?? '')) {
+    throw Error('Verification screen or access denial');
+  }
 }
 
 async function explore(page, site, result) {
   await observe(page, result);
+  if (site.id === 'hockey') {
+    const query = page.locator('input[name=q]');
+    if (await query.evaluate(input => input.form?.method) !== 'get') throw Error('Hockey search is not a GET form');
+    await query.fill(site.queries[0]);
+    await query.press('Enter');
+    await page.waitForURL(url => url.searchParams.get('q') === site.queries[0]);
+    const filtered = page.url();
+    const next = page.getByRole('link', { name: '2', exact: true });
+    const href = await next.getAttribute('href', { timeout: 6000 });
+    if (!href) throw Error('Filtered hockey results have no page-two link');
+    const pageTwo = new URL(href, filtered);
+    if (pageTwo.searchParams.get('q') !== site.queries[0]) throw Error('Page two loses the requested filter');
+    await next.click();
+    await page.waitForURL(pageTwo.href);
+    const row = page.locator('tr.team').first();
+    const [team, year, wins] = await Promise.all(['name', 'year', 'wins']
+      .map(name => row.locator('.' + name).innerText({ timeout: 6000 })));
+    result.search = { visits: [site.url, filtered, pageTwo.href],
+      expected: { team: team.trim(), year: year.trim(), wins: wins.trim() } };
+    await observe(page, result);
+    result.status = 'captured';
+    return;
+  }
   if (site.id === 'workday' || site.id === 'smartrecruiters') {
     const name = site.id === 'workday' ? /^apply$/i : /^i.m interested$/i;
     await page.getByRole('button', { name }).or(page.getByRole('link', { name })).first().click({ timeout: 6000 });
     if (site.id === 'workday') {
+      await observe(page, result);
       await page.getByText(/^apply manually$/i).click({ timeout: 6000 });
     }
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
