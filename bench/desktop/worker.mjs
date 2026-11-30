@@ -117,7 +117,10 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
     trace.resources.end = await resources(container).catch(() => null);
     const checker = now();
     try {
-      for (const row of spec.post) await apply(container, row);
+      for (const row of spec.post) {
+        const applied = await apply(container, row);
+        if (row.type === 'save-result') trace.checkerSave = applied ? 'dispatched' : 'no matching active document';
+      }
       await mkdir(artifactDirectory, { recursive: true });
       trace.artifact = await capture(container, spec.result, join(artifactDirectory, task + '-' + spec.result.split('/').at(-1)));
       trace.check = await ports('evaluate', task, cache, trace.artifact);

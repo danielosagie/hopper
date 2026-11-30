@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { episodeBatch } from '../bench/episodes.mjs';
-import { waitForWindow } from '../bench/desktop/container.mjs';
+import { waitForWindow, windowMatches } from '../bench/desktop/container.mjs';
 import { desktopCall, desktopTools, tool } from '../bench/desktop/tools.mjs';
 
 test('desktop episodes start timing after reset and preserve screenshot attachments', async t => {
@@ -67,4 +67,14 @@ test('desktop setup waits for the document window after a splash screen', async 
     await waitForWindow(bridge, { app, args: ['/home/hopper/document'] });
     assert.equal(titles.length, 0);
   }
+});
+
+test('checker save finds the same LibreOffice document across title variants', () => {
+  const save = { type: 'save-result', strict: true, title: 'results.docx - LibreOffice Writer',
+    path: '/home/hopper/Desktop/results.docx' };
+  assert.equal(windowMatches(save, 'results.docx - LibreOffice Writer'), true);
+  assert.equal(windowMatches(save, 'results * — LibreOffice Writer'), true);
+  assert.equal(windowMatches(save, 'results - LibreOffice Calc'), false);
+  assert.equal(windowMatches(save, 'other-results.docx - LibreOffice Writer'), false);
+  assert.equal(windowMatches(save, 'Untitled 1 - LibreOffice Writer'), false);
 });

@@ -2,7 +2,7 @@ import { spawn, execFile } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { createReadStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
-import { dirname } from 'node:path';
+import { basename, dirname, extname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
@@ -114,24 +114,56 @@ export async function apply(container, row) {
   else if (row.type === 'sleep') await delay(row.seconds * 1000);
   else if (row.type === 'key') await code(container, 'key', '--clearmodifiers', row.key);
   else if (row.type === 'type') await code(container, 'type', '--clearmodifiers', '--', row.text);
-  else if (row.type === 'activate') {
-    const normalize = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
-    const needle = normalize(row.title);
-    const end = now() + 6000;
-    do {
-      const windows = await code(container, 'search', '--onlyvisible', '--name', '.*').catch(() => '');
-      for (const id of windows.split('\n').reverse().filter(Boolean)) {
-        const title = normalize(await code(container, 'getwindowname', id).catch(() => ''));
-        const gimp = !row.strict && needle === 'gnu image manipulation program' && /(?:^|[ -])gimp$/.test(title);
-        if ((row.strict ? title === needle : title.includes(needle)) || gimp) {
-          await code(container, 'windowactivate', '--sync', id);
-          return;
-        }
-      }
-      await delay(100);
-    } while (now() < end);
-    throw Error('Evaluator window unavailable. ' + row.title);
+  else if (row.type === 'activate' || row.type === 'save-result') {
+    const id = await activateWindow(container, row);
+    if (row.type === 'activate') {
+      if (!id) throw Error('Window unavailable. ' + row.title);
+      return;
+    }
+    for (const action of row.actions) {
+      if (!id || (action.type === 'key' && await code(container, 'getactivewindow') !== id)) return false;
+      await apply(container, action);
+    }
+    return true;
   } else throw Error('Unknown setup step.');
+}
+
+const normalizeTitle = title => title.toLowerCase().replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim();
+
+export function windowMatches(row, title) {
+  const needle = normalizeTitle(row.title);
+  const seen = normalizeTitle(title);
+  if (row.strict ? seen === needle : seen.includes(needle)) return true;
+  if (!row.strict && needle === 'gnu image manipulation program') return /(?:^|[ -])gimp$/.test(seen);
+  if (row.type !== 'save-result') return false;
+  // A LibreOffice build can hide the extension or add a modified marker.
+  const document = basename(row.path).toLowerCase();
+  const suffix = needle.slice(document.length);
+  if (!needle.startsWith(document) || !/^ - libreoffice (writer|calc|impress)$/.test(suffix)
+      || !seen.endsWith(suffix)) return false;
+  const seenDocument = seen.slice(0, -suffix.length).replace(/^\*\s*|\s*\*$/g, '');
+  return seenDocument === document || seenDocument === basename(document, extname(document));
+}
+
+async function activateWindow(container, row) {
+  const end = now() + (row.app === 'code' ? 120000 : 6000);
+  do {
+    const clients = await guest(container, 'xprop', '-root', '_NET_CLIENT_LIST_STACKING');
+    const ids = (clients.match(/0x[0-9a-f]+/gi) ?? []).reverse();
+    const matches = [];
+    for (const id of ids) {
+      const title = await code(container, 'getwindowname', id).catch(() => '');
+      const identity = row.app === 'code' ? await guest(container, 'xprop', '-id', id, 'WM_CLASS').catch(() => '') : '';
+      if (windowMatches(row, title) || /, "Code"\s*$/i.test(identity)) matches.push(id);
+    }
+    if (matches.length && (row.type !== 'save-result' || matches.length === 1)) {
+      const id = String(Number(matches[0]));
+      await code(container, 'windowactivate', '--sync', id);
+      return id;
+    }
+    await delay(250);
+  } while (now() < end);
+  return null;
 }
 
 export async function waitForWindow(bridge, launch) {
