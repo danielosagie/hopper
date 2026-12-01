@@ -605,6 +605,8 @@ sealed class Observer : IDisposable {
         var start = Stopwatch.GetTimestamp();
         Refresh();
         RequireWindow(request);
+        if (Get(request, "revision") != null && Convert.ToInt64(Get(request, "revision"), CultureInfo.InvariantCulture) != revision)
+            throw new InvalidOperationException("The window changed after the visual control was located.");
         var token = StringValue(request, "token");
         Node node = null;
         if (token.Length > 0 && !nodes.TryGetValue(token, out node)) throw new InvalidOperationException("This control is no longer visible.");

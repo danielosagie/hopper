@@ -21,10 +21,11 @@ function retry(window, id, op) {
 const refresh = { tool: 'hopper_see', arguments: {} };
 
 export class DesktopSession {
-  constructor(source, { mode = 'tree', ground } = {}) {
+  constructor(source, { mode = 'tree', ground, scan } = {}) {
     this.source = source;
     this.mode = mode;
     this.ground = ground;
+    this.scan = scan;
     this.view = new DesktopView();
     this.points = new Map();
     this.seen = new Map();
@@ -63,6 +64,11 @@ export class DesktopSession {
     if (this.mode === 'screen') return this.screenshot();
     const raw = await this.observe();
     const { window, revision, title, app, source, bounds, regions } = raw;
+    let visual;
+    if (this.mode === 'hybrid' && this.scan && bounds && !raw.rows.some(row => row.actions.length) && !this.points.size) {
+      try { await this.scanRegion(raw, bounds); }
+      catch (error) { visual = { reason: error.message }; }
+    }
     let rows = [...raw.rows, ...this.points.values()];
     if (focus) rows = rows.filter(row => compact(row.label + ' ' + (row.value ?? '')).toLowerCase().includes(focus.toLowerCase()));
     const view = renderRows(rows);
@@ -76,13 +82,25 @@ export class DesktopSession {
       return { window, revision, title, app, source, bounds, diff: renderRows(changed),
         removed: [...before.keys()].filter(id => !current.has(id)), regions };
     }
-    return { window, revision, title, app, source, bounds, view, ...(this.mode === 'hybrid' && { regions }) };
+    return { window, revision, title, app, source, bounds, view, ...(visual && { visual }),
+      ...(this.mode === 'hybrid' && { regions }) };
   }
 
   async screenshot({ window, region } = {}) {
     if (this.mode === 'tree') throw Error('This session uses accessibility observations.');
     if (this.mode === 'hybrid' && !region) throw Error('Choose a crop from the compiled view.');
     return this.source.screenshot(window, region && (this.mode === 'hybrid' ? fit(region, 480, 360) : region));
+  }
+
+  async scanRegion(raw, crop) {
+    const shot = await this.source.screenshot(raw.window, crop);
+    if (shot.window !== raw.window || crop.x !== shot.x || crop.y !== shot.y ||
+        crop.width !== shot.width || crop.height !== shot.height) throw Error('The screenshot region moved.');
+    const rows = await this.scan(shot, (label, box) => this.view.id(JSON.stringify(['detected text', label, box])));
+    const after = await this.source.observe();
+    if (after.window !== raw.window || after.revision !== raw.revision) throw Error('The window changed during text detection.');
+    for (const row of rows) this.points.set(row.id, { ...row, visual: true, crop });
+    return rows;
   }
 
   async point({ window, label, id, region, at }) {
@@ -101,6 +119,12 @@ export class DesktopSession {
     const box = intersection(raw.bounds, region ?? raw.regions.find(row => row.id === id)?.bounds);
     if (!box) throw Error('Choose a crop inside this window.');
     const crop = fit(box, 480, 360);
+    if (!this.ground && !at && this.scan) {
+      const detected = await this.scanRegion(raw, crop);
+      const candidates = detected.filter(row => compact(row.label).toLowerCase() === query);
+      if (candidates.length === 1) return { window, id: candidates[0].id, source: 'vision', view: renderRows(candidates) };
+      throw recovery('Choose a numbered target from the text detected in the crop.', refresh, detected);
+    }
     if (!this.ground && !at) return this.source.screenshot(window, crop);
     const found = at ?? await (async () => {
       const shot = await this.source.screenshot(window, crop);
@@ -147,13 +171,23 @@ export class DesktopSession {
       throw recovery(`Use a numbered control with ${op}.`, rows.length === 1 ? retry(window, rows[0].id, op) : refresh, rows.slice(0, 8));
     }
     if (vision && op !== 'click') throw Error('Use click for a grounded control.');
+    if (vision?.visual) {
+      const rechecked = await this.scanRegion(raw, vision.crop);
+      if (!rechecked.some(item => item.id === vision.id)) {
+        this.points.delete(id);
+        this.unavailable(raw, id);
+      }
+    }
     const at = vision?.at ?? args.at;
     if (at && (this.mode !== 'hybrid' || op !== 'click' || row)) throw Error('Choose one numbered control or point.');
     const target = expect?.id === undefined ? undefined : raw.rows.find(item => item.id === expect.id);
     if (expect?.id !== undefined && !target) this.unavailable(raw, expect.id);
     try {
-      return await this.source.act({ ...args, window, op, at, token: row?.token,
+      const result = await this.source.act({ ...args, window, op, at, token: row?.token,
+        ...(vision?.visual && { revision: raw.revision }),
         ...(expect && { expect: { ...expect, id: undefined, token: target?.token } }) });
+      if (result.dispatched) this.points.clear();
+      return result;
     } catch (error) {
       // The provider may have already dispatched input. The next call must read state.
       if (error.message === 'Focus the Hopper window before using input.') {
@@ -167,6 +201,28 @@ export class DesktopSession {
       }
       throw recovery(error.message, refresh, row ? [row] : []);
     }
+  }
+
+  async done({ window, expect }) {
+    if (!expect?.length) return { status: 'unknown', reason: 'Provide at least one observable condition.' };
+    if (this.mode === 'screen') return { status: 'unknown', reason: 'The session has no accessibility observation.' };
+    const raw = await this.observe();
+    if (window !== raw.window) return { status: 'unknown', reason: 'The active window changed.', window: raw.window };
+    const evidence = [];
+    for (const condition of expect) {
+      const row = raw.rows.find(item => item.id === condition.id);
+      if (!row) return { status: 'unknown', reason: `Control ${condition.id} is missing from the current view.` };
+      const { id, value, text, state } = condition;
+      if ((value === undefined && text === undefined && state === undefined) ||
+          (value !== undefined && row.value !== value) ||
+          (text !== undefined && !String(row.value ?? row.label).includes(text)) ||
+          (state !== undefined && !row.states.includes(state))) {
+        return { status: 'unknown', reason: `Control ${id} does not have the claimed value, text or state.`,
+          view: renderRows([row]) };
+      }
+      evidence.push(renderRows([row]));
+    }
+    return { status: 'done', revision: raw.revision, evidence };
   }
 
   close() { return this.source.close(); }

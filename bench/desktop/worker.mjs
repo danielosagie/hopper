@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { Bridge, apply, docker, ms, now, options, resources, startContainer, waitForWindow } from './container.mjs';
 import { learnedSkills, transferredSkills } from './skills.mjs';
 import { desktopCall, desktopReply, groundTool } from './tools.mjs';
+import { load } from '../../src/timing.mjs';
 
 const execute = promisify(execFile);
 
@@ -63,7 +64,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
       const setup = now();
       const spec = await ports('prepare', args.task, cache);
       const trace = { assets: spec.setup.filter(row => row.type === 'download').map(({ path, sha256 }) => ({ path, sha256 })),
-        steps: [], resources: {}, skills: [], providedSkills: [] };
+        steps: [], host: load(), resources: {}, skills: [], providedSkills: [] };
       active = { container, trace, spec, task: args.task };
       try {
         trace.startMs = await startContainer(image, container, guestSource);
@@ -101,7 +102,7 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
       const action = name === 'hopper_desktop_act' || name === 'hopper_desktop_run' ||
         name === groundTool.name || name === 'hopper_desktop_document' && input.op;
       const read = !action && name !== 'hopper_desktop_save_skill';
-      const step = { name, input, modelMs, [read ? 'observeMs' : 'actMs']: ms(began), result,
+      const step = { name, input, modelMs, host: load(), [read ? 'observeMs' : 'actMs']: ms(began), result,
         ...(reply.content[1] && { image: reply.content[1].mimeType }) };
       if (action && !reply.isError) {
         const readBegan = now();

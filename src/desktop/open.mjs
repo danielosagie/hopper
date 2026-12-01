@@ -1,5 +1,6 @@
 import { DesktopSession } from './session.mjs';
 import { localVision } from '../vision-model.mjs';
+import { readVisualRows } from './visual-view.mjs';
 
 export async function openDesktop(backend, options) {
   const mode = options['desktop-mode'] ?? 'tree';
@@ -25,5 +26,5 @@ export async function openDesktop(backend, options) {
     }
     default: throw Error('Choose windows, linux or macos as the desktop source.');
   }
-  return new DesktopSession(source, { mode, ground });
+  return new DesktopSession(source, { mode, ground, scan: readVisualRows });
 }

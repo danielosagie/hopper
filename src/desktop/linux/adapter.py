@@ -9,7 +9,7 @@ if 'DBUS_SESSION_BUS_ADDRESS' not in os.environ:
         os.environ['DBUS_SESSION_BUS_ADDRESS'] = bus.read().strip()
 observer_directory = sys.argv[1] if len(sys.argv) > 1 else '/opt/hopper/bench/desktop'
 sys.path.insert(0, observer_directory)
-from observer import Atspi, GLib, Observer, optional, state
+from observer import Atspi, GLib, Observer, optional
 
 ROLES = {
     'push button': 'button', 'toggle button': 'button', 'check box': 'checkbox',
@@ -55,27 +55,15 @@ class Adapter:
         interfaces = optional(obj.get_interfaces, [])
         if hasattr(obj, 'get_accessible_id'):
             row['automationId'] = optional(obj.get_accessible_id, '')
-        actions = []
-        if info.get('actions') or role in ('button', 'menuitem'):
+        actions = list(info.get('ops', []))
+        if not actions and role in ('button', 'menuitem'):
             actions.append('click')
-        if native_role in ('toggle button', 'check box', 'check menu item'):
-            actions.append('check')
-        if native_role in ('radio button', 'list item', 'table cell', 'tree item', 'page tab'):
-            actions.append('choose')
-        if 'EditableText' in interfaces:
-            actions.append('fill')
-        if 'Value' in interfaces:
-            actions.append('set')
-        names = {name.casefold() for name in info.get('actions', [])}
-        desired = 'collapse' if 'expanded' in states else 'expand'
-        if names.intersection({desired, 'toggle', 'expand or contract'}) and hasattr(Atspi.StateType, 'EXPANDABLE') and state(obj, 'expandable'):
-            actions.append(desired)
         if role == 'scrollbar' and 'Value' in interfaces:
             actions.append('scroll')
         if 'value' in info or 'text' in info:
             row['value'] = info.get('value', info.get('text'))
         row['actions'] = actions
-        if role == 'canvas' or not info['name'] and actions and role != 'edit':
+        if role == 'canvas' or actions:
             component = obj.get_component_iface()
             extents = optional(lambda: component.get_extents(Atspi.CoordType.SCREEN)) if component else None
             row['bounds'] = {key: getattr(extents, key) for key in ('x', 'y', 'width', 'height')} if extents else None
@@ -100,19 +88,7 @@ class Adapter:
         token = request.pop('token', None)
         expectation = request.pop('expect', None)
         op = request['op']
-        if op in ('choose', 'check'):
-            if token not in obs.nodes:
-                raise ValueError('Select a numbered control.')
-            flag = 'checked' if op == 'check' else 'selected'
-            desired = request.get('value')
-            current = flag in obs.nodes[token]['states']
-            if op == 'choose' and current or op == 'check' and isinstance(desired, bool) and desired == current:
-                return send({'verified': True, 'dispatched': False, 'method': 'atspi-state',
-                             'proof': {'state': obs.nodes[token]['states']}, 'window': str(obs.window_id)})
-            request['op'] = 'click'
-            if expectation is None and (op == 'choose' or desired is True or desired is None and not current):
-                expectation = {'token': token, 'state': flag}
-        elif op == 'press':
+        if op == 'press':
             request['op'] = 'key'
             key = request.get('key', '')
             request['key'] = {'enter': 'Return', 'return': 'Return', 'esc': 'Escape'}.get(key.lower(), key)
@@ -126,25 +102,6 @@ class Adapter:
             target = iface.get_current_value() + (offset if request.get('dy', 1) > 0 else -offset)
             request['op'] = 'set'
             request['value'] = min(iface.get_maximum_value(), max(iface.get_minimum_value(), target))
-        elif op in ('expand', 'collapse'):
-            if obs.xid != obs.active_xid() or token not in obs.objects or 'showing' not in obs.nodes[token]['states']:
-                raise ValueError('Refresh the focused expander.')
-            obj = obs.objects[token]
-            names = obs.nodes[token].get('actions', [])
-            index = next((i for i, name in enumerate(names) if name.casefold() == op), None)
-            if index is None:
-                index = next((i for i, name in enumerate(names) if name.casefold() in ('toggle', 'expand or contract')), None)
-            if index is None or not optional(lambda: obj.get_action_iface().do_action(index)):
-                raise ValueError('The expander did not accept the action.')
-
-            def read_back():
-                flag = state(obj, 'expanded')
-                send({'verified': flag == (op == 'expand'), 'dispatched': True, 'fallback': False,
-                      'method': 'atspi-action', 'proof': {'expanded': flag}, 'window': str(obs.window_id)})
-                return GLib.SOURCE_REMOVE
-
-            GLib.timeout_add(35, read_back)
-            return None
         if token is not None:
             request['id'] = token
         if expectation is not None:
@@ -156,8 +113,6 @@ class Adapter:
             if result.get('verified') and proof_node in obs.nodes:
                 row = obs.nodes[proof_node]
                 result['proof'] = {key: row[key] for key in ('value', 'text', 'states') if key in row}
-                if op == 'check' and request.get('value') is False:
-                    result['verified'] = 'checked' not in row['states']
             result['fallback'] = result.get('method') in ('keyboard', 'coordinate')
             if 'window' in result:
                 result['window'] = str(result['window'])

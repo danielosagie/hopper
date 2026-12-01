@@ -27,7 +27,7 @@ MENU_ROLES = {'menu', 'menu item', 'check menu item', 'radio menu item'}
 SELECTION_ROLES = {'list item', 'table cell', 'tree item', 'page tab', 'icon'}
 STATES = (
     'showing', 'visible', 'focused', 'active', 'checked', 'selected', 'expanded',
-    'editable', 'enabled', 'defunct',
+    'editable', 'enabled', 'defunct', 'expandable',
 )
 LIMIT = 600
 VERIFY_MS = 950
@@ -114,6 +114,21 @@ def describe(obj, number, parent):
         text = obj.get_text_iface()
         count = optional(text.get_character_count, 0)
         data['text'] = compact(optional(lambda: Atspi.Text.get_text(text, 0, min(count, 360))), 360) if count > 0 else ''
+    ops = []
+    names = {name.casefold() for name in data.get('actions', [])}
+    if 'Action' in interfaces or kind in SELECTION_ROLES:
+        ops.append('click')
+    if 'EditableText' in interfaces:
+        ops.append('fill')
+    if 'Value' in interfaces:
+        ops.append('set')
+    if kind in ('check box', 'toggle button', 'check menu item'):
+        ops.append('check')
+    if kind in SELECTION_ROLES or kind in ('radio button', 'radio menu item'):
+        ops.append('choose')
+    if 'expandable' in flags and names.intersection({'expand', 'collapse', 'toggle', 'expand or contract', 'show menu'}):
+        ops.append('collapse' if 'expanded' in flags else 'expand')
+    data['ops'] = ops
     return data
 
 
@@ -186,30 +201,41 @@ class Observer:
         except (subprocess.SubprocessError, OSError):
             return ''
 
-    def walk(self, root, parent=None):
-        queue = collections.deque([(root, parent, 0)])
+    def walk(self, root, parent=None, replaced=None):
+        queue = collections.deque([(root, parent, 0, 0)])
         visited = set()
         while queue and len(self.nodes) < LIMIT:
-            obj, parent, depth = queue.popleft()
+            obj, parent, depth, position = queue.popleft()
             key = obj
             if key in visited or depth > 42 or state(obj, 'defunct'):
                 continue
             visited.add(key)
             number = self.numbers.get(key)
+            if number in self.nodes:
+                continue
+            row = describe(obj, number, parent)
+            if number is None and replaced and depth:
+                signature = (parent, position, row['role'], row['name'])
+                old_number, old_obj = replaced.get(signature, (None, None))
+                if old_number is not None and old_number not in self.nodes and state(old_obj, 'defunct'):
+                    number = old_number
+                    self.numbers.pop(old_obj, None)
             if number is None:
                 number = self.next_id
                 self.next_id += 1
-                self.numbers[key] = number
+            self.numbers[key] = number
+            row['id'] = number
             self.objects[number] = obj
             self.parents[number] = parent
-            self.nodes[number] = describe(obj, number, parent)
+            self.nodes[number] = row
             if parent is not None:
                 self.child_ids[parent].append(number)
             self.child_ids[number] = []
             flags = self.nodes[number]['states']
             if depth == 0 or 'showing' in flags or 'focused' in flags:
                 slots = LIMIT - len(self.nodes) - len(queue)
-                queue.extend((child, number, depth + 1) for child in islice(children(obj), max(0, slots)))
+                queue.extend((child, number, depth + 1, index)
+                             for index, child in enumerate(islice(children(obj), max(0, slots))))
         return self.numbers.get(root)
 
     def drop(self, number):
@@ -315,18 +341,22 @@ class Observer:
                 is_showing = 'showing' in updated['states']
                 if structural or was_showing != is_showing:
                     old = {}
+                    replacements = {}
                     pending = [number]
                     while pending:
                         item = pending.pop()
                         old[item] = self.nodes[item]
-                        pending.extend(self.child_ids[item])
+                        for index, child in enumerate(self.child_ids[item]):
+                            node = self.nodes[child]
+                            replacements[(item, index, node['role'], node['name'])] = child, self.objects[child]
+                            pending.append(child)
                     parent = self.parents[number]
                     position = None
                     if parent is not None:
                         position = self.child_ids[parent].index(number)
                         self.child_ids[parent].remove(number)
                     self.drop(number)
-                    self.walk(obj, parent)
+                    self.walk(obj, parent, replacements)
                     if position is not None and number in self.nodes:
                         self.child_ids[parent].insert(position, self.child_ids[parent].pop())
                     lost = old.keys() - self.nodes.keys()
@@ -365,8 +395,11 @@ class Observer:
             qualifiers = f"closed under {parent['id']} {parent['name']}"
         elif row['role'] in MENU_ROLES and parent.get('role') in MENU_ROLES and parent.get('name'):
             qualifiers = f"under {parent['id']} {parent['name']} " + qualifiers
-        return ' '.join(str(part) for part in (row['id'], row['role'], named,
-                        '= ' + str(value) if value not in (named, '') else '', '[' + qualifiers + ']' if qualifiers else '') if part != '')
+        ops = row.get('ops', []) if 'enabled' in flags and row['role'] != 'password text' else []
+        group = '' if named or not ops else compact(parent.get('name'), 80)
+        return ' '.join(str(part) for part in (row['id'], row['role'], named or ('(unlabeled)' if ops else ''),
+                        '= ' + str(value) if value not in (named, '') else '', '[' + qualifiers + ']' if qualifiers else '',
+                        '(' + ', '.join(ops) + ')' if ops else '', 'in ' + group if group else '') if part != '')
 
     def snapshot(self, request):
         start = time.monotonic()
@@ -415,6 +448,29 @@ class Observer:
         result['observeMs'] = elapsed(start)
         return result
 
+    def matches(self, expect):
+        if 'title' in expect and compact(expect['title']).casefold() not in self.title.casefold():
+            return False
+        if set(expect) <= {'title'}:
+            return bool(expect)
+        candidates = [self.nodes.get(expect['id'], {})] if 'id' in expect else self.nodes.values()
+        return any(('showing' in row.get('states', []) or 'focused' in row.get('states', []))
+                   and row.get('role') != 'password text'
+                   and all(key in ('title', 'id') or (item in row.get('states', []) if key == 'state'
+                           else row.get(key) == item if key == 'value'
+                           else str(item).casefold() in row.get(key, '').casefold())
+                           for key, item in expect.items()) for row in candidates)
+
+    def confirm(self, request):
+        current = self.snapshot({'limit': 1})
+        if request.get('window') != current['window'] or not self.xid:
+            return {'status': 'unknown', 'reason': 'The active window changed.', 'window': current['window']}
+        for expect in request['expect']:
+            if not self.matches(expect):
+                label = f"Control {expect['id']}" if 'id' in expect else 'The current tree'
+                return {'status': 'unknown', 'reason': label + ' does not show the claimed text, value or state.'}
+        return {'status': 'done', 'window': self.window_id, 'revision': self.revision}
+
     def metrics(self):
         usage = resource.getrusage(resource.RUSAGE_SELF)
         status = Path('/proc/self/status').read_text().splitlines()
@@ -446,6 +502,8 @@ class Observer:
                 raise ValueError('Refresh the focused window before acting.')
             if self.xid != self.active_xid():
                 raise ValueError('Window focus changed. Refresh before acting.')
+            if 'revision' in request and request['revision'] != self.revision:
+                raise ValueError('The window changed after the visual control was located.')
             number = request.get('id')
             if number is not None and (type(number) is not int or number < 1):
                 raise ValueError('Provide a numbered control.')
@@ -457,12 +515,13 @@ class Observer:
                     or ('id' in expect and type(expect['id']) is not int)):
                 raise ValueError('Invalid tree expectation.')
             if number is not None and (obj is None or state(obj, 'defunct')):
-                raise ValueError('The numbered control is unavailable.')
+                raise ValueError(f'Control {number} is unavailable in window {window}.')
             if obj is not None and not state(obj, 'showing'):
                 parent = self.nodes.get(before['parent'], {})
                 detail = f" Open {parent['id']} {parent['name']} first." if parent.get('role') in MENU_ROLES else ''
-                raise ValueError('The numbered control is hidden.' + detail)
-            if op in ('click', 'fill', 'set') and obj is None and 'at' not in request:
+                raise ValueError(f'Control {number} is hidden.' + detail)
+            if op in ('fill', 'set', 'check', 'choose', 'expand', 'collapse') and obj is None or (
+                    op == 'click' and obj is None and 'at' not in request):
                 raise ValueError('Select a numbered control.')
             if before and before['role'] == 'password text':
                 raise ValueError('Password fields are unavailable.')
@@ -475,20 +534,15 @@ class Observer:
                 return done({'verified': True, 'method': 'atspi-text', 'already': True, 'revision': self.revision})
             if op == 'set' and before is not None and before.get('value') == value:
                 return done({'verified': True, 'method': 'atspi-value', 'already': True, 'revision': self.revision})
+            state_name = {'check': 'checked', 'choose': 'selected', 'expand': 'expanded', 'collapse': 'expanded'}.get(op)
+            if op == 'check' and value is not None and not isinstance(value, bool):
+                raise ValueError('Pass true or false to check a numbered checkbox.')
+            desired = (not state(obj, state_name) if value is None else value) if op == 'check' else op != 'collapse'
+            if state_name and state(obj, state_name) == desired:
+                return done({'verified': True, 'dispatched': False, 'method': 'atspi-state', 'already': True,
+                             'window': window, 'revision': self.revision})
 
-            def matches():
-                if 'title' in expect and compact(expect['title']).casefold() not in self.title.casefold():
-                    return False
-                if set(expect) <= {'title'}:
-                    return bool(expect)
-                candidates = [self.nodes.get(expect['id'], {})] if 'id' in expect else self.nodes.values()
-                return any(('showing' in row.get('states', []) or 'focused' in row.get('states', []))
-                    and all(key in ('title', 'id') or (item in row.get('states', []) if key == 'state'
-                    else row.get(key) == item if key == 'value'
-                    else str(item).casefold() in row.get(key, '').casefold())
-                    for key, item in expect.items()) for row in candidates)
-
-            matched_before = matches()
+            matched_before = self.matches(expect)
             revision = self.revision
             method = self.dispatch(op, obj, request)
             end = start + VERIFY_MS / 1000
@@ -504,11 +558,15 @@ class Observer:
                             self.publish({number: fresh}, [])
                             updated = fresh
                 if expect:
-                    verified = matches() and not matched_before
+                    verified = self.matches(expect) and not matched_before
                 elif op == 'fill':
                     verified = updated is not None and self.window_id == window and text_is(obj, value)
                 elif op == 'set':
                     verified = updated is not None and updated.get('value') == value
+                elif state_name:
+                    current = self.objects.get(number)
+                    verified = (self.window_id == window and current is not None and not state(current, 'defunct')
+                                and state(current, state_name) == desired)
                 else:
                     verified = (self.window_id != window or (updated != before and
                         (updated is None or before is not None and
@@ -527,14 +585,28 @@ class Observer:
     def dispatch(self, op, obj, request):
         value = request.get('value')
         interfaces = set(optional(obj.get_interfaces, [])) if obj is not None else set()
-        if op == 'click' and 'Action' in interfaces:
+        if op == 'choose':
+            parent = optional(obj.get_parent)
+            selection = optional(parent.get_selection_iface) if parent is not None else None
+            index = optional(obj.get_index_in_parent, -1)
+            if selection is not None and index >= 0 and optional(lambda: selection.select_child(index)):
+                return 'atspi-selection'
+        if op in ('click', 'check', 'choose', 'expand', 'collapse') and 'Action' in interfaces:
             action = obj.get_action_iface()
             names = [optional(lambda: action.get_action_name(i), '') for i in range(optional(action.get_n_actions, 0))]
-            invoke = ('click', 'press', 'activate', 'toggle', 'open')
-            if role(obj) == 'menu':
-                invoke += ('expand', 'show menu')
-            index = next((i for i, name in enumerate(names) if name.casefold() in invoke),
-                         0 if len(names) == 1 and names[0].casefold() not in ('collapse', 'expand', 'show menu') else None)
+            native_ops = {
+                'click': ('click', 'press', 'activate', 'toggle', 'open'),
+                'check': ('toggle', 'click', 'press', 'activate'),
+                'choose': ('select', 'click', 'press', 'activate'),
+                'expand': ('expand', 'show menu', 'expand or contract', 'toggle'),
+                'collapse': ('collapse', 'expand or contract', 'toggle'),
+            }
+            live = native_ops[op]
+            if op == 'click' and role(obj) == 'menu':
+                live += ('expand', 'show menu')
+            index = next((i for name in live for i, candidate in enumerate(names) if name == candidate.casefold()), None)
+            if index is None and op == 'click' and len(names) == 1 and names[0].casefold() not in ('collapse', 'expand', 'show menu'):
+                index = 0
             if index is not None and optional(lambda: action.do_action(index)):
                 return 'atspi-action'
         if op == 'click' and obj is not None and role(obj) in SELECTION_ROLES:
@@ -636,6 +708,8 @@ class Observer:
                 send(self.snapshot(request))
             elif op == 'metrics':
                 send(self.metrics())
+            elif op == 'confirm':
+                send(self.confirm(request))
             elif op in ('crop', 'screenshot'):
                 send(self.screenshot(request, crop=op == 'crop'))
             elif op == 'act':

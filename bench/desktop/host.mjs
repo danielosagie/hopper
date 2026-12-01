@@ -49,7 +49,9 @@ export async function waitForHost(signal, onStatus) {
     const snapshot = JSON.stringify(status) ?? 'unavailable';
     if (snapshot !== previous) onStatus?.(snapshot);
     previous = snapshot;
-    if (!storagePaused(status)) return;
+    const meminfo = process.platform === 'linux' ? await readFile('/proc/meminfo', { encoding: 'utf8', signal }) : '';
+    const availableKiB = Number(/^MemAvailable:\s+(\d+) kB$/m.exec(meminfo)?.[1] ?? Infinity);
+    if (!storagePaused(status) && availableKiB >= 1572864) return;
     await delay(10000, undefined, { signal });
   }
 }

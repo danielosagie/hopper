@@ -5,7 +5,7 @@ import { waitForWindow, windowMatches } from '../bench/desktop/container.mjs';
 import { donorSkills, learnedSkills, transferredSkills } from '../bench/desktop/skills.mjs';
 import { desktopCall, desktopTools, tool } from '../bench/desktop/tools.mjs';
 
-test('desktop episodes start timing after reset and preserve screenshot attachments', async t => {
+test('desktop episodes start timing after reset and expose visual labels alongside explicit screenshots', async t => {
   let clock = 100;
   const receipts = [];
   const windows = [10, 20];
@@ -27,7 +27,10 @@ test('desktop episodes start timing after reset and preserve screenshot attachme
               assert.equal(window, params.task);
               return { window, x: 5, y: 10, image, mimeType: 'image/jpeg' };
             },
-          }, 'hopper_desktop_see', {})).content;
+          }, 'hopper_desktop_see', {}, { detect: async (_, id) => [{
+            id: id('File', { x: 12, y: 20, width: 30, height: 15 }),
+            role: 'vision', label: 'File', actions: ['click'], bounds: { x: 12, y: 20, width: 30, height: 15 },
+          }] })).content;
           return { instruction: 'Read the window', view: JSON.parse(text.text), images };
         }
         if (method === 'submit') return { score: 1, cutoff: params.cutoff };
@@ -48,9 +51,10 @@ test('desktop episodes start timing after reset and preserve screenshot attachme
   for (const window of windows) {
     const next = await call('bench_next');
     assert.deepEqual(JSON.parse(next.content[0].text), {
-      instruction: 'Read the window', view: { window, title: 'GIMP', nodes: 0, visual: { window, x: 5, y: 10 } },
+      instruction: 'Read the window', view: { window, title: 'GIMP', nodes: 0, view: '1000000 vision File (click)',
+        visual: { targets: [{ id: 1000000, label: 'File', bounds: { x: 12, y: 20, width: 30, height: 15 } }] } },
     });
-    assert.deepEqual(next.content[1], { type: 'image', data: image, mimeType: 'image/jpeg' });
+    assert.equal(next.content.length, 1);
     clock += 50;
     const screenshot = await call('hopper_desktop_screenshot', { window });
     assert.deepEqual(JSON.parse(screenshot.content[0].text), { window, x: 5, y: 10 });
@@ -188,4 +192,34 @@ test('the skill gate requires document proof and a matching focused editor', () 
     assert.equal(counts.wrongState, 2);
     assert.deepEqual(skills, []);
   }
+});
+
+test('visual actions recheck the crop and reject an ID from a previous revision', async () => {
+  let revision = 1;
+  let dispatched = 0;
+  const window = 2;
+  const box = { x: 112, y: 29, width: 22, height: 12 };
+  const at = { x: 123, y: 35 };
+  const bridge = {
+    async call(method, request) {
+      if (method === 'observe') return { window, revision, title: 'Canvas', nodes: 0 };
+      if (method === 'screenshot') return { window, x: 10, y: 15, width: 300, height: 100 };
+      assert.equal(method, 'act');
+      assert.deepEqual(request, { window, op: 'click', at, revision });
+      dispatched++;
+      return { dispatched: true };
+    },
+  };
+  const options = { detect: async (_, id) => [{ id: id('Draw', box), role: 'vision', label: 'Draw',
+    actions: ['click'], bounds: box, at }] };
+  const see = async () => JSON.parse((await desktopCall(bridge, 'hopper_desktop_see', {}, options)).content[0].text);
+  const first = (await see()).visual.targets[0].id;
+  await desktopCall(bridge, 'hopper_desktop_act', { window, id: first, op: 'click' }, options);
+  assert.equal(dispatched, 1);
+  revision++;
+  const fresh = (await see()).visual.targets[0].id;
+  assert.notEqual(first, fresh);
+  const refused = await desktopCall(bridge, 'hopper_desktop_act', { window, id: first, op: 'click' }, options);
+  assert.equal(refused.isError, true);
+  assert.equal(dispatched, 1);
 });

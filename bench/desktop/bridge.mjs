@@ -203,10 +203,10 @@ async function dispatch(request) {
     }
     const result = await python('documents.py', { ...request, title: view.title });
     const after = await native({ method: 'observe', limit: 1 });
-    return { ...result, window: after.window, ...(request.op && { actMs: +(performance.now() - start).toFixed(3),
+    return { ...result, window: after.window, ...(request.op && result.view === undefined && { actMs: +(performance.now() - start).toFixed(3),
       verified: result.verified === true && after.window === view.window }) };
   }
-  if (['act', 'metrics', 'crop', 'screenshot'].includes(request.method)) return native(request);
+  if (['act', 'confirm', 'metrics', 'crop', 'screenshot'].includes(request.method)) return native(request);
   throw Error('Unknown desktop method.');
 }
 

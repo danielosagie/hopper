@@ -18,14 +18,16 @@ export const desktopFields = {
   hopper_see: { target, focus: string, since: integer },
   hopper_act: { target, ...desktopActionFields },
   hopper_screenshot: { target, window, region: desktopRegion },
+  hopper_desktop_done: { target, window, expect: { type: 'array', items: expect, minItems: 1, maxItems: 8 } },
   hopper_point: { target, window, label: { type: 'string', minLength: 1, maxLength: 180 }, id, region: desktopRegion, at: point },
 };
-const methods = { hopper_see: 'see', hopper_act: 'act', hopper_screenshot: 'screenshot', hopper_point: 'point' };
-const required = { hopper_see: [], hopper_act: ['window', 'op'], hopper_screenshot: [], hopper_point: ['window', 'label'] };
+const methods = { hopper_see: 'see', hopper_act: 'act', hopper_screenshot: 'screenshot', hopper_point: 'point', hopper_desktop_done: 'done' };
+const required = { hopper_see: [], hopper_act: ['window', 'op'], hopper_screenshot: [], hopper_point: ['window', 'label'], hopper_desktop_done: ['window', 'expect'] };
 const descriptions = {
   hopper_see: 'Read the desktop view. Use focus to filter it or since for changes.',
   hopper_act: 'Act on a numbered control using one of its listed actions. Fill replaces its complete text. Press sends a window shortcut with no control id.',
   hopper_screenshot: 'Capture the window, or specify a region in absolute pixels. The response gives the origin.',
+  hopper_desktop_done: 'Check a completion claim against numbered native controls. A missing or contradicted fact returns unknown with a reason.',
   hopper_point: 'Find a native control by label or ground a label in a crop. With driving-model vision pass at in crop-relative pixels to give the control a number.',
 };
 const ajv = new Ajv({ strict: false });
@@ -35,14 +37,15 @@ export const desktopTools = Object.entries(desktopFields).map(([name, fields]) =
 const validations = new Map(desktopTools.map(tool => [tool.name, ajv.compile(tool.inputSchema)]));
 
 export function withDesktopTools(browser) {
-  return browser.map(tool => desktopFields[tool.name] ? {
+  return [...browser.map(tool => desktopFields[tool.name] ? {
     ...tool,
     description: tool.description + ' For a configured desktop, set target to desktop. ' + descriptions[tool.name],
     inputSchema: { type: 'object', anyOf: [
       tool.inputSchema,
       object(desktopFields[tool.name], ['target', ...required[tool.name]]),
     ] },
-  } : tool);
+  } : tool), { name: 'hopper_desktop_done', description: descriptions.hopper_desktop_done,
+    inputSchema: object(desktopFields.hopper_desktop_done, ['target', ...required.hopper_desktop_done]) }];
 }
 
 export function desktopCall(session, name, args) {

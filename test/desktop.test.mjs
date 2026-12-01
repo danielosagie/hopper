@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { MacSource } from '../src/desktop/macos.mjs';
 import { DesktopSession } from '../src/desktop/session.mjs';
-import { desktopCall, withDesktopTools } from '../src/desktop/tools.mjs';
+import { desktopCall, desktopToolReply, withDesktopTools } from '../src/desktop/tools.mjs';
 
 const sample = JSON.parse(await readFile(new URL('fixtures/desktop/macos-ax-recording.json', import.meta.url)));
 const bounds = { x: 100, y: 200, width: 600, height: 400 };
@@ -100,4 +100,24 @@ test('screenshot-only simulation does not fetch the accessibility tree', async (
   await assert.rejects(desktop.act({ op: 'click', window: 'one', id: 1 }), /coordinates/);
   const browserPoint = { name: 'hopper_point', inputSchema: { type: 'object', required: ['sessionId', 'target'] } };
   assert.equal(withDesktopTools([browserPoint])[0].inputSchema.anyOf[0], browserPoint.inputSchema);
+});
+
+test('redrawn duplicate controls resolve by position and completion checks the current value', async () => {
+  const edit = (token, x, value) => ({ token, role: 'edit', name: 'Item', value, actions: ['fill'],
+    bounds: { x, y: 210, width: 40, height: 22 } });
+  const raw = { window: 'one', bounds, revision: 1, tree: [edit('a', 120, 'A'), edit('b', 200, 'B')] };
+  const session = new DesktopSession({
+    observe: async () => raw,
+    act: async args => ({ token: args.token }),
+  });
+  await session.see();
+  raw.tree = [edit('b2', 200, 'changed'), edit('a2', 120, 'A')];
+  raw.revision++;
+  const rejected = await desktopToolReply(session, 'hopper_act', { window: 'one', id: 2, op: 'click' });
+  const recovery = JSON.parse(rejected.content[0].text);
+  assert.equal(recovery.recover.arguments.op, 'fill');
+  assert.equal(recovery.recover.arguments.id, 2);
+  assert.deepEqual(await session.act({ window: 'one', id: 2, op: 'fill', value: 'B' }), { token: 'b2' });
+  assert.equal((await session.done({ window: 'one', expect: [{ id: 2, value: 'B' }] })).status, 'unknown');
+  assert.equal((await session.done({ window: 'one', expect: [{ id: 2, value: 'changed' }] })).status, 'done');
 });

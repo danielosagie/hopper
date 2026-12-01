@@ -205,7 +205,9 @@ if __name__ == '__main__':
     try:
         doc = selected_document(request['title'])
         result = {'source': 'uno'}
-        if request.get('op'):
+        op = request.get('op')
+        read_cells = op == 'cell' and 'value' not in request or op == 'cells' and 'values' not in request
+        if op and not read_cells:
             result['verified'] = act(doc, request)
         else:
             result['view'] = '\n'.join(see(doc, request))

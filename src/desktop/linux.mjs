@@ -17,7 +17,13 @@ export class LinuxSource extends DesktopSource {
     if (!/^[a-f0-9]{64}$/.test(id) || network !== 'none' || type !== 'benchmark' || mounts !== '0') {
       throw Error('Choose an offline B3 container without host mounts.');
     }
-    const script = await readFile(new URL('./linux/adapter.py', import.meta.url), 'utf8');
+    const [adapter, observer] = await Promise.all([
+      readFile(new URL('./linux/adapter.py', import.meta.url), 'utf8'),
+      readFile(new URL('../../bench/desktop/observer.py', import.meta.url), 'utf8'),
+    ]);
+    const script = ['import sys, types', 'module = types.ModuleType("observer")',
+      'sys.modules["observer"] = module',
+      'exec(compile(' + JSON.stringify(observer) + ', "observer.py", "exec"), module.__dict__)', adapter].join('\n');
     return new LinuxSource(new JsonPeer('docker', ['exec', '-i', id, '/usr/bin/python3', '-u', '-c', script]));
   }
 }
