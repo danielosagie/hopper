@@ -7,6 +7,7 @@ import { episodeBatch } from '../bench/episodes.mjs';
 import { benchmarkTools } from '../bench/miniwob/episodes.mjs';
 import { openDataset, trajectoryRows } from '../bench/teacher/data.mjs';
 import { fixture, fixtureKinds, gradeFixture } from '../bench/teacher/fixtures.mjs';
+import { checkPlanExtension } from '../bench/teacher/plan.mjs';
 
 const reply = value => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }] });
 
@@ -81,4 +82,15 @@ test('fixtures grade saved fields with exact read answers and vary the task by s
       assert.equal(gradeFixture(specification, { saved: specification.expected }, 'incorrect code').score, 0);
     }
   }
+});
+
+test('a longer seed schedule preserves all existing episode identities', () => {
+  const existing = { freeze: 'frozen', deadline: 'fixed', episodes: [{ episodeId: 'previous', task: 'previous' }] };
+  const extra = { episodeId: 'more', task: 'more' };
+  assert.doesNotThrow(() => checkPlanExtension(existing, { ...existing, episodes: [extra, ...existing.episodes] }));
+  assert.throws(() => checkPlanExtension(existing, { ...existing, deadline: 'later' }), /different training plan/);
+  assert.throws(() => checkPlanExtension(existing, { ...existing, episodes: [extra] }), /removed or changed/);
+  assert.throws(() => checkPlanExtension(existing, {
+    ...existing, episodes: [{ ...existing.episodes[0], task: 'different' }],
+  }), /removed or changed/);
 });

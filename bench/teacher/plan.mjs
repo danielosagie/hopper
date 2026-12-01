@@ -20,6 +20,18 @@ const simulatedCredentials = /^(?:login-user|enter-password)(?:-|$)/;
 const sha = value => createHash('sha256').update(value).digest('hex');
 const scheduleSeed = 'hopper-teacher-2026-11-30';
 
+export function checkPlanExtension(previous, next) {
+  const { episodes: previousEpisodes, ...previousSettings } = previous;
+  const { episodes: nextEpisodes, ...nextSettings } = next;
+  if (JSON.stringify(previousSettings) !== JSON.stringify(nextSettings)) {
+    throw Error('The existing output uses a different training plan or deadline.');
+  }
+  const planned = new Map(nextEpisodes.map(episode => [episode.episodeId, JSON.stringify(episode)]));
+  if (previousEpisodes.some(episode => planned.get(episode.episodeId) !== JSON.stringify(episode))) {
+    throw Error('The new schedule removed or changed an existing episode.');
+  }
+}
+
 export async function frozenPlan(shared, checkout, smoke = false) {
   const directory = join(shared, 'heldout');
   const freeze = (await readFile(join(directory, 'FROZEN'), 'utf8')).trim();
@@ -68,8 +80,8 @@ export async function frozenPlan(shared, checkout, smoke = false) {
     freeze, faramaRevision: inventory.revision, scheduleSeed, smoke,
     model: 'gpt-6.2-sol', serviceTier: 'ultrafast',
     episodes: [
-      ...buildEpisodes('miniwob', smoke ? ['click-button'] : mini, smoke ? 1 : 100),
-      ...buildEpisodes('synthetic', smoke ? [] : fixtureKinds, smoke ? 0 : 700),
+      ...buildEpisodes('miniwob', smoke ? ['click-button'] : mini, smoke ? 1 : 500),
+      ...buildEpisodes('synthetic', smoke ? [] : fixtureKinds, smoke ? 0 : 2400),
     ],
   };
 }

@@ -12,7 +12,7 @@ import { benchmarkTools, episodeMaxMs, maxToolCalls } from '../miniwob/episodes.
 import { browser, evaluator } from '../miniwob/runtime.mjs';
 import { atomic, finalReport, openDataset } from './data.mjs';
 import { fixture, gradeFixture } from './fixtures.mjs';
-import { frozenPlan } from './plan.mjs';
+import { checkPlanExtension, frozenPlan } from './plan.mjs';
 
 const { values } = parseArgs({ options: {
   shared: { type: 'string' }, checkout: { type: 'string' }, python: { type: 'string' },
@@ -33,13 +33,14 @@ const checkout = resolve(values.checkout);
 const stateRoot = resolve(values['state-root']);
 const plan = await frozenPlan(resolve(values.shared), checkout, values.smoke);
 const planPath = join(output, 'plan.json');
-const planText = JSON.stringify({ ...plan, deadline: new Date(deadline).toISOString() }, null, 2) + '\n';
+const manifest = { ...plan, deadline: new Date(deadline).toISOString() };
+const planText = JSON.stringify(manifest, null, 2) + '\n';
 const savedPlan = await readFile(planPath, 'utf8').catch(error => {
   if (error.code !== 'ENOENT') throw error;
 });
-if (savedPlan && savedPlan !== planText) throw Error('The existing output uses a different training plan or deadline.');
+if (savedPlan && savedPlan !== planText) checkPlanExtension(JSON.parse(savedPlan), manifest);
 const dataset = await openDataset(output);
-if (!savedPlan) await atomic(planPath, planText);
+if (savedPlan !== planText) await atomic(planPath, planText);
 
 const controller = new AbortController();
 const interrupt = () => controller.abort(Error('Runner interrupted.'));
@@ -58,7 +59,13 @@ const instructions = agentInstructions.replace('the seven Hopper browser tools',
   'When the task is done, call bench_submit. If the instruction requests an answer, pass just that answer in its answer field. ' +
   'If blocked, pass a concise description. Repeat until bench_next says Batch complete, then give a short final response.';
 const log = value => console.log(JSON.stringify({ at: new Date().toISOString(), ...value }));
-const host = () => waitForHost(signal);
+async function prepare(episodeSignal) {
+  if (Date.now() >= deadline) stopAtDeadline();
+  episodeSignal.throwIfAborted();
+  await waitForHost(episodeSignal);
+  if (Date.now() >= deadline) stopAtDeadline();
+  episodeSignal.throwIfAborted();
+}
 const sources = ['miniwob', 'synthetic'];
 const queues = new Map(sources.map(source => [source,
   plan.episodes.filter(row => row.source === source && !dataset.seen.has(row.episodeId))]));
@@ -84,7 +91,7 @@ async function runBatch(rows, source, worker) {
   let timer, result, scored = 0;
   const batch = makeBatch({
     worker, episodes, tools: benchmarkTools, limitMs: episodeMaxMs, maxToolCalls, signal: batchSignal,
-    prepare: () => waitForHost(batchSignal),
+    prepare: () => prepare(batchSignal),
     capture: true,
     async evaluate(metadata, episodeMs, answer, episode) {
       if (source === 'synthetic') {
@@ -145,7 +152,7 @@ async function lane(index) {
         continue;
       }
       try {
-        await host();
+        await prepare(signal);
         if (!worker?.available() || current !== source) {
           await worker?.close();
           worker = browser(checkout, source === 'synthetic');
