@@ -8,10 +8,11 @@ import { fromCheckout, frozenManifest, keyFor, readJson, readLines, verifyMiniCh
 
 const { values } = parseArgs({ options: {
   campaign: { type: 'string' }, l4: { type: 'string' }, checkout: { type: 'string' },
-  chromium: { type: 'string' }, out: { type: 'string' }, retries: { type: 'boolean' },
+  chromium: { type: 'string' }, out: { type: 'string' }, retries: { type: 'boolean' }, suite: { type: 'string' },
 } });
 const { campaign, l4, checkout, chromium } = values;
 if (!campaign || !l4 || !checkout || !chromium || !values.out) throw Error('Pass --campaign, --l4, --checkout, --chromium and --out.');
+if (values.suite && !['web', 'miniwob'].includes(values.suite)) throw Error('Use --suite web or miniwob.');
 const out = resolve(values.out);
 const { webInventory, webWorker } = await fromCheckout(l4, 'bench/local/web.mjs');
 const { remoteClient, sol } = await fromCheckout(l4, 'bench/remote/models.mjs');
@@ -102,13 +103,12 @@ async function runSuite(suite, openWorker) {
 
 process.env.HOPPER_CHROMIUM = chromium;
 try {
-  const completed = await Promise.allSettled([
-    runSuite('web', () => webWorker(inventories.get('web'), chromium)),
-    runSuite('miniwob', () => browser(checkout)),
-  ]);
+  const runners = { web: () => webWorker(inventories.get('web'), chromium), miniwob: () => browser(checkout) };
+  const selected = values.suite ? [values.suite] : Object.keys(runners);
+  const completed = await Promise.allSettled(selected.map(suite => runSuite(suite, runners[suite])));
   for (const result of completed) if (result.status === 'rejected') throw result.reason;
-  const Journal = await readLines(logPath);
-  const rows = [...new Map(Journal.map(row => [keyFor(row), row])).values()];
+  const journal = await readLines(logPath);
+  const rows = [...new Map(journal.map(row => [keyFor(row), row])).values()];
   const summary = {
     failedCohort: failures,
     passedCohort: passes,

@@ -9,11 +9,11 @@ import { scoreWeb, unsafeAttempts } from './web-score.mjs';
 
 const { values } = parseArgs({ options: {
   campaign: { type: 'string' }, desktop: { type: 'string' }, out: { type: 'string' }, h10b: { type: 'string' },
-  'format-only': { type: 'boolean' },
+  'format-only': { type: 'boolean' }, 'l1-local-only': { type: 'boolean' },
 } });
 const { campaign, desktop, out } = values;
-if (!out || (values['format-only'] ? !values.h10b : !campaign || !desktop)) {
-  throw Error('Pass --campaign, --desktop and --out, or --format-only with --h10b and --out.');
+if (!out || (values['format-only'] ? !values.h10b : !campaign || !desktop && !values['l1-local-only'])) {
+  throw Error('Pass --campaign, --desktop and --out, or select --format-only or --l1-local-only.');
 }
 const h10bTasks = new Map(h10b.map(task => [task.id, task]));
 const rows = [];
@@ -91,8 +91,14 @@ async function traverse(root, lane, levels, groups = []) {
 }
 
 if (!values['format-only']) {
-  await traverse(join(campaign, 'l-shared/l4-runs/matrix'), 'L4', 5);
-  await traverse(join(campaign, 'l-shared/l1-runs/matrix'), 'L1', 5);
+  const local = join(campaign, 'l-shared/l1-runs/matrix');
+  await Promise.all(['crap-top', 'ds-lite'].map(profile => traverse(join(local, profile), 'L1', 5, [profile])));
+  if (!values['l1-local-only']) {
+    await traverse(join(campaign, 'l-shared/l4-runs/matrix'), 'L4', 5);
+    await traverse(join(local, 'sol'), 'L1', 4, ['sol']);
+  }
+}
+if (!values['format-only'] && !values['l1-local-only']) {
   for (const model of await entries(desktop)) {
     if (!model.isDirectory()) continue;
     const directory = join(desktop, model.name);
