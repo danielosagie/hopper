@@ -25,7 +25,7 @@ export function benchmarkCommitAllowlist(origins) {
   });
 }
 
-export async function benchmarkNavigation(context, page, policy) {
+export async function benchmarkNavigation(context, page, policy, closeSocket = socket => socket.close()) {
   const recorded = [];
   const blocked = Object.create(null);
   const released = Object.create(null);
@@ -47,7 +47,7 @@ export async function benchmarkNavigation(context, page, policy) {
     released[method] = (released[method] ?? 0) + 1;
     return route.continue().catch(() => {});
   });
-  await context.routeWebSocket('**/*', socket => socket.close());
+  await context.routeWebSocket('**/*', closeSocket);
   page.on('framenavigated', frame => {
     if (frame === page.mainFrame() && policy.url(frame.url())) recorded.push({ url: frame.url() });
   });

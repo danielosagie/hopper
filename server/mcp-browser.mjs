@@ -14,17 +14,19 @@ const text = (value, limit = 1200) => {
   if (typeof value !== 'string' || !value.trim() || value.length > limit) throw Error('Invalid text argument');
   return value;
 };
+const requestsDocument = (href, rawHref) => /^https?:\/\//i.test(href ?? '') && !rawHref?.trim().startsWith('#');
 
 const describe = node => onNode(node, function () {
   if (!this.isConnected || !this.getClientRects().length) return;
+  const link = this.closest('a[href]');
   return { tag: this.localName, attrs: Object.fromEntries(Array.from(this.attributes, a => [a.name, a.value])),
     label: (this.getAttribute('aria-label') || this.innerText || this.value || '').trim(),
     inForm: Boolean(this.form || this.closest('form')), submit: Boolean(this.form && ['submit', 'image'].includes(this.type)),
     button: this.localName === 'button' || this.matches('input[type=button]'),
-    href: this.closest('a[href]')?.href };
+    href: link?.href, rawHref: link?.getAttribute('href') };
 }, [], { isolated: true });
 
-export function interactiveBrowser({ page, root, load, navigation, benchmark, visionModel }) {
+export function interactiveBrowser({ page, root, load, navigation, benchmark, visionModel, watchSockets }) {
   const settle = browserSettle(page);
   const history = [];
   const visits = [];
@@ -380,7 +382,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     if (op === 'click' && node && node.tag !== 'canvas') {
       await checkNodePoint(node, start);
       const need = await navigation.activate(() => page.mouse.click(start.x, start.y),
-        { navigationExpected: Boolean(target?.href || target?.submit), settle });
+        { navigationExpected: requestsDocument(target?.href, target?.rawHref) || target?.submit, settle });
       return need ? { need, label: target?.label, verified: false } : {};
     }
     if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
@@ -414,7 +416,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         let matcher;
         if (typeof name === 'string') matcher = text(name, 250);
         else if (name !== undefined) {
-          if (typeof name?.contains !== 'string' || !/^[a-z0-9 -]{1,80}$/i.test(name.contains) ||
+          if (typeof name?.contains !== 'string' || !/^\^?[a-z0-9 _-]{1,80}\$?$/i.test(name.contains) ||
               !['', 'i'].includes(name.flags)) throw Error('Invalid role label pattern');
           matcher = new RegExp(name.contains, name.flags);
         }
@@ -451,7 +453,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     }, undefined, { timeout });
     if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);
     if (method === 'getAttribute') {
-      if (!/^(id|name|href|role|type|required|title|alt|aria-[\w-]+)$/.test(arg)) throw Error('Attribute is unavailable');
+      if (!/^(id|class|name|href|role|type|required|title|alt|placeholder|for|aria-[\w-]+)$/.test(arg)) throw Error('Attribute is unavailable');
       return found.getAttribute(arg, { timeout });
     }
     if (method === 'inputValue') {
@@ -527,7 +529,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         return {};
       }
       const need = await navigation.activate(() => direct ? page.mouse.click(direct.x, direct.y) : found.click({ timeout }),
-        { navigationExpected: Boolean(match.href || match.activeForm && match.type === 'submit'), settle });
+        { navigationExpected: requestsDocument(match.href, match.rawHref) || match.activeForm && match.type === 'submit', settle });
       return need ? { label: match.label, need, verified: false } : benchmark ? { verified: true } : {};
     }
     throw Error('Unsupported locator operation');
@@ -536,7 +538,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
     elementBox, canvasPixels, settle, readField: node => onNode(node, readControl, [], { isolated: true }),
     requireDry: () => navigation.requireDry?.(),
-    captureRequests: () => captureBrowserRequests(page.context()),
+    captureRequests: () => captureBrowserRequests(page.context(), watchSockets),
     url: () => page.url(), title: () => page.title(),
     viewport: () => page.viewportSize(),
     waitForLoad: state => page.waitForLoadState(['load', 'networkidle'].includes(state) ? state : 'domcontentloaded', { timeout }),

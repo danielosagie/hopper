@@ -8,9 +8,21 @@ import { hopperToolCall } from '../cli/mcp.mjs';
 import { connect } from '../cli/runtime.mjs';
 import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { startServer } from '../server/index.mjs';
+import { executeProgram } from '../server/mcp-execute.mjs';
+
+test('statement receipts count loop executions without exhausting the receipt budget', async () => {
+  const result = await executeProgram({
+    code: 'let pixels = 0;\nfor (let i = 0; i < 4096; i++) pixels++;\nawait expect(pixels, 4096);\nreturn pixels;',
+    browser: { url: () => 'http://fixture.invalid/', viewport: () => undefined },
+  });
+  assert.equal(result.failed, undefined);
+  assert.equal(result.result, 4096);
+  assert.equal(result.statements.find(row => row.statement === 'pixels++;').executions, 4096);
+});
 
 test('execute reads after acting, proves edits, returns failures, and replays through the fence', { timeout: 180000 }, async t => {
   const requests = [];
+  let upgrades = 0;
   const origin = createServer((request, response) => {
     requests.push([request.method, request.url]);
     response.setHeader('Content-Type', 'text/html');
@@ -23,12 +35,13 @@ test('execute reads after acting, proves edits, returns failures, and replays th
       <button onclick="document.querySelector('output').hidden = false">Open</button>
       <output hidden>Opened</output>
       <button id="local" onclick="fetch('/write', {method:'POST', body:'test'}).catch(() => {})">Update preview</button>
+      <button id="socket" onclick="new WebSocket(location.origin.replace('http:', 'ws:') + '/socket')">Connect preview</button>
       <nav id="menu"><span>Reports</span><ul><li><a href="/daily">Daily report</a></li></ul></nav>
       <div id="cover"><button>Covered action</button><span>Overlay</span></div>
       <div id="react">Delegated action</div>
       <label>Color <input list="colors"></label>
       <datalist id="colors"><option label="Blue" value="Blue"><option label="Red" value="Red"></datalist>
-      <canvas width="2" height="2"></canvas>
+      <canvas class="paint" width="2" height="2"></canvas>
       <script>
         document.querySelector('#react').__reactProps$fixture = { onClick: () => history.pushState({}, '', '/daily') };
         const context = document.querySelector('canvas').getContext('2d');
@@ -37,6 +50,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
       </script>
     </main>`);
   });
+  origin.on('upgrade', (_request, socket) => { upgrades++; socket.destroy(); });
   await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
   const url = 'http://127.0.0.1:' + origin.address().port + '/';
   const directory = await mkdtemp(join(tmpdir(), 'hopper-execute-'));
@@ -58,7 +72,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
     'if (name) await fill(name, "Taylor");',
     'const [small, large] = await options("Size");',
     'if (large === "Large") await choose("Size", large);',
-    'await page.getByRole("button", {name:"Open"}).click();',
+    'await page.getByRole("button", {name:/^Open$/}).click();',
     'const opened = await find("Opened");',
     'await expect(opened.length, 1, "Output becomes visible");',
     'await expect((await read(name)).value, "Taylor", "Name read-back");',
@@ -79,17 +93,17 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.match(deep.data.text, /Color.*\[Blue, Red\]/);
   assert.doesNotMatch(deep.data.text, /\n[^\n]*→ \/daily/);
   const geometry = await execute({ sessionId: first.sessionId, code:
-    'const [canvas] = await find({role:"canvas"}); const bounds = await box(canvas); const pixels = await canvasPixels(canvas, {width:2,height:2}); return {width:bounds.width, rgba:pixels.rgba.slice(0,4)};' });
-  assert.deepEqual(geometry.result, { width: 2, rgba: [0, 255, 0, 255] });
+    'const [canvas] = await find({role:"canvas"}); const bounds = await box(canvas); const pixels = await canvasPixels(canvas, {width:2,height:2}); const className = await page.locator("canvas").getAttribute("class"); return {width:bounds.width, rgba:pixels.rgba.slice(0,4), className};' });
+  assert.deepEqual(geometry.result, { width: 2, rgba: [0, 255, 0, 255], className: 'paint' });
 
   const replay = await execute({ url, planId: first.planId });
   assert.equal(replay.isError, undefined, JSON.stringify(replay));
   assert.deepEqual(replay.result, first.result);
-  const bad = await execute({ sessionId: first.sessionId, code: 'const n = (await read("Name")).value;\nawait expect(n, "Sam", "Read-back mismatch");' });
+  const bad = await execute({ sessionId: first.sessionId, code: 'const n = (await read("Name")).value;\nawait expect(n, null, "Read-back mismatch");' });
   assert.equal(bad.isError, true);
   assert.equal(bad.failure.line, 2);
-  assert.equal(bad.failure.statement, 'await expect(n, "Sam", "Read-back mismatch");');
-  assert.equal(bad.failure.expected, 'Sam');
+  assert.equal(bad.failure.statement, 'await expect(n, null, "Read-back mismatch");');
+  assert.equal(bad.failure.expected, null);
   assert.equal(bad.failure.saw, 'Taylor');
   assert.match(bad.view, /Taylor/);
   const blocked = await execute({ sessionId: first.sessionId, code: 'await page.locator("#local").click();' });
@@ -97,4 +111,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.equal(blocked.guard.writesReleased, 0);
   assert.ok(blocked.requests.some(request => request.method === 'POST' && request.outcome === 'failed'));
   assert.ok(requests.every(([method]) => method === 'GET'));
+  const socket = await execute({ sessionId: first.sessionId, code: 'await page.locator("#socket").click();' });
+  assert.ok(socket.requests.some(request => request.method === 'WEBSOCKET' && request.outcome === 'blocked'));
+  assert.equal(upgrades, 0);
 });

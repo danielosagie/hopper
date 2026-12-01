@@ -70,11 +70,20 @@ export function browserSettle(page) {
   };
 }
 
-export function captureBrowserRequests(context) {
+export function captureBrowserRequests(context, watchSockets) {
   const rows = new Map();
+  const journal = [];
+  const cleanUrl = raw => {
+    const url = new URL(raw);
+    return url.origin + url.pathname;
+  };
+  const unwatch = watchSockets?.(url => {
+    journal.push({ method: 'WEBSOCKET', url: cleanUrl(url), resource: 'websocket', outcome: 'blocked' });
+  });
   const request = item => {
-    const url = new URL(item.url());
-    rows.set(item, { method: item.method(), url: url.origin + url.pathname, resource: item.resourceType(), outcome: 'pending' });
+    const row = { method: item.method(), url: cleanUrl(item.url()), resource: item.resourceType(), outcome: 'pending' };
+    rows.set(item, row);
+    journal.push(row);
   };
   const response = value => {
     const row = rows.get(value.request());
@@ -93,10 +102,11 @@ export function captureBrowserRequests(context) {
   context.on('requestfinished', finish);
   context.on('requestfailed', fail);
   return () => {
+    unwatch?.();
     context.off('request', request);
     context.off('response', response);
     context.off('requestfinished', finish);
     context.off('requestfailed', fail);
-    return [...rows.values()];
+    return journal;
   };
 }

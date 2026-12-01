@@ -162,7 +162,7 @@ export interface BrowserActionData {
   view?: string;
   result?: unknown;
   guard: Record<string, unknown>;
-  statements?: { line: number; column: number; statement: string; operations: Record<string, unknown>[] }[];
+  statements?: { line: number; column: number; statement: string; executions: number; operations: Record<string, unknown>[] }[];
   failure?: { line?: number; column?: number; statement?: string; error: string; expected: unknown; saw: unknown };
   planId?: string;
   requests?: { method: string; url: string; resource: string; outcome: string; status?: number }[];
