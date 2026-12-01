@@ -51,7 +51,7 @@ The reply gives each executed statement's location, execution count and operatio
 
 Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations, 512 distinct statement receipts and 100,000 statement executions. Await browser calls before returning.
 
-The first `hopper_see` view includes covered marks, option labels available before opening menus, CSS hover disclosures and button effect hints where the page supplies evidence. Set `deep: false` for a shallow view or `deep: true` to inspect the current session again.
+Set `deep: true` on `hopper_see` to look for covered controls, closed option labels, CSS hover disclosures and button effect hints. Use it when opening a page or on an existing session.
 
 In `hopper_code` and the `hopper_run` script, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Use `frameLocator` for an iframe admitted by the fence. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
 

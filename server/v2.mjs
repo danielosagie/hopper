@@ -22,7 +22,7 @@ function pageError(result, fallback, message) {
 
 export async function callVerb(verb, input, { service, tasks, source, admit }) {
   if (verb === 'see') {
-    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false, deep = url !== undefined } = input;
+    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false, deep = false } = input;
     if ((url === undefined) === (sessionId === undefined) || typeof keepOpen !== 'boolean' ||
         sessionId !== undefined && (typeof sessionId !== 'string' || !sessionId || !keepOpen || adapter !== undefined)) {
       throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
