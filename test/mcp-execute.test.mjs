@@ -9,6 +9,22 @@ import { connect } from '../cli/runtime.mjs';
 import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { startServer } from '../server/index.mjs';
 import { executeProgram } from '../server/mcp-execute.mjs';
+import { callVerb } from '../server/v2.mjs';
+
+test('deep inspection requires an explicit request on a first view', async () => {
+  const requests = [];
+  const service = {
+    session: async (_url, _source, _adapter, viewOptions) => {
+      requests.push(viewOptions.deep);
+      return { view: {}, safety: { verified: true }, sessionId: 'session' };
+    },
+  };
+  const input = { url: 'http://fixture.invalid/', interactive: true };
+  const context = { service, admit: async () => {} };
+  await callVerb('see', input, context);
+  await callVerb('see', { ...input, deep: true }, context);
+  assert.deepEqual(requests, [false, true]);
+});
 
 test('statement receipts count loop executions without exhausting the receipt budget', async () => {
   const result = await executeProgram({
