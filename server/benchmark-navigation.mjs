@@ -66,9 +66,12 @@ export async function benchmarkNavigation(context, page, policy) {
     },
     async activate(action, { navigationExpected = false, settle } = {}) {
       let request;
+      let started;
+      const requested = new Promise(resolve => { started = resolve; });
       const onRequest = value => {
         if (request || !value.isNavigationRequest() && readMethods.has(value.method())) return;
         request = value;
+        started();
       };
       let onNavigation;
       const navigated = new Promise(resolve => {
@@ -79,6 +82,7 @@ export async function benchmarkNavigation(context, page, policy) {
       try {
         await action();
         if (!request && settle) await settle(navigationExpected ? 600 : undefined);
+        if (!request && navigationExpected) await Promise.race([requested, delay(1600, undefined, { ref: false })]);
         if (request?.isNavigationRequest()) {
           if (await Promise.race([navigated, delay(5000, false, { ref: false })])) {
             await page.waitForLoadState('domcontentloaded', { timeout: 7500 });
