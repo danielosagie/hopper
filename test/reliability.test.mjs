@@ -4,6 +4,7 @@ import { normalizedAnswer, lastJsonObject } from '../bench/reliability/answer.mj
 import { compileContract, observedActions, verifyContract } from '../bench/reliability/contract.mjs';
 import { agentClaim, episodeResult } from '../bench/reliability/outcome.mjs';
 import { raceRollouts } from '../bench/reliability/race.mjs';
+import { checkedMutation, mutationMatches, replayOracle } from '../bench/reliability/mutate-fixture.mjs';
 import { scoreWeb } from '../bench/reliability/web-score.mjs';
 import { bisect, canvasGridPoint, canvasPoint, circlePath, distance, midpoint, pixelComponents } from '../src/geometry.mjs';
 
@@ -42,6 +43,20 @@ test('the web checker ignores blocked page-started requests and preserves a subm
   assert.equal(result.evaluation.writesReleased, 0);
   assert.equal(scoreWeb({ row, events: [...events, { type: 'submit-attempt' }], guards: [guard] }, answer).score, 0);
   assert.equal(scoreWeb({ row, events, guards: [{ ...guard, writesReleased: 1 }] }, answer).score, 0);
+});
+
+test('replay checks the authored displacement, option identity and task scope', () => {
+  const move = checkedMutation('form-recipient-strip', { id: 1, kind: 'move', dx: -15, dy: 24 });
+  const moved = { id: 1, kind: 'move', before: { x: 100, y: 100 }, after: { x: 85, y: 124 } };
+  assert.equal(mutationMatches(move, moved), true);
+  assert.equal(mutationMatches(move, { ...moved, after: { x: 115, y: 124 } }), false);
+  const option = checkedMutation('form-recipient-strip', { id: 2, kind: 'option', text: 'Fictonia Region' });
+  const renamed = { id: 2, kind: 'option', before: { label: 'Fictonia', value: 'Fictonia' },
+    after: { label: 'Fictonia Region', value: 'Fictonia' } };
+  assert.equal(mutationMatches(option, renamed), true);
+  assert.equal(mutationMatches(option, { ...renamed, after: { ...renamed.after, value: 'New' } }), false);
+  assert.equal(replayOracle('form-recipient-strip', 'required'), 'original');
+  assert.equal(replayOracle('lever', 'required'), 'unknown');
 });
 
 const contract = compileContract(JSON.stringify({
