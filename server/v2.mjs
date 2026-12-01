@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { badRequest, HttpError, issue, protectedDestination, publicError } from './errors.mjs';
 import { checkVisits, requiredVisits } from './required-visits.mjs';
 
-const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code']);
+const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'execute']);
 export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
 export const isVerb = path => verbs.has(path.slice(4));
 
@@ -22,15 +22,15 @@ function pageError(result, fallback, message) {
 
 export async function callVerb(verb, input, { service, tasks, source, admit }) {
   if (verb === 'see') {
-    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false } = input;
+    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false, deep = url !== undefined } = input;
     if ((url === undefined) === (sessionId === undefined) || typeof keepOpen !== 'boolean' ||
         sessionId !== undefined && (typeof sessionId !== 'string' || !sessionId || !keepOpen || adapter !== undefined)) {
       throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
     }
-    if (typeof interactive !== 'boolean' || detail !== undefined && !['brief', 'normal', 'full'].includes(detail) ||
+    if (typeof interactive !== 'boolean' || typeof deep !== 'boolean' || detail !== undefined && !['brief', 'normal', 'full'].includes(detail) ||
         focus !== undefined && (typeof focus !== 'string' || !focus.trim() || focus.length > 200)) throw badRequest('Invalid view options.');
     if (url !== undefined) await admit(url, { allowShoppingPage: interactive });
-    const page = interactive ? { interactive, detail, focus } : true;
+    const page = interactive ? { interactive, detail, focus, deep } : true;
     const result = url === undefined ? await service.view(sessionId, page) : await service.session(url, source, adapter, page);
     const { view, safety, error, diff, sessionId: id = sessionId } = result;
     const gate = view.gate !== 'form unavailable' && view.gate;
@@ -41,12 +41,18 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       proof: [{ safetyVerified: safety?.verified ?? false }],
       error: failed ? pageError({ safety, gate }, 'page_read_failed', 'Hopper could not read the page.') : null };
   }
-  if (['screenshot', 'point', 'code'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
+  if (['screenshot', 'point', 'code', 'execute'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
     const { sessionId, url } = input;
+    if (verb === 'execute' && ((input.code === undefined) === (input.planId === undefined) ||
+        input.code !== undefined && (typeof input.code !== 'string' || !input.code.trim() || input.code.length > 12000) ||
+        input.planId !== undefined && (typeof input.planId !== 'string' ||
+          !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(input.planId)))) {
+      throw badRequest('Provide one program body of up to 12000 characters or a replay plan ID.');
+    }
     if (sessionId !== undefined && url !== undefined && !(verb === 'act' && input.op === 'goto')) {
       throw badRequest('Provide one starting URL or sessionId.');
     }
-    if (url !== undefined && sessionId === undefined && ['act', 'code', 'screenshot'].includes(verb)) {
+    if (url !== undefined && sessionId === undefined && ['act', 'code', 'execute', 'screenshot'].includes(verb)) {
       if (verb === 'act' && input.op === 'goto') throw badRequest('Put goto in actions when opening a starting URL.');
       const opened = await callVerb('see', { url, interactive: true }, { service, tasks, source, admit });
       if (opened.error) return opened;
@@ -59,7 +65,8 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       throw badRequest('Provide 1 to 24 browser actions.');
     }
     const result = await service.interact(sessionId, verb, { ...input, actions });
-    return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard },
+    return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard,
+      ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, requests: result.requests }) },
       visits: result.visits,
       needs: result.needs,
       proof: result.receipts, timings: { action: result.timing },

@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { hopperToolCall } from '../cli/mcp.mjs';
+import { connect } from '../cli/runtime.mjs';
+import { playwrightBrowser } from '../server/browser-adapter.mjs';
+import { startServer } from '../server/index.mjs';
+
+test('execute reads after acting, proves edits, returns failures, and replays through the fence', { timeout: 180000 }, async t => {
+  const requests = [];
+  const origin = createServer((request, response) => {
+    requests.push([request.method, request.url]);
+    response.setHeader('Content-Type', 'text/html');
+    response.end(`<!doctype html><title>Program fixture</title>
+      <style>#menu ul {display:none} #menu:hover ul {display:block}
+        #cover {position:relative;width:160px} #cover span {position:absolute;inset:0;z-index:2}</style>
+      <main>
+      <label>Name <input name="name"></label>
+      <label>Size <select><option>Small</option><option>Large</option></select></label>
+      <button onclick="document.querySelector('output').hidden = false">Open</button>
+      <output hidden>Opened</output>
+      <button id="local" onclick="fetch('/write', {method:'POST', body:'test'}).catch(() => {})">Update preview</button>
+      <nav id="menu"><span>Reports</span><ul><li><a href="/daily">Daily report</a></li></ul></nav>
+      <div id="cover"><button>Covered action</button><span>Overlay</span></div>
+      <div id="react">Delegated action</div>
+      <label>Color <input list="colors"></label>
+      <datalist id="colors"><option label="Blue" value="Blue"><option label="Red" value="Red"></datalist>
+      <canvas width="2" height="2"></canvas>
+      <script>
+        document.querySelector('#react').__reactProps$fixture = { onClick: () => history.pushState({}, '', '/daily') };
+        const context = document.querySelector('canvas').getContext('2d');
+        context.fillStyle = '#00ff00';
+        context.fillRect(0, 0, 2, 2);
+      </script>
+    </main>`);
+  });
+  await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
+  const url = 'http://127.0.0.1:' + origin.address().port + '/';
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-execute-'));
+  t.after(async () => {
+    origin.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  const service = await startServer({ directory, port: 0, maxSessions: 2, migrate: false,
+    browser: () => playwrightBrowser({ startupTimeout: 90000 }) });
+  t.after(() => service.close());
+  const client = await connect(service.url, service.tokenPath);
+  const call = hopperToolCall(() => client, () => service.url);
+  const execute = async args => {
+    const result = await call({ name: 'hopper_execute', arguments: args });
+    return { ...JSON.parse(result.content[0].text), isError: result.isError };
+  };
+  const code = [
+    'const [name] = await find({role:"textbox", text:"Name", exact:true});',
+    'if (name) await fill(name, "Taylor");',
+    'const [small, large] = await options("Size");',
+    'if (large === "Large") await choose("Size", large);',
+    'await page.getByRole("button", {name:"Open"}).click();',
+    'const opened = await find("Opened");',
+    'await expect(opened.length, 1, "Output becomes visible");',
+    'await expect((await read(name)).value, "Taylor", "Name read-back");',
+    'return {name: (await read(name)).value, size: (await read("Size")).value};',
+  ].join('\n');
+  const first = await execute({ url, code });
+  assert.equal(first.isError, undefined, JSON.stringify(first));
+  assert.deepEqual(first.result, { name: 'Taylor', size: 'Large' });
+  assert.ok(first.planId);
+  assert.ok(first.statements.some(row => row.line === 2 && row.operations.some(item => item.op === 'fill')));
+  assert.match(first.diff, /Opened|Taylor/);
+  const plan = JSON.parse(await readFile(join(directory, 'programs', first.planId + '.json'), 'utf8'));
+  assert.equal(plan.code, code);
+  const deep = await client.api.see({ sessionId: first.sessionId, interactive: true, deep: true, detail: 'full' });
+  assert.match(deep.data.text, /Reports.*\[hover: Daily report\]/);
+  assert.match(deep.data.text, /Covered action.*\[covered\]/);
+  assert.match(deep.data.text, /Delegated action.*\[navigate\]/);
+  assert.match(deep.data.text, /Color.*\[Blue, Red\]/);
+  assert.doesNotMatch(deep.data.text, /\n[^\n]*→ \/daily/);
+  const geometry = await execute({ sessionId: first.sessionId, code:
+    'const [canvas] = await find({role:"canvas"}); const bounds = await box(canvas); const pixels = await canvasPixels(canvas, {width:2,height:2}); return {width:bounds.width, rgba:pixels.rgba.slice(0,4)};' });
+  assert.deepEqual(geometry.result, { width: 2, rgba: [0, 255, 0, 255] });
+
+  const replay = await execute({ url, planId: first.planId });
+  assert.equal(replay.isError, undefined, JSON.stringify(replay));
+  assert.deepEqual(replay.result, first.result);
+  const bad = await execute({ sessionId: first.sessionId, code: 'const n = (await read("Name")).value;\nawait expect(n, "Sam", "Read-back mismatch");' });
+  assert.equal(bad.isError, true);
+  assert.equal(bad.failure.line, 2);
+  assert.equal(bad.failure.statement, 'await expect(n, "Sam", "Read-back mismatch");');
+  assert.equal(bad.failure.expected, 'Sam');
+  assert.equal(bad.failure.saw, 'Taylor');
+  assert.match(bad.view, /Taylor/);
+  const blocked = await execute({ sessionId: first.sessionId, code: 'await page.locator("#local").click();' });
+  assert.equal(blocked.isError, true, JSON.stringify(blocked));
+  assert.equal(blocked.guard.writesReleased, 0);
+  assert.ok(blocked.requests.some(request => request.method === 'POST' && request.outcome === 'failed'));
+  assert.ok(requests.every(([method]) => method === 'GET'));
+});

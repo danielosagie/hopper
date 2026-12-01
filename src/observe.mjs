@@ -39,7 +39,7 @@ function decode(snapshot, session, seenFrames, sessionIndex) {
     for (let i = 0; i < layout.nodeIndex.length; i++) {
       const node = list[layout.nodeIndex[i]];
       node.box = layout.bounds[i];
-      node.paint = layout.paintOrders[i];
+      node.paint = layout.paintOrders?.[i];
       node.style = Object.fromEntries(styles.map((key, j) => [key, str(layout.styles[i]?.[j])]));
       node.renderedText = str(layout.text[i]);
       node.visible = node.box[2] > 0 && node.box[3] > 0 &&
@@ -78,7 +78,10 @@ async function listeners(node) {
     backendNodeId: node.backend, objectGroup: 'fc-observe',
   });
   const result = await node.session.send('DOMDebugger.getEventListeners', { objectId: obj.object.objectId });
-  node.events = [...new Set(result.listeners.map(item => item.type).filter(type => eventTypes.test(type)))];
+  const relevant = result.listeners.filter(item => eventTypes.test(item.type));
+  node.events = [...new Set(relevant.map(item => item.type))];
+  node.handlerSources = relevant.slice(0, 6)
+    .map(item => (item.originalHandler?.description ?? item.handler?.description ?? '').slice(0, 1800)).filter(Boolean);
 }
 
 export async function observeSessions(active, withListeners = true, frameCount) {

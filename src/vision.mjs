@@ -43,7 +43,8 @@ export async function screenshotOcr(image, { mode = '11' } = {}) {
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
-export function visionSession(tab, { model, fallback, ocr = screenshotOcr, evidence, ready, settleMs = 400 } = {}) {
+export function visionSession(tab, { model, fallback, ocr = screenshotOcr, evidence, ready, settleMs = 400,
+  settle = () => wait(settleMs) } = {}) {
   const { page, cdp, viewport } = tab;
   const mouse = (type, position, params = {}) => cdp.send('Input.dispatchMouseEvent', { type, ...position, ...params });
   const center = { x: viewport.width / 2, y: viewport.height / 2 };
@@ -282,7 +283,7 @@ export function visionSession(tab, { model, fallback, ocr = screenshotOcr, evide
       return { op, ...await labels(before), check, modelCalls: 0, ms: Math.round(performance.now() - start),
         receipt: await evidence?.({ before, op, check }) };
     } else action = await (tab.act ? tab.act(() => input(intent, origin)) : input(intent, origin));
-    await wait(settleMs);
+    await settle();
     const after = await capture();
     const check = await verify(intent.check ?? (action?.by === 'url' ? { url: action.expected } : undefined), before, after);
     const receipt = await evidence?.({ before, after, op, check });

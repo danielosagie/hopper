@@ -82,7 +82,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
     let args = input && typeof input === 'object' && !Array.isArray(input) ? { ...input } : input;
     if (args && typeof args === 'object' && !Array.isArray(args) && !args.url && !args.sessionId && !args.sources) {
       if (sessionId) args.sessionId = sessionId;
-      else if (url && ['hopper_see', 'hopper_code', 'hopper_screenshot', 'hopper_run', 'hopper_extract'].includes(name)) args.url = url;
+      else if (url && ['hopper_see', 'hopper_code', 'hopper_execute', 'hopper_screenshot', 'hopper_run', 'hopper_extract'].includes(name)) args.url = url;
     }
     if (!validate?.(args)) args = undefined;
     let result;

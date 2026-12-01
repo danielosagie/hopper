@@ -10,6 +10,7 @@ Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper
 | `hopper_screenshot` | Open a URL or capture an existing session. The tool returns an image, the session ID and viewport dimensions. Dimensions range from 240 to 1,800 pixels. |
 | `hopper_point` | Find a visible label's viewport coordinates. Hopper tries DOM labels, OCR, then configured vision models. |
 | `hopper_code` | Run a short async JavaScript body against a guarded Playwright-style API. Use this to batch locators and visible reads. Start at a URL or pass a session ID. |
+| `hopper_execute` | Run a guarded program that reads, branches and returns an answer. Start at a URL or pass a session ID. Replay a saved program with its `planId`. |
 | `hopper_extract` | Read a JSON value shaped by JSON Schema. Accepts a URL or session ID. |
 | `hopper_runs` | List recent runs or read one run. Set `task: true` to read a background job-board run. |
 
@@ -28,6 +29,29 @@ Click a plain Next, Continue or Review button to advance a wizard. Hopper checks
 Hopper logs explicit GET visits to cart and checkout pages. Local controls such as Apply code and Increase quantity can run under the network fence. If the control attempts a server write, Hopper stops the batch and returns `action_approval` with the control name. Place order, Pay, Purchase and Submit remain protected.
 
 ## Scripts
+
+`hopper_execute` accepts an async JavaScript body in `code`. It exposes the guarded `page` API and the helpers below. The helpers also work as methods on `hopper`.
+
+```js
+const [size] = await find({ role: 'combobox', text: 'Size', exact: true });
+if (size && (await options(size)).includes('Large')) {
+  await choose(size, 'Large');
+  await expect((await read(size)).value, 'Large', 'Size stays selected');
+}
+return (await see()).text;
+```
+
+- `see()` returns the compiled view and URL. Pass `'full'` to expand the view. `find()` returns matching rows with a ref, role and label.
+- `read(target)` returns the referenced text, rows or control value. `options(target)` returns available choices. Targets can be rows from `find()`, refs, numbered control IDs or exact visible labels.
+- `box(target)` returns the element rectangle in its frame. `canvasPixels(target, {x, y, width, height})` reads RGBA bytes from a canvas region in canvas coordinates, up to 4,096 pixels.
+- `fill`, `choose`, `check`, `date` and `upload` use Hopper's typed edits and field read-back. `upload` accepts a synthetic fixture name and optional `resume` or `photo` key. `goTo(url)` uses the navigation guard.
+- `settle()` waits for the DOM, finite animations and requests to settle. `expect(actual, expected, label)` checks a condition and records the actual and expected values on failure.
+
+The reply gives each executed statement's location and the operations it ran. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Replay runs the program from its original starting URL and checks its assertions again. Independent task completion checks can still score the outcome.
+
+Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations and 512 executed statements. Await browser calls before returning.
+
+The first `hopper_see` view includes covered marks, option labels available before opening menus, CSS hover disclosures and button effect hints where the page supplies evidence. Set `deep: false` for a shallow view or `deep: true` to inspect the current session again.
 
 In `hopper_code` and the `hopper_run` script, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Use `frameLocator` for an iframe admitted by the fence. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
 

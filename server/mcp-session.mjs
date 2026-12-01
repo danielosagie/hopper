@@ -6,6 +6,7 @@ import { clock, measured } from '../src/timing.mjs';
 import { describeUrl } from './engine.mjs';
 import { declaredStep, plainStep } from './perform.mjs';
 import { runBrowserCode } from './mcp-code.mjs';
+import { executeProgram } from './mcp-execute.mjs';
 import { badRequest } from './errors.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -15,9 +16,12 @@ export async function interact(session, engine, verb, input, trace) {
   const browser = session.target.browser;
   if (!browser) throw badRequest('Open a Hopper MCP browser session first.');
   const start = clock();
+  const executing = verb === 'execute';
+  if (executing) browser.requireDry();
   let snapshot;
   let view;
-  function current() {
+  function current(full = false) {
+    if (full) return mcpView(session.observed, session.controls, browser.url(), '', { detail: 'full' });
     if (snapshot !== session.observed || view?.url !== browser.url()) {
       snapshot = session.observed;
       view = mcpView(snapshot, session.controls, browser.url(), '');
@@ -27,6 +31,7 @@ export async function interact(session, engine, verb, input, trace) {
   const refresh = () => engine.observe(session);
   await refresh();
   const before = current();
+  if (input.replayUrl !== undefined && input.replayUrl !== before.url) throw badRequest('Open the replay plan starting URL first.');
   const auditBefore = await engine.audit(session);
   if (!auditBefore.verified) throw badRequest('Browser guard could not be verified. Open a new session.');
   const receipts = [];
@@ -50,7 +55,7 @@ export async function interact(session, engine, verb, input, trace) {
   }
 
   async function act(action, scripted = false) {
-    if (!action || typeof action !== 'object' || !actionOps.includes(action.op) || (scripted && action.op === 'upload')) {
+    if (!action || typeof action !== 'object' || !actionOps.includes(action.op) || (scripted && !executing && action.op === 'upload')) {
       throw Error('Unsupported browser action');
     }
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
@@ -139,7 +144,8 @@ export async function interact(session, engine, verb, input, trace) {
     const previous = browser.url();
     const { landing = benchmarkLanding(previous), ...proof } = await browser.primitive(action, node);
     await landed(landing);
-    return actionNeed({ ...(landing && { url: landing.url, status: landing.status }), ...proof }, label);
+    return actionNeed({ ...(landing && { url: landing.url, status: landing.status,
+      ...(['goto', 'follow', 'back', 'forward'].includes(op) && { verified: true }) }), ...proof }, label);
   }
 
   function benchmarkLanding(previous) {
@@ -147,6 +153,7 @@ export async function interact(session, engine, verb, input, trace) {
   }
 
   async function scriptCall(command, ...args) {
+    if (executing && guardStop) throw guardStop;
     if (needs.length) throw Error(needs[0].question);
     if (command === 'title') return browser.title();
     if (command === 'load') return browser.waitForLoad(args[0]);
@@ -155,8 +162,12 @@ export async function interact(session, engine, verb, input, trace) {
     if (command === 'act') {
       const proof = await act(args[0], true);
       receipts.push({ op: args[0].op, ...proof });
+      if (executing && !['read', 'wait_for', 'select_text'].includes(args[0].op) && proof.verified !== false) {
+        await browser.settle();
+      }
       await refresh();
-      if (proof.verified === false) throw Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.');
+      if (proof.verified === false) throw Object.assign(Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.'),
+        { saw: proof.onPage ?? proof, expected: args[0].value ?? { verified: true } });
       return proof;
     }
     if (command === 'locator') {
@@ -172,20 +183,47 @@ export async function interact(session, engine, verb, input, trace) {
         receipts.push({ op: args[1], ...actionNeed(result) });
         if (!result.verified) throw Error(result.need ?? 'Hopper could not verify the action.');
       }
+      if (executing && ['click', 'hover', 'fill', 'selectOption', 'check', 'uncheck'].includes(args[1])) {
+        await browser.settle();
+        await refresh();
+      }
       return result;
     }
     throw Error('Unknown script browser call');
   }
 
   let data;
+  let program;
+  let requests;
+  let guardStop;
   if (verb === 'act') {
     for (const action of input.actions) {
       const result = await measured(() => act(action));
+      const observed = await measured(refresh);
       receipts.push({ op: action?.op, ref: action?.ref, id: action?.id,
-        ...result.value, verified: !result.error && result.value?.verified !== false,
-        error: result.error ?? result.value?.error });
-      await refresh();
+        ...result.value, verified: !result.error && !observed.error && result.value?.verified !== false,
+        error: result.error ?? observed.error ?? result.value?.error,
+        timing: { dispatch: result.timing, observe: observed.timing } });
       if (receipts.at(-1).verified === false) break;
+    }
+  } else if (executing) {
+    const capture = browser.captureRequests();
+    try {
+      program = await executeProgram({ code: input.code, browser, current, refresh, controls: () => session.controls, scriptCall,
+        audit: async () => {
+          const audit = await engine.audit(session);
+          if (!audit.verified || audit.writesReleased > auditBefore.writesReleased ||
+              session.target.benchmark && audit.writeAttempts > auditBefore.writeAttempts ||
+              audit.blockedClicks > auditBefore.blockedClicks || audit.blockedFormSubmits > auditBefore.blockedFormSubmits) {
+            guardStop = Error('The browser guard refused the action');
+            throw guardStop;
+          }
+        } });
+      data = program.result;
+      if (program.failed) receipts.push({ op: verb, ...program.failed, verified: false });
+      await refresh();
+    } finally {
+      requests = capture();
     }
   } else {
     const result = await measured(() => verb === 'code' ? runBrowserCode(input.code, scriptCall, () => ({
@@ -205,13 +243,18 @@ export async function interact(session, engine, verb, input, trace) {
       .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
   const visits = browser.visits();
   const failed = !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || needs.length > 0 ||
+    (executing && (guardStop || guard.writesReleased > 0)) ||
     receipts.some(r => r.verified === false);
-  const result = { receipts, needs, guard, diff: mcpDiff(before, after), view: after.changed(before) || (failed ? after.text : ''),
+  const result = { receipts, needs, guard, diff: mcpDiff(before, after),
+    view: executing ? failed ? current(true).text : '' : after.changed(before) || (failed ? after.text : ''),
     url: after.url, result: data, visits, failed,
+    ...(executing && { statements: program.statements, failure: program.failed, assertions: program.assertions,
+      requests, startUrl: before.url }),
     timing: start() };
-  if (verb === 'act' || verb === 'code') {
+  if (verb === 'act' || verb === 'code' || executing) {
     await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts,
-      visited: visits.map(({ url, title }) => ({ url, title })), diff: result.diff, timing: result.timing });
+      visited: visits.map(({ url, title }) => ({ url, title })), diff: result.diff, timing: result.timing,
+      ...(executing && { statements: program.statements, requests }) });
   }
   return { ...result, safety };
 }
