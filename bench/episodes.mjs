@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import Ajv from 'ajv';
+import { agentClaim, resultForReceipt } from './reliability/outcome.mjs';
 
 const ajv = new Ajv({ strict: false });
 
@@ -9,7 +10,8 @@ function reply(value, isError = false, images = []) {
 }
 
 export function episodeBatch({ episodes, worker, prepare, record, evaluate, tools, signal,
-  clock = Date.now, limitMs, maxToolCalls, clockAfterReset = false, skipSetupErrors = false, capture = false }) {
+  clock = Date.now, limitMs, maxToolCalls, clockAfterReset = false, skipSetupErrors = false, capture = false,
+  inferBudgetAtLimit = false }) {
   const schemas = new Map(tools.map(({ name, inputSchema }) => [
     name, ajv.compile({ ...inputSchema, required: inputSchema.required?.filter(key => key !== 'sessionId') }),
   ]));
@@ -21,26 +23,36 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
     return next;
   }
 
-  async function submit(at, answer) {
+  function save(episode, data, claim = null) {
+    return record(episode, { ...data, ...resultForReceipt(data, claim) });
+  }
+
+  async function submit(at, { answer, status, reason } = {}) {
     const episode = active;
     active = undefined;
     clearTimeout(episode.timer);
     const cutoff = Math.min(at, episode.deadline);
     const taskMs = cutoff - episode.startedAt;
+    const timedOut = at >= episode.deadline;
+    const exhausted = episode.budgetRefused || inferBudgetAtLimit && episode.toolCalls >= maxToolCalls;
+    const claim = timedOut ? { status: 'timeout', reason: 'Episode time limit reached.' } :
+      !status && exhausted ? { status: 'budget', reason: 'Tool call limit reached.' } :
+      agentClaim(answer, { status, reason });
     let result;
     try {
-      const metadata = await worker.request('submit', { cutoff, timedOut: at >= episode.deadline });
+      const metadata = await worker.request('submit', { cutoff, timedOut });
       result = await evaluate(metadata, taskMs, answer, episode);
     } catch (error) {
-      if (capture) await record(episode, { score: null, answer, taskMs, toolCalls: episode.toolCalls,
-        outcome: 'checker_error', evaluation: { error: error.message } });
-      throw error;
+      await save(episode, { score: null, answer, taskMs, toolCalls: episode.toolCalls,
+        outcome: 'checker_error', evaluation: { error: error.message } }, claim);
+      complete++;
+      return { score: null, error: error.message };
     }
     const { score, evaluation } = result;
-    await record(episode, {
+    await save(episode, {
       score, answer, evaluation, taskMs, toolCalls: episode.toolCalls,
-      outcome: at >= episode.deadline ? 'timeout' : 'submitted',
-    });
+      outcome: timedOut ? 'timeout' : claim.status === 'budget' ? 'budget' : 'submitted',
+    }, claim);
     complete++;
     return score === null ? { score, error: evaluation.error } : { score };
   }
@@ -68,7 +80,7 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
       });
     } catch (error) {
       if (capture || skipSetupErrors && !signal.aborted) {
-        await record(episode, { score: null, outcome: 'setup_error', evaluation: { error: error.message } });
+        await save(episode, { score: null, outcome: 'setup_error', evaluation: { error: error.message } });
       }
       if (!skipSetupErrors || signal.aborted) throw error;
       index++;
@@ -98,14 +110,17 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
     const episode = active;
     const valid = schemas.get(name)?.(args);
     if (valid && name === 'bench_next' && !episode) return next();
-    if (valid && name === 'bench_submit' && episode) return reply(await submit(at, args.answer));
+    if (valid && name === 'bench_submit' && episode) return reply(await submit(at, args));
     let response;
     let executed = false;
     try {
       if (!valid) response = reply('Use a benchmark tool and arguments that match its schema.', true);
       else if (!episode) response = reply('Call bench_next to start the next episode.', true);
       else if (name === 'bench_next') response = reply('Call bench_submit before starting another episode.', true);
-      else if (episode.toolCalls >= maxToolCalls) response = reply('The tool call limit was reached. Call bench_submit.', true);
+      else if (episode.toolCalls >= maxToolCalls) {
+        episode.budgetRefused = true;
+        response = reply('The tool call limit was reached. Call bench_submit with status "budget".', true);
+      }
       else {
         executed = true;
         episode.toolCalls++;
@@ -136,7 +151,7 @@ export function episodeBatch({ episodes, worker, prepare, record, evaluate, tool
       if (episode) clearTimeout(episode.timer);
       try {
         if (capture && episode) {
-          await record(episode, { score: null, outcome: 'abandoned', toolCalls: episode.toolCalls,
+          await save(episode, { score: null, outcome: 'abandoned', toolCalls: episode.toolCalls,
             evaluation: { error: failure?.message ?? signal.reason?.message ?? 'The model exited before grading the episode.' } });
         }
       } finally {

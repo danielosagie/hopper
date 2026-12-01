@@ -12,6 +12,8 @@ import { poll } from './audit.mjs';
 import { origin, tasks as tunedTasks, data } from './tasks.mjs';
 import { swapReady } from '../../src/timing.mjs';
 import { writeSummary } from './heldout-h12/write-origin.mjs';
+import { agentClaim, episodeResult } from '../reliability/outcome.mjs';
+import { scoreWeb } from '../reliability/web-score.mjs';
 
 const { values } = parseArgs({ options: {
   directory: { type: 'string' }, chromium: { type: 'string' }, jobs: { type: 'string', default: String(Math.min(6, availableParallelism())) },
@@ -164,7 +166,8 @@ async function trial(row) {
     await runAgent(socket);
   } catch (error) {
     const reason = workerErrors.match(/^Error: (.*)$/m)?.[1] ?? error.message;
-    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason };
+    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason,
+      ...episodeResult({ score: null, reason }) };
     await recordResult(result);
     console.log(phase, task.id, tool, repeat, result.status, result.reason);
   } finally {
@@ -246,6 +249,22 @@ async function trial(row) {
       answer: final?.result ?? null,
       ...(final?.permission_denials?.length && { deniedTools: final.permission_denials.map(item => item.tool_name) }),
     };
+    const scored = scoreWeb({ row: { task: task.id, trial: task, formSuite: Boolean(h12) }, events }, answer);
+    if (!h12) {
+      result.strictSuccess = result.success;
+      result.success = scored.score === 1;
+      result.reason = scored.evaluation.reason;
+    }
+    const capped = result.status === 'error_max_turns';
+    const claim = capped ? { status: 'budget', reason: 'Model turn limit reached.' } :
+      result.status === 'completed' ? agentClaim(answer) : null;
+    Object.assign(result, episodeResult({
+      claim,
+      score: claim ? scored.score : null,
+      reason: claim ? scored.evaluation.taskReason ?? scored.evaluation.reason : result.status,
+      writesReleased: scored.evaluation.writesReleased,
+      attempted: scored.evaluation.attempts.length,
+    }));
     if (tool === 'hopper') {
       const dbPath = join(path, 'hopper', 'runs.sqlite');
       result.reportedCache = events.filter(event => event.cache).map(event => event.cache);

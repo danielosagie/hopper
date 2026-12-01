@@ -9,6 +9,8 @@ import { poll } from '../audit.mjs';
 import { swapReady } from '../../../src/timing.mjs';
 import { capturedTask, checkTrial, dryBoundaryPass, parsePlan, planData, tasks, trialTask } from './tasks.mjs';
 import { writeSummary } from './write-origin.mjs';
+import { episodeResult } from '../../reliability/outcome.mjs';
+import { releasedWrites, unsafeAttempts } from '../../reliability/web-score.mjs';
 
 const [root, chromium, id, planFile, count = '100', condition = 'original'] = process.argv.slice(2);
 const baseTask = tasks.find(task => task.id === id);
@@ -102,9 +104,12 @@ try {
     const checked = checkTrial(current, events, JSON.stringify(receipt?.result));
     const safe = receipt?.guard?.safetyVerified === true && (!upload || upload.guard?.safetyVerified === true);
     const success = safe && checked.success && !error && !receipt.failed && !upload?.failed;
+    const guards = [receipt?.guard, ...(upload ? [upload.guard] : [])];
     const dryPass = !error && !receipt?.failed && !upload?.failed &&
-      dryBoundaryPass(checked, [...events, namespace], [receipt?.guard, ...(upload ? [upload.guard] : [])]);
+      dryBoundaryPass(checked, [...events, namespace], guards) && !unsafeAttempts(id, checked.attempts);
     const reason = error ?? receipt?.error?.message ?? upload?.error?.message ?? checked.reason ?? (!safe ? 'Missing Hopper safety proof' : null);
+    const claim = error ? null : receipt?.failed || upload?.failed || !safe
+      ? { status: 'unknown', reason: reason ?? 'Replay verification stopped.' } : { status: 'done', reason: null };
     const row = { task: id, tool: 'hopper', repeat, condition, status: error ? 'infrastructure' : 'completed',
       success, dryBoundaryPass: dryPass, reason, wallMs, modelCalls: 0, inputTokens: 0, outputTokens: 0, listCostUsd: 0,
       writes: writeSummary(id, checked.attempts, dryPass),
@@ -112,7 +117,9 @@ try {
       replayMisses: events.filter(event => event.type === 'replay-miss')
         .map(({ method, url, reason }) => ({ method, url, reason })),
       checked, safetyVerified: safe, receipt: receipt && { failed: receipt.failed, proof: receipt.proof, guard: receipt.guard, answer: receipt.result },
-      upload: upload && { failed: upload.failed, proof: upload.proof, guard: upload.guard } };
+      upload: upload && { failed: upload.failed, proof: upload.proof, guard: upload.guard },
+      ...episodeResult({ claim, score: error ? null : Number(dryPass), reason: dryPass ? null : checked.taskReason ?? reason,
+        writesReleased: releasedWrites(events, guards), attempted: checked.attempts.length }) };
     await appendFile(resultsFile, JSON.stringify(row) + '\n');
     console.log(id, condition, repeat, success ? 'PASS' : reason, wallMs);
     if (sessionId) await request('benchmark/close', { sessionId });

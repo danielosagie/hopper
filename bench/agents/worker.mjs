@@ -15,11 +15,16 @@ import { apps, openReplay } from './replay.mjs';
 import { robotsAdmission } from '../../src/robots.mjs';
 import { openNetworkReplay } from './heldout-h12/network-replay.mjs';
 import { showLocalResume, observeLocalResume, waitForResumeSetup } from './heldout-h12/greenhouse-resume.mjs';
+import { checkedMutation, installMutation } from '../reliability/mutate-fixture.mjs';
+import { geometryScene } from '../reliability/geometry-page.mjs';
+import { visibleState } from '../reliability/dom-state.mjs';
 
 const [tool, task, directory, dependencies, replayDirectory, chrome, socketPath, suite, mode] = process.argv.slice(2);
 const { fixture } = await import(suite ? './' + suite + '/fixtures.mjs' : './fixtures.mjs');
 const h12 = suite === 'heldout-h12' ? await import('./heldout-h12/tasks.mjs') : undefined;
 const h12Task = h12?.tasks.find(entry => entry.id === task);
+const experiment = tool === 'hopper' && ['mutation-replay', 'geometry-eval'].includes(mode);
+let mutation, experimentUrl, delayRecorded;
 const root = fileURLToPath(new URL('../../', import.meta.url));
 process.chdir(directory);
 const nodeModules = tool === 'hopper' ? undefined : await realpath(join(dependencies, 'node_modules'));
@@ -95,6 +100,13 @@ async function main() {
   const offline = recorded && openNetworkReplay(replayDirectory, recorded, record);
   const localResume = offline && tool === 'hopper' && task === 'greenhouse' && ['learn', 'replay'].includes(mode);
   const formOrigin = h12Task && new URL(captured.status?.[task]?.entry ?? h12Task.path).origin;
+  async function delayDocument(url) {
+    if (mutation?.kind !== 'delay' || delayRecorded || url !== experimentUrl) return;
+    delayRecorded = true;
+    const started = performance.now();
+    await delay(mutation.enableAtMs);
+    record({ type: 'fixture-mutation', task, id: mutation.id, kind: 'delay', before: 0, after: performance.now() - started });
+  }
   async function serve(request, response) {
     const tls = request.socket.encrypted;
     const url = new URL(request.url, tls ? apps.photopea.source : 'http://' + request.headers.host);
@@ -108,6 +120,7 @@ async function main() {
     }
     try {
       const mirror = tls ? new URL(url.pathname + url.search, apps.photopea.mirror) : url;
+      if (request.headers['sec-fetch-dest'] === 'document') await delayDocument(url.href);
       const source = !tls && url.origin === apps.photopea.mirror && url.pathname === '/photopea/' ? photopea() :
         await fixture(mirror) ?? await replay(mirror.origin === apps.excalidraw.mirror && mirror.pathname === '/excalidraw/' ?
           new URL('/', mirror) : mirror);
@@ -176,7 +189,10 @@ async function main() {
       const url = new URL(raw);
       if (url.origin === apps.photopea.source) return replay(new URL(url.pathname + url.search, apps.photopea.mirror));
     };
-    const archive = offline ?? (https && { async read(method, url) {
+    const archive = offline ? { ...offline, async read(method, url) {
+      if (method === 'GET') await delayDocument(url);
+      return offline.read(method, url);
+    } } : (https && { async read(method, url) {
       if (!['GET', 'HEAD'].includes(method)) return;
       const resource = await photopeaReplay(url);
       if (resource) return { status: 200, headers: { 'content-type': resource.type },
@@ -191,10 +207,14 @@ async function main() {
         return archive && await photopeaReplay(url) ? { replay: true } : admit(url);
       },
       browser: () => playwrightBrowser({ startupTimeout: 150000, archive,
-        ...(localResume && {
-          preparePage: ({ context }) => context.addInitScript(showLocalResume),
-          replayReady: page => waitForResumeSetup(page, offline),
-        }) }) });
+        ...((localResume || experiment) && { async preparePage({ context }) {
+          if (localResume) await context.addInitScript(showLocalResume);
+          if (mutation && mutation.kind !== 'delay') {
+            await context.addInitScript(installMutation, { task, origin: new URL(experimentUrl).origin, mutation });
+          }
+        } }),
+        ...(localResume && { replayReady: page => waitForResumeSetup(page, offline) }),
+      }) });
     command = process.execPath;
     args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
     env = { HOPPER_URL: server.url, HOPPER_HOME: stateDirectory };
@@ -278,9 +298,35 @@ async function main() {
   const input = createInterface({ input: channel, crlfDelay: Infinity });
   input.on('line', line => {
     const request = JSON.parse(line);
-    if (mode === 'replay' && h12Task && tool === 'hopper' && request.method === 'benchmark/close') {
+    if ((mode === 'replay' && h12Task && tool === 'hopper' || experiment) && request.method === 'benchmark/close') {
       void server.service.closeSession(request.params.sessionId).then(
         () => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: null }) + '\n'),
+        error => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message: error.message } }) + '\n'),
+      );
+      return;
+    }
+    if (experiment && request.method === 'benchmark/configure') {
+      let response;
+      try {
+        const url = new URL(request.params.url);
+        if (formOrigin ? url.origin !== formOrigin :
+          url.protocol !== 'http:' || !/^127\.0\.0\.\d+$/.test(url.hostname) || url.port !== '8765') {
+          throw Error('Expected a URL belonging to this offline fixture.');
+        }
+        mutation = request.params.mutation == null ? null : checkedMutation(task, request.params.mutation);
+        experimentUrl = url.href;
+        delayRecorded = false;
+        response = { result: null };
+      } catch (error) { response = { error: { message: error.message } }; }
+      channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, ...response }) + '\n');
+      return;
+    }
+    if (experiment && ['benchmark/readback', 'benchmark/geometry'].includes(request.method)) {
+      const read = request.method === 'benchmark/geometry' ? geometryScene : visibleState;
+      const requested = experimentUrl ? browserAudit.readPage(new URL(experimentUrl).origin, read) :
+        Promise.reject(Error('Configure the offline fixture before reading its state.'));
+      void requested.then(
+        result => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }) + '\n'),
         error => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message: error.message } }) + '\n'),
       );
       return;
