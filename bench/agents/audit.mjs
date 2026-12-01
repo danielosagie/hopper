@@ -116,6 +116,9 @@ export async function audit(record, { watchSubmit = false, archive, intercept = 
       if (typeof message !== 'string') return;
       const target = sessions.get(sessionId);
       if (message.startsWith('H4_FORM:')) record({ type: 'form', target, ...JSON.parse(message.slice(8)) });
+      if (message.startsWith('HOPPER_FIXTURE_MUTATION:')) {
+        try { record({ type: 'fixture-mutation', target, ...JSON.parse(message.slice(24)) }); } catch {}
+      }
       if (['H4_SUBMIT_EVENT', 'H4_SUBMIT_CLICK'].includes(message)) record({ type: 'submit-attempt', target, signal: message });
     }
   });
@@ -125,6 +128,15 @@ export async function audit(record, { watchSubmit = false, archive, intercept = 
   });
   return {
     close: () => socket.close(),
+    async readPage(origin, read, input) {
+      const expression = 'location.origin === ' + JSON.stringify(origin) +
+        ' ? (' + read.toString() + ')(' + JSON.stringify(input ?? null) + ') : null';
+      for (const target of [...sessions.keys()].reverse()) {
+        const reply = await send('Runtime.evaluate', { expression, returnByValue: true }, target).catch(() => null);
+        if (reply?.result?.value != null) return reply.result.value;
+      }
+      return null;
+    },
     async observeForm(id, origin, observe, observeResume) {
       for (const target of sessions.keys()) {
         const expression = `location.origin === ${JSON.stringify(origin)} ?

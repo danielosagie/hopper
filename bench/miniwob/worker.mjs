@@ -7,6 +7,8 @@ import { benchmarkCommitAllowlist } from '../../server/benchmark-navigation.mjs'
 import { hopperToolCall } from '../../cli/mcp.mjs';
 import { connect } from '../../cli/runtime.mjs';
 import { fixture, fixtureHtml } from '../teacher/fixtures.mjs';
+import { visibleState } from '../reliability/dom-state.mjs';
+import { geometryScene } from '../reliability/geometry-page.mjs';
 
 const [checkout, mode] = process.argv.slice(2);
 const synthetic = mode === '--teacher-fixtures';
@@ -49,7 +51,7 @@ await new Promise((resolve, reject) => {
   proxy.listen(0, '127.0.0.1', resolve);
 });
 
-let page, service, callTool, sessionId, deadline;
+let page, service, callTool, sessionId, deadline, episodeTarget;
 const chromium = await playwrightBrowser({
   startupTimeout: 240000,
   benchmark: { origins: [origin], proxyPort: proxy.address().port },
@@ -64,10 +66,12 @@ async function openTrial(directory, task, seed, expiresAt) {
   url = origin + (synthetic ? '/hopper-teacher/' : '/miniwob/') + task + '.html';
   deadline = expiresAt;
   sessionId = page = undefined;
+  episodeTarget = undefined;
   const targets = new Set();
   const target = method => async options => {
     const lease = await chromium[method](options);
     targets.add(lease);
+    episodeTarget = lease;
     return { ...lease, async close() {
       targets.delete(lease);
       await lease.close();
@@ -118,6 +122,36 @@ async function closeTrial() {
   try { await service?.close(); } finally { service = undefined; }
 }
 
+async function geometryAction(action) {
+  if (!service || Date.now() >= deadline || (await metadata()).done) throw Error('No active MiniWoB++ episode.');
+  if (action.op === 'click' || action.op === 'drag') {
+    const result = await invoke({ name: 'hopper_act', arguments: action });
+    if (result.isError) throw Error(result.content[0]?.text ?? 'Geometry action failed.');
+    return JSON.parse(result.content[0].text);
+  }
+  if (action.op !== 'pointerPath' || !Array.isArray(action.points) || action.points.length < 2 || action.points.length > 65) {
+    throw Error('Provide a bounded pointer path.');
+  }
+  const size = page.viewportSize();
+  for (const { x, y } of action.points) {
+    if (![x, y].every(Number.isFinite) || x < 0 || x >= size.width || y < 0 || y >= size.height) {
+      throw Error('Pointer path leaves the viewport.');
+    }
+  }
+  const allowed = await page.evaluate(points => points.every(({ x, y }) =>
+    document.elementFromPoint(x, y)?.closest('svg,canvas')), action.points);
+  if (!allowed) throw Error('Pointer path must stay on a drawing surface.');
+  const [start, ...points] = action.points;
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  try {
+    for (const { x, y } of points) await page.mouse.move(x, y);
+  } finally {
+    await page.mouse.up();
+  }
+  return { guard: { writesReleased: (await episodeTarget.audit()).writesReleased } };
+}
+
 async function metadata() {
   return page.evaluate(() => ({
     done: WOB_DONE_GLOBAL, env_reward: WOB_REWARD_GLOBAL,
@@ -145,10 +179,11 @@ async function finishTrial(cutoff, timedOut) {
       return { saved: savedAt <= cutoff ? saved : null, savedAt };
     }
     const state = await metadata();
+    const { writesReleased } = await episodeTarget.audit();
     const { endedAt, ...reward } = state;
-    if (endedAt <= cutoff) return reward;
+    if (endedAt <= cutoff) return { ...reward, writesReleased };
     if (timedOut) {
-      return page.evaluate(() => {
+      const timed = await page.evaluate(() => {
         // Use the same terminal event as Farama's timer if the browser has not run it yet.
         if (!WOB_DONE_GLOBAL) core.endEpisode(-1, false, 'timed out');
         if (WOB_REWARD_REASON === 'timed out') {
@@ -157,8 +192,9 @@ async function finishTrial(cutoff, timedOut) {
         }
         return { done: false, raw_reward: 0, env_reward: 0, reason: null };
       });
+      return { ...timed, writesReleased };
     }
-    return { done: false, raw_reward: 0, env_reward: 0, reason: null };
+    return { done: false, raw_reward: 0, env_reward: 0, reason: null, writesReleased };
   } finally { await closeTrial(); }
 }
 
@@ -183,6 +219,10 @@ process.on('message', message => {
         case 'next': value = await openTrial(directory, task, seed, deadline); break;
         case 'submit': value = await finishTrial(cutoff, timedOut); break;
         case 'call': value = await invoke(message.params); break;
+        case 'readback': value = await page.evaluate(visibleState); break;
+        case 'guard': value = await episodeTarget.audit(); break;
+        case 'geometry': value = await page.evaluate(geometryScene); break;
+        case 'geometryAction': value = await geometryAction(message.params); break;
         case 'discard': await closeTrial(); break;
         default: throw Error('Unknown MiniWoB++ worker method.');
       }
