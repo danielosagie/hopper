@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { spawn, execFile } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
-import { createInterface } from 'node:readline';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -12,6 +11,7 @@ import { agentInstructions, modelSpec, runChatModel } from '../../cli/agent-mode
 import { hostPressure } from '../../src/timing.mjs';
 
 import { codexBenchmarkHome } from '../codex.mjs';
+import { browser, evaluator } from './runtime.mjs';
 import { batchSize, benchmarkTools, episodeBatch, episodeMaxMs, maxToolCalls } from './episodes.mjs';
 
 const here = name => fileURLToPath(new URL(name, import.meta.url));
@@ -53,64 +53,6 @@ const exists = path => stat(path).then(() => true, error => {
   throw error;
 });
 
-function browser() {
-  const child = spawn('unshare', ['-Urn', 'sh', '-c', 'ip link set lo up && exec "$@"', 'miniwob',
-    process.execPath, here('worker.mjs'), checkout],
-  { stdio: ['ignore', 'ignore', 'inherit', 'ipc'] });
-  let replyId = 0;
-  let close;
-  const pending = new Map();
-  const opened = new Promise((resolve, reject) => {
-    function fail(error) {
-      reject(error);
-      for (const { reject } of pending.values()) reject(error);
-      pending.clear();
-    }
-    child.on('message', message => {
-      if (message.ready) return resolve(message);
-      const callback = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) callback?.reject(Error(message.error));
-      else callback?.resolve(message.value);
-    });
-    child.once('error', fail);
-    child.once('exit', (code, signal) => fail(Error('MiniWoB++ worker exited ' + (code ?? signal) + '.')));
-  });
-  opened.catch(() => {});
-  let exited = false;
-  const closed = new Promise(resolve => child.once('close', () => { exited = true; resolve(); }));
-  const ready = Promise.race([opened, sleep(250000, undefined, { ref: false }).then(() => { throw Error('Chromium did not start.'); })]);
-  return {
-    opened: ready,
-    available: () => !exited && child.connected,
-    request(method, params) {
-      const id = ++replyId;
-      let timer;
-      return new Promise((resolve, reject) => {
-        timer = setTimeout(() => {
-          pending.delete(id);
-          child.kill('SIGKILL');
-          reject(Error('MiniWoB++ worker timed out during ' + method + '.'));
-        }, episodeMaxMs);
-        pending.set(id, { resolve, reject });
-        child.send({ id, method, params }, error => {
-          if (!error) return;
-          pending.delete(id);
-          reject(error);
-        });
-      }).finally(() => clearTimeout(timer));
-    },
-    close() {
-      if (!close) {
-        if (child.connected) child.send({ method: 'close' }, () => {});
-        const timer = setTimeout(() => child.kill('SIGKILL'), 15000);
-        close = closed.finally(() => clearTimeout(timer));
-      }
-      return close;
-    },
-  };
-}
-
 const models = values.model.map(spec => ({ ...modelSpec(spec), spec }));
 if (new Set(models.map(({ provider, name }) => provider + '/' + name)).size !== models.length) throw Error('Supply each model once.');
 const selected = new Set(values['only-model'] ?? values.model);
@@ -118,47 +60,6 @@ if ([...selected].some(spec => !values.model.includes(spec))) throw Error('Every
 const specs = models.filter(model => selected.has(model.spec));
 const tasks = values.smoke ? [{ task: 'click-button', type: 'smoke' }] : sample.tasks;
 if (values.smoke && sample.tasks.some(row => row.task === tasks[0].task)) throw Error('Use an unscored smoke task.');
-
-function evaluator() {
-  const child = spawn(python, [here('evaluate.py'), join(checkout, 'miniwob/reward.py')],
-    { stdio: ['pipe', 'pipe', 'inherit'] });
-  const pending = new Map();
-  let sequence = 0, stopped;
-  const fail = error => {
-    stopped = error;
-    for (const { reject } of pending.values()) reject(error);
-    pending.clear();
-  };
-  child.on('error', fail);
-  child.stdin.on('error', fail);
-  const closed = new Promise(resolve => child.on('close', code => {
-    fail(Error('The Farama reward process stopped with exit ' + code + '.'));
-    resolve();
-  }));
-  createInterface({ input: child.stdout }).on('line', line => {
-    try {
-      const { id, reward } = JSON.parse(line);
-      const reply = pending.get(id);
-      pending.delete(id);
-      if ([-1, 0, 1].includes(reward)) reply?.resolve(reward);
-      else reply?.reject(Error('Farama returned an invalid binary reward.'));
-    } catch (error) { fail(error); }
-  });
-  return {
-    score(metadata) {
-      if (stopped) return Promise.reject(stopped);
-      return new Promise((resolve, reject) => {
-        const id = ++sequence;
-        pending.set(id, { resolve, reject });
-        child.stdin.write(JSON.stringify({ id, metadata }) + '\n');
-      });
-    },
-    close() {
-      child.stdin.end();
-      return closed;
-    },
-  };
-}
 
 async function cacheEntries(directory) {
   const database = join(directory, 'runs.sqlite');
@@ -236,11 +137,11 @@ const instructions = agentInstructions.replace('the seven Hopper browser tools',
   '\nThis benchmark is a batch. Call bench_next first. Read its instruction and first view, then work on that episode. ' +
   'Use the current episode only. Call bench_submit when done or blocked. Call bench_next again and repeat until it says Batch complete. ' +
   'Use tool calls for every submission. Give a final response only after the batch completes.';
-const judge = evaluator();
+const judge = evaluator(python, checkout);
 
 async function runBatch(model, phase, episodes, lane) {
   await hostReady();
-  if (!lane.worker?.available()) lane.worker = browser();
+  if (!lane.worker?.available()) lane.worker = browser(checkout);
   const worker = lane.worker;
   await worker.opened;
   const startedAt = new Date().toISOString();
