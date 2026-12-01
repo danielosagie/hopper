@@ -24,7 +24,7 @@ const methods = { hopper_see: 'see', hopper_act: 'act', hopper_screenshot: 'scre
 const required = { hopper_see: [], hopper_act: ['window', 'op'], hopper_screenshot: [], hopper_point: ['window', 'label'] };
 const descriptions = {
   hopper_see: 'Read the desktop view. Use focus to filter it or since for changes.',
-  hopper_act: 'Act on a numbered control using one of its typed actions. Use absolute screenshot coordinates only for visual controls, and press for a key.',
+  hopper_act: 'Act on a numbered control using one of its listed actions. Fill replaces its complete text. Press sends a window shortcut with no control id.',
   hopper_screenshot: 'Capture the window, or specify a region in absolute pixels. The response gives the origin.',
   hopper_point: 'Find a native control by label or ground a label in a crop. With driving-model vision pass at in crop-relative pixels to give the control a number.',
 };
@@ -46,11 +46,19 @@ export function withDesktopTools(browser) {
 }
 
 export function desktopCall(session, name, args) {
-  if (!validations.get(name)?.(args)) throw Error('Check the desktop tool name and arguments.');
+  const validate = validations.get(name);
+  if (!validate) throw Error('Choose a listed desktop tool.');
+  if (!validate(args)) throw Error(validate.errors.map(({ instancePath, message, params }) =>
+    [instancePath || name, message, params.additionalProperty].filter(Boolean).join(' ')).join('. '));
   return session.call(methods[name], args);
 }
 
 export async function desktopToolReply(session, name, args) {
   try { return desktopReply(await desktopCall(session, name, args)); }
-  catch (error) { return { ...desktopReply({ error: error.message }), isError: true }; }
+  catch (error) {
+    const { recover: next, candidates } = error;
+    const recover = next && args.target === 'desktop'
+      ? { ...next, arguments: { ...next.arguments, target: 'desktop' } } : next;
+    return { ...desktopReply({ error: error.message, recover, candidates }), isError: true };
+  }
 }

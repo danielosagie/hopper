@@ -17,6 +17,7 @@ export class DesktopView {
   constructor() {
     this.ids = new Map();
     this.window = undefined;
+    this.controls = new Map();
   }
 
   id(key) {
@@ -28,10 +29,11 @@ export class DesktopView {
     if (!raw.window) throw Error('Open a window launched by Hopper.');
     if (raw.window !== this.window) {
       this.ids.clear();
+      this.controls.clear();
       this.window = raw.window;
     }
     const candidates = [];
-    const occurrences = new Map();
+    const groups = new Map();
     const visit = (nodes, ancestry, group) => {
       for (const node of nodes) {
         const { role, token, automationId, states = [], children = [] } = node;
@@ -49,9 +51,11 @@ export class DesktopView {
         const hasValue = value !== undefined && value !== '';
         const opaque = node.opaque || ['canvas', 'custom'].includes(role) && !children.length;
         if (!wrapper && (actions.length || opaque || textRoles.has(role) && (label || hasValue))) {
-          occurrences.set(semanticKey, (occurrences.get(semanticKey) ?? 0) + 1);
           const region = relevantBounds && (opaque || !label && actions.length && !['edit', 'textarea'].includes(role));
-          candidates.push({ role, label, value, states, actions, token, bounds: relevantBounds, group, semanticKey, region });
+          const row = { role, label, value, states, actions, token, bounds: relevantBounds, group, region };
+          if (!groups.has(semanticKey)) groups.set(semanticKey, []);
+          groups.get(semanticKey).push(row);
+          candidates.push(row);
         }
         visit(children, path, wrapper && label && role !== 'window' ? label : group);
       }
@@ -59,21 +63,45 @@ export class DesktopView {
     visit(raw.tree, [], '');
     const rows = [];
     const regions = [];
-    for (const { semanticKey, region, ...row } of candidates) {
-      const duplicate = occurrences.get(semanticKey) > 1;
-      if (duplicate && row.token == null) continue;
-      const id = this.id(duplicate ? JSON.stringify([semanticKey, row.token]) : semanticKey);
+    for (const [key, group] of groups) this.assignIds(key, group);
+    for (const { id, region, ...row } of candidates) {
+      if (id === undefined) continue;
       rows.push({ ...row, id });
       if (region) regions.push({ id, bounds: row.bounds });
       if (rows.length === MAX_ROWS) break;
     }
     return { ...raw, rows, regions };
   }
+
+  assignIds(key, rows) {
+    const previous = this.controls.get(key) ?? [];
+    const used = new Set();
+    const assign = (row, slot) => {
+      row.id = slot.id;
+      used.add(slot.id);
+    };
+    for (const row of rows) {
+      const slot = row.token == null ? undefined : previous.find(item => item.token === row.token);
+      if (slot && !used.has(slot.id)) assign(row, slot);
+    }
+    // Duplicate labels can survive replacement only when their locations identify them.
+    const position = row => row.bounds && JSON.stringify(row.bounds);
+    for (const row of rows) {
+      if (row.id !== undefined) continue;
+      const box = position(row);
+      const matches = box && previous.filter(slot => !used.has(slot.id) && position(slot) === box);
+      if (matches?.length === 1 && rows.filter(item => position(item) === box).length === 1) assign(row, matches[0]);
+      else if (rows.length === 1 && previous.length === 1 && row.label) assign(row, previous[0]);
+      else if (rows.length === 1 || row.token != null) row.id = this.id(JSON.stringify(['control', this.ids.size]));
+    }
+    this.controls.set(key, rows.filter(row => row.id !== undefined).map(({ id, token, bounds }) => ({ id, token, bounds })));
+  }
+
 }
 
 export function renderRows(rows) {
   return rows.map(({ id, role, label, value, states, actions, group }) =>
-    [id, role, label, value === undefined || value === '' || value === label ? '' : '= ' + JSON.stringify(String(value).slice(0, 360)),
+    [id, role, label || (actions?.length ? '(unlabeled)' : ''), value === undefined || value === '' || value === label ? '' : '= ' + JSON.stringify(String(value).slice(0, 360)),
       states?.length ? '[' + states.join(' ') + ']' : '', actions?.length ? '(' + actions.join(', ') + ')' : '',
       group ? 'in ' + group : ''].filter(Boolean).join(' ')).join('\n');
 }

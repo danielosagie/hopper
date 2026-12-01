@@ -217,7 +217,13 @@ sealed class Observer : IDisposable {
             if (scroll.VerticallyScrollable) row["scroll"] = scroll.VerticalScrollPercent;
         }
         if (actions.Count == 0 && (role == "button" || role == "menuitem")) actions.Add("click");
-        if (value is string) value = Trim((string)value, 8192);
+        if (value is string) {
+            var text = NormalizeText((string)value);
+            // The RichEdit text pattern includes the final paragraph marker.
+            if (app == "wordpad" && EditorElement(element) && text.EndsWith("\n"))
+                text = text.Substring(0, text.Length - 1);
+            value = Trim(text, 8192);
+        }
         if (value != null) row["value"] = value;
         if (app == "paint" && (info.ClassName == "MSPaintView" || info.ClassName == "AfxFrameOrView140u" ||
                 ((role == "pane" || role == "custom") && info.Name == "Canvas"))) row["opaque"] = true;
@@ -462,8 +468,14 @@ sealed class Observer : IDisposable {
 
     string HashFile() {
         if (file == null || !File.Exists(file)) return null;
-        using (var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-        using (var hash = SHA256.Create()) return Convert.ToBase64String(hash.ComputeHash(input));
+        try {
+            using (var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var hash = SHA256.Create()) return Convert.ToBase64String(hash.ComputeHash(input));
+        } catch (IOException error) {
+            var code = error.HResult & 0xffff;
+            if (code != 32 && code != 33) throw;
+            return null;
+        }
     }
 
     bool SaveBackground() {
@@ -491,7 +503,8 @@ sealed class Observer : IDisposable {
                 ((InvokePattern)pattern).Invoke();
                 return "uia-invoke";
             }
-            if (op == "fill" && !(app == "wordpad" && EditorElement(element)) &&
+            if (op == "fill" && !(EditorElement(element) &&
+                    (app == "wordpad" || !Win32.IsForeground(window, owned.Pid))) &&
                     Pattern(element, ValuePattern.Pattern, out pattern)) {
                 GuardPattern();
                 ((ValuePattern)pattern).SetValue(value);
@@ -629,7 +642,7 @@ sealed class Observer : IDisposable {
             }
             if (saving) {
                 var after = HashFile();
-                verified = after != null && after != beforeFile;
+                verified = after != null && beforeFile != null && after != beforeFile;
                 if (verified) proof = new Json { { "fileChanged", true } };
             } else if (expected != null) {
                 var after = Read(expected.Element, expected.Token);
@@ -647,7 +660,6 @@ sealed class Observer : IDisposable {
                 switch (op) {
                 case "fill":
                     var actual = NormalizeText(StringValue(after, "value"));
-                    if (app == "wordpad" && actual.EndsWith("\n")) actual = actual.Substring(0, actual.Length - 1);
                     verified = Get(after, "value") is string && actual == NormalizeText(requestedValue);
                     break;
                 case "set": verified = Get(after, "value") != null && Convert.ToDouble(after["value"], CultureInfo.InvariantCulture) ==
