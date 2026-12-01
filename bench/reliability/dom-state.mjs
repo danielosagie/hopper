@@ -1,10 +1,11 @@
 // Run in the independent browser worker. Read rendered controls and text.
-export function visibleState() {
+export function visibleState(options) {
+  const root = options?.root ? document.querySelector(options.root) : document.body;
   const visible = element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible';
   const fields = Object.create(null);
   const ambiguous = new Set();
   const requiredBlanks = [];
-  const controls = document.querySelectorAll('input, textarea, select, [contenteditable=true], [aria-checked], [aria-pressed], [aria-selected]');
+  const controls = root?.querySelectorAll('input, textarea, select, [contenteditable=true], [aria-checked], [aria-pressed], [aria-selected]') ?? [];
   for (const control of controls) {
     if (!visible(control) || ['password', 'hidden', 'file', 'submit', 'button'].includes(control.type)) continue;
     const label = control.getAttribute('aria-label') || [...(control.labels ?? [])]
@@ -18,5 +19,5 @@ export function visibleState() {
     else fields[label] = value;
   }
   for (const label of ambiguous) delete fields[label];
-  return { fields, requiredBlanks, view: (document.body?.innerText ?? '').slice(0, 24000), visits: [location.href] };
+  return { fields, requiredBlanks, view: (root?.innerText ?? '').slice(0, 24000), visits: [location.href] };
 }

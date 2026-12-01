@@ -323,7 +323,9 @@ async function main() {
     }
     if (experiment && ['benchmark/readback', 'benchmark/geometry'].includes(request.method)) {
       const read = request.method === 'benchmark/geometry' ? geometryScene : visibleState;
-      void browserAudit.readPage(new URL(experimentUrl).origin, read).then(
+      const requested = experimentUrl ? browserAudit.readPage(new URL(experimentUrl).origin, read) :
+        Promise.reject(Error('Configure the offline fixture before reading its state.'));
+      void requested.then(
         result => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }) + '\n'),
         error => channel.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, error: { message: error.message } }) + '\n'),
       );
