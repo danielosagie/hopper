@@ -28,9 +28,11 @@ if (!campaign || !l4 || !author || !out || !['freeze', 'audit', 'run'].includes(
 }
 const plans = {
   tables: 'catalog-plan.json',
-  facebook: 'facebook-plan.json',
+  facebook: 'facebook-picker-plan.json',
   lever: 'lever-diagnostic.json',
 };
+// These labels come from the successful L4 run's stored browser views.
+const pickerLabels = { n21: 'Teal Harbor', n29: 'Seats', n35: 'Annual billing' };
 const h13 = join(campaign, 'h13-runs');
 const { webInventory } = await fromCheckout(l4, 'bench/local/web.mjs');
 const { manifest, freeze } = await frozenManifest(campaign, 'web');
@@ -52,7 +54,14 @@ for (const task of Object.keys(sites)) {
     const original = await readJson(join(directory, 'receipt.json'));
     if (original.score !== 1) throw Error('H10b saved plan did not pass: ' + task);
     const path = join(directory, original.remoteJournal);
-    const actions = (await readLines(path)).filter(entry => entry.event === 'action' && entry.pass).map(entry => entry.command);
+    const actions = (await readLines(path)).filter(entry => entry.event === 'action' && entry.pass).map(({ command, evidence }) => {
+      const { ref, ...args } = command.arguments;
+      if (!ref) return command;
+      if (task === 'form-plan-picker') args.label = pickerLabels[ref];
+      else args.label = JSON.parse(evidence).label;
+      if (!args.label) throw Error('Saved run has no stable label for ' + ref);
+      return { ...command, arguments: args };
+    });
     if (!actions.length) throw Error('Saved H10b plan has no actions: ' + path);
     cases.push({ ...row, path, url: new URL(row.trial.path, origin).href, actions, answer: original.answer });
   }
@@ -119,7 +128,7 @@ async function replay(worker, row, mutant, repeat, namespace) {
     await worker.request('benchmark/configure', { url: row.url, mutation: mutant });
     if (row.plan) {
       const code = 'const data = ' + JSON.stringify(planData(row.trial)) + ';\n' + row.plan.code;
-      const reply = await worker.invoke('hopper_code', { url: row.url, code });
+      const reply = await worker.invoke('hopper_execute', { url: row.url, code });
       sessionId = reply.sessionId;
       if (reply.guard) guards.push(reply.guard);
       if (reply.failed) throw Error(reply.body?.error?.message ?? reply.text ?? 'The saved plan stopped.');
@@ -133,7 +142,7 @@ async function replay(worker, row, mutant, repeat, namespace) {
         if (upload.failed || upload.body?.proof?.length !== 1 || !upload.body.proof[0].verified) throw Error('The saved upload failed.');
       }
     } else {
-      const first = await worker.invoke('hopper_see', { url: row.url });
+      const first = await worker.invoke('hopper_see', { url: row.url, deep: false });
       sessionId = first.sessionId;
       if (first.failed || !sessionId) throw Error('Opening the saved-plan fixture failed.');
       for (const command of row.actions) {

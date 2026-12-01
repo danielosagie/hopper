@@ -1,10 +1,10 @@
 export const sites = {
-  tables: { rename: { selector: 'a', match: 'Computers' }, move: { selector: 'a', match: 'Computers' } },
+  tables: { rename: { selector: 'a.category-link span[itemprop=name]', match: 'Computers' }, move: { selector: 'a', match: 'Computers' } },
   facebook: {
     rename: { selector: 'label', match: 'Description' }, move: { selector: 'textarea' },
   },
   lever: {
-    rename: { selector: 'label', match: 'Email' }, move: { selector: 'input[name=email]' },
+    rename: { selector: 'label:has(input[name=email]) .application-label', match: 'Email' }, move: { selector: 'input[name=email]' },
     required: { selector: 'input[name=email]' }, option: { selector: 'select[name="eeo[gender]"] option', match: 'Decline to self-identify' },
   },
   'form-recipient-strip': {
