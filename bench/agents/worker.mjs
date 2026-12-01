@@ -105,7 +105,8 @@ async function main() {
     delayRecorded = true;
     const started = performance.now();
     await delay(mutation.enableAtMs);
-    record({ type: 'fixture-mutation', task, id: mutation.id, kind: 'delay', before: 0, after: performance.now() - started });
+    record({ type: 'fixture-mutation', task, id: mutation.id, kind: 'delay', requestedMs: mutation.enableAtMs,
+      before: 0, after: performance.now() - started });
   }
   async function serve(request, response) {
     const tls = request.socket.encrypted;
@@ -210,7 +211,7 @@ async function main() {
         ...((localResume || experiment) && { async preparePage({ context }) {
           if (localResume) await context.addInitScript(showLocalResume);
           if (mutation && mutation.kind !== 'delay') {
-            await context.addInitScript(installMutation, { task, origin: new URL(experimentUrl).origin, mutation });
+            await context.addInitScript(installMutation, { task, url: experimentUrl, mutation });
           }
         } }),
         ...(localResume && { replayReady: page => waitForResumeSetup(page, offline) }),
