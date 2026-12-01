@@ -114,7 +114,7 @@ async function runBatch(rows, source, worker) {
         if (input.name === 'bench_next' && !stats.firstNextAt) {
           stats.firstNextAt = new Date().toISOString();
           clearTimeout(timer);
-          timer = setTimeout(() => batchAbort.abort(Error('The batch exceeded its time limit.')), rows.length * (episodeMaxMs + 15000));
+          timer = setTimeout(() => batchAbort.abort(Error('The batch exceeded its time limit.')), 120000 + rows.length * (episodeMaxMs + 15000));
         }
         return batch.invoke(input);
       },

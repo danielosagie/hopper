@@ -328,8 +328,11 @@ export function fixtureHtml({ expected, answer, instruction, ...page }) {
 }
 
 export function gradeFixture(config, metadata, answer) {
-  const fieldsMatch = Object.keys(config.expected).every(key =>
-    JSON.stringify(metadata.saved?.[key]) === JSON.stringify(config.expected[key]));
+  const mismatchedFields = Object.keys(config.expected).filter(key =>
+    JSON.stringify(metadata.saved?.[key]) !== JSON.stringify(config.expected[key]));
   const answerMatches = config.answer === undefined || answer?.trim() === config.answer;
-  return { score: Number(fieldsMatch && answerMatches), evaluation: { ...metadata, fieldsMatch, answerMatches } };
+  const fieldsMatch = mismatchedFields.length === 0;
+  const reason = !metadata.saved ? 'no saved state' : !fieldsMatch ? 'saved fields differ' : !answerMatches ? 'answer differs' : null;
+  return { score: Number(fieldsMatch && answerMatches),
+    evaluation: { ...metadata, fieldsMatch, mismatchedFields, answerMatches, reason } };
 }
