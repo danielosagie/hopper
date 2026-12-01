@@ -1,8 +1,9 @@
 import { blockedControl, getSearchUrl, paginationLink, readUrl } from '../src/navigation-guard.mjs';
-import { onNode } from '../src/prove.mjs';
+import { onNode, readControl } from '../src/prove.mjs';
 import { hopperEnv } from '../src/env.mjs';
 import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
+import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
 
 const timeout = 4500;
 const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',
@@ -24,6 +25,7 @@ const describe = node => onNode(node, function () {
 }, [], { isolated: true });
 
 export function interactiveBrowser({ page, root, load, navigation, benchmark, visionModel }) {
+  const settle = browserSettle(page);
   const history = [];
   const visits = [];
   const pendingCanvasEdits = new Set();
@@ -103,7 +105,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       healthy: async () => {
         if (!(await navigation.audit()).verified) throw Error('Browser guard could not be verified');
       }, publicRead: options?.publicRead && !navigation.hasWritten() }, {
-      ...options, settleMs: 230,
+      ...options, settle,
     });
   }
 
@@ -152,6 +154,47 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     if (!quads?.length) throw Error('Target has no visible box');
     const [x1, y1, x2, y2, x3, y3, x4, y4] = quads[0];
     return { x: (x1 + x2 + x3 + x4) / 4, y: (y1 + y2 + y3 + y4) / 4 };
+  }
+
+  async function checkNodePoint(node, point) {
+    const state = await onNode(node, function ({ x, y }) {
+      if (!this.isConnected || this.matches(':disabled') || this.closest('[aria-disabled="true"],[inert]')) return 'disabled';
+      if (window !== window.top) return 'frame';
+      let hit = document.elementFromPoint(x, y);
+      while (hit?.shadowRoot && hit.shadowRoot.elementFromPoint(x, y) !== hit) {
+        const next = hit.shadowRoot.elementFromPoint(x, y);
+        if (!next) break;
+        hit = next;
+      }
+      if (hit !== this && !this.contains(hit)) return 'covered';
+      return 'ready';
+    }, [point], { isolated: true });
+    if (state === 'disabled') throw Error('Target is disabled');
+    if (state === 'covered') throw Error('Target is covered at the click point');
+  }
+
+  async function elementBox(node) {
+    return onNode(node, function () {
+      if (!this.isConnected || !this.getClientRects().length) return null;
+      const { x, y, width, height } = this.getBoundingClientRect();
+      return { x, y, width, height };
+    }, [], { isolated: true });
+  }
+
+  async function canvasPixels(node, region = {}) {
+    const { x = 0, y = 0, width = 32, height = 32 } = region;
+    if (node.tag !== 'canvas' || ![x, y, width, height].every(Number.isSafeInteger) ||
+        x < 0 || y < 0 || width < 1 || height < 1 || width * height > 4096) throw Error('Select a canvas and a region of up to 4096 pixels');
+    return onNode(node, function ({ x, y, width, height }) {
+      if (!this.isConnected || !this.getClientRects().length || x + width > this.width || y + height > this.height) {
+        throw Error('Canvas region is unavailable');
+      }
+      // Drawing into another canvas leaves the application's canvas context alone.
+      const copy = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
+      copy.drawImage(this, x, y, width, height, 0, 0, width, height);
+      const { data } = copy.getImageData(0, 0, width, height);
+      return { x, y, width, height, rgba: Array.from(data) };
+    }, [{ x, y, width, height }], { isolated: true });
   }
 
   async function select(node, value) {
@@ -326,7 +369,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       if (!node || action.dx !== undefined || action.dy !== undefined) await page.mouse.wheel(dx, dy);
       return {};
     }
-    if (node) await onNode(node, function () { this.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, [], { isolated: true });
+    if (node) await node.session.send('DOM.scrollIntoViewIfNeeded', { backendNodeId: node.backend });
     const start = at ?? (node && await box(node));
     if (!start) throw Error('Provide a reference or viewport coordinates');
     await checkPoint(start.x, start.y);
@@ -335,8 +378,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return {};
     }
     if (op === 'click' && node && node.tag !== 'canvas') {
+      await checkNodePoint(node, start);
       const need = await navigation.activate(() => page.mouse.click(start.x, start.y),
-        { navigationExpected: Boolean(target?.href || target?.submit) });
+        { navigationExpected: Boolean(target?.href || target?.submit), settle });
       return need ? { need, label: target?.label, verified: false } : {};
     }
     if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
@@ -345,7 +389,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     const need = await navigation.activate(async () => {
       result = await vision().act({ op, at: start, ...(to && { dx: to.x - start.x, dy: to.y - start.y }),
         check: { minChange: 1 / (64 * 48) } });
-    });
+    }, { settle });
     if (need) return { need, label: target?.label, verified: false };
     return { pixels: result.check.change, verified: result.check.pass, unchanged: result.unchanged };
   }
@@ -445,11 +489,6 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       }
       throw Error('Operation does not match the field');
     }
-    await found.scrollIntoViewIfNeeded({ timeout });
-    const screen = await found.boundingBox({ timeout });
-    if (!screen) throw Error('Locator has no visible bounds');
-    const x = screen.x + screen.width / 2;
-    const y = screen.y + screen.height / 2;
     if (method === 'click' || method === 'hover') {
       const match = await found.evaluate(el => ({
         href: el.closest('a[href]')?.href, rawHref: el.closest('a[href]')?.getAttribute('href'),
@@ -458,6 +497,15 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         button: el.localName === 'button' || el.matches('input[type=button]'),
         label: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || '').trim(),
         attrs: Object.fromEntries(Array.from(el.attributes, a => [a.name, a.value])),
+        point: (() => {
+          if (window.top !== window || el.matches(':disabled') || el.closest('[inert],[aria-disabled="true"]') ||
+              el.getAnimations().some(animation => animation.playState === 'running')) return null;
+          const rect = el.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const hit = el.getRootNode().elementFromPoint(x, y);
+          return hit === el || el.contains(hit) ? { x, y } : null;
+        })(),
       }));
       if (method === 'click' && paginationLink(match.label, match.attrs, match.href, page.url())) {
         return { landing: await goto(match.href, 0, match.label) };
@@ -469,19 +517,26 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       if (!benchmark && method === 'click' && match.href && !['', '#'].includes(match.rawHref)) {
         return { landing: await goto(match.href, 0, match.label) };
       }
-      await checkPoint(x, y);
+      const direct = method === 'click' && match.point;
+      if (!direct) await found.scrollIntoViewIfNeeded({ timeout });
+      const screen = direct || await found.boundingBox({ timeout });
+      if (!screen) throw Error('Locator has no visible bounds');
+      await checkPoint(screen.x + (direct ? 0 : screen.width / 2), screen.y + (direct ? 0 : screen.height / 2));
       if (method === 'hover') {
         await found.hover({ timeout });
         return {};
       }
-      const need = await navigation.activate(() => found.click({ timeout }),
-        { navigationExpected: Boolean(match.href || match.activeForm && match.type === 'submit') });
+      const need = await navigation.activate(() => direct ? page.mouse.click(direct.x, direct.y) : found.click({ timeout }),
+        { navigationExpected: Boolean(match.href || match.activeForm && match.type === 'submit'), settle });
       return need ? { label: match.label, need, verified: false } : benchmark ? { verified: true } : {};
     }
     throw Error('Unsupported locator operation');
   }
 
   return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
+    elementBox, canvasPixels, settle, readField: node => onNode(node, readControl, [], { isolated: true }),
+    requireDry: () => navigation.requireDry?.(),
+    captureRequests: () => captureBrowserRequests(page.context()),
     url: () => page.url(), title: () => page.title(),
     viewport: () => page.viewportSize(),
     waitForLoad: state => page.waitForLoadState(['load', 'networkidle'].includes(state) ? state : 'domcontentloaded', { timeout }),

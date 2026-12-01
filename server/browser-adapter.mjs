@@ -204,7 +204,8 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         const browser = interactive && interactiveBrowser({ page, root, load: readNavigation, benchmark: benchmarkPolicy,
           visionModel: benchmarkPolicy && benchmark.visionModel,
           navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
-            activate: action => navigation.activate(action),
+            activate: (action, options) => navigation.activate(action, options),
+            requireDry: () => navigation.requireDry?.(),
             hasWritten: () => navigation.hasWritten(), isAdmittedFrame: frame => navigation.isAdmittedFrame(frame) } });
         return {
           browser, benchmark: Boolean(benchmarkPolicy),
@@ -212,6 +213,10 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             allowShoppingPage = options.allowShoppingPage ?? interactive;
             navigation = benchmarkPolicy ? await benchmarkNavigation(context, page, benchmarkPolicy) :
               await navigationFence(context, page, root, { archive, ...options, egress, interactive });
+            if (benchmarkPolicy && benchmark.fastAnimations === true) {
+              await root.send('Animation.enable');
+              await root.send('Animation.setPlaybackRate', { playbackRate: 20 });
+            }
             await preparePage?.({ page, context, root });
           },
           readNavigation,

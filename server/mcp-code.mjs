@@ -1,5 +1,7 @@
-const setup = `
-const page = (() => {
+import { compileProgram } from './mcp-program.mjs';
+
+const setup = execute => `
+const { page, hopper } = (() => {
   const send = __hopper;
   const encode = JSON.stringify;
   const decode = JSON.parse;
@@ -22,7 +24,7 @@ const page = (() => {
       'getAttribute', 'field', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption',
       'check', 'uncheck'].map(method => [method, arg => call('locator', spec, method, arg)])),
   });
-  return Object.freeze({
+  const page = Object.freeze({
     ...Object.fromEntries(['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText'].map(method => [method, locator()[method]])),
     click: selector => locator().locator(selector).click(),
     goto: url => call('act', { op: 'goto', url }),
@@ -32,7 +34,7 @@ const page = (() => {
     viewportSize: () => state.viewport && { ...state.viewport },
     title: () => call('title'),
     waitForLoadState: state => call('load', state),
-    waitForTimeout: ms => call('pause', ms),
+    waitForTimeout: ms => call(${execute ? "'settle'" : "'pause'"}, ms),
     act: action => call('act', action),
     keyboard: Object.freeze({
       press: key => call('act', { op: 'press', key }),
@@ -45,44 +47,65 @@ const page = (() => {
       wheel: (dx, dy) => call('act', { op: 'scroll', dx, dy }),
     }),
   });
+  const hopper = Object.freeze(Object.fromEntries(
+    ['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'fill', 'choose', 'check', 'date', 'upload',
+      'goTo', 'settle', 'expect'].map(name => [name, (...args) => call(name, ...args)]),
+  ));
+  return { page, hopper };
 })();
+${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect } = hopper;' : ''}
 delete globalThis.__hopper;
 delete globalThis.__hopperState;
 `;
 
-export async function runBrowserCode(code, dispatch, readState = () => ({})) {
-  if (typeof code !== 'string' || !code.trim() || code.length > 6000) throw Error('Provide a script of up to 6000 characters');
+export async function runBrowserCode(code, dispatch, readState = () => ({}), execution) {
+  const limit = execution ? 12000 : 6000;
+  if (typeof code !== 'string' || !code.trim() || code.length > limit) throw Error('Provide a script of up to ' + limit + ' characters');
+  const program = execution && compileProgram(code);
   const { getQuickJS } = await import('quickjs-emscripten');
   const runtime = (await getQuickJS()).newRuntime();
   runtime.setMemoryLimit(8 * 1024 * 1024);
   runtime.setMaxStackSize(256 * 1024);
-  const deadline = performance.now() + 12000;
+  const deadline = performance.now() + (execution ? 20000 : 12000);
   runtime.setInterruptHandler(() => performance.now() > deadline);
   const vm = runtime.newContext();
   let pending = Promise.resolve();
   let accepting = true;
   let calls = 0;
+  let openCalls = 0;
   const promises = new Set();
   let timer;
   let result;
+  let current;
   try {
+    if (program) {
+      vm.newFunction(program.mark, handle => {
+        const statement = program.statements[vm.getNumber(handle)];
+        if (!statement || execution.statements.length >= 512) throw Error('Program statement limit reached');
+        current = { ...statement, operations: [] };
+        execution.statements.push(current);
+      }).consume(handle => vm.setProp(vm.global, program.mark, handle));
+    }
     vm.newFunction('__hopper', input => {
       const encoded = vm.getString(input);
-      if (++calls > 24 || encoded.length > 7000) throw Error('Script browser-call limit reached');
+      if (++calls > (execution ? 128 : 24) || encoded.length > 7000) throw Error('Script browser-call limit reached');
       const args = JSON.parse(encoded);
       if (!Array.isArray(args)) throw Error('Invalid browser call');
       const reply = vm.newPromise();
       promises.add(reply);
+      const statement = current;
+      openCalls++;
       pending = pending.then(async () => {
         if (!accepting || performance.now() > deadline) return;
         try {
-          const value = await dispatch(...args);
+          const value = await (program ? execution.dispatch(statement, ...args) : dispatch(...args));
           const response = JSON.stringify({ value: value ?? null, state: readState() });
-          if (response.length > 18000) throw Error('Browser response exceeds script limit');
+          if (response.length > (program ? 80000 : 18000)) throw Error('Browser response exceeds script limit');
           if (accepting) vm.newString(response).consume(value => reply.resolve(value));
         } catch (error) {
           if (accepting) vm.newError(String(error.message ?? error).split('\n', 1)[0].slice(0, 300)).consume(value => reply.reject(value));
         }
+        openCalls--;
         if (accepting) {
           const jobs = runtime.executePendingJobs();
           jobs.error?.dispose();
@@ -91,12 +114,15 @@ export async function runBrowserCode(code, dispatch, readState = () => ({})) {
       return reply.handle;
     }).consume(handle => vm.setProp(vm.global, '__hopper', handle));
     vm.newString(JSON.stringify(readState())).consume(handle => vm.setProp(vm.global, '__hopperState', handle));
-    vm.unwrapResult(vm.evalCode(setup)).dispose();
+    vm.unwrapResult(vm.evalCode(setup(Boolean(program)))).dispose();
+    const capture = program ? `const ${program.mark} = globalThis.${program.mark}; delete globalThis.${program.mark};` : '';
+    const source = program ? '"use strict";\n' + program.code : code;
     result = vm.unwrapResult(vm.evalCode(`(async () => {
+      ${capture}
       const encode = JSON.stringify;
-      const result = await (async () => {\n${code}\n})();
+      const result = await (async () => {\n${source}\n})();
       return encode(result === undefined ? null : result);
-    })()`, 'hopper_code.js'));
+    })()`, program ? 'hopper_execute.js' : 'hopper_code.js'));
     const finished = vm.resolvePromise(result);
     const jobs = runtime.executePendingJobs();
     if (jobs.error) vm.unwrapResult(jobs);
@@ -104,6 +130,7 @@ export async function runBrowserCode(code, dispatch, readState = () => ({})) {
       timer = setTimeout(() => reject(Error('Script timed out')), Math.max(1, deadline - performance.now()));
     })]);
     const value = vm.unwrapResult(settled).consume(handle => vm.getString(handle));
+    if (program && openCalls) throw Error('Await each browser operation before returning');
     if (value.length > 12000) throw Error('Script result exceeds 12000 characters');
     return JSON.parse(value);
   } finally {
