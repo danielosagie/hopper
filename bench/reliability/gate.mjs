@@ -9,6 +9,7 @@ import { fromCheckout, frozenManifest, keyFor, readJson, readLines, verifyMiniCh
 const { values } = parseArgs({ options: {
   campaign: { type: 'string' }, l4: { type: 'string' }, checkout: { type: 'string' },
   chromium: { type: 'string' }, out: { type: 'string' }, retries: { type: 'boolean' }, suite: { type: 'string' },
+  'failures-only': { type: 'boolean' },
 } });
 const { campaign, l4, checkout, chromium } = values;
 if (!campaign || !l4 || !checkout || !chromium || !values.out) throw Error('Pass --campaign, --l4, --checkout, --chromium and --out.');
@@ -53,7 +54,8 @@ async function runSuite(suite, openWorker) {
   const client = await remoteClient(sol, false);
   try {
     await client.prepare(AbortSignal.timeout(300_000));
-    const selected = historical.filter(row => row.suite === suite).sort((a, b) => a.score - b.score);
+    const selected = historical.filter(row => row.suite === suite && (!values['failures-only'] || row.score === 0))
+      .sort((a, b) => a.score - b.score);
     for (const row of selected) {
       const previous = authored.get(keyFor(row));
       if (previous && (!values.retries || !previous.error)) continue;
