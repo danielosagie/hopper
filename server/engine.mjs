@@ -10,6 +10,7 @@ import { fingerprint, sections } from '../src/locators.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { badRequest } from './errors.mjs';
 import { fixtureUploads, validPostingFile } from './posting-files.mjs';
+import { deepenView } from './mcp-deep.mjs';
 
 export function describeUrl(url) {
   let parsed;
@@ -65,6 +66,16 @@ async function refresh(session, listeners = false) {
   const observed = await session.target.snapshot(listeners);
   session.observed = observed;
   if (observed.registry) session.registry = new Map(observed.registry);
+  if (session.deep && session.deep.url === session.target.browser?.url()) {
+    for (const node of observed.nodes) {
+      const prior = session.deep.controls.get(node.frame + ':' + node.backend);
+      if (prior) {
+        const { events, ...metadata } = prior;
+        Object.assign(node, metadata);
+        node.events = [...new Set([...node.events, ...events])];
+      }
+    }
+  }
   session.controls = infer(observed, session.registry, {
     focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
   });
@@ -140,9 +151,23 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     async view(session, { refreshPage = true, page = false } = {}) {
       const start = clock();
       if (refreshPage && !session.error) await refresh(session);
+      const browser = session.target.browser;
+      const deep = page?.deep && browser && session.observed && !session.error && await measured(async () => {
+        await deepenView(session.observed);
+        session.controls = infer(session.observed, session.registry, {
+          focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
+        });
+        const controls = new Map();
+        for (const node of session.observed.nodes) {
+          const { deepOptions, hoverOptions, delegatedClick, effect, events } = node;
+          if (deepOptions?.length || hoverOptions?.length || delegatedClick || effect) {
+            controls.set(node.frame + ':' + node.backend, { deepOptions, hoverOptions, delegatedClick, effect, events });
+          }
+        }
+        session.deep = { url: browser.url(), controls };
+      });
       const view = jsonView(session);
       if (page && session.observed) {
-        const browser = session.target.browser;
         const url = browser?.url() ?? session.navigation?.url ?? session.entry.url;
         const { view: compiled } = compilePage(session.observed, url);
         const heading = compiled.heading && '# ' + compiled.heading;
@@ -156,6 +181,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
         }
       }
       if (refreshPage) view.timings = { ...view.timings, view: start() };
+      if (deep) view.timings = { ...view.timings, deep: deep.timing };
       const changed = session.lastView ? diff(session.lastView, session.controls) : '';
       session.lastView = session.controls;
       return { view, diff: changed };

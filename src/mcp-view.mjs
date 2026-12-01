@@ -40,7 +40,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     if (field) {
       const value = field.kind === 'password' ? undefined : field.value;
       const required = 'required' in attrs || attrs['aria-required'] === 'true';
-      const options = field.options?.map(option => typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
+      const options = (field.options?.length ? field.options : node.deepOptions)?.map(option =>
+        typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
       const adjustment = ['button', 'input'].includes(tag) && attrs.type === 'button' &&
         !blockedControl(field.own || field.label, attrs, true);
@@ -95,9 +96,9 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
         continue;
       }
     } else if (landmarks.has(tag) || landmarkRoles.has(role)) {
-      entry = { kind: 'landmark', text: attrs['aria-label'] || '', prefix: role || tag };
-    } else if (buttons.has(tag) || buttons.has(role)) {
-      entry = { kind: 'button', text: text(), prefix: role || tag };
+      entry = { kind: 'landmark', text: attrs['aria-label'] || (node.hoverOptions?.length ? text() : ''), prefix: role || tag };
+    } else if (buttons.has(tag) || buttons.has(role) || node.delegatedClick || node.hoverOptions?.length) {
+      entry = { kind: 'button', text: text(), prefix: role || (buttons.has(tag) ? tag : 'button') };
     } else if (tag === 'canvas') {
       entry = { kind: 'canvas', text: text(), prefix: 'canvas' };
     } else if (prose.has(tag) && !parent(node, n => prose.has(n.tag) || headings.test(n.tag))) {
@@ -108,7 +109,10 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
         .map(child => child.renderedText || child.text).join(' ')) };
     }
     if (entry && (entry.text || ['link', 'table', 'list', 'landmark', 'canvas'].includes(entry.kind))) {
-      entries.set(ref, { ...entry, node });
+      const labels = [node.covered && '[covered]', node.effect && '[' + node.effect + ']',
+        node.hoverOptions?.length && '[hover: ' + node.hoverOptions.slice(0, 10).join(', ') + ']'].filter(Boolean);
+      entries.set(ref, { ...entry, node, covered: node.covered, effect: node.effect,
+        ...(labels.length && { annotations: labels.join(' ') }) });
     }
   }
 
@@ -128,7 +132,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   function line(ref, entry) {
     return ref + ' ' + (entry.prefix ? entry.prefix + ' ' : '') + clip(entry.text, limits.text) +
       (entry.href ? ' → ' + clip(entry.href.startsWith(pageUrl.origin + '/') ?
-        entry.href.slice(pageUrl.origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '');
+        entry.href.slice(pageUrl.origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '') +
+      (entry.annotations ? ' ' + clip(entry.annotations, limits.text) : '');
   }
   function render(ref, entry) {
     if (entry.kind === 'table') {
@@ -201,8 +206,9 @@ export function mcpDiff(before, after) {
   if (before.url !== after.url) lines.push(after.url);
   for (const [ref, entry] of after.entries) {
     const prior = before.entries.get(ref);
-    if (!prior || prior.text !== entry.text || prior.href !== entry.href) {
-      lines.push('+ ' + ref + ' ' + clip(entry.text || entry.kind, 120) + (entry.href ? ' → ' + clip(entry.href, 150) : ''));
+    if (!prior || prior.text !== entry.text || prior.href !== entry.href || prior.annotations !== entry.annotations) {
+      lines.push('+ ' + ref + ' ' + clip(entry.text || entry.kind, 120) + (entry.href ? ' → ' + clip(entry.href, 150) : '') +
+        (entry.annotations ? ' ' + clip(entry.annotations, 120) : ''));
     }
     if (lines.length >= 9) break;
   }

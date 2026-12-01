@@ -162,6 +162,10 @@ export interface BrowserActionData {
   view?: string;
   result?: unknown;
   guard: Record<string, unknown>;
+  statements?: { line: number; column: number; statement: string; operations: Record<string, unknown>[] }[];
+  failure?: { line?: number; column?: number; statement?: string; error: string; expected: unknown; saw: unknown };
+  planId?: string;
+  requests?: { method: string; url: string; resource: string; outcome: string; status?: number }[];
 }
 export type BrowserActionResult = Result<BrowserActionData, Record<string, unknown>, RunNeed>;
 export type GuidedRunResult<T = unknown> = Result<BrowserActionData & { values?: T }, Record<string, unknown>, RunNeed> & { answer?: T };
@@ -174,9 +178,9 @@ export type ExtractResult<T = unknown> = Result<T, ValueProof, string> & { answe
 export interface ClientOptions { baseUrl?: string; token?: string; fetch?: typeof globalThis.fetch }
 export interface Hopper {
   see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean;
-    detail?: 'brief' | 'normal' | 'full'; focus?: string }): Promise<SeeResult>;
+    detail?: 'brief' | 'normal' | 'full'; focus?: string; deep?: boolean }): Promise<SeeResult>;
   act(session: Session, intents: Intent[]): Promise<ActResult>;
-  interact(verb: 'act' | 'code' | 'point' | 'screenshot', options: Record<string, unknown>): Promise<BrowserActionResult>;
+  interact(verb: 'act' | 'code' | 'execute' | 'point' | 'screenshot', options: Record<string, unknown>): Promise<BrowserActionResult>;
   run<T = unknown>(goal: string, options: GuidedRunOptions): Promise<GuidedRunResult<T>>;
   run<T = unknown>(goal: string, options: RunOptions): Promise<RunResult<T>>;
   run(goal: string, options: BackgroundOptions): Promise<BackgroundResult>;

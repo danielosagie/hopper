@@ -27,7 +27,8 @@ const tool = (name, description, properties, required = []) => ({
 });
 const tools = [
   tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
-    { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string }),
+    { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,
+      deep: { type: 'boolean', description: 'Inspect covered controls, closed options, hover menus and likely button effects. Defaults to true when opening a URL.' } }),
   tool('act', 'Batch actions from a URL or session. Use visible labels, refs or IDs. For a GET search, use follow on the search field with the query as value. ' +
     'In Excalidraw, use canvas_text with value and optional at, or canvas_shape with value rectangle, ellipse or diamond and at/to. These verify existing edits on retry. ' +
     requiredPages,
@@ -41,6 +42,8 @@ const tools = [
   tool('code', "Run guarded JavaScript from a URL or session. Use page.locator, getByRole, getByLabel, getByText, frameLocator or act. Locator reads include innerText(), allInnerTexts(), field() and inputValue(). " +
     requiredPages + ' For JSON questions, return the requested keys from the script and copy the result as bare JSON.',
     { ...source, code: string }, ['code']),
+  tool('execute', 'Run the next chunk or whole task as guarded async JavaScript. Use page locators or await see(), find({text, role, exact}), read(target), options(target), box(target), canvasPixels(target, {x,y,width,height}), fill/choose/check/date/upload(target,value), goTo(url), settle() and expect(actual,expected,label). Targets are visible refs, IDs or exact labels. Return the answer from the program. Passing assertions can save a replay plan. Replay with planId from the same starting URL.',
+    { ...source, code: { ...string, maxLength: 12000 }, planId: string }),
   tool('run', 'Use first for forms and multi-page tasks. For automatic form filling, pass data with scalar values keyed by visible label. Use ordered steps for clicks, GET searches, navigation and field edits. For branches or dependent reads, use guarded code and return the value. ' +
     requiredPages + ' Set requiredVisits to ordered URLs, paths or titles. Use schema to extract from the final page. ' + jsonAnswer,
     { ...source, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
@@ -75,6 +78,9 @@ function render(verb, result) {
   if (verb === 'act' && data) {
     return JSON.stringify({ sessionId: data.sessionId, url: data.url, view: data.view || undefined, diff: data.view ? undefined : data.diff || undefined, proof,
       visited, guard: data.guard, needs: info.needs, error: info.error });
+  }
+  if (verb === 'execute') {
+    return JSON.stringify({ ...data, view: data?.view || undefined, proof, visited, needs: info.needs, error: info.error });
   }
   if (verb === 'code' || verb === 'point') {
     return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result,
@@ -153,7 +159,7 @@ export function hopperToolCall(connectClient, endpoint, onResult) {
       if (verb === 'runs') return runs(args, advanced, endpoint()).catch(toolError);
       const result = verb === 'see' ? await api.see({ ...args, interactive: true }) :
         verb === 'act' && args.intents && args.actions === undefined && args.op === undefined ? await api.act(args.sessionId, args.intents) :
-        ['act', 'code', 'screenshot', 'point'].includes(verb) ? await api.interact(verb, args) :
+        ['act', 'code', 'execute', 'screenshot', 'point'].includes(verb) ? await api.interact(verb, args) :
         verb === 'run' ? await api.run(args.goal, args) : await api.extract(args, args.schema);
       onResult?.(verb, args, result);
       if (verb === 'screenshot' && result.ok) {
@@ -169,6 +175,9 @@ export function hopperToolCall(connectClient, endpoint, onResult) {
         return { ...content(JSON.stringify({ answer, visited, sessionId })), structuredContent: result };
       }
       if (verb === 'extract') return { ...content(JSON.stringify({ error: result.error, missing: result.needs }), true), structuredContent: result };
+      if (verb === 'see' && result.timings?.deep) {
+        return { ...content(render(verb, result), !result.ok), structuredContent: { timings: { deep: result.timings.deep } } };
+      }
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }
   };

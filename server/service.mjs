@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { planScope } from '../src/plan-state.mjs';
 import { remember } from '../src/browser.mjs';
@@ -40,6 +40,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
   const approval = approvals({ store, engine, fixtureRegistry, allowPosting, writeImage, ttl: approvalTtlMs, holdMs: proposalHoldMs, limit: proposalLimit });
   const sessions = new Map();
   const closingSessions = new Set();
+  const replayDirectory = join(directory, 'programs');
 
   async function open(url, kind, request, adapter = 'playwright', fixture, page, posting, postingFiles) {
     if (!(hosted ? ['playwright', 'hosted'] : ['playwright', 'extension']).includes(adapter)) {
@@ -632,8 +633,24 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         url: run.session.target.browser?.url() ?? run.session.navigation?.url ?? run.session.entry.url }) };
     }),
     interact: (id, verb, input) => withSession(id, async run => {
+      if (verb === 'execute' && input.planId) {
+        const path = join(replayDirectory, input.planId + '.json');
+        const plan = await readFile(path, 'utf8').then(JSON.parse, error => {
+          if (error.code === 'ENOENT') throw notFound('Replay plan');
+          throw error;
+        });
+        input = { ...input, code: plan.code, replayUrl: plan.url };
+      }
       const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));
-      if (verb === 'act' || verb === 'code') {
+      if (verb === 'execute' && !result.failed && result.assertions > 0) {
+        result.planId = input.planId ?? randomUUID();
+        if (!input.planId) {
+          await mkdir(replayDirectory, { recursive: true, mode: 0o700 });
+          await writeFile(join(replayDirectory, result.planId + '.json'),
+            JSON.stringify({ version: 1, url: result.startUrl, code: input.code }), { mode: 0o600, flag: 'wx' });
+        }
+      }
+      if (verb === 'act' || verb === 'code' || verb === 'execute') {
         await save(run, 'open', { safety }, null);
         if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
       }
