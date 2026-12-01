@@ -146,7 +146,12 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
             (continuations ? `(${installFileProof})();` : '') + channelSource(false));
         }
         const page = await context.newPage();
-        if (interactive && !benchmarkPolicy) await context.routeWebSocket('**/*', socket => socket.close());
+        let socketListener;
+        const closeSocket = async socket => {
+          try { socketListener?.(socket.url()); }
+          finally { await socket.close(); }
+        };
+        if (interactive && !benchmarkPolicy) await context.routeWebSocket('**/*', closeSocket);
         const root = await context.newCDPSession(page);
         await Promise.all([
           root.send('Page.setPrerenderingAllowed', { isAllowed: false }),
@@ -203,6 +208,10 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
         }
         const browser = interactive && interactiveBrowser({ page, root, load: readNavigation, benchmark: benchmarkPolicy,
           visionModel: benchmarkPolicy && benchmark.visionModel,
+          watchSockets(notify) {
+            socketListener = notify;
+            return () => { socketListener = undefined; };
+          },
           navigation: { audit: () => navigation.audit(), recordValue: value => navigation.recordValue(value),
             activate: (action, options) => navigation.activate(action, options),
             requireDry: () => navigation.requireDry?.(),
@@ -211,7 +220,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
           browser, benchmark: Boolean(benchmarkPolicy),
           async startNavigation(options) {
             allowShoppingPage = options.allowShoppingPage ?? interactive;
-            navigation = benchmarkPolicy ? await benchmarkNavigation(context, page, benchmarkPolicy) :
+            navigation = benchmarkPolicy ? await benchmarkNavigation(context, page, benchmarkPolicy, closeSocket) :
               await navigationFence(context, page, root, { archive, ...options, egress, interactive });
             if (benchmarkPolicy && benchmark.fastAnimations === true) {
               await root.send('Animation.enable');

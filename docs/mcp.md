@@ -47,11 +47,11 @@ return (await see()).text;
 - `fill`, `choose`, `check`, `date` and `upload` use Hopper's typed edits and field read-back. `upload` accepts a synthetic fixture name and optional `resume` or `photo` key. `goTo(url)` uses the navigation guard.
 - `settle()` waits for the DOM, finite animations and requests to settle. `expect(actual, expected, label)` checks a condition and records the actual and expected values on failure.
 
-The reply gives each executed statement's location and the operations it ran. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Replay runs the program from its original starting URL and checks its assertions again. Independent task completion checks can still score the outcome.
+The reply gives each executed statement's location, execution count and operations. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Replay runs the program from its original starting URL and checks its assertions again. Independent task completion checks can still score the outcome.
 
-Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations and 512 executed statements. Await browser calls before returning.
+Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations, 512 distinct statement receipts and 100,000 statement executions. Await browser calls before returning.
 
-The first `hopper_see` view includes covered marks, option labels available before opening menus, CSS hover disclosures and button effect hints where the page supplies evidence. Set `deep: false` for a shallow view or `deep: true` to inspect the current session again.
+Set `deep: true` on `hopper_see` to look for covered controls, closed option labels, CSS hover disclosures and button effect hints. Use it when opening a page or on an existing session.
 
 In `hopper_code` and the `hopper_run` script, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Use `frameLocator` for an iframe admitted by the fence. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
 

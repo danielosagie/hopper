@@ -28,7 +28,7 @@ const tool = (name, description, properties, required = []) => ({
 const tools = [
   tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,
-      deep: { type: 'boolean', description: 'Inspect covered controls, closed options, hover menus and likely button effects. Defaults to true when opening a URL.' } }),
+      deep: { type: 'boolean', description: 'Inspect covered controls, closed options, hover menus and likely button effects.' } }),
   tool('act', 'Batch actions from a URL or session. Use visible labels, refs or IDs. For a GET search, use follow on the search field with the query as value. ' +
     'In Excalidraw, use canvas_text with value and optional at, or canvas_shape with value rectangle, ellipse or diamond and at/to. These verify existing edits on retry. ' +
     requiredPages,

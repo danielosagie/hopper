@@ -1,5 +1,3 @@
-import { compileProgram } from './mcp-program.mjs';
-
 const setup = execute => `
 const { page, hopper } = (() => {
   const send = __hopper;
@@ -61,7 +59,7 @@ delete globalThis.__hopperState;
 export async function runBrowserCode(code, dispatch, readState = () => ({}), execution) {
   const limit = execution ? 12000 : 6000;
   if (typeof code !== 'string' || !code.trim() || code.length > limit) throw Error('Provide a script of up to ' + limit + ' characters');
-  const program = execution && compileProgram(code);
+  const program = execution && (await import('./mcp-program.mjs')).compileProgram(code);
   const { getQuickJS } = await import('quickjs-emscripten');
   const runtime = (await getQuickJS()).newRuntime();
   runtime.setMemoryLimit(8 * 1024 * 1024);
@@ -77,13 +75,23 @@ export async function runBrowserCode(code, dispatch, readState = () => ({}), exe
   let timer;
   let result;
   let current;
+  const statementRows = program && new Map();
+  let statementsRun = 0;
   try {
     if (program) {
       vm.newFunction(program.mark, handle => {
-        const statement = program.statements[vm.getNumber(handle)];
-        if (!statement || execution.statements.length >= 512) throw Error('Program statement limit reached');
-        current = { ...statement, operations: [] };
-        execution.statements.push(current);
+        const id = vm.getNumber(handle);
+        const statement = program.statements[id];
+        let row = statementRows.get(id);
+        if (!statement || ++statementsRun > 100000 || !row && statementRows.size >= 512) {
+          throw Error('Program statement limit reached');
+        }
+        if (!row) {
+          row = { ...statement, executions: 0, operations: [] };
+          statementRows.set(id, row);
+          execution.statements.push(row);
+        }
+        current = execution.last = { row, run: ++row.executions };
       }).consume(handle => vm.setProp(vm.global, program.mark, handle));
     }
     vm.newFunction('__hopper', input => {

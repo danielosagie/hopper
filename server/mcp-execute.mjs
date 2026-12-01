@@ -89,7 +89,8 @@ export async function executeProgram({ code, browser, current, refresh, controls
       return proof;
     }
     if (edits.has(name)) {
-      return scriptCall('act', { op: name, ...targetOf(args[0]), value: args[1], ...(name === 'upload' && { key: args[2] }) });
+      const value = name === 'check' && args[1] === undefined ? true : args[1];
+      return scriptCall('act', { op: name, ...targetOf(args[0]), value, ...(name === 'upload' && { key: args[2] }) });
     }
     if (name === 'goTo') return scriptCall('act', { op: 'goto', url: args[0] });
     if (name === 'see') return { text: current(args[0] === 'full').text, url: browser.url() };
@@ -110,8 +111,8 @@ export async function executeProgram({ code, browser, current, refresh, controls
   async function dispatch(statement, name, ...args) {
     const stop = clock();
     const action = name === 'act' ? args[0]?.op : name === 'locator' ? args[1] : name;
-    const operation = { op: action };
-    if (statement) statement.operations.push(operation);
+    const operation = { op: action, ...(statement && { run: statement.run }) };
+    statement?.row.operations.push(operation);
     try {
       const result = await operate(name, args);
       if (edits.has(name) || ['act', 'goTo'].includes(name) ||
@@ -120,7 +121,8 @@ export async function executeProgram({ code, browser, current, refresh, controls
       return result;
     } catch (error) {
       Object.assign(operation, { status: 'failed', error: String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
-        expected: error.expected ?? (name === 'expect' ? args[1] : { operation: action, arguments: args }),
+        expected: Object.hasOwn(error, 'expected') ? error.expected :
+          name === 'expect' ? args[1] : { operation: action, arguments: args },
         saw: error.saw ?? null });
       throw error;
     } finally {
@@ -130,15 +132,16 @@ export async function executeProgram({ code, browser, current, refresh, controls
 
   let failed;
   let result;
+  const execution = { statements, dispatch };
   try {
-    result = await runBrowserCode(code, undefined, () => ({ url: browser.url(), viewport: browser.viewport() }), { statements, dispatch });
+    result = await runBrowserCode(code, undefined, () => ({ url: browser.url(), viewport: browser.viewport() }), execution);
   } catch (error) {
-    const last = statements.at(-1);
-    const { line, column, statement } = error.line === undefined ? last ?? {} : error;
-    const failedOperation = last?.operations.findLast(operation => operation.status === 'failed');
+    const last = execution.last;
+    const { line, column, statement } = error.line === undefined ? last?.row ?? {} : error;
+    const failedOperation = last?.row.operations.findLast(operation => operation.run === last.run && operation.status === 'failed');
     failed = { line, column, statement, ...failedOperation,
       error: failedOperation?.error ?? String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
-      expected: failedOperation?.expected ?? 'statement completes', saw: failedOperation?.saw ?? null };
+      expected: failedOperation ? failedOperation.expected : 'statement completes', saw: failedOperation?.saw ?? null };
   }
   // A failed proof or a write fence stop still holds if a program catches the exception.
   return { result, statements, failed, assertions };
