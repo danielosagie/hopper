@@ -166,7 +166,8 @@ async function trial(row) {
     await runAgent(socket);
   } catch (error) {
     const reason = workerErrors.match(/^Error: (.*)$/m)?.[1] ?? error.message;
-    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason };
+    const result = { task: task.id, category: task.category, tool, phase, repeat, status: 'infrastructure', reason,
+      ...episodeResult({ score: null, reason }) };
     await recordResult(result);
     console.log(phase, task.id, tool, repeat, result.status, result.reason);
   } finally {

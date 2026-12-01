@@ -135,7 +135,7 @@ function pending(row) {
 
 const instructions = agentInstructions.replace('the seven Hopper browser tools', 'the Hopper browser and benchmark tools') +
   '\nThis benchmark is a batch. Call bench_next first. Read its instruction and first view, then work on that episode. ' +
-  'Use the current episode only. Call bench_submit when done or blocked. Call bench_next again and repeat until it says Batch complete. ' +
+  'Use the current episode only. Call bench_submit with status done when complete, or with a stop status and reason. Call bench_next again and repeat until it says Batch complete. ' +
   'Use tool calls for every submission. Give a final response only after the batch completes.';
 const judge = evaluator(python, checkout);
 
