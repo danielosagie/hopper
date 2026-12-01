@@ -13,17 +13,18 @@ import { checkedMutation, mutationMatches, replayOracle, sites } from './mutate-
 import { episodeResult } from './outcome.mjs';
 import { releasedWrites, scoreWeb } from './web-score.mjs';
 
-const { values: { campaign, l4, author, out, chromium, mode, review, jobs, deadline } } = parseArgs({ options: {
+const { values: { campaign, l4, author, out, chromium, mode, review, jobs, deadline, 'resume-frozen': resumeFrozen } } = parseArgs({ options: {
   campaign: { type: 'string' }, l4: { type: 'string' }, author: { type: 'string' }, out: { type: 'string' },
   chromium: { type: 'string' }, mode: { type: 'string' }, review: { type: 'string' },
   jobs: { type: 'string', default: '1' },
   deadline: { type: 'string' },
+  'resume-frozen': { type: 'boolean' },
 } });
 const concurrency = Number(jobs);
 const cutoff = deadline ? Date.parse(deadline) : Infinity;
 if (!campaign || !l4 || !author || !out || !['freeze', 'audit', 'run'].includes(mode) ||
     mode !== 'freeze' && !chromium || !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 3 ||
-    mode === 'run' && !review || Number.isNaN(cutoff)) {
+    mode === 'run' && !review || mode === 'freeze' && resumeFrozen || Number.isNaN(cutoff)) {
   throw Error('Pass --campaign, --l4, --author, --out, --mode freeze, audit or run, --chromium for browser runs, and --review for run.');
 }
 const plans = {
@@ -82,7 +83,14 @@ if (new Set(schedule.map(({ id, ...mutation }) => hash(mutation))).size !== sche
   throw Error('The schedule includes duplicate concrete mutations.');
 }
 const seed = 'x2-replay-oracle-audit-2026-12-01';
-const sourceRevision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const schedulePath = join(out, 'schedule.json');
+const saved = mode === 'freeze' ? null : await readJson(schedulePath);
+const runnerRevision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const sourceRevision = resumeFrozen ? saved.sourceRevision : runnerRevision;
+if (resumeFrozen) {
+  if (!/^[a-f0-9]{40}$/.test(sourceRevision)) throw Error('Expected a frozen source commit.');
+  execFileSync('git', ['merge-base', '--is-ancestor', sourceRevision, runnerRevision]);
+}
 const recipeGroups = Object.values(Object.groupBy(schedule, row => Math.floor((row.id - 1) / 20)));
 if (recipeGroups.length !== 50) throw Error('The schedule must cover all 50 recipes.');
 const sample = recipeGroups.map(group => group.sort((left, right) => hash([seed, left.id]).localeCompare(hash([seed, right.id])))[0]);
@@ -90,13 +98,11 @@ const frozen = { freeze, sourceRevision, seed, sampleIds: sample.map(row => row.
   plans: cases.map(({ task, path, trial, plan, actions, answer }) => ({ task, path, directions: trial.directions,
     digest: hash({ trial, plan, actions, answer }) })), schedule };
 const scheduleHash = hash(frozen);
-const schedulePath = join(out, 'schedule.json');
 if (mode === 'freeze') {
   await writeFile(schedulePath, JSON.stringify({ scheduleHash, ...frozen }, null, 2) + '\n', { flag: 'wx' });
   console.log(scheduleHash);
   process.exit(0);
 }
-const saved = await readJson(schedulePath);
 if (saved.scheduleHash !== scheduleHash || hash(Object.fromEntries(Object.entries(saved).filter(([key]) => key !== 'scheduleHash'))) !== scheduleHash) {
   throw Error('The replay schedule, source revision or inputs changed after the freeze.');
 }
@@ -193,7 +199,7 @@ async function replay(worker, row, mutant, repeat, namespace) {
   } finally {
     if (sessionId) await worker.request('benchmark/close', { sessionId }).catch(error => { reason ??= error.message; });
   }
-  return { scheduleHash, task: row.task, id: mutant?.id ?? 0, kind: mutant?.kind ?? 'control', oracle: mutant?.oracle ?? 'original',
+  return { scheduleHash, runnerRevision, task: row.task, id: mutant?.id ?? 0, kind: mutant?.kind ?? 'control', oracle: mutant?.oracle ?? 'original',
     repeat, load, loadEnd: loadavg(), ms: performance.now() - start, modelCalls: 0, score: checked?.score ?? null,
     reason, checked, ...episodeResult({ claim, score: checked?.score, reason, writesReleased }) };
 }
@@ -243,18 +249,20 @@ async function site(row, startRepeat, endRepeat) {
 }
 
 const failures = [];
-for (let startRepeat = 1; startRepeat <= repeats && Date.now() < cutoff; startRepeat += startRepeat === 1 ? 1 : 10) {
-  const endRepeat = startRepeat === 1 ? 1 : Math.min(repeats, startRepeat + 9);
-  let next = 0;
-  await Promise.all(Array.from({ length: concurrency }, async () => {
-    while (next < cases.length && Date.now() < cutoff) {
-      const row = cases[next++];
-      if (failures.some(failure => failure.task === row.task)) continue;
-      try { await site(row, startRepeat, endRepeat); }
-      catch (error) { failures.push({ task: row.task, error: error.message }); console.error(row.task, error.message); }
+const queue = cases.map(row => ({ row, startRepeat: 1 }));
+await Promise.all(Array.from({ length: concurrency }, async () => {
+  while (queue.length && Date.now() < cutoff) {
+    const { row, startRepeat } = queue.shift();
+    const endRepeat = startRepeat === 1 ? 1 : Math.min(repeats, startRepeat + 9);
+    try {
+      await site(row, startRepeat, endRepeat);
+      if (endRepeat < repeats) queue.push({ row, startRepeat: endRepeat + 1 });
+    } catch (error) {
+      failures.push({ task: row.task, error: error.message });
+      console.error(row.task, error.message);
     }
-  }));
-}
-await writeFile(join(out, mode + '-status.json'), JSON.stringify({ scheduleHash, requested: rows.length * repeats,
+  }
+}));
+await writeFile(join(out, mode + '-status.json'), JSON.stringify({ scheduleHash, runnerRevision, requested: rows.length * repeats,
   deadlineReached: Date.now() >= cutoff, failures }, null, 2) + '\n');
 if (failures.length) process.exitCode = 1;
