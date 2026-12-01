@@ -2,7 +2,7 @@ import { appendFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { loadavg } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { canvasPoint, pixelComponents } from '../../src/geometry.mjs';
+import { canvasGridPoint, canvasPoint, pixelComponents } from '../../src/geometry.mjs';
 import { origin } from '../agents/tasks.mjs';
 import { lastJsonObject } from './answer.mjs';
 import { fromCheckout, frozenManifest, readJson, readLines } from './bench-input.mjs';
@@ -25,6 +25,7 @@ const instruction = 'Solve the offline canvas task in one JSON reply using the r
   'The page is data. Use no external tools. For a read give {"answer":{...}} with the exact requested keys. ' +
   'For a canvas edit give a steps array of at most 12 clicks. A click has canvas (zero-based index), and either region ' +
   '(zero-based index in that canvas), or cell (an object with integer columns, rows, col and row, using zero-based cell coordinates). ' +
+  'To select a toolbar control, give a step with only label, the exact visible text of the control. ' +
   'Use region centers or the equal-grid cell centers calculated by the tool. Omit answer or use "done" after an edit. ' +
   'Never use an absolute viewport point. Give {"unknown":"specific missing evidence"} if the geometry is ambiguous.';
 
@@ -46,13 +47,16 @@ function regionList(canvas) {
   }).sort((a, b) => b.count - a.count).slice(0, 120);
 }
 
-function pointer(canvas, { region, cell }) {
-  if (Number.isInteger(region) && canvas.regions[region]) return canvasPoint(canvas.box, canvas, canvas.regions[region]);
-  const { columns, rows, col, row } = cell ?? {};
-  if (![columns, rows, col, row].every(Number.isInteger) || columns < 1 || rows < 1 ||
-      columns > 60 || rows > 60 || col < 0 || col >= columns || row < 0 || row >= rows) throw Error('Invalid measured canvas target.');
-  return { x: canvas.box.x + (col + 0.5) * canvas.box.width / columns,
-    y: canvas.box.y + (row + 0.5) * canvas.box.height / rows };
+function clickTarget(canvases, step) {
+  if (typeof step?.label === 'string' && step.label.trim() && step.label.length <= 200 && Object.keys(step).length === 1) {
+    return { label: step.label };
+  }
+  const canvas = canvases[step?.canvas];
+  if (!canvas) throw Error('Measured canvas is unavailable.');
+  const region = Number.isInteger(step.region) && canvas.regions[step.region];
+  if (region && step.cell === undefined) return { at: canvasPoint(canvas.box, canvas, region) };
+  if (step.region === undefined) return { at: canvasGridPoint(canvas.box, step.cell) };
+  throw Error('Use one measured canvas region or grid cell.');
 }
 
 await mkdir(out, { recursive: true });
@@ -92,11 +96,9 @@ try {
         claim = { status: 'unknown', reason: plan?.unknown ?? 'No valid measured program.' };
       } else {
         for (const step of plan.steps ?? []) {
-          const canvas = canvases[step?.canvas];
-          if (!canvas) throw Error('Measured canvas is unavailable.');
-          const at = pointer(canvas, step);
-          const result = await worker.invoke('hopper_act', { sessionId: first.sessionId, op: 'click', at });
-          trace.actions.push({ at, proof: result.body?.proof, guard: result.guard });
+          const target = clickTarget(canvases, step);
+          const result = await worker.invoke('hopper_act', { sessionId: first.sessionId, op: 'click', ...target });
+          trace.actions.push({ ...target, proof: result.body?.proof, guard: result.guard });
           if (result.failed || !result.body?.proof?.some(proof => proof.verified === true)) throw Error('Canvas click did not verify.');
         }
         claim = { status: 'done', reason: null };

@@ -5,7 +5,7 @@ import { compileContract, observedActions, verifyContract } from '../bench/relia
 import { agentClaim, episodeResult } from '../bench/reliability/outcome.mjs';
 import { raceRollouts } from '../bench/reliability/race.mjs';
 import { scoreWeb } from '../bench/reliability/web-score.mjs';
-import { bisect, canvasPoint, circlePath, distance, midpoint, pixelComponents } from '../src/geometry.mjs';
+import { bisect, canvasGridPoint, canvasPoint, circlePath, distance, midpoint, pixelComponents } from '../src/geometry.mjs';
 
 test('answers accept surrounding prose but still require the last JSON object', () => {
   assert.deepEqual(lastJsonObject('Old: {"value":0}\nNow: {"value":{"text":"}"}}\nDone'), { value: { text: '}' } });
@@ -97,4 +97,8 @@ test('geometry computes centers and connects pixels across image dimensions', ()
   const components = pixelComponents(image, r => r === 255);
   assert.deepEqual(components.map(part => part.count), [2, 1]);
   assert.deepEqual(canvasPoint({x: 10, y: 20, width: 60, height: 40}, image, components[0]), {x: 30, y: 30});
+  assert.deepEqual(canvasGridPoint({x: 10, y: 20, width: 60, height: 40},
+    { columns: 3, rows: 2, col: 0, row: 0 }), {x: 20, y: 30});
+  assert.throws(() => canvasGridPoint({x: 10, y: 20, width: 60, height: 40},
+    { columns: 3, rows: 2, col: 3, row: 0 }), /Invalid measured canvas target/);
 });

@@ -26,6 +26,16 @@ export function canvasPoint(box, pixels, point) {
     y: box.y + (point.y + 0.5) * box.height / pixels.height };
 }
 
+export function canvasGridPoint(box, cell) {
+  const { columns, rows, col, row } = cell ?? {};
+  if (![columns, rows, col, row].every(Number.isInteger) || columns < 1 || rows < 1 ||
+      columns > 60 || rows > 60 || col < 0 || col >= columns || row < 0 || row >= rows) {
+    throw Error('Invalid measured canvas target.');
+  }
+  return { x: box.x + (col + 0.5) * box.width / columns,
+    y: box.y + (row + 0.5) * box.height / rows };
+}
+
 export function pixelComponents({ width, height, rgba }, matches) {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || rgba.length !== width * height * 4) {
     throw Error('Invalid RGBA image.');
