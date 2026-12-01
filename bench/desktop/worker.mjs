@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { Bridge, apply, docker, ms, now, options, resources, startContainer, waitForWindow } from './container.mjs';
-import { learnedSkills } from './skills.mjs';
+import { learnedSkills, transferredSkills } from './skills.mjs';
 import { desktopCall, desktopReply, groundTool } from './tools.mjs';
 
 const execute = promisify(execFile);
@@ -43,7 +43,7 @@ async function capture(container, path, output) {
   return output;
 }
 
-export function desktopWorker({ image, ports, cache, episodes, artifactDirectory, vision, guestSource, phase }) {
+export function desktopWorker({ image, ports, cache, episodes, artifactDirectory, vision, guestSource, phase, containerPrefix }) {
   let active;
   async function discard() {
     if (!active) return;
@@ -58,19 +58,18 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
     if (method === 'discard') return discard();
     if (method === 'next') {
       if (active) throw Error('Submit the current desktop episode first.');
-      const { skills } = episodes.get(args.task);
-      const container = 'hopper-b4-' + randomUUID().slice(0, 12);
+      const { candidates } = episodes.get(args.task);
+      const container = containerPrefix + randomUUID().slice(0, 12);
       const setup = now();
       const spec = await ports('prepare', args.task, cache);
       const trace = { assets: spec.setup.filter(row => row.type === 'download').map(({ path, sha256 }) => ({ path, sha256 })),
-        steps: [], resources: {}, skills: [], providedSkills: skills.map(({ name, fromTask }) => ({ name, fromTask })) };
+        steps: [], resources: {}, skills: [], providedSkills: [] };
       active = { container, trace, spec, task: args.task };
       try {
         trace.startMs = await startContainer(image, container, guestSource);
         const bridge = active.bridge = new Bridge(container);
         for (const row of spec.setup) await apply(container, row);
         await waitForWindow(bridge, spec.setup.findLast(row => row.type === 'launch'));
-        if (skills.length) await bridge.call('skill_seed', { plans: skills });
         trace.resources.start = await resources(container).catch(() => null);
         trace.setupMs = ms(setup);
         const start = now();
@@ -79,6 +78,9 @@ export function desktopWorker({ image, ports, cache, episodes, artifactDirectory
         trace.initialView = view;
         trace.initialImages = images.map(image => image.mimeType);
         trace.initialObserveMs = ms(start);
+        const { skills, counts } = transferredSkills(args.task, view, candidates);
+        trace.skillGate = counts;
+        trace.providedSkills = skills.map(({ name, fromTask, state, proof }) => ({ name, fromTask, state, proof }));
         active.lastReplyAt = now();
         return { instruction: spec.instruction, view, images,
           skills: skills.map(({ name, steps }) => ({ name, steps })) };

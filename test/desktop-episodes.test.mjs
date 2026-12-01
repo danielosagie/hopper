@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { episodeBatch } from '../bench/episodes.mjs';
 import { waitForWindow, windowMatches } from '../bench/desktop/container.mjs';
-import { learnedSkills, transferredSkills } from '../bench/desktop/skills.mjs';
+import { donorSkills, learnedSkills, transferredSkills } from '../bench/desktop/skills.mjs';
 import { desktopCall, desktopTools, tool } from '../bench/desktop/tools.mjs';
 
 test('desktop episodes start timing after reset and preserve screenshot attachments', async t => {
@@ -110,13 +110,19 @@ test('a desktop script stops before dispatching steps after a window transition'
 });
 
 test('a warm Calc episode applies a workflow from a different task', async t => {
-  const initialView = { app: 'soffice', windowFingerprint: 'a'.repeat(24), stateFingerprint: 'b'.repeat(24) };
-  const steps = [{ name: 'hopper_desktop_document', input: { op: 'cells', cell: 'K8', values: [['old data']] },
-    result: { verified: true } }];
-  const donor = { task: 'first', score: 1, evaluation: { skills: learnedSkills({ initialView, steps }) } };
-  const cold = { task: 'second', score: 0, evaluation: { initialView } };
-  assert.deepEqual(transferredSkills('first', cold, [donor]), []);
-  const [skill] = transferredSkills('second', cold, [donor]);
+  const initialView = { app: 'soffice', window: 2, title: 'Donor.xlsx — LibreOffice Calc',
+    detail: { source: 'uno', view: 'sheet "Donor" from A1', canSave: true } };
+  const steps = [{ name: 'hopper_desktop_document',
+    input: { window: 2, op: 'cells', cell: 'K8', values: [['old data']] },
+    result: { source: 'uno', verified: true, window: 2 } }];
+  const evaluation = { initialView, steps, check: { score: 1 } };
+  evaluation.skills = learnedSkills(evaluation);
+  const donor = { task: 'first', score: 1, evaluation };
+  const candidates = donorSkills(donor);
+  const recipient = { app: 'soffice.bin', window: 8, title: 'Recipient.ods - LibreOffice Calc',
+    detail: { source: 'uno', view: 'sheet "Recipient" from A1', canSave: true } };
+  assert.deepEqual(transferredSkills('first', recipient, candidates).skills, []);
+  const [skill] = transferredSkills('second', recipient, candidates).skills;
   assert.equal(skill.name, 'edit-cells');
   assert.equal(skill.fromTask, 'first');
   assert.doesNotMatch(JSON.stringify(skill), /old data|K8/);
@@ -137,7 +143,7 @@ test('a warm Calc episode applies a workflow from a different task', async t => 
     worker: {
       available: () => true,
       async request(method, params) {
-        if (method === 'next') return { instruction: 'Edit B3:C3', view: { ...initialView, window: 8 }, skills: [skill] };
+        if (method === 'next') return { instruction: 'Edit B3:C3', view: recipient, skills: [skill] };
         if (method === 'call') return desktopCall(bridge, params.name, params.arguments);
         if (method === 'submit') return { score: 1 };
       },
@@ -151,4 +157,35 @@ test('a warm Calc episode applies a workflow from a different task', async t => 
     arguments: { window: 8, op: 'cells', cell: 'B3:C3', values: [[5, '=B3*2']] } });
   assert.equal(JSON.parse(result.content[0].text).verified, true);
   assert.deepEqual(JSON.parse((await batch.invoke({ name: 'bench_submit' })).content[0].text), { score: 1 });
+});
+
+test('the skill gate requires document proof and a matching focused editor', () => {
+  const initialView = { app: 'soffice', window: 2, title: 'Donor.xlsx - LibreOffice Calc',
+    detail: { source: 'uno', view: 'sheet "Donor" from A1', canSave: true } };
+  const steps = [
+    { name: 'hopper_desktop_act', input: { op: 'click', id: 17, window: 2 },
+      result: { dispatched: true, verified: true, window: 2 } },
+    { name: 'hopper_desktop_run', input: { window: 2, steps: [{ tool: 'document', op: 'cells' }] },
+      result: { verified: false, results: [{ source: 'uno', verified: true, window: 3 }] } },
+    { name: 'hopper_desktop_document', input: { op: 'save', window: 2 },
+      result: { source: 'uno', verified: true, window: 2 } },
+  ];
+  const evaluation = { initialView, steps, check: { score: 1 }, skills: [
+    { name: 'use-controls' }, { name: 'edit-cells' }, { name: 'edit-save' },
+  ] };
+  assert.deepEqual(learnedSkills(evaluation).map(skill => skill.name), ['edit-save']);
+  const [first, second] = ['first', 'second'].map(task => donorSkills({ task, score: 1, evaluation }));
+  const candidates = [...first, ...second];
+  const result = transferredSkills('third', initialView, candidates);
+  assert.deepEqual(result.counts, { candidates: 6, unverified: 4, wrongState: 0, limit: 1, offered: 1 });
+  for (const view of [
+    { ...initialView, title: 'Format Cells' },
+    { ...initialView, title: 'Document.odt - LibreOffice Writer', detail: { source: 'uno', view: 'paragraph styles Standard' } },
+    { ...initialView, detail: { ...initialView.detail, canSave: false } },
+    { ...initialView, detail: undefined },
+  ]) {
+    const { counts, skills } = transferredSkills('third', view, candidates);
+    assert.equal(counts.wrongState, 2);
+    assert.deepEqual(skills, []);
+  }
 });
