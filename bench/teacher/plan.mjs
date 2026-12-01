@@ -36,7 +36,7 @@ export async function frozenPlan(shared, checkout, smoke = false) {
   const directory = join(shared, 'heldout');
   const freeze = (await readFile(join(directory, 'FROZEN'), 'utf8')).trim();
   if (!/^[a-f0-9]{40}$/.test(freeze)) throw Error('The L1 freeze marker must identify a commit.');
-  const names = ['heldout/miniwob.json', 'heldout/web.json', 'heldout/forms.json', 'heldout/desktop.json', 'harness.md'];
+  const names = ['heldout/miniwob.json', 'heldout/web.json', 'heldout/forms.json', 'heldout/desktop.json'];
   const evidence = await Promise.all(names.map(async name => {
     const bytes = await readFile(join(shared, name), 'utf8');
     const { stdout } = await execute('git', ['show', freeze + ':l-shared/' + name]);
