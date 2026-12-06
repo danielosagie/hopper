@@ -1,0 +1,279 @@
+You are an independent advocate for the Playwriter browser automation tool. You have access only to the public documentation below. Design a reusable helper library and a short companion prompt to make Playwriter strong on arbitrary offline web tasks involving modern controls, interactive pages, frames, tables, screenshots, and saved programs. The library will be prepended to JavaScript in Playwriter's execute tool when a new episode begins and will be called as state.helpers. The companion prompt will be offered to the model in that tool's usage description. Treat the code as ordinary Playwriter execute code with documented globals. Stay generic and work through normal UI paths. Include resilient widget interaction, independent read-back, short waits, and partial diagnostics where appropriate. No network outside the current page's origin, filesystem calls, imports, library install, external tools, repositories or hidden evaluation state. Do not ship fixture-specific selectors. You may use page.evaluate, image tools, and frame locators per the docs. Keep the prompt concise and the library under 200 readable lines. Assign the object to state.helpers with functions usable in later calls. Do not read or change the current page during initialization. Return a JSON object with string keys "code" and "prompt" only. No surrounding markdown.
+
+Public Playwriter 0.13.0 documentation, selected execute and UI interaction sections.
+
+### Execute code
+
+```bash
+playwriter -s <sessionId> -e "<code>"
+```
+
+The `-s` flag specifies a session ID (required). Get one with `playwriter session new --tab-group <name>`. Use the same session to persist state across commands.
+
+**Execution timeout:** default is 10000ms. Override per call with `--timeout <ms>`, or set a new default via env:
+
+```bash
+# One-off longer timeout 
+playwriter -s 1 --timeout 120000 -e '...'
+
+# Default for all -e/-f in this shell
+export PLAYWRITER_EXEC_TIMEOUT=30000
+playwriter -s 1 -e '...'
+```
+
+PLAYWRITER_EXEC_TIMEOUT is the default fallback. --timeout overrides it, and MCP clients can set the env var or pass a per-call timeout.
+
+On timeout the code is aborted: its running and later Playwright calls fail and the global `signal` (AbortSignal) is aborted. Steps done before the timeout stay done, so check the page before retrying. In long-running code, pass `signal` to `fetch` and check `signal.aborted` in loops so it stops on timeout:
+
+```js
+for (const url of urls) {
+  if (signal.aborted) break
+  state.results.push(await (await fetch(url, { signal })).text())
+}
+```
+
+Calls in one session run in order.
+
+**File-based execution:** for complex multi-line code, write a `.js` file and run it with `-f` instead of fighting with bash quoting:
+
+```bash
+playwriter -s 1 -f ./scripts/my-automation.js
+```
+
+`-f` and `-e` cannot be used together. The file content is executed with the same sandbox context (context, state, snapshot, etc.).
+
+**Examples:**
+
+```bash
+# Navigate to a page
+playwriter -s 1 -e 'state.page = await context.newPage(); await state.page.goto("https://example.com")'
+
+# Click a button
+playwriter -s 1 -e 'await state.page.click("button")'
+
+# Get page title
+playwriter -s 1 -e 'await state.page.title()'
+
+# Take a screenshot
+playwriter -s 1 -e 'await state.page.screenshot({ path: "/absolute/path/to/screenshot.png", scale: "css" })'
+
+# Get accessibility snapshot
+playwriter -s 1 -e 'await snapshot({ page: state.page })'
+
+# Get accessibility snapshot for a specific iframe
+playwriter -s 1 -e 'const frame = await state.page.locator("iframe").contentFrame(); await snapshot({ page: state.page, frame })'
+```
+
+## rules
+
+- **Initialize state.page first**: see "working with pages". There is no default `page`. At the start of a task, assign `state.page` (a new tab, or the tab the user pointed to) and use `state.page` for all automation steps.
+- **Multiple calls**: use multiple execute calls for complex logic - helps understand intermediate state and isolate which action failed
+- **Never close**: never call `browser.close()` or `context.close()`. Only close pages you created or if user asks
+- **No bringToFront**: never call it unless the user asks, it steals focus and you can interact with background pages. For a sign-in, 2FA code, captcha or approval, call `handoff`, send its link in chat and wait for the page to show it's done
+- **Click before keyboard input in extension mode.** Call `click()` on the target field immediately before `fill()` or `keyboard` methods. CDP sends keyboard input to the browser's OS-focused surface, so DOM focus and `bringToFront()` can still leave text in Chrome's omnibox.
+- **Check state after actions**: always verify page state after clicking/submitting (see next section)
+- **Verification pages**: when a navigation lands on a verification or block page, execute prints a `[WARNING]` and already waited for checks that clear by themselves. Never reload or retry in a loop; hand it to the user with `handoff`, or stop on a block.
+- **Clean up only your listeners**: remove listeners you added by event name or handler reference. Never call `removeAllListeners()` because it also removes Playwriter's page error and console listeners.
+- **Tracked page errors are automatic**: uncaught errors from pages assigned directly to `state` keys appear in the current or next execute output as `[PAGE ERROR]`. Errors from pages tracked by other sessions are excluded.
+- **Always print page logs after every action**: call `getLatestLogs({ page: state.page, sinceLastCall: true })` after every goto, click, or submit to catch console errors and warnings. Do not manually collect `page.on('console')` events; manual listeners miss logs emitted before the listener is attached. The first `sinceLastCall` call returns all buffered logs including startup and hydration errors. `getLatestLogs` needs `page`. `snapshot` needs `page`, or a `locator`/`frame` from your tab.
+- **CDP sessions**: use `getCDPSession({ page: state.page })` not `state.page.context().newCDPSession()` - NEVER use `newCDPSession()` method, it doesn't work through playwriter relay
+- **Wait for load**: use `state.page.waitForLoadState('domcontentloaded')` not `state.page.waitForEvent('load')` - waitForEvent times out if already loaded
+- **Minimize timeouts**: prefer proper waits (`waitForSelector`, `waitForPageLoad`) over `state.page.waitForTimeout()`. Short timeouts (1-2s) are acceptable for non-deterministic events like animations, tab opens, or async UI updates where no specific selector is available
+- **Snapshot before screenshot**: always use `snapshot({ page: state.page })` first to understand page state (text-based, fast, cheap). Only use `screenshot` when you specifically need visual/spatial information. Never take a screenshot just to check if a page loaded or to read text content — snapshot gives you that instantly without burning image tokens
+- **Always use absolute file paths for Playwright artifact APIs**: for `page.screenshot({ path })`, `locator.screenshot({ path })`, `elementHandle.screenshot({ path })`, `page.pdf({ path })`, `download.saveAs(path)`, and `video.saveAs(path)`, always pass an absolute path. Relative paths are resolved by Playwright client internals, not the sandboxed `fs`, so they may use the relay server cwd instead of your session cwd.
+- **Use snapshot() for element discovery, inspect() for layout**: `snapshot({ page: state.page })` shows roles, text, and locators — use it to find elements and check visibility. `inspect()` shows bounding boxes, scroll state, and computed styles — use it when you need layout or scroll info. Do NOT write `page.evaluate()` calls to query class names, bounding boxes, or visibility flags. Reserve `page.evaluate()` for state mutations (e.g., `localStorage.clear()`, `el.scrollTop += 300`) or extracting non-DOM data (e.g., `window.__CONFIG__`)
+
+## accessibility snapshots
+
+```js
+await snapshot({ page: state.page, search?, showDiffSinceLastCall? })
+```
+
+Always pass `{ page: state.page }`, or pass a `locator`/`frame` from that tab. `snapshot()` with no arguments throws. A locator is enough: the helper uses `locator.page()`.
+
+```js
+await snapshot({ page: state.page, locator: state.page.locator('form') })
+await snapshot({ locator: state.page.locator('form') })
+```
+
+- `search` - string (case-insensitive) or regex to filter results (returns first 10 matching lines, with the total match count)
+- `showDiffSinceLastCall` - returns diff since last snapshot (default: `true`, but `false` when `search` is provided). Pass `false` to get full snapshot.
+
+Snapshots return full content on first call, then diffs on subsequent calls. Diff is only returned when shorter than full content. If nothing changed, returns "No changes since last snapshot" after the URL line. Use `showDiffSinceLastCall: false` to always get full content. When `search` is provided, diffing is disabled by default so the search filters the full content — pass `showDiffSinceLastCall: true` explicitly to combine both. This diffing behavior also applies to `getCleanHTML` and `getPageMarkdown`.
+
+Every snapshot starts with `URL: <current page url>` so you can see which tab was snapshotted. Diffs and "No changes" / "No matches found" include that line too.
+
+Example output:
+
+```md
+URL: https://example.com/
+
+- banner:
+  - link "Home" [id="nav-home"]
+  - navigation:
+    - link "Docs" [data-testid="docs-link"]
+    - link "Blog" role=link[name="Blog"]
+```
+
+Each interactive line ends with a Playwright locator you can pass to `state.page.locator()`.
+If multiple elements share the same locator, a `>> nth=N` suffix is added (0-based)
+to make it unique. It is positional and only valid for that snapshot. Before destructive actions, prefer scoping to a unique parent (dialog, row, form) instead.
+
+**Use snapshot locators directly — never invent selectors.** The snapshot output IS the selector. Do not guess CSS selectors or `getByText` when the snapshot already gives you the exact match:
+
+```js
+// Snapshot shows: role=radio[name="Nope, Vanilla"]  →  use it directly
+await state.page.getByRole('radio', { name: 'Nope, Vanilla' }).click()
+// Snapshot shows: role=link[name="SIGN IN"]  →  or pass raw string to locator()
+await state.page.locator('role=link[name="SIGN IN"]').click()
+```
+
+**Beware CSS text-transform**: snapshots show visual text (`heading "NODE.JS"`) but DOM may be `"Node.js"`. Use case-insensitive regex: `getByRole('heading', { name: /node\.js/i })`.
+
+If a screenshot shows ref labels like `e3`, resolve them using the last snapshot:
+
+```js
+const snap = await snapshot({ page: state.page })
+const locator = refToLocator({ ref: 'e3', page: state.page })
+await state.page.locator(locator!).click()
+```
+
+Search for specific elements:
+
+```js
+const snap = await snapshot({ page: state.page, search: /button|submit/i })
+```
+
+**Scoping snapshots to a specific element** — pass `page` and a `locator` to snapshot only a subtree. This dramatically reduces output size when you only care about one section of the page (e.g., the main content area, ignoring the sidebar/header/footer):
+
+```js
+// Full page snapshot: ~150 lines (sidebar, nav, header, footer, everything)
+await snapshot({ page: state.page })
+
+// Scoped to main: ~20 lines (just the content you care about)
+await snapshot({ page: state.page, locator: state.page.locator('main') })
+
+// Scope to a specific form, dialog, or section
+await snapshot({ page: state.page, locator: state.page.locator('[role="dialog"]') })
+await snapshot({ page: state.page, locator: state.page.locator('form#checkout') })
+```
+
+Use this whenever the full page snapshot is dominated by navigation or layout elements you don't need. It saves significant tokens and makes the output much easier to parse.
+
+**Filtering large snapshots in JS** — when `search` isn't enough, filter the string directly: `snap.split('\n').filter(l => l.includes('dialog') || l.includes('error')).join('\n')`
+
+## choosing between snapshot methods
+
+Use `snapshot` for text-heavy pages (forms, articles) — fast, cheap, searchable. Use `screenshotWithAccessibilityLabels` for complex visual layouts (grids, galleries, dashboards) where spatial position matters. Both share the same ref system and can be combined.
+
+## selector best practices
+
+**For unknown websites**: use `snapshot({ page: state.page })` - it shows what's actually interactive with stable locators.
+
+**For development** (when you have source code access), prefer stable selectors in this order:
+
+1. **Best**: `[data-testid="submit"]` - explicit test attributes, never change accidentally
+2. **Good**: `getByRole('button', { name: 'Save' })` - accessible, semantic
+3. **Good**: `getByText('Sign in')`, `getByLabel('Email')` - readable, user-facing
+4. **OK**: `input[name="email"]`, `button[type="submit"]` - semantic HTML
+5. **Avoid**: `.btn-primary`, `#submit` - classes/IDs change frequently
+6. **Last resort**: `div.container > form > button` - fragile, breaks easily
+
+Combine locators for precision:
+
+```js
+state.page.locator('tr').filter({ hasText: 'John' }).locator('button').click()
+```
+
+`filter({ hasText: '' })` or `null`/`undefined` applies no filter at all. Check computed values before using them in locators.
+
+## working with pages
+
+**Your tabs are yours.** `context.pages()` returns the tabs your session opened (and their popups) plus tabs the user enabled with the extension icon. Other sessions never see your tabs, but user-enabled tabs are shared, so another agent may navigate or close them. To avoid interference, **get your own page**.
+
+There is **no default `page`** in the sandbox. Reading `page` throws. Helpers that take `page` (`snapshot`, `getLatestLogs`, `waitForPageLoad`, `recording`, `ghostCursor`, `refToLocator`) need `{ page: state.page }`. `snapshot` also accepts a `locator` or `frame` from your tab.
+
+**New task: create your own tab (first call):**
+
+Create a tab, store it in `state`, and navigate it **in the same execute call**. Use `state.page` for all later operations:
+
+```js
+state.page = await context.newPage()
+await state.page.goto('https://example.com')
+```
+
+**User points to an existing tab:**
+
+Use a page from `context.pages()` only if the user asks you to control a tab they already opened (e.g., they're logged into an app, or they mention its URL or content). Find it by URL and take the **last** match. `context.pages()` is ordered oldest first, so the last match is the most recently opened tab:
+
+```js
+state.page = context.pages().findLast((p) => p.url().includes('myapp.com'))
+if (!state.page) throw new Error('No myapp.com tab found. Ask the user to enable playwriter on it.')
+```
+
+**Handle page closures gracefully:**
+
+The user may close your page by accident (e.g., closing a tab in Chrome). Check before using it and recreate if needed:
+
+```js
+if (!state.page || state.page.isClosed()) state.page = await context.newPage()
+await state.page.goto('https://example.com')
+```
+
+**List all available pages:**
+
+```js
+context.pages().map((p) => p.url())
+```
+
+**Popup windows become tabs automatically:**
+
+The extension intercepts Chrome popup windows (`window.open(url, '', 'width=...')`, OAuth login flows) and relocates them into the main window as regular tabs. You don't need cmd+click or `{ modifiers: ['Meta'] }` to avoid popups. When a page opens another, you receive a `[WARNING] New page opened from current page (index N, initial url: ...)` and can access it via `context.pages()[N]`.
+
+## navigation
+
+**Use `domcontentloaded`** for `page.goto()`:
+
+```js
+await state.page.goto('https://example.com', { waitUntil: 'domcontentloaded' })
+await waitForPageLoad({ page: state.page, timeout: 5000 })
+```
+## taking screenshots
+
+Always use `scale: 'css'` to avoid 2-4x larger images on high-DPI displays:
+
+```js
+await state.page.screenshot({ path: '/absolute/path/to/shot.png', scale: 'css' })
+```
+
+If you want to read back the image file into context, resize it first so it consumes fewer tokens:
+
+```js
+await resizeImageForAgent({ input: './shot.png' })
+```
+
+## page.evaluate
+
+Code inside `page.evaluate()` runs in the browser - use plain JavaScript only, no TypeScript syntax. Return values and log outside (console.log inside evaluate runs in browser, not visible):
+
+```js
+const title = await state.page.evaluate(() => document.title)
+console.log('Title:', title)
+
+const info = await state.page.evaluate(() => ({
+  url: location.href,
+  buttons: document.querySelectorAll('button').length,
+}))
+console.log(info)
+```
+
+## loading files
+
+Fill inputs with file content:
+
+```js
+const fs = require('node:fs')
+const content = fs.readFileSync('./data.txt', 'utf-8')
+await state.page.locator('textarea').fill(content)
+```
+
