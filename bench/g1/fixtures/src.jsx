@@ -61,6 +61,9 @@ function Workshop() {
     <div className="choices"><ReactSelect aria-label="Courier" classNamePrefix="select" value={courier}
       options={choices(options.courier)} menuPortalTarget={document.body}
       onChange={choice => { setCourier(choice); record({ courier: choice.value }); }} /></div>
+    <div className="choices"><ReactSelect aria-label="Materials" isMulti
+      options={choices(['Gloves', 'Tape', 'Clamps'])} menuPortalTarget={document.body}
+      onChange={items => record({ materials: items.map(item => item.value) })} /></div>
     <Listbox value={pickup} onChange={value => update('pickup', setPickup, value)}>
       <ListboxButton aria-label="Pickup point">{pickup}</ListboxButton>
       <ListboxOptions portal anchor="bottom" className="headless-menu">
