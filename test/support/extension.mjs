@@ -35,7 +35,7 @@ export async function launchExtension({ speculation = false, headed = false, dev
         await options.getByLabel('Synthetic fixture folder').fill(fixtureRoot);
         await options.getByRole('button', { name: 'Pair' }).click();
         await options.waitForFunction(() => document.querySelector('[role=status]').textContent !== '');
-        return options.getByRole('status').textContent();
+        return await options.getByRole('status').textContent();
       } finally { await options.close(); }
     }
     return { context, worker, id, pair,
