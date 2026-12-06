@@ -186,8 +186,11 @@ return {count, sku, quantity:Number(detail[3]), bin:detail[5].trim()};
 export function portX3(task, cold) {
   const actions = cold.trace.filter(call => ['hopper_act', 'hopper_execute', 'hopper_code'].includes(call.name));
   if (cold.status !== 'proven' || !actions.length) throw Error('No independently proven X3 trajectory.');
-  const inputs = taskInputs(task);
+  return { ...x3Program(task.app, taskInputs(task)), archivedActions: actions.length };
+}
+
+export function x3Program(app, inputs) {
   const unknown = Object.keys(inputs).filter(name => inputs[name] === undefined);
-  if (unknown.length) throw Error('Task input could not be recovered: ' + unknown.join(', '));
-  return { code: common + programs[task.app], inputs, archivedActions: actions.length };
+  if (unknown.length) throw Error('Program input could not be recovered: ' + unknown.join(', '));
+  return { code: common + programs[app], inputs };
 }

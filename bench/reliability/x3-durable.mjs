@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { targetRepairPrompt } from '../../server/program-repair.mjs';
 import { importX3 } from './x3-archived-program.mjs';
 import { portX3 } from './x3-durable-program.mjs';
+import { recoverX3Transcript } from './x3-transcript-program.mjs';
 
 const { values } = parseArgs({ options: {
   harness: { type: 'string' }, archive: { type: 'string' }, out: { type: 'string' },
@@ -19,8 +20,8 @@ const { values } = parseArgs({ options: {
 for (const flag of ['harness', 'archive', 'out', 'chrome', 'freeze']) {
   if (!values[flag]) throw Error('Provide --' + flag);
 }
-const migrateProgram = { archive: importX3, port: portX3 }[values.source];
-if (!migrateProgram) throw Error('Use --source archive or --source port.');
+const migrateProgram = { archive: importX3, port: portX3, transcript: recoverX3Transcript }[values.source];
+if (!migrateProgram) throw Error('Use --source archive, port, or transcript.');
 const workers = Number(values.workers);
 if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error('Run 1 to 3 workers.');
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -165,7 +166,7 @@ async function run(row, slot) {
     qualification = await execute(slot.browser, row, false, { code: program.code, inputs: program.inputs });
     if (qualification.status !== 'proven') {
       return { ...metadata, program, qualification,
-        ...unavailable(qualification.status === 'harmful' ? 'harmful' : 'loud', 'Port did not pass the original X3 checker.') };
+        ...unavailable(qualification.status === 'harmful' ? 'harmful' : 'loud', 'Migrated program did not pass the original X3 checker.') };
     }
     const { planId } = qualification.result;
     const replay = await execute(slot.browser, row, true, { planId, rebase: true });
