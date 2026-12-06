@@ -32,13 +32,15 @@ const fixture = await startFixture();
 const url = fixture.url(task.id);
 let display, capture, chrome, relay, mcp, cdp;
 let videoStartMs, elapsedMs, result, verdict, error;
+let stage = 'display';
 const steps = [];
 try {
   display = await startDisplay();
+  stage = 'Chromium';
   const profile = join(directory, 'profile');
   await mkdir(profile);
   chrome = spawn(chromium.executablePath(), ['--no-sandbox', '--disable-background-networking', '--disable-sync', '--no-first-run',
-    '--disable-dev-shm-usage', '--disable-quic', '--kiosk', '--window-size=1280,720', '--user-data-dir=' + profile,
+    '--disable-dev-shm-usage', '--disable-quic', '--disable-gpu', '--password-store=basic', '--kiosk', '--window-size=1280,720', '--user-data-dir=' + profile,
     '--host-resolver-rules=MAP * ~NOTFOUND,EXCLUDE 127.0.0.1', '--remote-debugging-port=0', 'about:blank'],
   { env: { ...process.env, DISPLAY: display.address }, stdio: ['ignore', 'ignore', 'inherit'] });
   const portFile = join(profile, 'DevToolsActivePort');
@@ -51,6 +53,7 @@ try {
   if (!port || !path) throw Error('The dedicated Chromium DevTools socket did not open.');
   const browserEndpoint = 'ws://127.0.0.1:' + port + path;
 
+  stage = 'relay';
   const reservation = createServer();
   await new Promise(done => reservation.listen(0, '127.0.0.1', done));
   const relayPort = reservation.address().port;
@@ -68,16 +71,23 @@ try {
   relay = spawn(process.execPath, ['--input-type=module', '-e', script], { cwd: directory, stdio: ['ignore', 'pipe', 'inherit'] });
   const lines = createInterface({ input: relay.stdout })[Symbol.asyncIterator]();
   if ((await lines.next()).value !== 'ready') throw Error('The private Playwriter relay failed to start.');
+  stage = 'MCP initialize';
+  const setupOptions = { timeout: 240_000 };
   mcp = new Client({ name: 'hopper-fixture-comparison', version: '1.0.0' });
   await mcp.connect(new StdioClientTransport({ command: process.execPath,
-    args: [join(root, 'bin.js'), '--host', 'http://127.0.0.1:' + relayPort], cwd: directory, stderr: 'inherit' }));
-  const opened = await mcp.callTool({ name: 'session_new', arguments: { direct: browserEndpoint, tabGroup: 'dispatch' } });
+    args: [join(root, 'bin.js'), '--host', 'http://127.0.0.1:' + relayPort], cwd: directory, stderr: 'inherit',
+    env: { NODE_DISABLE_COMPILE_CACHE: '1' } }), setupOptions);
+  stage = 'MCP session_new';
+  const opened = await mcp.callTool({ name: 'session_new', arguments: { direct: browserEndpoint, tabGroup: 'dispatch' } }, undefined, setupOptions);
   if (opened.isError) throw Error(opened.content[0].text);
-  const { tools } = await mcp.listTools();
+  stage = 'MCP tools/list';
+  const { tools } = await mcp.listTools(undefined, setupOptions);
   const execute = tools.find(tool => tool.name === 'execute');
   if (!execute) throw Error('Playwriter did not expose its execute tool.');
 
+  stage = 'recording';
   if (!values.task) capture = await startCapture(directory, display.address);
+  stage = 'model';
   const started = performance.now();
   const deadline = new AbortController();
   let cap;
@@ -105,6 +115,7 @@ try {
     },
   }).catch(failure => { error = failure.message; return { answer: '' }; }).finally(() => clearTimeout(cap));
   elapsedMs ??= videoStartMs === undefined ? performance.now() - started : capture.end();
+  stage = 'oracle';
   cdp = await chromium.connectOverCDP(browserEndpoint);
   const tab = cdp.contexts().flatMap(context => context.pages()).findLast(page => page.url() === url);
   const timeout = /timeout|second limit|timed out/i.test(error ?? '');
@@ -115,7 +126,7 @@ try {
   verdict = evaluate(task, { error, writes: fixture.writes });
 } finally {
   await writeFile(join(directory, task.id + '.json'), JSON.stringify({ model: 'gpt-6-luna', tool: 'Playwriter ' + installed.version,
-    connection: 'Direct CDP', task: task.id, before, after: await machine(), videoStartMs, elapsedMs, result, verdict, error, steps }, null, 2) + '\n');
+    connection: 'Direct CDP', task: task.id, before, after: await machine(), videoStartMs, elapsedMs, result, verdict, error, stage, steps }, null, 2) + '\n');
   try { await capture?.close(); }
   finally {
     await cdp?.close().catch(() => {});

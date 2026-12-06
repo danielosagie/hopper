@@ -32,7 +32,7 @@ try {
   }
   server = await startServer({ directory, port: 0, maxSessions: 1, migrate: false,
     browser: () => playwrightBrowser({ headed: values.record, startupTimeout: 90000,
-      args: values.record ? ['--kiosk', '--window-size=1280,720'] : undefined,
+      args: values.record ? ['--kiosk', '--disable-gpu', '--window-size=1280,720'] : undefined,
       preparePage({ page: opened }) { page = opened; } }),
     admitNavigation(url) {
       if (new URL(url).origin !== fixture.origin) throw Error('This benchmark uses the loopback dispatch desk only.');
