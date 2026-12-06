@@ -29,11 +29,20 @@ function roleOf(node, entry) {
 
 function headingsNear(node) {
   const headings = [];
-  for (const ancestor of parents(node.parent)) {
-    if (!section(ancestor) || headings.length >= 4) continue;
-    const title = ancestor.children.find(child => child.visible && (heading(child) || child.tag === 'legend'));
-    const label = clip(ancestor.attrs['aria-label'] || textOf(title));
+  const add = title => {
+    const label = clip(title);
     if (label && !headings.includes(label)) headings.push(label);
+  };
+  for (const ancestor of parents(node)) {
+    if (headings.length >= 4) break;
+    if (section(ancestor)) {
+      const title = ancestor.children.find(child => child.visible && (heading(child) || child.tag === 'legend'));
+      add(ancestor.attrs['aria-label'] || textOf(title));
+    } else {
+      const preceding = ancestor.parent?.children.findLast(sibling => sibling.index < ancestor.index &&
+        sibling.visible && heading(sibling));
+      add(textOf(preceding));
+    }
   }
   return headings;
 }
@@ -51,7 +60,7 @@ export function describeTarget(view, node) {
     attrs[key] && (key !== 'id' || /^[a-z][\w-]*$/i.test(attrs.id) && !/^(?:mui-|radix-|headlessui-|react-select-|r\d+$)/i.test(attrs.id)))
     .map(key => [key, clip(attrs[key])]));
   const context = [];
-  if ('aria-expanded' in attrs && 'aria-controls' in attrs) context.push('expandable');
+  if ('aria-expanded' in attrs) context.push('expandable');
   if (attrs['aria-haspopup']) context.push('popup:' + attrs['aria-haspopup']);
   for (const ancestor of parents(node.parent)) {
     if (['th', 'legend', 'summary', 'dt', 'dd'].includes(ancestor.tag)) context.push(ancestor.tag);
