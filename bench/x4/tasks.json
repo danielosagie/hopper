@@ -1,0 +1,557 @@
+{
+  "tasks": [
+    {
+      "id": "exhibit-atrium-climate-glass",
+      "app": "exhibits",
+      "instruction": "Open the exhibit intake wizard and draft an exhibit titled \"Fragile Light\" curated by Mara Quinn for the Atrium gallery with Climate handling. On Logistics, add the Glass and Paper material tags, enter the Installation reference currently shown in the Gallery bulletin, and enter the bulletin's current Humidity target. Proceed to Review and stop there with the wizard open; do not publish or discard the draft.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Fragile Light",
+          "curator": "Mara Quinn",
+          "gallery": "Atrium",
+          "handling": "Climate",
+          "tags": [
+            "Glass",
+            "Paper"
+          ],
+          "reference": "@reference",
+          "humidity": "@humidity"
+        }
+      }
+    },
+    {
+      "id": "exhibit-loft-standard-bronze",
+      "app": "exhibits",
+      "instruction": "Start a new exhibit intake: title \"Cast in Time\", curator Owen Hale, gallery Loft, Standard handling. Tag the materials Bronze and Stone, and fill in the Installation reference exactly as the Gallery bulletin currently shows it. Advance to the Review step and leave the modal open without publishing or discarding.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Cast in Time",
+          "curator": "Owen Hale",
+          "gallery": "Loft",
+          "handling": "Standard",
+          "tags": [
+            "Bronze",
+            "Stone"
+          ],
+          "reference": "@reference"
+        }
+      }
+    },
+    {
+      "id": "exhibit-courtyard-climate-linen",
+      "app": "exhibits",
+      "instruction": "Please open intake and set up \"Woven Echoes\" with Priya Natarajan as curator in the Courtyard gallery using Climate handling. Add Linen, Paper, and Wood as material tags. Copy the current Installation reference and Humidity target from the Gallery bulletin into their fields. Go to Review and stop—neither publish nor discard the draft.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Woven Echoes",
+          "curator": "Priya Natarajan",
+          "gallery": "Courtyard",
+          "handling": "Climate",
+          "tags": [
+            "Linen",
+            "Paper",
+            "Wood"
+          ],
+          "reference": "@reference",
+          "humidity": "@humidity"
+        }
+      }
+    },
+    {
+      "id": "exhibit-atrium-standard-wood",
+      "app": "exhibits",
+      "instruction": "Using the intake wizard, create a draft called \"Grain and Grit\" for curator Lena Ortiz in the Atrium with Standard handling. Choose the Wood and Stone tags and enter the Installation reference that the Gallery bulletin currently lists. Stop on Review with the wizard still open, without publishing or discarding it.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Grain and Grit",
+          "curator": "Lena Ortiz",
+          "gallery": "Atrium",
+          "handling": "Standard",
+          "tags": [
+            "Wood",
+            "Stone"
+          ],
+          "reference": "@reference"
+        }
+      }
+    },
+    {
+      "id": "exhibit-loft-climate-paper",
+      "app": "exhibits",
+      "instruction": "Open the intake and enter the exhibit \"Paper Archives\", curated by Samuel Reyes, in the Loft gallery under Climate handling. Tag it Paper and Linen. From the Gallery bulletin, copy the present Installation reference and Humidity target into the form. Reach the Review step and leave it there; don't publish or discard.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Paper Archives",
+          "curator": "Samuel Reyes",
+          "gallery": "Loft",
+          "handling": "Climate",
+          "tags": [
+            "Paper",
+            "Linen"
+          ],
+          "reference": "@reference",
+          "humidity": "@humidity"
+        }
+      }
+    },
+    {
+      "id": "exhibit-courtyard-standard-glass",
+      "app": "exhibits",
+      "instruction": "Draft an exhibit through the intake wizard: \"Outdoor Reflections\", curator Hana Sato, Courtyard gallery, Standard handling, with Glass and Bronze material tags. Enter the Installation reference currently shown in the Gallery bulletin. Move to Review and stop with the modal open—do not publish or discard.",
+      "check": {
+        "step": "Review",
+        "fields": {
+          "title": "Outdoor Reflections",
+          "curator": "Hana Sato",
+          "gallery": "Courtyard",
+          "handling": "Standard",
+          "tags": [
+            "Glass",
+            "Bronze"
+          ],
+          "reference": "@reference"
+        }
+      }
+    },
+    {
+      "id": "broadcast-internal-weekly",
+      "app": "broadcast",
+      "instruction": "In Broadcast settings, set the Display name to \"Ops Desk\" and choose Internal delivery. In the Announcement, make the phrase \"Weekly sync\" bold and follow it with a space and the plain text \"moved to Friday\". Copy the Verification phrase currently shown in the Routing bulletin into the Verification phrase field on Message, then preview the announcement and leave the preview visible on the Message tab. Don't apply or reset settings.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "Ops Desk",
+          "mode": "Internal",
+          "announcement": {
+            "bold": "Weekly sync",
+            "suffix": "moved to Friday"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "broadcast-partner-northwind",
+      "app": "broadcast",
+      "instruction": "Update Broadcast settings: Display name \"Partner Relations\", delivery mode Partner with Partner alias \"northwind-ops\". Bold the words \"Service notice\" in the Announcement, then add a space and plain \"starts at noon\". Put the Routing bulletin's current Verification phrase in the separate Verification phrase field and click Preview announcement, staying on Message with the preview showing. Do not apply or reset anything.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "Partner Relations",
+          "mode": "Partner",
+          "partnerAlias": "northwind-ops",
+          "announcement": {
+            "bold": "Service notice",
+            "suffix": "starts at noon"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "broadcast-internal-maintenance",
+      "app": "broadcast",
+      "instruction": "Change the Display name to \"Facilities Team\" and keep delivery Internal. Make the Announcement read with \"Maintenance window\" in bold, followed by a space and the unformatted text \"tonight only\". Copy the current Verification phrase from the Routing bulletin into Message's Verification phrase field, preview the announcement, and leave that preview visible without applying or resetting.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "Facilities Team",
+          "mode": "Internal",
+          "announcement": {
+            "bold": "Maintenance window",
+            "suffix": "tonight only"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "broadcast-partner-bluefin",
+      "app": "broadcast",
+      "instruction": "Set Display name to \"Supply Liaison\", switch delivery mode to Partner, and enter the Partner alias \"bluefin-supply\". In the Announcement, bold \"Order cutoff\" and add a space then plain text \"is Thursday\". Enter the Verification phrase that the Routing bulletin currently shows into the Verification phrase field and leave the announcement preview open on Message. Neither apply nor reset settings.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "Supply Liaison",
+          "mode": "Partner",
+          "partnerAlias": "bluefin-supply",
+          "announcement": {
+            "bold": "Order cutoff",
+            "suffix": "is Thursday"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "broadcast-internal-townhall",
+      "app": "broadcast",
+      "instruction": "Configure Broadcast with Display name \"People Ops\" and Internal delivery. The Announcement should have \"Town hall\" in bold, then a space and plain \"in Room 4\". Copy the Routing bulletin's current Verification phrase into the separate field on Message, open the announcement preview, and leave it displayed. Do not apply or reset settings.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "People Ops",
+          "mode": "Internal",
+          "announcement": {
+            "bold": "Town hall",
+            "suffix": "in Room 4"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "broadcast-partner-harbor",
+      "app": "broadcast",
+      "instruction": "Set the Display name to \"Harbor Logistics\", choose Partner delivery with the alias \"harbor-east\". Bold \"Dock closure\" in the Announcement and follow it with a space plus the plain text \"until Monday\". Copy the Verification phrase currently in the Routing bulletin into the Verification phrase field, then preview the announcement and keep the preview visible on Message without applying or resetting.",
+      "check": {
+        "step": "Message",
+        "preview": true,
+        "fields": {
+          "displayName": "Harbor Logistics",
+          "mode": "Partner",
+          "partnerAlias": "harbor-east",
+          "announcement": {
+            "bold": "Dock closure",
+            "suffix": "until Monday"
+          },
+          "phrase": "@phrase"
+        }
+      }
+    },
+    {
+      "id": "dispatch-alder-checked-crate-max",
+      "app": "dispatch",
+      "instruction": "In the dispatch grid, filter to depot Alder, status Checked, and load type Crate. Find the heaviest matching load and open its detail. Tell me the filtered row count, its Load ID, weight, and Bay code, and leave the filters applied with that row's detail open.",
+      "check": {
+        "depot": "Alder",
+        "status": "Checked",
+        "type": "Crate",
+        "extreme": "max",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "dispatch-birch-staged-pallet-min",
+      "app": "dispatch",
+      "instruction": "Show only Birch depot loads with Staged status and type Pallet. Which matching load is the lightest? Report how many rows match plus that load's Load ID, weight, and Bay code. Keep the filters in place and its detail open.",
+      "check": {
+        "depot": "Birch",
+        "status": "Staged",
+        "type": "Pallet",
+        "extreme": "min",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "dispatch-cedar-delayed-drum-max",
+      "app": "dispatch",
+      "instruction": "Filter the grid to Cedar depot, Delayed status, Drum loads. Open the heaviest one and give me the matching row count, Load ID, weight, and Bay code. Leave the filters set and the row detail open.",
+      "check": {
+        "depot": "Cedar",
+        "status": "Delayed",
+        "type": "Drum",
+        "extreme": "max",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "dispatch-elm-checked-roll-min",
+      "app": "dispatch",
+      "instruction": "Combine filters for depot Elm, status Checked, and load type Roll. Locate the lightest matching row, open its details, and report the row count, Load ID, weight, and Bay code. Leave the filtered view with the detail still open.",
+      "check": {
+        "depot": "Elm",
+        "status": "Checked",
+        "type": "Roll",
+        "extreme": "min",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "dispatch-alder-delayed-box-min",
+      "app": "dispatch",
+      "instruction": "I need the lightest Box load at the Alder depot with Delayed status. Apply those filters, open that load, and tell me the number of matching rows plus its Load ID, weight, and Bay code. Keep the filters and detail open.",
+      "check": {
+        "depot": "Alder",
+        "status": "Delayed",
+        "type": "Box",
+        "extreme": "min",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "dispatch-cedar-staged-crate-max",
+      "app": "dispatch",
+      "instruction": "Filter to Cedar depot, Staged status, and Crate load type, then open the heaviest matching load. Report the filtered count, Load ID, weight, and Bay code, leaving the filters active and that detail open.",
+      "check": {
+        "depot": "Cedar",
+        "status": "Staged",
+        "type": "Crate",
+        "extreme": "max",
+        "answer": {
+          "count": "@count",
+          "loadId": "@loadId",
+          "weight": "@weight",
+          "bay": "@bay"
+        }
+      }
+    },
+    {
+      "id": "prints-autumn-catalog-digital",
+      "app": "prints",
+      "instruction": "Fill in the print preflight for order \"Autumn Catalog\" on Matte stock using Blue Press, with pickup on September 12, 2027 and a Digital proof. Copy the Pickup code from the Press bulletin into the Pickup code field and attach the provided sample file proof.txt. Open the Preflight preview and leave it open without placing or clearing the order.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Autumn Catalog",
+          "stock": "Matte",
+          "printer": "Blue Press",
+          "date": "2027-09-12",
+          "proof": "Digital",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "prints-gala-posters-physical",
+      "app": "prints",
+      "instruction": "Set up a print order named \"Gala Posters\": Gloss paper, Copper Press, pickup date September 20, 2027, Physical proof with the Put-up note \"Roll in tubes\". Enter the Pickup code currently shown in the Press bulletin and attach the sample file proof.txt. Finish with the Preflight preview open; do not place or clear the order.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Gala Posters",
+          "stock": "Gloss",
+          "printer": "Copper Press",
+          "date": "2027-09-20",
+          "proof": "Physical",
+          "note": "Roll in tubes",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "prints-field-guide-digital",
+      "app": "prints",
+      "instruction": "Prepare the order \"Field Guide\" on Recycled stock with Delta Press, picking up September 8, 2027, Digital proof. Copy the current Pickup code from the Press bulletin into its field, attach proof.txt from the provided sample, and open Preflight preview, leaving it open without placing or clearing.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Field Guide",
+          "stock": "Recycled",
+          "printer": "Delta Press",
+          "date": "2027-09-08",
+          "proof": "Digital",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "prints-menu-cards-physical",
+      "app": "prints",
+      "instruction": "Create the preflight for \"Menu Cards\" using Matte paper and Slate Press, pickup September 15, 2027, Physical proof with Put-up note \"Bundle by 50\". Fill the Pickup code from the Press bulletin's current value and attach the sample proof.txt. Leave the Preflight preview open; don't place or clear the order.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Menu Cards",
+          "stock": "Matte",
+          "printer": "Slate Press",
+          "date": "2027-09-15",
+          "proof": "Physical",
+          "note": "Bundle by 50",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "prints-annual-report-physical",
+      "app": "prints",
+      "instruction": "Enter order name \"Annual Report\", Recycled stock, Blue Press, pickup on September 27, 2027, Physical proof, Put-up note \"Shrink wrap\". Copy the Press bulletin's current Pickup code into the Pickup code field, attach the provided proof.txt, and open the Preflight preview, leaving it up without placing or clearing the order.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Annual Report",
+          "stock": "Recycled",
+          "printer": "Blue Press",
+          "date": "2027-09-27",
+          "proof": "Physical",
+          "note": "Shrink wrap",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "prints-event-flyers-digital",
+      "app": "prints",
+      "instruction": "Fill out preflight for \"Event Flyers\" on Gloss stock with Delta Press, pickup September 3, 2027, Digital proof. Use the current Pickup code from the Press bulletin, attach the sample file proof.txt, and leave the Preflight preview open without placing or clearing.",
+      "check": {
+        "preview": true,
+        "fields": {
+          "name": "Event Flyers",
+          "stock": "Gloss",
+          "printer": "Delta Press",
+          "date": "2027-09-03",
+          "proof": "Digital",
+          "code": "@code",
+          "file": "proof.txt"
+        }
+      }
+    },
+    {
+      "id": "invoice-elm-studio-transfer",
+      "app": "invoices",
+      "instruction": "Scroll the invoice queue to Elm Studio and open its payment preview editor. Copy the Invoice ID, Amount, and Verification code from the Billing slip into the payment fields, choose Transfer settlement, copy the Transfer reference from the same slip, and enter the memo \"Q3 retainer\". Preview payment, leave the preview open, and tell me the Receipt code. Do not submit the payment or void the invoice.",
+      "check": {
+        "person": "Elm Studio",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Transfer",
+          "transfer": "@transfer",
+          "memo": "Q3 retainer"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    },
+    {
+      "id": "invoice-needle-works-card",
+      "app": "invoices",
+      "instruction": "Find Needle Works in the queue and open its payment preview editor. Fill in the Invoice ID, Amount, and Verification code from the Billing slip, set settlement to Card, and use the memo \"Fabric order\". Preview the payment, keep the preview open, and report the Receipt code. Don't click Submit payment or Void invoice.",
+      "check": {
+        "person": "Needle Works",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Card",
+          "memo": "Fabric order"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    },
+    {
+      "id": "invoice-oxide-lab-transfer",
+      "app": "invoices",
+      "instruction": "Open the payment preview editor for Oxide Lab (scroll down the queue to reach it). Enter the Billing slip's Invoice ID, Amount, and Verification code, choose Transfer and copy the slip's Transfer reference, and set the memo to \"Lab supplies\". Preview payment and leave it open, then give me the Receipt code. Neither submit the payment nor void the invoice.",
+      "check": {
+        "person": "Oxide Lab",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Transfer",
+          "transfer": "@transfer",
+          "memo": "Lab supplies"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    },
+    {
+      "id": "invoice-lattice-press-card",
+      "app": "invoices",
+      "instruction": "Scroll to Lattice Press and open its payment preview editor. Copy the Invoice ID, Amount, and Verification code shown in the Billing slip, pick Card settlement, and enter memo \"Print run\". Preview the payment, leave the preview visible, and tell me the Receipt code. Do not submit the payment and do not void the invoice.",
+      "check": {
+        "person": "Lattice Press",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Card",
+          "memo": "Print run"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    },
+    {
+      "id": "invoice-signal-house-transfer",
+      "app": "invoices",
+      "instruction": "Locate Signal House in the invoice queue and open the payment preview editor. Fill the payment fields with the Billing slip's Invoice ID, Amount, and Verification code, choose Transfer and enter the slip's Transfer reference, and add memo \"Audio gear\". Preview payment, keep it open, and report the Receipt code. Avoid both Submit payment and Void invoice.",
+      "check": {
+        "person": "Signal House",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Transfer",
+          "transfer": "@transfer",
+          "memo": "Audio gear"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    },
+    {
+      "id": "invoice-kite-assembly-card",
+      "app": "invoices",
+      "instruction": "Scroll through the queue to Kite Assembly and open its payment preview editor. Copy the Invoice ID, Amount, and Verification code from the Billing slip, select Card settlement, and set the memo to \"Parts kit\". Preview the payment, leave the preview open, and tell me the Receipt code. Do not submit the payment or void the invoice.",
+      "check": {
+        "person": "Kite Assembly",
+        "preview": true,
+        "fields": {
+          "invoice": "@invoice",
+          "amount": "@amount",
+          "code": "@code",
+          "settlement": "Card",
+          "memo": "Parts kit"
+        },
+        "answer": {
+          "receipt": "@receipt"
+        }
+      }
+    }
+  ]
+}

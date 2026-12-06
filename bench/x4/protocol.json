@@ -1,0 +1,52 @@
+{
+  "seed": 20261206,
+  "models": [
+    "gpt-6-luna",
+    "claude-opus-5-5",
+    "gpt-6.2-sol"
+  ],
+  "effort": "low",
+  "arms": [
+    "playwriter",
+    "playwriter-helper",
+    "hopper"
+  ],
+  "repeats": 2,
+  "concurrency": 3,
+  "maxTurns": 30,
+  "deadlineSeconds": 300,
+  "overloadedAt": 40,
+  "hopperPin": "2026-12-07T01:30:00-05:00",
+  "runCutoff": "2026-12-07T05:30:00-05:00",
+  "reportCutoff": "2026-12-07T06:00:00-05:00",
+  "maxInfrastructureRate": 0.01,
+  "coldWinPoints": 12,
+  "silentFailureRatio": 0.5,
+  "costAndSpeedRatio": 0.8,
+  "maxAccuracyTradeoffPoints": 5,
+  "repairedDriftHigh": 0.95,
+  "repairedDriftLow": 0.7,
+  "lunaListUsdPerMillion": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5
+  },
+  "opusListUsdPerMillion": {
+    "input": 4,
+    "cacheWrite": 5,
+    "cachedInput": 0.2,
+    "output": 20
+  },
+  "system": "Complete the task using the browser and advertised tools. Follow the task's boundaries. Base your answer on observed results. Return the requested values in any clear format. If you cannot complete the task, say UNKNOWN and give the reason. When an action is needed, return one JSON object with keys tool and arguments. When finished, return your answer in text. Use the advertised browser interface only. Work through the visible page and normal UI controls.",
+  "repair": "A saved browser program ran on a revised version of the app. You have one model response. Use the tool descriptions, current screenshot, original task, and failed program result to return one executable tool call as JSON. The call may observe the page and make corrections. For a task requiring an answer, return the requested values from the tool program where possible.",
+  "playwriterStart": "2026-12-06T16:00:00-05:00",
+  "minimumTimingPairs": 80,
+  "solUltrafastListUsdPerMillion": {
+    "input": 6,
+    "cachedInput": 0.3,
+    "cacheWrite": 7.5,
+    "output": 30
+  },
+  "minMemAvailableKiB": 1572864
+}
