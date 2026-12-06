@@ -755,8 +755,18 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     }, [], { isolated: true });
   }
 
+  async function commitDateText(node, value) {
+    const need = await navigation.activate(() => onNode(node, function () { this.blur(); }, [], { isolated: true }), { settle });
+    if (need) return { need, verified: false };
+    await settle();
+    const onPage = await inputValue(node);
+    return { onPage, verified: onPage === value, ...(onPage !== value && {
+      error: 'The date picker did not retain the typed date. Check its format or choose the dates on the calendar.',
+    }) };
+  }
+
   return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
-    elementBox, canvasPixels, settle, pickerValues, searchPicker, typePicker, richText, sortableMove, nativeOption, checked, inputValue,
+    elementBox, canvasPixels, settle, pickerValues, searchPicker, typePicker, richText, sortableMove, nativeOption, checked, inputValue, commitDateText,
     readField: node => onNode(node, readControl, [], { isolated: true }),
     requireDry: () => navigation.requireDry?.(),
     captureRequests: () => captureBrowserRequests(page.context(), watchSockets),

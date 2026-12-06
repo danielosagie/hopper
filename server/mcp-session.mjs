@@ -226,7 +226,13 @@ export async function interact(session, engine, verb, input, trace) {
       if (node.tag === 'input' && customPicker(control, session.entry.family) && !Object.hasOwn(node.attrs, 'readonly')) {
         return browser.typePicker(node, arg);
       }
-      return act({ ...action, op: control?.kind === 'dropdown' ? 'choose' : 'fill', value: arg }, true);
+      const proof = await act({ ...action, op: control?.kind === 'dropdown' ? 'choose' : 'fill', value: arg }, true);
+      const typedCalendar = node.tag === 'input' && [...parents(node)].slice(0, 3).some(parent =>
+        /(?:^|\s)react-datepicker__input-container(?:\s|$)/.test(parent.attrs.class ?? ''));
+      if (!typedCalendar || !proof.verified) return proof;
+      const live = current().nodes.get(ref);
+      if (!live) throw unavailable(current(), session.mcpTargets, ref);
+      return { ...proof, ...await browser.commitDateText(live, arg) };
     }
     if (method === 'fillRichText') return act({ ...action, op: 'rich_text', value: arg?.bold, suffix: arg?.suffix }, true);
     if (method === 'dragTo') {
