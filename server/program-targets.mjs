@@ -61,6 +61,7 @@ export function describeTarget(view, node) {
     .map(key => [key, clip(attrs[key])]));
   const context = [];
   if ('aria-expanded' in attrs) context.push('expandable');
+  if ('aria-sort' in attrs) context.push('sortable');
   if (attrs['aria-haspopup']) context.push('popup:' + attrs['aria-haspopup']);
   for (const ancestor of parents(node.parent)) {
     if (['th', 'legend', 'summary', 'dt', 'dd'].includes(ancestor.tag)) context.push(ancestor.tag);
