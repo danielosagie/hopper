@@ -4,7 +4,7 @@ import { loadavg } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { targetRepairPrompt } from '../../server/program-repair.mjs';
 import { importX3 } from './x3-archived-program.mjs';
 import { portX3 } from './x3-durable-program.mjs';
@@ -21,12 +21,15 @@ const { values } = parseArgs({ options: {
 } });
 const native = values.source === 'native';
 const nativeArchive = values.source === 'native-archive';
+const nativePlan = values.source === 'native-plan';
 if (values['resume-authoring'] && !native) throw Error('Use --resume-authoring with --source native.');
 for (const flag of ['harness', 'out', 'chrome', 'freeze', ...(native ? [] : ['archive'])]) {
   if (!values[flag]) throw Error('Provide --' + flag);
 }
 const migrateProgram = { archive: importX3, port: portX3, transcript: recoverX3Transcript }[values.source];
-if (!native && !nativeArchive && !migrateProgram) throw Error('Use --source archive, port, transcript, native, or native-archive.');
+if (!native && !nativeArchive && !nativePlan && !migrateProgram) {
+  throw Error('Use --source archive, port, transcript, native, native-archive, or native-plan.');
+}
 const workers = Number(values.workers);
 if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error('Run 1 to 3 workers.');
 const authorAttempts = Number(values['author-attempts']);
@@ -252,41 +255,60 @@ function unavailable(status, reason) {
   return { noModel: stage, afterRepair: stage };
 }
 
+async function restorePlan(directory, { id, ...plan }) {
+  const target = join(directory, 'hopper', 'programs');
+  await mkdir(target, { recursive: true, mode: 0o700 });
+  const file = join(target, id + '.json');
+  await writeFile(file, JSON.stringify(plan), { flag: 'wx', mode: 0o600 }).catch(async error => {
+    if (error.code !== 'EEXIST' || !isDeepStrictEqual(await read(file), plan)) throw error;
+  });
+}
+
 async function run(row, slot) {
-  const source = native ? undefined : join(evidence(archive, row), nativeArchive ? 'drift.json' : 'cold.json');
+  const savedSource = nativeArchive || nativePlan;
+  const source = native ? undefined : join(evidence(archive, row), savedSource ? 'drift.json' : 'cold.json');
   const archived = source && await read(source);
   const authorSource = authorArchive && join(evidence(authorArchive, row), 'drift.json');
   const authorReceipt = authorSource && await read(authorSource);
-  const nativeReceipt = authorReceipt ?? (nativeArchive ? archived : undefined);
-  if (nativeReceipt && (nativeReceipt.migration !== 'native' || nativeReceipt.freeze !== freeze ||
+  const nativeReceipt = authorReceipt ?? (savedSource ? archived : undefined);
+  const validMigration = nativeReceipt?.migration === 'native' || nativePlan && nativeReceipt?.migration === 'native-archive';
+  if (nativeReceipt && (!validMigration || nativeReceipt.freeze !== freeze ||
       nativeReceipt.model !== row.model || nativeReceipt.task !== row.task.id || nativeReceipt.repeat !== row.repeat)) {
     throw Error('Native source receipt does not match the frozen slot: ' + (authorSource ?? source));
   }
   const previous = authorReceipt?.attempts?.findLast(attempt => attempt.qualification?.view);
-  const cold = nativeArchive ? archived?.qualification ?? archived?.noModel : archived;
+  const cold = savedSource ? archived?.qualification ?? archived?.noModel : archived;
   const metadata = { source, task: row.task.id, app: row.task.app, model: row.model, repeat: row.repeat,
     runtimeCommit, harnessCommit, freeze, migration: values.source, archivedStatus: cold?.status,
     ...(native && { authorAttempts }), ...(previous && { authorSource, resumedFrom: authorReceipt.attempts.indexOf(previous) + 1 }),
-    recordedAt: new Date().toISOString() };
+    ...(nativePlan && archived && { qualificationRuntime: archived.runtimeCommit }), recordedAt: new Date().toISOString() };
   if (!native && !cold) return { ...metadata, ...unavailable('infrastructure', 'No archived X3 receipt.') };
   if (!native && cold.status !== 'proven') {
     return { ...metadata, ...unavailable(cold.status === 'infrastructure' ? 'infrastructure' : 'loud', 'No proven source program.') };
   }
+  const id = nativePlan && cold.result?.planId;
+  const saved = typeof id === 'string' && /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(id) &&
+    cold.state?.nativePlans?.find(plan => plan.id === id);
+  if (nativePlan && !saved) return { ...metadata, ...unavailable('loud', 'No saved plan for the proven X3 qualification.') };
   let program;
   let qualification;
   const attempts = native ? [] : undefined;
   try {
-    if (!native) {
+    if (!native && !nativePlan) {
       try { program = nativeArchive ? archived.program : migrateProgram(row.task, cold); }
       catch (error) { return { ...metadata, ...unavailable('loud', error.message) }; }
     }
-    slot.browser ??= await startWorker({ kind: 'hopper', directory: join(out, 'workers', String(slot.id)),
+    const directory = join(out, 'workers', String(slot.id));
+    slot.browser ??= await startWorker({ kind: 'hopper', directory,
       chrome: resolve(values.chrome), hopper: runtime, playwriter: '/unused/playwriter',
       dist: join(harness, 'fixtures/dist'), helper: join(harness, 'playwriter-helper.json'), startupMs: 240_000 });
     if (native) {
       const authored = await authorNative(row, slot, attempts, previous);
       ({ program, qualification } = authored);
       metadata.initial = authored.initial;
+    } else if (nativePlan) {
+      qualification = cold;
+      await restorePlan(directory, saved);
     } else {
       qualification = await execute(slot.browser, row, false, { code: program.code, inputs: program.inputs });
     }
