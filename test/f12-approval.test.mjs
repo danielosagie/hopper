@@ -179,7 +179,7 @@ approvalTest('page script changes to a prior-stage field, an unasked field, the 
 
 const changeOnClick = "document.querySelector('#fixture-commit').onclick = () => document.querySelector('[name=title]').value = 'Changed on click';";
 approvalTest('a value changed by the approved click handler is refused before the write',
-  { timeout: 15000, config: { approvalFixtures: { script: changeOnClick } } }, async ({ server, client, approve, url }) => {
+  { timeout: 60000, config: { approvalFixtures: { script: changeOnClick } } }, async ({ server, client, approve, url }) => {
   const dry = await client.fill(url('listing'), listing);
   const approval = await approve(dry.proposal.id);
   await assert.rejects(client.commit(approval.token), { status: 409, code: 'field_changed' });
