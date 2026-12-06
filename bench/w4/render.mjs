@@ -8,9 +8,9 @@ const [working = 'w4-runs/demo'] = process.argv.slice(2);
 const root = resolve(working);
 const panels = [
   ['hopper-luna', 'Hopper / Luna'],
+  ['playwriter-luna', 'Playwriter / Luna'],
   ['hopper-opus', 'Hopper / Opus 5.5'],
   ['hopper-local', 'Hopper / Qwen3 4B'],
-  ['playwriter-luna', 'Playwriter / Luna'],
 ];
 const seconds = ms => (ms / 1000).toFixed(3);
 const run = promisify(execFile);

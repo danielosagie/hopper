@@ -81,7 +81,7 @@ try {
       const response = await fetch(server.url + '/v1/runs/' + result.id, { headers: { authorization: 'Bearer ' + token } });
       if (!response.ok) throw Error('Could not read the Hopper receipt.');
       const trace = await response.json();
-      const receipt = { task: task.id, before, after: await machine(), ...result, verdict, toolLoads, steps: trace.steps,
+      const receipt = { taskId: task.id, before, after: await machine(), ...result, verdict, toolLoads, steps: trace.steps,
         ...(capture && { videoStartMs, elapsedMs }) };
       await writeFile(join(values.out, task.id + '.json'), JSON.stringify(receipt, null, 2) + '\n');
       console.log(`${task.id} ${verdict.outcome} ${(result.totalMs / 1000).toFixed(2)} s`);
