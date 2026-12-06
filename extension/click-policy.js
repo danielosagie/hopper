@@ -8,7 +8,7 @@ export const challengeSelector = '[data-sitekey],#challenge-stage,#challenge-for
 
 // Used in the first page listener and again with native DOM APIs in the isolated world.
 export function describeClick(el, matches = Element.prototype.matches, attribute = Element.prototype.getAttribute,
-    css = window.getComputedStyle.bind(window), canvasAncestor = false) {
+    css = window.getComputedStyle.bind(window), canvasAncestor = false, ancestor = false) {
   const attr = name => attribute.call(el, name);
   const selector = 'button,input[type=button],input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]';
   const submit = matches.call(el, 'input[type=submit],input[type=image],button[type=submit]') ||
@@ -22,10 +22,14 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
   // A canvas click uses direct text and explicit labels on focusable editor containers.
   const ownCanvasText = canvasAncestor && matches.call(el, 'div[tabindex]:not([role],[onclick]),div[tabindex][role=application]:not([onclick])') &&
     !el.closest('form');
+  // A focus container can wrap unrelated controls, including a commit button.
+  const focusContainer = ancestor && matches.call(el, '[tabindex]:not([onclick],button,a,input,select,textarea,summary,label)') &&
+    /^(?:|none|presentation|main|region|form|application)$/.test(attr('role') ?? '');
+  const container = tabPanel || focusContainer && !ownCanvasText;
   const text = ownCanvasText ? Array.from(el.childNodes).filter(node => node.nodeType === 3).map(node => node.textContent).join(' ') : el.innerText;
-  const labels = [attr('aria-label'), attr('value'), attr('title'), tabPanel ? undefined : text?.trim(),
+  const labels = [attr('aria-label'), attr('value'), attr('title'), container ? undefined : text?.trim(),
     ...(attr('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map(id => root.getElementById(id)?.textContent?.trim()),
-    ...(clickable && !tabPanel && !ownCanvasText ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
+    ...(clickable && !container && !ownCanvasText ? Array.from(el.querySelectorAll('img[alt],svg title'), part => part.getAttribute('alt') ?? part.textContent) : []),
     ...(clickable ? ['::before', '::after'].map(pseudo => css(el, pseudo).content)
       .filter(text => text && text !== 'none' && text !== 'normal').map(text => text.replace(/^["']|["']$/g, '')) : []),
   ].filter(text => text?.trim() && /[\p{L}\p{N}]/u.test(text));
@@ -41,7 +45,7 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
 
   const iconOnly = clickable && !/[\p{L}\p{N}]/u.test(el.innerText ?? '') && Boolean(el.querySelector('svg,img'));
   let ambiguous = false;
-  if (clickable && !tabPanel && (!labels.length || iconOnly) && !matches.call(el, '[role=option],[role=combobox],[role=checkbox],[role=radio],[role=switch],input:not([type=button],[type=image],[type=submit])')) {
+  if (clickable && !container && (!labels.length || iconOnly) && !matches.call(el, '[role=option],[role=combobox],[role=checkbox],[role=radio],[role=switch],input:not([type=button],[type=image],[type=submit])')) {
     const form = el.form ?? el.closest('form') ?? el.parentElement?.previousElementSibling?.closest('form') ??
       (el.previousElementSibling?.tagName === 'FORM' ? el.previousElementSibling : undefined);
     if (form) {
@@ -159,7 +163,7 @@ export function installClickFence({ continuationKey, plainSteps, fixtureKey, pos
       if (!(el instanceof Element) || !match(el, 'button,input[type=submit],input[type=image],a,[role=button],[role=option],[tabindex],[onclick]') &&
         el !== elements[0]) continue;
       let target;
-      try { target = describe(el, matches, attribute, css, i > 0 && elements[0]?.localName === 'canvas'); }
+      try { target = describe(el, matches, attribute, css, i > 0 && elements[0]?.localName === 'canvas', i > 0); }
       catch { target = { ambiguous: true, labels: [], attrs: [] }; }
       if (applyCode && i === 0 && !match(el, 'button,input,a,[role=button],[tabindex],[onclick]') &&
           !some(target.labels, value => !test(applyCode, value)) &&

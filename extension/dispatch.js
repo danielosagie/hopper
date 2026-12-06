@@ -16,7 +16,7 @@ function validateDispatch(command, value, guard, challengeSelector, describe) {
     if (node.matches('a[href]:not([href="#"])') && ['open', 'mouseOpen', 'mouseChoose', 'keyOpen', 'choose', 'check', 'hitOption'].includes(command)) return true;
     const clickable = !node.matches('textarea,select,input:not([type=button],[type=reset],[type=image],[type=submit],[type=checkbox],[type=radio])');
     if (!clickable) return false;
-    const target = describe(node);
+    const target = describe(node, undefined, undefined, undefined, false, node !== el);
     return target.ambiguous || target.labels.some(label => commitText.test(label)) ||
       attrs.some(name => commitAttribute.test(node.getAttribute(name) ?? ''));
   };
