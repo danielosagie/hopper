@@ -121,7 +121,7 @@ export interface BackgroundOptions {
 
 export interface BrowserAction {
   op: 'click' | 'follow' | 'read' | 'type' | 'press' | 'hover' | 'scroll' | 'back' | 'forward' | 'goto' |
-    'wait_for' | 'drag' | 'select_text' | 'canvas_text' | 'canvas_shape' | Intent['op'];
+    'wait_for' | 'drag' | 'select_text' | 'rich_text' | 'reorder' | 'canvas_text' | 'canvas_shape' | Intent['op'];
   label?: string;
   ref?: string;
   id?: number;
@@ -130,6 +130,8 @@ export interface BrowserAction {
   key?: string;
   at?: { x: number; y: number };
   to?: { x: number; y: number };
+  toRef?: string;
+  suffix?: string;
   dx?: number;
   dy?: number;
 }
@@ -180,7 +182,7 @@ export interface Hopper {
   see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean;
     detail?: 'brief' | 'normal' | 'full'; focus?: string; deep?: boolean }): Promise<SeeResult>;
   act(session: Session, intents: Intent[]): Promise<ActResult>;
-  interact(verb: 'act' | 'code' | 'execute' | 'point' | 'screenshot', options: Record<string, unknown>): Promise<BrowserActionResult>;
+  interact(verb: 'act' | 'code' | 'execute' | 'point' | 'screenshot' | 'finish', options: Record<string, unknown>): Promise<BrowserActionResult>;
   run<T = unknown>(goal: string, options: GuidedRunOptions): Promise<GuidedRunResult<T>>;
   run<T = unknown>(goal: string, options: RunOptions): Promise<RunResult<T>>;
   run(goal: string, options: BackgroundOptions): Promise<BackgroundResult>;

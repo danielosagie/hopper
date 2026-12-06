@@ -650,7 +650,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
             JSON.stringify({ version: 1, url: result.startUrl, code: input.code }), { mode: 0o600, flag: 'wx' });
         }
       }
-      if (verb === 'act' || verb === 'code' || verb === 'execute') {
+      if (verb === 'act' || verb === 'code' || verb === 'execute' || verb === 'finish') {
         await save(run, 'open', { safety }, null);
         if (run.failedImages.length) queueImages(run, run.failedImages.splice(0));
       }

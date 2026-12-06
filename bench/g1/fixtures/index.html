@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Offline browser widgets</title>
+<style>
+  body { font: 17px system-ui; color: #222; margin: 24px auto; max-width: 640px; padding: 0 16px }
+  form, main { display: grid; gap: 14px }
+  button, input, select { font: inherit }
+  .choices { width: 280px }
+  .headless-menu { background: white; padding: 10px; border: 1px solid; z-index: 2000 }
+  .headless-menu > div { padding: 8px; cursor: pointer }
+  .headless-menu [data-focus] { background: #eee }
+  .tiptap { min-height: 48px; border: 1px solid #666; padding: 8px }
+  .tiptap p { margin: 0 }
+  ol { padding: 0; list-style: none }
+  li { padding: 10px; border: 1px solid #aaa; background: white; margin-top: 5px }
+  li button { margin-left: 12px; cursor: grab }
+  #overlay { position: fixed; z-index: 6; inset: 0; background: #ccc8; display: grid; place-items: center }
+  #overlay > div { background: white; padding: 18px; border: 1px solid #555 }
+</style>
+<div id="root"></div>
+<script type="module" src="/src.jsx"></script>
+</html>

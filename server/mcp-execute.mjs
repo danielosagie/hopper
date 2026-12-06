@@ -2,23 +2,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { clock, measured } from '../src/timing.mjs';
 import { clean } from '../src/observe.mjs';
 import { runBrowserCode } from './mcp-code.mjs';
+import { labelError, refOf, roleOf, unavailable } from '../src/mcp-targets.mjs';
 
 const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
 const reads = new Set(['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'settle']);
 const text = value => clean(value).toLowerCase().replace(/[\s:*]+$/, '');
-
-function roleOf(entry) {
-  const { node, kind, controlKind } = entry;
-  if (node.attrs.role) return node.attrs.role;
-  if (kind === 'control') {
-    if (controlKind === 'dropdown') return 'combobox';
-    if (controlKind === 'choice') return node.attrs.type === 'radio' ? 'radio' : 'listbox';
-    if (controlKind === 'toggle') return 'checkbox';
-    if (['text', 'textarea', 'password'].includes(controlKind)) return 'textbox';
-    return controlKind;
-  }
-  return kind === 'button' ? node.tag : kind;
-}
 
 function targetOf(target) {
   if (Number.isSafeInteger(target) && target > 0) return { id: target };
@@ -35,7 +23,7 @@ function rows(view, controls, query = {}) {
   if (typeof query === 'string') query = { text: query };
   if (!query || !['text', 'role'].every(key => query[key] === undefined ||
       typeof query[key] === 'string' && query[key].length <= 200)) throw Error('Provide text or a role to find');
-  const fields = new Map(controls.map(field => ['n' + field.node.backend, field]));
+  const fields = new Map(controls.map(field => [refOf(field.node), field]));
   const wanted = text(query.text);
   const matches = [];
   for (const [ref, entry] of view.entries) {
@@ -63,11 +51,11 @@ function resolve(view, controls, target, operation) {
     if (fields.length === 1) matches = fields;
   }
   if (label !== undefined && matches.length !== 1) {
-    throw Object.assign(Error('Select a unique visible label'), { saw: matches });
+    throw Object.assign(labelError(view, matches.map(row => [row.ref, view.entries.get(row.ref)]), label), { saw: matches });
   }
-  const found = ref ?? (field ? 'n' + field.node.backend : matches[0]?.ref);
+  const found = ref ?? (field ? refOf(field.node) : matches[0]?.ref);
   const node = view.nodes.get(found);
-  if (!node) throw Object.assign(Error('Target is unavailable. Refresh the page view.'), { saw: null });
+  if (!node) throw Object.assign(unavailable(view, undefined, found, id), { saw: null });
   return { node, ref: found, field: field ?? controls.find(row => row.visible && row.node === node) };
 }
 

@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { badRequest, HttpError, issue, protectedDestination, publicError } from './errors.mjs';
 import { checkVisits, requiredVisits } from './required-visits.mjs';
 
-const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'execute']);
+const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'execute', 'finish']);
 export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
 export const isVerb = path => verbs.has(path.slice(4));
 
@@ -41,7 +41,7 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       proof: [{ safetyVerified: safety?.verified ?? false }],
       error: failed ? pageError({ safety, gate }, 'page_read_failed', 'Hopper could not read the page.') : null };
   }
-  if (['screenshot', 'point', 'code', 'execute'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
+  if (['screenshot', 'point', 'code', 'execute', 'finish'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
     const { sessionId, url } = input;
     if (verb === 'execute' && ((input.code === undefined) === (input.planId === undefined) ||
         input.code !== undefined && (typeof input.code !== 'string' || !input.code.trim() || input.code.length > 12000) ||

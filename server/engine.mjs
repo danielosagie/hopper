@@ -5,6 +5,7 @@ import { emptyCache, fillCompiled } from '../src/browser.mjs';
 import { diff, emit } from '../src/emit.mjs';
 import { compilePage } from '../src/page-view.mjs';
 import { mcpView } from '../src/mcp-view.mjs';
+import { trackTargets } from '../src/mcp-targets.mjs';
 import { infer } from '../src/infer.mjs';
 import { fingerprint, sections } from '../src/locators.mjs';
 import { clock, measured } from '../src/timing.mjs';
@@ -64,6 +65,14 @@ function jsonView(session) {
 
 async function refresh(session, listeners = false) {
   const observed = await session.target.snapshot(listeners);
+  if (session.target.browser && !listeners && session.observed) {
+    const prior = new Map(session.observed.nodes.filter(node => node.events.length)
+      .map(node => [node.frame + ':' + node.backend, node]));
+    for (const node of observed.nodes) {
+      const seen = prior.get(node.frame + ':' + node.backend);
+      if (seen && seen.documentURL === node.documentURL) node.events = seen.events;
+    }
+  }
   session.observed = observed;
   if (observed.registry) session.registry = new Map(observed.registry);
   if (session.deep && session.deep.url === session.target.browser?.url()) {
@@ -79,6 +88,7 @@ async function refresh(session, listeners = false) {
   session.controls = infer(observed, session.registry, {
     focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
   });
+  if (session.target.browser) trackTargets(session);
   return { nodes: observed.nodes, controls: session.controls };
 }
 
@@ -157,6 +167,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
         session.controls = infer(session.observed, session.registry, {
           focus: ['greenhouse', 'lever', 'ashby'].includes(session.entry.family),
         });
+        trackTargets(session);
         const controls = new Map();
         for (const node of session.observed.nodes) {
           const { deepOptions, hoverOptions, delegatedClick, effect, events } = node;

@@ -42,7 +42,7 @@ function meaning(node, popup) {
     tag === 'a' && (!a.href || a.href === '#') || /flatpickr-day/.test(hint) && !/flatpickr-disabled|prevMonthDay|nextMonthDay/.test(hint) || tag === 'li' && (listens || node.style?.cursor === 'pointer') ||
     tag === 'button' || ['li', 'div'].includes(tag) && 'data-option-index' in a || role === 'button' && popup.attrs['aria-label'] === 'Dropdown menu')) return 'option';
   if (/\bselect2-selection__rendered\b/.test(hint)) return;
-  if (role === 'combobox' || ['listbox', 'menu', 'true'].includes(a['aria-haspopup']) ||
+  if (['combobox', 'listbox'].includes(role) || ['listbox', 'menu', 'true'].includes(a['aria-haspopup']) ||
     /(?:dropdown|select2)[_-]+(?:selector|selection)|\b(?:select|datepicker)[_-]trigger\b/i.test(hint)) return 'dropdown';
   if (role === 'checkbox' || role === 'switch') return 'toggle';
   if (role === 'radio' || role === 'option') return 'choice';

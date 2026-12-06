@@ -136,14 +136,14 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
 
   async function inspectAction(action, node) {
     const target = node && await describe(node);
-    if (node && !target) throw Error('Target is no longer visible');
+    if (node && !target) throw Error('Target is no longer visible. Use hopper_see for the current controls.');
     if (['click', 'follow'].includes(action.op) && target?.tag === 'a' && paginationLink(target.label, target.attrs, target.href, page.url())) {
       return { landing: await goto(target.href, 0, target.label) };
     }
     if (!benchmark && target && (target.submit || blockedControl(target.label, target.attrs, target.button))) throw Error('Protected control');
     if (target?.inForm && (target.attrs.type === 'file' || target.attrs.type === 'password')) throw Error('Protected field');
     if (action.op === 'follow' || !benchmark && action.op === 'click' && target?.href && !['', '#'].includes(target.attrs.href)) {
-      if (!target?.href || 'download' in target.attrs) throw Error('Select a read-only link');
+      if (!target?.href || 'download' in target.attrs) throw Error('Use follow on a visible link, or click a button that reveals the next view.');
       return { landing: await goto(target.href, 0, target.label) };
     }
     if (node && (node.tag === 'input' || node.tag === 'textarea' || node.tag === 'select') &&
@@ -158,7 +158,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     return { x: (x1 + x2 + x3 + x4) / 4, y: (y1 + y2 + y3 + y4) / 4 };
   }
 
-  async function checkNodePoint(node, point) {
+  async function checkNodePoint(node, point, explainCover) {
     const state = await onNode(node, function ({ x, y }) {
       if (!this.isConnected || this.matches(':disabled') || this.closest('[aria-disabled="true"],[inert]')) return 'disabled';
       if (window !== window.top) return 'frame';
@@ -168,11 +168,20 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         if (!next) break;
         hit = next;
       }
-      if (hit !== this && !this.contains(hit)) return 'covered';
+      if (hit !== this && !this.contains(hit)) {
+        return { covered: true, label: (hit?.getAttribute('aria-label') || hit?.innerText || hit?.localName || 'page overlay').trim().slice(0, 72) };
+      }
       return 'ready';
     }, [point], { isolated: true });
-    if (state === 'disabled') throw Error('Target is disabled');
-    if (state === 'covered') throw Error('Target is covered at the click point');
+    if (state === 'disabled') throw Error('Target is disabled. Check the earlier fields or use another visible control.');
+    if (state?.covered) {
+      const covering = await root.send('DOM.getNodeForLocation', {
+        x: Math.round(point.x), y: Math.round(point.y), includeUserAgentShadowDOM: true,
+      }).catch(() => null);
+      const hint = explainCover?.(covering?.backendNodeId, state.label) ??
+        'Covered by ' + state.label + '. Dismiss the overlay or scroll the target into view.';
+      throw Error(hint);
+    }
   }
 
   async function elementBox(node) {
@@ -220,10 +229,10 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
 
   async function guardedKey(key, node) {
     if (!/^(?:(?:Shift|Control|Meta|Alt|ControlOrMeta)\+){0,2}(?:Arrow(?:Up|Down|Left|Right)|Backspace|Delete|Escape|Tab|Enter|Space|Home|End|PageUp|PageDown|[a-z0-9])$/i.test(key)) {
-      throw Error('Unsupported key');
+      throw Error('Use a named key such as Escape, Tab, Enter or ArrowDown.');
     }
     if (/\+/.test(key) && !/^(?:Shift\+|(?:Control|Meta|ControlOrMeta)\+(?:Shift\+)?[ayz]$)/i.test(key)) {
-      throw Error('Unsupported keyboard shortcut');
+      throw Error('Use a plain key, Shift with a key, or Ctrl/Meta+A, Y or Z.');
     }
     if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
     const blocked = await page.evaluate(({ key, benchmark }) => {
@@ -308,7 +317,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     throw Error('Excalidraw has not confirmed the edit. Check the scene before retrying.');
   }
 
-  async function primitive(action, node) {
+  async function primitive(action, node, explainCover) {
     const { op, value, at, to } = action;
     if (op === 'canvas_text' || op === 'canvas_shape') return ensureCanvas(action);
     if (op === 'goto' || op === 'back' || op === 'forward') {
@@ -317,7 +326,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     if (op === 'follow' && value !== undefined && node) return { landing: await goto(await getSearchUrl(node, text(value, 200))) };
     if (op === 'wait_for') {
       if (node && value === undefined) {
-        if (!await describe(node)) throw Error('Target is no longer visible');
+        if (!await describe(node)) throw Error('Target is no longer visible. Use hopper_see for the current controls.');
         return {};
       }
       const query = text(value);
@@ -380,12 +389,12 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return {};
     }
     if (op === 'click' && node && node.tag !== 'canvas') {
-      await checkNodePoint(node, start);
+      await checkNodePoint(node, start, explainCover);
       const need = await navigation.activate(() => page.mouse.click(start.x, start.y),
         { navigationExpected: requestsDocument(target?.href, target?.rawHref) || target?.submit, settle });
       return need ? { need, label: target?.label, verified: false } : {};
     }
-    if (op !== 'click' && op !== 'drag') throw Error('Unknown browser action');
+    if (op !== 'click' && op !== 'drag') throw Error('Use click or drag with a visible ref or viewport coordinates.');
     if (op === 'drag' && !to) throw Error('Provide drag destination coordinates');
     let result;
     const need = await navigation.activate(async () => {
@@ -535,8 +544,112 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     throw Error('Unsupported locator operation');
   }
 
+  async function richText(node, bold, suffix = '') {
+    if (typeof bold !== 'string' || !bold.trim() || typeof suffix !== 'string' || bold.length + suffix.length > 1200 ||
+        /[\r\n]/.test(bold + suffix)) throw Error('Use rich_text with a single-line bold value and optional plain suffix.');
+    const read = () => onNode(node, function () {
+      if (!this.isConnected || !this.isContentEditable) return [];
+      const chunks = [];
+      const walker = document.createTreeWalker(this, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const text = walker.currentNode;
+        if (!text.data) continue;
+        let mark = false;
+        for (let el = text.parentElement; el && el !== this; el = el.parentElement) {
+          if (el.matches('strong,b') || /^(?:bold|[6-9]00)$/.test(el.style.fontWeight)) mark = true;
+        }
+        if (chunks.at(-1)?.bold === mark) chunks.at(-1).text += text.data;
+        else chunks.push({ text: text.data, bold: mark });
+      }
+      return chunks;
+    }, [], { isolated: true });
+    const intended = [{ text: bold, bold: true }, ...(suffix ? [{ text: suffix, bold: false }] : [])];
+    const matches = actual => JSON.stringify(actual) === JSON.stringify(intended);
+    const before = await read();
+    if (matches(before)) return { verified: true, alreadyPresent: true, onPage: before };
+    const focused = await onNode(node, function () {
+      if (!this.isConnected || !this.isContentEditable || this.closest('[inert],[aria-disabled="true"]') ||
+          this.parentElement?.isContentEditable || window !== window.top) return false;
+      this.focus();
+      return this.getRootNode().activeElement === this;
+    }, [], { isolated: true });
+    if (!focused) throw Error('Use rich_text on the editable region itself.');
+    await navigation.recordValue(bold + suffix);
+    const need = await navigation.activate(async () => {
+      await page.keyboard.press('ControlOrMeta+a');
+      await page.keyboard.press('Backspace');
+      const toggled = await onNode(node, function () {
+        return this.getRootNode().activeElement === this && !document.queryCommandState('bold');
+      }, [], { isolated: true });
+      if (toggled) await page.keyboard.press('ControlOrMeta+b');
+      await page.keyboard.insertText(bold);
+      if (suffix) {
+        const marked = await read();
+        if (marked?.at(-1)?.bold) await page.keyboard.press('ControlOrMeta+b');
+        await page.keyboard.insertText(suffix);
+      }
+    }, { settle });
+    if (need) return { verified: false, need };
+    const onPage = await read();
+    return { verified: matches(onPage), onPage,
+      ...(!matches(onPage) && { error: 'The editor did not retain the requested formatting. Inspect the visible editor.' }) };
+  }
+
+  async function sortableMove(source, destination, explainCover) {
+    for (const node of [source, destination]) {
+      await node.session.send('DOM.scrollIntoViewIfNeeded', { backendNodeId: node.backend });
+    }
+    const start = await box(source);
+    const end = await box(destination);
+    await checkPoint(start.x, start.y);
+    await checkPoint(end.x, end.y);
+    await checkNodePoint(source, start, explainCover);
+    await checkNodePoint(destination, end, explainCover);
+    const need = await navigation.activate(async () => {
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      try {
+        await page.mouse.move(end.x, end.y, { steps: 18 });
+      } finally {
+        await page.mouse.up();
+      }
+    }, { settle });
+    return need ? { verified: false, need } : {};
+  }
+
+  async function pickerValues(node, allowInput) {
+    const current = (node.tag !== 'input' || allowInput) && await onNode(node, readControl, [], { isolated: true });
+    const rendered = await onNode(node, function () {
+      if (!this.isConnected) return [];
+      const selector = '[class*="__single-value"],[class*="-singleValue"],[class*="select-selection-item"],[class*="__multi-value__label"]';
+      let scope = this;
+      for (let i = 0; scope && i < 4; i++, scope = scope.parentElement) {
+        const inputs = scope.querySelectorAll('[role=combobox]');
+        if (inputs.length > 1 || scope === document.body) break;
+        const values = [...scope.querySelectorAll(selector)].filter(node => node.getClientRects().length)
+          .map(node => (node.innerText || node.getAttribute('title') || '').trim()).filter(Boolean);
+        if (values.length) return values;
+      }
+      return [];
+    }, [], { isolated: true });
+    return [current, ...(rendered ?? [])].filter(value => typeof value === 'string' && value.trim());
+  }
+
+  async function searchPicker(node, value) {
+    const ready = await onNode(node, function () {
+      if (!this.isConnected || !this.matches('input[role=combobox]:not([readonly]):not(:disabled)') ||
+          this.closest('[inert],[aria-disabled="true"]') || !['text', 'search'].includes(this.type)) return false;
+      this.focus();
+      this.select();
+      return this.getRootNode().activeElement === this;
+    }, [], { isolated: true });
+    if (!ready) return;
+    await navigation.recordValue(value);
+    await page.keyboard.insertText(value);
+  }
+
   return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
-    elementBox, canvasPixels, settle, readField: node => onNode(node, readControl, [], { isolated: true }),
+    elementBox, canvasPixels, settle, pickerValues, searchPicker, richText, sortableMove, readField: node => onNode(node, readControl, [], { isolated: true }),
     requireDry: () => navigation.requireDry?.(),
     captureRequests: () => captureBrowserRequests(page.context(), watchSockets),
     url: () => page.url(), title: () => page.title(),

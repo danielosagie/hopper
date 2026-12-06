@@ -14,7 +14,7 @@ const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: '
 const jsonAnswer = 'For a JSON request, copy answer as-is into your final reply. Output only its JSON value, with no Markdown fence or surrounding prose.';
 const requiredPages = 'Load named pages in order and check visited.';
 const actions = { op: { enum: actionOps }, label: string, ref: string, id: { type: 'integer', minimum: 1 },
-  url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point,
+  url: string, value: { type: ['string', 'number', 'boolean'] }, key: string, at: point, to: point, toRef: string, suffix: string,
   dx: { type: 'number' }, dy: { type: 'number' } };
 const intents = { type: 'array', minItems: 1, maxItems: 100, items: {
   type: 'object', required: ['op', 'id', 'value'], properties: {
@@ -30,6 +30,7 @@ const tools = [
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,
       deep: { type: 'boolean', description: 'Inspect covered controls, closed options, hover menus and likely button effects.' } }),
   tool('act', 'Batch actions from a URL or session. Use visible labels, refs or IDs. For a GET search, use follow on the search field with the query as value. ' +
+    'Choose a native or custom dropdown by label. Use rich_text with value for bold text and suffix for plain text. Use reorder with a drag-handle ref, toRef and value before or after. ' +
     'In Excalidraw, use canvas_text with value and optional at, or canvas_shape with value rectangle, ellipse or diamond and at/to. These verify existing edits on retry. ' +
     requiredPages,
     { sessionId: string, ...actions, actions: { type: 'array', minItems: 1, maxItems: 24,
@@ -44,6 +45,11 @@ const tools = [
     { ...source, code: string }, ['code']),
   tool('execute', 'Run the next chunk or whole task as guarded async JavaScript. Use page locators or await see(), find({text, role, exact}), read(target), options(target), box(target), canvasPixels(target, {x,y,width,height}), fill/choose/check/date/upload(target,value), goTo(url), settle() and expect(actual,expected,label). Targets are visible refs, IDs or exact labels. Return the answer from the program. Passing assertions can save a replay plan. Replay with planId from the same starting URL.',
     { ...source, code: { ...string, maxLength: 12000 }, planId: string }),
+  tool('finish', 'Check a browser completion claim against current field values and the visible step. Supply the expected values from the task. Use the returned done or unknown status.',
+    { sessionId: string, step: { ...string, maxLength: 200 }, fields: { type: 'array', maxItems: 24,
+      items: { type: 'object', required: ['value'], additionalProperties: false, properties: {
+        id: actions.id, ref: string, label: string, value: actions.value,
+      } } } }, ['sessionId']),
   tool('run', 'Use first for forms and multi-page tasks. For automatic form filling, pass data with scalar values keyed by visible label. Use ordered steps for clicks, GET searches, navigation and field edits. For branches or dependent reads, use guarded code and return the value. ' +
     requiredPages + ' Set requiredVisits to ordered URLs, paths or titles. Use schema to extract from the final page. ' + jsonAnswer,
     { ...source, goal: string, data: object, stopAt: { const: 'submit' }, schema: object,
@@ -82,6 +88,7 @@ function render(verb, result) {
   if (verb === 'execute') {
     return JSON.stringify({ ...data, view: data?.view || undefined, proof, visited, needs: info.needs, error: info.error });
   }
+  if (verb === 'finish') return JSON.stringify({ sessionId: data?.sessionId, ...data?.result, error: info.error });
   if (verb === 'code' || verb === 'point') {
     return JSON.stringify({ sessionId: data?.sessionId, url: data?.url, result: data?.result,
       ...(verb === 'code' && data?.result == null && { view: data?.view || undefined, diff: data?.view ? undefined : data?.diff || undefined }),
@@ -159,7 +166,7 @@ export function hopperToolCall(connectClient, endpoint, onResult) {
       if (verb === 'runs') return runs(args, advanced, endpoint()).catch(toolError);
       const result = verb === 'see' ? await api.see({ ...args, interactive: true }) :
         verb === 'act' && args.intents && args.actions === undefined && args.op === undefined ? await api.act(args.sessionId, args.intents) :
-        ['act', 'code', 'execute', 'screenshot', 'point'].includes(verb) ? await api.interact(verb, args) :
+        ['act', 'code', 'execute', 'screenshot', 'point', 'finish'].includes(verb) ? await api.interact(verb, args) :
         verb === 'run' ? await api.run(args.goal, args) : await api.extract(args, args.schema);
       onResult?.(verb, args, result);
       if (verb === 'screenshot' && result.ok) {

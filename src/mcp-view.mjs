@@ -2,13 +2,13 @@ import { clean, textOf } from './observe.mjs';
 import { blockedControl, paginationLink, readUrl } from './navigation-guard.mjs';
 import { continuationLabel } from '../extension/click-policy.js';
 import { search } from './page-view.mjs';
+import { refOf } from './mcp-targets.mjs';
 
 const headings = /^h[1-6]$/;
 const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
 const landmarkRoles = new Set(['main', 'navigation', 'region', 'banner', 'complementary', 'contentinfo', 'search']);
 const prose = new Set(['p', 'blockquote', 'pre', 'dt', 'dd', 'figcaption', 'address', 'output', 'time']);
 const buttons = new Set(['button', 'summary', 'tab', 'menuitem', 'option', 'treeitem']);
-const refOf = node => 'n' + node.backend;
 const label = node => clean(node.attrs['aria-label'] || textOf(node, 8) || node.attrs.title || node.attrs.alt);
 const clip = (text, limit) => text.length > limit ? text.slice(0, limit - 1) + '…' : text;
 const parent = (node, predicate) => {
@@ -22,7 +22,7 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     full: { length: 13500, lines: 220, text: 850, rows: 60, list: 50 },
   }[detail];
   const nodes = new Map(observed.nodes.filter(n => n.visible && n.type === 1).map(n => [refOf(n), n]));
-  const fields = new Map(controls.filter(c => c.visible && c.kind !== 'link').map(c => [c.node.backend, c]));
+  const fields = new Map(controls.filter(c => c.visible && c.kind !== 'link').map(c => [c.node, c]));
   const entries = new Map();
   const rows = new Map();
   const lists = new Map();
@@ -34,7 +34,7 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   for (const [ref, node] of nodes) {
     const { tag, attrs } = node;
     const role = attrs.role;
-    const field = fields.get(node.backend);
+    const field = fields.get(node);
     const text = () => label(node);
     let entry;
     if (field) {
@@ -45,7 +45,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
       const adjustment = ['button', 'input'].includes(tag) && attrs.type === 'button' &&
         !blockedControl(field.own || field.label, attrs, true);
-      entry = { kind: 'control', controlKind: field.kind, label: field.label, required, text: [field.id + ' ' +
+      entry = { kind: 'control', controlKind: field.kind, label: field.label, group: field.group,
+        nearby: field.nearbyText, required, text: [field.id + ' ' +
         (continuation ? 'step ' : field.commit && !adjustment ? 'guarded ' : '') + field.kind, field.label,
         search(node, pageUrl) ? '[GET search]' : '',
         field.kind === 'file' && required ? '(required)' : '',

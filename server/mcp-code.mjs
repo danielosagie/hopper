@@ -1,3 +1,15 @@
+const locatorMethods = ['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents', 'allInnerTexts',
+  'getAttribute', 'field', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption', 'check', 'uncheck'];
+const locatorBuilders = ['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText'];
+const pageMethods = ['act', 'click', 'fill', 'selectOption', 'goto', 'goBack', 'goForward', 'url', 'viewportSize',
+  'title', 'waitForLoadState', 'waitForTimeout', 'keyboard.press/type/insertText', 'mouse.click/move/wheel'];
+
+export function codeError(message) {
+  if (!/not a function|is not defined|unsupported locator operation|unknown script browser call/i.test(message)) return message;
+  return message + '. Use page.' + [...locatorBuilders, ...pageMethods].join('/') +
+    '. Locator methods: ' + [...locatorMethods, 'first', 'nth'].join('/') + '.';
+}
+
 const setup = execute => `
 const { page, hopper } = (() => {
   const send = __hopper;
@@ -18,13 +30,13 @@ const { page, hopper } = (() => {
     getByText: value => locator([...spec, { by: 'text', value }]),
     first: () => locator([...spec, { by: 'nth', value: 0 }]),
     nth: value => locator([...spec, { by: 'nth', value }]),
-    ...Object.fromEntries(['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents', 'allInnerTexts',
-      'getAttribute', 'field', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption',
-      'check', 'uncheck'].map(method => [method, arg => call('locator', spec, method, arg)])),
+    ...Object.fromEntries(${JSON.stringify(locatorMethods)}.map(method => [method, arg => call('locator', spec, method, arg)])),
   });
   const page = Object.freeze({
-    ...Object.fromEntries(['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText'].map(method => [method, locator()[method]])),
+    ...Object.fromEntries(${JSON.stringify(locatorBuilders)}.map(method => [method, locator()[method]])),
     click: selector => locator().locator(selector).click(),
+    fill: (selector, value) => locator().locator(selector).fill(value),
+    selectOption: (selector, option) => locator().locator(selector).selectOption(option),
     goto: url => call('act', { op: 'goto', url }),
     goBack: () => call('act', { op: 'back' }),
     goForward: () => call('act', { op: 'forward' }),
