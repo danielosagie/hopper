@@ -23,6 +23,8 @@ const { page, hopper } = (() => {
   const encode = JSON.stringify;
   const decode = JSON.parse;
   const specs = new WeakMap();
+  const alternative = { evaluateAll: ['allInnerTexts', 'allTextContents', 'count'],
+    getByTestId: ['locator'], select: ['selectOption'] };
   const surface = (name, methods) => new Proxy(Object.freeze(methods), {
     get(target, key) {
       if (key in target || typeof key !== 'string' || key === 'then' || key === 'toJSON') return target[key];
@@ -39,9 +41,11 @@ const { page, hopper } = (() => {
           return row[b.length];
         };
         const word = key.slice(0, 80);
-        const closest = Object.keys(target).sort((a, b) => distance(a, word) - distance(b, word)).slice(0, 4);
+        const closest = [...new Set([...(alternative[word] ?? []),
+          ...Object.keys(target).sort((a, b) => distance(a, word) - distance(b, word))])]
+          .filter(method => typeof target[method] === 'function').slice(0, 4);
         throw Error('Unsupported ' + name + '.' + word + '() is not a function. Try ' +
-          closest.filter(method => typeof target[method] === 'function').map(method => name + '.' + method + '()').join(', ') + '.');
+          closest.map(method => name + '.' + method + '()').join(', ') + '.');
       };
     },
   });

@@ -202,19 +202,23 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   return { text, nodes, entries, read, focused, changed, region, url, title };
 }
 
-export function mcpDiff(before, after) {
+export function mcpDiff(before, after, { snapshot = false } = {}) {
   const lines = [];
+  const maxAdded = snapshot ? 40 : 9;
+  const maxLines = snapshot ? 52 : 12;
+  const priority = entry => ['control', 'button', 'heading', 'table'].includes(entry.kind) ? 0 : 1;
+  const entries = snapshot ? [...after.entries].sort(([, a], [, b]) => priority(a) - priority(b)) : after.entries;
   if (before.url !== after.url) lines.push(after.url);
-  for (const [ref, entry] of after.entries) {
+  for (const [ref, entry] of entries) {
     const prior = before.entries.get(ref);
     if (!prior || prior.text !== entry.text || prior.href !== entry.href || prior.annotations !== entry.annotations) {
       lines.push('+ ' + ref + ' ' + clip(entry.text || entry.kind, 120) + (entry.href ? ' → ' + clip(entry.href, 150) : '') +
         (entry.annotations ? ' ' + clip(entry.annotations, 120) : ''));
     }
-    if (lines.length >= 9) break;
+    if (lines.length >= maxAdded) break;
   }
   for (const [ref, entry] of before.entries) {
-    if (lines.length >= 12) break;
+    if (lines.length >= maxLines) break;
     if (!after.entries.has(ref)) lines.push('- ' + ref + ' ' + clip(entry.text || entry.kind, 90));
   }
   return lines.join('\n');

@@ -192,7 +192,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
           Object.assign(view, { title, text: rich.text });
           if (page.snapshot && !page.focus) {
             const prior = session.lastSnapshot;
-            if (!page.reset && prior?.detail === page.detail) snapshotDiff = mcpDiff(prior.view, rich);
+            if (!page.reset && prior?.detail === page.detail) snapshotDiff = mcpDiff(prior.view, rich, { snapshot: true });
             session.lastSnapshot = { detail: page.detail, view: rich };
           }
         }

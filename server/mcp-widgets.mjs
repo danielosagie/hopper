@@ -17,6 +17,13 @@ function relative(rows, placement) {
   return placement === 'before' ? rows[0].index < rows[1].index : rows[0].index > rows[1].index;
 }
 
+function sortableHandle(root, source) {
+  const selectable = node => node.visible && node.attrs['aria-roledescription'] === 'sortable';
+  if (selectable(source)) return source;
+  const handles = root.children.flatMap(child => [child, ...child.children]).filter(selectable);
+  return handles.length === 1 ? handles[0] : source;
+}
+
 export async function reorder({ action, node, browser, refresh, current, explainCover }) {
   const { toRef, value = 'before' } = action;
   if (typeof toRef !== 'string' || !/^n\d+$/.test(toRef) || !['before', 'after', 'at'].includes(value)) {
@@ -35,7 +42,7 @@ export async function reorder({ action, node, browser, refresh, current, explain
   const order = (a, b) => ({ order: a.parent.children.filter(row => row.visible && row.type === 1 && row.tag === a.tag)
     .map(row => clean(textOf(row))).filter(Boolean), placed: [textOf(a), textOf(b)] });
   if (relative(rows, placement)) return { verified: true, alreadyPresent: true, onPage: order(...rows) };
-  const proof = await browser.sortableMove(node, rows[1], explainCover);
+  const proof = await browser.sortableMove(sortableHandle(rows[0], node), rows[1], explainCover);
   if (proof.verified === false) return proof;
   await refresh();
   const live = current().nodes;

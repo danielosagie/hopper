@@ -8,7 +8,7 @@ Each `POST /v2` route accepts JSON and the service's bearer token. The default l
 | --- | --- | --- |
 | `POST /v2/see` | `see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean; detail?: 'brief' \| 'normal' \| 'full'; focus?: string; deep?: boolean })` | `SeeResult` |
 | `POST /v2/act` | `act(session: Session, intents: Intent[])` | `ActResult` |
-| `POST /v2/:verb` | `interact(verb: 'act' \| 'code' \| 'execute' \| 'point' \| 'screenshot', options: Record<string, unknown>)` | `BrowserActionResult` |
+| `POST /v2/:verb` | `interact(verb: 'snapshot' \| 'execute' \| 'done' \| 'act' \| 'code' \| 'point' \| 'screenshot' \| 'finish', options: Record<string, unknown>)` | `BrowserActionResult` |
 | `POST /v2/run` | `run(goal: string, options: GuidedRunOptions)` | `GuidedRunResult<T>` |
 | `POST /v2/run` | `run(goal: string, options: RunOptions)` | `RunResult<T>` |
 | `POST /v2/run` | `run(goal: string, options: BackgroundOptions)` | `BackgroundResult` |
