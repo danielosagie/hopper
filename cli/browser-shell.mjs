@@ -46,8 +46,13 @@ export function failure(message, next = 'hopper snapshot', extra) {
   return { ...extra, ok: false, message, next };
 }
 
+export function browserShellActionError(result) {
+  return result.proof?.find(row => row.error)?.error;
+}
+
 export async function browserShellFailure(result, command, args, { view, refresh, onView } = {}) {
-  const { error, data, proof, needs } = result;
+  const { data, proof, needs } = result;
+  const message = data?.failure?.error ?? result.error?.message ?? browserShellActionError(result) ?? 'The browser action failed.';
   const target = idPattern.test(args[0] ?? '') &&
     ['click', 'fill', 'choose', 'check', 'upload', 'read'].includes(command);
   const prior = target && snapshotRows(view).find(row => row.ref === args[0] || row.id === args[0]);
@@ -61,15 +66,15 @@ export async function browserShellFailure(result, command, args, { view, refresh
     const matches = prior ? rows.filter(row => rowLabel(row.label) === rowLabel(prior.label) || row.ref === prior.ref) : [];
     candidates.push(...(matches.length ? matches : rows).slice(0, 8).map(row => row.line));
     if (prior && matches.length === 1 && matches[0].ref !== prior.ref && !needs?.length &&
-        /unavailable|no longer visible/i.test(error.message) && !/guarded|covered/.test(matches[0].label)) {
+        /target is unavailable|no longer visible/i.test(message) && !/guarded|covered/.test(matches[0].label)) {
       next = ['hopper', command, matches[0].ref, ...args.slice(1).map(quote)].join(' ');
     } else if (target && matches.length === 1) {
       next = 'hopper read ' + matches[0].ref;
     }
     if (current) onView?.(current);
   }
-  return failure(data?.failure?.error ?? error.message, next, {
-    proof, candidates: [...new Set(candidates)], diff: data?.diff, guard: data?.guard, details: data?.failure,
+  return failure(message, next, {
+    proof: proof?.map(({ timing, ...row }) => row), candidates: [...new Set(candidates)], diff: data?.diff, guard: data?.guard, details: data?.failure,
   });
 }
 
@@ -154,6 +159,7 @@ export function createBrowserShell(api, { singleStep = false } = {}) {
       }
       return failed(result, command, args);
     }
+    if (command !== 'exec' && browserShellActionError(result)) return failed(result, command, args);
     const { data, proof } = result;
     const changes = new Map(snapshotRows(view).map(row => [row.ref, row.line]));
     for (const line of (data.diff ?? '').split('\n')) {
@@ -165,7 +171,7 @@ export function createBrowserShell(api, { singleStep = false } = {}) {
     for (const row of snapshotRows(data.view)) changes.set(row.ref, row.line);
     view = [...changes.values()].join('\n');
     if (command === 'done') {
-      return { ok: true, summary: first, guard: data.guard, diff: data.diff, proof: [{ op: 'done', guardVerified: true }] };
+      return { ok: true, summary: first, guard: data.guard, diff: data.diff, proof: [{ op: 'done', guardVerified: data.guard?.safetyVerified === true }] };
     }
     return { ok: true, proof: proof.map(({ timing, ...row }) => row), diff: data.diff, guard: data.guard,
       result: data.result, planId: data.planId,

@@ -35,6 +35,9 @@ test('separate CLI processes use the same session and return action receipts', a
         return { ok: true, data: { diff: '+ n42 1 text Name = ' + value },
           proof: [{ op, ref, verified: true, onPage: value }] };
       }
+      if (op === 'check') {
+        return { ok: true, data: { diff: '' }, proof: [{ op, ref, verified: true, error: 'Error: form unavailable' }] };
+      }
       assert.equal(op, 'read');
       return { ok: true, data: { diff: '', guard: { safetyVerified: true } }, proof: [] };
     },
@@ -59,6 +62,11 @@ test('separate CLI processes use the same session and return action receipts', a
   await assert.rejects(call('fill', 'n42', 'Updated sample'), error => {
     assert.match(error.stderr, /Candidates:\nn43 1 text Name/);
     assert.match(error.stderr, /Next: hopper (?:snapshot|read n43|fill n43)/);
+    return true;
+  });
+  await assert.rejects(call('check', 'n43'), error => {
+    assert.match(error.stderr, /form unavailable/);
+    assert.match(error.stderr, /Next: hopper read n43/);
     return true;
   });
   await assert.rejects(call('exec'), error => error.stderr.includes('single-step commands'));
