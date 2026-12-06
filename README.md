@@ -22,10 +22,17 @@ In Claude Code, save this as `.mcp.json` in your project. Approve the project MC
     "hopper": {
       "command": "npm",
       "args": ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"],
+      "alwaysLoad": true,
       "env": { "NODE_DISABLE_COMPILE_CACHE": "1" }
     }
   }
 }
+```
+
+Start Claude Code from the project directory and allow time for the first package install.
+
+```bash setup
+MCP_CONNECT_TIMEOUT_MS=480000 MCP_TIMEOUT=480000 claude
 ```
 
 In Codex, add this to `~/.codex/config.toml`.
@@ -34,7 +41,7 @@ In Codex, add this to `~/.codex/config.toml`.
 [mcp_servers.hopper]
 command = "npm"
 args = ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
-startup_timeout_sec = 300
+startup_timeout_sec = 480
 required = true
 default_tools_approval_mode = "approve"
 env = { NODE_DISABLE_COMPILE_CACHE = "1" }

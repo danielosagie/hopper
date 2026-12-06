@@ -21,6 +21,11 @@ for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'O
 const readme = await readFile(new URL('../../README.md', import.meta.url), 'utf8');
 const config = JSON.parse(readme.match(/^```json\n([\s\S]*?)^```/m)[1]);
 const toml = readme.match(/^```toml\n([\s\S]*?)^```/m)[1];
+const claudeStartup = readme.match(/^MCP_CONNECT_TIMEOUT_MS=(\d+) MCP_TIMEOUT=(\d+) claude$/m);
+if (client === 'claude') {
+  env.MCP_CONNECT_TIMEOUT_MS = claudeStartup[1];
+  env.MCP_TIMEOUT = claudeStartup[2];
+}
 const settings = config.mcpServers.hopper;
 assert(toml.includes(`command = ${JSON.stringify(settings.command)}`));
 assert.deepEqual(JSON.parse(toml.match(/^args = (.*)$/m)[1]), settings.args);
@@ -62,7 +67,8 @@ child.stdout.pipe(output);
 child.stderr.pipe(errorLog);
 let captured = '';
 child.stdout.setEncoding('utf8').on('data', chunk => { captured += chunk; });
-const timeLimit = setTimeout(() => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} }, 8 * 60_000);
+const deadline = (client === 'claude' ? Number(env.MCP_CONNECT_TIMEOUT_MS) : startupTimeout * 1000) + 120_000;
+const timeLimit = setTimeout(() => { if (child.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} }, deadline);
 let status, error;
 try { status = await finished; }
 catch (failure) { error = failure.message; }
@@ -81,8 +87,10 @@ const connected = client === 'claude' ? events.some(event =>
 const browserTools = new Set(['hopper_snapshot', 'hopper_execute', 'hopper_done']);
 const passed = status?.[0] === 0 && connected && calls.length > 0 &&
   calls.every(name => browserTools.has(name.replace(/^mcp__hopper__/, ''))) && answer.trim() === task.answer;
-const receipt = { client, model, config, fixture: task.id, before, after: await machine(), totalMs: performance.now() - start,
-  status, error, connected, calls, answer, expected: task.answer, passed };
+const startup = client === 'claude' ? { connectTimeoutMs: Number(env.MCP_CONNECT_TIMEOUT_MS), serverTimeoutMs: Number(env.MCP_TIMEOUT) } :
+  { startupTimeoutSec: startupTimeout, required: JSON.parse(required), approvalMode: JSON.parse(approvalMode) };
+const receipt = { client, model, config, startup, fixture: task.id, before, after: await machine(),
+  totalMs: performance.now() - start, status, error, connected, calls, answer, expected: task.answer, passed };
 await writeFile(join(cwd, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
 console.log(`${basename(cwd)} ${passed ? 'proven' : 'failed'} ${(receipt.totalMs / 1000).toFixed(2)} s`);
 assert(passed, 'The model did not prove the fixture task through MCP.');
