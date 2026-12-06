@@ -10,7 +10,7 @@ Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper
 
 The same calls are available as `POST /v2/snapshot`, `POST /v2/execute` and `POST /v2/done`. Pass the session ID returned by the snapshot when working on an open page.
 
-Run `hopper mcp --legacy-tools` to list the earlier tools. Existing tool calls also work by name.
+Run `hopper mcp --legacy-tools` to list and call the earlier tools.
 
 | Tool | Use |
 | --- | --- |
@@ -84,7 +84,7 @@ Scripts run in a separate JavaScript runtime and send serialized requests to the
 
 Set `HOPPER_VISION_URL` on the Hopper service to use a local ShowUI endpoint. For public read-only screenshots, set `HOPPER_VISION_CLOUD=1` on the service and pass `cloud: true` to permit an Opus fallback. Use synthetic data when connecting an agent hosted by a third party.
 
-Hopper starts its service on the first tool call and prints the dashboard URL to stderr. To keep the dashboard running after the agent exits, start `hopper serve` and set `HOPPER_URL` in the MCP process environment. Set `HOPPER_HOME` to the server's state directory if it differs from your default.
+Hopper starts its service on the first tool call and prints the dashboard URL to stderr. Use `--eager` to start managed Chromium before the MCP handshake. To keep the dashboard running after the agent exits, start `hopper serve` and set `HOPPER_URL` in the MCP process environment. Set `HOPPER_HOME` to the server's state directory if it differs from your default.
 
 From a checkout with `npm ci` complete, exercise stdio without an agent account.
 
@@ -94,11 +94,6 @@ node examples/claude-mcp.mjs
 
 ## Run a model with Hopper
 
-- `hopper agent --model codex:gpt-6-luna --task 'Read the page heading' --url https://example.com`
-- `hopper agent --model claude:claude-opus-5-5 --task 'Read the page heading' --url https://example.com`
-- `hopper agent --model local:Qwen3-4B-Instruct-2507-Q4_K_M --task 'Read the page heading' --url https://example.com`
-
-
-Codex and Claude run their own loops through Hopper's MCP tools. For llama.cpp and OpenAI-compatible endpoints, Hopper asks for a JSON tool call or final answer on each turn. Set `HOPPER_AGENT_LOCAL_URL` to the loopback llama.cpp address. Use `openai:<base-url>:<model>` for a compatible endpoint and set `HOPPER_OPENAI_API_KEY` when it requires a key.
+Run `hopper agent --model PROVIDER:MODEL "task"` to give a model the same three browser tools. Codex and Claude Code connect over MCP. The Anthropic Messages API uses native tool calls. For llama.cpp and other OpenAI-compatible endpoints, Hopper asks for a JSON tool call or final answer on each turn. See the [model endpoint settings](quickstart.md#model-endpoints).
 
 The CLI writes the task, tool calls, token counts the provider returns, and final answer to the Hopper run store. Open **Runs** in the dashboard for the model's startup and task times. Set `HOPPER_HOME` to the same state directory as your dashboard service. Standard Hopper approval rules apply.
