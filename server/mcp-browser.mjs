@@ -489,7 +489,10 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return { node };
     }
     const { found, raw, frame } = await locator(spec, context.legacy);
-    if (step) {
+    // A position in a CSS collection refers to today's record at that position.
+    const positionalRead = ['innerText', 'textContent'].includes(method) &&
+      spec.some(part => part.by === 'nth') && spec.every(part => ['css', 'nth', 'frame'].includes(part.by));
+    if (step && !positionalRead) {
       const frameId = await observedFrame(frame, [...view.nodes.values()]);
       const rebound = frameId && await step.resolve(view, spec, part, frameId);
       if (rebound) return { node: rebound };

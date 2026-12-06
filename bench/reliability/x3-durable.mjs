@@ -19,11 +19,12 @@ const { values } = parseArgs({ options: {
   'author-attempts': { type: 'string', default: '12' },
 } });
 const native = values.source === 'native';
+const nativeArchive = values.source === 'native-archive';
 for (const flag of ['harness', 'out', 'chrome', 'freeze', ...(native ? [] : ['archive'])]) {
   if (!values[flag]) throw Error('Provide --' + flag);
 }
 const migrateProgram = { archive: importX3, port: portX3, transcript: recoverX3Transcript }[values.source];
-if (!native && !migrateProgram) throw Error('Use --source archive, port, transcript, or native.');
+if (!native && !nativeArchive && !migrateProgram) throw Error('Use --source archive, port, transcript, native, or native-archive.');
 const workers = Number(values.workers);
 if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error('Run 1 to 3 workers.');
 const authorAttempts = Number(values['author-attempts']);
@@ -221,8 +222,13 @@ function unavailable(status, reason) {
 }
 
 async function run(row, slot) {
-  const source = native ? undefined : join(evidence(archive, row), 'cold.json');
-  const cold = source && await read(source);
+  const source = native ? undefined : join(evidence(archive, row), nativeArchive ? 'drift.json' : 'cold.json');
+  const archived = source && await read(source);
+  if (nativeArchive && archived && (archived.migration !== 'native' || archived.freeze !== freeze ||
+      archived.model !== row.model || archived.task !== row.task.id || archived.repeat !== row.repeat)) {
+    throw Error('Native source receipt does not match the frozen slot: ' + source);
+  }
+  const cold = nativeArchive ? archived?.qualification ?? archived?.noModel : archived;
   const metadata = { source, task: row.task.id, app: row.task.app, model: row.model, repeat: row.repeat,
     runtimeCommit, harnessCommit, freeze, migration: values.source, archivedStatus: cold?.status,
     ...(native && { authorAttempts }), recordedAt: new Date().toISOString() };
@@ -235,7 +241,7 @@ async function run(row, slot) {
   const attempts = native ? [] : undefined;
   try {
     if (!native) {
-      try { program = migrateProgram(row.task, cold); }
+      try { program = nativeArchive ? archived.program : migrateProgram(row.task, cold); }
       catch (error) { return { ...metadata, ...unavailable('loud', error.message) }; }
     }
     slot.browser ??= await startWorker({ kind: 'hopper', directory: join(out, 'workers', String(slot.id)),

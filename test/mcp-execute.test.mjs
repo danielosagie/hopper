@@ -203,6 +203,7 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     const mode = request.url.slice(1);
     const old = mode === 'old';
     const badge = old ? 'AB-12' : 'CD-34';
+    const items = old ? ['Lark', 'Raven'] : ['Raven', 'Heron'];
     const other = '<section><h2>Preferences</h2><label>Size <select name="size">' +
       (old ? '<option>Small</option><option>Large</option>' : '<option>Large</option><option>Small</option>') +
       '</select></label></section>';
@@ -210,6 +211,7 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     response.end('<!doctype html><title>Contact draft</title><main><h1>Contact draft</h1>' +
       (old ? from(mode) + other : other + from(mode)) +
       '<details><summary>' + (old ? 'Badge note' : 'Note for badge') + '</summary><p id="badge-code">' + badge + '</p></details>' +
+      '<table><tbody>' + items.map(item => '<tr><td>' + item + '</td></tr>').join('') + '</tbody></table>' +
       (mode === 'repair' ? '<button id="option-a" onclick="document.querySelector(\'output\').hidden=false">Inspect</button><button>Review form</button>' :
         '<button onclick="document.querySelector(\'output\').hidden=false">Open draft</button>') +
       '<output hidden id="status">Opened</output></main>');
@@ -249,12 +251,15 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     'await page.getByRole("button", {name:"Open draft"}).click();',
     'await expect(await page.locator("#status").innerText(), "Opened");',
     'await expect(await page.getByLabel("Contact name").inputValue(), input("person"));',
-    'return {badge, selected: await page.getByLabel("Size").inputValue()};',
+    'const items = [];',
+    'const rows = page.locator("tbody tr");',
+    'for (let i = 0; i < await rows.count(); i++) items.push(await rows.nth(i).locator("td").nth(0).innerText());',
+    'return {badge, items, selected: await page.getByLabel("Size").inputValue()};',
   ].join('\n');
   const first = await execute({ url: url + 'old', code, inputs: { person: 'Taylor', size: 'Small' } });
   assert.equal(first.isError, undefined, JSON.stringify(first));
   assert.ok(first.planId);
-  assert.deepEqual(first.result, { badge: 'AB-12', selected: 'Small' });
+  assert.deepEqual(first.result, { badge: 'AB-12', items: ['Lark', 'Raven'], selected: 'Small' });
   const file = id => join(directory, 'programs', id + '.json');
   const saved = JSON.parse(await readFile(file(first.planId), 'utf8'));
   assert.ok(Object.values(saved.targets).some(({ target }) =>
@@ -263,7 +268,7 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
   const options = { planId: first.planId, rebase: true, inputs: { person: 'Aria', size: 'Large' } };
   const replay = await execute({ url: url + 'new', ...options });
   assert.equal(replay.isError, undefined, JSON.stringify(replay));
-  assert.deepEqual(replay.result, { badge: 'CD-34', selected: 'Large' });
+  assert.deepEqual(replay.result, { badge: 'CD-34', items: ['Raven', 'Heron'], selected: 'Large' });
   assert.ok(replay.rebindings.some(row => row.from.name === 'Contact name' && row.to.name === 'Person completing this form'));
   assert.equal(modelCalls, 0);
   const failed = await execute({ url: url + 'repair', ...options });
