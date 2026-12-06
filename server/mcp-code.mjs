@@ -70,7 +70,7 @@ const { page, hopper } = (() => {
       nth: value => locator([...spec, { by: 'nth', value }]),
       ...Object.fromEntries(${JSON.stringify(locatorMethods)}.map(method => [method, arg => call('locator', spec, method, arg)])),
       dragTo: (destination, options) => call('locator', spec, 'dragTo', { to: specs.get(destination), placement: options?.placement }),
-      fillRichText: (bold, suffix = '') => call('locator', spec, 'fillRichText', { bold, suffix }),
+      fillRichText: (bold, suffix = '') => call('locator', spec, 'fillRichText', typeof bold === 'string' ? { bold, suffix } : bold),
     });
     specs.set(result, spec);
     return result;

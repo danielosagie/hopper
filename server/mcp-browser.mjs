@@ -717,6 +717,11 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         if (inputs.length > 1 || scope === document.body) break;
         const values = [...scope.querySelectorAll(selector)].filter(node => node.getClientRects().length)
           .map(node => (node.innerText || node.getAttribute('title') || '').trim()).filter(Boolean);
+        for (const remove of scope.querySelectorAll('[aria-label^="Remove "]')) {
+          const name = remove.getAttribute('aria-label').slice(7).trim();
+          if ([...remove.parentElement.children].some(sibling => sibling !== remove && sibling.getClientRects().length &&
+              sibling.innerText?.trim() === name)) values.push(name);
+        }
         if (values.length) return values;
       }
       return [];
