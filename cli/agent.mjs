@@ -101,9 +101,9 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
     const began = performance.now();
     const validate = schemas.get(name);
     let args = input && typeof input === 'object' && !Array.isArray(input) ? { ...input } : input;
-    if (args && typeof args === 'object' && !Array.isArray(args) && !args.url && !args.sessionId && !args.sources) {
+    if (args && typeof args === 'object' && !Array.isArray(args) && !args.url && !args.sessionId) {
       if (sessionId) args.sessionId = sessionId;
-      else if (url && ['hopper_snapshot', 'hopper_see', 'hopper_code', 'hopper_execute', 'hopper_screenshot', 'hopper_run', 'hopper_extract'].includes(name)) args.url = url;
+      else if (url && ['hopper_snapshot', 'hopper_execute'].includes(name)) args.url = url;
     }
     if (!validate?.(args)) args = undefined;
     let result;
@@ -113,16 +113,12 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
         result = await callTool({ name, arguments: args });
         for (const part of result.content ?? []) {
           if (part.type !== 'text') continue;
-          if (name === 'hopper_see' && !result.isError) {
-            const ids = [...part.text.matchAll(/(?:^|\n)Session ([0-9a-f-]{36})(?=\n|$)/g)];
-            sessionId = ids.at(-1)?.[1] ?? sessionId;
-          }
           try {
             const info = JSON.parse(part.text);
-            sessionId = info.sessionId || info.data?.sessionId || sessionId;
+            sessionId = info.sessionId || sessionId;
             waitingForApproval ||= info.error?.code === 'action_approval' ||
               info.needs?.some?.(need => need?.kind === 'action_approval') === true;
-            if (['hopper_done', 'hopper_finish'].includes(name) && info.claim) completion = info;
+            if (name === 'hopper_done' && info.claim) completion = info;
             if (name === 'hopper_execute') {
               for (const proof of info.proof ?? []) {
                 if (proof.op === 'done') completion = proof;

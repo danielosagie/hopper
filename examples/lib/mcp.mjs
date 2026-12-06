@@ -32,7 +32,7 @@ export async function offlineMcp(name, args) {
       JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
       request(2, 'tools/call', { name, arguments: args }),
     ].join('\n') + '\n';
-    const output = await invoke(process.execPath, [cli, 'mcp', '--offline', '--no-model'], {
+    const output = await invoke(process.execPath, [cli, 'mcp', '--offline', '--no-model', '--legacy-tools'], {
       input, env: { ...process.env, HOPPER_HOME: directory },
     });
     const call = output.split('\n').map(line => JSON.parse(line)).find(reply => reply.id === 2);
@@ -48,7 +48,7 @@ export async function claudeMcp(prompt) {
   try {
     const config = join(directory, 'mcp.json');
     await writeFile(config, JSON.stringify({
-      mcpServers: { hopper: { command: process.execPath, args: [cli, 'mcp', '--no-model'] } },
+      mcpServers: { hopper: { command: process.execPath, args: [cli, 'mcp', '--no-model', '--legacy-tools'] } },
     }));
     return await invoke('claude', ['-p', '--strict-mcp-config', '--mcp-config', config,
       '--allowedTools', 'mcp__hopper__hopper_extract', '--', prompt], { cwd: directory });

@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { modelSpec } from '../cli/agent-model.mjs';
-import { agentTools } from '../cli/mcp.mjs';
+import { programTools } from '../cli/mcp.mjs';
 import { startServer } from '../server/index.mjs';
 import { createHopperClient } from '../sdk/index.mjs';
 
@@ -28,8 +28,8 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
   t.after(() => rm(directory, { recursive: true, force: true }));
   const inputs = [];
   const decisions = [
-    { tool: 'hopper_see', args: {} },
-    { tool: 'hopper_code', args: { code: 'return await page.getByRole("heading").innerText();' } },
+    { tool: 'hopper_snapshot', args: {} },
+    { tool: 'hopper_execute', args: { code: 'return await page.getByRole("heading").innerText();' } },
     { tool: 'final', answer: 'Found the mock catalogue heading.' },
   ];
   const endpoint = createServer(async (request, response) => {
@@ -65,12 +65,14 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
   assert.equal(output.toolCalls, 2);
   assert.deepEqual(output.tokens, { input: 63, output: 27 });
   assert.equal(inputs[0].response_format.type, 'json_schema');
+  assert.deepEqual(inputs[0].response_format.json_schema.schema.properties.tool.enum, [...programTools.map(tool => tool.name), 'final']);
+  assert.match(inputs[1].messages.at(-1).content, /Mock catalogue/);
   assert.match(inputs[2].messages.at(-1).content, /Mock catalogue/);
   const token = (await readFile(service.tokenPath, 'utf8')).trim();
   const client = createHopperClient({ baseUrl: service.url, token });
   const run = await client.runs.get(output.id);
   assert.equal(run.agent.answer, output.answer);
-  assert.deepEqual(run.steps.filter(step => step.tool).map(step => step.tool.name), ['hopper_see', 'hopper_code']);
+  assert.deepEqual(run.steps.filter(step => step.tool).map(step => step.tool.name), ['hopper_snapshot', 'hopper_execute']);
   const listed = await client.runs.list({ kind: 'agent' });
   assert.deepEqual(listed.runs.map(row => row.id), [output.id]);
 });
@@ -86,7 +88,7 @@ test('agent CLI sends MCP schemas and tool results through the Anthropic Message
     const first = inputs.length === 1;
     response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
       stop_reason: first ? 'tool_use' : 'end_turn', usage: { input_tokens: 21, output_tokens: 9 },
-      content: first ? [{ type: 'tool_use', id: 'toolu1', name: agentTools[0].name,
+      content: first ? [{ type: 'tool_use', id: 'toolu1', name: 'hopper_snapshot',
         input: {} }] : [{ type: 'text', text: 'Found the listing wizard.' }],
     }));
   });
@@ -104,11 +106,11 @@ test('agent CLI sends MCP schemas and tool results through the Anthropic Message
   assert.deepEqual(output.tokens, { input: 42, output: 18 });
   assert.equal(inputs[0].path, '/v1/messages');
   assert.equal(inputs[0].headers['x-api-key'], 'fixture-key');
-  assert.deepEqual(inputs[0].body.tools, agentTools.map(({ name, description, inputSchema }) => ({
+  assert.deepEqual(inputs[0].body.tools, programTools.map(({ name, description, inputSchema }) => ({
     name, description, input_schema: inputSchema,
   })));
   const [observation] = inputs[1].body.messages.at(-1).content;
   assert.equal(observation.tool_use_id, 'toolu1');
   assert.equal(observation.is_error, false);
-  assert.match(observation.content[0].text, /Title/);
+  assert.match(observation.content[0].text, /Item details/);
 });

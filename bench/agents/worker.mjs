@@ -217,7 +217,7 @@ async function main() {
         ...(localResume && { replayReady: page => waitForResumeSetup(page, offline) }),
       }) });
     command = process.execPath;
-    args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model'];
+    args = [join(root, 'cli/hopper.mjs'), 'mcp', '--no-model', '--legacy-tools'];
     env = { HOPPER_URL: server.url, HOPPER_HOME: stateDirectory };
   } else {
     const profile = await mkdtemp(join(directory, 'chromium-profile-'));

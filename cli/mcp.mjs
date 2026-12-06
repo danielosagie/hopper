@@ -152,12 +152,15 @@ export async function mcp(flags) {
 
   const desktop = flags.desktop && await (await import('../src/desktop/open.mjs')).openDesktop(flags.desktop, flags);
   const browser = hopperToolCall(start, () => server?.url ?? base);
-  const call = request => desktop && request.arguments?.target === 'desktop' &&
-    !(request.name === 'hopper_point' && request.arguments.sessionId)
-    ? desktopToolReply(desktop, request.name, request.arguments) : browser(request);
+  const definitions = desktop ? withDesktopTools(tools) : flags['legacy-tools'] ? tools : programTools;
+  const call = request => {
+    if (!definitions.some(({ name }) => name === request?.name)) throw requestError(-32602, 'Unknown Hopper tool.');
+    return desktop && request.arguments?.target === 'desktop' &&
+      !(request.name === 'hopper_point' && request.arguments.sessionId)
+      ? desktopToolReply(desktop, request.name, request.arguments) : browser(request);
+  };
   try {
     if (flags.eager) await start();
-    const definitions = desktop ? withDesktopTools(tools) : flags['legacy-tools'] ? tools : programTools;
     return await serveMcp(process.stdin, process.stdout, definitions, call, { signals: true });
   } finally {
     await Promise.all([server?.close(), desktop?.close()]);

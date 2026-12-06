@@ -123,7 +123,7 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   });
   service = await startServer({ directory, port: 0, maxSessions: 1, migrate: false,
     browser: () => playwrightBrowser({ startupTimeout: 90000 }) });
-  child = spawn(process.execPath, ['cli/hopper.mjs', 'mcp', '--no-model'], {
+  child = spawn(process.execPath, ['cli/hopper.mjs', 'mcp', '--no-model', '--legacy-tools'], {
     env: { ...process.env, HOPPER_HOME: directory, HOPPER_URL: service.url }, stdio: ['pipe', 'pipe', 'inherit'],
   });
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
