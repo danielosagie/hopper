@@ -47,6 +47,10 @@ test('execute reads after acting, proves edits, returns failures, and replays th
       return response.end('<label>Badge <input placeholder="Type badge"></label><button type="button" ' +
         'onclick="document.querySelector(\'output\').hidden = false">Preview badge</button><output hidden>Badge ready</output>');
     }
+    if (request.url === '/wizard') {
+      return response.end('<main><button type="button" onclick="document.querySelector(\'section\').hidden = false">' +
+        'Open draft</button><section hidden><label>Draft note <input></label></section></main>');
+    }
     response.end(`<!doctype html><title>Program fixture</title>
       <style>#menu ul {display:none} #menu:hover ul {display:block}
         #cover {position:relative;width:160px} #cover span {position:absolute;inset:0;z-index:2}</style>
@@ -179,4 +183,10 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.match(ambiguous.failure.saw.next, /page.getByRef\("n\d+"\).fill\("Taylor"\)/);
   const typo = await execute({ sessionId: first.sessionId, code: 'await page.getByLabl("Name").fill("Avery");' });
   assert.match(typo.error.message, /Unsupported page.getByLabl.*page.getByLabel/);
+  const draft = await execute({ url: new URL('wizard', url).href, code: [
+    'await page.getByRole("button", { name: "Open draft" }).click();',
+    'await page.getByLabel("Draft note").fill("Call the workshop");',
+    'await expect(page.getByLabel("Draft note")).toHaveValue("Call the workshop");',
+  ].join('\n') });
+  assert.equal(draft.isError, undefined, JSON.stringify(draft));
 });

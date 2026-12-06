@@ -204,7 +204,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       return { view, diff: changed, snapshotDiff };
     },
     gate: gateFor,
-    async act(session, intents, onStep, { changedView = false } = {}) {
+    async act(session, intents, onStep, { changedView = false, interactive = false } = {}) {
       validateIntents(intents);
       const start = clock();
       if (!session.error) await refresh(session);
@@ -216,7 +216,9 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       for (const intent of intents) {
         const prior = session.controls;
         const action = await measured(async () => {
-          if (session.gate || await gateFor(session)) throw Error(session.gate ?? 'Form is gated');
+          const savedGate = interactive && session.gate === 'form unavailable' ? null : session.gate;
+          const gate = savedGate ?? await gateFor(session);
+          if (gate) throw Error(gate);
           const fields = bindingFields(session.entry, prior, session.observed.nodes, {}).fields;
           const field = fields.find(field => field.id === intent.id || field.choices.some(choice => choice.id === intent.id));
           if (!field || operation(field) !== intent.op) throw Error('Intent does not match an available field');

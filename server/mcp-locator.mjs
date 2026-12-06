@@ -40,24 +40,32 @@ export function locatorError(view, spec, method, matches = [], arg) {
   const query = [...spec].reverse().find(part => ['label', 'text', 'role', 'placeholder'].includes(part.by));
   const term = query?.name ?? query?.value;
   const wanted = targetName(term?.contains?.replace(/^\^|\$$/g, '') ?? term);
-  const ranked = [...view.entries].filter(([, entry]) => {
+  const actionable = entry => method === 'setInputFiles' ? entry.controlKind === 'file' :
+    method === 'fill' ? ['text', 'textarea', 'dropdown'].includes(entry.controlKind) :
+      method === 'selectOption' ? ['dropdown', 'choice'].includes(entry.controlKind) :
+        ['control', 'button', 'link'].includes(entry.kind);
+  const likely = [...view.entries].filter(([, entry]) => {
     const name = targetName(entry.label ?? entry.text);
     return wanted && name && (name.includes(wanted) || wanted.includes(name));
   });
+  const isExact = entry => targetName(entry.label ?? entry.text) === wanted;
+  const rank = entry => Number(actionable(entry)) * 2 + Number(isExact(entry));
+  const ranked = likely.sort(([, a], [, b]) => rank(b) - rank(a));
   const fallback = [...view.entries].filter(([, entry]) => ['control', 'button', 'link'].includes(entry.kind));
   const related = matches.length ? matches : (ranked.length ? ranked : fallback).slice(0, 6).map(([, entry]) => entry.node);
   const next = node => {
     const ref = refOf(node);
     const hint = view.entries.get(ref);
-    const argument = arg === undefined ? '' : JSON.stringify(arg).slice(0, 350);
+    const argument = arg == null ? '' : JSON.stringify(arg).slice(0, 350);
     return { ref, id: node.mcpId, hint: hint ? targetHint(ref, hint) : ref + ' ' + (node.attrs.role ?? node.tag),
       call: 'await page.getByRef(' + JSON.stringify(ref) + ').' + method + '(' + argument + ')' };
   };
   const candidates = related.slice(0, 6).map(next);
-  const command = matches.length && candidates.length ? candidates[0].call :
+  const exact = ranked.filter(([, entry]) => actionable(entry) && isExact(entry));
+  const command = candidates.length && (matches.length || exact.length === 1) ? candidates[0].call :
     ranked.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
   const reason = matches.length > 1 ? 'Ambiguous locator.' : 'Locator has no visible match.';
   return Object.assign(Error(reason + ' Next call: ' + command +
     (candidates.length ? '. Candidates: ' + candidates.slice(0, 3).map(candidate => candidate.hint).join(' | ') : '')),
-  { saw: { candidates, next: command }, retryLocator: matches.length === 0 });
+    { saw: { candidates, next: command }, retryLocator: matches.length === 0 });
 }
