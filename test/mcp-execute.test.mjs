@@ -101,7 +101,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   };
   const code = [
     'const [name] = await find({role:"textbox", text:"Name", exact:true});',
-    'if (name) await fill(name, "Taylor");',
+    'if (name) await page.locator("input[name=name]").fill("Taylor");',
     'const [small, large] = await options("Size");',
     'if (large === "Large") await choose("Size", large);',
     'await page.getByRole("button", {name:/^Open$/}).click();',
@@ -117,7 +117,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.ok(first.statements.some(row => row.line === 2 && row.operations.some(item => item.op === 'fill')));
   assert.match(first.diff, /Opened|Taylor/);
   const plan = JSON.parse(await readFile(join(directory, 'programs', first.planId + '.json'), 'utf8'));
-  assert.match(plan.code, /fill\(name, input\("value1"\)\)/);
+  assert.match(plan.code, /locator\("input\[name=name\]"\)\.fill\(input\("value1"\)\)/);
   assert.equal(plan.inputs.value1, 'Taylor');
   const deep = await client.api.see({ sessionId: first.sessionId, interactive: true, deep: true, detail: 'full' });
   assert.match(deep.data.text, /Reports.*\[hover: Daily report\]/);
@@ -129,9 +129,9 @@ test('execute reads after acting, proves edits, returns failures, and replays th
     'const [canvas] = await find({role:"canvas"}); const bounds = await box(canvas); const pixels = await canvasPixels(canvas, {width:2,height:2}); const className = await page.locator("canvas").getAttribute("class"); return {width:bounds.width, rgba:pixels.rgba.slice(0,4), className};' });
   assert.deepEqual(geometry.result, { width: 2, rgba: [0, 255, 0, 255], className: 'paint' });
 
-  const replay = await execute({ url, planId: first.planId });
+  const replay = await execute({ url, planId: first.planId, inputs: { value1: 'Morgan' } });
   assert.equal(replay.isError, undefined, JSON.stringify(replay));
-  assert.deepEqual(replay.result, first.result);
+  assert.deepEqual(replay.result, { ...first.result, name: 'Morgan' });
   const bad = await execute({ sessionId: first.sessionId, code: 'const n = (await read("Name")).value;\nawait expect(n, null, "Read-back mismatch");' });
   assert.equal(bad.isError, true);
   assert.equal(bad.failure.line, 2);

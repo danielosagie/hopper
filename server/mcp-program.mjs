@@ -78,7 +78,7 @@ function mutationValues({ callee, arguments: args }) {
 // Give older programs overridable defaults for literal browser values. A
 // program that already names its inputs keeps control of those bindings.
 export function bindLiteralInputs(code, inputs = {}) {
-  if (typeof code !== 'string' || /\binput\b/.test(code)) return { code, inputs };
+  if (typeof code !== 'string') return { code, inputs };
   const prefix = 'async function program() {\n';
   let tree;
   try { tree = parse(prefix + code + '\n}', { ecmaVersion: 'latest' }); }
@@ -87,6 +87,7 @@ export function bindLiteralInputs(code, inputs = {}) {
   const names = new Map();
   const replacements = new Map();
   const expectations = [];
+  let usesInput = false;
   function bind(node, existing = false) {
     if (node?.type !== 'Literal' || !['string', 'number', 'boolean'].includes(typeof node.value)) return;
     let name = names.get(node.value);
@@ -101,6 +102,7 @@ export function bindLiteralInputs(code, inputs = {}) {
   }
   function walk(node) {
     if (typeof node?.type !== 'string') return;
+    if (node.type === 'Identifier' && node.name === 'input') usesInput = true;
     if (node.type === 'CallExpression') {
       for (const value of mutationValues(node)) bind(value);
       if (node.callee.name === 'expect') expectations.push(node.arguments[1]);
@@ -114,6 +116,7 @@ export function bindLiteralInputs(code, inputs = {}) {
     }
   }
   walk(tree);
+  if (usesInput) return { code, inputs };
   for (const value of expectations) bind(value, true);
   if (!replacements.size) return { code, inputs };
   let updated = code;
