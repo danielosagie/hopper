@@ -14,7 +14,7 @@ const { values } = parseArgs({ options: {
   chrome: { type: 'string' }, freeze: { type: 'string' },
   workers: { type: 'string', default: '1' }, limit: { type: 'string' },
   models: { type: 'boolean' }, retry: { type: 'boolean' },
-  task: { type: 'string' }, source: { type: 'string', default: 'archive' },
+  task: { type: 'string' }, runtime: { type: 'string' }, source: { type: 'string', default: 'archive' },
 } });
 for (const flag of ['harness', 'archive', 'out', 'chrome', 'freeze']) {
   if (!values[flag]) throw Error('Provide --' + flag);
@@ -35,7 +35,9 @@ const { verifyBuild } = await import(pathToFileURL(join(harness, 'build-lock.mjs
 const { taskPath, tasks, verify, lastObject } = await import(pathToFileURL(join(harness, 'check.mjs')));
 const { luna, opus, remoteClient } = await import(pathToFileURL(join(harness, 'models.mjs')));
 await verifyBuild();
-const runtimeCommit = git(repo, 'rev-parse', 'HEAD');
+const runtime = resolve(values.runtime ?? repo);
+const runtimeCommit = git(runtime, 'rev-parse', 'HEAD');
+if (git(runtime, 'status', '--porcelain', '--untracked-files=no')) throw Error('Use a clean runtime checkout for the measurement.');
 const harnessCommit = git(harness, 'rev-parse', 'HEAD');
 const out = resolve(values.out);
 const archive = resolve(values.archive);
@@ -158,7 +160,7 @@ async function run(row, slot) {
     try { program = migrateProgram(row.task, cold); }
     catch (error) { return { ...metadata, ...unavailable('loud', error.message) }; }
     slot.browser ??= await startWorker({ kind: 'hopper', directory: join(out, 'workers', String(slot.id)),
-      chrome: resolve(values.chrome), hopper: repo, playwriter: '/unused/playwriter',
+      chrome: resolve(values.chrome), hopper: runtime, playwriter: '/unused/playwriter',
       dist: join(harness, 'fixtures/dist'), helper: join(harness, 'playwriter-helper.json'), startupMs: 240_000 });
     qualification = await execute(slot.browser, row, false, { code: program.code, inputs: program.inputs });
     if (qualification.status !== 'proven') {

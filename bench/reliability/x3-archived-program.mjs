@@ -83,7 +83,8 @@ export function importX3(task, cold) {
         typeof call.args.code === 'string' && runScopedCode(call.args.code)) {
       const script = call.args.code.replace(
         /(['"])([^'"\r\n]*\b(?:BN|PT|EV|RT|OPS)-[A-Z0-9]+[^'"\r\n]*)\1/g,
-        (_, quote, value) => operand(value));
+        (_, quote, value) => operand(value)).replace(
+        /\bname:\s*(['"])SK-\d+\1/g, 'name:await rankedStock()');
       code.push('await (async () => {\n' + script + '\n})();');
       recovered.push({ index, name: call.name });
     }
