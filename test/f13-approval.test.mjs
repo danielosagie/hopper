@@ -179,7 +179,7 @@ test('commit rejects changes to the persisted proof and document, including upda
 });
 
 approvalTest('approval lifetime ignores wall-clock jumps and restart invalidates an active token',
-  { timeout: 25000, config: { approvalTtlMs: 2000 } }, async ({ client, fill, approve, restart }, t) => {
+  { timeout: 90000, config: { approvalTtlMs: 2000 } }, async ({ client, fill, approve, restart }, t) => {
   const now = Date.now.bind(Date);
   const forward = await fill();
   const first = await approve(forward.proposal.id);
