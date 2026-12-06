@@ -131,7 +131,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
   try {
     store.create({ id, host, kind: 'agent', startedAt, url });
     const prompt = [task, url && 'Starting URL: ' + url].filter(Boolean).join('\n');
-    const common = { invoke, step, maxSteps, signal: providerSignal, ready, tools: programTools };
+    const common = { invoke, step, maxSteps, signal: providerSignal, ready, tools: programTools, benchmarkMcpStartupSeconds: 60 };
     try {
       if (['codex', 'claude'].includes(model.provider)) {
         result = await runAgentSession(model, prompt, { ...common, start: () => { providerStarted = performance.now(); } });
@@ -151,7 +151,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
       costUsd: result?.costUsd ?? null, ...(completion && { completion }), ...(evaluation !== undefined && { evaluation }),
       ...(evaluationError && { evaluationError }), ...(error && { error }) };
     const status = error || evaluationError ? 'failed' : waitingForApproval ? 'approval' :
-      result?.limited || exceeded ? 'limited' : completion?.status === 'unknown' ? 'unknown' : 'completed';
+      result?.limited || exceeded ? 'limited' : toolCalls === 0 || completion?.status === 'unknown' ? 'unknown' : 'completed';
     store.save(id, { host, status, totalMs,
       metadata: { url, goal: task, model: spec }, trace: { url, goal: task, agent: summary }, });
     return { id, dashboard, status, ...summary };
