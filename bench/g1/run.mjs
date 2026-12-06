@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { homedir, loadavg } from 'node:os';
 import { extname, resolve, sep } from 'node:path';
-import { agentTools, hopperToolCall } from '../../cli/mcp.mjs';
+import { programTools, hopperToolCall } from '../../cli/mcp.mjs';
 import { runAgentSession } from '../../cli/agent.mjs';
 import { modelSpec } from '../../cli/agent-model.mjs';
 import { connect } from '../../cli/runtime.mjs';
@@ -55,7 +55,6 @@ const api = await startServer({ directory, port: 0, maxSessions: 1, migrate: fal
 });
 const client = await connect(api.url, api.tokenPath);
 const invoke = hopperToolCall(() => client, () => api.url);
-const tools = agentTools.filter(({ name }) => ['see', 'act', 'code', 'execute', 'finish', 'screenshot'].some(verb => name === 'hopper_' + verb));
 const results = [];
 const scenarios = [
   {
@@ -63,6 +62,11 @@ const scenarios = [
     task: 'Prepare a workshop dispatch. Open and dismiss the desk notice. Refresh the roster and set Runner to Avery. Set the Contact in Work bay to Jordan and Storage bay to Casey. Choose Urgent priority, Lathe station, Midday pickup window, Bicycle courier and Loading bay pickup point. Open Review dispatch and confirm the current step is Ready. Do not submit anything.',
     expected: { priority: 'Urgent', step: 'Ready', runner: 'Avery', bay: 'Jordan', storage: 'Casey',
       station: 'Lathe', window: 'Midday', courier: 'Bicycle', pickup: 'Loading bay' },
+  },
+  {
+    name: 'badge', path: '/badge',
+    task: 'In the Badge editor, set Badge code to ORCHARD-17 and Valid through to December 18, 2026. Open Badge preview and verify it. Leave the preview open.',
+    expected: { code: 'ORCHARD-17', date: [2026, 12, 18], preview: true },
   },
   {
     name: 'bulletin', path: '/bulletin',
@@ -87,7 +91,7 @@ for (const scenario of scenarios) {
     return reply;
   };
   try {
-    const opened = await call({ name: 'hopper_see', arguments: { detail: 'full' } });
+    const opened = await call({ name: 'hopper_snapshot', arguments: { detail: 'full' } });
     if (opened.isError) throw Error(opened.content[0].text);
     await page.waitForSelector('h1', { timeout: 30_000 });
     let claimed;
@@ -96,6 +100,12 @@ for (const scenario of scenarios) {
         const reply = await call({ name: 'hopper_act', arguments: args });
         const data = JSON.parse(reply.content[0].text);
         if (check) assert.equal(reply.isError, undefined, JSON.stringify(data));
+        return data;
+      };
+      const execute = async code => {
+        const reply = await call({ name: 'hopper_execute', arguments: { code } });
+        const data = JSON.parse(reply.content[0].text);
+        assert.equal(reply.isError, undefined, JSON.stringify(data));
         return data;
       };
       if (scenario.name === 'dispatch') {
@@ -112,37 +122,49 @@ for (const scenario of scenarios) {
         await act({ op: 'click', label: 'Refresh roster' });
         const proof = (await act({ op: 'fill', ref: runner, value: 'Avery' })).proof[0];
         assert.equal(proof.reResolved?.id, +id);
-        await act({ actions: [
-          { op: 'fill', ref: contacts[0][1], value: 'Jordan' },
-          { op: 'fill', ref: contacts[1][1], value: 'Casey' },
-          { op: 'choose', label: 'Priority', value: 'Urgent' },
-          { op: 'choose', label: 'Station', value: 'Lathe' },
-          { op: 'choose', label: 'Pickup window', value: 'Midday' },
-          { op: 'choose', label: 'Courier', value: 'Bicycle' },
-          { op: 'choose', label: 'Pickup point', value: 'Loading bay' },
-          { op: 'click', label: 'Review dispatch' },
-        ] });
+        await execute([
+          'await page.getByRef("' + contacts[0][1] + '").fill("Jordan");',
+          'await page.getByRef("' + contacts[1][1] + '").fill("Casey");',
+          'await page.getByLabel("Priority").selectOption("Urgent");',
+          'await page.getByRole("combobox", {name: "Station"}).selectOption({label: "Lathe"});',
+          'await page.getByRole("combobox", {name: "Pickup window"}).selectOption({label: "Midday"});',
+          'await page.getByRole("combobox", {name: "Courier"}).selectOption({label: "Bicycle"});',
+          'await page.getByRole("button", {name: "Pickup point"}).selectOption({label: "Loading bay"});',
+          'await page.getByRole("radio", {name: "Permit only"}).check();',
+          'await page.getByRole("button", {name: "Review dispatch"}).click();',
+        ].join('\n'));
         const unknown = await call({ name: 'hopper_finish', arguments: { step: 'Setup' } });
         assert.equal(JSON.parse(unknown.content[0].text).status, 'unknown');
-        const done = await call({ name: 'hopper_finish', arguments: { step: 'Ready', fields: [{ id: +id, value: 'Avery' }] } });
+        const done = await call({ name: 'hopper_done', arguments: { step: 'Ready', fields: [{ id: +id, value: 'Avery' }] } });
         assert.equal(JSON.parse(done.content[0].text).status, 'done', done.content[0].text);
         const codeError = await call({ name: 'hopper_code', arguments: { code: "return await page.evaluate(() => 1);" } });
-        assert.match(codeError.content[0].text, /Locator methods.*inputValue/);
+        assert.match(codeError.content[0].text, /Unsupported page.evaluate.*Try/);
+      } else if (scenario.name === 'bulletin') {
+        await execute([
+          'await page.getByLabel("Bulletin text").fillRichText("Check windows", " before locking.");',
+          'await page.getByRole("button", {name: "Move Keys"}).dragTo(page.getByRole("button", {name: "Move Compost"}));',
+        ].join('\n'));
       } else {
-        await act({ op: 'rich_text', label: 'Bulletin text', value: 'Check windows', suffix: ' before locking.' });
-        const view = (await call({ name: 'hopper_see', arguments: { detail: 'full' } })).content[0].text;
-        const [, target] = view.match(/^(n\d+) \d+ .*Move Compost/m);
-        await act({ op: 'reorder', label: 'Move Keys', toRef: target, value: 'before' });
+        const result = await execute([
+          'const editor = page.frameLocator("iframe");',
+          'await editor.getByPlaceholder("Enter badge code").fill("ORCHARD-17");',
+          'await editor.getByLabel("Valid through").fill("12/18/2026");',
+          'await editor.getByRole("button", {name: "Review badge"}).click();',
+          'await expect(editor.getByRole("heading", {name: "Badge preview"})).toBeVisible();',
+          'return await done({preview: "Badge preview", fields: [{label: "Badge code", value: "ORCHARD-17"}]});',
+        ].join('\n'));
+        assert.equal(result.result.status, 'done');
       }
       claimed = { answer: 'Done.' };
     } else {
       claimed = await runAgentSession(modelSpec(model), scenario.task + '\nStarting URL: ' + url, {
-        tools, invoke: call, codexHome: resolve(homedir(), '.codex-bench'), maxSteps: 20,
+        tools: programTools, invoke: call, codexHome: resolve(homedir(), '.codex-bench'), maxSteps: 20,
         benchmarkMcpStartupSeconds: 300, signal: AbortSignal.timeout(300_000), ready() {},
         step(item) { trace.push(item); },
       });
     }
-    const actual = await page.evaluate(() => window.fixtureState());
+    const stateFrame = scenario.name === 'badge' ? page.frames().find(frame => frame.url() === origin + '/badge-editor') : page;
+    const actual = await stateFrame.evaluate(() => window.fixtureState());
     const pass = Object.entries(scenario.expected).every(([key, value]) => JSON.stringify(actual[key]) === JSON.stringify(value));
     results.push({ scenario: scenario.name, pass, ...claimed, actual, expected: scenario.expected,
       ms: performance.now() - at, loadStart: load, loadEnd: loadavg(), trace });

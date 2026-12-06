@@ -67,6 +67,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
   let sequence = 0, toolCalls = 0, exceeded = false, waitingForApproval = false, startupMs = null, providerStarted;
   let pending = Promise.resolve();
   let sessionId;
+  let completion;
   const step = entry => store.step(id, ++sequence, { actions: [], ...entry });
   const ready = () => { startupMs ??= performance.now() - providerStarted; };
   async function call({ name, arguments: input = {} } = {}) {
@@ -101,6 +102,13 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
             sessionId = info.sessionId || info.data?.sessionId || sessionId;
             waitingForApproval ||= info.error?.code === 'action_approval' ||
               info.needs?.some?.(need => need?.kind === 'action_approval') === true;
+            if (['hopper_done', 'hopper_finish'].includes(name) && info.claim) completion = info;
+            if (name === 'hopper_execute') {
+              for (const proof of info.proof ?? []) {
+                if (proof.op === 'done') completion = proof;
+                else if (!['read', 'wait_for', 'execute'].includes(proof.op)) completion = undefined;
+              }
+            }
           } catch {}
         }
       } catch (error) { result = toolError(error.message); }
@@ -136,10 +144,10 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
     const taskMs = providerMs == null ? null : Math.max(0, providerMs - (startupMs ?? 0));
     const summary = { model: spec, task, answer: result?.answer ?? '', toolCalls, steps: sequence,
       modelCalls: result?.modelCalls ?? null, startupMs, taskMs, totalMs, tokens: result?.tokens ?? {},
-      costUsd: result?.costUsd ?? null, ...(evaluation !== undefined && { evaluation }),
+      costUsd: result?.costUsd ?? null, ...(completion && { completion }), ...(evaluation !== undefined && { evaluation }),
       ...(evaluationError && { evaluationError }), ...(error && { error }) };
     const status = error || evaluationError ? 'failed' : waitingForApproval ? 'approval' :
-      result?.limited || exceeded ? 'limited' : 'completed';
+      result?.limited || exceeded ? 'limited' : completion?.status === 'unknown' ? 'unknown' : 'completed';
     store.save(id, { host, status, totalMs,
       metadata: { url, goal: task, model: spec }, trace: { url, goal: task, agent: summary }, });
     return { id, dashboard, status, ...summary };

@@ -54,6 +54,7 @@ export function locatorError(view, spec, method, matches = [], arg) {
   const candidates = related.slice(0, 6).map(next);
   const command = candidates.length ? candidates[0].call : 'return await see("full")';
   const reason = matches.length > 1 ? 'Ambiguous locator.' : 'Locator has no visible match.';
-  return Object.assign(Error(reason + ' ' + candidates.slice(0, 3).map(candidate => candidate.hint).join(' | ') +
-    ' Next call: ' + command), { saw: { candidates, next: command }, retryLocator: matches.length === 0 });
+  return Object.assign(Error(reason + ' Next call: ' + command +
+    (candidates.length ? '. Candidates: ' + candidates.slice(0, 3).map(candidate => candidate.hint).join(' | ') : '')),
+  { saw: { candidates, next: command }, retryLocator: matches.length === 0 });
 }

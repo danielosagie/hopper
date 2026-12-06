@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MenuItem, Select as MaterialSelect } from '@mui/material';
-import { Select as AntSelect } from 'antd';
+import MenuItem from '@mui/material/MenuItem';
+import MaterialSelect from '@mui/material/Select';
+import AntSelect from 'antd/es/select';
+import DatePicker from 'react-datepicker';
 import ReactSelect from 'react-select';
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
 import * as RadioGroup from '@radix-ui/react-radio-group';
@@ -106,6 +108,34 @@ function Bulletin() {
   </main>;
 }
 
-const bulletin = location.pathname === '/bulletin';
-state = bulletin ? { order: ['Compost', 'Lighting', 'Keys', 'Chairs'] } : { priority: 'Normal', step: 'Setup' };
-createRoot(document.getElementById('root')).render(bulletin ? <Bulletin /> : <Workshop />);
+function BadgeDesk() {
+  return <main><h1>Volunteer badge desk</h1>
+    <iframe title="Badge editor" src="/badge-editor" width="570" height="325" />
+  </main>;
+}
+
+function BadgeEditor() {
+  const [date, setDate] = useState(null);
+  const [preview, showPreview] = useState(false);
+  return <main>
+    <h1>Badge editor</h1>
+    <label>Badge code <input placeholder="Enter badge code" onChange={event => record({ code: event.target.value })} /></label>
+    <label htmlFor="expiry">Valid through</label>
+    <DatePicker id="expiry" dateFormat="MM/dd/yyyy" selected={date} onChange={value => {
+      setDate(value);
+      record({ date: value ? [value.getFullYear(), value.getMonth() + 1, value.getDate()] : null });
+    }} />
+    <button type="button" onClick={() => { showPreview(true); record({ preview: true }); }}>Review badge</button>
+    {preview && <section aria-label="Badge preview" role="region"><h2>Badge preview</h2><p>{state.code}</p></section>}
+  </main>;
+}
+
+const routes = {
+  '/dispatch': [Workshop, { priority: 'Normal', step: 'Setup' }],
+  '/bulletin': [Bulletin, { order: ['Compost', 'Lighting', 'Keys', 'Chairs'] }],
+  '/badge': [BadgeDesk, {}],
+  '/badge-editor': [BadgeEditor, {}],
+};
+const [App, initial] = routes[location.pathname];
+state = initial;
+createRoot(document.getElementById('root')).render(<App />);
