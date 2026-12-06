@@ -15,9 +15,8 @@ if (url) {
   const directory = await mkdtemp(join(tmpdir(), 'hopper-attach-example-'));
   const runner = fileURLToPath(new URL('../integrations/extension/check-attach-headed.mjs', import.meta.url));
   try {
-    const args = [runner, directory];
-    const command = process.env.DISPLAY ? process.execPath : 'xvfb-run';
-    const child = spawn(command, process.env.DISPLAY ? args : ['-a', process.execPath, ...args], { stdio: 'inherit' });
+    const mode = process.env.DISPLAY ? 'proof' : 'regression';
+    const child = spawn(process.execPath, [runner, directory, mode], { stdio: 'inherit' });
     await new Promise((resolve, reject) => {
       child.on('error', reject);
       child.on('exit', code => code === 0 ? resolve() : reject(Error('The attachment rehearsal failed.')));
