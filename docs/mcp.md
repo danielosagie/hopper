@@ -60,6 +60,8 @@ return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 
 The reply gives each executed statement's location, execution count and operations. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Independent task completion checks can still score the outcome.
 
+On a multi-step form, check each field while its step is visible. Use action read-back or a locator assertion to record that evidence before moving on. When you reach Review, call `done({ step: 'Review' })` if Review is visible. Pass `preview` when the task calls for an open preview and you can read its title. The verdict covers the supplied checks and the write fence. Earlier read-back records what was visible at the time.
+
 ### Replay a saved program
 
 Supply task values in the request's `inputs` object, for example `{"size":"Large"}`. The program reads each key with `input(name)`. For older scripts, Hopper turns literal mutation arguments it recognizes into defaults and returns their names in `inputNames`. Read changing page values in the program and use the returned data in subsequent actions.

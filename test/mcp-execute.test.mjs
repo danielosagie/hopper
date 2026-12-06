@@ -49,7 +49,9 @@ test('execute reads after acting, proves edits, returns failures, and replays th
     }
     if (request.url === '/wizard') {
       return response.end('<main><button type="button" onclick="document.querySelector(\'section\').hidden = false">' +
-        'Open draft</button><section hidden><label>Draft note <input></label></section></main>');
+        'Open draft</button><section hidden><label>Draft note <input></label>' +
+        '<button type="button" onclick="this.parentElement.remove(); document.querySelector(\'h2\').hidden = false">' +
+        'Open review</button></section><h2 hidden>Review</h2></main>');
     }
     response.end(`<!doctype html><title>Program fixture</title>
       <style>#menu ul {display:none} #menu:hover ul {display:block}
@@ -190,8 +192,24 @@ test('execute reads after acting, proves edits, returns failures, and replays th
     'await page.getByRole("button", { name: "Open draft" }).click();',
     'await page.getByLabel("Draft note").fill("Call the workshop");',
     'await expect(page.getByLabel("Draft note")).toHaveValue("Call the workshop");',
+    'await page.getByRole("button", { name: "Open review" }).click();',
+    'return await done({ step: "Review" });',
   ].join('\n') });
   assert.equal(draft.isError, undefined, JSON.stringify(draft));
+  assert.equal(draft.result.status, 'done');
+  assert.equal(draft.result.guard.writesReleased, 0);
+  assert.deepEqual(draft.result.evidence, [{ step: 'Review', matched: true }]);
+  assert.ok(draft.statements.some(row => row.operations.some(op => op.op === 'toHaveValue' && op.verified)));
+  const review = await client.api.interact('done', {
+    sessionId: draft.sessionId, step: 'Review', fields: [{ label: 'Draft note', value: 'Call the workshop' }],
+  });
+  assert.equal(review.data.result.status, 'unknown');
+  assert.deepEqual(review.data.result.evidence, [
+    { label: 'Draft note', expected: 'Call the workshop', matched: false, issue: 'unavailable' },
+    { step: 'Review', matched: true },
+  ]);
+  assert.match(review.data.result.reason, /Check field values while their step is visible/);
+  assert.equal(review.data.result.guard.writesReleased, 0);
 });
 
 test('saved targets follow fixture drift and repair only the failed step', { timeout: 180000 }, async t => {

@@ -28,6 +28,7 @@ export async function verifyCompletion(session, input, audit, browser) {
   const controls = session.controls.filter(field => field.visible && fieldKinds.has(field.kind) && !field.commit);
   const evidence = [];
   const reasons = [];
+  let unavailable = 0;
   if (!audit.verified || audit.writesReleased !== 0) reasons.push('The browser guard cannot attest to a dry finish.');
   if (session.gate && session.gate !== 'form unavailable') reasons.push('The page is gated.');
   if (claim === 'unknown') reasons.push('The agent reported unknown.');
@@ -38,8 +39,10 @@ export async function verifyCompletion(session, input, audit, browser) {
     const [field] = matches;
     if (matches.length !== 1) {
       const candidates = matches.map(match => refOf(match.node)).slice(0, 6);
-      reasons.push((label ?? ref ?? id) + (candidates.length ? ' matches ' + candidates.join(', ') + '. Specify one ref.' :
-        ' cannot be read in the current step. Use hopper_see to check the page.'));
+      evidence.push({ id, ref, label, expected: value, matched: false, issue: candidates.length ? 'ambiguous' : 'unavailable',
+        ...(candidates.length && { candidates }) });
+      if (candidates.length) reasons.push((label ?? ref ?? id) + ' matches ' + candidates.join(', ') + '. Specify one ref.');
+      else unavailable++;
       continue;
     }
     const actual = await (customPicker(field, session.entry.family) ?
@@ -66,6 +69,8 @@ export async function verifyCompletion(session, input, audit, browser) {
     evidence.push({ preview, matched: Boolean(match), ...(match && { ref: refOf(match) }) });
     if (!match) reasons.push('The current view does not show the expected preview "' + preview + '". Use hopper_snapshot.');
   }
+  if (unavailable) reasons.push(unavailable + (unavailable === 1 ? ' requested field is' : ' requested fields are') +
+    ' unavailable on this step. Check field values while their step is visible. To verify the current step separately, pass its visible name as step.');
   return { claim, status: reasons.length ? 'unknown' : 'done', evidence, guard: {
     safetyVerified: audit.verified, writesReleased: audit.writesReleased,
   },

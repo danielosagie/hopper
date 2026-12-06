@@ -36,8 +36,8 @@ const tools = [
   tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
     'Use selectOption({label}) for custom dropdowns. Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
-    'Await browser operations and return requested values as JSON. Check fields with await expect(locator).toHaveValue(value) before leaving each step. ' +
-    'Verify completion with await done({fields:[{label:"Name",value:"Avery"}]}) or pass a visible step or preview title. ' +
+    'Await browser operations and return requested values as JSON. Verify fields before leaving each step using action read-back or await expect(locator).toHaveValue(value). ' +
+    'At the destination, use await done({step:"Review"}) with the visible step name, or pass the open preview title as preview. Use earlier read-backs for fields that disappeared. ' +
     'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
     'Use rebase for a revised URL on the same origin and repair:true for one configured model request. ' +
     'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
@@ -45,8 +45,8 @@ const tools = [
       repair: { anyOf: [{ const: true }, { type: 'object', required: ['step', 'target'], additionalProperties: false,
         properties: { step: string, target: { type: 'object', required: ['name', 'path'], additionalProperties: false,
           properties: { name: string, path: string } } } }] } }),
-  tool('done', 'Record a browser completion claim. Supply the expected fields, current step or preview from the task. ' +
-    'Use the visible step name for step and the visible preview title for preview. Hopper verifies the current page and write fence and returns done or unknown with evidence. Report that verdict. ' +
+  tool('done', 'Record a browser completion claim. Supply expected values for fields that are visible now. Use step for the current step name and preview for the open preview title. ' +
+    'In a wizard, verify fields before leaving each step, then pass the visible destination step or preview. Hopper returns done or unknown for the supplied checks and the write fence. ' +
     'Example {"sessionId":"id","fields":[{"label":"Name","value":"Avery"}]}', completion, ['sessionId']),
   tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,
