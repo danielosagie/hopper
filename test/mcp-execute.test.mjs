@@ -306,3 +306,66 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
   assert.deepEqual(JSON.parse(await readFile(file(first.planId), 'utf8')), saved);
   assert.equal(repaired.guard.writesReleased, 0);
 });
+
+test('saved locator chains keep replay and repair within the selected section', { timeout: 180000 }, async t => {
+  const origin = createServer((request, response) => {
+    const mode = request.url.slice(1);
+    const label = { original: 'Read memo', renamed: 'Read note', repair: 'Inspect' }[mode];
+    const section = (id, title, button, result) => `<section id="${id}"><h2>${title}</h2>` +
+      `<button onclick="document.querySelector('output').textContent='${result}'">${button}</button></section>`;
+    const target = label ? section('intake', 'Intake', label, 'intake') : '';
+    const decoy = section('archive', 'Archive', 'Read memo', 'archive');
+    response.setHeader('Content-Type', 'text/html');
+    response.end('<!doctype html><title>Draft sections</title><main>' +
+      (mode === 'original' ? target + decoy : decoy + target) + '<output>untouched</output></main>');
+  });
+  await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
+  const url = 'http://127.0.0.1:' + origin.address().port + '/';
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-scoped-replay-'));
+  const repairPrompts = [];
+  const service = await startServer({ directory, port: 0, maxSessions: 5, migrate: false,
+    ask: async prompt => {
+      repairPrompts.push(prompt);
+      return { candidate: 1 };
+    },
+    browser: () => playwrightBrowser({ startupTimeout: 90000 }) });
+  t.after(async () => {
+    await service.close();
+    origin.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  const client = await connect(service.url, service.tokenPath);
+  const call = hopperToolCall(() => client, () => service.url);
+  const execute = async (mode, args) => {
+    const result = await call({ name: 'hopper_execute', arguments: { ...args, url: url + mode } });
+    return { ...JSON.parse(result.content[0].text), isError: result.isError };
+  };
+  const first = await execute('original', { code: [
+    'const section = page.locator("#intake");',
+    'await section.getByRole("button", {name:"Read memo", exact:true}).first().click();',
+    'const result = await page.locator("output").innerText();',
+    // The program checks that a button fired. The test checks which one fired.
+    'await expect(result === "intake" || result === "archive", true);',
+    'return result;',
+  ].join('\n') });
+  assert.ok(first.planId, JSON.stringify(first));
+  assert.equal(first.result, 'intake');
+  const replay = { planId: first.planId, rebase: true };
+  const renamed = await execute('renamed', replay);
+  assert.equal(renamed.result, 'intake', JSON.stringify(renamed));
+  assert.ok(renamed.rebindings.some(item => item.to.name === 'Read note'));
+  const failed = await execute('repair', replay);
+  assert.equal(failed.isError, true, JSON.stringify(failed));
+  assert.deepEqual(failed.failure.candidates.map(candidate => candidate.name), ['Inspect']);
+  const repaired = await execute('repair', { ...replay, repair: true });
+  assert.equal(repaired.result, 'intake', JSON.stringify(repaired));
+  assert.equal(repaired.planVersion, 2);
+  const missing = await execute('missing', { ...replay, repair: true });
+  assert.equal(missing.isError, true, JSON.stringify(missing));
+  assert.deepEqual(missing.failure.candidates, []);
+  assert.match(missing.failure.error, /locator scope/);
+  assert.equal(missing.guard.writesReleased, 0);
+  assert.equal(repairPrompts.length, 1);
+  const candidates = repairPrompts[0].split('\n').find(line => line.startsWith('[{"candidate":'));
+  assert.deepEqual(JSON.parse(candidates).map(candidate => candidate.name), ['Inspect']);
+});

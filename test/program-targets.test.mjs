@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { attachedBrowser } from '../server/mcp-attached.mjs';
 import { executeProgram } from '../server/mcp-execute.mjs';
 import { describeTarget, replayTarget } from '../server/program-targets.mjs';
 
@@ -50,4 +51,39 @@ test('an unresolved replay step cannot be ignored by catching its error', async 
   assert.equal(called, 0);
   assert.match(failed.failed.error, /no clear match/);
   assert.deepEqual(failed.failed.candidates.map(item => item.name), ['Inspect', 'Continue']);
+});
+
+test('attached replay uses the current match of the parent locator', async () => {
+  function snapshot(label) {
+    const view = buttons(label, 'Read memo');
+    const document = view.nodes.get('n10').parent.parent;
+    document.frame = 'top';
+    document.frameSlot = '0:0';
+    for (const [index, node] of [...view.nodes.values()].entries()) {
+      const name = index === 0 ? 'Intake' : 'Archive';
+      const region = { type: 1, tag: 'section', frame: 'top', attrs: { 'aria-label': name },
+        programAccessibility: { role: 'region', name }, index: index + 1, parent: document, children: [node] };
+      document.children[index] = region;
+      node.parent = region;
+      node.frame = 'top';
+      node.index = 3;
+    }
+    return { view, nodes: [document, ...document.children, ...view.nodes.values()] };
+  }
+
+  function execute({ view, nodes }, savedTargets) {
+    const session = { navigation: { url: 'http://fixture.invalid/' }, observed: { nodes }, controls: [] };
+    const browser = attachedBrowser(session, { describe: async () => {} });
+    const action = async node => node.programAccessibility.name;
+    return executeProgram({ browser, savedTargets, current: () => view, audit: async () => {},
+      code: 'return await page.getByRole("region", {name:"Intake"}).getByRole("button", {name:"Read memo"}).click();',
+      scriptCall: (_name, spec, method, arg, step) => browser.locatorOperation(spec, method, arg,
+        { current: () => view, step, action }),
+    });
+  }
+  const first = await execute(snapshot('Read memo'));
+  assert.equal(first.result, 'Read memo');
+  const replay = await execute(snapshot('Read note'), first.targets);
+  assert.equal(replay.result, 'Read note');
+  assert.equal(replay.rebindings.length, 1);
 });

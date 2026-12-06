@@ -4,7 +4,7 @@ import { blockedControl } from '../src/navigation-guard.mjs';
 import { clean, parents, textOf } from '../src/observe.mjs';
 import { onNode, readControl } from '../src/prove.mjs';
 import { refOf, roleOf, targetName } from '../src/mcp-targets.mjs';
-import { locatorEdits, locatorError, locatorPattern, observedPath } from './mcp-locator.mjs';
+import { locatorEdits, locatorError, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
 
 const protectedField = node => node.tag === 'input' && ['file', 'password', 'hidden'].includes(node.attrs.type);
 const read = (node, fn, args = []) => onNode(node, fn, args, { isolated: true });
@@ -37,22 +37,7 @@ export function attachedBrowser(session, { refresh, describe }) {
     return read(top(), quietPage, [{ quietMs: 34, timeoutMs: Math.min(2000, Math.max(34, budget)) }]);
   }
 
-  async function locate(spec, method, arg, context, part) {
-    if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
-    const view = context.current();
-    const multiple = ['count', 'allInnerTexts', 'allTextContents'].includes(method);
-    const step = multiple || method === 'isVisible' && !context.captureVisible ||
-      method === 'waitFor' && ['hidden', 'detached'].includes(arg?.state) ? undefined : context.step;
-    if (spec.length === 1 && spec[0].by === 'ref') {
-      const node = await step?.resolve(view, spec, part) ?? view.nodes.get(spec[0].value);
-      if (!node) {
-        if (method === 'isVisible' || method === 'waitFor' || multiple) return [];
-        throw context.unavailable(spec[0].value, method, arg);
-      }
-      await step?.observe(view, node, spec, part);
-      return [node];
-    }
-
+  async function queryLocator(spec, view, method, arg) {
     if (spec.some(part => part.by === 'role')) await describe();
     const byNode = fields();
     let scopes = [top()];
@@ -96,8 +81,36 @@ export function attachedBrowser(session, { refresh, describe }) {
         scopes = matches.filter(node => !outer.has(node));
       } else throw Error('Use locator, getByRole, getByLabel, getByText, getByPlaceholder, getByRef or frameLocator.');
     }
+    return { scopes, frame };
+  }
+
+  async function locate(spec, method, arg, context, part) {
+    if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
+    const view = context.current();
+    const multiple = ['count', 'allInnerTexts', 'allTextContents'].includes(method);
+    const step = multiple || method === 'isVisible' && !context.captureVisible ||
+      method === 'waitFor' && ['hidden', 'detached'].includes(arg?.state) ? undefined : context.step;
+    if (spec.length === 1 && spec[0].by === 'ref') {
+      const rebound = await step?.resolve(view, spec, part);
+      if (rebound) return [rebound];
+      const node = view.nodes.get(spec[0].value);
+      if (!node) {
+        if (method === 'isVisible' || method === 'waitFor' || multiple) return [];
+        throw context.unavailable(spec[0].value, method, arg);
+      }
+      await step?.observe(view, node, spec, part);
+      return [node];
+    }
+
+    const { scopes, frame } = await queryLocator(spec, view, method, arg);
     if (scopes.some(scope => scope?.type === 9)) throw Error('Select a control within the attached iframe.');
-    const rebound = await step?.resolve(view, spec, part, frame);
+    const prefix = locatorScope(spec);
+    const scope = prefix && (async current => {
+      const { scopes } = await queryLocator(prefix, current, method, arg);
+      const containers = new Set(scopes);
+      return node => [...parents(node.parent)].some(parent => containers.has(parent));
+    });
+    const rebound = !positionalTextRead(spec, method) && await step?.resolve(view, spec, part, frame, scope);
     if (rebound) return [rebound];
     const visible = scopes.filter(node => node.visible);
     if (!multiple && method !== 'isVisible' && (visible.length > 1 || method !== 'waitFor' && !visible.length)) {

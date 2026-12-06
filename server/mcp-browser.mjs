@@ -1,10 +1,11 @@
 import { blockedControl, getSearchUrl, paginationLink, readUrl } from '../src/navigation-guard.mjs';
 import { onNode, readControl } from '../src/prove.mjs';
 import { hopperEnv } from '../src/env.mjs';
+import { parents } from '../src/observe.mjs';
 import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
-import { locatorEdits, locatorError, locatorPaths, locatorPattern, observedPath } from './mcp-locator.mjs';
+import { locatorEdits, locatorError, locatorPaths, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
 import { roleOf, targetName } from '../src/mcp-targets.mjs';
 
 const timeout = 4500;
@@ -490,11 +491,16 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     }
     const { found, raw, frame } = await locator(spec, context.legacy);
     // A position in a CSS collection refers to today's record at that position.
-    const positionalRead = ['innerText', 'textContent'].includes(method) &&
-      spec.some(part => part.by === 'nth') && spec.every(part => ['css', 'nth', 'frame'].includes(part.by));
-    if (step && !positionalRead) {
+    if (step && !positionalTextRead(spec, method)) {
       const frameId = await observedFrame(frame, [...view.nodes.values()]);
-      const rebound = frameId && await step.resolve(view, spec, part, frameId);
+      const prefix = locatorScope(spec);
+      const scope = prefix && (async () => {
+        const { raw: container } = await locator(prefix, context.legacy);
+        const paths = new Set(await container.evaluateAll(locatorPaths, 4097));
+        if (paths.size > 4096) throw Error('Narrow the locator scope to 4096 elements or fewer.');
+        return node => [...parents(node.parent)].some(parent => parent.type === 1 && paths.has(observedPath(parent)));
+      });
+      const rebound = frameId && await step.resolve(view, spec, part, frameId, scope);
       if (rebound) return { node: rebound };
     }
     const needsNode = locatorEdits.has(method) || ['inputValue', 'isChecked'].includes(method);

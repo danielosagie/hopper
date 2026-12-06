@@ -4,6 +4,17 @@ import { refOf, targetName, targetHint } from '../src/mcp-targets.mjs';
 export const locatorEdits = new Set(['click', 'hover', 'fill', 'selectOption', 'check', 'uncheck',
   'press', 'setInputFiles', 'dragTo', 'fillRichText']);
 
+export function locatorScope(spec) {
+  // A trailing nth selects a match of the last selector. Only earlier
+  // selectors constrain where a replacement control can live.
+  const end = spec.findLastIndex(part => part.by !== 'nth');
+  const frame = spec.findLastIndex(part => part.by === 'frame');
+  if (end > frame + 1) return spec.slice(0, end);
+}
+
+export const positionalTextRead = (spec, method) => ['innerText', 'textContent'].includes(method) &&
+  spec.some(part => part.by === 'nth') && spec.every(part => ['css', 'nth', 'frame'].includes(part.by));
+
 export function locatorPattern(value) {
   if (typeof value === 'string' && value.trim() && value.length <= 250) return value;
   if (typeof value?.contains === 'string' && value.contains.length <= 100 &&

@@ -105,10 +105,11 @@ function score(saved, candidate) {
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }
 
-export function replayTarget(view, saved, patch, frame) {
+export function replayTarget(view, saved, patch, frame, inScope) {
   const rows = [...view.nodes].filter(([ref, node]) => (frame ? node.frame === frame : (node.frameSlot ?? '0:0') === saved.frame) &&
     (node.programAccessibility?.role || roleOf(node, view.entries.get(ref))) === saved.role &&
-    (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type))
+    (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type) &&
+    (!inScope || inScope(node)))
     .map(([, node]) => ({ node, target: describeTarget(view, node) }))
     .map(row => ({ ...row, ...score(saved, row.target) })).sort((a, b) => b.score - a.score);
   const [best, runnerUp] = rows;
@@ -122,6 +123,7 @@ export function replayTarget(view, saved, patch, frame) {
     return best;
   }
   const labels = candidates.map(item => item.ref + ' ' + item.role + ' ' + (item.name || '(unnamed)')).join(', ');
-  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.role) + '" has no clear match. Candidates: ' +
-    (labels || 'none with role ' + saved.role)), { candidates, saw: candidates, savedTarget: saved });
+  const available = labels || 'none with role ' + saved.role + (inScope ? ' in the locator scope' : '');
+  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.role) +
+    '" has no clear match. Candidates: ' + available), { candidates, saw: candidates, savedTarget: saved });
 }

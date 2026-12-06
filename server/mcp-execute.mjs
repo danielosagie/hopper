@@ -76,13 +76,13 @@ export async function executeProgram({ code, browser, current, refresh, controls
     targets[key] = { query, target: describeTarget(view, node) };
   }
 
-  async function resolveTarget(key, view, query, statement, frame) {
+  async function resolveTarget(key, view, query, statement, frame, scope) {
     const saved = savedTargets?.[key];
     if (!saved || !isDeepStrictEqual(saved.query, query)) return;
     await prepareTargets?.();
     let match;
     try {
-      match = replayTarget(view, saved.target, undefined, frame);
+      match = replayTarget(view, saved.target, undefined, frame, await scope?.(view));
     } catch (error) {
       if (!error.candidates || repairRequested) throw Object.assign(error, { step: key });
       let replacement = patch?.step === key ? patch.target : undefined;
@@ -103,7 +103,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
         await prepareTargets?.();
         view = current();
       }
-      try { match = replayTarget(view, saved.target, replacement, frame); }
+      try { match = replayTarget(view, saved.target, replacement, frame, await scope?.(view)); }
       catch (invalid) { throw Object.assign(invalid, { step: key }); }
       repair = { step: key, from: saved.target, to: match.target };
     }
@@ -182,7 +182,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const targetKey = part => key && (part ? key + '.' + part : key);
     const operation = { op: action, ...(statement && { run: statement.run }) };
     const step = {
-      resolve: (view, query, part, frame) => resolveTarget(targetKey(part), view, query, statement, frame),
+      resolve: (view, query, part, frame, scope) => resolveTarget(targetKey(part), view, query, statement, frame, scope),
       observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query),
     };
     statement?.row.operations.push(operation);
