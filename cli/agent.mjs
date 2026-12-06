@@ -47,7 +47,7 @@ export async function runAgentSession(model, prompt, { tools = agentTools, invok
   }
 }
 
-export async function runAgent({ spec, task, url, directory, callTool, finish, dashboardUrl, maxSteps = 20, timeoutMs = 180000, signal }) {
+export async function runAgent({ spec, task, url, directory, callTool, finish, dashboardUrl, maxSteps = 20, timeoutMs = 180000, signal, onReady }) {
   if (typeof task !== 'string' || !task.trim()) throw Error('Provide a quoted task.');
   if (url !== undefined) {
     const address = new URL(url);
@@ -69,7 +69,11 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
   let sessionId;
   let completion;
   const step = entry => store.step(id, ++sequence, { actions: [], ...entry });
-  const ready = () => { startupMs ??= performance.now() - providerStarted; };
+  const ready = () => {
+    if (startupMs !== null) return;
+    startupMs = performance.now() - providerStarted;
+    onReady?.();
+  };
   async function call({ name, arguments: input = {} } = {}) {
     if (providerSignal.aborted) return toolError('The agent time limit expired.');
     if (waitingForApproval) return toolError('An approval is pending. End the agent run and report the approval.');

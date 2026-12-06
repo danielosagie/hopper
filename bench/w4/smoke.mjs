@@ -56,15 +56,24 @@ try {
       toolLoads.push({ tool: request.name, start: await machine() });
       return call(request);
     };
+    let videoStartMs, elapsedMs, cap;
+    const deadline = new AbortController();
     try {
       const url = fixture.url(task.id);
       if (display) capture = await startCapture(values.out, display.address);
-      const videoStartMs = capture?.begin();
       const result = await runAgent({ spec: values.model, task: task.task, url,
-        directory, callTool, timeoutMs: values.record ? 80_000 : undefined,
+        directory, callTool, timeoutMs: values.record ? 360_000 : undefined, signal: deadline.signal,
+        onReady() {
+          if (!capture) return;
+          videoStartMs = capture.begin();
+          cap = setTimeout(() => {
+            elapsedMs = capture.end();
+            deadline.abort(Error('The recorded task reached its 80-second limit.'));
+          }, 80_000);
+        },
         finish: () => page && page.url() === url ? readState(page) : null });
-      const elapsedMs = capture?.end();
-      const timeout = result.error && /agent time limit|timeout|timed out/i.test(result.error);
+      if (videoStartMs !== undefined) elapsedMs ??= capture.end();
+      const timeout = result.error && /agent time limit|second limit|timeout|timed out/i.test(result.error);
       const verdict = evaluate(task, { state: result.evaluation, answer: result.answer,
         error: result.evaluationError ?? (timeout ? undefined : result.error), limited: timeout || result.status === 'limited',
         writes: fixture.writes.slice(writeOffset) });
@@ -76,6 +85,7 @@ try {
       await writeFile(join(values.out, task.id + '.json'), JSON.stringify(receipt, null, 2) + '\n');
       console.log(`${task.id} ${verdict.outcome} ${(result.totalMs / 1000).toFixed(2)} s`);
     } finally {
+      clearTimeout(cap);
       if (capture) {
         try { await capture.close(); } finally { capture = undefined; }
       }

@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { loadavg } from 'node:os';
@@ -9,7 +10,8 @@ export const width = 1280;
 export const height = 720;
 
 export async function startDisplay() {
-  const display = spawn('Xvfb', ['-displayfd', '1', '-screen', '0', `${width}x${height}x24`, '-nolisten', 'tcp'],
+  const number = randomInt(90, 500);
+  const display = spawn('Xvfb', [':' + number, '-displayfd', '1', '-screen', '0', `${width}x${height}x24`, '-nolisten', 'tcp'],
     { stdio: ['ignore', 'pipe', 'pipe'] });
   let diagnostic = '';
   display.stderr.setEncoding('utf8').on('data', chunk => { diagnostic = (diagnostic + chunk).slice(-1000); });
@@ -52,7 +54,7 @@ export async function startCapture(directory, display) {
       once(ffmpeg.stdio[3], 'data').then(([data]) =>
         performance.now() - Number(data.toString().match(/out_time_us=(\d+)/)?.[1] ?? 0) / 1000),
       finished.then(() => { throw Error('ffmpeg closed before recording the display.'); }),
-      delay(20_000, null, { ref: false }).then(() => { throw Error('ffmpeg did not record a first frame.'); }),
+      delay(120_000, null, { ref: false }).then(() => { throw Error('ffmpeg did not record a first frame.'); }),
     ]);
     ffmpeg.stdio[3].resume();
   } catch (error) {
