@@ -33,11 +33,7 @@ fi
 candidate="$(mktemp -d "$shared/integration.XXXXXX")"
 git worktree add --detach "$candidate" "$freeze"
 git -C "$candidate" rebase --onto "$master" "$(git merge-base "$master" "$freeze")"
-if cmp -s package-lock.json "$candidate/package-lock.json"; then
-  ln -s "$(realpath node_modules)" "$candidate/node_modules"
-else
-  npm ci --prefix "$candidate" --prefer-offline --no-audit --no-fund
-fi
+npm ci --prefix "$candidate" --prefer-offline --no-audit --no-fund
 revision="$(git -C "$candidate" rev-parse HEAD)"
 if [[ "$revision" == "$master" ]]; then
   record 'already integrated' "$master"

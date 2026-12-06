@@ -56,12 +56,10 @@ prepare_pin() {
     git worktree add --detach "$pinned_hopper" "$sha"
   fi
   [[ "$(git -C "$pinned_hopper" rev-parse HEAD)" == "$sha" ]]
-  if [[ ! -e "$pinned_hopper/node_modules" ]]; then
-    if cmp -s package-lock.json "$pinned_hopper/package-lock.json"; then
-      ln -s "$(realpath node_modules)" "$pinned_hopper/node_modules"
-    else
-      npm ci --prefix "$pinned_hopper" --prefer-offline --no-audit --no-fund
-    fi
+  if [[ ! -f "$pinned_hopper/node_modules/.x4-dependencies-ready" ]]; then
+    if [[ -L "$pinned_hopper/node_modules" ]]; then unlink "$pinned_hopper/node_modules"; fi
+    npm ci --prefix "$pinned_hopper" --prefer-offline --no-audit --no-fund
+    touch "$pinned_hopper/node_modules/.x4-dependencies-ready"
   fi
 }
 
