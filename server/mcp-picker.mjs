@@ -81,7 +81,7 @@ export async function choosePicker({ browser, field, value, controls, observed, 
       .map(option => refOf(option.node) + ' ' + option.label.slice(0, 45));
     const error = candidates.length ? 'Several options match' : 'Option unavailable';
     throw Error(error + '. ' + (shown.length ? 'Use a listed option label or click its ref: ' + shown.join(' | ') :
-      'Open the dropdown and use hopper_see to check its options.'));
+      'Open the dropdown and use hopper_snapshot to check its options.'));
   }
   const [option] = candidates;
   const action = await browser.primitive({ op: 'click' }, option.node, explainCover);
@@ -91,5 +91,5 @@ export async function choosePicker({ browser, field, value, controls, observed, 
   const actual = await read({ allowInput: !opened() });
   const onPage = actual.find(name => targetName(name) === targetName(option.label) || targetName(name) === wanted);
   return { verified: onPage !== undefined, onPage: onPage ?? actual[0],
-    ...(onPage === undefined && { error: 'The selected value could not be read back. Inspect the dropdown with hopper_see.' }) };
+    ...(onPage === undefined && { error: 'The selected value could not be read back. Inspect the dropdown with hopper_snapshot.' }) };
 }

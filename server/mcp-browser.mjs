@@ -5,6 +5,7 @@ import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
 import { locatorEdits, locatorError, locatorPaths, locatorPattern, observedPath } from './mcp-locator.mjs';
+import { roleOf, targetName } from '../src/mcp-targets.mjs';
 
 const timeout = 4500;
 const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',
@@ -168,7 +169,11 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   async function checkNodePoint(node, point, explainCover) {
     const state = await onNode(node, function ({ x, y }) {
       if (!this.isConnected || this.matches(':disabled') || this.closest('[aria-disabled="true"],[inert]')) return 'disabled';
-      if (window !== window.top) return 'frame';
+      if (window !== window.top) {
+        const rect = this.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
       let hit = document.elementFromPoint(x, y);
       while (hit?.shadowRoot && hit.shadowRoot.elementFromPoint(x, y) !== hit) {
         const next = hit.shadowRoot.elementFromPoint(x, y);
@@ -446,23 +451,24 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     return { found: current.filter({ visible: true }), raw: current, frame };
   }
 
+  async function observedFrame(frame, observed) {
+    const parent = frame.parentFrame();
+    if (!parent) return observed.find(node => node.frameSlot === '0:0')?.frame;
+    const parentId = await observedFrame(parent, observed);
+    if (!parentId) return;
+    const handle = await frame.frameElement();
+    try {
+      const [path] = await handle.evaluate(locatorPaths);
+      return observed.find(node => node.frame === parentId && node.contentFrame && observedPath(node) === path)?.contentFrame;
+    } finally { await handle.dispose(); }
+  }
+
   async function snapshotMatches(found, frame, view) {
     const paths = await found.evaluateAll(locatorPaths);
     if (!paths.length) return [paths, []];
     const observed = [...view.nodes.values()];
     const top = observed.find(node => node.frameSlot === '0:0')?.frame;
-    async function frameId(frame) {
-      const parent = frame.parentFrame();
-      if (!parent) return top;
-      const parentId = await frameId(parent);
-      if (!parentId) return;
-      const handle = await frame.frameElement();
-      try {
-        const [path] = await handle.evaluate(locatorPaths);
-        return observed.find(node => node.frame === parentId && node.contentFrame && observedPath(node) === path)?.contentFrame;
-      } finally { await handle.dispose(); }
-    }
-    const id = await frameId(frame);
+    const id = await observedFrame(frame, observed);
     return [paths, observed.filter(node => (id ? node.frame === id : node.frame !== top) &&
       node.documentURL === frame.url() && paths.includes(observedPath(node)))];
   }
@@ -480,15 +486,27 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     const [paths, nodes] = await snapshotMatches(found, frame, view);
     if (paths.length > 1 || nodes.length > 1) throw locatorError(view, spec, method, nodes, arg);
     if (nodes.length === 1) return { found, raw, frame, node: nodes[0] };
+    const query = spec.at(-1);
+    const name = query.by === 'role' ? query.name : query.value;
+    if (!context.legacy && ['label', 'role'].includes(query.by) && typeof name === 'string' &&
+        spec.slice(0, -1).every(part => part.by === 'frame')) {
+      const id = await observedFrame(frame, [...view.nodes.values()]);
+      const candidates = [...view.entries.values()].filter(entry => entry.node.frame === id &&
+        (query.by === 'role' ? roleOf(entry) === query.value : entry.kind === 'control') &&
+        targetName(entry.label ?? entry.text) === targetName(name));
+      if (candidates.length > 1) throw locatorError(view, spec, method, candidates.map(entry => entry.node), arg);
+      if (candidates.length === 1) return { node: candidates[0].node, resolvedByLabel: true };
+    }
     if (paths.length && context.legacy) return { found, raw, frame };
     if (paths.length || locatorEdits.has(method)) throw locatorError(view, spec, method, [], arg);
     return { found, raw, frame };
   }
 
   async function locatorOperation(spec, method, arg, context) {
-    const { found, raw, frame, node } = await locate(spec, method, arg, context);
+    const { found, raw, frame, node, resolvedByLabel } = await locate(spec, method, arg, context);
     if (node && context.action && locatorEdits.has(method)) {
-      return context.action(node, method, arg, async dest => (await locate(dest, 'dragTo', undefined, context)).node, found);
+      const proof = await context.action(node, method, arg, async dest => (await locate(dest, 'dragTo', undefined, context)).node);
+      return resolvedByLabel ? { ...proof, resolvedBy: 'compiled label' } : proof;
     }
     if (node && context.fieldValue && method === 'inputValue') return context.fieldValue(node, found);
     if (!found) {
@@ -689,6 +707,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     const current = (node.tag !== 'input' || allowInput) && await onNode(node, readControl, [], { isolated: true });
     const rendered = await onNode(node, function () {
       if (!this.isConnected) return [];
+      if (this.matches('button[role=combobox],button[aria-haspopup=listbox],button[aria-haspopup=menu]')) {
+        return [(this.innerText || '').trim()];
+      }
       const selector = '[class*="__single-value"],[class*="-singleValue"],[class*="select-selection-item"],[class*="__multi-value__label"]';
       let scope = this;
       for (let i = 0; scope && i < 4; i++, scope = scope.parentElement) {
@@ -756,7 +777,10 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   }
 
   async function commitDateText(node, value) {
-    const need = await navigation.activate(() => onNode(node, function () { this.blur(); }, [], { isolated: true }), { settle });
+    const need = await navigation.activate(async () => {
+      await guardedKey('Escape', node);
+      await onNode(node, function () { this.blur(); }, [], { isolated: true });
+    }, { settle });
     if (need) return { need, verified: false };
     await settle();
     const onPage = await inputValue(node);
