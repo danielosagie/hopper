@@ -7,6 +7,7 @@ import DatePicker from 'react-datepicker';
 import ReactSelect from 'react-select';
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
 import * as RadioGroup from '@radix-ui/react-radio-group';
+import * as RadixSelect from '@radix-ui/react-select';
 import { EditorContent, useEditor } from '@tiptap/react';
 import Bold from '@tiptap/extension-bold';
 import Document from '@tiptap/extension-document';
@@ -66,6 +67,17 @@ function Workshop() {
         {options.pickup.map(value => <ListboxOption as="div" key={value} value={value}>{value}</ListboxOption>)}
       </ListboxOptions>
     </Listbox>
+    <RadixSelect.Root defaultValue="South yard" onValueChange={depot => record({ depot })}>
+      <RadixSelect.Trigger aria-label="Depot"><RadixSelect.Value /></RadixSelect.Trigger>
+      <RadixSelect.Portal>
+        <RadixSelect.Content position="popper" className="headless-menu">
+          <RadixSelect.Viewport>
+            {['South yard', 'North yard', 'River yard'].map(depot =>
+              <RadixSelect.Item key={depot} value={depot}><RadixSelect.ItemText>{depot}</RadixSelect.ItemText></RadixSelect.Item>)}
+          </RadixSelect.Viewport>
+        </RadixSelect.Content>
+      </RadixSelect.Portal>
+    </RadixSelect.Root>
     <RadioGroup.Root aria-label="Road access" defaultValue="Open" onValueChange={value => record({ road: value })}>
       <RadioGroup.Item value="Open" aria-label="Open road">Open</RadioGroup.Item>
       <RadioGroup.Item value="Permit" aria-label="Permit only">Permit</RadioGroup.Item>

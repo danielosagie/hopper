@@ -59,9 +59,9 @@ const results = [];
 const scenarios = [
   {
     name: 'dispatch', path: '/dispatch',
-    task: 'Prepare a workshop dispatch. Open and dismiss the desk notice. Refresh the roster and set Runner to Avery. Set the Contact in Work bay to Jordan and Storage bay to Casey. Choose Urgent priority, Lathe station, Midday pickup window, Bicycle courier and Loading bay pickup point. Open Review dispatch and confirm the current step is Ready. Do not submit anything.',
+    task: 'Prepare a workshop dispatch. Open and dismiss the desk notice. Refresh the roster and set Runner to Avery. Set the Contact in Work bay to Jordan and Storage bay to Casey. Choose Urgent priority, Lathe station, Midday pickup window, Bicycle courier, Loading bay pickup point, North yard depot and Permit only road access. Open Review dispatch and confirm the current step is Ready. Do not submit anything.',
     expected: { priority: 'Urgent', step: 'Ready', runner: 'Avery', bay: 'Jordan', storage: 'Casey',
-      station: 'Lathe', window: 'Midday', courier: 'Bicycle', pickup: 'Loading bay' },
+      station: 'Lathe', window: 'Midday', courier: 'Bicycle', pickup: 'Loading bay', depot: 'North yard', road: 'Permit' },
   },
   {
     name: 'badge', path: '/badge',
@@ -130,6 +130,7 @@ for (const scenario of scenarios) {
           'await page.getByRole("combobox", {name: "Pickup window"}).selectOption({label: "Midday"});',
           'await page.getByRole("combobox", {name: "Courier"}).selectOption({label: "Bicycle"});',
           'await page.getByRole("button", {name: "Pickup point"}).selectOption({label: "Loading bay"});',
+          'await page.getByRole("combobox", {name: "Depot"}).selectOption({label: "North yard"});',
           'await page.getByRole("radio", {name: "Permit only"}).check();',
           'await page.getByRole("button", {name: "Review dispatch"}).click();',
         ].join('\n'));
