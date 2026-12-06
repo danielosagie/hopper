@@ -2,7 +2,7 @@
 
 Use Node.js 22.13 or later. The [README](../README.md#quickstart) has the install-and-start command and configurations for Claude Code and Codex. To use the `hopper` command directly, install it on your PATH.
 
-```bash
+```bash setup
 NODE_DISABLE_COMPILE_CACHE=1 npm install -g git+https://github.com/danielosagie/hopper.git#master
 ```
 
@@ -10,7 +10,7 @@ Hopper downloads managed Chromium on first start. On Linux, if Chromium reports 
 
 ## Model endpoints
 
-```bash
+```bash setup
 hopper agent --model local:MODEL --offline --url https://fixture.invalid/dispatch \
   'Find the serial number for Field Compass.'
 ```
@@ -28,13 +28,31 @@ Each agent run records its tool calls, final answer, timings and any completion 
 
 ## Dashboard and SDK examples
 
+From a source checkout, install Hopper on your PATH.
+
+```bash install
+npm install -g --install-links .
+```
+
 Run the offline walkthrough. It extracts a listing, opens a job application, fills both steps, and replays the fill from cache.
 
 ```bash
 hopper demo --port 0
 ```
 
-For individual calls, run `hopper serve --offline --no-model`. Open the printed loopback URL and enter the token from the printed token file. The **Runs** tab shows the compiled page, screenshots, read-backs, and submit boundary. Keep the service open while reviewing. Use `HOPPER_HOME` for an isolated state directory and `HOPPER_URL` when connecting to a different port.
+For individual calls, start the offline service.
+
+```bash serve
+hopper serve --offline --no-model
+```
+
+Open the printed loopback URL and enter the token from the printed token file. The **Runs** tab shows the compiled page, screenshots, read-backs, and submit boundary. Keep the service open while reviewing. Use `HOPPER_HOME` for an isolated state directory and `HOPPER_URL` when connecting to a different port.
+
+```bash
+hopper see https://fixture.invalid/wizard
+hopper run 'Open the first Engineer job at this company, fill the application with this profile, stop before submit.' \
+  --url https://jobs.lever.co/f8-fixture --data examples/lib/profile.json
+```
 
 From a checkout with `npm ci` complete, run an example without starting a separate server.
 

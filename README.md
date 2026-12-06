@@ -6,7 +6,7 @@ Hopper compiles browser pages into readable text and numbered controls for agent
 
 Use Node.js 22.13 or later and Git access to this private repository. Run this from any directory to install Hopper and start its MCP server with managed Chromium.
 
-```bash
+```bash setup
 NODE_DISABLE_COMPILE_CACHE=1 npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- hopper mcp --offline --no-model --eager
 ```
 
@@ -44,7 +44,7 @@ Restart your client and ask it to open `https://fixture.invalid/dispatch` with H
 
 This example uses the Anthropic Messages API. Set `ANTHROPIC_API_KEY` in your environment first.
 
-```bash
+```bash setup
 NODE_DISABLE_COMPILE_CACHE=1 npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- \
   hopper agent --model anthropic:claude-opus-5-5 --offline \
   --url https://fixture.invalid/dispatch 'Find the serial number for Field Compass.'

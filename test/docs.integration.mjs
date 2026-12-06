@@ -79,6 +79,18 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
     const fences = [...source.matchAll(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm)];
     assert.equal((source.match(/^```/gm) ?? []).length, fences.length * 2, file);
     for (const [, label, code] of fences) {
+      if (label === 'bash setup') {
+        await exec('bash', ['-n', '-c', code]);
+        continue;
+      }
+      if (label === 'json' && file === 'README.md') {
+        assert.doesNotThrow(() => JSON.parse(code));
+        continue;
+      }
+      if (label === 'toml' && file === 'README.md') {
+        assert.match(code, /^\[mcp_servers\.hopper\]\n/);
+        continue;
+      }
       if (file === 'docs/mcp.md' && label === 'js') {
         const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
         assert.doesNotThrow(() => new AsyncFunction('page', code));
@@ -90,8 +102,9 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
   }
   assert.equal(commands.filter(({ label }) => label === 'bash install').length, 1);
   assert.equal(commands.filter(({ label }) => label === 'bash serve').length, 1);
+  const ordered = ['bash install', 'bash serve', 'bash'].flatMap(label => commands.filter(command => command.label === label));
   const run = (code, options = {}) => exec('bash', ['-euc', code], { cwd: root, env, timeout: 300000, ...options });
-  for (const [index, { file, label, code }] of commands.entries()) {
+  for (const [index, { file, label, code }] of ordered.entries()) {
     await t.test(file + ' block ' + (index + 1), async subtest => {
       if (label === 'bash serve') {
         // The documented command uses the default port. The suite may run beside a user service.
@@ -108,7 +121,7 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
         assert.equal(response.data.sessionId, null);
       }
       if (file === 'docs/api.md' && code.includes('node --input-type')) assert.match(stdout, /45 \/price/);
-      if (file === 'README.md' && label === 'bash') {
+      if (file === 'docs/quickstart.md' && code.includes('hopper see https://fixture.invalid/wizard')) {
         assert.match(stdout, /"label": "Title"/);
         assert.match(stdout, /"label": "Submit application"/);
       }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createWriteStream } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -18,20 +18,29 @@ const env = { ...process.env, HOPPER_HOME: join(cwd, 'state'),
   CODEX_HOME: join(homedir(), '.codex-bench'), CLAUDE_CONFIG_DIR: join(homedir(), '.claude-bench'),
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', MCP_TIMEOUT: '300000' };
 for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
-const command = values.local ? process.execPath : 'npm';
-const args = values.local ? [fileURLToPath(new URL('../../cli/hopper.mjs', import.meta.url))] :
-  ['exec', '--yes', '--package=git+https://github.com/danielosagie/hopper.git#' + values.ref, '--', 'hopper'];
-args.push('mcp', '--offline', '--no-model');
-const config = { mcpServers: { hopper: { command, args, env: { NODE_DISABLE_COMPILE_CACHE: '1' } } } };
+const readme = await readFile(new URL('../../README.md', import.meta.url), 'utf8');
+const config = JSON.parse(readme.match(/^```json\n([\s\S]*?)^```/m)[1]);
+const toml = readme.match(/^```toml\n([\s\S]*?)^```/m)[1];
+const settings = config.mcpServers.hopper;
+assert(toml.includes(`command = ${JSON.stringify(settings.command)}`));
+assert.deepEqual(JSON.parse(toml.match(/^args = (.*)$/m)[1]), settings.args);
+const startupTimeout = Number(toml.match(/^startup_timeout_sec = (\d+)$/m)[1]);
+for (const [key, value] of Object.entries(settings.env)) assert(toml.includes(key + ' = ' + JSON.stringify(value)));
+if (values.local) {
+  settings.command = process.execPath;
+  settings.args = [fileURLToPath(new URL('../../cli/hopper.mjs', import.meta.url)), ...settings.args.slice(settings.args.indexOf('mcp'))];
+} else {
+  settings.args = settings.args.map(arg => arg.startsWith('--package=') ? arg.replace(/#master$/, '#' + values.ref) : arg);
+}
 const configPath = join(cwd, '.mcp.json');
 await writeFile(configPath, JSON.stringify(config, null, 2) + '\n');
 const model = client === 'codex' ? 'gpt-6-luna' : 'claude-opus-5-5';
 const params = client === 'codex' ? ['exec', '--json', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules',
   '-s', 'read-only', '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps', '--disable', 'plugins',
   '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
-  '-c', 'mcp_servers.hopper.command=' + JSON.stringify(command), '-c', 'mcp_servers.hopper.args=' + JSON.stringify(args),
-  '-c', 'mcp_servers.hopper.env.NODE_DISABLE_COMPILE_CACHE="1"',
-  '-c', 'mcp_servers.hopper.startup_timeout_sec=300', '-c', 'mcp_servers.hopper.required=true',
+  '-c', 'mcp_servers.hopper.command=' + JSON.stringify(settings.command), '-c', 'mcp_servers.hopper.args=' + JSON.stringify(settings.args),
+  ...Object.entries(settings.env).flatMap(([key, value]) => ['-c', 'mcp_servers.hopper.env.' + key + '=' + JSON.stringify(value)]),
+  '-c', 'mcp_servers.hopper.startup_timeout_sec=' + startupTimeout, '-c', 'mcp_servers.hopper.required=true',
   '-c', 'mcp_servers.hopper.default_tools_approval_mode="approve"', '-m', model, '-'] :
   ['-p', '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', configPath,
     '--tools', '', '--allowedTools', 'mcp__hopper__*', '--setting-sources', '', '--no-session-persistence',
