@@ -302,9 +302,9 @@ const setup = join(dirname(out), 'setup');
 const baseline = await readJson(join(setup, 'x3-analysis', 'baseline.json'));
 if (baseline) {
   rows.push('## Playwriter infrastructure', '',
-    'X3 interrupted two Playwriter runs and reached its cutoff with cold slots queued. Its journal records app-server startup, page navigation and drift timeouts. X4 keeps browser workers warm across phases and preserves them across model startup faults. Cold slots run before drift.',
+    'X3 interrupted two Playwriter runs and reached its cutoff with cold slots queued. Its journal records app-server startup, page navigation and drift timeouts. X4 keeps browser workers warm across phases and preserves them across model startup faults. Cold slots run before drift. The shared screenshot action has a 12-second deadline.',
     '',
-    `Startup receipts cover both Playwriter and Hopper. ${pathLink('X3 journal analysis', join(setup, 'x3-analysis', 'baseline.json'))}, ${pathLink('warm Playwriter probe', join(setup, 'browser-probe', 'playwriter-tmpfs.log'))}, ${pathLink('model provider probe', join(setup, 'model-probe-final.log'))}.`,
+    `Startup receipts cover both Playwriter and Hopper. ${pathLink('X3 journal analysis', join(setup, 'x3-analysis', 'baseline.json'))}, ${pathLink('warm Playwriter probe', join(setup, 'browser-probe', 'playwriter-tmpfs.log'))}, ${pathLink('model provider probe', join(setup, 'model-probe-final.log'))}, ${pathLink('screenshot calibration', join(setup, 'screenshot-calibration.log'))}.`,
     '');
 }
 const integration = await readJson(join(setup, 'integration.json'));
