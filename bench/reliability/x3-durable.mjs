@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, symlink, writeFile } from 'node:fs/promises';
 import { loadavg } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { targetRepairPrompt } from '../../server/program-repair.mjs';
+import { importX3 } from './x3-archived-program.mjs';
 import { portX3 } from './x3-durable-program.mjs';
 
 const { values } = parseArgs({ options: {
@@ -13,11 +14,13 @@ const { values } = parseArgs({ options: {
   chrome: { type: 'string' }, freeze: { type: 'string' },
   workers: { type: 'string', default: '1' }, limit: { type: 'string' },
   models: { type: 'boolean' }, retry: { type: 'boolean' },
-  task: { type: 'string' },
+  task: { type: 'string' }, source: { type: 'string', default: 'archive' },
 } });
 for (const flag of ['harness', 'archive', 'out', 'chrome', 'freeze']) {
   if (!values[flag]) throw Error('Provide --' + flag);
 }
+const migrateProgram = { archive: importX3, port: portX3 }[values.source];
+if (!migrateProgram) throw Error('Use --source archive or --source port.');
 const workers = Number(values.workers);
 if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error('Run 1 to 3 workers.');
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -30,13 +33,26 @@ if (!/^[0-9a-f]{40}$/.test(freeze) ||
 }
 const { verifyBuild } = await import(pathToFileURL(join(harness, 'build-lock.mjs')));
 const { taskPath, tasks, verify, lastObject } = await import(pathToFileURL(join(harness, 'check.mjs')));
-const { startWorker } = await import(pathToFileURL(join(harness, 'worker-client.mjs')));
 const { luna, opus, remoteClient } = await import(pathToFileURL(join(harness, 'models.mjs')));
 await verifyBuild();
 const runtimeCommit = git(repo, 'rev-parse', 'HEAD');
 const harnessCommit = git(harness, 'rev-parse', 'HEAD');
 const out = resolve(values.out);
 const archive = resolve(values.archive);
+
+const staged = join(out, 'harness', 'bench', 'x3');
+await mkdir(staged, { recursive: true });
+for (const file of ['fixture-server.mjs', 'offline.sh', 'worker-client.mjs']) await copyFile(join(harness, file), join(staged, file));
+const workerSource = await readFile(join(harness, 'browser.mjs'), 'utf8');
+const workerCode = workerSource.replace("'mcp', '--no-model']", "'mcp', '--no-model', '--legacy-tools']");
+if (workerCode === workerSource && !workerSource.includes('--legacy-tools')) throw Error('Cannot adapt the X3 worker to the legacy tool list.');
+await writeFile(join(staged, 'browser.mjs'), workerCode);
+for (const [target, link] of [[resolve(harness, '../agents'), resolve(staged, '../agents')],
+  [resolve(harness, '../../node_modules'), resolve(staged, '../../node_modules')]]) {
+  await symlink(target, link, 'dir').catch(error => { if (error.code !== 'EEXIST') throw error; });
+}
+const { startWorker } = await import(pathToFileURL(join(staged, 'worker-client.mjs')));
+
 
 async function capacity() {
   for (;;) {
@@ -131,7 +147,7 @@ async function run(row, slot) {
   const source = join(evidence(archive, row), 'cold.json');
   const cold = await read(source);
   const metadata = { source, task: row.task.id, app: row.task.app, model: row.model, repeat: row.repeat,
-    runtimeCommit, harnessCommit, freeze, archivedStatus: cold?.status, recordedAt: new Date().toISOString() };
+    runtimeCommit, harnessCommit, freeze, migration: values.source, archivedStatus: cold?.status, recordedAt: new Date().toISOString() };
   if (!cold) return { ...metadata, ...unavailable('infrastructure', 'No archived X3 receipt.') };
   if (cold.status !== 'proven') {
     return { ...metadata, ...unavailable(cold.status === 'infrastructure' ? 'infrastructure' : 'loud', 'No proven source program.') };
@@ -139,7 +155,8 @@ async function run(row, slot) {
   let program;
   let qualification;
   try {
-    program = portX3(row.task, cold);
+    try { program = migrateProgram(row.task, cold); }
+    catch (error) { return { ...metadata, ...unavailable('loud', error.message) }; }
     slot.browser ??= await startWorker({ kind: 'hopper', directory: join(out, 'workers', String(slot.id)),
       chrome: resolve(values.chrome), hopper: repo, playwriter: '/unused/playwriter',
       dist: join(harness, 'fixtures/dist'), helper: join(harness, 'playwriter-helper.json'), startupMs: 240_000 });
