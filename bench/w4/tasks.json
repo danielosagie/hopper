@@ -18,10 +18,18 @@
     "caption": "Draft Lantern 742 for Harbor Yard, include the route map, and open the preview without sending.",
     "state": { "reference": "Lantern 742", "depot": "harbor", "map": true, "preview": true }
   },
-  "demoDraft": {
-    "id": "cedar-draft",
-    "task": "Draft a dispatch with reference Cedar 518 for West Pier and include the route map. Leave the draft open without advancing or sending it. Reply CONFIRMED if complete.",
-    "caption": "Draft Cedar 518 for West Pier, include the route map, and leave the draft open.",
-    "state": { "reference": "Cedar 518", "depot": "west", "map": true, "preview": false, "priority": "normal", "date": "", "note": "" }
-  }
+  "additionalDemos": [
+    {
+      "id": "cedar-draft",
+      "task": "Draft a dispatch with reference Cedar 518 for West Pier and include the route map. Leave the draft open without advancing or sending it. Reply CONFIRMED if complete.",
+      "caption": "Draft Cedar 518 for West Pier, include the route map, and leave the draft open.",
+      "state": { "reference": "Cedar 518", "depot": "west", "map": true, "preview": false, "priority": "normal", "date": "", "note": "" }
+    },
+    {
+      "id": "birch-reference",
+      "task": "Set the Dispatch reference to Birch 906. Leave the other fields unchanged and leave the draft open. Reply CONFIRMED if complete.",
+      "caption": "Set the dispatch reference to Birch 906 and leave the draft open.",
+      "state": { "reference": "Birch 906", "depot": "", "map": false, "preview": false, "priority": "normal", "date": "", "note": "" }
+    }
+  ]
 }

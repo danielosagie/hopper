@@ -60,7 +60,7 @@ export async function verifyCompletion(session, input, audit, browser) {
       node.attrs.role === 'tab' && node.attrs['aria-selected'] === 'true'));
     const matched = candidates.some(node => targetName(node.attrs['aria-label'] || textOf(node)) === targetName(step));
     evidence.push({ step, matched });
-    if (!matched) reasons.push('The current view does not show the expected step "' + step + '". Check hopper_see.');
+    if (!matched) reasons.push('The current view does not show the expected step "' + step + '". Check hopper_snapshot.');
   }
   if (preview) {
     const candidates = session.observed.nodes.filter(node => node.visible &&

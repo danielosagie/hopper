@@ -5,7 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const html = await readFile(new URL('../../fixtures/dispatch.html', import.meta.url));
 export const tasks = JSON.parse(await readFile(new URL('./tasks.json', import.meta.url)));
-export const demos = [tasks.demo, tasks.demoDraft];
+export const demos = [tasks.demo, ...tasks.additionalDemos];
 
 export async function machine() {
   const meminfo = await readFile('/proc/meminfo', 'utf8');

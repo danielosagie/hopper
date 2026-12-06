@@ -10,6 +10,7 @@ import { desktopToolReply, withDesktopTools } from '../src/desktop/tools.mjs';
 const string = { type: 'string' };
 const object = { type: 'object' };
 const source = { url: string, sessionId: string };
+const sessionSource = 'Pass exactly one of url and sessionId. After opening a page, pass its sessionId and omit url.';
 const point = { type: 'object', required: ['x', 'y'], properties: { x: { type: 'number' }, y: { type: 'number' } }, additionalProperties: false };
 const jsonAnswer = 'For a JSON request, copy answer as-is into your final reply. Output only its JSON value, with no Markdown fence or surrounding prose.';
 const requiredPages = 'Load named pages in order and check visited.';
@@ -31,14 +32,15 @@ const completion = { sessionId: string, claim: { enum: ['done', 'unknown'] },
       id: actions.id, ref: string, label: string, value: actions.value,
     } } } };
 const tools = [
-  tool('snapshot', 'Open a URL or read the current browser session. The first reply shows the compiled page with visible labels and refs. Later replies show changes. Use reset for a fresh view, or focus to read a region. Set adapter to extension for an already attached tab. Example {"url":"http://127.0.0.1:8765/"}',
+  tool('snapshot', 'Open or inspect a browser page. ' + sessionSource + ' The first reply shows the compiled page with visible labels and refs. Later replies show changes. Use reset for a fresh view, or focus to read a region. Set adapter to extension with url for an already attached tab. Example {"url":"http://127.0.0.1:8765/"}',
     { ...source, adapter: { enum: ['extension', 'playwright'] }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string, reset: { type: 'boolean' }, deep: { type: 'boolean' } }),
-  tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
+  tool('execute', 'Run guarded async JavaScript. ' + sessionSource + ' Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef("n42") with a ref from the snapshot. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
-    'Use selectOption({label}) for custom dropdowns. Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
+    'For a dropdown, use page.getByRole("combobox", {name:"Country"}).selectOption({label:"Canada"}). ' +
+    'Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
     'For a sortable list, locate two drag handles in that list and call await source.dragTo(destination, {placement:"before"}) or use placement:"after". Read the final item order before leaving the step. ' +
-    'Await browser operations and return requested values as JSON. Verify fields before leaving each step using action read-back or await expect(locator).toHaveValue(value). ' +
-    'At the destination, use await done({step:"Review"}) with the visible step name, or pass the open preview title as preview. Use earlier read-backs for fields that disappeared. ' +
+    'Await browser operations and return requested values as JSON. Check field edits with await done({fields:[{label:"Name",value:"Avery"}]}). ' +
+    'In a wizard, verify fields before leaving each step using action read-back or await expect(locator).toHaveValue(value). At the destination, use await done({step:"Review"}) with the visible step name or pass the open preview title. ' +
     'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
     'Use rebase for a revised URL on the same origin and repair:true for one configured model request. ' +
     'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
@@ -46,8 +48,8 @@ const tools = [
       repair: { anyOf: [{ const: true }, { type: 'object', required: ['step', 'target'], additionalProperties: false,
         properties: { step: string, target: { type: 'object', required: ['name', 'path'], additionalProperties: false,
           properties: { name: string, path: string } } } }] } }),
-  tool('done', 'Record a browser completion claim. Supply expected values for fields that are visible now. Use step for the current step name and preview for the open preview title. ' +
-    'In a wizard, verify fields before leaving each step, then pass the visible destination step or preview. Hopper returns done or unknown for the supplied checks and the write fence. ' +
+  tool('done', 'Record a browser completion claim. Supply expected values for fields that are visible now. For a field-only task, omit step and preview. ' +
+    'In a wizard, verify fields before leaving each step, then pass the visible destination step name or open preview title. Hopper returns done or unknown for the supplied checks and the write fence. Report that verdict. ' +
     'Example {"sessionId":"id","fields":[{"label":"Name","value":"Avery"}]}', completion, ['sessionId']),
   tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,
