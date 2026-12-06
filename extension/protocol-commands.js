@@ -1,4 +1,5 @@
 import { guardedAttachment, guardedFill, guardedMutation, mutate, readClickCount, readControl, validateMutation, waitForOptions } from './dispatch.js';
+import { clickPoint, cssPaths, inputValue, quietPage } from './program-queries.js';
 import { armFile, finishFile, readFiles } from './file-policy.js';
 
 export const gateExpression = `(${(() => ({
@@ -24,5 +25,5 @@ export const readExpressions = new Set([
   'location.href', 'location.href === "about:blank"',
 ]);
 export const readFunctions = new Set([readClickCount, readControl, waitForOptions, armFile, finishFile, readFiles,
-  validateMutation].map(fn => fn.toString()));
+  clickPoint, cssPaths, inputValue, quietPage, validateMutation].map(fn => fn.toString()));
 export const writeFunctions = new Set([guardedAttachment, guardedFill, guardedMutation, mutate.toString()]);

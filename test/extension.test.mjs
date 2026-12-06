@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { createClient } from '../sdk/index.mjs';
+import { createClient, createHopper } from '../sdk/index.mjs';
 import { startServer } from '../server/index.mjs';
 import { clock, swapReady } from '../src/timing.mjs';
 import { testExtension } from './support/extension.mjs';
@@ -52,11 +52,19 @@ test('the two browser adapters compile and prove the same forms and block writes
     html: await readFile(new URL('../fixtures/jqueryui-offline.html', import.meta.url), 'utf8') };
   server = await startServer({ directory, port: 0, maxSessions: 2, model: false,
     resolveEntry: url => url === dateUrl ? dateEntry : resolveOffline(url), migrate: false });
-  const fc = createClient({ baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() });
+  const options = { baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() };
+  const fc = createClient(options);
+  const api = createHopper(options);
   await assert.rejects(() => fc.session(offline[0].url, { adapter: 'extension' }), { status: 503, code: 'extension_unpaired' });
   await assert.rejects(() => fc.session(offline[0].url, { adapter: 'invalid' }), { status: 400 });
   extension = await testExtension(server);
   const otherTab = extension.context.pages()[0];
+  const blocked = await api.interact('snapshot', {
+    url: `http://127.0.0.1:${origin.address().port}/create/draft`, adapter: 'extension',
+  });
+  assert.equal(blocked.ok, false);
+  assert.match(blocked.error.message, /permitted read-only page URL/);
+  assert.deepEqual(arrivals, []);
   const report = { mode: 'headless full Chromium, persistent test profile', browser: extension.browser, parity: [], fence: [] };
 
   await t.test('compares the initial and final views, fingerprint, and field proof', async () => {

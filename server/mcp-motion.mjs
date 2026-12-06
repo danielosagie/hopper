@@ -1,36 +1,8 @@
 import { EventEmitter, once } from 'node:events';
+import { quietPage } from '../extension/program-queries.js';
 
 const quietMs = 34;
 const tracked = new Set(['document', 'fetch', 'xhr']);
-
-function quietPage({ quietMs, timeoutMs }) {
-  return new Promise(resolve => {
-    let last = performance.now();
-    let frames = 0;
-    let frame;
-    let mutations = 0;
-    const observer = new MutationObserver(records => {
-      last = performance.now();
-      mutations += records.length;
-      frames = 0;
-    });
-    const animations = () => document.getAnimations().filter(animation =>
-      animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)).length;
-    const done = settled => {
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      resolve({ settled, mutations, animations: animations() });
-    };
-    const tick = () => {
-      if (!animations() && ++frames >= 2 && performance.now() - last >= quietMs) done(true);
-      else frame = requestAnimationFrame(tick);
-    };
-    observer.observe(document, { childList: true, subtree: true, characterData: true, attributes: true });
-    const timer = setTimeout(() => done(false), timeoutMs);
-    frame = requestAnimationFrame(tick);
-  });
-}
 
 // D2's mutation, animation and network quiet checks. DOM changes are watched
 // inside Chromium and request completions wake the Node side without polling.

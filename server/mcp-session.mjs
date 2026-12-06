@@ -11,18 +11,21 @@ import { executeProgram } from './mcp-execute.mjs';
 import { verifyCompletion } from './mcp-finish.mjs';
 import { choosePicker, customPicker } from './mcp-picker.mjs';
 import { reorder } from './mcp-widgets.mjs';
+import { attachedBrowser } from './mcp-attached.mjs';
 import { locatorEdits } from './mcp-locator.mjs';
+import { validPostingFile } from './posting-files.mjs';
 import { badRequest } from './errors.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const typed = new Set(['fill', 'choose', 'check', 'upload', 'date']);
 
 export async function interact(session, engine, verb, input, trace) {
-  const browser = session.target.browser;
+  const attached = session.target.attached && ['execute', 'finish'].includes(verb);
+  const browser = session.target.browser ?? (attached && attachedBrowser(session, { refresh: () => refresh(), describe: prepareTargets }));
   if (!browser) throw badRequest('Open a Hopper MCP browser session first.');
   const start = clock();
   const executing = verb === 'execute';
-  if (executing) browser.requireDry();
+  if (executing) browser.requireDry?.();
   let snapshot;
   let view;
   function current(full = false) {
@@ -169,6 +172,7 @@ export async function interact(session, engine, verb, input, trace) {
     if (op === 'read') return { ...view.read(ref ?? refOf(control.node)), ...reResolved,
       ...(control && ['text', 'textarea', 'dropdown', 'toggle', 'choice'].includes(control.kind) &&
         { value: await browser.readField(node) }) };
+    if (attached && ['rich_text', 'reorder'].includes(op)) throw Error('Use typed form actions in an attached tab.');
     if (op === 'rich_text') {
       if (!node || !control || control.commit) throw Error('Use the ref of a visible editable rich-text field.');
       return { ...await browser.richText(node, value, action.suffix), ...reResolved };
@@ -176,7 +180,7 @@ export async function interact(session, engine, verb, input, trace) {
     if (op === 'reorder') {
       return { ...await reorder({ action, node, browser, refresh, current, explainCover }), ...reResolved };
     }
-    if (op === 'choose' && control && !control.commit && customPicker(control, session.entry.family)) {
+    if (!attached && op === 'choose' && control && !control.commit && customPicker(control, session.entry.family)) {
       const proof = await choosePicker({ browser, field: control, value, controls: () => session.controls,
         observed: () => session.observed, refresh, explainCover });
       return actionNeed({ ...proof, ...reResolved }, control.label);
@@ -196,7 +200,7 @@ export async function interact(session, engine, verb, input, trace) {
       }
       return { ...proof, ...reResolved };
     }
-    if (op === 'click' && node && !session.target.benchmark) {
+    if (op === 'click' && node && !session.target.benchmark && !attached) {
       const continuation = Object.hasOwn(node.attrs, 'data-fc-continue') ?
         declaredStep({ nodes: session.observed.nodes.filter(n => n.visible) }) : plainStep(control);
       if (continuation) {
@@ -233,7 +237,7 @@ export async function interact(session, engine, verb, input, trace) {
     if (method === 'setInputFiles') {
       if (!executing) throw Error('Use hopper_execute to select an approved local file.');
       const value = Array.isArray(arg) && arg.length === 1 ? arg[0] : arg;
-      if (typeof value !== 'string' || !/^[\w.-]{1,120}$/.test(value)) throw Error('Supply one approved fixture filename.');
+      if (typeof value !== 'string' || !(attached ? validPostingFile(value) : /^[\w.-]{1,120}$/.test(value))) throw Error('Supply one approved fixture filename.');
       return act({ ...action, op: 'upload', value }, true);
     }
     if (method === 'selectOption') {
@@ -253,7 +257,7 @@ export async function interact(session, engine, verb, input, trace) {
       const proof = await act({ ...action, op: control?.kind === 'dropdown' ? 'choose' : 'fill', value: arg }, true);
       const typedCalendar = node.tag === 'input' && [...parents(node)].slice(0, 3).some(parent =>
         /(?:^|\s)react-datepicker__input-container(?:\s|$)/.test(parent.attrs.class ?? ''));
-      if (!typedCalendar || !proof.verified) return proof;
+      if (attached || !typedCalendar || !proof.verified) return proof;
       const live = current().nodes.get(ref);
       if (!live) throw unavailable(current(), session.mcpTargets, ref);
       return { ...proof, ...await browser.commitDateText(live, arg) };
@@ -422,11 +426,16 @@ export async function interact(session, engine, verb, input, trace) {
   }
   const after = current();
   const safety = await engine.audit(session);
+  const blocked = audit => audit.blocked ?? audit.requests.reduce((counts, { method, outcome }) => {
+    if (outcome === 'blocked') counts[method] = (counts[method] ?? 0) + 1;
+    return counts;
+  }, Object.create(null));
+  const priorBlocks = blocked(auditBefore);
   const guard = { safetyVerified: safety.verified, writesReleased: safety.writesReleased - auditBefore.writesReleased,
     blockedClicks: safety.blockedClicks - auditBefore.blockedClicks,
     blockedFormSubmits: safety.blockedFormSubmits - auditBefore.blockedFormSubmits,
-    blockedRequests: Object.fromEntries(Object.entries(safety.blocked).filter(([key, count]) => count > (auditBefore.blocked[key] ?? 0))
-      .map(([key, count]) => [key, count - (auditBefore.blocked[key] ?? 0)])) };
+    blockedRequests: Object.fromEntries(Object.entries(blocked(safety)).filter(([key, count]) => count > (priorBlocks[key] ?? 0))
+      .map(([key, count]) => [key, count - (priorBlocks[key] ?? 0)])) };
   const visits = browser.visits();
   const failed = !safety.verified || guard.blockedFormSubmits > 0 || guard.blockedClicks > 0 || needs.length > 0 ||
     (executing && (guardStop || guard.writesReleased > 0)) ||

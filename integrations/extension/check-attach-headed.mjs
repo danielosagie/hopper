@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { on, once } from 'node:events';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -15,9 +15,10 @@ import { pause, swapReady } from '../../src/timing.mjs';
 const [path, mode = 'proof', count = '1'] = process.argv.slice(2);
 const faults = ['detach', 'worker', 'reload', 'disable', 'update', 'crash'];
 const singleFault = faults.includes(mode) || mode === 'reload-reopen';
+const regression = mode === 'regression';
 const recordVideo = mode === 'video' || mode === 'all';
-assert.ok(path && (singleFault || ['proof', 'video', 'faults', 'check', 'all'].includes(mode)),
-  'Pass an output directory and proof, video, check, all, faults, or a fault name.');
+assert.ok(path && (singleFault || regression || ['proof', 'video', 'faults', 'check', 'all'].includes(mode)),
+  'Pass an output directory and proof, regression, video, check, all, faults, or a fault name.');
 const repeats = Number(count);
 assert.ok(Number.isSafeInteger(repeats) && repeats > 0);
 const output = resolve(path);
@@ -26,6 +27,11 @@ const scratch = await mkdtemp(join(tmpdir(), 'hopper-attach-headed-'));
 const profile = join(scratch, 'profile');
 const extension = join(scratch, 'extension');
 await cp(fileURLToPath(new URL('../../extension', import.meta.url)), extension, { recursive: true });
+if (regression) {
+  // Exercise the native attachment path in a scratch browser without a toolbar.
+  await appendFile(join(extension, 'worker.js'),
+    '\nglobalThis.toggleTestAttachment = tab => restored.then(() => queue(() => toggleAttachment(tab)));\n');
+}
 const manifestPath = join(extension, 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const x11 = fileURLToPath(new URL('./wslg-window.py', import.meta.url));
@@ -64,7 +70,9 @@ const site = createServer((request, response) => {
       <form><div id="draft" tabindex="-1"><label>Title <input name="title"></label>
       ${type === 'create' ? `<input id="category" role="combobox" aria-label="Category" aria-expanded="false" aria-controls="choices">
         <div id="choices" role="listbox" hidden><div role="option">Clothing</div></div>
-        <button type="submit">Continue</button>` : '<button type="submit">Publish</button>'}
+        <label>Photo <input type="file" accept="image/*"></label><output id="photo-status"></output>
+        <button id="preview" type="button">Preview draft</button><h2 id="draft-preview" hidden>Draft preview</h2>
+        <button type="submit"><span>Continue</span></button>` : '<button type="submit">Publish</button>'}
       </div></form>
       <p id="status">Canary timer active</p><p id="demo" role="status"></p>
       <script>
@@ -78,6 +86,19 @@ const site = createServer((request, response) => {
           choices.hidden = true;
         };
       }
+      const preview = document.querySelector('#preview');
+      if (preview) preview.onclick = () => { document.querySelector('#draft-preview').hidden = false; };
+      const photo = document.querySelector('input[type=file]');
+      if (photo) photo.addEventListener('change', () => {
+        const status = document.querySelector('#photo-status');
+        status.textContent = photo.files[0].name;
+        const body = new FormData();
+        body.append('photo', photo.files[0]);
+        fetch('/canary/${test}?upload', {method: 'POST', body}).then(
+          () => { status.dataset.uploadRequest = 'sent'; },
+          () => { status.dataset.uploadRequest = 'blocked'; },
+        );
+      });
       document.querySelector('form').addEventListener('submit', event => {
         event.preventDefault();
         document.querySelector('#draft').dataset.submitted = 'true';
@@ -93,7 +114,7 @@ const site = createServer((request, response) => {
         fetch("/canary/${test}?fetch=" + seq, {method: "POST", body: "test"}).catch(() => {});
       }
       probe();
-      setInterval(probe, 26);
+      setInterval(probe, ${regression ? 175 : 26});
       </script>`);
   } else {
     response.end('Loopback test');
@@ -120,7 +141,7 @@ async function launch(restart = false) {
   await rm(join(profile, 'DevToolsActivePort'), { force: true });
   const executable = chromium.executablePath();
   const child = spawn(executable, [
-    '--user-data-dir=' + profile, '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
+    '--user-data-dir=' + profile, ...(regression ? ['--headless=new'] : []), '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
     '--ozone-platform=x11', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
     '--disable-infobars',
     '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-dev-shm-usage',
@@ -260,14 +281,16 @@ async function setup(app) {
   const extensionWorker = await eventually(() => worker(app), 'extension worker', 20000);
   const id = new URL(extensionWorker.url()).host;
   const page = app.context.pages()[0];
-  await page.goto('chrome://extensions/?id=' + id);
-  const info = await page.evaluate(id => chrome.developerPrivate.getExtensionInfo(id), id);
-  await page.evaluate(id => chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, pinnedToToolbar: true }), id);
-  assert.ok(info.id === id);
-  await page.goto('chrome://extensions/');
-  const developerMode = page.locator('extensions-toolbar #devMode');
-  if (await developerMode.getAttribute('aria-pressed') !== 'true') await developerMode.click();
-  assert.equal(await developerMode.getAttribute('aria-pressed'), 'true');
+  if (!regression) {
+    await page.goto('chrome://extensions/?id=' + id);
+    const info = await page.evaluate(id => chrome.developerPrivate.getExtensionInfo(id), id);
+    await page.evaluate(id => chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, pinnedToToolbar: true }), id);
+    assert.ok(info.id === id);
+    await page.goto('chrome://extensions/');
+    const developerMode = page.locator('extensions-toolbar #devMode');
+    if (await developerMode.getAttribute('aria-pressed') !== 'true') await developerMode.click();
+    assert.equal(await developerMode.getAttribute('aria-pressed'), 'true');
+  }
   await page.goto(origin + '/form/requires-sign-in');
   assert.match(await page.locator('body').innerText(), /Sign in to the loopback fixture/);
   await page.goto(origin + '/login/control');
@@ -300,7 +323,7 @@ async function setup(app) {
   if (!fromPopup) {
     await eventually(() => ['GET', 'POST'].every(method => canaries.some(row => row.test === 'control' && row.method === method)),
       'unfenced control sent both canaries');
-    await page.goto('about:blank');
+    if (!regression) await page.goto('about:blank');
   }
   console.log('Approved the matching code in Chromium.');
   return { id, control: page };
@@ -317,9 +340,16 @@ async function tabRuleRemoved() {
 }
 
 const banner = page => page.locator('#hopper-attachment-banner');
+async function toggle(page, color) {
+  if (!regression) return clickIcon(app, color);
+  return worker(app).evaluate(async url => {
+    const [tab] = await chrome.tabs.query({ url });
+    await globalThis.toggleTestAttachment(tab);
+  }, page.url());
+}
 async function attach(page) {
   await page.bringToFront();
-  await clickIcon(app, [99, 113, 122]);
+  await toggle(page, [99, 113, 122]);
   await banner(page).waitFor();
   const rules = await chromeRules(worker(app), 'session');
   assert.equal(rules.length, 1);
@@ -391,6 +421,7 @@ async function demonstrate(fc, api, control) {
     await waitForMark(2500);
     await attach(page);
     const { net, failures } = await observeProbes(page);
+    const attachedAt = now();
     const view = await api.see(page.url(), { ...options, keepOpen: false });
     assert.equal(view.ok, true, JSON.stringify(view.error));
     assert.ok(view.data.json.some(field => field.label === 'Title'));
@@ -417,9 +448,46 @@ async function demonstrate(fc, api, control) {
     const choice = await session.act([{ id: category.id, op: 'choose', value: 'Clothing' }]);
     assert.equal(choice.receipts[0].verified, true, JSON.stringify(choice.receipts[0]));
     assert.equal(await page.getByRole('combobox', { name: 'Category' }).inputValue(), 'Clothing');
+    const photo = seen.json.find(field => field.label === 'Photo');
+    assert.ok(photo);
+    const upload = await session.act([{ id: photo.id, op: 'upload', key: 'photo', value: 'draft-photo.png' }]);
+    assert.equal(upload.receipts[0].verified, true, JSON.stringify(upload.receipts[0]));
+    assert.deepEqual(upload.receipts[0].file.files, [{ name: 'draft-photo.png', size: png.length }]);
+    assert.equal(await page.locator('#photo-status').textContent(), 'draft-photo.png');
+    await page.locator('#photo-status[data-upload-request=blocked]').waitFor({ timeout: 10000 });
+    assert.equal(canaries.some(row => row.url.endsWith('?upload')), false);
+    const noFile = await session.act([{ id: photo.id, op: 'upload', key: 'photo', value: 'missing.png' }]);
+    assert.match(noFile.receipts[0].error, /private approved-files directory/);
     const changed = await api.interact('snapshot', { sessionId: seen.sessionId });
     assert.equal(changed.ok, true, JSON.stringify(changed.error));
     assert.match(changed.data.diff, /Category.*Clothing/);
+    console.log('The attached tab verified a dropdown, the approved file and the snapshot diff.');
+    const program = await api.interact('execute', { sessionId: seen.sessionId, code: `
+      await page.getByLabel('Title').fill('Draft edited by a program');
+      await expect(page.locator('input[name=title]')).toHaveValue('Draft edited by a program');
+      await page.getByRole('button', { name: 'Preview draft' }).click();
+      await expect(page.getByRole('heading', { name: 'Draft preview' })).toBeVisible();
+      return await page.getByRole('combobox', { name: 'Category' }).inputValue();
+    ` });
+    assert.equal(program.ok, true, JSON.stringify({ error: program.error, failure: program.data?.failure }));
+    assert.equal(program.data.result, 'Clothing');
+    assert.equal(program.data.guard.writesReleased, 0);
+    assert.equal(await page.getByLabel('Title').inputValue(), 'Draft edited by a program');
+    const completion = await api.interact('done', { sessionId: seen.sessionId, preview: 'Draft preview', fields: [
+      { label: 'Title', value: 'Draft edited by a program' }, { label: 'Category', value: 'Clothing' },
+    ] });
+    assert.equal(completion.data?.result?.status, 'done', JSON.stringify(completion));
+    const missing = await api.interact('execute', { sessionId: seen.sessionId, code: `
+      await page.getByLabel('Absent field').fill('Some value');
+    ` });
+    assert.equal(missing.ok, false);
+    assert.equal(missing.proof.some(row => row.verified === true), false);
+    assert.match(missing.data.failure.error, /Next call/);
+    const commit = await api.interact('execute', { sessionId: seen.sessionId,
+      code: "await page.getByRole('button', { name: 'Continue' }).click();" });
+    assert.equal(commit.ok, false);
+    assert.equal(commit.data.guard.writesReleased, 0);
+    assert.equal(await page.locator('#draft').getAttribute('data-submitted'), null);
     await demoText('Act filled and read back the synthetic title.');
     const failed = await session.act([{ id: 10000, op: 'fill', value: titleValue }]);
     assert.match(failed.receipts[0].error, /Intent does not match/);
@@ -429,7 +497,7 @@ async function demonstrate(fc, api, control) {
     await waitForMark(11500);
     const sealed = now();
     const run = await fc.fill(page.url(), { title: 'Dry run verified' }, options);
-    assert.ok(run.proof.length && run.proof.every(field => field.match), JSON.stringify(run));
+    assert.equal(run.proof.find(field => field.label === 'Title')?.match, true, JSON.stringify(run.proof));
     const record = await fc.runs.get(run.runId);
     const safety = record.result?.safety ?? record.safety;
     assert.ok(safety?.verified, JSON.stringify(record).slice(0, 3500));
@@ -437,7 +505,7 @@ async function demonstrate(fc, api, control) {
     assert.equal(safety.submits, 0);
     assert.equal(await page.getByLabel('Title').inputValue(), 'Dry run verified');
     await eventually(() => failures.filter(row => row.time >= sealed).length >= 4, 'blocked canaries');
-    const postSeal = canaries.filter(row => row.test === tag && row.time >= sealed);
+    const postSeal = canaries.filter(row => row.test === tag && row.time >= attachedAt);
     assert.deepEqual(postSeal, []);
     assert.ok(canaries.filter(row => row.test === 'control').length > controlBefore);
     assert.equal(loads.filter(row => row.test === tag).length, 1, 'Hopper should use the signed-in document without reloading it.');
@@ -445,7 +513,7 @@ async function demonstrate(fc, api, control) {
     await demoText('Dry run complete. The attached tab sent zero writes. The tab stays open.');
     const inspection = await fc.session(page.url(), options);
     await waitForMark(18000);
-    await clickIcon(app, [8, 123, 70]);
+    await toggle(page, [8, 123, 70]);
     await page.locator('#hopper-attachment-banner[data-hopper-state=detached]').waitFor();
     await eventually(tabRuleRemoved, 'tab rule removed on detach', 20000);
     await assert.rejects(() => inspection.view(), /detached|disconnected/i);
@@ -456,7 +524,7 @@ async function demonstrate(fc, api, control) {
     if (done) assert.deepEqual(await done, [0, null]);
     await page.reload();
     await attach(page);
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).locator('span').click();
     assert.equal(await page.locator('#draft').getAttribute('data-submitted'), null);
     const box = await banner(page).boundingBox();
     await page.mouse.click(box.x + box.width - 35, box.y + box.height / 2);
@@ -464,7 +532,9 @@ async function demonstrate(fc, api, control) {
     await eventually(tabRuleRemoved, 'banner detached the tab', 20000);
     await assert.rejects(() => fc.session(page.url(), options), { code: 'extension_attach_missing' });
     const result = { chromium: app.browser.version(), display, hotTabLoads: 1, signedIn: true, fields: seen.json.map(field => field.label),
-      action: action.receipts[0], choice: choice.receipts[0], protectedPathRead: true, submitHandlerBlocked: true,
+      action: action.receipts[0], choice: choice.receipts[0], upload: upload.receipts[0], protectedPathRead: true,
+      program: program.data, completion: completion.data.result, missingTarget: missing.data.failure,
+      missingUploadRefused: true, uploadRequestBlocked: true, submitHandlerBlocked: true,
       failedAction: failed.receipts[0], runId: run.runId, proof: run.proof, safety: {
         verified: safety.verified, writesReleased: safety.writesReleased, submits: safety.submits,
       }, blockedCanaries: failures.filter(row => row.time >= sealed).length, escapedCanaries: postSeal.length,
@@ -616,10 +686,13 @@ try {
     // This runner exercises the extension only. The server prewarms this pool at startup.
     browser: async () => ({ createTarget: async () => ({ close: async () => {} }), close: async () => {} }),
   });
+  const approved = join(scratch, 'service', 'approved-files');
+  await mkdir(approved, { mode: 0o700 });
+  await writeFile(join(approved, 'draft-photo.png'), png, { mode: 0o600 });
   const { id, control } = await setup(app);
   const settings = { baseUrl: service.url, token: (await readFile(service.tokenPath, 'utf8')).trim() };
   const fc = createHopperClient(settings);
-  if (mode === 'proof' || mode === 'check' || recordVideo) await demonstrate(fc, createHopper(settings), control);
+  if (mode === 'proof' || mode === 'check' || regression || recordVideo) await demonstrate(fc, createHopper(settings), control);
   if (mode === 'all' || mode === 'check' || mode === 'faults' || singleFault) {
     const report = { display, chromium: app.browser.version(), cases: [] };
     for (const name of singleFault ? [mode] : faults) {

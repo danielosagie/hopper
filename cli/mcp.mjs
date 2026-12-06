@@ -31,8 +31,8 @@ const completion = { sessionId: string, claim: { enum: ['done', 'unknown'] },
       id: actions.id, ref: string, label: string, value: actions.value,
     } } } };
 const tools = [
-  tool('snapshot', 'Open a URL or read the current browser session. The first reply shows the compiled page with visible labels and refs. Later replies show changes. Use reset for a fresh view, or focus to read a region. Example {"url":"http://127.0.0.1:8765/"}',
-    { ...source, detail: { enum: ['brief', 'normal', 'full'] }, focus: string, reset: { type: 'boolean' }, deep: { type: 'boolean' } }),
+  tool('snapshot', 'Open a URL or read the current browser session. The first reply shows the compiled page with visible labels and refs. Later replies show changes. Use reset for a fresh view, or focus to read a region. Set adapter to extension for an already attached tab. Example {"url":"http://127.0.0.1:8765/"}',
+    { ...source, adapter: { enum: ['extension', 'playwright'] }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string, reset: { type: 'boolean' }, deep: { type: 'boolean' } }),
   tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
     'Use selectOption({label}) for custom dropdowns. Use expect(locator).toHaveValue(value), await see(), read(ref), find({text, role}), page.act(action), or done({fields,step,preview}). ' +

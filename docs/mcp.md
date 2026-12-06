@@ -1,5 +1,7 @@
 # MCP
 
+Use `adapter: "extension"` with `hopper_snapshot` to open an already attached tab, then pass the returned session ID to `hopper_execute` and `hopper_done`. Attached programs can read the page, edit form fields, click local controls and select approved files by basename. The attached tab stays on the current document. Rich-text formatting, dragging, hovering, coordinate actions and arbitrary key presses require a launched Hopper browser.
+
 Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper -- hopper mcp` or in Codex with `codex mcp add hopper -- hopper mcp`. Append `--offline --no-model` for bundled fixtures.
 
 | Tool | Use |

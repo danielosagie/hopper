@@ -398,6 +398,11 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
   return {
     profile: profile?.rows,
     nativePickerClicks: !shared,
+    captureRequests() {
+      const offset = requests.length;
+      return () => requests.slice(offset).map(({ method, url, resource, outcome, status }) =>
+        ({ method, url, resource, outcome, status }));
+    },
     fixtureAction: fixtureAction ?? (fixtureKey ? command => evaluate(root, fixtureExpression(fixtureKey, command)) : undefined),
     ...(postingKey && {
       async postingChallenge() {
@@ -522,6 +527,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       const values = finalFrames ?? await frames(auditExpression);
       await drain();
       const commitClicks = values.reduce((sum, frame) => sum + countCommitClicks(frame), 0);
+      const blockedClicks = values.reduce((sum, frame) => sum + (frame.blockedClicks ?? 0), 0);
       const blockedFormSubmits = values.reduce((sum, frame) => sum + (frame.submits ?? 0), 0);
       const approvedClicks = values.reduce((sum, frame) => sum + (frame.approvedClicks ?? 0), 0);
       const approvedSubmits = values.reduce((sum, frame) => sum + (frame.approvedSubmits ?? 0), 0);
@@ -535,7 +541,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       const graphqlReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.graphql?.read).length;
       const optionReadsReleased = requests.filter(row => row.outcome !== 'blocked' && row.optionRead).length;
       return { requests: requests.slice(), teardownRequests: requests.filter(row => row.teardown || row.teardownResponse).length, frames: values, graphqlReadsReleased, optionReadsReleased, commitClicks, blockedFormSubmits, submits, verified,
-        submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, failure,
+        submitEndpointRequests, submitEndpointBlocked, writesReleased, frozenRequestsReleased, blockedClicks, failure,
         ...((fixtureKey || fixtureAction) && { approvedClicks, approvedSubmits }) };
     },
     async screenshot({ fullPage = false } = {}) {

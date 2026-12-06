@@ -16,7 +16,7 @@ const slots = [
 const pingIntervalMs = 15000;
 const pongTimeoutMs = 4000;
 const cdpMethods = new Set([
-  'DOM.resolveNode', 'DOM.setFileInputFiles', 'DOMDebugger.getEventListeners', 'DOMSnapshot.captureSnapshot',
+  'Accessibility.getFullAXTree', 'DOM.resolveNode', 'DOM.setFileInputFiles', 'DOMDebugger.getEventListeners', 'DOMSnapshot.captureSnapshot',
   'Input.dispatchKeyEvent', 'Page.captureScreenshot', 'Page.createIsolatedWorld',
   'Page.enable', 'Page.getLayoutMetrics', 'Runtime.callFunctionOn', 'Runtime.enable', 'Runtime.evaluate',
   'Runtime.releaseObject', 'Runtime.releaseObjectGroup', 'Runtime.runIfWaitingForDebugger',

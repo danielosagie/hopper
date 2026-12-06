@@ -12,20 +12,7 @@ export function locatorPattern(value) {
   throw Error('Use visible text, or a regular expression with literal text, anchors or alternatives.');
 }
 
-// Pair the rendered Playwright match with the node used by Hopper's typed actions.
-// Keep the shadow boundaries in the path and reject any non-unique pair.
-export function locatorPaths(elements) {
-  return (Array.isArray(elements) ? elements.slice(0, 8) : [elements]).map(element => {
-    const path = [];
-    for (let node = element; node; ) {
-      const parent = node.parentNode;
-      path.push(node.localName + ':' + Array.prototype.indexOf.call(parent.children, node));
-      if (parent instanceof ShadowRoot) path.push('#shadow');
-      node = parent instanceof ShadowRoot ? parent.host : node.parentElement;
-    }
-    return path.reverse().join('/');
-  });
-}
+export { locatorPaths } from '../extension/program-queries.js';
 
 export function observedPath(node) {
   return [...parents(node)].reverse().flatMap(part => {
