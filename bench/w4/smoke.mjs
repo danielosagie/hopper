@@ -69,8 +69,11 @@ try {
             deadline.abort(Error('The recorded task reached its 80-second limit.'));
           }, 80_000);
         },
-        finish: () => page && page.url() === url ? readState(page) : null });
-      if (videoStartMs !== undefined) elapsedMs ??= capture.end();
+        finish() {
+          if (videoStartMs !== undefined) elapsedMs ??= capture.end();
+          return page && page.url() === url ? readState(page) : null;
+        },
+      });
       const timeout = result.error && /agent time limit|second limit|timeout|timed out/i.test(result.error);
       const verdict = evaluate(task, { state: result.evaluation, answer: result.answer,
         error: result.evaluationError ?? (timeout ? undefined : result.error), limited: timeout || result.status === 'limited',

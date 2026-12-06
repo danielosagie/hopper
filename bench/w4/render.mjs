@@ -27,12 +27,13 @@ for (const [index, [directory, label]] of panels.entries()) {
   inputs.push('-ss', seconds(receipt.videoStartMs), '-i', join(source, 'raw.mp4'));
   const title = join(root, directory + '-label.txt');
   const outcome = join(root, directory + '-outcome.txt');
+  const outcomeColor = receipt.verdict.outcome === 'proven' ? '0x9be2c1' : '0xffc995';
   await writeFile(title, label);
   await writeFile(outcome, `${receipt.verdict.outcome.toUpperCase()}   ${(receipt.elapsedMs / 1000).toFixed(1)} s   ${receipt.verdict.writes.length} writes`);
   filters.push(`[${index}:v]fps=12,scale=960:540,setsar=1,tpad=stop_mode=clone:stop_duration=90,` +
     `drawbox=w=960:h=48:x=0:y=0:color=0x10172d:t=fill,` +
     `drawtext=font=DejaVu Sans:fontcolor=white:fontsize=22:x=18:y=11:textfile=${title},` +
-    `drawtext=font=DejaVu Sans:fontcolor=0x9be2c1:fontsize=21:x=w-tw-18:y=12:textfile=${outcome}:enable='gte(t,${seconds(receipt.elapsedMs)})'[p${index}]`);
+    `drawtext=font=DejaVu Sans:fontcolor=${outcomeColor}:fontsize=21:x=w-tw-18:y=12:textfile=${outcome}:enable='gte(t,${seconds(receipt.elapsedMs)})'[p${index}]`);
 }
 const duration = Number(seconds(longest + 3_000));
 if (duration >= 90) throw Error('The source runs exceed the 90 second video limit.');
