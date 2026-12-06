@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import Ajv from 'ajv';
 import { defaultDirectory } from '../server/config.mjs';
 import { openStore } from '../server/store.mjs';
@@ -14,6 +15,18 @@ import { connect, openService } from './runtime.mjs';
 const validator = new Ajv({ strict: false });
 const schemas = new Map(programTools.map(tool => [tool.name, validator.compile(tool.inputSchema)]));
 const toolError = text => ({ isError: true, content: [{ type: 'text', text }] });
+
+async function writeRunRecord(write) {
+  for (let attempt = 0; ; attempt++) {
+    try { return write(); }
+    catch (error) {
+      const code = error.errcode & 0xff;
+      if ((code !== 5 && code !== 6) || attempt >= 2) throw error;
+      // The browser service can be saving its own receipt in the trace worker.
+      await delay(100 * (attempt + 1));
+    }
+  }
+}
 
 async function startMcp(path, tools, call) {
   const sockets = new Set();
@@ -68,7 +81,10 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
   let pending = Promise.resolve();
   let sessionId;
   let completion;
-  const step = entry => store.step(id, ++sequence, { actions: [], ...entry });
+  const step = entry => {
+    const number = ++sequence;
+    return writeRunRecord(() => store.step(id, number, { actions: [], ...entry }));
+  };
   const ready = () => {
     if (startupMs !== null) return;
     startupMs = performance.now() - providerStarted;
@@ -117,7 +133,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
         }
       } catch (error) { result = toolError(error.message); }
     }
-    step({ phase: 'tool', timing: { ms: performance.now() - began }, tool: { name, args: args ?? input, ok: !result.isError,
+    await step({ phase: 'tool', timing: { ms: performance.now() - began }, tool: { name, args: args ?? input, ok: !result.isError,
       result: result.content?.map(part => part.type === 'image' ? { type: 'image', mimeType: part.mimeType } : part) } });
     return result;
   }
@@ -129,7 +145,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
 
   let error, result, evaluation, evaluationError;
   try {
-    store.create({ id, host, kind: 'agent', startedAt, url });
+    await writeRunRecord(() => store.create({ id, host, kind: 'agent', startedAt, url }));
     const prompt = [task, url && 'Starting URL: ' + url].filter(Boolean).join('\n');
     const common = { invoke, step, maxSteps, signal: providerSignal, ready, tools: programTools, benchmarkMcpStartupSeconds: 60 };
     try {
@@ -152,8 +168,8 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
       ...(evaluationError && { evaluationError }), ...(error && { error }) };
     const status = error || evaluationError ? 'failed' : waitingForApproval ? 'approval' :
       result?.limited || exceeded ? 'limited' : toolCalls === 0 || completion?.status === 'unknown' ? 'unknown' : 'completed';
-    store.save(id, { host, status, totalMs,
-      metadata: { url, goal: task, model: spec }, trace: { url, goal: task, agent: summary }, });
+    await writeRunRecord(() => store.save(id, { host, status, totalMs,
+      metadata: { url, goal: task, model: spec }, trace: { url, goal: task, agent: summary } }));
     return { id, dashboard, status, ...summary };
   } finally {
     store.close();

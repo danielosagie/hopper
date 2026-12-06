@@ -125,7 +125,7 @@ export async function runChatModel(model, prompt, options) {
     const content = result.choices?.[0]?.message?.content;
     let decision;
     try { decision = JSON.parse(content.trim().replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch {}
-    step({ phase: 'model', timing: { ms: performance.now() - start }, usage: result.usage &&
+    await step({ phase: 'model', timing: { ms: performance.now() - start }, usage: result.usage &&
       { input: result.usage.prompt_tokens, output: result.usage.completion_tokens }, ...(decision ? {} : { error: 'Invalid JSON reply.' }) });
     if (decision?.tool === 'final' && typeof decision.answer === 'string') return { answer: decision.answer, tokens, modelCalls, costUsd: local ? 0 : null };
     if (index === maxSteps) break;
@@ -158,7 +158,7 @@ async function runAnthropic(model, prompt, { invoke, step, maxSteps, signal, rea
     const reply = await response.json();
     addUsage(tokens, reply.usage, { input: 'input_tokens', output: 'output_tokens', cachedInput: 'cache_read_input_tokens',
       cacheCreationInput: 'cache_creation_input_tokens' });
-    step({ phase: 'model', timing: { ms: performance.now() - started }, usage: reply.usage });
+    await step({ phase: 'model', timing: { ms: performance.now() - started }, usage: reply.usage });
     if (!Array.isArray(reply.content)) throw Error('Anthropic endpoint returned no message content.');
     const calls = reply.content.filter(part => part.type === 'tool_use');
     const answer = reply.content.filter(part => part.type === 'text').map(part => part.text).join('\n');
@@ -232,7 +232,7 @@ export async function runCliModel(model, prompt, { socket, cwd, signal, ready, s
         if (event.type === 'turn.completed') {
           finished = true;
           addUsage(tokens, event.usage, { input: 'input_tokens', cachedInput: 'cached_input_tokens', output: 'output_tokens' });
-          step({ phase: 'model', usage: tokens });
+          await step({ phase: 'model', usage: tokens });
         }
         if (event.type === 'error' || event.type === 'turn.failed') lastError = event.message ?? event.error?.message;
       } else {
@@ -252,7 +252,7 @@ export async function runCliModel(model, prompt, { socket, cwd, signal, ready, s
           addUsage(tokens, usage, { input: 'input_tokens', output: 'output_tokens', cachedInput: 'cache_read_input_tokens',
             cacheCreationInput: 'cache_creation_input_tokens' });
           if (usage) tokens.input = (tokens.input ?? 0) + (tokens.cachedInput ?? 0) + (tokens.cacheCreationInput ?? 0);
-          step({ phase: 'model', usage: tokens });
+          await step({ phase: 'model', usage: tokens });
           if (!finished) lastError = event.errors?.join(' ') || answer || event.subtype;
         }
       }
