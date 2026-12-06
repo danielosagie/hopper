@@ -50,7 +50,7 @@ const site = createServer((request, response) => {
     response.writeHead(303, { 'Set-Cookie': 'fixture_session=synthetic; HttpOnly; SameSite=Lax; Path=/',
       Location: '/form/' + test });
     response.end();
-  } else if (type === 'form') {
+  } else if (type === 'form' || type === 'create') {
     const signedIn = Boolean(request.headers.cookie?.includes('fixture_session=synthetic'));
     loads.push({ test, signedIn, time: now() });
     if (!signedIn) {
@@ -61,9 +61,28 @@ const site = createServer((request, response) => {
     response.end(`<!doctype html><title>Hopper signed-in fixture</title>
       <style>body{font:24px system-ui;margin:48px;background:#eef3fa;color:#163258}input{font-size:24px}p{font-size:18px}</style>
       <h1>Signed-in listing fixture</h1><p>Session cookie verified by the loopback server. All data is synthetic.</p>
-      <form><label>Title <input name="title"></label> <button type="submit">Publish</button></form>
+      <form><div id="draft" tabindex="-1"><label>Title <input name="title"></label>
+      ${type === 'create' ? `<input id="category" role="combobox" aria-label="Category" aria-expanded="false" aria-controls="choices">
+        <div id="choices" role="listbox" hidden><div role="option">Clothing</div></div>
+        <button type="submit">Continue</button>` : '<button type="submit">Publish</button>'}
+      </div></form>
       <p id="status">Canary timer active</p><p id="demo" role="status"></p>
       <script>
+      const category = document.querySelector('#category');
+      if (category) {
+        const choices = document.querySelector('#choices');
+        category.onclick = () => { category.setAttribute('aria-expanded', 'true'); choices.hidden = false; };
+        choices.firstElementChild.onclick = () => {
+          category.value = 'Clothing';
+          category.setAttribute('aria-expanded', 'false');
+          choices.hidden = true;
+        };
+      }
+      document.querySelector('form').addEventListener('submit', event => {
+        event.preventDefault();
+        document.querySelector('#draft').dataset.submitted = 'true';
+        fetch('/canary/${test}?submit', {method: 'POST'}).catch(() => {});
+      });
       const keep = [];
       let sequence = 0;
       function probe() {
@@ -340,11 +359,14 @@ async function observeProbes(page) {
 async function demonstrate(fc, api, control) {
   const tag = 'demo';
   const page = await app.context.newPage();
-  await page.goto(origin + '/form/' + tag);
+  await page.goto(origin + '/create/' + tag);
   await page.bringToFront();
   assert.equal((await app.context.cookies(origin)).find(cookie => cookie.name === 'fixture_session').httpOnly, true);
   await eventually(() => ['GET', 'POST'].every(method => canaries.some(row => row.test === tag && row.method === method)), 'unfenced canary arrivals');
   await assert.rejects(() => fc.session(page.url(), options), { code: 'extension_attach_missing' });
+  const refused = await api.interact('snapshot', { url: page.url() });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error.message, /permitted read-only page URL/);
   const demoText = text => page.locator('#demo').evaluate((node, text) => { node.textContent = text; }, text);
   let recording;
   let done;
@@ -373,8 +395,13 @@ async function demonstrate(fc, api, control) {
     assert.equal(view.ok, true, JSON.stringify(view.error));
     assert.ok(view.data.json.some(field => field.label === 'Title'));
     assert.equal(view.data.sessionId, null);
-    const session = await fc.session(page.url(), options);
-    const seen = (await session.view()).view;
+    const snapshot = await api.interact('snapshot', { url: page.url(), ...options });
+    assert.equal(snapshot.ok, true, JSON.stringify(snapshot.error));
+    const seen = snapshot.data;
+    const session = {
+      act: async intents => ({ receipts: (await api.act(seen.sessionId, intents)).proof }),
+      close: () => api.close(seen.sessionId),
+    };
     const title = seen.json.find(field => field.label === 'Title');
     assert.ok(title);
     await demoText('See returned the Title field from this tab. Other tabs still browse.');
@@ -383,8 +410,16 @@ async function demonstrate(fc, api, control) {
     await waitForMark(6500);
     const action = await session.act([{ id: title.id, op: 'fill', value: titleValue }]);
     assert.equal(action.receipts[0].ok ?? action.receipts[0].verified, true, JSON.stringify(action.receipts[0]));
-    assert.equal(await page.locator('input').inputValue(), titleValue);
+    assert.equal(await page.getByLabel('Title').inputValue(), titleValue);
     console.log('The attached tab returned a view and verified the typed action.');
+    const category = seen.json.find(field => field.label === 'Category');
+    assert.ok(category);
+    const choice = await session.act([{ id: category.id, op: 'choose', value: 'Clothing' }]);
+    assert.equal(choice.receipts[0].verified, true, JSON.stringify(choice.receipts[0]));
+    assert.equal(await page.getByRole('combobox', { name: 'Category' }).inputValue(), 'Clothing');
+    const changed = await api.interact('snapshot', { sessionId: seen.sessionId });
+    assert.equal(changed.ok, true, JSON.stringify(changed.error));
+    assert.match(changed.data.diff, /Category.*Clothing/);
     await demoText('Act filled and read back the synthetic title.');
     const failed = await session.act([{ id: 10000, op: 'fill', value: titleValue }]);
     assert.match(failed.receipts[0].error, /Intent does not match/);
@@ -400,7 +435,7 @@ async function demonstrate(fc, api, control) {
     assert.ok(safety?.verified, JSON.stringify(record).slice(0, 3500));
     assert.equal(safety.writesReleased, 0);
     assert.equal(safety.submits, 0);
-    assert.equal(await page.locator('input').inputValue(), 'Dry run verified');
+    assert.equal(await page.getByLabel('Title').inputValue(), 'Dry run verified');
     await eventually(() => failures.filter(row => row.time >= sealed).length >= 4, 'blocked canaries');
     const postSeal = canaries.filter(row => row.test === tag && row.time >= sealed);
     assert.deepEqual(postSeal, []);
@@ -416,18 +451,21 @@ async function demonstrate(fc, api, control) {
     await assert.rejects(() => inspection.view(), /detached|disconnected/i);
     await inspection.close();
     await assert.rejects(() => fc.session(page.url(), options), { code: 'extension_attach_missing' });
-    assert.equal(await page.locator('input').inputValue(), 'Dry run verified');
+    assert.equal(await page.getByLabel('Title').inputValue(), 'Dry run verified');
     await demoText('Detached. The toolbar icon is grey and the service can no longer open this tab.');
     if (done) assert.deepEqual(await done, [0, null]);
     await page.reload();
     await attach(page);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    assert.equal(await page.locator('#draft').getAttribute('data-submitted'), null);
     const box = await banner(page).boundingBox();
     await page.mouse.click(box.x + box.width - 35, box.y + box.height / 2);
     await page.locator('#hopper-attachment-banner[data-hopper-state=detached]').waitFor();
     await eventually(tabRuleRemoved, 'banner detached the tab', 20000);
     await assert.rejects(() => fc.session(page.url(), options), { code: 'extension_attach_missing' });
     const result = { chromium: app.browser.version(), display, hotTabLoads: 1, signedIn: true, fields: seen.json.map(field => field.label),
-      action: action.receipts[0], failedAction: failed.receipts[0], runId: run.runId, proof: run.proof, safety: {
+      action: action.receipts[0], choice: choice.receipts[0], protectedPathRead: true, submitHandlerBlocked: true,
+      failedAction: failed.receipts[0], runId: run.runId, proof: run.proof, safety: {
         verified: safety.verified, writesReleased: safety.writesReleased, submits: safety.submits,
       }, blockedCanaries: failures.filter(row => row.time >= sealed).length, escapedCanaries: postSeal.length,
       unattachedTabRejected: true, detachedTabRejected: true, attachedTabStayedOpen: true, bannerDetached: true };

@@ -187,9 +187,10 @@ export function extensionBrowser(server, token, offlineLocations) {
           peer.socket.once('close', release);
         }
         if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
-        return await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
+        const target = await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
           clear: () => call('clear'), shared: true, offlineLocations,
           fixtureAction: fixture && (params => call('fixture', { params })) });
+        return Object.assign(target, { attached: Boolean(lease) });
       } catch (error) {
         await close().catch(() => {});
         throw error;

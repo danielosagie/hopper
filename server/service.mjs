@@ -53,7 +53,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     const start = clock();
     let started;
     const browserAdapter = page?.interactive && adapter === 'playwright' && !hosted ? 'interactive' : adapter;
-    const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture, posting, postingFiles,
+    const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture, posting, postingFiles, admitEntry: page?.admitEntry,
       admitDocument: (page || posting) && adapter === 'playwright' && !hosted && admitNavigation ? url => {
         if (!posting && !readUrl(url, undefined, { allowShoppingPage: browserAdapter === 'interactive' })) {
           throw badRequest('Provide a permitted read-only page URL.');

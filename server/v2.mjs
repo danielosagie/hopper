@@ -39,8 +39,12 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
     if (typeof interactive !== 'boolean' || typeof deep !== 'boolean' || typeof reset !== 'boolean' ||
         !['brief', 'normal', 'full'].includes(detail) ||
         focus !== undefined && (typeof focus !== 'string' || !focus.trim() || focus.length > 200)) throw badRequest('Invalid view options.');
-    if (url !== undefined) await admit(url, { allowShoppingPage: interactive });
-    const page = snapshot || interactive ? { interactive: true, detail, focus, deep, snapshot, reset } : true;
+    const admitEntry = destination => admit(destination, { allowShoppingPage: interactive });
+    // The extension verifies the exact URL of the already fenced tab before issuing its lease.
+    if (url !== undefined && adapter !== 'extension') await admitEntry(url);
+    const page = snapshot || interactive || adapter === 'extension' ?
+      { interactive: snapshot || interactive, detail, focus, deep, snapshot, reset,
+        ...(adapter === 'extension' && { admitEntry }) } : true;
     const result = url === undefined ? await service.view(sessionId, page) : await service.session(url, source, adapter, page);
     const { view, safety, error, diff, snapshotDiff, sessionId: id = sessionId } = result;
     const gate = view.gate !== 'form unavailable' && view.gate;

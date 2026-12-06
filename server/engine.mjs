@@ -138,13 +138,19 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     return session;
   }
 
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, posting, postingFiles, admitDocument } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, posting, postingFiles, admitDocument, admitEntry } = {}) {
     const site = describeUrl(url);
     const entry = fixture ? { ...site, approvalFixture: true } : { ...site, ...await resolveEntry(site.url) };
     if (postingFiles) entry.postingFiles = postingFiles;
     if (admitDocument && !entry.html) entry.admitDocument = admitDocument;
     const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture, posting });
-    try { onAcquire?.(); } catch (error) { await lease.release(); throw error; }
+    try {
+      if (!lease.target.attached) await admitEntry?.(site.url);
+      onAcquire?.();
+    } catch (error) {
+      await lease.release();
+      throw error;
+    }
     const navigation = await measured(async () => {
       if (!lease.target.browser) return lease.target.navigate(entry);
       await lease.target.startNavigation({ resolve: resolveEntry, admit: admitDocument });
@@ -186,8 +192,8 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
         const shown = view.text === heading || view.text.startsWith(heading + '\n');
         Object.assign(view, { url, heading: compiled.heading, price: compiled.price,
           text: [shown ? undefined : heading, compiled.price && 'Price ' + compiled.price, view.text].filter(Boolean).join('\n') });
-        if (browser && url !== 'about:blank') {
-          const title = await browser.title();
+        if ((browser || session.target.attached && page.snapshot) && url !== 'about:blank') {
+          const title = browser ? await browser.title() : compiled.title;
           const rich = mcpView(session.observed, session.controls, url, title, typeof page === 'object' ? page : undefined);
           Object.assign(view, { title, text: rich.text });
           if (page.snapshot && !page.focus) {
