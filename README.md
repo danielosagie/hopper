@@ -42,6 +42,7 @@ In Codex, add this to `~/.codex/config.toml`.
 command = "npm"
 args = ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
 startup_timeout_sec = 480
+tool_timeout_sec = 300
 required = true
 default_tools_approval_mode = "approve"
 env = { NODE_DISABLE_COMPILE_CACHE = "1" }

@@ -30,6 +30,7 @@ const settings = config.mcpServers.hopper;
 assert(toml.includes(`command = ${JSON.stringify(settings.command)}`));
 assert.deepEqual(JSON.parse(toml.match(/^args = (.*)$/m)[1]), settings.args);
 const startupTimeout = Number(toml.match(/^startup_timeout_sec = (\d+)$/m)[1]);
+const toolTimeout = Number(toml.match(/^tool_timeout_sec = (\d+)$/m)[1]);
 const required = toml.match(/^required = (true|false)$/m)[1];
 const approvalMode = toml.match(/^default_tools_approval_mode = ("[^"]+")$/m)[1];
 for (const [key, value] of Object.entries(settings.env)) assert(toml.includes(key + ' = ' + JSON.stringify(value)));
@@ -47,7 +48,8 @@ const params = client === 'codex' ? ['exec', '--json', '--ephemeral', '--skip-gi
   '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
   '-c', 'mcp_servers.hopper.command=' + JSON.stringify(settings.command), '-c', 'mcp_servers.hopper.args=' + JSON.stringify(settings.args),
   ...Object.entries(settings.env).flatMap(([key, value]) => ['-c', 'mcp_servers.hopper.env.' + key + '=' + JSON.stringify(value)]),
-  '-c', 'mcp_servers.hopper.startup_timeout_sec=' + startupTimeout, '-c', 'mcp_servers.hopper.required=' + required,
+  '-c', 'mcp_servers.hopper.startup_timeout_sec=' + startupTimeout, '-c', 'mcp_servers.hopper.tool_timeout_sec=' + toolTimeout,
+  '-c', 'mcp_servers.hopper.required=' + required,
   '-c', 'mcp_servers.hopper.default_tools_approval_mode=' + approvalMode, '-m', model, '-'] :
   ['-p', '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', configPath,
     '--tools', '', '--allowedTools', 'mcp__hopper__*', '--setting-sources', '', '--no-session-persistence',
@@ -88,7 +90,7 @@ const browserTools = new Set(['hopper_snapshot', 'hopper_execute', 'hopper_done'
 const passed = status?.[0] === 0 && connected && calls.length > 0 &&
   calls.every(name => browserTools.has(name.replace(/^mcp__hopper__/, ''))) && answer.trim() === task.answer;
 const startup = client === 'claude' ? { connectTimeoutMs: Number(env.MCP_CONNECT_TIMEOUT_MS), serverTimeoutMs: Number(env.MCP_TIMEOUT) } :
-  { startupTimeoutSec: startupTimeout, required: JSON.parse(required), approvalMode: JSON.parse(approvalMode) };
+  { startupTimeoutSec: startupTimeout, toolTimeoutSec: toolTimeout, required: JSON.parse(required), approvalMode: JSON.parse(approvalMode) };
 const receipt = { client, model, config, startup, fixture: task.id, before, after: await machine(),
   totalMs: performance.now() - start, status, error, connected, calls, answer, expected: task.answer, passed };
 await writeFile(join(cwd, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
