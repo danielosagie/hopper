@@ -29,7 +29,8 @@ export function observedPath(node) {
   return [...parents(node)].reverse().flatMap(part => {
     if (part.type === 11 && part.shadow) return ['#shadow'];
     if (part.type !== 1 || !part.parent) return [];
-    const index = part.parent.children.filter(item => item.index < part.index && item.type === 1).length;
+    // CDP includes CSS pseudo-elements in the snapshot, but DOM.children omits them.
+    const index = part.parent.children.filter(item => item.index < part.index && item.type === 1 && !item.tag.startsWith('::')).length;
     return [part.tag + ':' + index];
   }).join('/');
 }

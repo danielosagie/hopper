@@ -278,10 +278,11 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.match(sortable.data.text, /list 3 × \[item\] \[sortable\]/);
   const handle = 'page.getByRole("button", {name: "Move Inspect"})';
   const sourceError = await execute({ sessionId: sortSession,
-    code: 'await page.getByRole("button", {name:/^Move/}).dragTo(page.getByText(/^Archive$/), {placement:"after"});' });
+    code: 'await page.getByRole("button", {name:/^Move/}).dragTo(page.getByRole("button", {name:/^Move Archive$/}), {placement:"after"});' });
   assert.equal(sourceError.isError, true);
+  assert.match(sourceError.error.message, /Ambiguous locator/);
   const inspect = sourceError.failure.saw.candidates.find(candidate => candidate.hint.includes('Move Inspect'));
-  assert.match(inspect.call, /\.dragTo\(page\.getByText\(new RegExp/);
+  assert.match(inspect.call, /\.dragTo\(page\.getByRole\("button", \{name: new RegExp/);
   const down = await execute({ sessionId: sortSession, code: inspect.call });
   assert.equal(down.isError, undefined, JSON.stringify(down));
   assert.match(down.diff, /\+ n\d+.*Notify\n\+ n\d+.*Archive\n\+ n\d+.*Inspect/);
@@ -290,6 +291,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   const destinationError = await execute({ sessionId: sortSession,
     code: `await ${handle}.dragTo(page.getByText("Notify"), {placement:"before"});` });
   assert.equal(destinationError.isError, true);
+  assert.match(destinationError.error.message, /Ambiguous locator/);
   const notify = destinationError.failure.saw.candidates.find(candidate => candidate.hint.endsWith(' Notify'));
   assert.match(notify.call, /page\.getByRef\("n\d+"\)\.dragTo\(page\.getByRef\("n\d+"\), \{"placement":"before"\}\)/);
   const up = await execute({ sessionId: sortSession, code: notify.call +
