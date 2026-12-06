@@ -311,6 +311,10 @@ if (await readFile(join(setup, 'probe-fresh-codex.log'), 'utf8').catch(() => '')
   rows.push('After the WSL restart, Codex startup timed out while backfilling the shared conversation history. Each X4 worker now starts with fresh local state and uses the benchmark account and settings through symlinks. The fix went in before the first scored slot. ' +
     `${pathLink('Startup failures', join(setup, 'post-restart-hopper.log'))}, ${pathLink('isolated startup probe', join(setup, 'probe-fresh-codex.log'))}, ${pathLink('model tool-call probe', join(setup, 'probe-model-recovery.log'))}.`, '');
 }
+if (await readFile(join(setup, 'probe-hopper-dependencies.log'), 'utf8').catch(() => '')) {
+  rows.push('The restart calibration found that an older shared installation lacked Acorn, which the merged Hopper runtime imports on its first program call. The pinned checkout now installs its own lockfile dependencies. ' +
+    `${pathLink('Dependency diagnosis', join(setup, 'execute-probe-worker', 'worker.log'))}, ${pathLink('Clean-install probe', join(setup, 'probe-hopper-dependencies.log'))}.`, '');
+}
 const integration = await readJson(join(setup, 'integration.json'));
 if (integration) {
   rows.push('## Repository integration', '',
