@@ -40,7 +40,7 @@ const tools = [
     'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
     { ...source, code: { ...string, maxLength: 12000 }, planId: string }),
   tool('done', 'Record a browser completion claim. Supply the expected fields, current step or preview from the task. ' +
-    'Hopper reads the current page, verifies the write fence, and returns done or unknown with evidence. Report that verdict. ' +
+    'Use the visible step name for step and the visible preview title for preview. Hopper verifies the current page and write fence and returns done or unknown with evidence. Report that verdict. ' +
     'Example {"sessionId":"id","fields":[{"label":"Name","value":"Avery"}]}', completion, ['sessionId']),
   tool('see', 'Open or inspect a page. Use focus with a reference or visible text for a targeted read.',
     { ...source, keepOpen: { type: 'boolean', default: true }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string,

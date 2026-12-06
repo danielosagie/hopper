@@ -52,8 +52,9 @@ export async function verifyCompletion(session, input, audit, browser) {
   }
   if (step) {
     const marked = session.observed.nodes.filter(node => node.visible && node.attrs['aria-current'] === 'step');
-    const candidates = marked.length ? marked :
-      session.observed.nodes.filter(node => node.visible && (/^h[1-6]$/.test(node.tag) || node.attrs.role === 'heading'));
+    const candidates = marked.length ? marked : session.observed.nodes.filter(node => node.visible &&
+      (/^h[1-6]$/.test(node.tag) || node.attrs.role === 'heading' ||
+      node.attrs.role === 'tab' && node.attrs['aria-selected'] === 'true'));
     const matched = candidates.some(node => targetName(node.attrs['aria-label'] || textOf(node)) === targetName(step));
     evidence.push({ step, matched });
     if (!matched) reasons.push('The current view does not show the expected step "' + step + '". Check hopper_see.');
