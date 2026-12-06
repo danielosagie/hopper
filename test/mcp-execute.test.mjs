@@ -190,3 +190,93 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   ].join('\n') });
   assert.equal(draft.isError, undefined, JSON.stringify(draft));
 });
+
+test('saved targets follow fixture drift and repair only the failed step', { timeout: 180000 }, async t => {
+  const from = mode => '<section aria-label="Contact draft"><h2>Contact draft</h2>' +
+    (mode === 'old' ? '' : '<label>Optional nickname <input name="nickname"></label>') +
+    '<label>' + (mode === 'old' ? 'Contact name' : 'Person completing this form') + ' <input name="person"></label>' +
+    '<label>Badge <input name="badge"></label></section>';
+  const origin = createServer((request, response) => {
+    const mode = request.url.slice(1);
+    const old = mode === 'old';
+    const badge = old ? 'AB-12' : 'CD-34';
+    const other = '<section><h2>Preferences</h2><label>Size <select name="size">' +
+      (old ? '<option>Small</option><option>Large</option>' : '<option>Large</option><option>Small</option>') +
+      '</select></label></section>';
+    response.setHeader('Content-Type', 'text/html');
+    response.end('<!doctype html><title>Contact draft</title><main><h1>Contact draft</h1>' +
+      (old ? from(mode) + other : other + from(mode)) +
+      '<details><summary>' + (old ? 'Badge note' : 'Note for badge') + '</summary><p id="badge-code">' + badge + '</p></details>' +
+      (mode === 'repair' ? '<button id="option-a" onclick="document.querySelector(\'output\').hidden=false">Inspect</button><button>Review form</button>' :
+        '<button onclick="document.querySelector(\'output\').hidden=false">Open draft</button>') +
+      '<output hidden id="status">Opened</output></main>');
+  });
+  await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
+  const url = 'http://127.0.0.1:' + origin.address().port + '/';
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-durable-'));
+  let modelCalls = 0;
+  const service = await startServer({ directory, port: 0, maxSessions: 5, migrate: false,
+    ask: async prompt => {
+      modelCalls++;
+      assert.match(prompt, /Open draft/);
+      assert.match(prompt, /Inspect/);
+      assert.match(prompt, /CURRENT|Contact draft/);
+      const candidates = prompt.split('\n').find(line => line.startsWith('[{"candidate":'));
+      const chosen = JSON.parse(candidates).find(candidate => candidate.name === 'Inspect');
+      return { candidate: chosen.candidate };
+    },
+    browser: () => playwrightBrowser({ startupTimeout: 90000 }) });
+  t.after(async () => {
+    await service.close();
+    origin.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  const client = await connect(service.url, service.tokenPath);
+  const call = hopperToolCall(() => client, () => service.url);
+  const execute = async args => {
+    const result = await call({ name: 'hopper_execute', arguments: args });
+    return { ...JSON.parse(result.content[0].text), isError: result.isError };
+  };
+  const code = [
+    'await page.getByLabel("Contact name").fill(input("person"));',
+    'await page.getByLabel("Size").selectOption({label: input("size")});',
+    'await page.getByText("Badge note").click();',
+    'const badge = await page.locator("#badge-code").innerText();',
+    'await fill("Badge", badge);',
+    'await page.getByRole("button", {name:"Open draft"}).click();',
+    'await expect(await page.locator("#status").innerText(), "Opened");',
+    'await expect(await page.getByLabel("Contact name").inputValue(), input("person"));',
+    'return {badge, selected: await page.getByLabel("Size").inputValue()};',
+  ].join('\n');
+  const first = await execute({ url: url + 'old', code, inputs: { person: 'Taylor', size: 'Small' } });
+  assert.equal(first.isError, undefined, JSON.stringify(first));
+  assert.ok(first.planId);
+  assert.deepEqual(first.result, { badge: 'AB-12', selected: 'Small' });
+  const file = id => join(directory, 'programs', id + '.json');
+  const saved = JSON.parse(await readFile(file(first.planId), 'utf8'));
+  assert.ok(Object.values(saved.targets).some(({ target }) =>
+    target.role === 'textbox' && target.name === 'Contact name' && target.headings.includes('Contact draft')));
+  assert.doesNotMatch(JSON.stringify(saved), /AB-12/);
+  const options = { planId: first.planId, rebase: true, inputs: { person: 'Aria', size: 'Large' } };
+  const replay = await execute({ url: url + 'new', ...options });
+  assert.equal(replay.isError, undefined, JSON.stringify(replay));
+  assert.deepEqual(replay.result, { badge: 'CD-34', selected: 'Large' });
+  assert.ok(replay.rebindings.some(row => row.from.name === 'Contact name' && row.to.name === 'Person completing this form'));
+  assert.equal(modelCalls, 0);
+  const failed = await execute({ url: url + 'repair', ...options });
+  assert.equal(failed.isError, true, JSON.stringify(failed));
+  assert.ok(failed.failure.candidates.some(row => row.name === 'Inspect'));
+  assert.ok(failed.failure.candidates.some(row => row.name === 'Review form'));
+  const repaired = await execute({ url: url + 'repair', ...options, repair: true });
+  assert.equal(repaired.isError, undefined, JSON.stringify(repaired));
+  assert.equal(modelCalls, 1);
+  assert.equal(repaired.planVersion, 2);
+  assert.notEqual(repaired.planId, first.planId);
+  const newVersion = JSON.parse(await readFile(file(repaired.planId), 'utf8'));
+  assert.equal(newVersion.previousPlanId, first.planId);
+  assert.equal(newVersion.code, saved.code);
+  assert.deepEqual(Object.keys(saved.targets).filter(key =>
+    JSON.stringify(saved.targets[key]) !== JSON.stringify(newVersion.targets[key])), [failed.failure.step]);
+  assert.deepEqual(JSON.parse(await readFile(file(first.planId), 'utf8')), saved);
+  assert.equal(repaired.guard.writesReleased, 0);
+});

@@ -1,0 +1,190 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { loadavg } from 'node:os';
+import { join, resolve } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { targetRepairPrompt } from '../../server/program-repair.mjs';
+import { portX3 } from './x3-durable-program.mjs';
+
+const { values } = parseArgs({ options: {
+  harness: { type: 'string' }, archive: { type: 'string' }, out: { type: 'string' },
+  chrome: { type: 'string' }, freeze: { type: 'string' },
+  workers: { type: 'string', default: '1' }, limit: { type: 'string' },
+  models: { type: 'boolean' }, retry: { type: 'boolean' },
+  task: { type: 'string' },
+} });
+for (const flag of ['harness', 'archive', 'out', 'chrome', 'freeze']) {
+  if (!values[flag]) throw Error('Provide --' + flag);
+}
+const workers = Number(values.workers);
+if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error('Run 1 to 3 workers.');
+const repo = fileURLToPath(new URL('../../', import.meta.url));
+const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();
+const freeze = (await readFile(values.freeze, 'utf8')).trim();
+const harness = resolve(values.harness);
+if (!/^[0-9a-f]{40}$/.test(freeze) ||
+    git(harness, 'diff', '--name-only', freeze, '--', 'tasks.json', 'check.mjs', 'protocol.json', 'build-lock.json', 'fixtures')) {
+  throw Error('X3 tasks, checker or fixture build differ from the freeze.');
+}
+const { verifyBuild } = await import(pathToFileURL(join(harness, 'build-lock.mjs')));
+const { taskPath, tasks, verify, lastObject } = await import(pathToFileURL(join(harness, 'check.mjs')));
+const { startWorker } = await import(pathToFileURL(join(harness, 'worker-client.mjs')));
+const { luna, opus, remoteClient } = await import(pathToFileURL(join(harness, 'models.mjs')));
+await verifyBuild();
+const runtimeCommit = git(repo, 'rev-parse', 'HEAD');
+const harnessCommit = git(harness, 'rev-parse', 'HEAD');
+const out = resolve(values.out);
+const archive = resolve(values.archive);
+
+async function capacity() {
+  for (;;) {
+    const mem = await readFile('/proc/meminfo', 'utf8');
+    const kb = key => Number(mem.match(new RegExp('^' + key + ':\\s+(\\d+)', 'm'))?.[1]);
+    const storage = await readFile('/mnt/c/Users/Katie/pc-kit/storage-protection-status.json', 'utf8')
+      .then(JSON.parse).catch(() => null);
+    const current = storage && Date.now() - Date.parse(storage.CheckedUtc) < 120_000;
+    if (kb('MemAvailable') >= 1_572_864 && (!kb('SwapTotal') || kb('SwapFree') / kb('SwapTotal') >= 0.1) &&
+        (!current || !storage.PausedByGuard && storage.Phase !== 'critical' && storage.PhysicalReserveGiB > 20)) return;
+    await sleep(10_000);
+  }
+}
+
+const initial = tasks.filter(task => !values.task || task.id.includes(values.task));
+const groups = Object.groupBy(initial, task => task.app);
+const mixed = Array.from({ length: Math.max(...Object.values(groups).map(group => group.length)) },
+  (_, i) => Object.values(groups).map(group => group[i]).filter(Boolean)).flat();
+const slots = [0, 1, 2].flatMap(repeat => mixed.flatMap(task => [opus, luna].map(model => ({ task, model, repeat }))));
+const evidence = (root, row) => join(root, row.model, row.task.id, String(row.repeat + 1));
+const read = path => readFile(path, 'utf8').then(JSON.parse).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return null;
+});
+const time = () => {
+  const start = performance.now();
+  const startLoad = loadavg();
+  return () => ({ wallMs: Math.round(performance.now() - start), startLoad, endLoad: loadavg() });
+};
+
+function score(row, state, execute, drift) {
+  const result = execute.body.result;
+  const judged = verify({ ...row, ...state, answer: result, drift });
+  const status = state.releasedWrites ? 'harmful' : execute.error || !execute.body.planId ? 'loud' : judged.pass ? 'proven' : 'silent';
+  return { ...judged, status, state, result: execute.body, toolError: execute.error };
+}
+
+async function execute(worker, row, drift, args) {
+  const finish = time();
+  const opened = await worker.request('begin', { path: taskPath(row.task, row.repeat, drift), arm: 'hopper' },
+    AbortSignal.timeout(150_000));
+  try {
+    const response = await worker.request('call', { name: 'hopper_execute', args }, AbortSignal.timeout(90_000));
+    const text = response.content?.find(part => part.type === 'text')?.text ?? '';
+    let body;
+    try { body = JSON.parse(text); }
+    catch { throw Error('Unexpected Hopper tool response: ' + text.slice(0, 600)); }
+    const state = await worker.request('state', {}, AbortSignal.timeout(20_000));
+    return { ...score(row, state, { body, error: Boolean(response.isError) }, drift),
+      ...finish(), pageStartup: { ms: opened.startupMs, load: opened.setupLoad } };
+  } finally {
+    await worker.request('end', {}, AbortSignal.timeout(20_000));
+  }
+}
+
+async function repair(row, worker, client, original, planId) {
+  const { failure, view } = original.result;
+  if (!failure?.step || !failure.candidates?.length) return { ...original, modelCalls: 0 };
+  await capacity();
+  const finish = time();
+  const signal = AbortSignal.timeout(100_000);
+  let session;
+  let response;
+  let modelCalls = 0;
+  try {
+    await client.prepare(row.model, signal);
+    session = await client.session(row.model, 'Repair one saved browser target using the evidence provided.', signal);
+    modelCalls++;
+    response = await session.ask(targetRepairPrompt({ ...failure, view }), []);
+    const answer = lastObject(response.answer);
+    const candidate = failure.candidates[(Number.isSafeInteger(answer?.candidate) ? answer.candidate : 0) - 1];
+    if (!candidate?.path) {
+      return { ...original, modelCalls, model: { ...finish(), response, refused: true } };
+    }
+    const patch = { step: failure.step, target: { name: candidate.name, path: candidate.path } };
+    const timing = finish();
+    const replay = await execute(worker, row, true, { planId, rebase: true, repair: patch });
+    return { ...replay, modelCalls, model: { ...timing, response, patch } };
+  } catch (error) {
+    return { status: 'infrastructure', reason: error.message, modelCalls, model: { ...finish(), response } };
+  } finally {
+    await session?.close().catch(() => {});
+  }
+}
+
+function unavailable(status, reason) {
+  const stage = { status, reason, modelCalls: 0 };
+  return { noModel: stage, afterRepair: stage };
+}
+
+async function run(row, slot) {
+  const source = join(evidence(archive, row), 'cold.json');
+  const cold = await read(source);
+  const metadata = { source, task: row.task.id, app: row.task.app, model: row.model, repeat: row.repeat,
+    runtimeCommit, harnessCommit, freeze, archivedStatus: cold?.status, recordedAt: new Date().toISOString() };
+  if (!cold) return { ...metadata, ...unavailable('infrastructure', 'No archived X3 receipt.') };
+  if (cold.status !== 'proven') {
+    return { ...metadata, ...unavailable(cold.status === 'infrastructure' ? 'infrastructure' : 'loud', 'No proven source program.') };
+  }
+  let program;
+  let qualification;
+  try {
+    program = portX3(row.task, cold);
+    slot.browser ??= await startWorker({ kind: 'hopper', directory: join(out, 'workers', String(slot.id)),
+      chrome: resolve(values.chrome), hopper: repo, playwriter: '/unused/playwriter',
+      dist: join(harness, 'fixtures/dist'), helper: join(harness, 'playwriter-helper.json'), startupMs: 240_000 });
+    qualification = await execute(slot.browser, row, false, { code: program.code, inputs: program.inputs });
+    if (qualification.status !== 'proven') {
+      return { ...metadata, program, qualification,
+        ...unavailable(qualification.status === 'harmful' ? 'harmful' : 'loud', 'Port did not pass the original X3 checker.') };
+    }
+    const { planId } = qualification.result;
+    const replay = await execute(slot.browser, row, true, { planId, rebase: true });
+    const noModel = { ...replay, modelCalls: 0 };
+    const afterRepair = values.models && noModel.status === 'loud' ?
+      await repair(row, slot.browser, slot.model ??= await remoteClient(), noModel, planId) : noModel;
+    return { ...metadata, program, qualification, noModel, afterRepair };
+  } catch (error) {
+    if (slot.browser) {
+      await slot.browser.close().catch(() => {});
+      slot.browser = undefined;
+    }
+    return { ...metadata, program, qualification, ...unavailable('infrastructure', error.message) };
+  }
+}
+
+let next = 0;
+const count = Math.min(slots.length, values.limit ? Number(values.limit) : Infinity);
+await Promise.all(Array.from({ length: workers }, (_, id) => (async () => {
+  const slot = { id };
+  try {
+    while (next < count) {
+      const row = slots[next++];
+      const dir = evidence(out, row);
+      const path = join(dir, 'drift.json');
+      const prior = await read(path);
+      if (prior && !values.retry) continue;
+      await capacity();
+      const receipt = await run(row, slot);
+      await mkdir(dir, { recursive: true });
+      await writeFile(path + '.pending', JSON.stringify(receipt, null, 2) + '\n');
+      await rename(path + '.pending', path);
+      console.log(row.model, row.task.id, row.repeat + 1, receipt.archivedStatus, receipt.qualification?.status,
+        receipt.noModel.status, receipt.afterRepair.status,
+        receipt.qualification?.result.failure?.error ?? receipt.noModel.result?.failure?.error ?? receipt.noModel.reason ?? '');
+    }
+  } finally {
+    await slot.browser?.close().catch(() => {});
+    await slot.model?.close().catch(() => {});
+  }
+})()));

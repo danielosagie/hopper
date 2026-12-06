@@ -56,7 +56,15 @@ return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 - `fill`, `choose`, `check`, `date` and `upload` use Hopper's typed edits and field read-back. `upload` accepts a synthetic fixture name and optional `resume` or `photo` key. `goTo(url)` uses the navigation guard.
 - `settle()` waits for the DOM, finite animations and requests to settle. `expect(actual, expected, label)` compares two values. The helpers also work as methods on `hopper`.
 
-The reply gives each executed statement's location, execution count and operations. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Replay runs the program from its original starting URL and checks its assertions again. Independent task completion checks can still score the outcome.
+The reply gives each executed statement's location, execution count and operations. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Independent task completion checks can still score the outcome.
+
+### Replay a saved program
+
+Supply task values in the request's `inputs` object, for example `{"size":"Large"}`. The program reads each key with `input(name)`. Read changing page values in the program and use the returned data in subsequent actions.
+
+Call `hopper_execute` with the `planId` and a fresh session or starting URL. Optional `inputs` override the saved values. Pass `rebase: true` for a revised URL on the same origin. Replay checks its assertions again. It resolves recorded targets using role, accessible name, visible label, nearby headings and sibling position. The `rebindings` field records each changed target. If there is no clear match, Hopper stops at that operation and returns the candidates and current view.
+
+Set `repair: true` to use the configured model for one target repair. A caller can also submit `repair: { step, target: { name, path } }` using a candidate from the failure receipt. Start a fresh session for that request. A successful repaired replay saves a new `planId` and increments `planVersion`. Both versions remain available.
 
 Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations, 512 distinct statement receipts and 100,000 statement executions. Await browser calls before returning.
 

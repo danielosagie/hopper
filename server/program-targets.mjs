@@ -50,7 +50,14 @@ export function describeTarget(view, node) {
   const identity = Object.fromEntries(['id', 'name', 'type', 'data-testid', 'placeholder'].filter(key =>
     attrs[key] && (key !== 'id' || /^[a-z][\w-]*$/i.test(attrs.id) && !/^(?:mui-|radix-|headlessui-|react-select-|r\d+$)/i.test(attrs.id)))
     .map(key => [key, clip(attrs[key])]));
-  return { role: node.programAccessibility?.role || role, name, label, headings: headingsNear(node), position, tag,
+  const context = [];
+  if ('aria-expanded' in attrs && 'aria-controls' in attrs) context.push('expandable');
+  if (attrs['aria-haspopup']) context.push('popup:' + attrs['aria-haspopup']);
+  for (const ancestor of parents(node.parent)) {
+    if (['th', 'legend', 'summary', 'dt', 'dd'].includes(ancestor.tag)) context.push(ancestor.tag);
+    if (context.length >= 4) break;
+  }
+  return { role: node.programAccessibility?.role || role, name, label, headings: headingsNear(node), position, tag, context,
     frame: node.frameSlot ?? '0:0', path: observedPath(node), identity };
 }
 
@@ -78,18 +85,21 @@ function score(saved, candidate) {
   const samePath = Boolean(saved.path && candidate.path === saved.path);
   const position = saved.tag === candidate.tag && saved.position === candidate.position;
   const semantic = Math.max(name, label);
-  // Position helps order candidates. It can't establish identity on its own.
+  const sameContext = saved.context?.length && saved.context.join('|') === candidate.context.join('|');
+  const sameTag = saved.tag === candidate.tag;
+  const unnamed = !saved.name && !saved.label && !candidate.name && !candidate.label;
   const supported = semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
-    saved.tag === candidate.tag && samePath && nearby && semantic >= 0.2;
+    sameTag && samePath && (unnamed || nearby && (sameContext || semantic >= 0.2));
   return { supported, score: Math.round(semantic * 48) + anchors * 30 +
-    Math.min(nearby, 2) * 9 + (samePath ? 8 : 0) + (position ? 3 : 0) + (saved.tag === candidate.tag ? 3 : 0) };
+    Math.min(nearby, 2) * 9 + (samePath ? 8 : 0) + (position ? 3 : 0) +
+    (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }
 
 export function replayTarget(view, saved, patch) {
-  const sameFrame = [...view.nodes.values()].filter(node => (node.frameSlot ?? '0:0') === saved.frame);
-  const rows = sameFrame.map(node => ({ node, target: describeTarget(view, node) }))
-    .filter(({ target }) => target.role === saved.role && (!saved.identity.type || !target.identity.type ||
-      saved.identity.type === target.identity.type))
+  const rows = [...view.nodes].filter(([ref, node]) => (node.frameSlot ?? '0:0') === saved.frame &&
+    (node.programAccessibility?.role || roleOf(node, view.entries.get(ref))) === saved.role &&
+    (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type))
+    .map(([, node]) => ({ node, target: describeTarget(view, node) }))
     .map(row => ({ ...row, ...score(saved, row.target) })).sort((a, b) => b.score - a.score);
   const [best, runnerUp] = rows;
   const candidates = rows.slice(0, 12).map(({ node, target, score }) => ({ ref: refOf(node), ...target, score }));
