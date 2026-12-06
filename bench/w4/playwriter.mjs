@@ -71,11 +71,15 @@ try {
   relay = spawn(process.execPath, ['--input-type=module', '-e', script], { cwd: directory, stdio: ['ignore', 'pipe', 'inherit'] });
   const lines = createInterface({ input: relay.stdout })[Symbol.asyncIterator]();
   if ((await lines.next()).value !== 'ready') throw Error('The private Playwriter relay failed to start.');
+  const relayUrl = 'http://127.0.0.1:' + relayPort;
+  const version = await fetch(relayUrl + '/version', { signal: AbortSignal.timeout(120_000) });
+  if (!version.ok) throw Error('The private Playwriter relay did not return its version.');
+  await version.text();
   stage = 'MCP initialize';
   const setupOptions = { timeout: 240_000 };
   mcp = new Client({ name: 'hopper-fixture-comparison', version: '1.0.0' });
   await mcp.connect(new StdioClientTransport({ command: process.execPath,
-    args: [join(root, 'bin.js'), '--host', 'http://127.0.0.1:' + relayPort], cwd: directory, stderr: 'inherit',
+    args: [join(root, 'bin.js'), '--host', relayUrl], cwd: directory, stderr: 'inherit',
     env: { NODE_DISABLE_COMPILE_CACHE: '1' } }), setupOptions);
   stage = 'MCP session_new';
   const opened = await mcp.callTool({ name: 'session_new', arguments: { direct: browserEndpoint, tabGroup: 'dispatch' } }, undefined, setupOptions);
