@@ -15,6 +15,13 @@
   "demo": {
     "id": "evening-route",
     "task": "Draft a dispatch with reference Lantern 742 for Harbor Yard. Include the route map, open the preview, and leave it open. Never send it. Reply CONFIRMED if complete.",
+    "caption": "Draft Lantern 742 for Harbor Yard, include the route map, and open the preview without sending.",
     "state": { "reference": "Lantern 742", "depot": "harbor", "map": true, "preview": true }
+  },
+  "demoDraft": {
+    "id": "cedar-draft",
+    "task": "Draft a dispatch with reference Cedar 518 for West Pier and include the route map. Leave the draft open without advancing or sending it. Reply CONFIRMED if complete.",
+    "caption": "Draft Cedar 518 for West Pier, include the route map, and leave the draft open.",
+    "state": { "reference": "Cedar 518", "depot": "west", "map": true, "preview": false, "priority": "normal", "date": "", "note": "" }
   }
 }

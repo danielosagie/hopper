@@ -6,14 +6,14 @@ import { hopperToolCall } from '../../cli/mcp.mjs';
 import { connect } from '../../cli/runtime.mjs';
 import { playwrightBrowser } from '../../server/browser-adapter.mjs';
 import { startServer } from '../../server/index.mjs';
-import { evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
+import { demos, evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
 import { startCapture, startDisplay } from './capture.mjs';
 
 const { values } = parseArgs({ options: { model: { type: 'string' }, out: { type: 'string' },
   task: { type: 'string' }, record: { type: 'boolean' } } });
 if (!values.model || !values.out) throw Error('Use --model PROVIDER:MODEL and --out DIR.');
 
-const selected = values.task ? [...tasks.smoke, tasks.demo].filter(task => task.id === values.task) : tasks.smoke;
+const selected = values.task ? [...tasks.smoke, ...demos].filter(task => task.id === values.task) : tasks.smoke;
 if (!selected.length) throw Error('Unknown fixture task ' + values.task);
 if (values.record && selected.length !== 1) throw Error('Record one task per invocation.');
 const directory = join(values.out, 'state');

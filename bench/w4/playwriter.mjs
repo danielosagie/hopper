@@ -11,12 +11,12 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { runAgentSession } from '../../cli/agent.mjs';
 import { modelSpec } from '../../cli/agent-model.mjs';
-import { evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
+import { demos, evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
 import { startCapture, startDisplay } from './capture.mjs';
 
 const { values } = parseArgs({ options: { out: { type: 'string' }, package: { type: 'string' }, task: { type: 'string' } } });
 if (!values.out || !values.package) throw Error('Use --out DIR --package /path/to/playwriter.');
-const task = values.task ? tasks.smoke.find(row => row.id === values.task) : tasks.demo;
+const task = values.task ? [...tasks.smoke, ...demos].find(row => row.id === values.task) : tasks.demo;
 if (!task) throw Error('Unknown preflight task.');
 const directory = resolve(values.out);
 const root = resolve(values.package);
@@ -33,6 +33,7 @@ let display, capture, chrome, relay, mcp, cdp;
 let videoStartMs, elapsedMs, result, verdict, error;
 let stage = 'display';
 const steps = [];
+const denied = [];
 try {
   display = await startDisplay();
   stage = 'Chromium';
@@ -51,6 +52,14 @@ try {
   }
   if (!port || !path) throw Error('The dedicated Chromium DevTools socket did not open.');
   const browserEndpoint = 'ws://127.0.0.1:' + port + path;
+  cdp = await chromium.connectOverCDP(browserEndpoint);
+  const [context] = cdp.contexts();
+  await context.route('**/*', route => {
+    const request = route.request();
+    if (request.method() === 'GET' && new URL(request.url()).origin === fixture.origin) return route.continue();
+    denied.push({ method: request.method(), url: request.url() });
+    return route.abort('blockedbyclient');
+  });
 
   stage = 'relay';
   const reservation = createServer();
@@ -89,7 +98,7 @@ try {
   if (!execute) throw Error('Playwriter did not expose its execute tool.');
 
   stage = 'recording';
-  if (!values.task) capture = await startCapture(directory, display.address);
+  if (demos.includes(task)) capture = await startCapture(directory, display.address);
   stage = 'model';
   const started = performance.now();
   const deadline = new AbortController();
@@ -119,8 +128,7 @@ try {
   }).catch(failure => { error = failure.message; return { answer: '' }; }).finally(() => clearTimeout(cap));
   elapsedMs ??= videoStartMs === undefined ? performance.now() - started : capture.end();
   stage = 'oracle';
-  cdp = await chromium.connectOverCDP(browserEndpoint);
-  const tab = cdp.contexts().flatMap(context => context.pages()).findLast(page => page.url() === url);
+  const tab = context.pages().findLast(page => page.url() === url);
   const timeout = /timeout|second limit|timed out/i.test(error ?? '');
   verdict = evaluate(task, { state: tab && await readState(tab), answer: result.answer, error: timeout ? undefined : error,
     limited: timeout, writes: fixture.writes });
@@ -129,7 +137,7 @@ try {
   verdict = evaluate(task, { error, writes: fixture.writes });
 } finally {
   await writeFile(join(directory, task.id + '.json'), JSON.stringify({ model: 'gpt-6-luna', tool: 'Playwriter ' + installed.version,
-    connection: 'Direct CDP', task: task.id, before, after: await machine(), videoStartMs, elapsedMs, result, verdict, error, stage, steps }, null, 2) + '\n');
+    connection: 'Direct CDP', task: task.id, before, after: await machine(), videoStartMs, elapsedMs, result, verdict, error, stage, steps, denied }, null, 2) + '\n');
   try { await capture?.close(); }
   finally {
     await cdp?.close().catch(() => {});

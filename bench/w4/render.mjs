@@ -2,15 +2,17 @@ import { execFile } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { machine, tasks } from './fixture.mjs';
+import { demos, machine, tasks } from './fixture.mjs';
 
-const [working = 'w4-runs/demo'] = process.argv.slice(2);
+const [working = 'w4-runs/demo', taskId = tasks.demo.id] = process.argv.slice(2);
+const task = demos.find(candidate => candidate.id === taskId);
+if (!task) throw Error('Unknown demo task ' + taskId);
 const root = resolve(working);
 const panels = [
   ['hopper-luna', 'Hopper / Luna'],
   ['playwriter-luna', 'Playwriter / Luna'],
   ['hopper-opus', 'Hopper / Opus 5.5'],
-  ['hopper-local', 'Hopper / Qwen3 4B'],
+  ['hopper-local', 'Hopper / local model'],
 ];
 const seconds = ms => (ms / 1000).toFixed(3);
 const run = promisify(execFile);
@@ -19,9 +21,11 @@ const filters = [];
 let longest = 0;
 const before = await machine();
 await mkdir(root, { recursive: true });
-for (const [index, [directory, label]] of panels.entries()) {
+for (const [index, [directory, panelLabel]] of panels.entries()) {
   const source = join(root, directory);
-  const receipt = JSON.parse(await readFile(join(source, tasks.demo.id + '.json'), 'utf8'));
+  const receipt = JSON.parse(await readFile(join(source, taskId + '.json'), 'utf8'));
+  const label = directory === 'hopper-local' ? `Hopper / ${receipt.model === 'local:holo31-4b' ? 'Holo3.1 4B' : 'Qwen3 4B'}` : panelLabel;
+  if ((receipt.taskId ?? receipt.task) !== taskId) throw Error('Wrong task recording for ' + label);
   if (!Number.isFinite(receipt.videoStartMs) || !Number.isFinite(receipt.elapsedMs)) throw Error('Missing recording timing for ' + label);
   longest = Math.max(longest, receipt.elapsedMs);
   inputs.push('-ss', seconds(receipt.videoStartMs), '-i', join(source, 'raw.mp4'));
@@ -39,7 +43,7 @@ const duration = Number(seconds(longest + 3_000));
 if (duration >= 90) throw Error('The source runs exceed the 90 second video limit.');
 const title = join(root, 'title.txt');
 await writeFile(title, 'Dispatch desk   /   One unseen task, four isolated browsers\n' +
-  'Draft Lantern 742 for Harbor Yard, include the route map, and open the preview without sending.');
+  task.caption);
 filters.push(`[p0][p1][p2][p3]xstack=inputs=4:layout=0_0|960_0|0_540|960_540,` +
   `pad=1920:1168:0:88:color=0x172139,drawtext=font=DejaVu Sans:fontcolor=white:fontsize=24:x=20:y=14:line_spacing=8:textfile=${title}[out]`);
 const video = join(root, 'hopper-demo.mp4');
