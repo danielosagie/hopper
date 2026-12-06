@@ -6,7 +6,7 @@ import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
 import { locatorEdits, locatorError, locatorPaths, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
-import { roleOf, targetName } from '../src/mcp-targets.mjs';
+import { refOf, roleOf, targetName } from '../src/mcp-targets.mjs';
 
 const timeout = 4500;
 const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',

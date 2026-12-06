@@ -104,7 +104,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   let upgrades = 0;
   const origin = createServer((request, response) => {
     requests.push([request.method, request.url]);
-    response.setHeader('Content-Type', 'text/html');
+    response.setHeader('Content-Type', 'text/html; charset=utf-8');
     if (request.url === '/frame') {
       return response.end('<label>Badge <input placeholder="Type badge"></label><button type="button" ' +
         'onclick="document.querySelector(\'output\').hidden = false">Preview badge</button><output hidden>Badge ready</output>');
