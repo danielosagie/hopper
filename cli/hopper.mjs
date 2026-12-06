@@ -6,9 +6,11 @@ import { parseArgs } from 'node:util';
 import { createHopperClient } from '../sdk/index.mjs';
 import { HttpError, publicError, issue } from '../server/errors.mjs';
 import { defaultDirectory, port } from '../server/config.mjs';
+import { browserShellUsage, idPattern, isBrowserShellCommand } from './browser-shell.mjs';
 
 const usage = `Usage
   hopper
+${browserShellUsage({ singleStep: process.env.HOPPER_SHELL_SINGLE_STEP === '1' })}
   hopper see <url>
   hopper act <sessionId> --intents file.json
   hopper run <goal> --url URL [--data file.json]
@@ -30,7 +32,9 @@ const usage = `Usage
   hopper task answer <id> <answers.json>
   hopper runs [--limit N]
 
-HOPPER_HOME sets the state directory. HOPPER_URL sets the client address.
+The offline browser shell starts a local daemon on Linux and keeps its browser
+session until you close it. Run hopper <command> --help for command details.
+HOPPER_HOME sets the state directory. HOPPER_URL sets the service client address.
 By default Hopper uses rules and cached mappings. Optional models can help with
 unfamiliar field bindings. A loopback model can also interpret new page layouts
 and navigation goals. The browser still checks every action and value.`;
@@ -67,6 +71,12 @@ function printFailure(error) {
 async function main() {
   const [command = 'serve', ...args] = process.argv.slice(2);
   if (command === '--help' || command === '-h') return console.log(usage);
+  const legacyFill = command === 'fill' && (!idPattern.test(args[0] ?? '') || args.length !== 2) &&
+    args.some(arg => arg === '--data' || arg.startsWith('--data='));
+  if (isBrowserShellCommand(command) && !legacyFill) {
+    const { runBrowserShell } = await import('./browser-shell-transport.mjs');
+    return runBrowserShell(command, args);
+  }
   if (command === 'model' && args.length === 1 && args[0] === 'pull') {
     const { pullModel } = await import('./model.mjs');
     console.log(await pullModel());
