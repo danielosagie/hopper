@@ -85,5 +85,5 @@ try {
 } finally {
   await server?.close();
   await fixture.close();
-  display?.close();
+  await display?.close();
 }

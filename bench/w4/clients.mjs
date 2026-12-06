@@ -22,7 +22,7 @@ const command = values.local ? process.execPath : 'npm';
 const args = values.local ? [fileURLToPath(new URL('../../cli/hopper.mjs', import.meta.url))] :
   ['exec', '--yes', '--package=git+https://github.com/danielosagie/hopper.git#' + values.ref, '--', 'hopper'];
 args.push('mcp', '--offline', '--no-model');
-const config = { mcpServers: { hopper: { command, args } } };
+const config = { mcpServers: { hopper: { command, args, env: { NODE_DISABLE_COMPILE_CACHE: '1' } } } };
 const configPath = join(cwd, '.mcp.json');
 await writeFile(configPath, JSON.stringify(config, null, 2) + '\n');
 const model = client === 'codex' ? 'gpt-6-luna' : 'claude-opus-5-5';
@@ -30,6 +30,7 @@ const params = client === 'codex' ? ['exec', '--json', '--ephemeral', '--skip-gi
   '-s', 'read-only', '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps', '--disable', 'plugins',
   '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
   '-c', 'mcp_servers.hopper.command=' + JSON.stringify(command), '-c', 'mcp_servers.hopper.args=' + JSON.stringify(args),
+  '-c', 'mcp_servers.hopper.env.NODE_DISABLE_COMPILE_CACHE="1"',
   '-c', 'mcp_servers.hopper.startup_timeout_sec=300', '-c', 'mcp_servers.hopper.required=true',
   '-c', 'mcp_servers.hopper.default_tools_approval_mode="approve"', '-m', model, '-'] :
   ['-p', '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', configPath,

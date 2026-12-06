@@ -7,7 +7,7 @@ Hopper compiles browser pages into readable text and numbered controls for agent
 Use Node.js 22.13 or later and Git access to this private repository. Run this from any directory to install Hopper and start its MCP server with managed Chromium.
 
 ```bash
-npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- hopper mcp --offline --no-model --eager
+NODE_DISABLE_COMPILE_CACHE=1 npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- hopper mcp --offline --no-model --eager
 ```
 
 The first launch downloads Chromium. Press Ctrl-C once the server prints the dashboard address. Claude Code and Codex start their own copy when you connect them.
@@ -21,7 +21,8 @@ In Claude Code, save this as `.mcp.json` in your project. Approve the project MC
   "mcpServers": {
     "hopper": {
       "command": "npm",
-      "args": ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
+      "args": ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"],
+      "env": { "NODE_DISABLE_COMPILE_CACHE": "1" }
     }
   }
 }
@@ -34,6 +35,7 @@ In Codex, add this to `~/.codex/config.toml`.
 command = "npm"
 args = ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
 startup_timeout_sec = 300
+env = { NODE_DISABLE_COMPILE_CACHE = "1" }
 ```
 
 Restart your client and ask it to open `https://fixture.invalid/dispatch` with Hopper and find the serial number for Field Compass. The expected answer is `FC-217`.
@@ -43,7 +45,7 @@ Restart your client and ask it to open `https://fixture.invalid/dispatch` with H
 This example uses the Anthropic Messages API. Set `ANTHROPIC_API_KEY` in your environment first.
 
 ```bash
-npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- \
+NODE_DISABLE_COMPILE_CACHE=1 npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- \
   hopper agent --model anthropic:claude-opus-5-5 --offline \
   --url https://fixture.invalid/dispatch 'Find the serial number for Field Compass.'
 ```

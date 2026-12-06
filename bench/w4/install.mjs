@@ -10,7 +10,7 @@ const [ref = 'master', receipt = 'w4-runs/install.json'] = process.argv.slice(2)
 const directory = await mkdtemp(join(tmpdir(), 'hopper-clean-install-'));
 const cwd = join(directory, 'project');
 await mkdir(cwd);
-const command = ['npm', 'exec', '--yes', '--package=git+https://github.com/danielosagie/hopper.git#' + ref,
+const command = ['env', 'NODE_DISABLE_COMPILE_CACHE=1', 'npm', 'exec', '--yes', '--package=git+https://github.com/danielosagie/hopper.git#' + ref,
   '--', 'hopper', 'mcp', '--offline', '--no-model', '--eager'];
 const before = await machine();
 if (before.availableMiB < 1536 || before.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
@@ -57,7 +57,8 @@ try {
   const stopped = setTimeout(stop, 10_000);
   const status = await done.catch(failure => [null, failure.message]);
   clearTimeout(stopped);
-  const output = { ref, command, cwd, startupMs, setup, tools, firstTool, error, status, stderr, before, after: await machine() };
+  const output = { ref, command, cwd, startupMs, setup, tools, firstTool, error, status, stderr,
+    runtimeMs: performance.now() - start, before, after: await machine() };
   await writeFile(resolve(receipt), JSON.stringify(output, null, 2) + '\n');
   console.log(JSON.stringify({ ref, startupMs, firstToolMs: firstTool?.ms, status, error }));
 }

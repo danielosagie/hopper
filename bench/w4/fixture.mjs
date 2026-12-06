@@ -8,7 +8,7 @@ export const tasks = JSON.parse(await readFile(new URL('./tasks.json', import.me
 export async function machine() {
   const meminfo = await readFile('/proc/meminfo', 'utf8');
   const amount = name => Number(meminfo.match(new RegExp('^' + name + ':\\s+(\\d+)', 'm'))[1]);
-  return { load: loadavg(), availableMiB: Math.round(amount('MemAvailable') / 1024),
+  return { at: new Date().toISOString(), load: loadavg(), availableMiB: Math.round(amount('MemAvailable') / 1024),
     swapFraction: 1 - amount('SwapFree') / (amount('SwapTotal') || 1) };
 }
 

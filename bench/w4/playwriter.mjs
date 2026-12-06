@@ -113,7 +113,7 @@ try {
     await mcp?.close().catch(() => {});
     relay?.kill('SIGTERM');
     chrome?.kill('SIGTERM');
-    display?.close();
+    await display?.close();
     await fixture.close();
   }
 }

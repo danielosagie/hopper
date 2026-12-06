@@ -3,7 +3,7 @@
 Use Node.js 22.13 or later. The [README](../README.md#quickstart) has the install-and-start command and configurations for Claude Code and Codex. To use the `hopper` command directly, install it on your PATH.
 
 ```bash
-npm install -g git+https://github.com/danielosagie/hopper.git#master
+NODE_DISABLE_COMPILE_CACHE=1 npm install -g git+https://github.com/danielosagie/hopper.git#master
 ```
 
 Hopper downloads managed Chromium on first start. On Linux, if Chromium reports missing system libraries, run `npm exec --package=playwright@1.60.0 -- playwright install-deps chromium`.
