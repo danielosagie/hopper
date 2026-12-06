@@ -12,6 +12,8 @@ Use `see` with the exact open URL and `adapter: "extension"`. Pass the returned 
 
 The default example runs a signed-in fixture in a scratch Chromium profile on Linux. From the checkout, run `npm ci` and `npx playwright install chromium` first. The rehearsal uses Python 3, X11 and libXtst. Without a display, it starts Xvfb with `xvfb-run`. On Debian or Ubuntu, install these prerequisites with `sudo apt-get install python3 libx11-6 libxtst6 xvfb xauth`. The `--live URL` path uses a tab you have already attached and a running service.
 
+For a dry file selection on an attached tab, place the file in `$HOPPER_HOME/approved-files` and pass its basename as the upload value. Set the directory to mode `0700` and the file to `0600`. Hopper reads up to 20 MiB and gives the browser a local file object. The browser can read that file when Hopper runs in WSL and Chrome runs on Windows.
+
 ```bash
 node examples/attach-tab.mjs
 ```

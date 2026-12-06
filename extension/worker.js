@@ -2,8 +2,8 @@ import { attachment, channelSource, fencedHeaders, protectedRead, speculative } 
 import { clickFenceSource, clickOptions } from './click-policy.js';
 import { locationReplaySource } from './offline-location.js';
 import { fixtureEndpoint, fixtureExpression } from './fixture-policy.js';
-import { installFileProof } from './file-policy.js';
-import { mutate } from './dispatch.js';
+import { installFileProof, maxUploadBytes, validUploadName } from './file-policy.js';
+import { guardedAttachment, mutate } from './dispatch.js';
 import { allowBrowsing, attachedRuleIds, clearAllowances, clearAttachedRule, hasProfileFence, installProfileFence, sealDocument, setTabRules } from './network-policy.js';
 import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, validNonce, verify } from './pairing.js';
@@ -402,6 +402,11 @@ async function command(tab, method, params = {}, sessionId, lease) {
   if (method === 'Runtime.callFunctionOn') {
     const fn = params.functionDeclaration;
     if (writeFunctions.has(fn)) {
+      if (fn === guardedAttachment) {
+        const [name, bytes] = params.arguments?.map(arg => arg.value) ?? [];
+        if (!tab.attached || !validUploadName(name) || typeof bytes !== 'string' ||
+            bytes.length > Math.ceil(maxUploadBytes / 3) * 4) throw Error('Select one approved local file.');
+      }
       if (fn === mutate.toString() && params.arguments?.[0]?.value !== 'date') throw Error('Unsupported main-world write.');
       await freezeTab(tab);
     } else if (!readFunctions.has(fn)) throw Error('Unsupported browser function.');
@@ -409,6 +414,7 @@ async function command(tab, method, params = {}, sessionId, lease) {
       arguments: params.arguments?.map(arg => ({ value: arg.value })), returnByValue: true, awaitPromise: true });
   }
   if (method === 'DOM.setFileInputFiles') {
+    if (tab.attached) throw Error('Select an approved attachment by name.');
     if (!Array.isArray(params.files) || params.files.length !== 1 ||
         !['anorha-test.pdf', 'anorha-test.png'].some(name => params.files[0] === tab.fixtureRoot + '/' + name) ||
         !Number.isSafeInteger(params.backendNodeId)) throw Error('Select a synthetic fixture.');

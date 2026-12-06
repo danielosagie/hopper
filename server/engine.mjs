@@ -39,11 +39,11 @@ export function validateData(data, mode, posting = false) {
   }
 }
 
-export function validateIntents(intents) {
+export function validateIntents(intents, attached = false) {
   if (!Array.isArray(intents) || !intents.length || intents.length > 100 || intents.some(intent =>
     !intent || !inputs.has(intent.op) || !Number.isSafeInteger(intent.id) || intent.id < 1 ||
     (intent.op === 'check' ? typeof intent.value !== 'boolean' : !scalar(intent.value)) ||
-    (intent.op === 'upload' && (!fixtureUploads.has(intent.value) ||
+    (intent.op === 'upload' && (!(attached ? validPostingFile(intent.value) : fixtureUploads.has(intent.value)) ||
       !['resume', 'photo'].includes(intent.key))))) {
     throw badRequest('Provide 1 to 100 typed intents with op, id and value. Uploads also need a resume or photo key.');
   }
@@ -138,12 +138,13 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     return session;
   }
 
-  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, posting, postingFiles, admitDocument, admitEntry } = {}) {
+  async function open(url, { request = { method: 'engine', path: 'open' }, runId = randomUUID(), onAcquire, adapter = 'playwright', fixture, posting, postingFiles, admitDocument, admitEntry, readAttachedFile } = {}) {
     const site = describeUrl(url);
     const entry = fixture ? { ...site, approvalFixture: true } : { ...site, ...await resolveEntry(site.url) };
     if (postingFiles) entry.postingFiles = postingFiles;
     if (admitDocument && !entry.html) entry.admitDocument = admitDocument;
     const lease = await pool.acquire({ ...request, url: site.url }, adapter, { fixture, posting });
+    if (lease.target.attached) entry.readAttachedFile = readAttachedFile;
     try {
       if (!lease.target.attached) await admitEntry?.(site.url);
       onAcquire?.();
@@ -211,7 +212,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     },
     gate: gateFor,
     async act(session, intents, onStep, { changedView = false, interactive = false } = {}) {
-      validateIntents(intents);
+      validateIntents(intents, Boolean(session.entry.readAttachedFile));
       const start = clock();
       if (!session.error) await refresh(session);
       const before = session.controls;

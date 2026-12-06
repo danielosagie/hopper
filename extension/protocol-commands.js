@@ -1,4 +1,4 @@
-import { guardedFill, guardedMutation, mutate, readClickCount, readControl, validateMutation, waitForOptions } from './dispatch.js';
+import { guardedAttachment, guardedFill, guardedMutation, mutate, readClickCount, readControl, validateMutation, waitForOptions } from './dispatch.js';
 import { armFile, finishFile, readFiles } from './file-policy.js';
 
 export const gateExpression = `(${(() => ({
@@ -25,4 +25,4 @@ export const readExpressions = new Set([
 ]);
 export const readFunctions = new Set([readClickCount, readControl, waitForOptions, armFile, finishFile, readFiles,
   validateMutation].map(fn => fn.toString()));
-export const writeFunctions = new Set([guardedFill, guardedMutation, mutate.toString()]);
+export const writeFunctions = new Set([guardedAttachment, guardedFill, guardedMutation, mutate.toString()]);

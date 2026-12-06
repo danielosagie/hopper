@@ -1,3 +1,29 @@
+export const maxUploadBytes = 20 * 1024 * 1024;
+
+export const validUploadName = name => typeof name === 'string' &&
+  /^[^./\\\x00-\x1f\x7f][^/\\\x00-\x1f\x7f]{0,179}$/u.test(name);
+
+export function uploadMime(name) {
+  const extension = /\.([a-z0-9]+)$/i.exec(name)?.[1].toLowerCase();
+  const types = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+    avif: 'image/avif', heic: 'image/heic', heif: 'image/heif', bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff',
+    pdf: 'application/pdf', txt: 'text/plain', doc: 'application/msword',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  return Object.hasOwn(types, extension) ? types[extension] : '';
+}
+
+// Use a browser-owned File so that the two processes need no shared filesystem.
+export function attachFile(name, type, encoded, maxBytes) {
+  const binary = atob(encoded);
+  if (!binary.length || binary.length > maxBytes) throw Error('Select a nonempty file of up to 20 MiB.');
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([bytes], name, { type }));
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'files').set.call(this, transfer.files);
+  for (const event of ['input', 'change']) this.dispatchEvent(new Event(event, { bubbles: true, composed: true }));
+}
+
 // Install before page scripts so a change handler cannot hide the original FileList.
 export function installFileProof() {
   const byInput = new WeakMap();

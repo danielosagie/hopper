@@ -15,7 +15,7 @@ import { verificationQueue } from './verification.mjs';
 import { discoverBoard } from './task-boards.mjs';
 import { badRequest, notFound } from './errors.mjs';
 import { approvals, commitIssue, commitProposal, hash, proposalRefusal, screenshotUrl } from './approvals.mjs';
-import { stagePostingFiles } from './posting-files.mjs';
+import { readApprovedFile, stagePostingFiles } from './posting-files.mjs';
 import { postingEndpoint } from './posting-browser.mjs';
 import { interact } from './mcp-session.mjs';
 import { requestTargetRepair } from './program-repair.mjs';
@@ -54,6 +54,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     let started;
     const browserAdapter = page?.interactive && adapter === 'playwright' && !hosted ? 'interactive' : adapter;
     const session = await engine.open(normalized, { request, runId: id, adapter: browserAdapter, fixture, posting, postingFiles, admitEntry: page?.admitEntry,
+      readAttachedFile: name => readApprovedFile(directory, name),
       admitDocument: (page || posting) && adapter === 'playwright' && !hosted && admitNavigation ? url => {
         if (!posting && !readUrl(url, undefined, { allowShoppingPage: browserAdapter === 'interactive' })) {
           throw badRequest('Provide a permitted read-only page URL.');

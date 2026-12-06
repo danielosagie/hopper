@@ -5,7 +5,7 @@ import { realpath } from 'node:fs/promises';
 import { cityLocation, matches, onNode, readControl, variants } from './prove.mjs';
 import { clean, parents, textOf } from './observe.mjs';
 import { looksCommit } from './infer.mjs';
-import { selectDryFile } from './file-proof.mjs';
+import { selectDryFile, selectAttachedFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
 import { pause } from './timing.mjs';
 
@@ -173,11 +173,19 @@ export class Actor {
     if (op === 'upload') {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
-      const staged = this.entry.postingFiles?.get(value);
-      const root = staged ? undefined : await realpath(fixtures);
-      const path = staged?.path ?? join(root, value);
-      if (await realpath(path) !== path) throw Error('Select an approved file.');
-      const { events: fileEvents, ...file } = await selectDryFile(target, path);
+      let selected;
+      if (this.entry.readAttachedFile) {
+        const bytes = await this.entry.readAttachedFile(value).catch(() => undefined);
+        if (!bytes?.length) throw Error('Select a nonempty file from the private approved-files directory.');
+        selected = await selectAttachedFile(target, value, bytes);
+      } else {
+        const staged = this.entry.postingFiles?.get(value);
+        const root = staged ? undefined : await realpath(fixtures);
+        const path = staged?.path ?? join(root, value);
+        if (await realpath(path) !== path) throw Error('Select an approved file.');
+        selected = await selectDryFile(target, path);
+      }
+      const { events: fileEvents, ...file } = selected;
       return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file, fileEvents };
     } else if (op === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');

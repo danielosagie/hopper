@@ -1,6 +1,7 @@
 import { challengeSelector, commitAttrs, commitWords, describeClick } from './click-policy.js';
+import { attachFile, maxUploadBytes, uploadMime } from './file-policy.js';
 
-function validateDispatch(command, value, guard, challengeSelector, describe) {
+function validateDispatch(command, value, guard, challengeSelector, describe, mimeOf) {
   const el = this;
   const attrs = ['id', 'name', 'data-test', 'data-testid', 'data-et-name'];
   const control = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/;
@@ -31,7 +32,7 @@ function validateDispatch(command, value, guard, challengeSelector, describe) {
     if (el.type !== 'file') throw Error('Target is not a file input');
     const accepted = el.accept.toLowerCase().split(',').map(type => type.trim()).filter(Boolean);
     const name = value.toLowerCase();
-    const mime = name.endsWith('.png') ? 'image/png' : name.endsWith('.pdf') ? 'application/pdf' : '';
+    const mime = mimeOf(name);
     if (accepted.length && !accepted.some(type => type.startsWith('.') ? name.endsWith(type) :
       type === mime || type.endsWith('/*') && mime.startsWith(type.slice(0, -1)))) {
       throw Error('File type is outside the input accept list');
@@ -106,10 +107,14 @@ export function mutate(command, value, labels) {
 }
 
 export const validateMutation = 'function(command, value) { (' + validateDispatch +
-  ').call(this, command, value, ' + JSON.stringify([commitWords.source, commitAttrs.source]) + ', ' + JSON.stringify(challengeSelector) + ', ' + describeClick + '); }';
+  ').call(this, command, value, ' + JSON.stringify([commitWords.source, commitAttrs.source]) + ', ' + JSON.stringify(challengeSelector) + ', ' + describeClick + ', ' + uploadMime + '); }';
 export const guardedMutation = `function(command, value, labels) {
   (${validateMutation}).call(this, command, value);
   return (${mutate.toString()}).call(this, command, value, labels);
+}`;
+export const guardedAttachment = `function(name, encoded) {
+  (${validateMutation}).call(this, 'validateUpload', name);
+  return (${attachFile}).call(this, name, (${uploadMime})(name), encoded, ${maxUploadBytes});
 }`;
 export const guardedFill = `async function(command, value, labels) {
   (${guardedMutation}).call(this, command, value, labels);
