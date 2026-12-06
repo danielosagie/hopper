@@ -372,10 +372,12 @@ test('saved locator chains keep replay and repair within the selected section', 
 
 test('saved literal fields can follow values from a previous visible page read', { timeout: 180000 }, async t => {
   const origin = createServer((request, response) => {
-    const value = request.url === '/original' ? 'AB-12' : 'CD-34';
+    const original = request.url === '/original';
+    const value = original ? 'AB-12' : 'CD-34';
+    const disclosure = original ? 'Open roster' : 'Open personnel roster';
     const second = request.url === '/ambiguous' ? '<dt>Badge</dt><dd>EF-56</dd>' : '';
     response.setHeader('Content-Type', 'text/html');
-    response.end('<!doctype html><title>Badge draft</title><main><details><summary>Open roster</summary>' +
+    response.end(`<!doctype html><title>Badge draft</title><main><details><summary>${disclosure}</summary>` +
       `<dl><dt>Badge</dt><dd>${value}</dd>${second}</dl></details><label>Badge <input></label>` +
       '<label>Person <input></label></main>');
   });
@@ -396,7 +398,8 @@ test('saved literal fields can follow values from a previous visible page read',
     return { ...JSON.parse(result.content[0].text), isError: result.isError };
   };
   const original = await execute('/original', { inputs: { value1: 'Taylor' }, code: [
-    'await page.getByText("Open roster").click();',
+    'const [roster] = await find({text:"Open roster", role:"button"});',
+    'await page.getByRef(roster.ref).click();',
     'await see("full");',
     'const person = page.getByLabel("Person", {exact:true});',
     'await person.fill(input("value1"));',
@@ -416,6 +419,7 @@ test('saved literal fields can follow values from a previous visible page read',
   const options = { planId: original.planId, rebase: true, inputs: { value1: 'Morgan' } };
   const replay = await execute('/revised', options);
   assert.deepEqual(replay.result, { badge: 'CD-34', person: 'Morgan' }, JSON.stringify(replay));
+  assert.ok(replay.rebindings.some(({ from, to }) => from.name === 'Open roster' && to.name === 'Open personnel roster'));
   const ambiguous = await execute('/ambiguous', options);
   assert.equal(ambiguous.isError, true, JSON.stringify(ambiguous));
   assert.match(ambiguous.failure.error, /Saved page input.*no unique visible value/);

@@ -202,7 +202,8 @@ export async function executeProgram({ code, browser, current, refresh, controls
     if (name === 'find') {
       const view = current();
       const query = args[0];
-      const rebound = query?.exact && await step.resolve(view, query);
+      const namedRole = query?.role && typeof query.text === 'string' && text(query.text);
+      const rebound = (query?.exact || namedRole) && await step.resolve(view, query);
       if (rebound) {
         const entry = view.entries.get(refOf(rebound));
         if (entry) {
@@ -213,7 +214,9 @@ export async function executeProgram({ code, browser, current, refresh, controls
         }
       }
       const matches = rows(view, controls(), query);
-      if (query?.exact && matches.length === 1) await step.observe(view, view.nodes.get(matches[0].ref), query);
+      if (matches.length === 1 && (query?.exact || namedRole && text(matches[0].label) === namedRole)) {
+        await step.observe(view, view.nodes.get(matches[0].ref), query);
+      }
       return matches;
     }
     if (reads.has(name)) {
