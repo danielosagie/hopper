@@ -298,7 +298,7 @@ async function setup(app) {
   await eventually(() => chromeRules(extensionWorker, 'dynamic').then(rules => rules.length === 0), 'fresh profile has no dynamic rules');
   const fromPopup = mode === 'proof' || mode === 'check' || recordVideo;
   const pairing = await (fromPopup ? pairFromPopup(app, id) : app.context.newPage());
-  if (!fromPopup) await pairing.goto(`chrome-extension://${id}/connect.html?mode=attach&port=${new URL(service.url).port}`);
+  if (!fromPopup) await pairing.goto(`chrome-extension://${id}/connect.html?mode=attach&port=${new URL(service.url).port}`, { waitUntil: 'commit' });
   const code = pairing.getByLabel('Pairing code');
   await code.waitFor();
   const url = await pairing.getByRole('link', { name: 'Open local service' }).getAttribute('href');
