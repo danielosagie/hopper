@@ -7,13 +7,15 @@ import { connect } from '../../cli/runtime.mjs';
 import { playwrightBrowser } from '../../server/browser-adapter.mjs';
 import { startServer } from '../../server/index.mjs';
 import { evaluate, machine, readState, startFixture, tasks } from './fixture.mjs';
+import { startCapture, startDisplay } from './capture.mjs';
 
 const { values } = parseArgs({ options: { model: { type: 'string' }, out: { type: 'string' },
-  task: { type: 'string' }, headed: { type: 'boolean' } } });
+  task: { type: 'string' }, record: { type: 'boolean' } } });
 if (!values.model || !values.out) throw Error('Use --model PROVIDER:MODEL and --out DIR.');
 
 const selected = values.task ? [...tasks.smoke, tasks.demo].filter(task => task.id === values.task) : tasks.smoke;
 if (!selected.length) throw Error('Unknown fixture task ' + values.task);
+if (values.record && selected.length !== 1) throw Error('Record one task per invocation.');
 const directory = join(values.out, 'state');
 await mkdir(values.out, { recursive: true });
 const startupMachine = await machine();
@@ -22,9 +24,15 @@ const startup = performance.now();
 const fixture = await startFixture();
 let server;
 let page;
+let display, capture;
 try {
+  if (values.record) {
+    display = await startDisplay();
+    process.env.DISPLAY = display.address;
+  }
   server = await startServer({ directory, port: 0, maxSessions: 1, migrate: false,
-    browser: () => playwrightBrowser({ headed: values.headed, startupTimeout: 90000,
+    browser: () => playwrightBrowser({ headed: values.record, startupTimeout: 90000,
+      args: values.record ? ['--kiosk', '--window-size=1280,720'] : undefined,
       preparePage({ page: opened }) { page = opened; } }),
     admitNavigation(url) {
       if (new URL(url).origin !== fixture.origin) throw Error('This benchmark uses the loopback dispatch desk only.');
@@ -50,8 +58,12 @@ try {
     };
     try {
       const url = fixture.url(task.id);
+      if (display) capture = await startCapture(values.out, display.address);
+      const videoStartMs = capture?.begin();
       const result = await runAgent({ spec: values.model, task: task.task, url,
-        directory, callTool, finish: () => page && page.url() === url ? readState(page) : null });
+        directory, callTool, timeoutMs: values.record ? 80_000 : undefined,
+        finish: () => page && page.url() === url ? readState(page) : null });
+      const elapsedMs = capture?.end();
       const timeout = result.error && /agent time limit|timeout|timed out/i.test(result.error);
       const verdict = evaluate(task, { state: result.evaluation, answer: result.answer,
         error: result.evaluationError ?? (timeout ? undefined : result.error), limited: timeout || result.status === 'limited',
@@ -59,14 +71,19 @@ try {
       const response = await fetch(server.url + '/v1/runs/' + result.id, { headers: { authorization: 'Bearer ' + token } });
       if (!response.ok) throw Error('Could not read the Hopper receipt.');
       const trace = await response.json();
-      const receipt = { task: task.id, before, after: await machine(), ...result, verdict, toolLoads, steps: trace.steps };
+      const receipt = { task: task.id, before, after: await machine(), ...result, verdict, toolLoads, steps: trace.steps,
+        ...(capture && { videoStartMs, elapsedMs }) };
       await writeFile(join(values.out, task.id + '.json'), JSON.stringify(receipt, null, 2) + '\n');
       console.log(`${task.id} ${verdict.outcome} ${(result.totalMs / 1000).toFixed(2)} s`);
     } finally {
+      if (capture) {
+        try { await capture.close(); } finally { capture = undefined; }
+      }
       await Promise.allSettled([...sessions].map(id => client.api.close(id)));
     }
   }
 } finally {
   await server?.close();
   await fixture.close();
+  display?.close();
 }
