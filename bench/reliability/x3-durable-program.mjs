@@ -45,7 +45,7 @@ function taskInputs(task) {
       disposition: first(text, ['Hold', 'Escalate']), note: quotes[0] };
   }
   if (task.app === 'inventory') {
-    return { item: first(text, ['Cable', 'Lamp', 'Motor', 'Panel', 'Gasket', 'Fixture']),
+    return { item: text.match(/\b(Cable|Lamp|Motor|Panel|Gasket|Fixture) items\b/)?.[1],
       zone: first(text, ['North', 'South', 'East', 'West']),
       condition: first(text, ['Ready', 'Hold', 'Inspect']),
       descending: /\b(?:highest|largest)\b/.test(text) };
