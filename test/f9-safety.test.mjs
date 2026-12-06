@@ -1,6 +1,6 @@
 import { browse } from './support/f19-browse.mjs';
 import assert from 'node:assert/strict';
-import { EventEmitter } from 'node:events';
+import { EventEmitter, once } from 'node:events';
 import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -103,9 +103,11 @@ test('teardown records denied requests when Chromium has already canceled their 
 });
 
 test('bootstrap and teardown classify requests and GraphQL rejects typed data', async t => {
+  const reads = new EventEmitter();
   const site = await origin(t, (req, res) => {
     res.setHeader('Content-Type', req.url === '/form' ? 'text/html' : 'application/json');
     res.end(req.url === '/form' ? postForm : '{}');
+    if (req.method === 'POST' && req.url === '/graphql/safe') reads.emit('safe-read');
   });
   const browser = await playwrightBrowser();
   t.after(() => browser.close());
@@ -125,7 +127,9 @@ test('bootstrap and teardown classify requests and GraphQL rejects typed data', 
         const controls = infer(await target.snapshot(false), new Map());
         const actor = new Actor({ family: 'public' }, new Map(), async () => controls);
         actor.recordValue = target.recordValue;
-        assert.equal((await actor.execute(controls[0], 'email', typed, controls)).verified, true);
+        const readArrived = once(reads, 'safe-read', { signal: AbortSignal.timeout(30_000) });
+        const [write] = await Promise.all([actor.execute(controls[0], 'email', typed, controls), readArrived]);
+        assert.equal(write.verified, true);
       } else assert.ok(field);
     } finally { await target.close(); }
     const audit = await target.audit();
