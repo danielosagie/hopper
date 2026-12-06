@@ -376,7 +376,8 @@ test('saved literal fields can follow values from a previous visible page read',
     const second = request.url === '/ambiguous' ? '<dt>Badge</dt><dd>EF-56</dd>' : '';
     response.setHeader('Content-Type', 'text/html');
     response.end('<!doctype html><title>Badge draft</title><main><details><summary>Open roster</summary>' +
-      `<dl><dt>Badge</dt><dd>${value}</dd>${second}</dl></details><label>Badge <input></label></main>`);
+      `<dl><dt>Badge</dt><dd>${value}</dd>${second}</dl></details><label>Badge <input></label>` +
+      '<label>Person <input></label></main>');
   });
   await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
   const url = 'http://127.0.0.1:' + origin.address().port;
@@ -394,27 +395,31 @@ test('saved literal fields can follow values from a previous visible page read',
     const result = await call({ name: 'hopper_execute', arguments: { ...args, url: url + path } });
     return { ...JSON.parse(result.content[0].text), isError: result.isError };
   };
-  const original = await execute('/original', { code: [
+  const original = await execute('/original', { inputs: { value1: 'Taylor' }, code: [
     'await page.getByText("Open roster").click();',
     'await see("full");',
+    'const person = page.getByLabel("Person", {exact:true});',
+    'await person.fill(input("value1"));',
+    'await expect(person).toHaveValue(input("value1"));',
     'const badge = page.getByLabel("Badge", {exact:true});',
     'await badge.fill("AB-12");',
     'await expect(badge).toHaveValue("AB-12");',
-    'return await badge.inputValue();',
+    'return {badge: await badge.inputValue(), person: await person.inputValue()};',
   ].join('\n') });
   assert.ok(original.planId, JSON.stringify(original));
-  assert.equal(original.result, 'AB-12');
+  assert.deepEqual(original.result, { badge: 'AB-12', person: 'Taylor' });
   const saved = JSON.parse(await readFile(join(directory, 'programs', original.planId + '.json'), 'utf8'));
   assert.doesNotMatch(JSON.stringify(saved), /AB-12/);
   const [name] = Object.keys(saved.pageInputs);
+  assert.notEqual(name, 'value1');
   assert.equal(saved.pageInputs[name].label, 'badge');
-  const options = { planId: original.planId, rebase: true };
+  const options = { planId: original.planId, rebase: true, inputs: { value1: 'Morgan' } };
   const replay = await execute('/revised', options);
-  assert.equal(replay.result, 'CD-34', JSON.stringify(replay));
+  assert.deepEqual(replay.result, { badge: 'CD-34', person: 'Morgan' }, JSON.stringify(replay));
   const ambiguous = await execute('/ambiguous', options);
   assert.equal(ambiguous.isError, true, JSON.stringify(ambiguous));
   assert.match(ambiguous.failure.error, /Saved page input.*no unique visible value/);
-  const override = await execute('/ambiguous', { ...options, inputs: { [name]: 'GH-78' } });
-  assert.equal(override.result, 'GH-78', JSON.stringify(override));
+  const override = await execute('/ambiguous', { ...options, inputs: { ...options.inputs, [name]: 'GH-78' } });
+  assert.deepEqual(override.result, { badge: 'GH-78', person: 'Morgan' }, JSON.stringify(override));
   assert.equal(override.guard.writesReleased, 0);
 });

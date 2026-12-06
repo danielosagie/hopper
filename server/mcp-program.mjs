@@ -75,8 +75,7 @@ function mutationValues({ callee, arguments: args }) {
   return name === 'fillRichText' ? args.slice(0, 2) : [value];
 }
 
-// Give older programs overridable defaults for literal browser values. A
-// program that already names its inputs keeps control of those bindings.
+// Give literal browser values overridable defaults alongside named inputs.
 export function bindLiteralInputs(code, inputs = {}) {
   if (typeof code !== 'string') return { code, inputs };
   const prefix = 'async function program() {\n';
@@ -84,48 +83,59 @@ export function bindLiteralInputs(code, inputs = {}) {
   try { tree = parse(prefix + code + '\n}', { ecmaVersion: 'latest' }); }
   catch { return { code, inputs }; }
   const defaults = { ...inputs };
+  const reserved = new Set(Object.keys(defaults));
   const names = new Map();
   const uses = new Map();
   const replacements = new Map();
+  const mutations = [];
   const expectations = [];
-  let usesInput = false;
+  let unsafeInputReference = false;
   function bind(node, existing = false) {
     if (node?.type !== 'Literal' || !['string', 'number', 'boolean'].includes(typeof node.value)) return;
     let name = names.get(node.value);
     if (!name && existing) return;
     if (!name) {
       let index = names.size + 1;
-      do { name = 'value' + index++; } while (Object.hasOwn(defaults, name));
+      do { name = 'value' + index++; } while (reserved.has(name));
+      reserved.add(name);
       names.set(node.value, name);
       defaults[name] = node.value;
     }
     if (!existing) uses.set(name, (uses.get(name) ?? 0) + 1);
     replacements.set(node.start, { end: node.end, value: 'input(' + JSON.stringify(name) + ')' });
   }
-  function walk(node) {
+  function walk(node, parent) {
     if (typeof node?.type !== 'string') return;
-    if (node.type === 'Identifier' && node.name === 'input') usesInput = true;
+    if (node.type === 'Identifier' && node.name === 'input') {
+      const arg = parent?.type === 'CallExpression' && parent.callee === node && parent.arguments[0];
+      if (arg?.type === 'Literal' && typeof arg.value === 'string') reserved.add(arg.value);
+      else unsafeInputReference = true;
+    }
     if (node.type === 'CallExpression') {
-      for (const value of mutationValues(node)) bind(value);
+      mutations.push(...mutationValues(node));
       if (node.callee.name === 'expect') expectations.push(node.arguments[1]);
       if (node.callee.type === 'MemberExpression' && ['toHaveValue', 'toHaveText', 'toContainText'].includes(node.callee.property.name)) {
         expectations.push(node.arguments[0]);
       }
     }
     for (const value of Object.values(node)) {
-      if (Array.isArray(value)) value.forEach(walk);
-      else walk(value);
+      if (Array.isArray(value)) value.forEach(child => walk(child, node));
+      else walk(value, node);
     }
   }
   walk(tree);
-  if (usesInput) return { code, inputs };
-  for (const value of expectations) bind(value, true);
+  if (unsafeInputReference) return { code, inputs };
+  // A literal shared with a named default does not uniquely identify an input.
+  const namedValues = new Set(Object.values(inputs));
+  for (const value of mutations) bind(value);
+  for (const value of expectations) if (!namedValues.has(value?.value)) bind(value, true);
   if (!replacements.size) return { code, inputs };
   let updated = code;
   for (const [start, { end, value }] of [...replacements].sort(([a], [b]) => b - a)) {
     updated = updated.slice(0, start - prefix.length) + value + updated.slice(end - prefix.length);
   }
   return updated.length <= 12000 && JSON.stringify(defaults).length <= 12000 ?
-    { code: updated, inputs: defaults, literalInputs: [...uses].filter(([, count]) => count === 1).map(([name]) => name) } :
+    { code: updated, inputs: defaults, literalInputs: [...uses]
+      .filter(([name, count]) => count === 1 && !namedValues.has(defaults[name])).map(([name]) => name) } :
     { code, inputs };
 }

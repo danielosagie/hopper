@@ -64,7 +64,7 @@ On a multi-step form, check each field while its step is visible. Use action rea
 
 ### Replay a saved program
 
-Supply task values in the request's `inputs` object, for example `{"size":"Large"}`. The program reads each key with `input(name)`. For older scripts, Hopper turns literal mutation arguments it recognizes into defaults and returns their names in `inputNames`. Read changing page values in the program and use the returned data in subsequent actions.
+Supply task values in the request's `inputs` object, for example `{"size":"Large"}`. The program reads each key with `input(name)`. Hopper also turns recognized literal mutation arguments into defaults and returns their names in `inputNames`. Read changing page values in the program and use the returned data in subsequent actions.
 
 Call `hopper_execute` with the `planId` and a fresh session or starting URL. Optional `inputs` override the saved values. Pass `rebase: true` for a revised URL on the same origin. Replay checks its assertions again. It resolves recorded targets using role, accessible name, visible label, nearby headings and sibling position. Chained locators restrict replay and repair to descendants of the current matches for their parent locators. Text reads such as `page.locator("tr").nth(i).innerText()` follow the current order of the collection. The `rebindings` field records each changed target. If there is no clear match for a saved target, Hopper stops at that operation and returns the candidates and current view.
 
