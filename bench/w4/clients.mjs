@@ -16,7 +16,7 @@ const cwd = resolve(values.out);
 await mkdir(cwd, { recursive: true });
 const env = { ...process.env, HOPPER_HOME: join(cwd, 'state'),
   CODEX_HOME: join(homedir(), '.codex-bench'), CLAUDE_CONFIG_DIR: join(homedir(), '.claude-bench'),
-  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', MCP_TIMEOUT: '300000' };
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' };
 for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
 const readme = await readFile(new URL('../../README.md', import.meta.url), 'utf8');
 const config = JSON.parse(readme.match(/^```json\n([\s\S]*?)^```/m)[1]);
@@ -25,6 +25,8 @@ const settings = config.mcpServers.hopper;
 assert(toml.includes(`command = ${JSON.stringify(settings.command)}`));
 assert.deepEqual(JSON.parse(toml.match(/^args = (.*)$/m)[1]), settings.args);
 const startupTimeout = Number(toml.match(/^startup_timeout_sec = (\d+)$/m)[1]);
+const required = toml.match(/^required = (true|false)$/m)[1];
+const approvalMode = toml.match(/^default_tools_approval_mode = ("[^"]+")$/m)[1];
 for (const [key, value] of Object.entries(settings.env)) assert(toml.includes(key + ' = ' + JSON.stringify(value)));
 if (values.local) {
   settings.command = process.execPath;
@@ -40,8 +42,8 @@ const params = client === 'codex' ? ['exec', '--json', '--ephemeral', '--skip-gi
   '-c', 'web_search="disabled"', '-c', 'model_reasoning_effort="low"',
   '-c', 'mcp_servers.hopper.command=' + JSON.stringify(settings.command), '-c', 'mcp_servers.hopper.args=' + JSON.stringify(settings.args),
   ...Object.entries(settings.env).flatMap(([key, value]) => ['-c', 'mcp_servers.hopper.env.' + key + '=' + JSON.stringify(value)]),
-  '-c', 'mcp_servers.hopper.startup_timeout_sec=' + startupTimeout, '-c', 'mcp_servers.hopper.required=true',
-  '-c', 'mcp_servers.hopper.default_tools_approval_mode="approve"', '-m', model, '-'] :
+  '-c', 'mcp_servers.hopper.startup_timeout_sec=' + startupTimeout, '-c', 'mcp_servers.hopper.required=' + required,
+  '-c', 'mcp_servers.hopper.default_tools_approval_mode=' + approvalMode, '-m', model, '-'] :
   ['-p', '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', configPath,
     '--tools', '', '--allowedTools', 'mcp__hopper__*', '--setting-sources', '', '--no-session-persistence',
     '--effort', 'low', '--max-turns', '8', '--model', model];

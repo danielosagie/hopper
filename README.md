@@ -35,10 +35,12 @@ In Codex, add this to `~/.codex/config.toml`.
 command = "npm"
 args = ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
 startup_timeout_sec = 300
+required = true
+default_tools_approval_mode = "approve"
 env = { NODE_DISABLE_COMPILE_CACHE = "1" }
 ```
 
-Restart your client and ask it to open `https://fixture.invalid/dispatch` with Hopper and find the serial number for Field Compass. The expected answer is `FC-217`.
+These Codex settings allow tool calls to the offline Hopper server. Hopper still enforces its browser fence. Restart your client and ask it to open `https://fixture.invalid/dispatch` with Hopper and find the serial number for Field Compass. The expected answer is `FC-217`.
 
 ## Run the agent from a terminal
 
