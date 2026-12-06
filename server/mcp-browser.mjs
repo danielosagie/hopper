@@ -480,15 +480,20 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       (method !== 'isVisible' || context.captureVisible) &&
       (method !== 'waitFor' || !arg?.state || arg.state === 'visible');
     const step = singular ? context.step : undefined;
-    const rebound = await step?.resolve(view, spec, part);
-    if (rebound) return { node: rebound };
     if (spec.length === 1 && spec[0].by === 'ref') {
+      const rebound = await step?.resolve(view, spec, part);
+      if (rebound) return { node: rebound };
       const node = view.nodes.get(spec[0].value);
       if (!node) throw context.unavailable(spec[0].value, method, arg);
       await step?.observe(view, node, spec, part);
       return { node };
     }
     const { found, raw, frame } = await locator(spec, context.legacy);
+    if (step) {
+      const frameId = await observedFrame(frame, [...view.nodes.values()]);
+      const rebound = frameId && await step.resolve(view, spec, part, frameId);
+      if (rebound) return { node: rebound };
+    }
     const needsNode = locatorEdits.has(method) || ['inputValue', 'isChecked'].includes(method);
     if (!step && !needsNode) return { found, raw, frame };
     const [paths, nodes] = await snapshotMatches(found, frame, view);

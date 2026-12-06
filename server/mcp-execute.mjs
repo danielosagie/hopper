@@ -76,13 +76,13 @@ export async function executeProgram({ code, browser, current, refresh, controls
     targets[key] = { query, target: describeTarget(view, node) };
   }
 
-  async function resolveTarget(key, view, query, statement) {
+  async function resolveTarget(key, view, query, statement, frame) {
     const saved = savedTargets?.[key];
     if (!saved || !isDeepStrictEqual(saved.query, query)) return;
     await prepareTargets?.();
     let match;
     try {
-      match = replayTarget(view, saved.target);
+      match = replayTarget(view, saved.target, undefined, frame);
     } catch (error) {
       if (!error.candidates || repairRequested) throw Object.assign(error, { step: key });
       let replacement = patch?.step === key ? patch.target : undefined;
@@ -98,7 +98,12 @@ export async function executeProgram({ code, browser, current, refresh, controls
       }
       if (!replacement) throw Object.assign(error, { step: key });
       repairRequested = true;
-      try { match = replayTarget(view, saved.target, replacement); }
+      if (repairAsk) {
+        await refresh();
+        await prepareTargets?.();
+        view = current();
+      }
+      try { match = replayTarget(view, saved.target, replacement, frame); }
       catch (invalid) { throw Object.assign(invalid, { step: key }); }
       repair = { step: key, from: saved.target, to: match.target };
     }
@@ -134,7 +139,23 @@ export async function executeProgram({ code, browser, current, refresh, controls
     }
     if (name === 'goTo') return call('act', { op: 'goto', url: args[0] });
     if (name === 'see') return { text: current(args[0] === 'full').text, url: browser.url() };
-    if (name === 'find') return rows(current(), controls(), args[0]);
+    if (name === 'find') {
+      const view = current();
+      const query = args[0];
+      const rebound = query?.exact && await step.resolve(view, query);
+      if (rebound) {
+        const entry = view.entries.get(refOf(rebound));
+        if (entry) {
+          const field = controls().find(item => item.node === rebound);
+          return [{ ref: refOf(rebound), role: roleOf(entry), label: entry.label ?? entry.text,
+            ...(field && { id: field.id, kind: field.kind }), ...(entry.href && { href: entry.href }),
+            ...(entry.guarded || field?.commit ? { guarded: true } : {}), ...(entry.covered && { covered: true }) }];
+        }
+      }
+      const matches = rows(view, controls(), query);
+      if (query?.exact && matches.length === 1) await step.observe(view, view.nodes.get(matches[0].ref), query);
+      return matches;
+    }
     if (reads.has(name)) {
       const view = current();
       const query = targetOf(args[0]);
@@ -161,7 +182,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const targetKey = part => key && (part ? key + '.' + part : key);
     const operation = { op: action, ...(statement && { run: statement.run }) };
     const step = {
-      resolve: (view, query, part) => resolveTarget(targetKey(part), view, query, statement),
+      resolve: (view, query, part, frame) => resolveTarget(targetKey(part), view, query, statement, frame),
       observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query),
     };
     statement?.row.operations.push(operation);

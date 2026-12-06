@@ -56,7 +56,7 @@ function taskInputs(task) {
 const common = `
 const button = name => page.getByRole('button', {name, exact:true});
 const label = name => page.getByLabel(name, {exact:true});
-const pick = (name, value) => page.getByRole('combobox', {name, exact:true}).selectOption({label:value});
+const pick = (name, value) => choose(name, value);
 const radio = name => page.getByRole('radio', {name, exact:true}).check();
 const fillInput = (name, key) => label(name).fill(input(key));
 const disclosureValues = async () => {
@@ -99,7 +99,7 @@ await radio(input('package'));
 await fillInput('Guests','guests');
 await button('Open Schedule').click();
 await label('Stay dates').click();
-for (const day of input('days')) await page.getByRole('option',{name:day, exact:true}).click();
+for (const day of input('days')) await page.getByLabel(day,{exact:true}).click();
 await pick('Layout',input('layout'));
 await fillInput('Accessibility notes','notes');
 if (input('catering')) await pick('Catering', input('catering'));
@@ -136,15 +136,14 @@ await review();
   desk: `
 const editor = page.frameLocator('iframe');
 const control = name => editor.getByLabel(name, {exact:true});
-const combo = name => editor.getByRole('combobox', {name, exact:true});
 const action = name => editor.getByRole('button', {name, exact:true});
 await editor.getByRole('tab', {name:'Pending requests',exact:true}).click();
 await action(input('person')).click();
 await action('Current routing slip').click();
 const routing = (await editor.locator('.disclosure-content dl').innerText()).trim().split(/\\n+/).map(x => x.trim());
 const values = Object.fromEntries(Array.from({length: routing.length / 2}, (_, i) => [routing[2*i], routing[2*i+1]]));
-await combo('Target team').selectOption({label:values['Target team']});
-await combo('Access level').selectOption({label:values['Access level']});
+await pick('Target team',values['Target team']);
+await pick('Access level',values['Access level']);
 await control('Routing code').fill(values['Routing code']);
 await editor.getByRole('radio',{name:input('disposition'),exact:true}).check();
 await control('Reviewer note').fill(input('note'));

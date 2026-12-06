@@ -95,8 +95,8 @@ function score(saved, candidate) {
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }
 
-export function replayTarget(view, saved, patch) {
-  const rows = [...view.nodes].filter(([ref, node]) => (node.frameSlot ?? '0:0') === saved.frame &&
+export function replayTarget(view, saved, patch, frame) {
+  const rows = [...view.nodes].filter(([ref, node]) => (frame ? node.frame === frame : (node.frameSlot ?? '0:0') === saved.frame) &&
     (node.programAccessibility?.role || roleOf(node, view.entries.get(ref))) === saved.role &&
     (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type))
     .map(([, node]) => ({ node, target: describeTarget(view, node) }))
