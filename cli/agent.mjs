@@ -7,7 +7,7 @@ import Ajv from 'ajv';
 import { defaultDirectory } from '../server/config.mjs';
 import { openStore } from '../server/store.mjs';
 import { hopperEnv } from '../src/env.mjs';
-import { agentTools, hopperToolCall, serveMcp } from './mcp.mjs';
+import { agentTools, programTools, hopperToolCall, serveMcp } from './mcp.mjs';
 import { modelSpec, runChatModel, runCliModel } from './agent-model.mjs';
 import { connect, openService } from './runtime.mjs';
 
@@ -82,7 +82,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
     let args = input && typeof input === 'object' && !Array.isArray(input) ? { ...input } : input;
     if (args && typeof args === 'object' && !Array.isArray(args) && !args.url && !args.sessionId && !args.sources) {
       if (sessionId) args.sessionId = sessionId;
-      else if (url && ['hopper_see', 'hopper_code', 'hopper_execute', 'hopper_screenshot', 'hopper_run', 'hopper_extract'].includes(name)) args.url = url;
+      else if (url && ['hopper_snapshot', 'hopper_see', 'hopper_code', 'hopper_execute', 'hopper_screenshot', 'hopper_run', 'hopper_extract'].includes(name)) args.url = url;
     }
     if (!validate?.(args)) args = undefined;
     let result;
@@ -119,7 +119,7 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
   try {
     store.create({ id, host, kind: 'agent', startedAt, url });
     const prompt = [task, url && 'Starting URL: ' + url].filter(Boolean).join('\n');
-    const common = { invoke, step, maxSteps, signal: providerSignal, ready };
+    const common = { invoke, step, maxSteps, signal: providerSignal, ready, tools: programTools };
     try {
       if (['codex', 'claude'].includes(model.provider)) {
         result = await runAgentSession(model, prompt, { ...common, start: () => { providerStarted = performance.now(); } });

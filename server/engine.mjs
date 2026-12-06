@@ -4,7 +4,7 @@ import { bindingFields } from '../src/bind.mjs';
 import { emptyCache, fillCompiled } from '../src/browser.mjs';
 import { diff, emit } from '../src/emit.mjs';
 import { compilePage } from '../src/page-view.mjs';
-import { mcpView } from '../src/mcp-view.mjs';
+import { mcpDiff, mcpView } from '../src/mcp-view.mjs';
 import { trackTargets } from '../src/mcp-targets.mjs';
 import { infer } from '../src/infer.mjs';
 import { fingerprint, sections } from '../src/locators.mjs';
@@ -178,6 +178,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
         session.deep = { url: browser.url(), controls };
       });
       const view = jsonView(session);
+      let snapshotDiff;
       if (page && session.observed) {
         const url = browser?.url() ?? session.navigation?.url ?? session.entry.url;
         const { view: compiled } = compilePage(session.observed, url);
@@ -189,13 +190,18 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
           const title = await browser.title();
           const rich = mcpView(session.observed, session.controls, url, title, typeof page === 'object' ? page : undefined);
           Object.assign(view, { title, text: rich.text });
+          if (page.snapshot && !page.focus) {
+            const prior = session.lastSnapshot;
+            if (!page.reset && prior?.detail === page.detail) snapshotDiff = mcpDiff(prior.view, rich);
+            session.lastSnapshot = { detail: page.detail, view: rich };
+          }
         }
       }
       if (refreshPage) view.timings = { ...view.timings, view: start() };
       if (deep) view.timings = { ...view.timings, deep: deep.timing };
       const changed = session.lastView ? diff(session.lastView, session.controls) : '';
       session.lastView = session.controls;
-      return { view, diff: changed };
+      return { view, diff: changed, snapshotDiff };
     },
     gate: gateFor,
     async act(session, intents, onStep, { changedView = false } = {}) {

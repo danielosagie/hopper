@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { badRequest, HttpError, issue, protectedDestination, publicError } from './errors.mjs';
 import { checkVisits, requiredVisits } from './required-visits.mjs';
 
-const verbs = new Set(['see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'execute', 'finish']);
+const verbs = new Set(['snapshot', 'execute', 'done', 'see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'finish']);
 export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
 export const isVerb = path => verbs.has(path.slice(4));
 
@@ -21,26 +21,31 @@ function pageError(result, fallback, message) {
 }
 
 export async function callVerb(verb, input, { service, tasks, source, admit }) {
-  if (verb === 'see') {
-    const { url, sessionId, adapter, keepOpen = true, detail, focus, interactive = false, deep = false } = input;
+  if (verb === 'snapshot' || verb === 'see') {
+    const snapshot = verb === 'snapshot';
+    const { url, sessionId, adapter, keepOpen = true, detail = 'normal', focus, interactive = snapshot, deep = false, reset = false } = input;
     if ((url === undefined) === (sessionId === undefined) || typeof keepOpen !== 'boolean' ||
         sessionId !== undefined && (typeof sessionId !== 'string' || !sessionId || !keepOpen || adapter !== undefined)) {
       throw badRequest('Provide one URL or sessionId. Use adapter and keepOpen only with a URL.');
     }
-    if (typeof interactive !== 'boolean' || typeof deep !== 'boolean' || detail !== undefined && !['brief', 'normal', 'full'].includes(detail) ||
+    if (typeof interactive !== 'boolean' || typeof deep !== 'boolean' || typeof reset !== 'boolean' ||
+        !['brief', 'normal', 'full'].includes(detail) ||
         focus !== undefined && (typeof focus !== 'string' || !focus.trim() || focus.length > 200)) throw badRequest('Invalid view options.');
     if (url !== undefined) await admit(url, { allowShoppingPage: interactive });
-    const page = interactive ? { interactive, detail, focus, deep } : true;
+    const page = snapshot || interactive ? { interactive: true, detail, focus, deep, snapshot, reset } : true;
     const result = url === undefined ? await service.view(sessionId, page) : await service.session(url, source, adapter, page);
-    const { view, safety, error, diff, sessionId: id = sessionId } = result;
+    const { view, safety, error, diff, snapshotDiff, sessionId: id = sessionId } = result;
     const gate = view.gate !== 'form unavailable' && view.gate;
     const failed = error || gate || !safety?.verified;
     const open = !failed && keepOpen;
     if (url !== undefined && !open && !error) await service.closeSession(id);
-    return { id, data: { ...view, sessionId: open ? id : null, diff: diff ?? '' }, timings: view.timings, visits: result.visits,
+    const data = snapshot && snapshotDiff !== undefined && !failed ?
+      { url: view.url, title: view.title, diff: snapshotDiff } : { ...view, diff: diff ?? '' };
+    return { id, data: { ...data, sessionId: open ? id : null }, timings: view.timings, visits: result.visits,
       proof: [{ safetyVerified: safety?.verified ?? false }],
       error: failed ? pageError({ safety, gate }, 'page_read_failed', 'Hopper could not read the page.') : null };
   }
+  if (verb === 'done') verb = 'finish';
   if (['screenshot', 'point', 'code', 'execute', 'finish'].includes(verb) || verb === 'act' && (input.actions !== undefined || input.op !== undefined)) {
     const { sessionId, url } = input;
     if (verb === 'execute' && ((input.code === undefined) === (input.planId === undefined) ||

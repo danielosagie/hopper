@@ -182,7 +182,8 @@ export interface Hopper {
   see(source: PageSource, options?: { adapter?: Adapter; keepOpen?: boolean; interactive?: boolean;
     detail?: 'brief' | 'normal' | 'full'; focus?: string; deep?: boolean }): Promise<SeeResult>;
   act(session: Session, intents: Intent[]): Promise<ActResult>;
-  interact(verb: 'act' | 'code' | 'execute' | 'point' | 'screenshot' | 'finish', options: Record<string, unknown>): Promise<BrowserActionResult>;
+  interact(verb: 'snapshot' | 'execute' | 'done' | 'act' | 'code' | 'point' | 'screenshot' | 'finish',
+    options: Record<string, unknown>): Promise<BrowserActionResult>;
   run<T = unknown>(goal: string, options: GuidedRunOptions): Promise<GuidedRunResult<T>>;
   run<T = unknown>(goal: string, options: RunOptions): Promise<RunResult<T>>;
   run(goal: string, options: BackgroundOptions): Promise<BackgroundResult>;

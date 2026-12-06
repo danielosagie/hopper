@@ -4,13 +4,22 @@ Install Hopper. Add the stdio command in Claude Code with `claude mcp add hopper
 
 | Tool | Use |
 | --- | --- |
+| `hopper_snapshot` | Open a URL or inspect a session. Read the compiled page on the first call and the diff on later calls. Use `reset: true` for a fresh view or `focus` for a region. |
+| `hopper_execute` | Run guarded async JavaScript against a URL or session. The reply includes action receipts and failed assertions. Use `planId` to run a saved program. |
+| `hopper_done` | Record a completion claim and check task-supplied field values, the current step or an open preview. Use the returned `done` or `unknown` verdict. |
+
+The same calls are available as `POST /v2/snapshot`, `POST /v2/execute` and `POST /v2/done`. Pass the session ID returned by the snapshot when working on an open page.
+
+Run `hopper mcp --legacy-tools` to list the earlier tools. Existing tool calls also work by name.
+
+| Tool | Use |
+| --- | --- |
 | `hopper_run` | Fill a form from a URL, goal, and scalar values keyed by visible field label. Pass `steps` for ordered browser actions or `code` for a guarded script that can return a value. Pass `schema` to extract from the final page and `requiredVisits` to check the ordered route. |
 | `hopper_see` | Open a URL or refresh a session. Choose `brief`, `normal`, or `full`. Pass a region reference in `focus` to expand it, or visible text to find matching regions. Use `keepOpen: false` for one-off reads. |
 | `hopper_act` | Start at a URL or reuse a session. Pass up to 24 actions with unique visible labels, page references such as `n42`, or numeric field IDs. The reply includes the session ID, URL, changed regions and action proof. |
 | `hopper_screenshot` | Open a URL or capture an existing session. The tool returns an image, the session ID and viewport dimensions. Dimensions range from 240 to 1,800 pixels. |
 | `hopper_point` | Find a visible label's viewport coordinates. Hopper tries DOM labels, OCR, then configured vision models. |
 | `hopper_code` | Run a short async JavaScript body against a guarded Playwright-style API. Use this to batch locators and visible reads. Start at a URL or pass a session ID. |
-| `hopper_execute` | Run a guarded program that reads, branches and returns an answer. Start at a URL or pass a session ID. Replay a saved program with its `planId`. |
 | `hopper_extract` | Read a JSON value shaped by JSON Schema. Accepts a URL or session ID. |
 | `hopper_runs` | List recent runs or read one run. Set `task: true` to read a background job-board run. |
 
@@ -30,28 +39,28 @@ Hopper logs explicit GET visits to cart and checkout pages. Local controls such 
 
 ## Scripts
 
-`hopper_execute` accepts an async JavaScript body in `code`. It exposes the guarded `page` API and the helpers below. The helpers also work as methods on `hopper`.
+`hopper_execute` accepts an async JavaScript body in `code`. Use `getByRole`, `getByLabel`, `getByText`, `getByPlaceholder`, `locator` or `frameLocator` to resolve elements. Chain locators to scope a match and use `getByRef` for an explicit ref from a snapshot or error. Locators resolve when each operation runs.
 
 ```js
-const [size] = await find({ role: 'combobox', text: 'Size', exact: true });
-if (size && (await options(size)).includes('Large')) {
-  await choose(size, 'Large');
-  await expect((await read(size)).value, 'Large', 'Size stays selected');
-}
-return (await see()).text;
+const size = page.getByLabel('Size');
+await size.selectOption({ label: 'Large' });
+await expect(size).toHaveValue('L');
+return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 ```
 
+- Use `click`, `fill`, `check`, `uncheck`, `selectOption`, `press`, `hover` and `waitFor` on locators. Use `setInputFiles` with one approved fixture filename, `dragTo(otherLocator)` on sortable items, and `fillRichText(bold, suffix)` on an editor.
+- `expect(locator)` supports visibility, checked state, count, text, input value and attribute assertions. Use `await expect(locator).not.toBeVisible()` for a negated assertion.
 - `see()` returns the compiled view and URL. Pass `'full'` to expand the view. `find()` returns matching rows with a ref, role and label.
 - `read(target)` returns the referenced text, rows or control value. `options(target)` returns available choices. Targets can be rows from `find()`, refs, numbered control IDs or exact visible labels.
 - `box(target)` returns the element rectangle in its frame. `canvasPixels(target, {x, y, width, height})` reads RGBA bytes from a canvas region in canvas coordinates, up to 4,096 pixels.
 - `fill`, `choose`, `check`, `date` and `upload` use Hopper's typed edits and field read-back. `upload` accepts a synthetic fixture name and optional `resume` or `photo` key. `goTo(url)` uses the navigation guard.
-- `settle()` waits for the DOM, finite animations and requests to settle. `expect(actual, expected, label)` checks a condition and records the actual and expected values on failure.
+- `settle()` waits for the DOM, finite animations and requests to settle. `expect(actual, expected, label)` compares two values. The helpers also work as methods on `hopper`.
 
 The reply gives each executed statement's location, execution count and operations. It includes a view diff, the guarded requests seen during the program and the current view on failure. A program with passing assertions can return a saved `planId`. Replay runs the program from its original starting URL and checks its assertions again. Independent task completion checks can still score the outcome.
 
 Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations, 512 distinct statement receipts and 100,000 statement executions. Await browser calls before returning.
 
-Set `deep: true` on `hopper_see` to look for covered controls, closed option labels, CSS hover disclosures and button effect hints. Use it when opening a page or on an existing session.
+Set `deep: true` on `hopper_snapshot` to look for covered controls, closed option labels, CSS hover disclosures and button effect hints. Use it when opening a page or on an existing session.
 
 In `hopper_code` and the `hopper_run` script, `page` supports `goto`, `goBack`, `goForward`, `url`, `title`, `viewportSize`, `waitForLoadState`, bounded waits, guarded mouse and keyboard operations, and `act`. Use `locator`, `getByRole`, `getByText`, or `getByLabel` to locate elements. Use `frameLocator` for an iframe admitted by the fence. Locators support `first`, `nth`, visible text and attribute reads, bounding boxes, waits, clicks, hover and typed edits to native fields.
 
