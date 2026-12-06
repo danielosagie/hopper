@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { loadavg } from 'node:os';
 
-const html = await readFile(new URL('./dispatch.html', import.meta.url));
+const html = await readFile(new URL('../../fixtures/dispatch.html', import.meta.url));
 export const tasks = JSON.parse(await readFile(new URL('./tasks.json', import.meta.url)));
 
 export async function machine() {

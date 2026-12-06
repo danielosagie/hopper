@@ -8,6 +8,7 @@ export const facebookUrl = 'https://fixture.invalid/item/100';
 export const poshmarkUrl = 'https://fixture.invalid/item/101';
 export const bikeZapUrl = 'https://fixture.invalid/replay-bikezap';
 const pages = new Map([
+  ['https://fixture.invalid/dispatch', await fixture('../dispatch')],
   [listingUrl, await fixture('listing-wizard')],
   [applicationUrl, `<h1>Open jobs</h1><main><a href="${job}">Product Engineer</a></main>`],
   [new URL(job, applicationUrl).href, `<h1>Product Engineer</h1><a href="${job}/apply">Apply for this job</a>`],

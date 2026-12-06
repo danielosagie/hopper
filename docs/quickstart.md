@@ -1,6 +1,32 @@
 # Quickstart
 
-Use Node.js 22.13 or later. Install from this private checkout with `npm install -g --install-links .`. The public unscoped npm name belongs to another project. Hopper downloads Playwright Chromium on first start. On Linux, run `npx playwright install-deps chromium` if Chromium reports missing system libraries.
+Use Node.js 22.13 or later. The [README](../README.md#quickstart) has the install-and-start command and configurations for Claude Code and Codex. To use the `hopper` command directly, install it on your PATH.
+
+```bash
+npm install -g git+https://github.com/danielosagie/hopper.git#master
+```
+
+Hopper downloads managed Chromium on first start. On Linux, if Chromium reports missing system libraries, run `npm exec --package=playwright@1.60.0 -- playwright install-deps chromium`.
+
+## Model endpoints
+
+```bash
+hopper agent --model local:MODEL --offline --url https://fixture.invalid/dispatch \
+  'Find the serial number for Field Compass.'
+```
+
+| Model selector | Configuration |
+| --- | --- |
+| `openai:MODEL` | Uses `https://api.openai.com/v1` by default. Set `HOPPER_AGENT_OPENAI_URL` to a Chat Completions base URL and `HOPPER_OPENAI_API_KEY` if that endpoint needs a key. OpenAI's default endpoint also accepts `OPENAI_API_KEY`. |
+| `anthropic:MODEL` | Set `ANTHROPIC_API_KEY`. The default is `https://api.anthropic.com/v1`. Set `ANTHROPIC_BASE_URL` for a compatible Messages endpoint. |
+| `local:MODEL` | Start `llama-server` and set `HOPPER_AGENT_LOCAL_URL` to its loopback base URL. The default is `http://127.0.0.1:8080`. Use `HOPPER_AGENT_LOCAL_KEY` if you set a server key. |
+| `codex:MODEL` or `claude:MODEL` | Install and sign in to Codex or Claude Code. Hopper passes its browser tools to the client over MCP. |
+
+Use the model name advertised by your endpoint. For example, start llama.cpp with `llama-server -m model.gguf --alias local-model --host 127.0.0.1 --port 8080`, then select `local:local-model`. Use `--headed` on `hopper agent` or `hopper mcp` to open the managed browser on a desktop.
+
+Each agent run records its tool calls, final answer, timings and any completion or approval status in Hopper's run store. Open **Runs** in `hopper serve` to inspect them.
+
+## Dashboard and SDK examples
 
 Run the offline walkthrough. It extracts a listing, opens a job application, fills both steps, and replays the fill from cache.
 
@@ -8,7 +34,7 @@ Run the offline walkthrough. It extracts a listing, opens a job application, fil
 hopper demo --port 0
 ```
 
-For individual calls, start the offline server as shown in the [README](../README.md#quickstart). Open the printed loopback URL and enter the token from the printed token file. The **Runs** tab shows the compiled page, screenshots, read-backs, and submit boundary. Keep the service open while reviewing. Use `HOPPER_HOME` for an isolated state directory and `HOPPER_URL` when connecting to a different port.
+For individual calls, run `hopper serve --offline --no-model`. Open the printed loopback URL and enter the token from the printed token file. The **Runs** tab shows the compiled page, screenshots, read-backs, and submit boundary. Keep the service open while reviewing. Use `HOPPER_HOME` for an isolated state directory and `HOPPER_URL` when connecting to a different port.
 
 From a checkout with `npm ci` complete, run an example without starting a separate server.
 

@@ -19,8 +19,8 @@ test('model specs keep the base URL path and port', () => {
   assert.deepEqual(modelSpec('openai:http://127.0.0.1:3201/custom/v1:lab/model'), {
     provider: 'openai', name: 'lab/model', endpoint: 'http://127.0.0.1:3201/custom/v1/chat/completions',
   });
-  assert.throws(() => modelSpec('openai:https://user:pass@example.test/v1:model'), /Use codex/);
-  assert.throws(() => modelSpec('openai:https://example.test/v1'), /Use codex/);
+  assert.throws(() => modelSpec('openai:https://user:pass@example.test/v1:model'), /Use openai/);
+  assert.throws(() => modelSpec('openai:https://example.test/v1'), /Use openai/);
 });
 
 test('agent CLI uses a local OpenAI-compatible mock and makes its trace available to the dashboard', { timeout: 240000 }, async t => {

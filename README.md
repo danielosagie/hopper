@@ -4,44 +4,60 @@ Hopper compiles browser pages into readable text and numbered controls for agent
 
 ## Quickstart
 
-From this private checkout on Node.js 22.13 or later, install Hopper and start the fixture server. The first start downloads Chromium if it is absent.
-
-```bash install
-npm install -g --install-links .
-```
-
-```bash serve
-hopper serve --offline --no-model
-```
-
-In a second terminal at the checkout:
+Use Node.js 22.13 or later and Git access to this private repository. Run this from any directory to install Hopper and start its MCP server with managed Chromium.
 
 ```bash
-hopper see https://fixture.invalid/wizard
-hopper run 'Open the first Engineer job at this company, fill the application with this profile, stop before submit.' \
-  --url https://jobs.lever.co/f8-fixture --data examples/lib/profile.json
+npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- hopper mcp --offline --no-model --eager
 ```
 
-Run the example scripts from a checkout with `npm ci` complete.
+The first launch downloads Chromium. Press Ctrl-C once the server prints the dashboard address. Claude Code and Codex start their own copy when you connect them.
 
-| Verb | Example |
-| --- | --- |
-| `see` | `hopper see https://fixture.invalid/wizard` |
-| `act` | `node examples/fill-dry.mjs` fills Title. |
-| `run` | `node examples/multi-step.mjs` stops at Submit application. |
-| `extract` | `node examples/extract-product.mjs` reads a numeric price. |
+## Connect Claude Code or Codex
 
-## Use it from Claude Code or Codex
+In Claude Code, save this as `.mcp.json` in your project. Approve the project MCP server when prompted.
 
-- `claude mcp add hopper -- hopper mcp`
-- `codex mcp add hopper -- hopper mcp`
+```json
+{
+  "mcpServers": {
+    "hopper": {
+      "command": "npm",
+      "args": ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
+    }
+  }
+}
+```
+
+In Codex, add this to `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.hopper]
+command = "npm"
+args = ["exec", "--yes", "--package=git+https://github.com/danielosagie/hopper.git#master", "--", "hopper", "mcp", "--offline", "--no-model"]
+startup_timeout_sec = 300
+```
+
+Restart your client and ask it to open `https://fixture.invalid/dispatch` with Hopper and find the serial number for Field Compass. The expected answer is `FC-217`.
+
+## Run the agent from a terminal
+
+This example uses the Anthropic Messages API. Set `ANTHROPIC_API_KEY` in your environment first.
+
+```bash
+npm exec --yes --package=git+https://github.com/danielosagie/hopper.git#master -- \
+  hopper agent --model anthropic:claude-opus-5-5 --offline \
+  --url https://fixture.invalid/dispatch 'Find the serial number for Field Compass.'
+```
+
+Use `openai:MODEL` with `HOPPER_AGENT_OPENAI_URL` for a Chat Completions endpoint, or `local:MODEL` with `HOPPER_AGENT_LOCAL_URL` for llama.cpp. To use an existing Codex or Claude Code sign-in, choose `codex:MODEL` or `claude:MODEL`. See the [agent configuration](docs/quickstart.md#model-endpoints).
 
 ## Modes and safety
 
-[Headless, attach a tab, dedicated profile, and hosted](docs/modes.md).
+- `--offline` opens bundled fixtures. Hopper checks robots.txt for agent-selected pages when you use a permitted site.
+- Hopper's browser fence blocks writes during dry runs. The model can fill fields and open previews.
+- Submitting an explicitly allowlisted application requires reviewing its proof and using the dashboard's separate approver credential. [Application approvals](docs/safety.md#application-approvals)
 
-- Hopper checks robots.txt for agent-selected pages and bulk reads.
-- Dry runs stop before submit and block browser writes.
-- The dashboard can submit an explicitly allowlisted application after you review its proof and enter the separate approver credential. [Application approvals](docs/safety.md#application-approvals)
+## Measured results
 
-[Quickstart](docs/quickstart.md) · [Concepts](docs/concepts.md) · [API](docs/api.md) · [MCP](docs/mcp.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md)
+The [benchmark archive](docs/benchmarks.md) lists past runs and their scoring rules.
+
+[Quickstart](docs/quickstart.md) · [Modes](docs/modes.md) · [Concepts](docs/concepts.md) · [API](docs/api.md) · [MCP](docs/mcp.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md)
