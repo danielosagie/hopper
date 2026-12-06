@@ -13,10 +13,12 @@ const challengeNode = node => /(?:recaptcha|hcaptcha|challenges\.cloudflare\.com
 export const isCommitAttribute = name => commitAttrs.test(clean(name));
 
 export function popupNode(node) {
-  return [...parents(node)].find(parent => parent !== node && (
-    popupNames.test([parent.attrs.role, parent.attrs.class, parent.attrs['data-test'], parent.attrs.id,
-      parent.attrs['aria-label']].join(' ')) || parent.attrs.role === 'dialog'
-  ));
+  return [...parents(node.parent)].find(parent => {
+    const { attrs } = parent;
+    const classes = (attrs.class ?? '').split(/\s+/).filter(name =>
+      !['react-datepicker-wrapper', 'react-datepicker__input-container'].includes(name)).join(' ');
+    return attrs.role === 'dialog' || popupNames.test([attrs.role, classes, attrs['data-test'], attrs.id, attrs['aria-label']].join(' '));
+  });
 }
 
 function meaning(node, popup) {

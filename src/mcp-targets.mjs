@@ -20,7 +20,8 @@ function signature(node, field, document) {
   const name = targetName(field?.attribute || field?.stable || attrs['aria-label'] || textOf(node));
   const link = role === 'link' ? attrs.href : undefined;
   const scope = [...parents(node.parent)].find(part => part.attrs['aria-label'] || part.tag === 'fieldset');
-  return { document, role, name, group: targetName(field?.group || scope?.attrs['aria-label']), tag: node.tag,
+  const context = scope?.attrs['aria-label'] || field?.group;
+  return { document, role, name, context, group: targetName(context), tag: node.tag,
     scope: JSON.stringify([document, role, name, link]), key: document + ':' + node.backend };
 }
 
@@ -88,6 +89,7 @@ export function trackTargets(session) {
     node.mcpRef = row.ref;
     node.mcpId = row.id;
     node.mcpRebound = row.rebound;
+    node.mcpGroup = row.context;
     delete row.previous;
     state.byRef.set(row.ref, row);
     if (row.id !== undefined) state.byId.set(row.id, row);
@@ -112,7 +114,7 @@ export function trackTargets(session) {
 }
 
 export function targetHint(ref, entry) {
-  const nearby = clean(entry.nearby || entry.group).slice(0, 54);
+  const nearby = clean(entry.node.mcpGroup || entry.group || entry.nearby).slice(0, 54);
   return ref + (entry.node.mcpId ? ' (id ' + entry.node.mcpId + ')' : '') + ' ' + roleOf(entry) + ' ' +
     clean(entry.label ?? entry.text).slice(0, 58) + (nearby ? ' near ' + nearby : '');
 }
@@ -120,7 +122,7 @@ export function targetHint(ref, entry) {
 export function labelError(view, matches, label, action) {
   if (matches.length) {
     const candidates = matches.slice(0, 6).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
-    const next = action ? 'await page.act(' + JSON.stringify({ ...action, label: undefined, ref: candidates[0].ref }) + ')' :
+    const next = action ? 'await page.act(' + JSON.stringify({ ...action, label: undefined, sessionId: undefined, ref: candidates[0].ref }) + ')' :
       'return await read(' + JSON.stringify(candidates[0].ref) + ')';
     return Object.assign(Error('Ambiguous label. Next call: ' + next + '. Candidates: ' +
       candidates.map(candidate => candidate.hint).join(' | ')), { saw: { candidates, next } });
