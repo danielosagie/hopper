@@ -13,7 +13,7 @@ const { values } = parseArgs({ options: {
   harness: { type: 'string' }, archive: { type: 'string' }, out: { type: 'string' },
   chrome: { type: 'string' }, freeze: { type: 'string' },
   workers: { type: 'string', default: '1' }, limit: { type: 'string' },
-  models: { type: 'boolean' }, retry: { type: 'boolean' },
+  models: { type: 'boolean' }, retry: { type: 'boolean' }, 'retry-infrastructure': { type: 'boolean' },
   task: { type: 'string' }, runtime: { type: 'string' }, source: { type: 'string', default: 'archive' },
 } });
 for (const flag of ['harness', 'archive', 'out', 'chrome', 'freeze']) {
@@ -192,10 +192,15 @@ await Promise.all(Array.from({ length: workers }, (_, id) => (async () => {
       const dir = evidence(out, row);
       const path = join(dir, 'drift.json');
       const prior = await read(path);
-      if (prior && !values.retry) continue;
+      const retryInfrastructure = values['retry-infrastructure'] && prior?.archivedStatus === 'proven' &&
+        (prior.attempt ?? 1) < 2 &&
+        [prior.qualification, prior.noModel, prior.afterRepair].some(stage => stage?.status === 'infrastructure');
+      if (prior && !values.retry && !retryInfrastructure) continue;
+      if (retryInfrastructure && prior.runtimeCommit !== runtimeCommit) throw Error('Retry on the original pinned runtime.');
       await capacity();
-      const receipt = await run(row, slot);
+      const receipt = { ...await run(row, slot), attempt: prior ? (prior.attempt ?? 1) + 1 : 1 };
       await mkdir(dir, { recursive: true });
+      if (prior) await copyFile(path, join(dir, 'drift-attempt-' + (prior.attempt ?? 1) + '.json'));
       await writeFile(path + '.pending', JSON.stringify(receipt, null, 2) + '\n');
       await rename(path + '.pending', path);
       console.log(row.model, row.task.id, row.repeat + 1, receipt.archivedStatus, receipt.qualification?.status,
