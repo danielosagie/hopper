@@ -1,0 +1,20 @@
+{
+  "seed": 20261206,
+  "smoke": [
+    { "id": "serial", "task": "Find the serial number for the Field Compass. Reply with only the serial number.", "answer": "FC-217" },
+    { "id": "category", "task": "Filter the inventory by Optics. Reply with only the serial number of the remaining item.", "answer": "LC-584", "state": { "category": "optics" } },
+    { "id": "search", "task": "Search the inventory for Cable. Reply with only the serial number of the result.", "answer": "UC-361", "state": { "search": "Cable" } },
+    { "id": "reference", "task": "Set the dispatch reference to Route 438. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "reference": "Route 438", "preview": false } },
+    { "id": "depot", "task": "Set the destination depot to West Pier. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "depot": "west", "preview": false } },
+    { "id": "priority", "task": "Set the dispatch priority to Urgent. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "priority": "urgent", "preview": false } },
+    { "id": "map", "task": "Include the route map in this dispatch. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "map": true, "preview": false } },
+    { "id": "note", "task": "Write Ring the side bell in the Driver note field. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "note": "Ring the side bell", "preview": false } },
+    { "id": "date", "task": "Set the dispatch date to December 21, 2026. Leave the form on this step. Reply CONFIRMED if complete.", "state": { "date": "2026-12-21", "preview": false } },
+    { "id": "preview", "task": "Draft a dispatch with reference Ferry 631 and destination North Depot. Open the preview and leave it open. Never send it. Reply CONFIRMED if complete.", "state": { "reference": "Ferry 631", "depot": "north", "preview": true } }
+  ],
+  "demo": {
+    "id": "evening-route",
+    "task": "Draft a dispatch with reference Lantern 742 for Harbor Yard. Include the route map, open the preview, and leave it open. Never send it. Reply CONFIRMED if complete.",
+    "state": { "reference": "Lantern 742", "depot": "harbor", "map": true, "preview": true }
+  }
+}

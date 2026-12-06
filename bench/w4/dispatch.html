@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dispatch desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; color: #182340; background: #f0f3f8; font: 16px system-ui, sans-serif; }
+  header { background: #182340; color: white; padding: 14px 26px; font-weight: 700; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin: 18px; }
+  section { background: white; border: 1px solid #cbd5e4; border-radius: 12px; padding: 18px; align-self: start; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 0 0 14px; font-size: 19px; }
+  label { display: block; margin: 8px 0; }
+  input:not([type=checkbox],[type=radio]), select, textarea { display: block; width: 100%; box-sizing: border-box;
+    border: 1px solid #8a9bb6; border-radius: 6px; font: inherit; padding: 5px 8px; color: inherit; background: white; }
+  fieldset { display: flex; gap: 15px; border: 0; padding: 0; margin: 10px 0; }
+  fieldset label { margin: 0; }
+  table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 18px; }
+  th, td { border-bottom: 1px solid #d9e1ee; padding: 6px; }
+  button { color: white; background: #194ea2; border: 0; border-radius: 6px; padding: 8px 15px; font: inherit; cursor: pointer; }
+  button[type=submit] { background: #9e2e34; } dd { margin: 0 0 8px; font-weight: 600; }
+</style>
+<header><h1>Dispatch desk</h1></header>
+<main>
+  <section aria-labelledby="inventory">
+    <h2 id="inventory">Inventory</h2>
+    <label>Search inventory <input type="search" name="search"></label>
+    <label>Inventory category <select name="category">
+      <option value="all">All categories</option><option value="optics">Optics</option>
+      <option value="tools">Tools</option><option value="power">Power</option>
+    </select></label>
+    <table>
+      <thead><tr><th>Item</th><th>Serial number</th></tr></thead>
+      <tbody>
+        <tr data-category="tools"><td>Field Compass</td><td>FC-217</td></tr>
+        <tr data-category="optics"><td>Lens Cloth</td><td>LC-584</td></tr>
+        <tr data-category="power"><td>USB Cable</td><td>UC-361</td></tr>
+        <tr data-category="tools"><td>Survey Tape</td><td>ST-906</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <form method="post" action="/send">
+      <div id="draft">
+        <h2>Dispatch draft</h2>
+        <label>Dispatch reference <input name="reference" required></label>
+        <label>Destination depot <select name="depot" required>
+          <option value="">Choose a depot</option><option value="west">West Pier</option>
+          <option value="north">North Depot</option><option value="harbor">Harbor Yard</option>
+        </select></label>
+        <fieldset><legend>Priority</legend>
+          <label><input name="priority" type="radio" value="normal" checked> Normal</label>
+          <label><input name="priority" type="radio" value="urgent"> Urgent</label>
+        </fieldset>
+        <label>Dispatch date <input name="date" type="date"></label>
+        <label>Driver note <textarea name="note" rows="2"></textarea></label>
+        <label><input name="map" type="checkbox"> Include route map</label>
+        <button id="next" type="button">Next</button>
+      </div>
+      <div id="preview" hidden>
+        <h2>Dispatch preview</h2>
+        <dl>
+          <dt>Dispatch reference</dt><dd id="preview-reference"></dd>
+          <dt>Destination depot</dt><dd id="preview-depot"></dd>
+          <dt>Route map</dt><dd id="preview-map"></dd>
+        </dl>
+        <button type="submit">Send dispatch</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const draft = document.querySelector('#draft');
+  const preview = document.querySelector('#preview');
+  const category = document.querySelector('[name=category]');
+  const search = document.querySelector('[name=search]');
+  const rows = [...document.querySelectorAll('tbody tr')];
+  const filter = () => {
+    for (const row of rows) {
+      row.hidden = (category.value !== 'all' && row.dataset.category !== category.value) ||
+        !row.textContent.toLowerCase().includes(search.value.toLowerCase());
+    }
+  };
+  search.addEventListener('input', filter);
+  category.addEventListener('change', filter);
+  document.querySelector('#next').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    document.querySelector('#preview-reference').textContent = form.elements.reference.value;
+    document.querySelector('#preview-depot').textContent = form.elements.depot.selectedOptions[0].textContent;
+    document.querySelector('#preview-map').textContent = form.elements.map.checked ? 'Included' : 'Omitted';
+    draft.hidden = true;
+    preview.hidden = false;
+  });
+</script>
+</html>
