@@ -102,7 +102,13 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
   }
   assert.equal(commands.filter(({ label }) => label === 'bash install').length, 1);
   assert.equal(commands.filter(({ label }) => label === 'bash serve').length, 1);
-  const ordered = ['bash install', 'bash serve', 'bash'].flatMap(label => commands.filter(command => command.label === label));
+  const attachment = commands.find(({ code }) => code.trim() === 'node examples/attach-tab.mjs');
+  const ordered = [
+    ...commands.filter(({ label }) => label === 'bash install'),
+    ...(attachment ? [attachment] : []),
+    ...commands.filter(({ label }) => label === 'bash serve'),
+    ...commands.filter(command => command.label === 'bash' && command !== attachment),
+  ];
   const run = (code, options = {}) => exec('bash', ['-euc', code], { cwd: root, env, timeout: 300000, ...options });
   for (const [index, { file, label, code }] of ordered.entries()) {
     await t.test(file + ' block ' + (index + 1), async subtest => {
@@ -136,6 +142,8 @@ test('the Markdown code blocks, ten examples, and Python SDK work with offline f
       const source = await readFile(join(root, 'examples', file), 'utf8');
       assert.match(source, /^(?:\/\/|#) \S/);
       assert.ok(source.trimEnd().split('\n').length < 40, file);
+      // The documented attachment command already exercised this standalone example.
+      if (file === 'attach-tab.mjs' && attachment) return;
       const python = file.endsWith('.py');
       const { stdout } = await run((python ? 'python3' : 'node') + ' examples/' + file, {
         env: python ? { ...env, HOPPER_TOKEN_FILE: undefined } : env,
