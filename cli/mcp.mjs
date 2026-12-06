@@ -36,6 +36,7 @@ const tools = [
   tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
     'Use selectOption({label}) for custom dropdowns. Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
+    'For a sortable list, locate two drag handles in that list and call await source.dragTo(destination, {placement:"before"}) or use placement:"after". Read the final item order before leaving the step. ' +
     'Await browser operations and return requested values as JSON. Verify fields before leaving each step using action read-back or await expect(locator).toHaveValue(value). ' +
     'At the destination, use await done({step:"Review"}) with the visible step name, or pass the open preview title as preview. Use earlier read-backs for fields that disappeared. ' +
     'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
