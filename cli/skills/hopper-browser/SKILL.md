@@ -40,4 +40,4 @@ return field.value;
 HOPPER
 ```
 
-Programs use guarded async JavaScript. `find({text, role, exact})` returns visible refs. `read(target)` reads a field or element. Use `act({op: 'click', ref: 'n42'})` to click by ref or a `page` locator to click by name. Use `return` to print the result.
+Programs use guarded async JavaScript. `await find({text, role, exact})` returns visible refs. `await read(target)` reads a field or element. Use `await page.act({op: 'click', ref: 'n42'})` to click by ref or a `page` locator to click by name. Use `return` to print the result.

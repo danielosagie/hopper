@@ -15,7 +15,7 @@ const commands = {
   press: ['<key>', 'Send a key such as Tab, Escape, Enter or ArrowDown to the focused control.', 1],
   read: ['<id|text>', 'Read a visible ref, control ID or text matches.', 1],
   done: ['<summary>', 'Record your summary and check the browser guard.', 1],
-  exec: ['< program.js', 'Run guarded async JavaScript from stdin. Use await see(), find(), read(), options(), fill(), choose(), check(), goTo(), settle(), expect(), act() or page locators. Use return to print a value.', 1],
+  exec: ['< program.js', 'Run guarded async JavaScript from stdin. Use await see(), find(), read(), options(), box(), canvasPixels(), fill(), choose(), check(), date(), upload(), goTo(), settle() or expect(). Use page.act() or page locators for browser actions. Use return to print a value.', 1],
   close: ['', 'Close the current browser session.', 0],
 };
 export const idPattern = /^(?:n)?[1-9]\d*$/;
