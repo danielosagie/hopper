@@ -155,7 +155,7 @@ export async function mcp(flags) {
   const browser = hopperToolCall(start, () => server?.url ?? base);
   const definitions = desktop ? withDesktopTools(tools) : flags['legacy-tools'] ? tools : programTools;
   const call = request => {
-    if (!definitions.some(({ name }) => name === request?.name)) throw requestError(-32602, 'Unknown Hopper tool.');
+    if (desktop && !definitions.some(({ name }) => name === request?.name)) throw requestError(-32602, 'Unknown Hopper tool.');
     return desktop && request.arguments?.target === 'desktop' &&
       !(request.name === 'hopper_point' && request.arguments.sessionId)
       ? desktopToolReply(desktop, request.name, request.arguments) : browser(request);
