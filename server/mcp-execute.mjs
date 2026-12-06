@@ -124,7 +124,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
     await prepareTargets?.();
     let match;
     try {
-      match = replayTarget(view, saved.target, undefined, frame, await scope?.(view));
+      match = replayTarget(view, saved.target, undefined, frame, await scope?.(view), query);
     } catch (error) {
       if (!error.candidates || repairRequested) throw Object.assign(error, { step: key });
       let replacement = patch?.step === key ? patch.target : undefined;
@@ -145,13 +145,14 @@ export async function executeProgram({ code, browser, current, refresh, controls
         await prepareTargets?.();
         view = current();
       }
-      try { match = replayTarget(view, saved.target, replacement, frame, await scope?.(view)); }
+      try { match = replayTarget(view, saved.target, replacement, frame, await scope?.(view), query); }
       catch (invalid) { throw Object.assign(invalid, { step: key }); }
       repair = { step: key, from: saved.target, to: match.target };
     }
     const { node, target } = match;
     targets[key] = { query, target: match.repaired ? target : saved.target };
     if (match.repaired || target.name !== saved.target.name || target.label !== saved.target.label ||
+        saved.target.visibleText && target.visibleText !== saved.target.visibleText ||
         target.path !== saved.target.path) {
       rebindings.push({ step: key, from: saved.target, to: target,
         ref: refOf(node), ...(match.repaired && { repaired: true }) });

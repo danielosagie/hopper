@@ -228,7 +228,12 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     response.setHeader('Content-Type', 'text/html');
     response.end('<!doctype html><title>Contact draft</title><main><h1>Contact draft</h1>' +
       (old ? from(mode) + other : other + from(mode)) +
+      '<fieldset><legend>Work mode</legend><div>' +
+      '<label><input type="radio" name="mode" value="remote">Remote</label>' +
+      '<label><input type="radio" name="mode" value="office">Office</label></div></fieldset>' +
       '<details><summary>' + (old ? 'Badge note' : 'Note for badge') + '</summary><p id="badge-code">' + badge + '</p></details>' +
+      '<details><summary>Dispatch bulletin</summary><div>Call sign <strong>' +
+      (old ? 'OPS-EQ32T9' : 'OPS-SR56Y1') + '</strong></div></details>' +
       '<table><tbody>' + items.map(item => '<tr><td>' + item + '</td></tr>').join('') + '</tbody></table>' +
       (mode === 'repair' ? '<button id="option-a" onclick="document.querySelector(\'output\').hidden=false">Inspect</button><button>Review form</button>' :
         '<button onclick="document.querySelector(\'output\').hidden=false">Open draft</button>') +
@@ -261,6 +266,10 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     return { ...JSON.parse(result.content[0].text), isError: result.isError };
   };
   const code = [
+    'await page.getByText("Remote", {exact:true}).click();',
+    'await expect(page.getByRole("radio", {name:"Remote"})).toBeChecked();',
+    'await page.getByRole("button", {name:"Dispatch bulletin"}).click();',
+    'const callSign = (await read("Call sign")).text.match(/OPS-[A-Z0-9]+/)[0];',
     'await page.getByLabel("Contact name").fill(input("person"));',
     'await page.getByLabel("Size").selectOption({label: input("size")});',
     'await page.getByText("Badge note").click();',
@@ -272,21 +281,22 @@ test('saved targets follow fixture drift and repair only the failed step', { tim
     'const items = [];',
     'const rows = page.locator("tbody tr");',
     'for (let i = 0; i < await rows.count(); i++) items.push(await rows.nth(i).locator("td").nth(0).innerText());',
-    'return {badge, items, selected: await page.getByLabel("Size").inputValue()};',
+    'return {badge, callSign, items, selected: await page.getByLabel("Size").inputValue()};',
   ].join('\n');
   const first = await execute({ url: url + 'old', code, inputs: { person: 'Taylor', size: 'Small' } });
   assert.equal(first.isError, undefined, JSON.stringify(first));
   assert.ok(first.planId);
-  assert.deepEqual(first.result, { badge: 'AB-12', items: ['Lark', 'Raven'], selected: 'Small' });
+  assert.deepEqual(first.result, { badge: 'AB-12', callSign: 'OPS-EQ32T9', items: ['Lark', 'Raven'], selected: 'Small' });
   const file = id => join(directory, 'programs', id + '.json');
   const saved = JSON.parse(await readFile(file(first.planId), 'utf8'));
   assert.ok(Object.values(saved.targets).some(({ target }) =>
     target.role === 'textbox' && target.name === 'Contact name' && target.headings.includes('Contact draft')));
-  assert.doesNotMatch(JSON.stringify(saved), /AB-12/);
+  assert.ok(Object.values(saved.targets).some(({ target }) => target.visibleText === 'Call sign'));
+  assert.doesNotMatch(JSON.stringify(saved), /AB-12|OPS-EQ32T9/);
   const options = { planId: first.planId, rebase: true, inputs: { person: 'Aria', size: 'Large' } };
   const replay = await execute({ url: url + 'new', ...options });
   assert.equal(replay.isError, undefined, JSON.stringify(replay));
-  assert.deepEqual(replay.result, { badge: 'CD-34', items: ['Raven', 'Heron'], selected: 'Large' });
+  assert.deepEqual(replay.result, { badge: 'CD-34', callSign: 'OPS-SR56Y1', items: ['Raven', 'Heron'], selected: 'Large' });
   assert.ok(replay.rebindings.some(row => row.from.name === 'Contact name' && row.to.name === 'Person completing this form'));
   assert.equal(modelCalls, 0);
   const failed = await execute({ url: url + 'repair', ...options });

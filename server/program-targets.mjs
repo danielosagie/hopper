@@ -7,6 +7,7 @@ const section = node => ['main', 'section', 'article', 'fieldset', 'form', 'nav'
 const normalize = value => clean(value).normalize('NFKC').toLowerCase().replace(/[\s:*]+$/, '');
 const clip = value => clean(value).slice(0, 180);
 const refOf = node => node.mcpRef ?? 'n' + node.backend;
+const usesVisibleText = role => role === 'LabelText' || role === 'generic';
 
 function roleOf(node, entry) {
   const { tag, attrs } = node;
@@ -88,9 +89,21 @@ export function describeTarget(view, node) {
     if (context.length >= 4) break;
   }
   const accessibleRole = node.programAccessibility?.role || role;
+  // Direct text identifies labels and read panels with an empty AX name.
+  // Descendant text can include the record value the program will read later.
+  const visibleText = !name && !label && usesVisibleText(accessibleRole) && clip(textOf(node, 1));
   const field = accessibleRole === 'generic' && fieldContext(node);
   return { role: accessibleRole, name, label, headings: headingsNear(node), position, tag, context,
-    frame: node.frameSlot ?? '0:0', path: observedPath(node), identity, ...(field && { field }) };
+    frame: node.frameSlot ?? '0:0', path: observedPath(node), identity,
+    ...(visibleText && { visibleText }), ...(field && { field }) };
+}
+
+function withVisibleText(target, query) {
+  if (target.visibleText || target.name || target.label || !usesVisibleText(target.role)) return target;
+  const locator = Array.isArray(query) ? query.at(-1) : undefined;
+  const value = locator?.by === 'text' && locator.exact ? locator.value : query?.label;
+  const visibleText = typeof value === 'string' && clip(value);
+  return visibleText ? { ...target, visibleText } : target;
 }
 
 function similarity(left, right) {
@@ -111,15 +124,17 @@ function similarity(left, right) {
 function score(saved, candidate) {
   const name = similarity(normalize(saved.name), normalize(candidate.name));
   const label = similarity(normalize(saved.label), normalize(candidate.label));
+  const visibleText = similarity(normalize(saved.visibleText),
+    normalize(candidate.visibleText || candidate.name || candidate.label));
   const nearby = saved.headings.filter(heading => candidate.headings.some(other => normalize(heading) === normalize(other))).length;
   const anchors = ['id', 'name', 'data-testid'].filter(key =>
     saved.identity[key] && saved.identity[key] === candidate.identity[key]).length;
   const samePath = Boolean(saved.path && candidate.path === saved.path);
   const position = saved.tag === candidate.tag && saved.position === candidate.position;
-  const semantic = Math.max(name, label);
+  const semantic = Math.max(name, label, visibleText);
   const sameContext = saved.context?.length && saved.context.join('|') === candidate.context.join('|');
   const sameTag = saved.tag === candidate.tag;
-  const unnamed = !saved.name && !saved.label && !candidate.name && !candidate.label;
+  const unnamed = !saved.name && !saved.label && !saved.visibleText && !candidate.name && !candidate.label;
   const sameField = saved.field && candidate.field?.depth === saved.field.depth &&
     normalize(saved.field.name) === normalize(candidate.field.name);
   const supported = sameField && sameTag || semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
@@ -130,7 +145,8 @@ function score(saved, candidate) {
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }
 
-export function replayTarget(view, saved, patch, frame, inScope) {
+export function replayTarget(view, saved, patch, frame, inScope, query) {
+  saved = withVisibleText(saved, query);
   const rows = [...view.nodes].filter(([ref, node]) => (frame ? node.frame === frame : (node.frameSlot ?? '0:0') === saved.frame) &&
     (node.programAccessibility?.role || roleOf(node, view.entries.get(ref))) === saved.role &&
     (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type) &&
@@ -147,8 +163,9 @@ export function replayTarget(view, saved, patch, frame, inScope) {
   } else if (best?.supported && (!runnerUp || best.score - runnerUp.score >= 12)) {
     return best;
   }
-  const labels = candidates.map(item => item.ref + ' ' + item.role + ' ' + (item.name || '(unnamed)')).join(', ');
+  const labels = candidates.map(item => item.ref + ' ' + item.role + ' ' +
+    (item.name || item.label || item.visibleText || '(unnamed)')).join(', ');
   const available = labels || 'none with role ' + saved.role + (inScope ? ' in the locator scope' : '');
-  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.role) +
+  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.visibleText || saved.role) +
     '" has no clear match. Candidates: ' + available), { candidates, saw: candidates, savedTarget: saved });
 }
