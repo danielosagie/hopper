@@ -278,18 +278,8 @@ async function call({ name, args = {} }) {
   if (!active?.page) throw Error('No active trial.');
   if (!tools.some(tool => tool.name === name) && name !== 'screenshot') return textResult('Unknown tool: ' + name, true);
   if (name === 'screenshot') {
-    const page = currentPage();
-    if (kind === 'hopper') {
-      const data = await page.screenshot({ timeout: 12_000, type: 'jpeg', quality: 75 });
-      return { content: [{ type: 'image', data: data.toString('base64'), mimeType: 'image/jpeg' }] };
-    }
-    const capture = await page.context().newCDPSession(page);
-    try {
-      const { data } = await capture.send('Page.captureScreenshot', { format: 'jpeg', quality: 75, fromSurface: true });
-      return { content: [{ type: 'image', data, mimeType: 'image/jpeg' }] };
-    } finally {
-      await capture.detach().catch(() => {});
-    }
+    const data = await currentPage().screenshot({ timeout: 12_000, type: 'jpeg', quality: 75, animations: 'disabled' });
+    return { content: [{ type: 'image', data: data.toString('base64'), mimeType: 'image/jpeg' }] };
   }
   if (kind === 'playwriter') return execute(args.code, args.timeout);
   const definition = tools.find(tool => tool.name === name);

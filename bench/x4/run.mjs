@@ -169,6 +169,10 @@ function timing() {
   };
 }
 
+const checkState = worker => worker.request('state', {}, AbortSignal.timeout(30_000)).catch(error => {
+  throw Error('Independent browser state read failed: ' + error.message, { cause: error });
+});
+
 const screenshotTool = { name: 'screenshot', description: 'Get an image of the current browser viewport.',
   inputSchema: { type: 'object', properties: {}, additionalProperties: false } };
 function taskMessage(task) {
@@ -267,7 +271,7 @@ async function cold({ row, slot, worker, open, signal, trace }) {
   }
   const time = elapsed();
   await session?.close().catch(() => {});
-  const browser = await worker.request('state', {}, AbortSignal.timeout(10_000));
+  const browser = await checkState(worker);
   const explicitlyUnknown = /^\s*(?:[*# ]+)?(?:unknown\b|i (?:could(?:n't| not)|(?:was|am) unable to|cannot|can't)\b|partially complete)/i.test(answer.replaceAll('’', "'")) ||
     /\bUNKNOWN[.!]?\s*$/.test(answer) || !answer.trim();
   const claim = reason || explicitlyUnknown ? 'unknown' : 'done';
@@ -306,7 +310,7 @@ async function drift({ row, slot, worker, open, signal, trace, previous }) {
     }
   }
   const replayTime = elapsed();
-  const original = await worker.request('state', {}, AbortSignal.timeout(10_000));
+  const original = await checkState(worker);
   const replayed = score(row, original, replayAnswer(outputs, previous?.answer, row.task.check?.answer), true,
     !calls.length ? 'unknown' : 'done');
   if (failed && replayed.status === 'silent') Object.assign(replayed, { status: 'loud', claim: 'unknown' });
@@ -388,7 +392,7 @@ async function drift({ row, slot, worker, open, signal, trace, previous }) {
   }
   const repairTime = repairTimer();
   await session?.close().catch(() => {});
-  const result = await worker.request('state', {}, AbortSignal.timeout(10_000));
+  const result = await checkState(worker);
   return { replay, repair: {
     ...score(row, result, repairedAnswer, true,
       reason || repaired?.isError || /^\s*unknown\b/i.test(repairedAnswer ?? '') ? 'unknown' : 'done',
