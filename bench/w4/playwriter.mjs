@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { runAgentSession } from '../../cli/agent.mjs';
 import { modelSpec } from '../../cli/agent-model.mjs';
-import { machine, evaluate, readState, startFixture, tasks } from './fixture.mjs';
+import { evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
 import { startCapture, startDisplay } from './capture.mjs';
 
 const { values } = parseArgs({ options: { out: { type: 'string' }, package: { type: 'string' }, task: { type: 'string' } } });
@@ -25,8 +25,7 @@ const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
 const { StdioClientTransport } = require('@modelcontextprotocol/sdk/client/stdio.js');
 const installed = require('./package.json');
 await mkdir(directory, { recursive: true });
-const before = await machine();
-if (before.availableMiB < 1536 || before.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
+const before = await waitForMachine();
 
 const fixture = await startFixture();
 const url = fixture.url(task.id);

@@ -6,7 +6,7 @@ import { hopperToolCall } from '../../cli/mcp.mjs';
 import { connect } from '../../cli/runtime.mjs';
 import { playwrightBrowser } from '../../server/browser-adapter.mjs';
 import { startServer } from '../../server/index.mjs';
-import { evaluate, machine, readState, startFixture, tasks } from './fixture.mjs';
+import { evaluate, machine, readState, startFixture, tasks, waitForMachine } from './fixture.mjs';
 import { startCapture, startDisplay } from './capture.mjs';
 
 const { values } = parseArgs({ options: { model: { type: 'string' }, out: { type: 'string' },
@@ -18,8 +18,7 @@ if (!selected.length) throw Error('Unknown fixture task ' + values.task);
 if (values.record && selected.length !== 1) throw Error('Record one task per invocation.');
 const directory = join(values.out, 'state');
 await mkdir(values.out, { recursive: true });
-const startupMachine = await machine();
-if (startupMachine.availableMiB < 1536 || startupMachine.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
+const startupMachine = await waitForMachine();
 const startup = performance.now();
 const fixture = await startFixture();
 let server;
@@ -43,8 +42,7 @@ try {
   const client = await connect(server.url, server.tokenPath);
   const token = (await readFile(server.tokenPath, 'utf8')).trim();
   for (const task of selected) {
-    const before = await machine();
-    if (before.availableMiB < 1536 || before.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
+    const before = await waitForMachine();
     const sessions = new Set();
     page = undefined;
     const writeOffset = fixture.writes.length;

@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
-import { machine } from './fixture.mjs';
+import { machine, waitForMachine } from './fixture.mjs';
 
 const [ref = 'master', receipt = 'w4-runs/install.json'] = process.argv.slice(2);
 const directory = await mkdtemp(join(tmpdir(), 'hopper-clean-install-'));
@@ -12,8 +12,7 @@ const cwd = join(directory, 'project');
 await mkdir(cwd);
 const command = ['env', 'NODE_DISABLE_COMPILE_CACHE=1', 'npm', 'exec', '--yes', '--package=git+https://github.com/danielosagie/hopper.git#' + ref,
   '--', 'hopper', 'mcp', '--offline', '--no-model', '--eager'];
-const before = await machine();
-if (before.availableMiB < 1536 || before.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
+const before = await waitForMachine();
 const start = performance.now();
 const env = { ...process.env, HOPPER_HOME: join(directory, 'state'), PLAYWRIGHT_BROWSERS_PATH: join(directory, 'chromium'),
   npm_config_cache: join(directory, 'npm'), npm_config_update_notifier: 'false', npm_config_audit: 'false', npm_config_fund: 'false' };

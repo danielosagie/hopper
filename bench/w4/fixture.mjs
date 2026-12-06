@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { loadavg } from 'node:os';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const html = await readFile(new URL('../../fixtures/dispatch.html', import.meta.url));
 export const tasks = JSON.parse(await readFile(new URL('./tasks.json', import.meta.url)));
@@ -11,6 +12,15 @@ export async function machine() {
   const swapTotal = amount('SwapTotal');
   return { at: new Date().toISOString(), load: loadavg(), availableMiB: Math.round(amount('MemAvailable') / 1024),
     swapFraction: swapTotal ? 1 - amount('SwapFree') / swapTotal : 0 };
+}
+
+export async function waitForMachine() {
+  let state = await machine();
+  while (state.availableMiB < 1536 || state.swapFraction > 0.9) {
+    await delay(5_000);
+    state = await machine();
+  }
+  return state;
 }
 
 export async function startFixture() {

@@ -7,7 +7,7 @@ import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { machine, tasks } from './fixture.mjs';
+import { machine, tasks, waitForMachine } from './fixture.mjs';
 
 const { positionals: [client], values } = parseArgs({ allowPositionals: true,
   options: { ref: { type: 'string', default: 'master' }, out: { type: 'string' }, local: { type: 'boolean' } } });
@@ -47,8 +47,7 @@ const params = client === 'codex' ? ['exec', '--json', '--ephemeral', '--skip-gi
     '--effort', 'low', '--max-turns', '8', '--model', model];
 const task = tasks.smoke[0];
 const prompt = 'Use only the Hopper MCP tools. Open https://fixture.invalid/dispatch. ' + task.task;
-const before = await machine();
-if (before.availableMiB < 1536 || before.swapFraction > 0.9) throw Error('Wait for the benchmark memory budget.');
+const before = await waitForMachine();
 const start = performance.now();
 const child = spawn(client, params, { cwd, env, detached: true });
 const finished = once(child, 'close');
