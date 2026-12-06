@@ -142,7 +142,9 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   const blocked = await execute({ sessionId: first.sessionId, code: 'await page.locator("#local").click();' });
   assert.equal(blocked.isError, true, JSON.stringify(blocked));
   assert.equal(blocked.guard.writesReleased, 0);
-  assert.ok(blocked.requests.some(request => request.method === 'POST' && request.outcome === 'failed'), JSON.stringify(blocked));
+  // Chromium can report requestfailed after the fence has already recorded the block.
+  assert.equal(blocked.guard.blockedRequests['request method'], 1, JSON.stringify(blocked));
+  assert.ok(blocked.requests.some(request => request.method === 'POST' && request.url === url + 'write'), JSON.stringify(blocked));
   assert.ok(requests.every(([method]) => method === 'GET'));
   const socket = await execute({ sessionId: first.sessionId, code: 'await page.locator("#socket").click();' });
   assert.ok(socket.requests.some(request => request.method === 'WEBSOCKET' && request.outcome === 'blocked'));
