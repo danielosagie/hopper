@@ -99,8 +99,18 @@ export async function browserShellAddress(directory) {
   return { path: '\0hopper-' + createHash('sha256').update(token).digest('hex'), token };
 }
 
+export function browserShellErrorLines(result) {
+  return [
+    ...result.ok ? [] : ['Error: ' + result.message],
+    ...result.details ? ['Failed statement: ' + JSON.stringify(result.details)] : [],
+    ...result.candidates?.length ? ['Candidates:\n' + result.candidates.join('\n')] : [],
+    ...result.next ? ['Next: ' + result.next] : [],
+  ];
+}
+
 function printReceipt(result) {
-  if (!result.ok) console.error('Error: ' + result.message);
+  const errors = browserShellErrorLines(result);
+  if (!result.ok) console.error(errors.shift());
   if (result.message && result.ok) console.log(result.message);
   for (const receipt of result.proof ?? []) console.log('Receipt: ' + JSON.stringify(receipt));
   if (result.guard) console.log('Guard: ' + JSON.stringify(result.guard));
@@ -110,9 +120,7 @@ function printReceipt(result) {
   if (result.summary !== undefined) console.log('Summary: ' + result.summary);
   if (result.view) console.log(result.view);
   console.log(result.diff ? 'View diff:\n' + result.diff : 'View diff: (no changes)');
-  if (result.details) console.error('Failed statement: ' + JSON.stringify(result.details));
-  if (result.candidates?.length) console.error('Candidates:\n' + result.candidates.join('\n'));
-  if (result.next) console.error('Next: ' + result.next);
+  for (const error of errors) console.error(error);
   if (!result.ok) process.exitCode = 1;
 }
 

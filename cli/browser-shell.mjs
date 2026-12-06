@@ -46,37 +46,42 @@ export function failure(message, next = 'hopper snapshot', extra) {
   return { ...extra, ok: false, message, next };
 }
 
+export async function browserShellFailure(result, command, args, { view, refresh, onView } = {}) {
+  const { error, data, proof, needs } = result;
+  const target = idPattern.test(args[0] ?? '') &&
+    ['click', 'fill', 'choose', 'check', 'upload', 'read'].includes(command);
+  const prior = target && snapshotRows(view).find(row => row.ref === args[0] || row.id === args[0]);
+  const suggestions = data?.failure?.saw;
+  const candidates = Array.isArray(suggestions) && suggestions.every(row => row?.ref)
+    ? suggestions.map(row => [row.ref, row.role, row.label].filter(Boolean).join(' ')) : [];
+  let next = 'hopper snapshot';
+  if (refresh && (target || command === 'exec')) {
+    const current = await refresh().catch(() => null) || data?.view;
+    const rows = snapshotRows(current);
+    const matches = prior ? rows.filter(row => rowLabel(row.label) === rowLabel(prior.label) || row.ref === prior.ref) : [];
+    candidates.push(...(matches.length ? matches : rows).slice(0, 8).map(row => row.line));
+    if (prior && matches.length === 1 && matches[0].ref !== prior.ref && !needs?.length &&
+        /unavailable|no longer visible/i.test(error.message) && !/guarded|covered/.test(matches[0].label)) {
+      next = ['hopper', command, matches[0].ref, ...args.slice(1).map(quote)].join(' ');
+    } else if (target && matches.length === 1) {
+      next = 'hopper read ' + matches[0].ref;
+    }
+    if (current) onView?.(current);
+  }
+  return failure(data?.failure?.error ?? error.message, next, {
+    proof, candidates: [...new Set(candidates)], diff: data?.diff, guard: data?.guard, details: data?.failure,
+  });
+}
+
 export function createBrowserShell(api, { singleStep = false } = {}) {
   let sessionId;
   let view;
   const snapshot = options => api.see({ sessionId, interactive: true, ...options });
 
-  async function failed(result, command, args) {
-    const { error, data, proof, needs } = result;
-    const target = idPattern.test(args[0] ?? '') &&
-      ['click', 'fill', 'choose', 'check', 'upload', 'read'].includes(command);
-    const prior = target && snapshotRows(view).find(row => row.ref === args[0] || row.id === args[0]);
-    const suggestions = data?.failure?.saw;
-    const candidates = Array.isArray(suggestions) && suggestions.every(row => row?.ref)
-      ? suggestions.map(row => [row.ref, row.role, row.label].filter(Boolean).join(' ')) : [];
-    let next = 'hopper snapshot';
-    if (sessionId && (target || command === 'exec')) {
-      const current = (await snapshot().catch(() => null))?.data?.text || data?.view;
-      const rows = snapshotRows(current);
-      const matches = prior ? rows.filter(row => rowLabel(row.label) === rowLabel(prior.label) || row.ref === prior.ref) : [];
-      candidates.push(...(matches.length ? matches : rows).slice(0, 8).map(row => row.line));
-      if (prior && matches.length === 1 && matches[0].ref !== prior.ref && !needs?.length &&
-          /unavailable|no longer visible/i.test(error.message) && !/guarded|covered/.test(matches[0].label)) {
-        next = ['hopper', command, matches[0].ref, ...args.slice(1).map(quote)].join(' ');
-      } else if (target && matches.length === 1) {
-        next = 'hopper read ' + matches[0].ref;
-      }
-      if (current) view = current;
-    }
-    return failure(data?.failure?.error ?? error.message, next, {
-      proof, candidates: [...new Set(candidates)], diff: data?.diff, guard: data?.guard, details: data?.failure,
-    });
-  }
+  const failed = (result, command, args) => browserShellFailure(result, command, args, {
+    view, refresh: sessionId && (async () => (await snapshot())?.data?.text),
+    onView: current => { view = current; },
+  });
 
   async function close() {
     if (sessionId) await api.close(sessionId).catch(error => { if (error.status !== 404) throw error; });
