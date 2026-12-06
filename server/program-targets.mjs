@@ -47,6 +47,26 @@ function headingsNear(node) {
   return headings;
 }
 
+function fieldContext(node) {
+  let branch = node;
+  let depth = 0;
+  for (const parent of parents(node.parent)) {
+    if (++depth > 3 || section(parent)) break;
+    const labels = parent.children.filter(child => child.visible && child.tag === 'label' && child.attrs.for);
+    const [label] = labels;
+    if (labels.length === 1) {
+      const name = clip(textOf(label));
+      const pending = [branch];
+      while (name && pending.length) {
+        const child = pending.pop();
+        if (child.attrs.id === label.attrs.for) return { name, depth };
+        pending.push(...child.children);
+      }
+    }
+    branch = parent;
+  }
+}
+
 export function describeTarget(view, node) {
   const entry = view.entries.get(refOf(node));
   const { attrs, tag } = node;
@@ -67,8 +87,10 @@ export function describeTarget(view, node) {
     if (['th', 'legend', 'summary', 'dt', 'dd'].includes(ancestor.tag)) context.push(ancestor.tag);
     if (context.length >= 4) break;
   }
-  return { role: node.programAccessibility?.role || role, name, label, headings: headingsNear(node), position, tag, context,
-    frame: node.frameSlot ?? '0:0', path: observedPath(node), identity };
+  const accessibleRole = node.programAccessibility?.role || role;
+  const field = accessibleRole === 'generic' && fieldContext(node);
+  return { role: accessibleRole, name, label, headings: headingsNear(node), position, tag, context,
+    frame: node.frameSlot ?? '0:0', path: observedPath(node), identity, ...(field && { field }) };
 }
 
 function similarity(left, right) {
@@ -98,9 +120,12 @@ function score(saved, candidate) {
   const sameContext = saved.context?.length && saved.context.join('|') === candidate.context.join('|');
   const sameTag = saved.tag === candidate.tag;
   const unnamed = !saved.name && !saved.label && !candidate.name && !candidate.label;
-  const supported = semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
+  const sameField = saved.field && candidate.field?.depth === saved.field.depth &&
+    normalize(saved.field.name) === normalize(candidate.field.name);
+  const supported = sameField && sameTag || semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
     sameTag && samePath && (unnamed || nearby && (sameContext || semantic >= 0.2));
-  return { supported, score: Math.round(semantic * 48) + anchors * 30 +
+  return { supported: supported && (!saved.field || sameField || anchors > 0),
+    score: Math.round(semantic * 48) + anchors * 30 + (sameField ? 24 : 0) +
     Math.min(nearby, 2) * 9 + (samePath ? 8 : 0) + (position ? 3 : 0) +
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }

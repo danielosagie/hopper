@@ -87,3 +87,38 @@ test('attached replay uses the current match of the parent locator', async () =>
   assert.equal(replay.result, 'Read note');
   assert.equal(replay.rebindings.length, 1);
 });
+
+test('replay distinguishes a picker from its children and another field with the same placeholder', () => {
+  function view(names) {
+    const nodes = new Map();
+    const entries = new Map();
+    let index = 0;
+    function element(tag, parent, attrs = {}, extra = {}) {
+      const node = { tag, parent, attrs, type: 1, index: index++, visible: true, children: [], ...extra };
+      parent?.children.push(node);
+      return node;
+    }
+    const main = element('main', undefined, { 'aria-label': 'Options' });
+    for (const name of names) {
+      const id = name.toLowerCase();
+      const field = element('div', main);
+      const label = element('label', field, { for: id });
+      element('#text', label, {}, { type: 3, text: name });
+      const picker = element('div', field, {}, { mcpRef: name, programAccessibility: { role: 'generic', name: '' } });
+      const inner = element('div', picker, {}, { mcpRef: name + ' inner', programAccessibility: picker.programAccessibility });
+      element('input', inner, { id });
+      for (const node of [picker, inner]) {
+        nodes.set(node.mcpRef, node);
+        entries.set(node.mcpRef, { label: 'Choose an option' });
+      }
+    }
+    return { nodes, entries };
+  }
+
+  const original = view(['Layout', 'Catering']);
+  const saved = describeTarget(original, original.nodes.get('Layout'));
+  assert.deepEqual(saved.field, { name: 'Layout', depth: 1 });
+  const revised = view(['Catering', 'Layout']);
+  assert.equal(replayTarget(revised, saved).node, revised.nodes.get('Layout'));
+  assert.throws(() => replayTarget(view(['Catering']), saved), /no clear match/);
+});
