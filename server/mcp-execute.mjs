@@ -173,10 +173,10 @@ export async function executeProgram({ code, browser, current, refresh, controls
   }
 
   async function dispatch(statement, name, ...args) {
+    if (stopped) throw stopped;
     const stop = clock();
     const action = name === 'act' ? args[0]?.op : ['locator', 'assertLocator'].includes(name) ? args[1] : name;
     const edit = edits.has(name) || ['act', 'goTo'].includes(name) || name === 'locator' && locatorEdits.has(action);
-    if (stopped) throw stopped;
     const key = statement && [statement.id, statement.run,
       statement.row.operations.filter(operation => operation.run === statement.run).length].join('.');
     const targetKey = part => key && (part ? key + '.' + part : key);

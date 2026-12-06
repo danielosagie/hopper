@@ -523,6 +523,17 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     return { found, raw, frame };
   }
 
+  function fieldDetails(el = this) {
+    if (!el.matches('input:not([type=hidden],[type=password]),select,textarea')) throw Error('Select a visible form field');
+    const visibleText = node => node?.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '';
+    const labels = [...(el.labels ?? [])].map(visibleText);
+    const refs = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
+      .map(id => visibleText(el.getRootNode().getElementById?.(id)));
+    const label = [labels.join(' '), refs.join(' '), el.getAttribute('aria-label'), el.title]
+      .find(value => value?.trim())?.trim().replace(/\s+/g, ' ');
+    return { label: label ?? null, required: el.required || el.getAttribute('aria-required') === 'true', type: el.type };
+  }
+
   async function locatorOperation(spec, method, arg, context) {
     const { found, raw, frame, node, resolvedByLabel } = await locate(spec, method, arg, context);
     if (node && context.action && locatorEdits.has(method)) {
@@ -535,6 +546,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       if (method === 'count') return 1;
       if (method === 'isVisible' || method === 'waitFor') return true;
       if (method === 'boundingBox') return elementBox(node);
+      if (method === 'field') return onNode(node, fieldDetails, [], { isolated: true });
       return onNode(node, function (method, arg) {
         if (method === 'isChecked') return this.checked ?? this.getAttribute('aria-checked') === 'true';
         if (method === 'getAttribute') return this.getAttribute(arg);
@@ -558,16 +570,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       const [, nodes] = await snapshotMatches(found, frame ?? page.mainFrame(), view);
       throw locatorError(view, spec, method, nodes, arg);
     }
-    if (method === 'field') return found.evaluate(el => {
-      if (!el.matches('input:not([type=hidden],[type=password]),select,textarea')) throw Error('Select a visible form field');
-      const visibleText = node => node?.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '';
-      const labels = [...(el.labels ?? [])].map(visibleText);
-      const refs = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
-        .map(id => visibleText(el.getRootNode().getElementById?.(id)));
-      const label = [labels.join(' '), refs.join(' '), el.getAttribute('aria-label'), el.title]
-        .find(value => value?.trim())?.trim().replace(/\s+/g, ' ');
-      return { label: label ?? null, required: el.required || el.getAttribute('aria-required') === 'true', type: el.type };
-    }, undefined, { timeout });
+    if (method === 'field') return found.evaluate(fieldDetails, undefined, { timeout });
     if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);
     if (method === 'getAttribute') {
       return found.getAttribute(locatorAttribute(method, arg), { timeout });

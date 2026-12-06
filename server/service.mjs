@@ -19,7 +19,6 @@ import { stagePostingFiles } from './posting-files.mjs';
 import { postingEndpoint } from './posting-browser.mjs';
 import { interact } from './mcp-session.mjs';
 import { requestTargetRepair } from './program-repair.mjs';
-import { bindLiteralInputs } from './mcp-program.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
@@ -647,6 +646,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
           inputs: { ...plan.inputs, ...input.inputs },
           repairAsk: input.repair === true ? failure => requestTargetRepair(ask, failure) : undefined };
       } else if (verb === 'execute') {
+        const { bindLiteralInputs } = await import('./mcp-program.mjs');
         input = { ...input, ...bindLiteralInputs(input.code, input.inputs) };
       }
       const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));

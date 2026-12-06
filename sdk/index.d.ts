@@ -157,6 +157,23 @@ export interface RunData<T = unknown> {
 }
 
 export interface BackgroundData { status: string; progress: Record<string, number> }
+export interface ProgramTarget {
+  role: string;
+  name: string;
+  label: string;
+  headings: string[];
+  position?: number;
+  path: string;
+  frame: string;
+  tag: string;
+  context: string[];
+  identity: Record<string, string>;
+}
+export interface ProgramRepair {
+  step: string;
+  from: ProgramTarget;
+  to: ProgramTarget;
+}
 export interface BrowserActionData {
   sessionId: string;
   url: string;
@@ -165,8 +182,14 @@ export interface BrowserActionData {
   result?: unknown;
   guard: Record<string, unknown>;
   statements?: { line: number; column: number; statement: string; executions: number; operations: Record<string, unknown>[] }[];
-  failure?: { line?: number; column?: number; statement?: string; error: string; expected: unknown; saw: unknown };
+  failure?: { line?: number; column?: number; statement?: string; error: string; expected: unknown; saw: unknown;
+    step?: string; target?: ProgramTarget; candidates?: (ProgramTarget & { ref: string; score: number })[] };
   planId?: string;
+  planVersion?: number;
+  inputNames?: string[];
+  rebindings?: (ProgramRepair & { ref: string; repaired?: boolean })[];
+  repair?: ProgramRepair;
+  repairRequested?: boolean;
   requests?: { method: string; url: string; resource: string; outcome: string; status?: number }[];
 }
 export type BrowserActionResult = Result<BrowserActionData, Record<string, unknown>, RunNeed>;
