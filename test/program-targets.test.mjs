@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { executeProgram } from '../server/mcp-execute.mjs';
+import { describeTarget, replayTarget } from '../server/program-targets.mjs';
+
+function buttons(...names) {
+  const document = { type: 9, tag: '#document', attrs: {}, children: [] };
+  const main = { type: 1, tag: 'main', attrs: { 'aria-label': 'Draft' }, index: 1, parent: document, children: [] };
+  document.children.push(main);
+  const nodes = new Map(names.map((name, index) => {
+    const node = { parent: main, type: 1, tag: 'button', attrs: {}, backend: 10 + index, index: index + 2,
+      visible: true, children: [], programAccessibility: { role: 'button', name } };
+    main.children.push(node);
+    return ['n' + node.backend, node];
+  }));
+  return { nodes, entries: new Map() };
+}
+
+test('position alone cannot distinguish equivalent targets', () => {
+  const old = buttons('Read memo');
+  const saved = describeTarget(old, old.nodes.get('n10'));
+  assert.throws(() => replayTarget(buttons('Read memo', 'Read memo'), saved), error => {
+    assert.deepEqual(error.candidates.map(candidate => candidate.name), ['Read memo', 'Read memo']);
+    return true;
+  });
+});
+
+test('an unresolved replay step cannot be ignored by catching its error', async () => {
+  const code = [
+    "try { await page.getByRole('button', {name:'Read memo'}).click(); } catch {}",
+    "await page.getByRole('button', {name:'Continue'}).click();",
+    'return "done";',
+  ].join('\n');
+  const setup = { code, browser: { url: () => 'http://fixture.invalid/', viewport: () => undefined }, audit: async () => {} };
+  function withView(view, handle) {
+    return { ...setup, current: () => view, scriptCall: async (_name, spec, _method, _arg, step) => {
+      const target = await step.resolve(view, spec);
+      if (!target) {
+        const node = [...view.nodes.values()].find(node => node.programAccessibility.name === spec[0].name);
+        await step.observe(view, node, spec);
+      }
+      handle?.(spec[0].name);
+    } };
+  }
+  const initial = await executeProgram(withView(buttons('Read memo', 'Continue')));
+  assert.equal(initial.failed, undefined);
+  let called = 0;
+  const failed = await executeProgram({ ...withView(buttons('Inspect', 'Continue'), () => called++),
+    savedTargets: initial.targets });
+  assert.equal(called, 0);
+  assert.match(failed.failed.error, /no clear match/);
+  assert.deepEqual(failed.failed.candidates.map(item => item.name), ['Inspect', 'Continue']);
+});

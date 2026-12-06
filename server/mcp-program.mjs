@@ -55,3 +55,71 @@ export function compileProgram(code) {
   }
   return { code: output + code.slice(start), statements, mark };
 }
+
+const valueMethods = new Set(['fill', 'choose', 'check', 'date', 'upload', 'type', 'insertText', 'fillRichText', 'selectOption', 'setInputFiles']);
+const objectValue = (node, names) => node?.type === 'ObjectExpression' ?
+  node.properties.filter(property => property.type === 'Property' && !property.computed &&
+    names.includes(property.key.name ?? property.key.value)).map(property => property.value) : [];
+
+function mutationValues({ callee, arguments: args }) {
+  if (callee.type === 'Identifier') {
+    return ['fill', 'choose', 'check', 'date', 'upload'].includes(callee.name) ? [args[1]] : [];
+  }
+  if (callee.type !== 'MemberExpression' || callee.computed) return [];
+  const name = callee.property.name;
+  if (name === 'act' && callee.object.name === 'page') return objectValue(args[0], ['value', 'suffix']);
+  if (!valueMethods.has(name)) return [];
+  const offset = callee.object.name === 'page' ? 1 : 0;
+  const value = args[offset];
+  if (name === 'selectOption' && value?.type === 'ObjectExpression') return objectValue(value, ['label', 'value']);
+  return name === 'fillRichText' ? args.slice(0, 2) : [value];
+}
+
+// Give older programs overridable defaults for literal browser values. A
+// program that already names its inputs keeps control of those bindings.
+export function bindLiteralInputs(code, inputs = {}) {
+  if (typeof code !== 'string' || /\binput\b/.test(code)) return { code, inputs };
+  const prefix = 'async function program() {\n';
+  let tree;
+  try { tree = parse(prefix + code + '\n}', { ecmaVersion: 'latest' }); }
+  catch { return { code, inputs }; }
+  const defaults = { ...inputs };
+  const names = new Map();
+  const replacements = new Map();
+  const expectations = [];
+  function bind(node, existing = false) {
+    if (node?.type !== 'Literal' || !['string', 'number', 'boolean'].includes(typeof node.value)) return;
+    let name = names.get(node.value);
+    if (!name && existing) return;
+    if (!name) {
+      let index = names.size + 1;
+      do { name = 'value' + index++; } while (Object.hasOwn(defaults, name));
+      names.set(node.value, name);
+      defaults[name] = node.value;
+    }
+    replacements.set(node.start, { end: node.end, value: 'input(' + JSON.stringify(name) + ')' });
+  }
+  function walk(node) {
+    if (typeof node?.type !== 'string') return;
+    if (node.type === 'CallExpression') {
+      for (const value of mutationValues(node)) bind(value);
+      if (node.callee.name === 'expect') expectations.push(node.arguments[1]);
+      if (node.callee.type === 'MemberExpression' && ['toHaveValue', 'toHaveText', 'toContainText'].includes(node.callee.property.name)) {
+        expectations.push(node.arguments[0]);
+      }
+    }
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) value.forEach(walk);
+      else walk(value);
+    }
+  }
+  walk(tree);
+  for (const value of expectations) bind(value, true);
+  if (!replacements.size) return { code, inputs };
+  let updated = code;
+  for (const [start, { end, value }] of [...replacements].sort(([a], [b]) => b - a)) {
+    updated = updated.slice(0, start - prefix.length) + value + updated.slice(end - prefix.length);
+  }
+  return updated.length <= 12000 && JSON.stringify(defaults).length <= 12000 ?
+    { code: updated, inputs: defaults } : { code, inputs };
+}

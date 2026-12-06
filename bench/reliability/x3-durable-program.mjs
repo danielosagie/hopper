@@ -58,6 +58,11 @@ const button = name => page.getByRole('button', {name, exact:true});
 const label = name => page.getByLabel(name, {exact:true});
 const pick = (name, value) => choose(name, value);
 const radio = name => page.getByRole('radio', {name, exact:true}).check();
+const multi = async (name, values) => {
+  await page.act({op:'click',label:name});
+  for (const value of values) await page.getByRole('option',{name:value,exact:true}).click();
+  await page.keyboard.press('Escape');
+};
 const fillInput = (name, key) => label(name).fill(input(key));
 const disclosureValues = async () => {
   const values = (await page.locator('.disclosure-content dl').innerText()).trim().split(/\\n+/);
@@ -79,7 +84,7 @@ await radio(input('workType'));
 await button('Open Access').click();
 await fillInput('Crew size', 'crew');
 await pick('Supervisor', input('supervisor'));
-for (const shift of input('shifts')) await pick('Shifts', shift);
+await multi('Shifts',input('shifts'));
 await label('Safety briefing').check();
 await button('Site roster').click();
 const roster = await disclosureValues();
@@ -117,7 +122,7 @@ await radio(input('mode'));
 await button('Open Plan').click();
 await pick('Owner',input('owner'));
 await pick('Urgency',input('urgency'));
-for (const watcher of input('watchers')) await pick('Watchers',watcher);
+await multi('Watchers',input('watchers'));
 if (input('accessPoint')) await fillInput('Access point','accessPoint');
 await button('Shift bulletin').click();
 const callSign = await page.locator('.disclosure-content strong').innerText();
@@ -135,7 +140,12 @@ await review();
 `,
   desk: `
 const editor = page.frameLocator('iframe');
-const control = name => editor.getByLabel(name, {exact:true});
+const fillEditor = async (name, value) => {
+  const field = editor.getByLabel(name,{exact:true});
+  await field.click();
+  await page.keyboard.type(value);
+  await expect(await field.inputValue(),value);
+};
 const action = name => editor.getByRole('button', {name, exact:true});
 await editor.getByRole('tab', {name:'Pending requests',exact:true}).click();
 await action(input('person')).click();
@@ -144,9 +154,9 @@ const routing = (await editor.locator('.disclosure-content dl').innerText()).tri
 const values = Object.fromEntries(Array.from({length: routing.length / 2}, (_, i) => [routing[2*i], routing[2*i+1]]));
 await pick('Target team',values['Target team']);
 await pick('Access level',values['Access level']);
-await control('Routing code').fill(values['Routing code']);
+await fillEditor('Routing code', values['Routing code']);
 await editor.getByRole('radio',{name:input('disposition'),exact:true}).check();
-await control('Reviewer note').fill(input('note'));
+await fillEditor('Reviewer note', input('note'));
 await action('Preview handoff').click();
 const receipt = await editor.locator('section[aria-label="Handoff preview"] strong').innerText();
 await expect(/^PV-[A-Z0-9]+$/.test(receipt), true, 'Preview receipt visible');

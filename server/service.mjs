@@ -19,6 +19,7 @@ import { stagePostingFiles } from './posting-files.mjs';
 import { postingEndpoint } from './posting-browser.mjs';
 import { interact } from './mcp-session.mjs';
 import { requestTargetRepair } from './program-repair.mjs';
+import { bindLiteralInputs } from './mcp-program.mjs';
 
 function disposition(result, safety, id) {
   const field = result.proof.find(field => field.asked !== undefined && !field.match);
@@ -645,12 +646,15 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         input = { ...input, code: plan.code, replayUrl: plan.url, savedTargets: plan.targets,
           inputs: { ...plan.inputs, ...input.inputs },
           repairAsk: input.repair === true ? failure => requestTargetRepair(ask, failure) : undefined };
+      } else if (verb === 'execute') {
+        input = { ...input, ...bindLiteralInputs(input.code, input.inputs) };
       }
       const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));
       if (verb === 'execute' && !result.failed && result.assertions > 0) {
         const repair = result.repair;
         result.planId = input.planId && !repair ? input.planId : randomUUID();
         result.planVersion = (plan?.version ?? 1) + Number(Boolean(repair));
+        result.inputNames = Object.keys(plan?.inputs ?? input.inputs ?? {});
         if (!plan || repair) {
           await mkdir(replayDirectory, { recursive: true, mode: 0o700 });
           const saved = repair ? { ...plan, version: result.planVersion, previousPlanId: input.planId, repair,

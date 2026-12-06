@@ -88,7 +88,7 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
     }
     const result = await service.interact(sessionId, verb, { ...input, actions });
     return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard,
-      ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, planVersion: result.planVersion,
+      ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, planVersion: result.planVersion, inputNames: result.inputNames,
         rebindings: result.rebindings, repair: result.repair, repairRequested: result.repairRequested, requests: result.requests }) },
       visits: result.visits,
       needs: result.needs,

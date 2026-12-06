@@ -117,7 +117,8 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.ok(first.statements.some(row => row.line === 2 && row.operations.some(item => item.op === 'fill')));
   assert.match(first.diff, /Opened|Taylor/);
   const plan = JSON.parse(await readFile(join(directory, 'programs', first.planId + '.json'), 'utf8'));
-  assert.equal(plan.code, code);
+  assert.match(plan.code, /fill\(name, input\("value1"\)\)/);
+  assert.equal(plan.inputs.value1, 'Taylor');
   const deep = await client.api.see({ sessionId: first.sessionId, interactive: true, deep: true, detail: 'full' });
   assert.match(deep.data.text, /Reports.*\[hover: Daily report\]/);
   assert.match(deep.data.text, /Covered action.*\[covered\]/);

@@ -3,11 +3,12 @@
 // receipts enter the program.
 const encode = JSON.stringify;
 const traceTools = new Set(['hopper_act', 'hopper_code', 'hopper_execute']);
-const dynamicCodes = /\b(?:BN|PC|EV|RT|OPS)-[A-Z0-9]+\b/g;
+const dynamicCodes = /\b(?:BN|PT|EV|RT|OPS)-[A-Z0-9]+\b/g;
 function inspect(call, refs, ids) {
   let reply;
   try { reply = JSON.parse(call.text); } catch {}
   const text = [reply?.view ?? (call.name === 'hopper_see' ? call.text : ''), reply?.diff].join('\n');
+  let opener;
   for (const line of text.split('\n')) {
     const removed = line.match(/^- (n\d+)\b/);
     if (removed) {
@@ -18,7 +19,9 @@ function inspect(call, refs, ids) {
     if (!match) continue;
     const [, ref, id, kind, body] = match;
     const label = body.split(/ = | \[| → /)[0].replace(/\s*\*$/, '').trim();
-    const row = { label, kind, ref };
+    const row = { ...refs.get(ref), label, kind, ref };
+    if (kind === 'dropdown' && opener) opener.label = label;
+    opener = kind === 'button' && label === 'Choose an option' ? row : undefined;
     refs.set(ref, row);
     if (id) ids.set(Number(id), row);
   }
@@ -26,7 +29,12 @@ function inspect(call, refs, ids) {
 }
 
 function resolves(action, receipt, refs, ids) {
-  if (action.label) return { label: action.label };
+  if (action.label) {
+    const prior = [...refs.values()].filter(row => row.label === action.label);
+    const choice = prior.find(row => row.kind === 'choice' || row.kind === 'option');
+    const dropdown = prior.find(row => row.kind === 'dropdown');
+    return choice ?? dropdown ?? { label: action.label };
+  }
   const id = action.id ?? (typeof action.ref === 'string' && /^\d+$/.test(action.ref) ? Number(action.ref) : null);
   const row = id === null ? refs.get(action.ref) : ids.get(id);
   if (row?.label) return row;
@@ -56,7 +64,7 @@ export function importX3(task, cold) {
     if (typeof value === 'string') {
       const matches = [...new Set(value.match(dynamicCodes) ?? [])];
       if (matches.length) {
-        const parts = value.split(/(\b(?:BN|PC|EV|RT|OPS)-[A-Z0-9]+\b)/);
+        const parts = value.split(/(\b(?:BN|PT|EV|RT|OPS)-[A-Z0-9]+\b)/);
         return '(' + parts.map((part, index) => index % 2 ?
           'await codeFromPage(' + encode(part.split('-')[0]) + ')' : encode(part)).join(' + ') + ')';
       }
@@ -74,7 +82,7 @@ export function importX3(task, cold) {
     if (['hopper_code', 'hopper_execute'].includes(call.name) && !call.isError &&
         typeof call.args.code === 'string' && runScopedCode(call.args.code)) {
       const script = call.args.code.replace(
-        /(['"])([^'"\r\n]*\b(?:BN|PC|EV|RT|OPS)-[A-Z0-9]+[^'"\r\n]*)\1/g,
+        /(['"])([^'"\r\n]*\b(?:BN|PT|EV|RT|OPS)-[A-Z0-9]+[^'"\r\n]*)\1/g,
         (_, quote, value) => operand(value));
       code.push('await (async () => {\n' + script + '\n})();');
       recovered.push({ index, name: call.name });
@@ -92,7 +100,7 @@ export function importX3(task, cold) {
         const label = row && encode(row.label);
         if (row && action.op === 'click' && /^SK-\d+$/.test(row.label) && task.app === 'inventory') {
           code.push(`await ${frame}.getByRole('button', {name:await rankedStock(), exact:true}).click();`);
-        } else if (row && (row.kind === 'choice' || row.kind === 'option') && action.op === 'click') {
+        } else if (row && (row.kind === 'choice' || row.kind === 'option') && ['click', 'check'].includes(action.op)) {
           code.push(`await clickChoice(${label});`);
         } else if (row && ['fill', 'choose', 'check', 'date'].includes(action.op)) {
           const value = operand(action.value ?? (action.op === 'check' ? true : undefined));
