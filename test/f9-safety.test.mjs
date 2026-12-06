@@ -1,11 +1,13 @@
 import { browse } from './support/f19-browse.mjs';
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import { createServer } from 'node:http';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { benchmarkTarget, launch, playwrightBrowser } from '../server/browser-adapter.mjs';
+import { cdpTarget } from '../server/cdp-target.mjs';
 import { startServer } from '../server/index.mjs';
 import { createClient } from '../sdk/index.mjs';
 import { Actor } from '../src/act.mjs';
@@ -62,6 +64,42 @@ test('GraphQL accepts a plain document and refuses URL metadata and persisted fi
     envelope({ nested: { persistedQuery: { version: 1 } } })]) {
     assert.equal(graphqlRead({ ...input, body }).read, false, body);
   }
+});
+
+test('teardown records denied requests when Chromium has already canceled their pauses', async () => {
+  const events = new EventEmitter();
+  const canceled = new Map([
+    ['navigation', 'Invalid InterceptionId.'],
+    ['closing', 'Target page, context or browser has been closed'],
+  ]);
+  const denied = [];
+  const pauseRequest = id => events.emit('Fetch.requestPaused', {
+    requestId: id, resourceType: 'XHR', frameId: 'test-frame',
+    request: { url: 'http://127.0.0.1/' + id, method: 'POST', headers: {} },
+  });
+  const target = await cdpTarget({
+    autoAttach() {}, children() {}, on: events.on.bind(events),
+    async send(method, params) {
+      if (method === 'Runtime.enable') events.emit('Runtime.executionContextCreated', {
+        context: { id: 1, auxData: { isDefault: true, frameId: 'test-frame' } },
+      });
+      if (method === 'Runtime.evaluate') return {
+        result: { value: params.expression === 'location.href === "about:blank"' ? true : { commitClicks: 0 } },
+      };
+      if (method === 'Page.navigate') pauseRequest('navigation');
+      if (method === 'Fetch.failRequest') {
+        denied.push(params.requestId);
+        throw Error(canceled.get(params.requestId));
+      }
+      return {};
+    },
+  }, { close: async () => { pauseRequest('closing'); } });
+  await target.close();
+  const audit = await target.audit();
+  assert.deepEqual(denied, ['navigation', 'closing']);
+  assert.equal(audit.verified, true);
+  assert.equal(audit.writesReleased, 0);
+  assert.deepEqual(audit.requests.map(request => request.outcome), ['blocked', 'blocked']);
 });
 
 test('bootstrap and teardown classify requests and GraphQL rejects typed data', async t => {

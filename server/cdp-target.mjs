@@ -41,6 +41,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
   let entry;
   let closing;
   let tearingDown = false;
+  let closingTarget = false;
   let finalFrames;
   const writtenValues = new Set();
   const optionQueries = new Set();
@@ -137,6 +138,17 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
 
   const mainPostingFrame = (frameId, resourceType) => frameId === documentFrame && resourceType === 'Document';
 
+  async function blockRequest(cdp, requestId) {
+    try {
+      await cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+    } catch (error) {
+      const pauseGone = /Invalid InterceptionId\.?$/.test(error.message);
+      const targetGone = closingTarget && /Target page, context or browser has been closed$/.test(error.message);
+      // Document replacement and closure can cancel pauses on an owned target.
+      if (shared || !tearingDown || !(pauseGone || targetGone)) throw error;
+    }
+  }
+
   async function intercept(cdp, event) {
     const { requestId, request, resourceType, responseStatusCode, responseErrorReason, frameId } = event;
     const inflight = sessions.get(cdp)?.inflight;
@@ -148,7 +160,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
           read.status = responseStatusCode;
           read.teardownResponse = true;
         }
-        return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+        return blockRequest(cdp, requestId);
       }
       if (read?.kind) {
         read.status = responseStatusCode;
@@ -255,7 +267,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       if (result?.blocked) row.outcome = 'blocked';
       return result;
     }
-    return cdp.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+    return blockRequest(cdp, requestId);
   }
 
   async function setup(cdp) {
@@ -362,6 +374,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
         await egress?.freeze();
         await teardown?.();
         finalFrames = await capture;
+        await drain();
         if (clear) await clear();
         else {
           const { errorText } = await root.send('Page.navigate', { url: 'about:blank' });
@@ -376,6 +389,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       } catch (error) {
         failure ??= String(error);
       } finally {
+        closingTarget = true;
         await close();
       }
     })();
