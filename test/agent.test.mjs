@@ -37,7 +37,11 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
       assert.equal(request.url, '/v1/chat/completions');
       const chunks = [];
       for await (const chunk of request) chunks.push(chunk);
-      inputs.push(JSON.parse(Buffer.concat(chunks)));
+      const input = JSON.parse(Buffer.concat(chunks));
+      inputs.push(input);
+      if (input.messages.length > 4) return response.writeHead(400, { 'content-type': 'application/json' }).end(JSON.stringify({
+        error: { code: 'context_length_exceeded', message: 'The request exceeds the available context size.' },
+      }));
       response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
         choices: [{ message: { content: JSON.stringify(decisions.shift()) } }],
         usage: { prompt_tokens: 21, completion_tokens: 9 },
@@ -67,7 +71,10 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
   assert.equal(inputs[0].response_format.type, 'json_schema');
   assert.deepEqual(inputs[0].response_format.json_schema.schema.properties.tool.enum, [...programTools.map(tool => tool.name), 'final']);
   assert.match(inputs[1].messages.at(-1).content, /Mock catalogue/);
-  assert.match(inputs[2].messages.at(-1).content, /Mock catalogue/);
+  assert.deepEqual(inputs.map(input => input.messages.length), [2, 4, 6, 4]);
+  assert.deepEqual(inputs[3].messages, [...inputs[2].messages.slice(0, 2), ...inputs[2].messages.slice(-2)]);
+  assert.deepEqual(inputs[3].response_format, inputs[0].response_format);
+  assert.match(inputs[3].messages.at(-1).content, /Mock catalogue/);
   const token = (await readFile(service.tokenPath, 'utf8')).trim();
   const client = createHopperClient({ baseUrl: service.url, token });
   const run = await client.runs.get(output.id);

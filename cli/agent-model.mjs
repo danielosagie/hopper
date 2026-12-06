@@ -92,13 +92,13 @@ export async function runChatModel(model, prompt, options) {
   const tokens = {};
   let format = { type: 'json_schema', json_schema: { name: 'hopper_decision', schema: responseSchema(tools) } };
   let modelCalls = 0;
+  let historyTurns = 5;
   let tokenLimit = 'max_tokens';
   ready();
   for (let index = 0; index <= maxSteps; index++) {
     const start = performance.now();
     async function request() {
-      // Retain the task and recent turns so small local context windows do not fill up.
-      const history = messages.length > 12 ? [...messages.slice(0, 2), ...messages.slice(-10)] : messages;
+      const history = [...messages.slice(0, 2), ...messages.slice(Math.max(2, messages.length - historyTurns * 2))];
       return fetch(model.endpoint, {
         method: 'POST', redirect: 'error', signal,
         headers: { 'content-type': 'application/json', ...(key && { authorization: 'Bearer ' + key }) },
@@ -110,7 +110,12 @@ export async function runChatModel(model, prompt, options) {
     while ([400, 422].includes(response.status)) {
       const err = await response.json().catch(() => ({}));
       const detail = err.error?.message ?? '';
-      if (tokenLimit === 'max_tokens' && /max_completion_tokens/.test(detail)) tokenLimit = 'max_completion_tokens';
+      if (err.error?.code === 'context_length_exceeded' || /context (?:length|size|window)/i.test(detail)) {
+        const sentTurns = Math.min(historyTurns, (messages.length - 2) / 2);
+        if (sentTurns <= 1) break;
+        // Keep the task and newest tool result. Retry the model request without replaying any browser calls.
+        historyTurns = Math.floor(sentTurns / 2);
+      } else if (tokenLimit === 'max_tokens' && /max_completion_tokens/.test(detail)) tokenLimit = 'max_completion_tokens';
       else if (format) format = format.type === 'json_schema' ? { type: 'json_object' } : undefined;
       else break;
       response = await request();
