@@ -12,7 +12,7 @@ import { modelSpec, runChatModel, runCliModel } from './agent-model.mjs';
 import { connect, openService } from './runtime.mjs';
 
 const validator = new Ajv({ strict: false });
-const schemas = new Map(agentTools.map(tool => [tool.name, validator.compile(tool.inputSchema)]));
+const schemas = new Map(programTools.map(tool => [tool.name, validator.compile(tool.inputSchema)]));
 const toolError = text => ({ isError: true, content: [{ type: 'text', text }] });
 
 async function startMcp(path, tools, call) {
@@ -48,7 +48,7 @@ export async function runAgentSession(model, prompt, { tools = agentTools, invok
 }
 
 export async function runAgent({ spec, task, url, directory, callTool, finish, dashboardUrl, maxSteps = 20, timeoutMs = 180000, signal }) {
-  if (typeof task !== 'string' || !task.trim()) throw Error('Provide a task with --task.');
+  if (typeof task !== 'string' || !task.trim()) throw Error('Provide a quoted task.');
   if (url !== undefined) {
     const address = new URL(url);
     if (!['http:', 'https:'].includes(address.protocol) || address.username || address.password) {
@@ -158,9 +158,10 @@ export async function runAgent({ spec, task, url, directory, callTool, finish, d
 
 export async function runAgentCommand(values) {
   modelSpec(values.model);
-  if (!values.task?.trim()) throw Error('Provide a task with --task.');
+  if (!values.task?.trim()) throw Error('Provide a quoted task.');
   const directory = await defaultDirectory();
-  let endpoint = hopperEnv('HOPPER_URL');
+  let endpoint = values.offline ? undefined : hopperEnv('HOPPER_URL');
+  if (endpoint && values.headed) throw Error('--headed requires Hopper to start its own browser.');
   const controller = new AbortController();
   const stop = () => controller.abort(Error('The agent run was interrupted.'));
   process.once('SIGINT', stop);
@@ -169,7 +170,7 @@ export async function runAgentCommand(values) {
   const opened = new Set();
   try {
     if (!endpoint) {
-      service = await openService({ directory, port: 0 });
+      service = await openService({ directory, port: 0 }, { offline: values.offline, headed: values.headed });
       endpoint = service.url;
     }
     const callTool = hopperToolCall(() => connected ??= connect(endpoint, service?.tokenPath), () => endpoint,

@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { modelSpec } from '../cli/agent-model.mjs';
+import { agentTools } from '../cli/mcp.mjs';
 import { startServer } from '../server/index.mjs';
 import { createHopperClient } from '../sdk/index.mjs';
 
@@ -55,7 +56,7 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
   const service = await startServer({ directory, port: 0, migrate: false });
   t.after(() => service.close());
   const args = [cli, 'agent', '--model', 'openai:http://127.0.0.1:' + endpoint.address().port + ':mock',
-    '--task', 'Read the visible heading.', '--url', url];
+    'Read the visible heading.', '--url', url];
   const { stdout } = await execute(process.execPath, args, { timeout: 200000, env: { ...process.env,
     HOPPER_HOME: directory, HOPPER_URL: service.url, HOPPER_OPENAI_API_KEY: '' } });
   const output = JSON.parse(stdout);
@@ -72,4 +73,42 @@ test('agent CLI uses a local OpenAI-compatible mock and makes its trace availabl
   assert.deepEqual(run.steps.filter(step => step.tool).map(step => step.tool.name), ['hopper_see', 'hopper_code']);
   const listed = await client.runs.list({ kind: 'agent' });
   assert.deepEqual(listed.runs.map(row => row.id), [output.id]);
+});
+
+test('agent CLI sends MCP schemas and tool results through the Anthropic Messages API', { timeout: 240000 }, async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-anthropic-test-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const inputs = [];
+  const endpoint = createServer(async (request, response) => {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    inputs.push({ path: request.url, headers: request.headers, body: JSON.parse(Buffer.concat(chunks)) });
+    const first = inputs.length === 1;
+    response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
+      stop_reason: first ? 'tool_use' : 'end_turn', usage: { input_tokens: 21, output_tokens: 9 },
+      content: first ? [{ type: 'tool_use', id: 'toolu1', name: agentTools[0].name,
+        input: {} }] : [{ type: 'text', text: 'Found the listing wizard.' }],
+    }));
+  });
+  await new Promise(resolve => endpoint.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => endpoint.close(resolve)));
+  const args = [cli, 'agent', '--model', 'anthropic:fixture-model', 'Read the heading.',
+    '--url', 'https://fixture.invalid/wizard', '--offline'];
+  const env = { ...process.env, HOPPER_HOME: directory, ANTHROPIC_API_KEY: 'fixture-key',
+    ANTHROPIC_BASE_URL: 'http://127.0.0.1:' + endpoint.address().port };
+  const { stdout } = await execute(process.execPath, args, { timeout: 200000, env });
+  const output = JSON.parse(stdout);
+  assert.equal(output.status, 'completed');
+  assert.equal(output.answer, 'Found the listing wizard.');
+  assert.equal(output.toolCalls, 1);
+  assert.deepEqual(output.tokens, { input: 42, output: 18 });
+  assert.equal(inputs[0].path, '/v1/messages');
+  assert.equal(inputs[0].headers['x-api-key'], 'fixture-key');
+  assert.deepEqual(inputs[0].body.tools, agentTools.map(({ name, description, inputSchema }) => ({
+    name, description, input_schema: inputSchema,
+  })));
+  const [observation] = inputs[1].body.messages.at(-1).content;
+  assert.equal(observation.tool_use_id, 'toolu1');
+  assert.equal(observation.is_error, false);
+  assert.match(observation.content[0].text, /Title/);
 });

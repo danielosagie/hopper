@@ -25,11 +25,15 @@ export async function connect(baseUrl = hopperEnv('HOPPER_URL'), tokenPath) {
   return { api: createHopper({ baseUrl, token }), advanced: createHopperClient({ baseUrl, token }) };
 }
 
-export async function openService(options, { offline, hosted } = {}) {
+export async function openService(options, { offline, hosted, headed } = {}) {
   if (offline) {
     const { resolveF8 } = await import('../fixtures/f8/demo.mjs');
     const refuse = () => { throw new HttpError(403, 'offline_only', 'Offline mode opens bundled fixtures only.'); };
     options = { ...options, resolveEntry: url => resolveF8(url) ?? refuse(), admitNavigation: refuse };
+  }
+  if (headed) {
+    const { playwrightBrowser } = await import('../server/browser-adapter.mjs');
+    options = { ...options, browser: () => playwrightBrowser({ headed: true }) };
   }
   const { startServer } = hosted ? await import('../hosted/serve.mjs') : await import('../server/index.mjs');
   return startServer(options);

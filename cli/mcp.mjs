@@ -139,9 +139,13 @@ export async function mcp(flags) {
   let client;
   const base = hopperEnv('HOPPER_URL');
   const start = () => client ??= (async () => {
-    if (base && !flags.offline) return connect(base);
+    if (base && !flags.offline) {
+      if (flags.headed) throw Error('--headed requires Hopper to start its own browser.');
+      return connect(base);
+    }
     const directory = flags.offline ? join(await defaultDirectory(), 'offline') : undefined;
-    server = await openService({ ...modelOptions(flags), directory, port: flags.port === undefined ? 0 : Number(flags.port) }, { offline: flags.offline });
+    server = await openService({ ...modelOptions(flags), directory, port: flags.port === undefined ? 0 : Number(flags.port) },
+      { offline: flags.offline, headed: flags.headed });
     console.error('Hopper dashboard ' + server.url + ' (token file ' + server.tokenPath + ')');
     return connect(server.url, server.tokenPath);
   })();
@@ -152,6 +156,7 @@ export async function mcp(flags) {
     !(request.name === 'hopper_point' && request.arguments.sessionId)
     ? desktopToolReply(desktop, request.name, request.arguments) : browser(request);
   try {
+    if (flags.eager) await start();
     const definitions = desktop ? withDesktopTools(tools) : flags['legacy-tools'] ? tools : programTools;
     return await serveMcp(process.stdin, process.stdout, definitions, call, { signals: true });
   } finally {

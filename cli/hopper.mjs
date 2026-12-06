@@ -14,8 +14,8 @@ const usage = `Usage
   hopper run <goal> --url URL [--data file.json]
   hopper run <goal> --sources file.json --limit N [--data file.json]
   hopper extract <url> --schema file.json
-  hopper mcp [--offline] [--port N] [--legacy-tools] [--desktop windows|linux|macos]
-  hopper agent --model SPEC --task TEXT [--url START]
+  hopper mcp [--offline] [--eager] [--headed] [--port N] [--legacy-tools] [--desktop windows|linux|macos]
+  hopper agent --model PROVIDER:MODEL "<task>" [--url START] [--offline] [--headed]
   hopper model pull
   hopper serve [--offline] [--adapter playwright|hosted] [--port 4747] [--max-sessions N] [--no-model | --model-url URL] [--no-cloud-verification]
   hopper demo [--port 4747] [--keep-open]
@@ -73,9 +73,12 @@ async function main() {
     return;
   }
   if (command === 'agent') {
-    const { values } = parseArgs({ args, options: {
-      model: { type: 'string' }, task: { type: 'string' }, url: { type: 'string' },
+    const { values, positionals } = parseArgs({ args, allowPositionals: true, options: {
+      model: { type: 'string' }, task: { type: 'string' }, url: { type: 'string' }, offline: { type: 'boolean' },
+      headed: { type: 'boolean' },
     } });
+    if (positionals.length > 1 || (values.task !== undefined && positionals.length)) throw Error('Provide one quoted task.');
+    values.task ??= positionals[0];
     const { runAgentCommand } = await import('./agent.mjs');
     const result = await runAgentCommand(values);
     console.log(JSON.stringify(result, null, 2));
@@ -83,7 +86,7 @@ async function main() {
     return;
   }
   if (command === 'mcp') {
-    const { values } = parseArgs({ args, options: { ...modelFlags, 'legacy-tools': { type: 'boolean' }, desktop: { type: 'string' },
+    const { values } = parseArgs({ args, options: { ...modelFlags, eager: { type: 'boolean' }, headed: { type: 'boolean' }, 'legacy-tools': { type: 'boolean' }, desktop: { type: 'string' },
       'desktop-app': { type: 'string' }, 'desktop-container': { type: 'string' },
       'desktop-mode': { type: 'string' }, 'desktop-vision': { type: 'string' } } });
     const { mcp } = await import('./mcp.mjs');
