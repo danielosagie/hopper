@@ -4,6 +4,7 @@ import { hopperEnv } from '../src/env.mjs';
 import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
+import { locatorEdits, locatorError, locatorPaths, locatorPattern, observedPath } from './mcp-locator.mjs';
 
 const timeout = 4500;
 const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',
@@ -15,6 +16,12 @@ const text = (value, limit = 1200) => {
   return value;
 };
 const requestsDocument = (href, rawHref) => /^https?:\/\//i.test(href ?? '') && !rawHref?.trim().startsWith('#');
+function locatorAttribute(method, name) {
+  if (method === 'getAttribute' && !/^(id|class|name|href|role|type|required|title|alt|placeholder|for|aria-[\w-]+)$/.test(name)) {
+    throw Error('Attribute is unavailable');
+  }
+  return name;
+}
 
 const describe = node => onNode(node, function () {
   if (!this.isConnected || !this.getClientRects().length) return;
@@ -228,22 +235,25 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   }
 
   async function guardedKey(key, node) {
+    if (typeof key !== 'string' || key.length > 45) throw Error('Provide a named key such as Escape, Tab, Enter or ArrowDown.');
     if (!/^(?:(?:Shift|Control|Meta|Alt|ControlOrMeta)\+){0,2}(?:Arrow(?:Up|Down|Left|Right)|Backspace|Delete|Escape|Tab|Enter|Space|Home|End|PageUp|PageDown|[a-z0-9])$/i.test(key)) {
       throw Error('Use a named key such as Escape, Tab, Enter or ArrowDown.');
     }
     if (/\+/.test(key) && !/^(?:Shift\+|(?:Control|Meta|ControlOrMeta)\+(?:Shift\+)?[ayz]$)/i.test(key)) {
       throw Error('Use a plain key, Shift with a key, or Ctrl/Meta+A, Y or Z.');
     }
-    if (node) await onNode(node, function () { this.focus(); }, [], { isolated: true });
-    const blocked = await page.evaluate(({ key, benchmark }) => {
+    const allowed = function ({ key, benchmark }, focus = false) {
+      if (focus) this.focus();
       let el = document.activeElement;
       while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
-      if (!el) return false;
-      if (el.matches('iframe,input[type=password],input[type=file]')) return true;
-      if (benchmark || !/(?:^|\+)(?:Enter|Space)$/i.test(key)) return false;
-      return Boolean(el.form || el.closest('form,button,input,a,[role=button],[role=menuitem]'));
-    }, { key, benchmark: Boolean(benchmark) });
-    if (blocked) throw Error('Protected key target');
+      if (!el || focus && this !== el || el.closest('iframe,input[type=password],input[type=file],[inert],[aria-disabled=true]')) return false;
+      if (benchmark || !/(?:^|\+)(?:Enter|Space)$/i.test(key)) return true;
+      return !(el.form || el.closest('form,button,input,a,[role=button],[role=menuitem]'));
+    };
+    const options = { key, benchmark: Boolean(benchmark) };
+    if (!(node ? await onNode(node, allowed, [options, true], { isolated: true }) : await page.evaluate(allowed, options))) {
+      throw Error('Protected key target');
+    }
     await page.keyboard.press(key);
   }
 
@@ -342,8 +352,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     const { target, landing } = await inspectAction(action, node);
     if (landing) return { landing };
     if (op === 'press') {
-      await guardedKey(action.key, node);
-      return {};
+      const need = await navigation.activate(() => guardedKey(action.key, node), { settle });
+      return need ? { need, verified: false } : { key: action.key };
     }
     if (op === 'type') {
       const value = text(action.value);
@@ -405,16 +415,17 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     return { pixels: result.check.change, verified: result.check.pass, unchanged: result.unchanged };
   }
 
-  async function locator(spec) {
+  async function locator(spec, legacy) {
     let current = page;
-    for (const { by, value, name } of spec) {
+    let frame = page.mainFrame();
+    for (const { by, value, name, exact = legacy } of spec) {
       if (by === 'css') current = current.locator('css=' + text(value, 350));
       else if (by === 'frame') {
-        const target = current.locator('css=' + text(value, 350));
-        if (!await target.isVisible()) throw Error('Select a visible frame');
+        const target = current.locator('css=' + text(value, 350)).filter({ visible: true });
+        if (await target.count() !== 1) throw Error('Select one visible and admitted iframe with frameLocator.');
         const handle = await target.elementHandle({ timeout });
         try {
-          const frame = await handle.contentFrame();
+          frame = await handle.contentFrame();
           if (!frame || !navigation.isAdmittedFrame(frame)) throw Error('Protected frame');
           current = frame;
         } finally {
@@ -422,34 +433,91 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         }
       }
       else if (by === 'role') {
-        let matcher;
-        if (typeof name === 'string') matcher = text(name, 250);
-        else if (name !== undefined) {
-          if (typeof name?.contains !== 'string' || !/^\^?[a-z0-9 _-]{1,80}\$?$/i.test(name.contains) ||
-              !['', 'i'].includes(name.flags)) throw Error('Invalid role label pattern');
-          matcher = new RegExp(name.contains, name.flags);
-        }
-        current = current.getByRole(text(value, 40), matcher === undefined ? {} : { name: matcher, exact: true });
+        const matcher = name === undefined ? undefined : locatorPattern(name);
+        current = current.getByRole(text(value, 40), { name: matcher, exact });
       }
-      else if (by === 'label') current = current.getByLabel(text(value, 250), { exact: true });
-      else if (by === 'text') current = current.getByText(text(value, 250), { exact: true });
-      else if (by === 'nth' && Number.isInteger(value) && value >= 0 && value < 1000 && current !== page) current = current.nth(value);
-      else throw Error('Unsupported locator');
+      else if (by === 'label') current = current.getByLabel(locatorPattern(value), { exact });
+      else if (by === 'text') current = current.getByText(locatorPattern(value), { exact });
+      else if (by === 'placeholder') current = current.getByPlaceholder(locatorPattern(value), { exact });
+      else if (by === 'nth' && Number.isInteger(value) && Math.abs(value) < 1000 && 'nth' in current) current = current.nth(value);
+      else throw Error('Use locator, getByRole, getByLabel, getByText, getByPlaceholder or frameLocator.');
     }
-    if (current === page) throw Error('Provide a locator');
-    return current;
+    if (!('nth' in current)) throw Error('Select an element within the page or iframe.');
+    return { found: current.filter({ visible: true }), raw: current, frame };
   }
 
-  async function locatorOperation(spec, method, arg) {
+  async function snapshotMatches(found, frame, view) {
+    const paths = await found.evaluateAll(locatorPaths);
+    if (!paths.length) return [paths, []];
+    const observed = [...view.nodes.values()];
+    const top = observed.find(node => node.frameSlot === '0:0')?.frame;
+    async function frameId(frame) {
+      const parent = frame.parentFrame();
+      if (!parent) return top;
+      const parentId = await frameId(parent);
+      if (!parentId) return;
+      const handle = await frame.frameElement();
+      try {
+        const [path] = await handle.evaluate(locatorPaths);
+        return observed.find(node => node.frame === parentId && node.contentFrame && observedPath(node) === path)?.contentFrame;
+      } finally { await handle.dispose(); }
+    }
+    const id = await frameId(frame);
+    return [paths, observed.filter(node => (id ? node.frame === id : node.frame !== top) &&
+      node.documentURL === frame.url() && paths.includes(observedPath(node)))];
+  }
+
+  async function locate(spec, method, arg, context) {
     if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
-    const found = await locator(spec);
+    const view = context.current();
+    if (spec.length === 1 && spec[0].by === 'ref') {
+      const node = view.nodes.get(spec[0].value);
+      if (!node) throw context.unavailable(spec[0].value, method, arg);
+      return { node };
+    }
+    const { found, raw, frame } = await locator(spec, context.legacy);
+    if (!locatorEdits.has(method) && !['inputValue', 'isChecked'].includes(method)) return { found, raw, frame };
+    const [paths, nodes] = await snapshotMatches(found, frame, view);
+    if (paths.length > 1 || nodes.length > 1) throw locatorError(view, spec, method, nodes, arg);
+    if (nodes.length === 1) return { found, raw, frame, node: nodes[0] };
+    if (paths.length && context.legacy) return { found, raw, frame };
+    if (paths.length || locatorEdits.has(method)) throw locatorError(view, spec, method, [], arg);
+    return { found, raw, frame };
+  }
+
+  async function locatorOperation(spec, method, arg, context) {
+    const { found, raw, frame, node } = await locate(spec, method, arg, context);
+    if (node && context.action && locatorEdits.has(method)) {
+      return context.action(node, method, arg, async dest => (await locate(dest, 'dragTo', undefined, context)).node, found);
+    }
+    if (node && context.fieldValue && method === 'inputValue') return context.fieldValue(node, found);
+    if (!found) {
+      if (method === 'count') return 1;
+      if (method === 'isVisible' || method === 'waitFor') return true;
+      if (method === 'boundingBox') return elementBox(node);
+      return onNode(node, function (method, arg) {
+        if (method === 'isChecked') return this.checked ?? this.getAttribute('aria-checked') === 'true';
+        if (method === 'getAttribute') return this.getAttribute(arg);
+        if (method === 'innerText' || method === 'textContent') return (this.innerText ?? '').slice(0, 11000);
+        throw Error('Use a semantic or CSS locator for this operation.');
+      }, [method, locatorAttribute(method, arg)], { isolated: true });
+    }
     if (method === 'count') return found.filter({ visible: true }).count();
-    if (method === 'waitFor') return found.waitFor({ state: 'visible', timeout });
+    if (method === 'waitFor') {
+      const state = arg?.state ?? 'visible';
+      if (!['visible', 'hidden', 'attached', 'detached'].includes(state)) throw Error('Use waitFor with visible, hidden, attached or detached.');
+      return raw.waitFor({ state, timeout: Math.min(timeout, Number(arg?.timeout) > 0 ? Number(arg.timeout) : timeout) });
+    }
     if (method === 'allTextContents' || method === 'allInnerTexts') return found.evaluateAll(elements => elements.filter(el =>
       el.getClientRects().length && getComputedStyle(el).visibility === 'visible' && !el.closest('script,style'))
       .slice(0, 80).map(el => (el.innerText || '').slice(0, 300)));
     if (method === 'isVisible') return found.isVisible();
-    if (!await found.isVisible()) throw Error('Locator does not match a visible element');
+    const count = await found.count();
+    if (count !== 1) {
+      const view = context.current();
+      const [, nodes] = await snapshotMatches(found, frame ?? page.mainFrame(), view);
+      throw locatorError(view, spec, method, nodes, arg);
+    }
     if (method === 'field') return found.evaluate(el => {
       if (!el.matches('input:not([type=hidden],[type=password]),select,textarea')) throw Error('Select a visible form field');
       const visibleText = node => node?.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '';
@@ -462,9 +530,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     }, undefined, { timeout });
     if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);
     if (method === 'getAttribute') {
-      if (!/^(id|class|name|href|role|type|required|title|alt|placeholder|for|aria-[\w-]+)$/.test(arg)) throw Error('Attribute is unavailable');
-      return found.getAttribute(arg, { timeout });
+      return found.getAttribute(locatorAttribute(method, arg), { timeout });
     }
+    if (method === 'isChecked') return node ? checked(node) : found.isChecked({ timeout });
     if (method === 'inputValue') {
       if (await found.evaluate(el => el.matches('input[type=password],input[type=file],input[type=hidden]'))) throw Error('Protected field');
       return (await found.inputValue({ timeout })).slice(0, 2000);
@@ -569,7 +637,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     if (matches(before)) return { verified: true, alreadyPresent: true, onPage: before };
     const focused = await onNode(node, function () {
       if (!this.isConnected || !this.isContentEditable || this.closest('[inert],[aria-disabled="true"]') ||
-          this.parentElement?.isContentEditable || window !== window.top) return false;
+          this.parentElement?.isContentEditable) return false;
       this.focus();
       return this.getRootNode().activeElement === this;
     }, [], { isolated: true });
@@ -643,13 +711,53 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       this.select();
       return this.getRootNode().activeElement === this;
     }, [], { isolated: true });
-    if (!ready) return;
+    if (!ready) return false;
     await navigation.recordValue(value);
-    await page.keyboard.insertText(value);
+    const need = await navigation.activate(() => value ? page.keyboard.insertText(value) : page.keyboard.press('Backspace'), { settle });
+    if (need) throw Error(need);
+    return true;
+  }
+
+  async function typePicker(node, value) {
+    if (!await searchPicker(node, value)) throw Error('The combobox does not accept typed text. Use selectOption.');
+    const onPage = await onNode(node, function () { return this.value; }, [], { isolated: true });
+    return { onPage, verified: onPage === value,
+      ...(onPage !== value && { error: 'The combobox did not retain the typed text. Use selectOption for an available option.' }) };
+  }
+
+  function nativeOption(node, option) {
+    return onNode(node, function (option) {
+      const options = [...this.options];
+      const available = options.filter(item => !item.disabled && !item.closest('optgroup[disabled]'));
+      const matches = available.filter(item => typeof option === 'string' ? item.value === option || item.label === option :
+        option.label !== undefined ? item.label === option.label :
+          option.value !== undefined ? item.value === option.value : options[option.index] === item);
+      return { matches: matches.map(item => item.label), available: available.slice(0, 12).map(item => item.label) };
+    }, [option], { isolated: true });
+  }
+
+  function checked(node) {
+    return onNode(node, function () {
+      if (!this.matches('input[type=checkbox],input[type=radio],[role=checkbox],[role=radio],[role=switch]')) {
+        throw Error('Select a checkbox, switch or radio.');
+      }
+      return this.checked ?? this.getAttribute('aria-checked') === 'true';
+    }, [], { isolated: true });
+  }
+
+  async function inputValue(node) {
+    if (node.tag === 'input' && ['hidden', 'password', 'file'].includes(node.attrs.type)) throw Error('Protected field');
+    if (node.attrs.role === 'combobox') return (await pickerValues(node, true)).at(-1) ?? '';
+    return onNode(node, function () {
+      if (typeof this.value === 'string') return this.value.slice(0, 2000);
+      if (this.isContentEditable) return this.innerText.slice(0, 2000);
+      return (this.innerText || '').trim().slice(0, 2000);
+    }, [], { isolated: true });
   }
 
   return { goto, primitive, screenshot, point, locatorOperation, recordVisit, visits: () => visits.slice(),
-    elementBox, canvasPixels, settle, pickerValues, searchPicker, richText, sortableMove, readField: node => onNode(node, readControl, [], { isolated: true }),
+    elementBox, canvasPixels, settle, pickerValues, searchPicker, typePicker, richText, sortableMove, nativeOption, checked, inputValue,
+    readField: node => onNode(node, readControl, [], { isolated: true }),
     requireDry: () => navigation.requireDry?.(),
     captureRequests: () => captureBrowserRequests(page.context(), watchSockets),
     url: () => page.url(), title: () => page.title(),

@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from 'node:util';
 import { clock, measured } from '../src/timing.mjs';
 import { clean } from '../src/observe.mjs';
-import { runBrowserCode } from './mcp-code.mjs';
+import { codeError, runBrowserCode } from './mcp-code.mjs';
+import { locatorEdits } from './mcp-locator.mjs';
 import { labelError, refOf, roleOf, unavailable } from '../src/mcp-targets.mjs';
 
 const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
@@ -98,14 +99,21 @@ export async function executeProgram({ code, browser, current, refresh, controls
 
   async function dispatch(statement, name, ...args) {
     const stop = clock();
-    const action = name === 'act' ? args[0]?.op : name === 'locator' ? args[1] : name;
+    const action = name === 'act' ? args[0]?.op : ['locator', 'assertLocator'].includes(name) ? args[1] : name;
+    const edit = edits.has(name) || ['act', 'goTo'].includes(name) || name === 'locator' && locatorEdits.has(action);
     const operation = { op: action, ...(statement && { run: statement.run }) };
     statement?.row.operations.push(operation);
     try {
-      const result = await operate(name, args);
-      if (edits.has(name) || ['act', 'goTo'].includes(name) ||
-          name === 'locator' && ['click', 'hover', 'fill', 'selectOption', 'check', 'uncheck'].includes(action)) await audit();
-      Object.assign(operation, { status: 'returned', ...(result?.verified === true && { verified: true }) });
+      let result;
+      try {
+        result = await operate(name, args);
+      } finally {
+        if (edit) await audit();
+      }
+      if (name === 'assertLocator' && result?.verified) assertions++;
+      Object.assign(operation, { status: 'returned', ...(result?.verified === true && { verified: true }),
+        ...(result?.reResolved && { reResolved: result.reResolved }),
+        ...(name === 'done' && { verdict: result.status }) });
       return result;
     } catch (error) {
       Object.assign(operation, { status: 'failed', error: String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
@@ -128,7 +136,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const { line, column, statement } = error.line === undefined ? last?.row ?? {} : error;
     const failedOperation = last?.row.operations.findLast(operation => operation.run === last.run && operation.status === 'failed');
     failed = { line, column, statement, ...failedOperation,
-      error: failedOperation?.error ?? String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
+      error: failedOperation?.error ?? codeError(String(error.message ?? error).split('\n', 1)[0].slice(0, 300)),
       expected: failedOperation ? failedOperation.expected : 'statement completes', saw: failedOperation?.saw ?? null };
   }
   // A failed proof or a write fence stop still holds if a program catches the exception.

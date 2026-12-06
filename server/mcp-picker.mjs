@@ -6,8 +6,9 @@ const openers = new Set(['combobox', 'listbox']);
 const legacy = new Set(['lever', 'greenhouse', 'ashby']);
 
 export function customPicker(field, family) {
+  if (!field || field.kind !== 'dropdown') return false;
   const { attrs, tag } = field.node;
-  return field.kind === 'dropdown' && !legacy.has(family) && tag !== 'select' && !attrs.list &&
+  return !legacy.has(family) && tag !== 'select' && !attrs.list &&
     (openers.has(attrs.role) || ['listbox', 'menu'].includes(attrs['aria-haspopup']));
 }
 

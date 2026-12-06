@@ -1,8 +1,14 @@
 const locatorMethods = ['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents', 'allInnerTexts',
-  'getAttribute', 'field', 'inputValue', 'isVisible', 'boundingBox', 'waitFor', 'fill', 'selectOption', 'check', 'uncheck'];
-const locatorBuilders = ['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText'];
-const pageMethods = ['act', 'click', 'fill', 'selectOption', 'goto', 'goBack', 'goForward', 'url', 'viewportSize',
+  'getAttribute', 'field', 'inputValue', 'isVisible', 'isChecked', 'boundingBox', 'waitFor', 'fill', 'selectOption',
+  'check', 'uncheck', 'press', 'setInputFiles', 'dragTo', 'fillRichText'];
+const locatorBuilders = ['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText', 'getByPlaceholder', 'getByRef'];
+const pageMethods = ['act', 'click', 'fill', 'selectOption', 'check', 'uncheck', 'press', 'hover', 'setInputFiles',
+  'goto', 'goBack', 'goForward', 'url', 'viewportSize',
   'title', 'waitForLoadState', 'waitForTimeout', 'keyboard.press/type/insertText', 'mouse.click/move/wheel'];
+export const locatorAssertions = {
+  toBeVisible: 'isVisible', toBeHidden: 'isVisible', toBeChecked: 'isChecked', toHaveCount: 'count',
+  toHaveText: 'innerText', toContainText: 'innerText', toHaveValue: 'inputValue', toHaveAttribute: 'getAttribute',
+};
 
 export function codeError(message) {
   if (!/not a function|is not defined|unsupported locator operation|unknown script browser call/i.test(message)) return message;
@@ -15,28 +21,64 @@ const { page, hopper } = (() => {
   const send = __hopper;
   const encode = JSON.stringify;
   const decode = JSON.parse;
+  const specs = new WeakMap();
+  const surface = (name, methods) => new Proxy(Object.freeze(methods), {
+    get(target, key) {
+      if (key in target || typeof key !== 'string' || key === 'then' || key === 'toJSON') return target[key];
+      return () => {
+        const distance = (a, b) => {
+          let row = Array.from({length: b.length + 1}, (_, i) => i);
+          for (let i = 0; i < a.length; i++) {
+            let next = [i + 1];
+            for (let j = 0; j < b.length; j++) {
+              next.push(Math.min(next[j] + 1, row[j + 1] + 1, row[j] + Number(a[i] !== b[j])));
+            }
+            row = next;
+          }
+          return row[b.length];
+        };
+        const word = key.slice(0, 80);
+        const closest = Object.keys(target).sort((a, b) => distance(a, word) - distance(b, word)).slice(0, 4);
+        throw Error('Unsupported ' + name + '.' + word + '(). Try ' + closest.map(method => name + '.' + method + '()').join(', ') + '.');
+      };
+    },
+  });
   let state = decode(__hopperState);
   const call = async (...args) => {
     const reply = decode(await send(encode(args)));
     state = reply.state;
     return reply.value;
   };
-  const locator = (spec = []) => Object.freeze({
-    locator: value => locator([...spec, { by: 'css', value }]),
-    frameLocator: value => locator([...spec, { by: 'frame', value }]),
-    getByRole: (value, options) => locator([...spec, { by: 'role', value,
-      name: options?.name instanceof RegExp ? { contains: options.name.source, flags: options.name.flags } : options?.name }]),
-    getByLabel: value => locator([...spec, { by: 'label', value }]),
-    getByText: value => locator([...spec, { by: 'text', value }]),
-    first: () => locator([...spec, { by: 'nth', value: 0 }]),
-    nth: value => locator([...spec, { by: 'nth', value }]),
-    ...Object.fromEntries(${JSON.stringify(locatorMethods)}.map(method => [method, arg => call('locator', spec, method, arg)])),
-  });
-  const page = Object.freeze({
+  const pattern = value => value instanceof RegExp ? { contains: value.source, flags: value.flags } : value;
+  const locator = (spec = []) => {
+    const result = surface('locator', {
+      locator: value => locator([...spec, { by: 'css', value }]),
+      frameLocator: value => locator([...spec, { by: 'frame', value }]),
+      getByRole: (value, options) => locator([...spec, { by: 'role', value, name: pattern(options?.name), exact: options?.exact }]),
+      getByLabel: (value, options) => locator([...spec, { by: 'label', value: pattern(value), exact: options?.exact }]),
+      getByText: (value, options) => locator([...spec, { by: 'text', value: pattern(value), exact: options?.exact }]),
+      getByPlaceholder: (value, options) => locator([...spec, { by: 'placeholder', value: pattern(value), exact: options?.exact }]),
+      getByRef: value => locator([...spec, { by: 'ref', value }]),
+      first: () => locator([...spec, { by: 'nth', value: 0 }]),
+      last: () => locator([...spec, { by: 'nth', value: -1 }]),
+      nth: value => locator([...spec, { by: 'nth', value }]),
+      ...Object.fromEntries(${JSON.stringify(locatorMethods)}.map(method => [method, arg => call('locator', spec, method, arg)])),
+      dragTo: (destination, options) => call('locator', spec, 'dragTo', { to: specs.get(destination), placement: options?.placement }),
+      fillRichText: (bold, suffix = '') => call('locator', spec, 'fillRichText', { bold, suffix }),
+    });
+    specs.set(result, spec);
+    return result;
+  };
+  const page = surface('page', {
     ...Object.fromEntries(${JSON.stringify(locatorBuilders)}.map(method => [method, locator()[method]])),
     click: selector => locator().locator(selector).click(),
     fill: (selector, value) => locator().locator(selector).fill(value),
     selectOption: (selector, option) => locator().locator(selector).selectOption(option),
+    check: selector => locator().locator(selector).check(),
+    uncheck: selector => locator().locator(selector).uncheck(),
+    press: (selector, key) => locator().locator(selector).press(key),
+    hover: selector => locator().locator(selector).hover(),
+    setInputFiles: (selector, files) => locator().locator(selector).setInputFiles(files),
     goto: url => call('act', { op: 'goto', url }),
     goBack: () => call('act', { op: 'back' }),
     goForward: () => call('act', { op: 'forward' }),
@@ -57,13 +99,23 @@ const { page, hopper } = (() => {
       wheel: (dx, dy) => call('act', { op: 'scroll', dx, dy }),
     }),
   });
-  const hopper = Object.freeze(Object.fromEntries(
+  const hopper = surface('hopper', Object.fromEntries(
     ['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'fill', 'choose', 'check', 'date', 'upload',
-      'goTo', 'settle', 'expect'].map(name => [name, (...args) => call(name, ...args)]),
+      'goTo', 'settle', 'done'].map(name => [name, (...args) => call(name, ...args)])
+      .concat([['expect', (actual, ...args) => {
+        const spec = specs.get(actual);
+        if (!spec) return call('expect', actual, ...args);
+        const matchers = ${JSON.stringify(Object.keys(locatorAssertions))};
+        const matches = negated => surface('expect(locator)', Object.fromEntries(
+          matchers.map(name => [name, (...values) => call('assertLocator', spec, name, negated, values)])
+          .concat(negated ? [] : [['not', matches(true)]]),
+        ));
+        return matches(false);
+      }]]),
   ));
   return { page, hopper };
 })();
-${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect } = hopper;' : ''}
+${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect, done } = hopper;' : ''}
 delete globalThis.__hopper;
 delete globalThis.__hopperState;
 `;

@@ -4,13 +4,14 @@ import { search } from '../src/page-view.mjs';
 import { clean, parents } from '../src/observe.mjs';
 import { labelError, refOf, targetHint, targetName, unavailable } from '../src/mcp-targets.mjs';
 import { clock, measured } from '../src/timing.mjs';
-import { describeUrl } from './engine.mjs';
+import { describeUrl, operation } from './engine.mjs';
 import { declaredStep, plainStep } from './perform.mjs';
-import { codeError, runBrowserCode } from './mcp-code.mjs';
+import { codeError, locatorAssertions, runBrowserCode } from './mcp-code.mjs';
 import { executeProgram } from './mcp-execute.mjs';
 import { verifyCompletion } from './mcp-finish.mjs';
 import { choosePicker, customPicker } from './mcp-picker.mjs';
 import { reorder } from './mcp-widgets.mjs';
+import { locatorEdits } from './mcp-locator.mjs';
 import { badRequest } from './errors.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -74,7 +75,7 @@ export async function interact(session, engine, verb, input, trace) {
       [...parents(entry.node)].some(parent => parent === (dialog ?? covering)));
     const name = explicit ? targetHint(refOf(covering), explicit) :
       (covering ? refOf(covering) + ' ' : '') + label;
-    const remedy = close ? 'Click ' + targetHint(...close) + ' and retry.' : dialog ?
+    const remedy = close ? 'Click ' + targetHint(...close) + '. Next call: await page.getByRef("' + close[0] + '").click().' : dialog ?
       'Press Escape to close the dialog or use hopper_see to find its dismissal control.' :
       'Dismiss the overlay or scroll the target away from it, then retry.';
     return 'Covered by ' + name + '. ' + remedy;
@@ -158,13 +159,14 @@ export async function interact(session, engine, verb, input, trace) {
     }
     if (typed.has(op) || op === 'type' && control && ['text', 'textarea', 'textbox'].includes(control.kind)) {
       if (!control || control.commit || control.node !== node) throw Error('Use the ref of a visible editable field with ' + op + '.');
-      const resolved = ['fill', 'type'].includes(op) && control.node.attrs.type === 'date' ? 'date' : op === 'type' ? 'fill' : op;
+      const resolved = ['fill', 'type'].includes(op) && operation(control) === 'date' ? 'date' : op === 'type' ? 'fill' : op;
       const uploadKey = key ?? (String(value).endsWith('.pdf') ? 'resume' : 'photo');
       if (op === 'type' && typeof value !== 'string') throw Error('Provide text to type');
       const asked = op === 'type' ? String(control.value ?? '') + value : value;
       const { receipts: [receipt] } = await engine.act(session, [{ op: resolved, id: control.id, value: asked,
         ...(resolved === 'upload' && { key: uploadKey }) }]);
       const { diff, timing, ...proof } = receipt;
+      if (proof.error) return { ...proof, ...reResolved, verified: false };
       if (op === 'upload' && proof.file?.inputRetained && proof.file.files?.length === 1 && proof.file.files[0].name === asked) {
         return { ...proof, ...reResolved, verified: true, verification: 'local file selection' };
       }
@@ -200,6 +202,60 @@ export async function interact(session, engine, verb, input, trace) {
     if (session.target.benchmark && previous !== browser.url()) return { url: browser.url() };
   }
 
+  async function locatorAction(node, method, arg, destination) {
+    const ref = refOf(node);
+    const control = session.controls.find(field => field.visible && field.node === node);
+    const action = { ref };
+    if (method === 'setInputFiles') {
+      if (!executing) throw Error('Use hopper_execute to select an approved local file.');
+      const value = Array.isArray(arg) && arg.length === 1 ? arg[0] : arg;
+      if (typeof value !== 'string' || !/^[\w.-]{1,120}$/.test(value)) throw Error('Supply one approved fixture filename.');
+      return act({ ...action, op: 'upload', value }, true);
+    }
+    if (method === 'selectOption') {
+      let value = typeof arg === 'string' ? arg : arg?.label ?? arg?.value;
+      if (node.tag === 'select' && (typeof value === 'string' || Number.isSafeInteger(arg?.index))) {
+        const { matches, available } = await browser.nativeOption(node, arg);
+        if (matches.length !== 1) throw Object.assign(Error('Select one option on ' + ref + '. Options: ' + available.join(', ')), { saw: available });
+        [value] = matches;
+      }
+      return act({ ...action, op: 'choose', value }, true);
+    }
+    if (method === 'fill') {
+      if (typeof arg !== 'string' || arg.length > 1200) throw Error('Provide text of up to 1200 characters.');
+      if (node.tag === 'input' && customPicker(control, session.entry.family) && !Object.hasOwn(node.attrs, 'readonly')) {
+        return browser.typePicker(node, arg);
+      }
+      return act({ ...action, op: control?.kind === 'dropdown' ? 'choose' : 'fill', value: arg }, true);
+    }
+    if (method === 'fillRichText') return act({ ...action, op: 'rich_text', value: arg?.bold, suffix: arg?.suffix }, true);
+    if (method === 'dragTo') {
+      const to = await destination(arg?.to);
+      return act({ ...action, op: 'reorder', toRef: refOf(to), value: arg?.placement ?? 'at' }, true);
+    }
+    if (method === 'check' || method === 'uncheck') {
+      const value = method === 'check';
+      if (control?.kind === 'toggle') return act({ ...action, op: 'check', value }, true);
+      const before = await browser.checked(node);
+      if (before === value) return { verified: true, alreadyPresent: true, onPage: before };
+      const proof = await act({ ...action, op: 'click' }, true);
+      if (proof.verified === false) return proof;
+      await refresh();
+      const live = current().nodes.get(ref);
+      const checked = live && await browser.checked(live);
+      return { ...proof, verified: checked === value, onPage: checked };
+    }
+    return act({ ...action, op: method, ...(method === 'press' && { key: arg }) }, true);
+  }
+
+  const locatorContext = {
+    current,
+    legacy: !executing,
+    unavailable: (ref, method, arg) => unavailable(current(), session.mcpTargets, ref, undefined, { method, arg }),
+    ...(executing && { action: locatorAction }),
+    fieldValue: node => browser.inputValue(node),
+  };
+
   async function scriptCall(command, ...args) {
     if (executing && guardStop) throw guardStop;
     if (needs.length) throw Error(needs[0].question);
@@ -207,6 +263,12 @@ export async function interact(session, engine, verb, input, trace) {
     if (command === 'load') return browser.waitForLoad(args[0]);
     if (command === 'pause' && Number.isInteger(args[0]) && args[0] >= 0 && args[0] <= 2000) return delay(args[0]);
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
+    if (executing && command === 'done') {
+      const result = await verifyCompletion(session, args[0] ?? {}, await engine.audit(session), browser);
+      receipts.push({ op: 'done', verified: result.status === 'done', ...result,
+        ...(result.status === 'unknown' && { error: result.reason }) });
+      return result;
+    }
     if (command === 'act') {
       const proof = await act(args[0], true);
       receipts.push({ op: args[0].op, ...proof });
@@ -220,22 +282,58 @@ export async function interact(session, engine, verb, input, trace) {
     }
     if (command === 'locator') {
       const previous = browser.url();
-      const result = await browser.locatorOperation(...args);
+      const locate = () => browser.locatorOperation(args[0], args[1], args[2], locatorContext);
+      const result = await locate().catch(async error => {
+        if (!executing || !error.retryLocator) throw error;
+        await browser.settle();
+        await refresh();
+        return locate();
+      });
       const landing = result?.landing ?? benchmarkLanding(previous);
       if (landing) {
         await landed(landing);
         receipts.push({ op: 'follow', url: landing.url, status: landing.status });
         return landing.url;
       }
-      if (result && Object.hasOwn(result, 'verified')) {
-        receipts.push({ op: args[1], ...actionNeed(result) });
-        if (!result.verified) throw Error(result.need ?? 'Hopper could not verify the action.');
-      }
-      if (['click', 'hover', 'fill', 'selectOption', 'check', 'uncheck'].includes(args[1])) {
+      if (locatorEdits.has(args[1])) {
+        const proof = { op: args[1], verified: result?.verified !== false, ...actionNeed(result) };
+        receipts.push(proof);
+        if (!proof.verified) throw Object.assign(Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.'),
+          { saw: proof.onPage ?? proof });
         if (executing) await browser.settle();
         await refresh();
       }
       return result;
+    }
+    if (executing && command === 'assertLocator') {
+      const [spec, matcher, negated, values] = args;
+      if (!Object.hasOwn(locatorAssertions, matcher) || !Array.isArray(values)) throw Error('Unsupported locator assertion');
+      const expected = {
+        toBeVisible: true, toBeHidden: false, toBeChecked: values[0]?.checked ?? true,
+      }[matcher] ?? values[matcher === 'toHaveAttribute' ? 1 : 0];
+      await browser.settle();
+      await refresh();
+      const budget = Math.min(1500, Number(values.at(-1)?.timeout) || 800);
+      const deadline = performance.now() + budget;
+      let saw;
+      let problem;
+      do {
+        try {
+          saw = await browser.locatorOperation(spec, locatorAssertions[matcher], values[0], locatorContext);
+          const passed = matcher === 'toContainText' ? clean(saw).includes(clean(expected)) :
+            matcher === 'toHaveText' ? clean(saw) === clean(expected) : saw === expected;
+          if (passed !== negated && expected !== undefined) return { verified: true, saw };
+        } catch (error) {
+          if (!error.retryLocator) throw error;
+          problem = error;
+        }
+        if (performance.now() >= deadline) break;
+        await browser.settle(Math.max(34, deadline - performance.now()));
+        await refresh();
+      } while (performance.now() < deadline);
+      if (problem && saw === undefined) throw problem;
+      throw Object.assign(Error('Locator assertion ' + matcher + ' failed.'),
+        { saw, expected: negated ? { not: expected } : expected });
     }
     throw Error('Unknown script browser call');
   }

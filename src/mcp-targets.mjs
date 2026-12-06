@@ -15,18 +15,13 @@ export function roleOf({ node, kind, controlKind }) {
 
 function signature(node, field, document) {
   const attrs = node.attrs;
-  const role = roleOf({ node, kind: field ? 'control' : 'link', controlKind: field?.kind });
+  const kind = field ? 'control' : node.tag === 'a' ? 'link' : 'button';
+  const role = roleOf({ node, kind, controlKind: field?.kind });
   const name = targetName(field?.attribute || field?.stable || attrs['aria-label'] || textOf(node));
   const link = role === 'link' ? attrs.href : undefined;
-  return { document, role, name, group: targetName(field?.group), tag: node.tag,
+  const scope = [...parents(node.parent)].find(part => part.attrs['aria-label'] || part.tag === 'fieldset');
+  return { document, role, name, group: targetName(field?.group || scope?.attrs['aria-label']), tag: node.tag,
     scope: JSON.stringify([document, role, name, link]), key: document + ':' + node.backend };
-}
-
-function position(node) {
-  return [...parents(node)].reverse().filter(part => part.parent && part.type === 1).map(part => {
-    const siblings = part.parent.children;
-    return part.tag + ':' + siblings.filter(item => item.tag === part.tag && item.index < part.index).length;
-  }).join('/');
 }
 
 function groups(rows) {
@@ -49,7 +44,8 @@ export function trackTargets(session) {
   }
   const fields = new Map(session.controls.map(field => [field.node, field]));
   const rows = session.observed.nodes.filter(node => node.visible &&
-    (fields.has(node) || node.tag === 'a' && node.attrs.href)).map(node => {
+    (fields.has(node) || node.tag === 'a' && node.attrs.href || node.tag === 'button' ||
+      ['button', 'tab', 'menuitem'].includes(node.attrs.role))).map(node => {
       const field = fields.get(node);
       const document = JSON.stringify([node.frame, roots.get(node.frame), node.documentURL]);
       return { ...signature(node, field, document), node, field };
@@ -71,9 +67,9 @@ export function trackTargets(session) {
     const before = prior.get(row.scope) ?? [];
     const after = current.get(row.scope);
     if (before.length !== after.length) continue;
-    const candidates = before.filter(old => !matched.has(old) && old.tag === row.tag && old.group === row.group);
-    const candidate = candidates.length === 1 && before.length === 1 ? candidates[0] :
-      candidates.find(old => old.position === position(row.node));
+    const candidates = before.filter(old => old.tag === row.tag && old.group === row.group);
+    const peers = after.filter(next => next.tag === row.tag && next.group === row.group);
+    const candidate = candidates.length === 1 && peers.length === 1 && !matched.has(candidates[0]) ? candidates[0] : undefined;
     if (candidate) {
       row.previous = candidate;
       matched.add(candidate);
@@ -89,7 +85,6 @@ export function trackTargets(session) {
       field.id = row.id;
     }
     row.rebound = Boolean(previous && (previous.rebound || previous.key !== row.key));
-    row.position = position(node);
     node.mcpRef = row.ref;
     node.mcpId = row.id;
     node.mcpRebound = row.rebound;
@@ -105,6 +100,13 @@ export function trackTargets(session) {
       const { node, field, ...identity } = row;
       state.byRef.set(ref, identity);
       if (row.id !== undefined) state.byId.set(row.id, identity);
+    }
+  }
+  for (const [ref, row] of state.byRef) {
+    if (state.byRef.size <= Math.max(live.size, 4096)) break;
+    if (!live.has(ref)) {
+      state.byRef.delete(ref);
+      state.byId.delete(row.id);
     }
   }
 }
@@ -126,7 +128,7 @@ export function labelError(view, matches, label) {
   return Error('No action matches "' + label + '". ' + (hint ? 'Inspect these refs: ' + hint : 'Use hopper_see with focus or full detail.'));
 }
 
-export function unavailable(view, past, ref, id) {
+export function unavailable(view, past, ref, id, locator) {
   const prior = ref ? past?.byRef.get(ref) : past?.byId.get(id);
   const candidates = [...view.entries].filter(([, entry]) => ['control', 'button', 'link'].includes(entry.kind))
     .map(([key, entry]) => {
@@ -135,6 +137,10 @@ export function unavailable(view, past, ref, id) {
       return { key, entry, score: (similar ? 4 : 0) + (roleOf(entry) === prior?.role ? 2 : 0) +
         (targetName(entry.group) === prior?.group ? 1 : 0) };
     }).sort((a, b) => b.score - a.score).slice(0, 3);
-  const hints = candidates.map(({ key, entry }) => targetHint(key, entry)).join(' | ');
-  return Error('Target ' + (ref ?? id) + ' is unavailable. ' + (hints ? 'Try a current ref: ' + hints : 'Use hopper_see for the current page.'));
+  const hints = candidates.map(({ key, entry }) => ({ ref: key, id: entry.node.mcpId, hint: targetHint(key, entry) }));
+  const { method = 'click', arg } = locator ?? {};
+  const next = hints.length ? 'await page.getByRef(' + JSON.stringify(hints[0].ref) + ').' + method +
+    '(' + (arg === undefined ? '' : JSON.stringify(arg)) + ')' : 'return await see("full")';
+  return Object.assign(Error('Target ' + (ref ?? id) + ' is unavailable. ' + (hints.length ?
+    hints.map(candidate => candidate.hint).join(' | ') + '. ' : '') + 'Next call: ' + next), { saw: { candidates: hints, next } });
 }

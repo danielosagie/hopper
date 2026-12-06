@@ -18,8 +18,8 @@ function relative(rows, placement) {
 }
 
 export async function reorder({ action, node, browser, refresh, current, explainCover }) {
-  const { toRef, value: placement = 'before' } = action;
-  if (typeof toRef !== 'string' || !/^n\d+$/.test(toRef) || !['before', 'after'].includes(placement)) {
+  const { toRef, value = 'before' } = action;
+  if (typeof toRef !== 'string' || !/^n\d+$/.test(toRef) || !['before', 'after', 'at'].includes(value)) {
     throw Error('Use reorder with a drag-handle ref, toRef and value before or after.');
   }
   const destination = current().nodes.get(toRef);
@@ -30,6 +30,7 @@ export async function reorder({ action, node, browser, refresh, current, explain
     throw Error('Use a drag handle and another item in the same sortable list.');
   }
   const srcRef = refOf(node);
+  const placement = value === 'at' ? rows[0].index < rows[1].index ? 'after' : 'before' : value;
   const names = rows.map(row => clean(textOf(row)));
   const order = (a, b) => ({ order: a.parent.children.filter(row => row.visible && row.type === 1 && row.tag === a.tag)
     .map(row => clean(textOf(row))).filter(Boolean), placed: [textOf(a), textOf(b)] });
@@ -48,7 +49,10 @@ export async function reorder({ action, node, browser, refresh, current, explain
       row.tag === rows[0].tag && clean(textOf(row)) === name))).filter(items => items.every(found => found.length === 1));
     if (names.every(Boolean) && names[0] !== names[1] && lists.length === 1) actual = lists[0].map(([row]) => row);
   }
-  if (!actual?.[0] || !actual[1] || actual[0].parent !== actual[1].parent || !relative(actual, placement)) {
+  const oldIndex = rows[0].parent.children.filter(row => row.visible && row.tag === rows[0].tag).indexOf(rows[1]);
+  const actualIndex = actual?.[0]?.parent.children.filter(row => row.visible && row.tag === rows[0].tag).indexOf(actual[0]);
+  if (!actual?.[0] || !actual[1] || actual[0].parent !== actual[1].parent ||
+      !relative(actual, placement) || value === 'at' && actualIndex !== oldIndex) {
     return { verified: false, error: 'The item order did not change as requested. Inspect the list and use its drag handle.' };
   }
   return { verified: true, onPage: order(...actual) };

@@ -26,6 +26,7 @@ function decode(snapshot, session, seenFrames, sessionIndex) {
       return {
         index, frame, documentURL: str(doc.documentURL), docIndex, frameSlot: sessionIndex + ':' + docIndex, session, attrs, tag: str(tag).toLowerCase(), type: nodes.nodeType[index],
         text: str(nodes.nodeValue[index]), backend: nodes.backendNodeId[index], parentIndex: nodes.parentIndex[index],
+        contentFrame: str(snapshot.documents[column(nodes.contentDocumentIndex, index, -1)]?.frameId),
         shadow: str(column(nodes.shadowRootType, index, -1)), children: [],
         checked: column(nodes.inputChecked, index, false), selected: column(nodes.optionSelected, index, false),
         nativeValue: str(column(nodes.inputValue, index, -1) ?? -1) || str(column(nodes.textValue, index, -1)),
