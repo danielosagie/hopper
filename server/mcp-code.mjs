@@ -18,7 +18,7 @@ export function codeError(message) {
 }
 
 const setup = execute => `
-const { page, hopper } = (() => {
+const { page, hopper, input: programInput } = (() => {
   const send = __hopper;
   const encode = JSON.stringify;
   const decode = JSON.parse;
@@ -50,6 +50,14 @@ const { page, hopper } = (() => {
     },
   });
   let state = decode(__hopperState);
+  const inputs = ${execute ? 'decode(__hopperInputs)' : '{}'};
+  const has = Object.hasOwn;
+  const input = name => {
+    if (typeof name !== 'string') throw Error('Missing program input: ' + String(name));
+    if (state.pageInputs && has(state.pageInputs, name)) return state.pageInputs[name];
+    if (has(inputs, name)) return inputs[name];
+    throw Error('Missing program input: ' + name);
+  };
   const call = async (...args) => {
     const reply = decode(await send(encode(args)));
     state = reply.state;
@@ -119,20 +127,12 @@ const { page, hopper } = (() => {
         return matches(false);
       }]]),
   ));
-  return { page, hopper };
+  return { page, hopper, input };
 })();
 ${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect, done } = hopper;' : ''}
 delete globalThis.__hopper;
 delete globalThis.__hopperState;
-${execute ? `const input = (() => {
-  const values = JSON.parse(globalThis.__hopperInputs);
-  const has = Object.hasOwn;
-  delete globalThis.__hopperInputs;
-  return name => {
-    if (typeof name !== 'string' || !has(values, name)) throw Error('Missing program input: ' + String(name));
-    return values[name];
-  };
-})();` : ''}
+${execute ? 'const input = programInput; delete globalThis.__hopperInputs;' : ''}
 `;
 
 export async function runBrowserCode(code, dispatch, readState = () => ({}), execution) {

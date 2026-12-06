@@ -1,14 +1,40 @@
 import { isDeepStrictEqual } from 'node:util';
 import { clock } from '../src/timing.mjs';
-import { clean } from '../src/observe.mjs';
+import { clean, parents, textOf } from '../src/observe.mjs';
 import { codeError, runBrowserCode } from './mcp-code.mjs';
-import { locatorEdits } from './mcp-locator.mjs';
+import { locatorEdits, observedPath } from './mcp-locator.mjs';
 import { labelError, refOf, roleOf, unavailable } from '../src/mcp-targets.mjs';
 import { describeTarget, replayTarget } from './program-targets.mjs';
 
 const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
 const reads = new Set(['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'settle']);
 const text = value => clean(value).toLowerCase().replace(/[\s:*]+$/, '');
+
+function visiblePageValues(view) {
+  const values = [];
+  const visibleRefs = new Set(view.text.split('\n').map(line => line.split(' ', 1)[0]));
+  for (const [ref, node] of view.nodes) {
+    if (node.tag !== 'dt' || !visibleRefs.has(ref)) continue;
+    const list = [...parents(node.parent)].find(parent => parent.tag === 'dl');
+    if (!list) continue;
+    const source = list.attrs.id ? { id: list.attrs.id } : { path: observedPath(list) };
+    const labels = { label: text(textOf(node)), frame: node.frameSlot ?? '0:0', source };
+    const following = node.parent.children.filter(item => item.type === 1 && item.index > node.index);
+    for (const definition of following) {
+      if (definition.tag !== 'dd') break;
+      if (definition.visible && visibleRefs.has(refOf(definition))) values.push({ ...labels, value: textOf(definition) });
+    }
+  }
+  return values;
+}
+
+function mutationValue(name, args) {
+  if (name === 'fill' || name === 'choose') return args[1];
+  if (name === 'act' && ['fill', 'choose'].includes(args[0]?.op)) return args[0].value;
+  if (name === 'locator' && ['fill', 'selectOption'].includes(args[1])) {
+    return typeof args[2] === 'string' ? args[2] : args[2]?.label;
+  }
+}
 
 function targetOf(target) {
   if (Number.isSafeInteger(target) && target > 0) return { id: target };
@@ -61,7 +87,8 @@ function resolve(view, controls, target, operation) {
   return { node, ref: found, field: field ?? controls.find(row => row.visible && row.node === node) };
 }
 
-export async function executeProgram({ code, browser, current, refresh, controls, scriptCall, audit, inputs, savedTargets, prepareTargets, patch, repairAsk }) {
+export async function executeProgram({ code, browser, current, refresh, controls, scriptCall, audit, inputs,
+  literalInputs, savedPageInputs, savedTargets, prepareTargets, patch, repairAsk }) {
   const statements = [];
   let assertions = 0;
   const targets = Object.create(null);
@@ -69,11 +96,26 @@ export async function executeProgram({ code, browser, current, refresh, controls
   let repair;
   let stopped;
   let repairRequested = false;
+  const literals = new Map((literalInputs ?? []).filter(name => typeof inputs[name] === 'string').map(name => [inputs[name], name]));
+  const inferred = new Map();
+  const pageInputs = Object.create(null);
+  let lastPageRead;
 
-  async function observeTarget(key, view, node, query) {
+  async function observeTarget(key, view, node, query, value) {
     if (!key || !node?.visible) return;
     await prepareTargets?.();
-    targets[key] = { query, target: describeTarget(view, node) };
+    const target = describeTarget(view, node);
+    targets[key] = { query, target };
+    const name = literals.get(value);
+    if (!name) return;
+    const label = text(target.label || target.name);
+    const frame = target.frame;
+    const matches = lastPageRead?.values.filter(item => item.frame === frame && item.label === label);
+    const match = matches?.length === 1 && matches[0];
+    const binding = match && match.value === value ? { read: lastPageRead.key, label, frame, source: match.source } : null;
+    if (!inferred.has(name) || !isDeepStrictEqual(inferred.get(name), binding)) {
+      inferred.set(name, inferred.has(name) ? null : binding);
+    }
   }
 
   async function resolveTarget(key, view, query, statement, frame, scope) {
@@ -138,7 +180,25 @@ export async function executeProgram({ code, browser, current, refresh, controls
       return call('act', { op: name, ...targetOf(args[0]), value, ...(name === 'upload' && { key: args[2] }) });
     }
     if (name === 'goTo') return call('act', { op: 'goto', url: args[0] });
-    if (name === 'see') return { text: current(args[0] === 'full').text, url: browser.url() };
+    if (name === 'see') {
+      const view = current(args[0] === 'full');
+      const bindings = Object.entries(savedPageInputs ?? {}).filter(([name, binding]) =>
+        binding.read === step.key && !Object.hasOwn(inputs, name));
+      if (step.key && (bindings.length || literals.size)) {
+        const values = visiblePageValues(view);
+        if (literals.size) lastPageRead = { key: step.key, values };
+        for (const [name, binding] of bindings) {
+          const matches = values.filter(item => item.frame === binding.frame && item.label === binding.label &&
+            isDeepStrictEqual(item.source, binding.source));
+          if (matches.length !== 1 || !matches[0].value) {
+            throw Object.assign(Error('Saved page input "' + binding.label + '" has no unique visible value.'),
+              { expected: binding, saw: matches, candidates: [] });
+          }
+          pageInputs[name] = matches[0].value;
+        }
+      }
+      return { text: view.text, url: browser.url() };
+    }
     if (name === 'find') {
       const view = current();
       const query = args[0];
@@ -182,8 +242,9 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const targetKey = part => key && (part ? key + '.' + part : key);
     const operation = { op: action, ...(statement && { run: statement.run }) };
     const step = {
+      key,
       resolve: (view, query, part, frame, scope) => resolveTarget(targetKey(part), view, query, statement, frame, scope),
-      observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query),
+      observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query, mutationValue(name, args)),
     };
     statement?.row.operations.push(operation);
     try {
@@ -218,7 +279,8 @@ export async function executeProgram({ code, browser, current, refresh, controls
   let result;
   const execution = { statements, dispatch, inputs };
   try {
-    result = await runBrowserCode(code, undefined, () => ({ url: browser.url(), viewport: browser.viewport() }), execution);
+    result = await runBrowserCode(code, undefined, () => ({ url: browser.url(), viewport: browser.viewport(),
+      ...(Object.keys(pageInputs).length > 0 && { pageInputs }) }), execution);
   } catch (error) {
     const last = execution.last;
     const { line, column, statement } = error.line === undefined ? last?.row ?? {} : error;
@@ -231,5 +293,6 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const { line, column, statement, op, error, step, candidates, target, saw, expected } = stopped.failure;
     failed = { line, column, statement, op, error, step, candidates, target, saw, expected };
   }
-  return { result, statements, failed, assertions, targets, rebindings, repair, repairRequested };
+  return { result, statements, failed, assertions, targets, rebindings, repair, repairRequested,
+    pageInputs: Object.fromEntries([...inferred].filter(([, binding]) => binding)) };
 }

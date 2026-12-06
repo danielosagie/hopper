@@ -68,6 +68,8 @@ Supply task values in the request's `inputs` object, for example `{"size":"Large
 
 Call `hopper_execute` with the `planId` and a fresh session or starting URL. Optional `inputs` override the saved values. Pass `rebase: true` for a revised URL on the same origin. Replay checks its assertions again. It resolves recorded targets using role, accessible name, visible label, nearby headings and sibling position. Chained locators restrict replay and repair to descendants of the current matches for their parent locators. Text reads such as `page.locator("tr").nth(i).innerText()` follow the current order of the collection. The `rebindings` field records each changed target. If there is no clear match for a saved target, Hopper stops at that operation and returns the candidates and current view.
 
+Use direct page reads for values that change. A saved program can also recognize a one-time literal field value that matches a unique description list entry with the same label in an earlier `see()` call. Replay binds that input from the current entry at the recorded read. It stops if the entry is missing or ambiguous. An explicit input override takes precedence.
+
 Set `repair: true` to use the configured model for one target repair. A caller can also submit `repair: { step, target: { name, path } }` using a candidate from the failure receipt. Start a fresh session for that request. A successful repaired replay saves a new `planId` and increments `planVersion`. Both versions remain available.
 
 Programs run in an isolated JavaScript VM with a bounded browser API. The program budget is 20 seconds, 128 browser operations, 512 distinct statement receipts and 100,000 statement executions. Await browser calls before returning.

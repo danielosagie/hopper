@@ -369,3 +369,52 @@ test('saved locator chains keep replay and repair within the selected section', 
   const candidates = repairPrompts[0].split('\n').find(line => line.startsWith('[{"candidate":'));
   assert.deepEqual(JSON.parse(candidates).map(candidate => candidate.name), ['Inspect']);
 });
+
+test('saved literal fields can follow values from a previous visible page read', { timeout: 180000 }, async t => {
+  const origin = createServer((request, response) => {
+    const value = request.url === '/original' ? 'AB-12' : 'CD-34';
+    const second = request.url === '/ambiguous' ? '<dt>Badge</dt><dd>EF-56</dd>' : '';
+    response.setHeader('Content-Type', 'text/html');
+    response.end('<!doctype html><title>Badge draft</title><main><details><summary>Open roster</summary>' +
+      `<dl><dt>Badge</dt><dd>${value}</dd>${second}</dl></details><label>Badge <input></label></main>`);
+  });
+  await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
+  const url = 'http://127.0.0.1:' + origin.address().port;
+  const directory = await mkdtemp(join(tmpdir(), 'hopper-page-input-'));
+  const service = await startServer({ directory, port: 0, maxSessions: 4, migrate: false,
+    browser: () => playwrightBrowser({ startupTimeout: 90000 }) });
+  t.after(async () => {
+    await service.close();
+    origin.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  const client = await connect(service.url, service.tokenPath);
+  const call = hopperToolCall(() => client, () => service.url);
+  const execute = async (path, args) => {
+    const result = await call({ name: 'hopper_execute', arguments: { ...args, url: url + path } });
+    return { ...JSON.parse(result.content[0].text), isError: result.isError };
+  };
+  const original = await execute('/original', { code: [
+    'await page.getByText("Open roster").click();',
+    'await see("full");',
+    'const badge = page.getByLabel("Badge", {exact:true});',
+    'await badge.fill("AB-12");',
+    'await expect(badge).toHaveValue("AB-12");',
+    'return await badge.inputValue();',
+  ].join('\n') });
+  assert.ok(original.planId, JSON.stringify(original));
+  assert.equal(original.result, 'AB-12');
+  const saved = JSON.parse(await readFile(join(directory, 'programs', original.planId + '.json'), 'utf8'));
+  assert.doesNotMatch(JSON.stringify(saved), /AB-12/);
+  const [name] = Object.keys(saved.pageInputs);
+  assert.equal(saved.pageInputs[name].label, 'badge');
+  const options = { planId: original.planId, rebase: true };
+  const replay = await execute('/revised', options);
+  assert.equal(replay.result, 'CD-34', JSON.stringify(replay));
+  const ambiguous = await execute('/ambiguous', options);
+  assert.equal(ambiguous.isError, true, JSON.stringify(ambiguous));
+  assert.match(ambiguous.failure.error, /Saved page input.*no unique visible value/);
+  const override = await execute('/ambiguous', { ...options, inputs: { [name]: 'GH-78' } });
+  assert.equal(override.result, 'GH-78', JSON.stringify(override));
+  assert.equal(override.guard.writesReleased, 0);
+});

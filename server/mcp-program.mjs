@@ -85,6 +85,7 @@ export function bindLiteralInputs(code, inputs = {}) {
   catch { return { code, inputs }; }
   const defaults = { ...inputs };
   const names = new Map();
+  const uses = new Map();
   const replacements = new Map();
   const expectations = [];
   let usesInput = false;
@@ -98,6 +99,7 @@ export function bindLiteralInputs(code, inputs = {}) {
       names.set(node.value, name);
       defaults[name] = node.value;
     }
+    if (!existing) uses.set(name, (uses.get(name) ?? 0) + 1);
     replacements.set(node.start, { end: node.end, value: 'input(' + JSON.stringify(name) + ')' });
   }
   function walk(node) {
@@ -124,5 +126,6 @@ export function bindLiteralInputs(code, inputs = {}) {
     updated = updated.slice(0, start - prefix.length) + value + updated.slice(end - prefix.length);
   }
   return updated.length <= 12000 && JSON.stringify(defaults).length <= 12000 ?
-    { code: updated, inputs: defaults } : { code, inputs };
+    { code: updated, inputs: defaults, literalInputs: [...uses].filter(([, count]) => count === 1).map(([name]) => name) } :
+    { code, inputs };
 }

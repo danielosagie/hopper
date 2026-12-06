@@ -399,7 +399,7 @@ export async function interact(session, engine, verb, input, trace) {
     try {
       program = await executeProgram({ code: input.code, browser, current, refresh, controls: () => session.controls,
         scriptCall: programCall, inputs: input.inputs, savedTargets: input.savedTargets, prepareTargets,
-        patch: input.repair, repairAsk: input.repairAsk,
+        literalInputs: input.literalInputs, savedPageInputs: input.savedPageInputs, patch: input.repair, repairAsk: input.repairAsk,
         audit: async () => {
           const audit = await engine.audit(session);
           if (!audit.verified || audit.writesReleased > auditBefore.writesReleased ||
@@ -445,7 +445,7 @@ export async function interact(session, engine, verb, input, trace) {
     url: after.url, result: data, visits, failed,
     ...(executing && { statements: program.statements, failure: program.failed, assertions: program.assertions,
       requests, startUrl: before.url, targets: program.targets, rebindings: program.rebindings,
-      repair: program.repair, repairRequested: program.repairRequested }),
+      pageInputs: program.pageInputs, repair: program.repair, repairRequested: program.repairRequested }),
     timing: start() };
   if (verb === 'act' || verb === 'code' || executing) {
     await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts,

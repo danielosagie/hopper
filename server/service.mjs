@@ -644,23 +644,28 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
         });
         if (input.repair === true && !ask) throw badRequest('Configure a repair model or supply a single target patch.');
         input = { ...input, code: plan.code, replayUrl: plan.url, savedTargets: plan.targets,
-          inputs: { ...plan.inputs, ...input.inputs },
+          inputs: { ...plan.inputs, ...input.inputs }, literalInputs: undefined, savedPageInputs: plan.pageInputs,
           repairAsk: input.repair === true ? failure => requestTargetRepair(ask, failure) : undefined };
       } else if (verb === 'execute') {
         const { bindLiteralInputs } = await import('./mcp-program.mjs');
-        input = { ...input, ...bindLiteralInputs(input.code, input.inputs) };
+        const { code, inputs, literalInputs } = bindLiteralInputs(input.code, input.inputs);
+        input = { ...input, code, inputs, literalInputs, savedPageInputs: undefined };
       }
       const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));
       if (verb === 'execute' && !result.failed && result.assertions > 0) {
         const repair = result.repair;
+        const pageInputs = plan?.pageInputs ?? result.pageInputs;
+        const defaults = plan?.inputs ?? Object.fromEntries(Object.entries(input.inputs ?? {})
+          .filter(([name]) => !Object.hasOwn(pageInputs, name)));
         result.planId = input.planId && !repair ? input.planId : randomUUID();
         result.planVersion = (plan?.version ?? 1) + Number(Boolean(repair));
-        result.inputNames = Object.keys(plan?.inputs ?? input.inputs ?? {});
+        result.inputNames = [...Object.keys(defaults), ...Object.keys(pageInputs)];
         if (!plan || repair) {
           await mkdir(replayDirectory, { recursive: true, mode: 0o700 });
           const saved = repair ? { ...plan, version: result.planVersion, previousPlanId: input.planId, repair,
             targets: { ...plan.targets, [repair.step]: result.targets[repair.step] } } :
-            { version: 1, url: result.startUrl, code: input.code, inputs: input.inputs ?? {}, targets: result.targets };
+            { version: 1, url: result.startUrl, code: input.code, inputs: defaults, targets: result.targets,
+              ...(Object.keys(pageInputs).length && { pageInputs }) };
           await writeFile(join(replayDirectory, result.planId + '.json'), JSON.stringify(saved), { mode: 0o600, flag: 'wx' });
         }
       }
