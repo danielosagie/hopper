@@ -17,9 +17,11 @@ const { values } = parseArgs({ options: {
   models: { type: 'boolean' }, retry: { type: 'boolean' }, 'retry-infrastructure': { type: 'boolean' },
   task: { type: 'string' }, runtime: { type: 'string' }, source: { type: 'string', default: 'archive' },
   'author-attempts': { type: 'string', default: '12' }, model: { type: 'string' },
+  'resume-authoring': { type: 'string' },
 } });
 const native = values.source === 'native';
 const nativeArchive = values.source === 'native-archive';
+if (values['resume-authoring'] && !native) throw Error('Use --resume-authoring with --source native.');
 for (const flag of ['harness', 'out', 'chrome', 'freeze', ...(native ? [] : ['archive'])]) {
   if (!values[flag]) throw Error('Provide --' + flag);
 }
@@ -51,6 +53,7 @@ if (git(runtime, 'status', '--porcelain', '--untracked-files=no')) throw Error('
 const harnessCommit = git(harness, 'rev-parse', 'HEAD');
 const out = resolve(values.out);
 const archive = values.archive && resolve(values.archive);
+const authorArchive = values['resume-authoring'] && resolve(values['resume-authoring']);
 
 const staged = join(out, 'harness', 'bench', 'x3');
 await mkdir(staged, { recursive: true });
@@ -137,7 +140,17 @@ async function execute(worker, row, drift, args, observe = false) {
   });
 }
 
-async function authorNative(row, slot, attempts) {
+function previousAuthorFeedback({ result, view }) {
+  const feedback = result.failure ? 'Stopped at ' + JSON.stringify({
+    statement: result.failure.statement, error: result.failure.error, saw: result.failure.saw,
+  }).slice(0, 3000) : result.error?.message ?? (result.planId ? 'The independent check did not pass.' :
+    result.statements?.some(statement => statement.operations.length) ? 'The attempt did not save a plan.' :
+      'No browser operations ran. Put direct statements such as await page.getByRole(...).click() in code. Hopper invokes the body.');
+  return [feedback, 'Program return value: ' + (JSON.stringify(result.result)?.slice(0, 3000) ?? 'none'),
+    'Current browser view after the attempt:\n' + view.slice(0, 18000)];
+}
+
+async function authorNative(row, slot, attempts, previous) {
   const initial = await onFixture(slot.browser, row, false, async opened => {
     const tool = opened.tools.find(tool => tool.name === 'hopper_execute');
     return { tool, view: await fixtureView(slot.browser, { detail: 'full', deep: true }) };
@@ -164,6 +177,15 @@ async function authorNative(row, slot, attempts) {
   ].join('\n'), signal);
   try {
     let prompt = [row.task.instruction, initial.tool.description, initial.view].join('\n\n');
+    if (previous) {
+      const { code, inputs } = lastObject(previous.response.answer);
+      prompt += '\n\n' + [
+        'Continue your work from this last executable proposal on the same original task. Keep the verified progress and fix the remaining work.',
+        JSON.stringify({ code, inputs: inputs ?? {} }),
+        ...previousAuthorFeedback(previous.qualification),
+        'Compare the final browser state and returned answer against every requirement in the task before returning the next complete proposal.',
+      ].join('\n\n');
+    }
     for (let i = 0; i < authorAttempts; i++) {
       const finish = time();
       const attempt = { response: await session.ask(prompt, []), ...finish() };
@@ -181,18 +203,11 @@ async function authorNative(row, slot, attempts) {
       }
       const program = { code: proposal.code, inputs: proposal.inputs ?? {} };
       attempt.qualification = await execute(slot.browser, row, false, program, true);
-      const { status, result, view } = attempt.qualification;
+      const { status } = attempt.qualification;
       if (status === 'proven' || status === 'harmful') return { initial, program, qualification: attempt.qualification };
-      const feedback = result.failure ? 'Stopped at ' + JSON.stringify({
-        statement: result.failure.statement, error: result.failure.error, saw: result.failure.saw,
-      }).slice(0, 3000) : result.error?.message ?? (result.planId ? 'The independent check did not pass.' :
-        result.statements?.some(statement => statement.operations.length) ? 'The attempt did not save a plan.' :
-          'No browser operations ran. Put direct statements such as await page.getByRole(...).click() in code. Hopper invokes the body.');
       prompt = [
         'Revise the complete program for a fresh original page. Keep actions that worked.',
-        feedback,
-        'Program return value: ' + (JSON.stringify(result.result)?.slice(0, 3000) ?? 'none'),
-        'Current browser view after the attempt:\n' + view.slice(0, 18000),
+        ...previousAuthorFeedback(attempt.qualification),
       ].join('\n\n');
     }
     const last = attempts.findLast(attempt => attempt.qualification);
@@ -240,14 +255,19 @@ function unavailable(status, reason) {
 async function run(row, slot) {
   const source = native ? undefined : join(evidence(archive, row), nativeArchive ? 'drift.json' : 'cold.json');
   const archived = source && await read(source);
-  if (nativeArchive && archived && (archived.migration !== 'native' || archived.freeze !== freeze ||
-      archived.model !== row.model || archived.task !== row.task.id || archived.repeat !== row.repeat)) {
-    throw Error('Native source receipt does not match the frozen slot: ' + source);
+  const authorSource = authorArchive && join(evidence(authorArchive, row), 'drift.json');
+  const authorReceipt = authorSource && await read(authorSource);
+  const nativeReceipt = authorReceipt ?? (nativeArchive ? archived : undefined);
+  if (nativeReceipt && (nativeReceipt.migration !== 'native' || nativeReceipt.freeze !== freeze ||
+      nativeReceipt.model !== row.model || nativeReceipt.task !== row.task.id || nativeReceipt.repeat !== row.repeat)) {
+    throw Error('Native source receipt does not match the frozen slot: ' + (authorSource ?? source));
   }
+  const previous = authorReceipt?.attempts?.findLast(attempt => attempt.qualification?.view);
   const cold = nativeArchive ? archived?.qualification ?? archived?.noModel : archived;
   const metadata = { source, task: row.task.id, app: row.task.app, model: row.model, repeat: row.repeat,
     runtimeCommit, harnessCommit, freeze, migration: values.source, archivedStatus: cold?.status,
-    ...(native && { authorAttempts }), recordedAt: new Date().toISOString() };
+    ...(native && { authorAttempts }), ...(previous && { authorSource, resumedFrom: authorReceipt.attempts.indexOf(previous) + 1 }),
+    recordedAt: new Date().toISOString() };
   if (!native && !cold) return { ...metadata, ...unavailable('infrastructure', 'No archived X3 receipt.') };
   if (!native && cold.status !== 'proven') {
     return { ...metadata, ...unavailable(cold.status === 'infrastructure' ? 'infrastructure' : 'loud', 'No proven source program.') };
@@ -264,7 +284,7 @@ async function run(row, slot) {
       chrome: resolve(values.chrome), hopper: runtime, playwriter: '/unused/playwriter',
       dist: join(harness, 'fixtures/dist'), helper: join(harness, 'playwriter-helper.json'), startupMs: 240_000 });
     if (native) {
-      const authored = await authorNative(row, slot, attempts);
+      const authored = await authorNative(row, slot, attempts, previous);
       ({ program, qualification } = authored);
       metadata.initial = authored.initial;
     } else {
