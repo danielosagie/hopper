@@ -35,8 +35,9 @@ const tools = [
     { ...source, adapter: { enum: ['extension', 'playwright'] }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string, reset: { type: 'boolean' }, deep: { type: 'boolean' } }),
   tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
-    'Use selectOption({label}) for custom dropdowns. Use expect(locator).toHaveValue(value), await see(), read(ref), find({text, role}), page.act(action), or done({fields,step,preview}). ' +
-    'Await browser operations and return requested values as JSON. Check fields before leaving each step. Use done to verify the final state before claiming completion. ' +
+    'Use selectOption({label}) for custom dropdowns. Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
+    'Await browser operations and return requested values as JSON. Check fields with await expect(locator).toHaveValue(value) before leaving each step. ' +
+    'Verify completion with await done({fields:[{label:"Name",value:"Avery"}]}) or pass a visible step or preview title. ' +
     'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
     'Use rebase for a revised URL on the same origin and repair:true for one configured model request. ' +
     'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
