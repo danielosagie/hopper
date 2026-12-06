@@ -115,6 +115,25 @@ test('execute reads after acting, proves edits, returns failures, and replays th
         '<button type="button" onclick="this.parentElement.remove(); document.querySelector(\'h2\').hidden = false">' +
         'Open review</button></section><h2 hidden>Review</h2></main>');
     }
+    if (request.url === '/sortable') {
+      return response.end(`<!doctype html><main><h1>Checklist</h1><ol>${['Inspect', 'Notify', 'Archive'].map(item =>
+        '<li><button type="button" aria-roledescription="sortable" aria-label="Move ' + item + '">↕</button> <span>' + item + '</span></li>').join('')}
+        </ol><p role="status">Notify is ready.</p></main>
+        <script>
+          let source;
+          document.addEventListener('mousedown', event => {
+            if (event.target.matches('[aria-roledescription=sortable]')) source = event.target.closest('li');
+          });
+          document.addEventListener('mouseup', event => {
+            const destination = event.target.closest('li');
+            if (source && destination && source !== destination) {
+              if (source.compareDocumentPosition(destination) & Node.DOCUMENT_POSITION_FOLLOWING) destination.after(source);
+              else destination.before(source);
+            }
+            source = null;
+          });
+        </script>`);
+    }
     response.end(`<!doctype html><title>Program fixture</title>
       <style>#menu ul {display:none} #menu:hover ul {display:block}
         #cover {position:relative;width:160px} #cover span {position:absolute;inset:0;z-index:2}</style>
@@ -179,6 +198,7 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.deepEqual(first.result, { name: 'Taylor', size: 'Large' });
   assert.ok(first.planId);
   assert.ok(first.statements.some(row => row.line === 2 && row.operations.some(item => item.op === 'fill')));
+  assert.ok(first.statements.every(row => row.operations.every(op => !Object.hasOwn(op, 'timing'))));
   assert.match(first.diff, /Opened|Taylor/);
   const plan = JSON.parse(await readFile(join(directory, 'programs', first.planId + '.json'), 'utf8'));
   assert.match(plan.code, /locator\("input\[name=name\]"\)\.fill\(input\("value1"\)\)/);
@@ -248,8 +268,37 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   const ambiguous = await execute({ sessionId: first.sessionId, code: 'await page.getByLabel("Contact").fill("Taylor");' });
   assert.match(ambiguous.error.message, /Ambiguous locator.*Contact/);
   assert.match(ambiguous.failure.saw.next, /page.getByRef\("n\d+"\).fill\("Taylor"\)/);
+  assert.match(ambiguous.error.fix, /Inspect the proof/);
+  assert.equal(Object.hasOwn(ambiguous.failure, 'timing'), false);
   const typo = await execute({ sessionId: first.sessionId, code: 'await page.getByLabl("Name").fill("Avery");' });
   assert.match(typo.error.message, /Unsupported page.getByLabl.*page.getByLabel/);
+
+  const sortable = await client.api.interact('snapshot', { url: new URL('sortable', url).href });
+  const sortSession = sortable.data.sessionId;
+  assert.match(sortable.data.text, /list 3 × \[item\] \[sortable\]/);
+  const handle = 'page.getByRole("button", {name: "Move Inspect"})';
+  const sourceError = await execute({ sessionId: sortSession,
+    code: 'await page.getByRole("button", {name:/^Move/}).dragTo(page.getByText(/^Archive$/), {placement:"after"});' });
+  assert.equal(sourceError.isError, true);
+  const inspect = sourceError.failure.saw.candidates.find(candidate => candidate.hint.includes('Move Inspect'));
+  assert.match(inspect.call, /\.dragTo\(page\.getByText\(new RegExp/);
+  const down = await execute({ sessionId: sortSession, code: inspect.call });
+  assert.equal(down.isError, undefined, JSON.stringify(down));
+  assert.match(down.diff, /\+ n\d+.*Notify\n\+ n\d+.*Archive\n\+ n\d+.*Inspect/);
+  const sorted = await client.api.interact('snapshot', { sessionId: sortSession });
+  assert.match(sorted.data.diff, /\+ n\d+.*Notify\n\+ n\d+.*Archive\n\+ n\d+.*Inspect/);
+  const destinationError = await execute({ sessionId: sortSession,
+    code: `await ${handle}.dragTo(page.getByText("Notify"), {placement:"before"});` });
+  assert.equal(destinationError.isError, true);
+  const notify = destinationError.failure.saw.candidates.find(candidate => candidate.hint.endsWith(' Notify'));
+  assert.match(notify.call, /page\.getByRef\("n\d+"\)\.dragTo\(page\.getByRef\("n\d+"\), \{"placement":"before"\}\)/);
+  const up = await execute({ sessionId: sortSession, code: notify.call +
+    '; return await page.locator("ol li span").allInnerTexts();' });
+  assert.equal(up.isError, undefined, JSON.stringify(up));
+  assert.deepEqual(up.result, ['Inspect', 'Notify', 'Archive']);
+  assert.equal(up.guard.writesReleased, 0);
+  await client.api.close(sortSession);
+
   const draft = await execute({ url: new URL('wizard', url).href, code: [
     'await page.getByRole("button", { name: "Open draft" }).click();',
     'await page.getByLabel("Draft note").fill("Call the workshop");',

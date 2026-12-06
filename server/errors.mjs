@@ -60,6 +60,7 @@ const fixes = {
   page_gated: 'Open an accessible page or use an already paired dedicated browser if a sign-in is required.',
   browser_unverified: 'Check the browser audit in the dashboard and retry after resolving the failed check.',
   page_read_failed: 'Check that the URL opens in Chromium and try again.',
+  browser_action_failed: 'Inspect the proof or take a fresh snapshot before retrying the failed action.',
   intent_failed: 'Run see again and check the current field ID, operation, and allowed values.',
   extraction_incomplete: 'Check the schema against the visible fields. Configure a local model for fields that rules cannot map.',
   goal_incomplete: 'Open the run trace and try a more specific goal or provide the missing data.',

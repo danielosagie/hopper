@@ -37,13 +37,13 @@ const tools = [
   tool('execute', 'Run guarded async JavaScript. ' + sessionSource + ' Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef("n42") with a ref from the snapshot. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
     'For a dropdown, use page.getByRole("combobox", {name:"Country"}).selectOption({label:"Canada"}). ' +
-    'Use see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
-    'For a sortable list, locate two drag handles in that list and call await source.dragTo(destination, {placement:"before"}) or use placement:"after". Read the final item order before leaving the step. ' +
+    'Use return await see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
+    'Use dragTo(destination, {placement:"before"}) or placement:"after" on handles in the same sortable list. Verify item order in the action proof or with locator.allInnerTexts() before leaving the step. ' +
     'Await browser operations and return requested values as JSON. Check field edits with await done({fields:[{label:"Name",value:"Avery"}]}). ' +
     'In a wizard, verify fields before leaving each step using action read-back or await expect(locator).toHaveValue(value). At the destination, use await done({step:"Review"}) with the visible step name or pass the open preview title. ' +
     'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
     'Use rebase for a revised URL on the same origin and repair:true for one configured model request. ' +
-    'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
+    'Example {"sessionId":"id","code":"await page.getByRole(\\"button\\", {name:\\"Move Pack\\"}).dragTo(page.getByRole(\\"button\\", {name:\\"Move Ship\\"}), {placement:\\"before\\"});"}',
     { ...source, code: { ...string, maxLength: 12000 }, planId: string, inputs: object, rebase: { type: 'boolean' },
       repair: { anyOf: [{ const: true }, { type: 'object', required: ['step', 'target'], additionalProperties: false,
         properties: { step: string, target: { type: 'object', required: ['name', 'path'], additionalProperties: false,
@@ -88,6 +88,8 @@ function clip(text, limit) {
   return text.length <= limit ? text : text.slice(0, limit) + '\n[More in the run trace]';
 }
 
+const withoutTiming = ({ timing, ...receipt }) => receipt;
+
 function render(verb, result) {
   const { ok, data, proof, needs, run, error, visited } = result;
   const info = { ok, run, error: error ?? undefined };
@@ -108,7 +110,9 @@ function render(verb, result) {
       visited, guard: data.guard, needs: info.needs, error: info.error });
   }
   if (verb === 'execute') {
-    return JSON.stringify({ ...data, view: data?.view || undefined, proof, visited, needs: info.needs, error: info.error });
+    const statements = data?.statements?.map(row => ({ ...row, operations: row.operations.map(withoutTiming) }));
+    return JSON.stringify({ ...data, view: data?.view || undefined, statements,
+      failure: data?.failure && withoutTiming(data.failure), proof: proof.map(withoutTiming), visited, needs: info.needs, error: info.error });
   }
   if (verb === 'finish' || verb === 'done') return JSON.stringify({ sessionId: data?.sessionId, ...data?.result, error: info.error });
   if (verb === 'code' || verb === 'point') {

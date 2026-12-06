@@ -547,7 +547,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     const { found, raw, frame, node, resolvedByLabel } = await locate(spec, method, arg, context);
     if (node && context.action && locatorEdits.has(method)) {
       const proof = await context.action(node, method, arg,
-        async dest => (await locate(dest, 'dragTo', undefined, context, 'to')).node);
+        async dest => (await locate(dest, 'dragTo', { sourceRef: refOf(node), placement: arg?.placement }, context, 'to')).node);
       return resolvedByLabel ? { ...proof, resolvedBy: 'compiled label' } : proof;
     }
     if (node && context.fieldValue && method === 'inputValue') return context.fieldValue(node, found);

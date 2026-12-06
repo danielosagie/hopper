@@ -119,6 +119,33 @@ export function targetHint(ref, entry) {
     clean(entry.label ?? entry.text).slice(0, 58) + (nearby ? ' near ' + nearby : '');
 }
 
+const locatorBuilders = {
+  css: 'locator', frame: 'frameLocator', role: 'getByRole', label: 'getByLabel', text: 'getByText',
+  placeholder: 'getByPlaceholder', ref: 'getByRef', nth: 'nth',
+};
+const locatorValue = value => typeof value?.contains === 'string' ?
+  'new RegExp(' + JSON.stringify(value.contains) + ', ' + JSON.stringify(value.flags ?? '') + ')' : JSON.stringify(value);
+const byRef = ref => 'page.getByRef(' + JSON.stringify(ref) + ')';
+
+function locatorExpression(spec) {
+  return 'page' + spec.map(({ by, value, name, exact }) => {
+    const options = [name !== undefined && 'name: ' + locatorValue(name),
+      exact !== undefined && 'exact: ' + JSON.stringify(exact)].filter(Boolean);
+    return '.' + locatorBuilders[by] + '(' + locatorValue(value) + (options.length ? ', {' + options.join(', ') + '}' : '') + ')';
+  }).join('');
+}
+
+export function locatorCall(ref, method, arg) {
+  if (method === 'dragTo') {
+    const source = byRef(arg?.sourceRef ?? ref);
+    const to = arg?.sourceRef ? byRef(ref) : arg?.to?.length ? locatorExpression(arg.to) : undefined;
+    if (!to) return 'return await see("full")';
+    const options = arg.placement === undefined ? '' : ', ' + JSON.stringify({ placement: arg.placement });
+    return 'await ' + source + '.dragTo(' + to + options + ')';
+  }
+  return 'await ' + byRef(ref) + '.' + method + '(' + (arg == null ? '' : JSON.stringify(arg)) + ')';
+}
+
 export function labelError(view, matches, label, action) {
   if (matches.length) {
     const candidates = matches.slice(0, 6).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
@@ -147,8 +174,7 @@ export function unavailable(view, past, ref, id, locator) {
   const hints = candidates.map(({ key, entry }) => ({ ref: key, id: entry.node.mcpId, hint: targetHint(key, entry) }));
   const { method = 'read', arg } = locator ?? {};
   const next = hints.length ? method === 'read' ? 'return await read(' + JSON.stringify(hints[0].ref) + ')' :
-    'await page.getByRef(' + JSON.stringify(hints[0].ref) + ').' + method +
-    '(' + (arg === undefined ? '' : JSON.stringify(arg)) + ')' : 'return await see("full")';
+    locatorCall(hints[0].ref, method, arg) : 'return await see("full")';
   return Object.assign(Error('Target ' + (ref ?? id) + ' is unavailable. ' + (hints.length ?
     hints.map(candidate => candidate.hint).join(' | ') + '. ' : '') + 'Next call: ' + next), { saw: { candidates: hints, next } });
 }

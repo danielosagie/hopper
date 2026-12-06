@@ -1,5 +1,5 @@
-import { parents } from '../src/observe.mjs';
-import { refOf, targetName, targetHint } from '../src/mcp-targets.mjs';
+import { clean, parents, textOf } from '../src/observe.mjs';
+import { locatorCall, refOf, targetName, targetHint } from '../src/mcp-targets.mjs';
 
 export const locatorEdits = new Set(['click', 'hover', 'fill', 'selectOption', 'check', 'uncheck',
   'press', 'setInputFiles', 'dragTo', 'fillRichText']);
@@ -53,10 +53,9 @@ export function locatorError(view, spec, method, matches = [], arg) {
   const related = matches.length ? matches : (ranked.length ? ranked : fallback).slice(0, 6).map(([, entry]) => entry.node);
   const next = node => {
     const ref = refOf(node);
-    const hint = view.entries.get(ref);
-    const argument = arg == null ? '' : JSON.stringify(arg).slice(0, 350);
-    return { ref, id: node.mcpId, hint: hint ? targetHint(ref, hint) : ref + ' ' + (node.attrs.role ?? node.tag),
-      call: 'await page.getByRef(' + JSON.stringify(ref) + ').' + method + '(' + argument + ')' };
+    const entry = view.entries.get(ref);
+    const hint = entry ? targetHint(ref, entry) : [ref, node.attrs.role ?? node.tag, clean(textOf(node)).slice(0, 58)].filter(Boolean).join(' ');
+    return { ref, id: node.mcpId, hint, call: locatorCall(ref, method, arg) };
   };
   const candidates = related.slice(0, 6).map(next);
   const exact = ranked.filter(([, entry]) => actionable(entry) && isExact(entry));

@@ -144,7 +144,10 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
     }
     if (entry.kind === 'list') {
       const all = lists.get(ref) ?? [];
-      return [ref + ' list ' + all.length + ' × [item' + (all.some(({ node }) => itemLinks.has(node)) ? ', link' : '') + ']',
+      const sortable = all.some(({ node }) => [node, ...node.children, ...node.children.flatMap(child => child.children)]
+        .some(part => part.visible && part.attrs['aria-roledescription'] === 'sortable'));
+      return [ref + ' list ' + all.length + ' × [item' + (all.some(({ node }) => itemLinks.has(node)) ? ', link' : '') + ']' +
+        (sortable ? ' [sortable]' : ''),
         ...all.slice(0, limits.list).map(({ ref: itemRef, node }) => {
           const links = (itemLinks.get(node) ?? []).map(id => [id, entries.get(id)]);
           return itemRef + ' ' + (links.length ? links.map(([id, item]) => line(id, item)).join(' | ') : clip(label(node), limits.text));
@@ -211,7 +214,12 @@ export function mcpDiff(before, after, { snapshot = false } = {}) {
   if (before.url !== after.url) lines.push(after.url);
   for (const [ref, entry] of entries) {
     const prior = before.entries.get(ref);
-    if (!prior || prior.text !== entry.text || prior.href !== entry.href || prior.annotations !== entry.annotations) {
+    const collection = prior?.kind === entry.kind && (entry.kind === 'list' || entry.kind === 'table');
+    const region = collection && after.region(ref);
+    if (region && region.join('\n') !== before.region(ref).join('\n')) {
+      const visible = region.slice(0, maxAdded - lines.length);
+      lines.push(...visible.map(line => '+ ' + clip(line, 200)));
+    } else if (!prior || prior.text !== entry.text || prior.href !== entry.href || prior.annotations !== entry.annotations) {
       lines.push('+ ' + ref + ' ' + clip(entry.text || entry.kind, 120) + (entry.href ? ' → ' + clip(entry.href, 150) : '') +
         (entry.annotations ? ' ' + clip(entry.annotations, 120) : ''));
     }

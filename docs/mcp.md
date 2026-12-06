@@ -51,7 +51,7 @@ return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 ```
 
 - Use `click`, `fill`, `check`, `uncheck`, `selectOption`, `press`, `hover` and `waitFor` on locators. Use `setInputFiles` with one approved fixture filename and `fillRichText(bold, suffix)` on an editor.
-- Use `source.dragTo(destination, { placement: 'before' })` or `'after'` for two drag handles in the same sortable list. Hopper verifies the move. Read the final order of the whole list before leaving the step.
+- Use `source.dragTo(destination, { placement: 'before' })` or `'after'` for two drag handles in the same sortable list. Check the resulting order in the action proof or read it with `allInnerTexts()` on the list items before leaving the step.
 - `expect(locator)` supports visibility, checked state, count, text, input value and attribute assertions. Use `await expect(locator).not.toBeVisible()` for a negated assertion.
 - `see()` returns the compiled view and URL. Pass `'full'` to expand the view. `find()` returns matching rows with a ref, role and label. When one result matches both the supplied role and the full label, a saved program can resolve that result again after a rename.
 - `read(target)` returns the referenced text, rows or control value. `options(target)` returns available choices. Targets can be rows from `find()`, refs, numbered control IDs or exact visible labels.
