@@ -38,12 +38,14 @@ export function observedPath(node) {
 
 export function locatorError(view, spec, method, matches = [], arg) {
   const query = [...spec].reverse().find(part => ['label', 'text', 'role', 'placeholder'].includes(part.by));
-  const wanted = targetName(query?.name ?? query?.value);
+  const term = query?.name ?? query?.value;
+  const wanted = targetName(term?.contains?.replace(/^\^|\$$/g, '') ?? term);
   const ranked = [...view.entries].filter(([, entry]) => {
     const name = targetName(entry.label ?? entry.text);
     return wanted && name && (name.includes(wanted) || wanted.includes(name));
   });
-  const related = matches.length ? matches : ranked.map(([, entry]) => entry.node);
+  const fallback = [...view.entries].filter(([, entry]) => ['control', 'button', 'link'].includes(entry.kind));
+  const related = matches.length ? matches : (ranked.length ? ranked : fallback).slice(0, 6).map(([, entry]) => entry.node);
   const next = node => {
     const ref = refOf(node);
     const hint = view.entries.get(ref);
@@ -52,7 +54,8 @@ export function locatorError(view, spec, method, matches = [], arg) {
       call: 'await page.getByRef(' + JSON.stringify(ref) + ').' + method + '(' + argument + ')' };
   };
   const candidates = related.slice(0, 6).map(next);
-  const command = candidates.length ? candidates[0].call : 'return await see("full")';
+  const command = matches.length && candidates.length ? candidates[0].call :
+    ranked.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
   const reason = matches.length > 1 ? 'Ambiguous locator.' : 'Locator has no visible match.';
   return Object.assign(Error(reason + ' Next call: ' + command +
     (candidates.length ? '. Candidates: ' + candidates.slice(0, 3).map(candidate => candidate.hint).join(' | ') : '')),

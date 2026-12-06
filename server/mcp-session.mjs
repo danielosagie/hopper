@@ -131,7 +131,7 @@ export async function interact(session, engine, verb, input, trace) {
         const href = named[0][1].href;
         if (href && named.every(([, entry]) => !entry.guarded && entry.href === href)) named.length = 1;
       }
-      if (named.length !== 1) throw labelError(view, named, label);
+      if (named.length !== 1) throw labelError(view, named, label, action);
       ref = named[0][0];
     }
     const control = session.controls.find(c => c.visible && (id === c.id || ref === refOf(c.node)));

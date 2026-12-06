@@ -11,6 +11,7 @@ export const locatorAssertions = {
 };
 
 export function codeError(message) {
+  if (message.startsWith('Unsupported ')) return message;
   if (!/not a function|is not defined|unsupported locator operation|unknown script browser call/i.test(message)) return message;
   return message + '. Use page.' + [...locatorBuilders, ...pageMethods].join('/') +
     '. Locator methods: ' + [...locatorMethods, 'first', 'nth'].join('/') + '.';
@@ -39,7 +40,8 @@ const { page, hopper } = (() => {
         };
         const word = key.slice(0, 80);
         const closest = Object.keys(target).sort((a, b) => distance(a, word) - distance(b, word)).slice(0, 4);
-        throw Error('Unsupported ' + name + '.' + word + '(). Try ' + closest.map(method => name + '.' + method + '()').join(', ') + '.');
+        throw Error('Unsupported ' + name + '.' + word + '() is not a function. Try ' +
+          closest.filter(method => typeof target[method] === 'function').map(method => name + '.' + method + '()').join(', ') + '.');
       };
     },
   });
@@ -88,12 +90,12 @@ const { page, hopper } = (() => {
     waitForLoadState: state => call('load', state),
     waitForTimeout: ms => call(${execute ? "'settle'" : "'pause'"}, ms),
     act: action => call('act', action),
-    keyboard: Object.freeze({
+    keyboard: surface('page.keyboard', {
       press: key => call('act', { op: 'press', key }),
       insertText: value => call('act', { op: 'type', value }),
       type: value => call('act', { op: 'type', value }),
     }),
-    mouse: Object.freeze({
+    mouse: surface('page.mouse', {
       click: (x, y) => call('act', { op: 'click', at: { x, y } }),
       move: (x, y) => call('act', { op: 'hover', at: { x, y } }),
       wheel: (dx, dy) => call('act', { op: 'scroll', dx, dy }),

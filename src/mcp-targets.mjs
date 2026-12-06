@@ -117,15 +117,20 @@ export function targetHint(ref, entry) {
     clean(entry.label ?? entry.text).slice(0, 58) + (nearby ? ' near ' + nearby : '');
 }
 
-export function labelError(view, matches, label) {
+export function labelError(view, matches, label, action) {
   if (matches.length) {
-    const shown = matches.slice(0, 6).map(([ref, entry]) => targetHint(ref, entry)).join(' | ');
-    return Error('Ambiguous label. Use a ref: ' + shown + (matches.length > 6 ? ' | more: hopper_see with focus ' + label : ''));
+    const candidates = matches.slice(0, 6).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
+    const next = action ? 'await page.act(' + JSON.stringify({ ...action, label: undefined, ref: candidates[0].ref }) + ')' :
+      'return await read(' + JSON.stringify(candidates[0].ref) + ')';
+    return Object.assign(Error('Ambiguous label. Next call: ' + next + '. Candidates: ' +
+      candidates.map(candidate => candidate.hint).join(' | ')), { saw: { candidates, next } });
   }
   const query = targetName(label);
   const related = [...view.entries].filter(([, entry]) => targetName(entry.label ?? entry.text).includes(query));
-  const hint = related.slice(0, 3).map(([ref, entry]) => targetHint(ref, entry)).join(' | ');
-  return Error('No action matches "' + label + '". ' + (hint ? 'Inspect these refs: ' + hint : 'Use hopper_see with focus or full detail.'));
+  const candidates = related.slice(0, 3).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
+  const next = candidates.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
+  return Object.assign(Error('No action matches "' + label + '". Next call: ' + next +
+    (candidates.length ? '. Candidates: ' + candidates.map(candidate => candidate.hint).join(' | ') : '')), { saw: { candidates, next } });
 }
 
 export function unavailable(view, past, ref, id, locator) {
@@ -138,8 +143,9 @@ export function unavailable(view, past, ref, id, locator) {
         (targetName(entry.group) === prior?.group ? 1 : 0) };
     }).sort((a, b) => b.score - a.score).slice(0, 3);
   const hints = candidates.map(({ key, entry }) => ({ ref: key, id: entry.node.mcpId, hint: targetHint(key, entry) }));
-  const { method = 'click', arg } = locator ?? {};
-  const next = hints.length ? 'await page.getByRef(' + JSON.stringify(hints[0].ref) + ').' + method +
+  const { method = 'read', arg } = locator ?? {};
+  const next = hints.length ? method === 'read' ? 'return await read(' + JSON.stringify(hints[0].ref) + ')' :
+    'await page.getByRef(' + JSON.stringify(hints[0].ref) + ').' + method +
     '(' + (arg === undefined ? '' : JSON.stringify(arg)) + ')' : 'return await see("full")';
   return Object.assign(Error('Target ' + (ref ?? id) + ' is unavailable. ' + (hints.length ?
     hints.map(candidate => candidate.hint).join(' | ') + '. ' : '') + 'Next call: ' + next), { saw: { candidates: hints, next } });

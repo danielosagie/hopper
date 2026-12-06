@@ -52,11 +52,11 @@ function resolve(view, controls, target, operation) {
     if (fields.length === 1) matches = fields;
   }
   if (label !== undefined && matches.length !== 1) {
-    throw Object.assign(labelError(view, matches.map(row => [row.ref, view.entries.get(row.ref)]), label), { saw: matches });
+    throw labelError(view, matches.map(row => [row.ref, view.entries.get(row.ref)]), label);
   }
   const found = ref ?? (field ? refOf(field.node) : matches[0]?.ref);
   const node = view.nodes.get(found);
-  if (!node) throw Object.assign(unavailable(view, undefined, found, id), { saw: null });
+  if (!node) throw unavailable(view, undefined, found, id);
   return { node, ref: found, field: field ?? controls.find(row => row.visible && row.node === node) };
 }
 
