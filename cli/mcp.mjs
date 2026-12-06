@@ -36,10 +36,14 @@ const tools = [
   tool('execute', 'Run guarded async JavaScript on a session or URL. Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
     'Use selectOption({label}) for custom dropdowns. Use expect(locator).toHaveValue(value), await see(), read(ref), find({text, role}), page.act(action), or done({fields,step,preview}). ' +
-    'Await browser operations. For tasks requesting named values, return an object with just those values and use its JSON in the final answer. ' +
-    'Check field values before leaving each step. Use done to verify the final step, preview or visible values before claiming completion. Reuse a saved program with planId. ' +
+    'Await browser operations and return requested values as JSON. Check fields before leaving each step. Use done to verify the final state before claiming completion. ' +
+    'Read task values with input(name) and page values with locators. Reuse a saved planId with optional inputs. ' +
+    'Use rebase for a revised URL on the same origin and repair:true for one configured model request. ' +
     'Example {"sessionId":"id","code":"await page.getByLabel(\\"Name\\").fill(\\"Avery\\");"}',
-    { ...source, code: { ...string, maxLength: 12000 }, planId: string }),
+    { ...source, code: { ...string, maxLength: 12000 }, planId: string, inputs: object, rebase: { type: 'boolean' },
+      repair: { anyOf: [{ const: true }, { type: 'object', required: ['step', 'target'], additionalProperties: false,
+        properties: { step: string, target: { type: 'object', required: ['name', 'path'], additionalProperties: false,
+          properties: { name: string, path: string } } } }] } }),
   tool('done', 'Record a browser completion claim. Supply the expected fields, current step or preview from the task. ' +
     'Use the visible step name for step and the visible preview title for preview. Hopper verifies the current page and write fence and returns done or unknown with evidence. Report that verdict. ' +
     'Example {"sessionId":"id","fields":[{"label":"Name","value":"Avery"}]}', completion, ['sessionId']),

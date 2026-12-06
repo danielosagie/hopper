@@ -20,6 +20,14 @@ function pageError(result, fallback, message) {
   return issue(result.errorCode ?? fallback, message);
 }
 
+function validProgramRepair(repair) {
+  return repair && typeof repair === 'object' && Object.keys(repair).length === 2 &&
+    typeof repair.step === 'string' && /^\d+\.\d+\.\d+(?:\.to)?$/.test(repair.step) &&
+    repair.target && typeof repair.target === 'object' && Object.keys(repair.target).length === 2 &&
+    typeof repair.target.name === 'string' && repair.target.name.length <= 180 &&
+    typeof repair.target.path === 'string' && repair.target.path.length > 0 && repair.target.path.length <= 1000;
+}
+
 export async function callVerb(verb, input, { service, tasks, source, admit }) {
   if (verb === 'snapshot' || verb === 'see') {
     const snapshot = verb === 'snapshot';
@@ -54,6 +62,15 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
           !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(input.planId)))) {
       throw badRequest('Provide one program body of up to 12000 characters or a replay plan ID.');
     }
+    if (verb === 'execute') {
+      const { inputs, rebase, repair } = input;
+      if (inputs !== undefined && (!inputs || typeof inputs !== 'object' || Array.isArray(inputs) ||
+          JSON.stringify(inputs).length > 12000) ||
+          rebase !== undefined && (typeof rebase !== 'boolean' || !input.planId) ||
+          repair !== undefined && (!input.planId || repair !== true && !validProgramRepair(repair))) {
+        throw badRequest('Use a JSON input object and, on replay, rebase or a single target repair.');
+      }
+    }
     if (sessionId !== undefined && url !== undefined && !(verb === 'act' && input.op === 'goto')) {
       throw badRequest('Provide one starting URL or sessionId.');
     }
@@ -71,7 +88,8 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
     }
     const result = await service.interact(sessionId, verb, { ...input, actions });
     return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard,
-      ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, requests: result.requests }) },
+      ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, planVersion: result.planVersion,
+        rebindings: result.rebindings, repair: result.repair, repairRequested: result.repairRequested, requests: result.requests }) },
       visits: result.visits,
       needs: result.needs,
       proof: result.receipts, timings: { action: result.timing },

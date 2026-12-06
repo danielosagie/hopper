@@ -1,9 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
-import { clock, measured } from '../src/timing.mjs';
+import { clock } from '../src/timing.mjs';
 import { clean } from '../src/observe.mjs';
 import { codeError, runBrowserCode } from './mcp-code.mjs';
 import { locatorEdits } from './mcp-locator.mjs';
 import { labelError, refOf, roleOf, unavailable } from '../src/mcp-targets.mjs';
+import { describeTarget, replayTarget } from './program-targets.mjs';
 
 const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
 const reads = new Set(['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'settle']);
@@ -60,10 +61,60 @@ function resolve(view, controls, target, operation) {
   return { node, ref: found, field: field ?? controls.find(row => row.visible && row.node === node) };
 }
 
-export async function executeProgram({ code, browser, current, refresh, controls, scriptCall, audit }) {
+export async function executeProgram({ code, browser, current, refresh, controls, scriptCall, audit, inputs, savedTargets, prepareTargets, patch, repairAsk }) {
   const statements = [];
   let assertions = 0;
-  async function operate(name, args) {
+  const targets = Object.create(null);
+  const rebindings = [];
+  let repair;
+  let stopped;
+  let repairRequested = false;
+
+  async function observeTarget(key, view, node, query) {
+    if (!key || !node?.visible) return;
+    await prepareTargets?.();
+    targets[key] = { query, target: describeTarget(view, node) };
+  }
+
+  async function resolveTarget(key, view, query, statement) {
+    const saved = savedTargets?.[key];
+    if (!saved || !isDeepStrictEqual(saved.query, query)) return;
+    await prepareTargets?.();
+    let match;
+    try {
+      match = replayTarget(view, saved.target);
+    } catch (error) {
+      if (!error.candidates || repairRequested) throw Object.assign(error, { step: key });
+      let replacement = patch?.step === key ? patch.target : undefined;
+      if (repairAsk && error.candidates.length) {
+        repairRequested = true;
+        execution.extendDeadline?.(12_000);
+        try {
+          replacement = await repairAsk({ step: key, statement: statement?.row.statement,
+            target: saved.target, candidates: error.candidates, view: current(true).text });
+        } catch (reason) {
+          error.message += '. Repair request failed: ' + String(reason.message ?? reason).slice(0, 150);
+        }
+      }
+      if (!replacement) throw Object.assign(error, { step: key });
+      repairRequested = true;
+      try { match = replayTarget(view, saved.target, replacement); }
+      catch (invalid) { throw Object.assign(invalid, { step: key }); }
+      repair = { step: key, from: saved.target, to: match.target };
+    }
+    const { node, target } = match;
+    targets[key] = { query, target: match.repaired ? target : saved.target };
+    if (match.repaired || target.name !== saved.target.name || target.label !== saved.target.label ||
+        target.path !== saved.target.path) {
+      rebindings.push({ step: key, from: saved.target, to: target,
+        ref: refOf(node), ...(match.repaired && { repaired: true }) });
+    }
+    return node;
+  }
+
+  async function operate(name, args, step) {
+    const call = (command, ...values) => scriptCall(command, ...values, step);
+
     if (name === 'expect') {
       const [saw, expected, label] = args;
       if (!isDeepStrictEqual(saw, expected)) throw Object.assign(Error(typeof label === 'string' ?
@@ -79,14 +130,17 @@ export async function executeProgram({ code, browser, current, refresh, controls
     }
     if (edits.has(name)) {
       const value = name === 'check' && args[1] === undefined ? true : args[1];
-      return scriptCall('act', { op: name, ...targetOf(args[0]), value, ...(name === 'upload' && { key: args[2] }) });
+      return call('act', { op: name, ...targetOf(args[0]), value, ...(name === 'upload' && { key: args[2] }) });
     }
-    if (name === 'goTo') return scriptCall('act', { op: 'goto', url: args[0] });
+    if (name === 'goTo') return call('act', { op: 'goto', url: args[0] });
     if (name === 'see') return { text: current(args[0] === 'full').text, url: browser.url() };
     if (name === 'find') return rows(current(), controls(), args[0]);
     if (reads.has(name)) {
       const view = current();
-      const { node, ref, field } = resolve(view, controls(), args[0], name);
+      const query = targetOf(args[0]);
+      const rebound = await step.resolve(view, query);
+      const { node, ref, field } = resolve(view, controls(), rebound ? { ref: refOf(rebound) } : args[0], name);
+      if (!rebound) await step.observe(view, node, query);
       if (name === 'box') return browser.elementBox(node);
       if (name === 'canvasPixels') return browser.canvasPixels(node, args[1]);
       if (name === 'options') return field?.options?.length ? field.options : node.deepOptions ?? [];
@@ -94,23 +148,31 @@ export async function executeProgram({ code, browser, current, refresh, controls
         ...(field && !['password', 'file'].includes(field.kind) && { value: await browser.readField(node) }),
         ...(field?.options && { options: field.options }) };
     }
-    return scriptCall(name, ...args);
+    return call(name, ...args);
   }
 
   async function dispatch(statement, name, ...args) {
     const stop = clock();
     const action = name === 'act' ? args[0]?.op : ['locator', 'assertLocator'].includes(name) ? args[1] : name;
     const edit = edits.has(name) || ['act', 'goTo'].includes(name) || name === 'locator' && locatorEdits.has(action);
+    if (stopped) throw stopped;
+    const key = statement && [statement.id, statement.run,
+      statement.row.operations.filter(operation => operation.run === statement.run).length].join('.');
+    const targetKey = part => key && (part ? key + '.' + part : key);
     const operation = { op: action, ...(statement && { run: statement.run }) };
+    const step = {
+      resolve: (view, query, part) => resolveTarget(targetKey(part), view, query, statement),
+      observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query),
+    };
     statement?.row.operations.push(operation);
     try {
       let result;
       try {
-        result = await operate(name, args);
+        result = await operate(name, args, step);
       } finally {
         if (edit) await audit();
       }
-      if (name === 'assertLocator' && result?.verified) assertions++;
+      if (name === 'assertLocator' && result?.verified || name === 'done' && result?.status === 'done') assertions++;
       Object.assign(operation, { status: 'returned', ...(result?.verified === true && { verified: true }),
         ...(result?.reResolved && { reResolved: result.reResolved }),
         ...(name === 'done' && { verdict: result.status }) });
@@ -119,7 +181,12 @@ export async function executeProgram({ code, browser, current, refresh, controls
       Object.assign(operation, { status: 'failed', error: String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
         expected: Object.hasOwn(error, 'expected') ? error.expected :
           name === 'expect' ? args[1] : { operation: action, arguments: args },
-        saw: error.saw ?? null });
+        saw: error.saw ?? null,
+        ...(error.candidates && { step: error.step ?? key, candidates: error.candidates, target: error.savedTarget }) });
+      if (error.candidates) {
+        stopped = error;
+        stopped.failure = { ...statement?.row, ...operation };
+      }
       throw error;
     } finally {
       operation.timing = stop();
@@ -128,7 +195,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
 
   let failed;
   let result;
-  const execution = { statements, dispatch };
+  const execution = { statements, dispatch, inputs };
   try {
     result = await runBrowserCode(code, undefined, () => ({ url: browser.url(), viewport: browser.viewport() }), execution);
   } catch (error) {
@@ -139,6 +206,9 @@ export async function executeProgram({ code, browser, current, refresh, controls
       error: failedOperation?.error ?? codeError(String(error.message ?? error).split('\n', 1)[0].slice(0, 300)),
       expected: failedOperation ? failedOperation.expected : 'statement completes', saw: failedOperation?.saw ?? null };
   }
-  // A failed proof or a write fence stop still holds if a program catches the exception.
-  return { result, statements, failed, assertions };
+  if (stopped) {
+    const { line, column, statement, op, error, step, candidates, target, saw, expected } = stopped.failure;
+    failed = { line, column, statement, op, error, step, candidates, target, saw, expected };
+  }
+  return { result, statements, failed, assertions, targets, rebindings, repair, repairRequested };
 }

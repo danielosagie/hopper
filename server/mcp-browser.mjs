@@ -473,19 +473,31 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       node.documentURL === frame.url() && paths.includes(observedPath(node)))];
   }
 
-  async function locate(spec, method, arg, context) {
+  async function locate(spec, method, arg, context, part) {
     if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
     const view = context.current();
+    const singular = !['count', 'allTextContents', 'allInnerTexts'].includes(method) &&
+      (method !== 'isVisible' || context.captureVisible) &&
+      (method !== 'waitFor' || !arg?.state || arg.state === 'visible');
+    const step = singular ? context.step : undefined;
+    const rebound = await step?.resolve(view, spec, part);
+    if (rebound) return { node: rebound };
     if (spec.length === 1 && spec[0].by === 'ref') {
       const node = view.nodes.get(spec[0].value);
       if (!node) throw context.unavailable(spec[0].value, method, arg);
+      await step?.observe(view, node, spec, part);
       return { node };
     }
     const { found, raw, frame } = await locator(spec, context.legacy);
-    if (!locatorEdits.has(method) && !['inputValue', 'isChecked'].includes(method)) return { found, raw, frame };
+    const needsNode = locatorEdits.has(method) || ['inputValue', 'isChecked'].includes(method);
+    if (!step && !needsNode) return { found, raw, frame };
     const [paths, nodes] = await snapshotMatches(found, frame, view);
+    if (paths.length === 1 && nodes.length === 1) {
+      await step?.observe(view, nodes[0], spec, part);
+      return { found, raw, frame, node: nodes[0] };
+    }
+    if (!needsNode) return { found, raw, frame };
     if (paths.length > 1 || nodes.length > 1) throw locatorError(view, spec, method, nodes, arg);
-    if (nodes.length === 1) return { found, raw, frame, node: nodes[0] };
     const query = spec.at(-1);
     const name = query.by === 'role' ? query.name : query.value;
     if (!context.legacy && ['label', 'role'].includes(query.by) && typeof name === 'string' &&
@@ -495,7 +507,11 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         (query.by === 'role' ? roleOf(entry) === query.value : entry.kind === 'control') &&
         targetName(entry.label ?? entry.text) === targetName(name));
       if (candidates.length > 1) throw locatorError(view, spec, method, candidates.map(entry => entry.node), arg);
-      if (candidates.length === 1) return { node: candidates[0].node, resolvedByLabel: true };
+      if (candidates.length === 1) {
+        const node = candidates[0].node;
+        await step?.observe(view, node, spec, part);
+        return { node, resolvedByLabel: true };
+      }
     }
     if (paths.length && context.legacy) return { found, raw, frame };
     if (paths.length || locatorEdits.has(method)) throw locatorError(view, spec, method, [], arg);
@@ -505,7 +521,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   async function locatorOperation(spec, method, arg, context) {
     const { found, raw, frame, node, resolvedByLabel } = await locate(spec, method, arg, context);
     if (node && context.action && locatorEdits.has(method)) {
-      const proof = await context.action(node, method, arg, async dest => (await locate(dest, 'dragTo', undefined, context)).node);
+      const proof = await context.action(node, method, arg,
+        async dest => (await locate(dest, 'dragTo', undefined, context, 'to')).node);
       return resolvedByLabel ? { ...proof, resolvedBy: 'compiled label' } : proof;
     }
     if (node && context.fieldValue && method === 'inputValue') return context.fieldValue(node, found);

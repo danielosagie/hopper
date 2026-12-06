@@ -124,6 +124,15 @@ const { page, hopper } = (() => {
 ${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect, done } = hopper;' : ''}
 delete globalThis.__hopper;
 delete globalThis.__hopperState;
+${execute ? `const input = (() => {
+  const values = JSON.parse(globalThis.__hopperInputs);
+  const has = Object.hasOwn;
+  delete globalThis.__hopperInputs;
+  return name => {
+    if (typeof name !== 'string' || !has(values, name)) throw Error('Missing program input: ' + String(name));
+    return values[name];
+  };
+})();` : ''}
 `;
 
 export async function runBrowserCode(code, dispatch, readState = () => ({}), execution) {
@@ -134,7 +143,7 @@ export async function runBrowserCode(code, dispatch, readState = () => ({}), exe
   const runtime = (await getQuickJS()).newRuntime();
   runtime.setMemoryLimit(8 * 1024 * 1024);
   runtime.setMaxStackSize(256 * 1024);
-  const deadline = performance.now() + (execution ? 20000 : 12000);
+  let deadline = performance.now() + (execution ? 20000 : 12000);
   runtime.setInterruptHandler(() => performance.now() > deadline);
   const vm = runtime.newContext();
   let pending = Promise.resolve();
@@ -161,7 +170,7 @@ export async function runBrowserCode(code, dispatch, readState = () => ({}), exe
           statementRows.set(id, row);
           execution.statements.push(row);
         }
-        current = execution.last = { row, run: ++row.executions };
+        current = execution.last = { id, row, run: ++row.executions };
       }).consume(handle => vm.setProp(vm.global, program.mark, handle));
     }
     vm.newFunction('__hopper', input => {
@@ -192,6 +201,8 @@ export async function runBrowserCode(code, dispatch, readState = () => ({}), exe
       return reply.handle;
     }).consume(handle => vm.setProp(vm.global, '__hopper', handle));
     vm.newString(JSON.stringify(readState())).consume(handle => vm.setProp(vm.global, '__hopperState', handle));
+    if (program) vm.newString(JSON.stringify(execution.inputs ?? {})).consume(handle =>
+      vm.setProp(vm.global, '__hopperInputs', handle));
     vm.unwrapResult(vm.evalCode(setup(Boolean(program)))).dispose();
     const capture = program ? `const ${program.mark} = globalThis.${program.mark}; delete globalThis.${program.mark};` : '';
     const source = program ? '"use strict";\n' + program.code : code;
@@ -204,9 +215,18 @@ export async function runBrowserCode(code, dispatch, readState = () => ({}), exe
     const finished = vm.resolvePromise(result);
     const jobs = runtime.executePendingJobs();
     if (jobs.error) vm.unwrapResult(jobs);
-    const settled = await Promise.race([finished, new Promise((_, reject) => {
-      timer = setTimeout(() => reject(Error('Script timed out')), Math.max(1, deadline - performance.now()));
-    })]);
+    const timeout = new Promise((_, reject) => {
+      const arm = () => {
+        timer = setTimeout(() => reject(Error('Script timed out')), Math.max(1, deadline - performance.now()));
+      };
+      if (execution) execution.extendDeadline = ms => {
+        clearTimeout(timer);
+        deadline += ms;
+        arm();
+      };
+      arm();
+    });
+    const settled = await Promise.race([finished, timeout]);
     const value = vm.unwrapResult(settled).consume(handle => vm.getString(handle));
     if (program && openCalls) throw Error('Await each browser operation before returning');
     if (value.length > 12000) throw Error('Script result exceeds 12000 characters');

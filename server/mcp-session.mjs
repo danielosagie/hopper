@@ -1,7 +1,7 @@
 import { mcpDiff, mcpView } from '../src/mcp-view.mjs';
 import { actionOps } from '../src/mcp-ops.mjs';
 import { search } from '../src/page-view.mjs';
-import { clean, parents } from '../src/observe.mjs';
+import { accessibility, clean, parents } from '../src/observe.mjs';
 import { labelError, refOf, targetHint, targetName, unavailable } from '../src/mcp-targets.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl, operation } from './engine.mjs';
@@ -34,9 +34,20 @@ export async function interact(session, engine, verb, input, trace) {
     return view;
   }
   const refresh = () => engine.observe(session);
+  let described;
+  async function prepareTargets() {
+    const seen = session.observed;
+    if (described === seen) return;
+    const names = await accessibility(seen);
+    for (const node of seen.nodes) node.programAccessibility = names.get(node.session)?.get(node.backend);
+    described = seen;
+  }
   await refresh();
   const before = current();
-  if (input.replayUrl !== undefined && input.replayUrl !== before.url) throw badRequest('Open the replay plan starting URL first.');
+  if (input.replayUrl !== undefined && input.replayUrl !== before.url &&
+      (!input.rebase || new URL(input.replayUrl).origin !== new URL(before.url).origin)) {
+    throw badRequest('Open the saved starting URL or pass rebase for a revised URL on the same origin.');
+  }
   const auditBefore = await engine.audit(session);
   if (verb === 'finish') {
     const result = await verifyCompletion(session, input, auditBefore, browser);
@@ -81,15 +92,27 @@ export async function interact(session, engine, verb, input, trace) {
     return 'Covered by ' + name + '. ' + remedy;
   }
 
-  async function act(action, scripted = false) {
+  async function act(action, scripted = false, step) {
     if (!action || typeof action !== 'object' || !actionOps.includes(action.op) || (scripted && !executing && action.op === 'upload')) {
       throw Error('Use a supported operation: ' + actionOps.join(', ') + '.');
     }
     if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
-    const { op, value, key, label } = action;
-    let { id } = action;
     const view = current();
-    let { ref } = action;
+    const query = Object.fromEntries(['id', 'ref', 'label'].filter(key => action[key] !== undefined).map(key => [key, action[key]]));
+    const singular = Object.keys(query).length === 1;
+    const rebound = singular && await step?.resolve(view, query);
+    if (rebound) {
+      const { label, id, ...rest } = action;
+      action = { ...rest, ref: refOf(rebound) };
+    }
+    if (step && typeof action.toRef === 'string') {
+      const destination = { ref: action.toRef };
+      const resolved = await step.resolve(view, destination, 'to');
+      if (resolved) action = { ...action, toRef: refOf(resolved) };
+      else await step.observe(view, view.nodes.get(action.toRef), destination, 'to');
+    }
+    const { op, value, key, label } = action;
+    let { id, ref } = action;
     if (id === undefined && typeof ref === 'string' && /^\d+$/.test(ref)) {
       if (session.controls.some(field => field.visible && field.id === Number(ref))) {
         id = Number(ref);
@@ -137,6 +160,7 @@ export async function interact(session, engine, verb, input, trace) {
     const control = session.controls.find(c => c.visible && (id === c.id || ref === refOf(c.node)));
     const node = ref === undefined ? control?.node : view.nodes.get(ref);
     if ((ref !== undefined || id !== undefined) && !node) throw unavailable(view, session.mcpTargets, ref, id);
+    if (singular && !rebound) await step?.observe(view, node, query);
     const reResolved = node?.mcpRebound && (action.ref !== undefined || action.id !== undefined) ?
       { reResolved: { ref: refOf(node), id: node.mcpId, label: control?.label } } : {};
     if (op === 'read' && ref === undefined && !control) {
@@ -262,7 +286,13 @@ export async function interact(session, engine, verb, input, trace) {
     fieldValue: node => browser.inputValue(node),
   };
 
-  async function scriptCall(command, ...args) {
+  const scriptCall = (command, ...args) => callScript(undefined, command, ...args);
+  const programCall = (command, ...args) => {
+    const step = args.pop();
+    return callScript(step, command, ...args);
+  };
+
+  async function callScript(step, command, ...args) {
     if (executing && guardStop) throw guardStop;
     if (needs.length) throw Error(needs[0].question);
     if (command === 'title') return browser.title();
@@ -276,7 +306,7 @@ export async function interact(session, engine, verb, input, trace) {
       return result;
     }
     if (command === 'act') {
-      const proof = await act(args[0], true);
+      const proof = await act(args[0], true, step);
       receipts.push({ op: args[0].op, ...proof });
       if (executing && !['read', 'wait_for', 'select_text'].includes(args[0].op) && proof.verified !== false) {
         await browser.settle();
@@ -288,7 +318,7 @@ export async function interact(session, engine, verb, input, trace) {
     }
     if (command === 'locator') {
       const previous = browser.url();
-      const locate = () => browser.locatorOperation(args[0], args[1], args[2], locatorContext);
+      const locate = () => browser.locatorOperation(args[0], args[1], args[2], { ...locatorContext, step });
       const result = await locate().catch(async error => {
         if (!executing || !error.retryLocator) throw error;
         await browser.settle();
@@ -325,7 +355,9 @@ export async function interact(session, engine, verb, input, trace) {
       let problem;
       do {
         try {
-          saw = await browser.locatorOperation(spec, locatorAssertions[matcher], values[0], locatorContext);
+          const captureVisible = (matcher === 'toBeVisible' && !negated) || (matcher === 'toBeHidden' && negated);
+          saw = await browser.locatorOperation(spec, locatorAssertions[matcher], values[0],
+            { ...locatorContext, step, captureVisible });
           const passed = matcher === 'toContainText' ? clean(saw).includes(clean(expected)) :
             matcher === 'toHaveText' ? clean(saw) === clean(expected) : saw === expected;
           if (passed !== negated && expected !== undefined) return { verified: true, saw };
@@ -361,7 +393,9 @@ export async function interact(session, engine, verb, input, trace) {
   } else if (executing) {
     const capture = browser.captureRequests();
     try {
-      program = await executeProgram({ code: input.code, browser, current, refresh, controls: () => session.controls, scriptCall,
+      program = await executeProgram({ code: input.code, browser, current, refresh, controls: () => session.controls,
+        scriptCall: programCall, inputs: input.inputs, savedTargets: input.savedTargets, prepareTargets,
+        patch: input.repair, repairAsk: input.repairAsk,
         audit: async () => {
           const audit = await engine.audit(session);
           if (!audit.verified || audit.writesReleased > auditBefore.writesReleased ||
@@ -401,12 +435,13 @@ export async function interact(session, engine, verb, input, trace) {
     view: executing ? failed ? current(true).text : '' : after.changed(before) || (failed ? after.text : ''),
     url: after.url, result: data, visits, failed,
     ...(executing && { statements: program.statements, failure: program.failed, assertions: program.assertions,
-      requests, startUrl: before.url }),
+      requests, startUrl: before.url, targets: program.targets, rebindings: program.rebindings,
+      repair: program.repair, repairRequested: program.repairRequested }),
     timing: start() };
   if (verb === 'act' || verb === 'code' || executing) {
     await trace({ phase: verb, view: { url: after.url, text: after.text }, actions: receipts,
       visited: visits.map(({ url, title }) => ({ url, title })), diff: result.diff, timing: result.timing,
-      ...(executing && { statements: program.statements, requests }) });
+      ...(executing && { statements: program.statements, requests, rebindings: program.rebindings, repair: program.repair }) });
   }
   return { ...result, safety };
 }
