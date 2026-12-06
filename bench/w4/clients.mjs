@@ -78,7 +78,9 @@ const calls = client === 'claude' ? events.flatMap(event => event.type === 'assi
 const connected = client === 'claude' ? events.some(event =>
   event.type === 'system' && event.subtype === 'init' && event.model === model &&
   event.mcp_servers?.some(server => server.name === 'hopper' && server.status === 'connected')) : Boolean(calls.length);
-const passed = status?.[0] === 0 && connected && calls.length > 0 && answer.trim() === task.answer;
+const browserTools = new Set(['hopper_snapshot', 'hopper_execute', 'hopper_done']);
+const passed = status?.[0] === 0 && connected && calls.length > 0 &&
+  calls.every(name => browserTools.has(name.replace(/^mcp__hopper__/, ''))) && answer.trim() === task.answer;
 const receipt = { client, model, config, fixture: task.id, before, after: await machine(), totalMs: performance.now() - start,
   status, error, connected, calls, answer, expected: task.answer, passed };
 await writeFile(join(cwd, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');

@@ -42,8 +42,9 @@ try {
   setup = await rpc('initialize', { protocolVersion: '2025-11-25' });
   startupMs = performance.now() - start;
   tools = (await rpc('tools/list')).tools.map(({ name }) => name);
+  if (tools.join(',') !== 'hopper_snapshot,hopper_execute,hopper_done') throw Error('Unexpected Hopper MCP tool list.');
   const toolStart = performance.now();
-  const result = await rpc('tools/call', { name: tools.includes('hopper_snapshot') ? 'hopper_snapshot' : 'hopper_see',
+  const result = await rpc('tools/call', { name: 'hopper_snapshot',
     arguments: { url: 'https://fixture.invalid/wizard' } });
   firstTool = { ms: performance.now() - toolStart, result };
   if (result.isError || !JSON.stringify(result).includes('Item details')) throw Error('Managed Chromium did not read the fixture.');
