@@ -307,6 +307,10 @@ if (baseline) {
     `Startup receipts cover both Playwriter and Hopper. ${pathLink('X3 journal analysis', join(setup, 'x3-analysis', 'baseline.json'))}, ${pathLink('warm Playwriter probe', join(setup, 'browser-probe', 'playwriter-tmpfs.log'))}, ${pathLink('model provider probe', join(setup, 'model-probe-final.log'))}, ${pathLink('screenshot calibration', join(setup, 'screenshot-calibration.log'))}.`,
     '');
 }
+if (await readFile(join(setup, 'probe-fresh-codex.log'), 'utf8').catch(() => '')) {
+  rows.push('After the WSL restart, Codex startup timed out while backfilling the shared conversation history. Each X4 worker now starts with fresh local state and uses the benchmark account and settings through symlinks. The fix went in before the first scored slot. ' +
+    `${pathLink('Startup failures', join(setup, 'post-restart-hopper.log'))}, ${pathLink('isolated startup probe', join(setup, 'probe-fresh-codex.log'))}, ${pathLink('model tool-call probe', join(setup, 'probe-model-recovery.log'))}.`, '');
+}
 const integration = await readJson(join(setup, 'integration.json'));
 if (integration) {
   rows.push('## Repository integration', '',

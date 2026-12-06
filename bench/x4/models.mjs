@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, symlink } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -93,7 +93,7 @@ function codex(env, cwd) {
     'app-server', '--listen', 'stdio://',
     '--disable', 'shell_tool', '--disable', 'multi_agent', '--disable', 'apps', '--disable', 'plugins',
     '-c', 'web_search="disabled"', '-c', 'mcp_servers={}', '-c', 'model_reasoning_effort="low"',
-  ], { env: { ...env, CODEX_HOME: codexBenchmarkHome }, cwd });
+  ], { env, cwd });
   let id = 0;
   async function rpc(method, params, signal) {
     const request = { id: ++id, method, params };
@@ -234,8 +234,17 @@ function claude(env, cwd, model, instructions, signal) {
 
 export async function remoteClient() {
   const cwd = await mkdtemp(join(process.env.HOPPER_REMOTE_TMP ?? tmpdir(), 'hopper-remote-'));
-  const sqliteHome = await mkdtemp(join(existsSync('/dev/shm') ? '/dev/shm' : cwd, 'x4-codex-'));
-  const env = { ...process.env, CODEX_SQLITE_HOME: sqliteHome, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
+  const codexHome = await mkdtemp(join(existsSync('/dev/shm') ? '/dev/shm' : cwd, 'x4-codex-'));
+  // Share credentials and settings without scanning the shared home's conversation history.
+  try {
+    for (const file of ['auth.json', 'config.toml']) await symlink(join(codexBenchmarkHome, file), join(codexHome, file));
+  } catch (error) {
+    await rm(codexHome, { recursive: true, force: true });
+    await rm(cwd, { recursive: true, force: true });
+    throw error;
+  }
+  const env = { ...process.env, CODEX_HOME: codexHome, CODEX_SQLITE_HOME: codexHome,
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', CLAUDE_CODE_DISABLE_1M_CONTEXT: '1' };
   for (const key of ['CODEX_THREAD_ID', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'OPENAI_API_KEY',
     'ANTHROPIC_API_KEY', 'OPENAI_BASE_URL', 'ANTHROPIC_BASE_URL']) delete env[key];
   let app;
@@ -287,7 +296,8 @@ export async function remoteClient() {
     },
     async close() {
       await app?.close();
-      await Promise.all([sqliteHome, cwd].map(directory => rm(directory, { recursive: true, force: true })));
+      await rm(codexHome, { recursive: true, force: true });
+      await rm(cwd, { recursive: true, force: true });
     },
   };
 }
