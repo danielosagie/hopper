@@ -30,7 +30,7 @@ The base already had fixes for reading the exact attached draft URL, running exe
 
 The offline listing fixture covers ambiguous category results, a shortened selected breadcrumb, a literal full category label, a brand typeahead, dependent W32 sizing, and a color chip. The attachment regression includes a photo dropzone that clears its input after a blocked upload. [File reset proof](dp-runs/file-selection-reset.json)
 
-The scratch attachment rehearsal passed before the upload-reset case was added. Later full rehearsal attempts timed out during Chromium startup or setup. The focused file reset check passed, and both live runs confirmed the same reset behavior. The live receipts precede the fallback for full category labels and the dry-file proof parity fix. The focused listing and adapter tests pass with both follow-ups.
+The scratch attachment rehearsal passed before the upload-reset case was added. Later full rehearsal attempts timed out during Chromium startup or pairing. The focused file reset check and an isolated Chromium dropzone both passed. The dropzone selected the exact JPEG, blocked the pictures POST, and cleared the input. Both live runs confirmed the same reset behavior. [Chromium dropzone proof](dp-runs/file-selection-reset-chromium.json) The live receipts precede the fallback for full category labels and the dry-file proof parity fix. The focused listing and adapter tests pass with both follow-ups.
 
 Depop's help describes dependent listing attributes and a downloadable CSV template in Bulk Listing. [Listing on web](https://depophelp.zendesk.com/hc/en-gb/articles/8608273715217-Listing-on-web) · [How to list an item](https://depophelp.zendesk.com/hc/en-gb/articles/360032716413-How-to-list-an-item)
 
@@ -38,6 +38,6 @@ The brief named `docs/USAGE.md` and `THREAT-MODEL.md`. Those paths were absent i
 
 ## Serial suite
 
-`node --test --test-concurrency=1 test/*.test.mjs` finished on `4fa12ff` with 185 passes, five failures, and two cancellations. Among the failures were service errors, test timeouts, and a managed program upload that lost its prior file-input proof. The follow-up restores that managed program proof. The listing fixture passed on the follow-up. The broader retry again timed out in the adapter test and stopped the execute scenario on a hover assertion before reaching its file selection.
+`node --test --test-concurrency=1 test/*.test.mjs` finished on `4fa12ff` with 185 passes, five failures, and two cancellations. Among the failures were service errors, test timeouts, and a managed program upload that lost its prior file-input proof. The follow-up restores that managed program proof. An isolated program verified the retained native file with zero released writes. [Managed program proof](dp-runs/managed-program-file-proof.json) The listing fixture passed on the follow-up. The broader retry again timed out in the adapter test and stopped the execute scenario on a hover assertion before reaching its file selection.
 
 The full-suite result and the missing live Size control keep the lane below its merge criteria.

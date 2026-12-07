@@ -1,0 +1,29 @@
+{
+  "fixture": "managed program with a retained native file input",
+  "verified": true,
+  "file": {
+    "state": "unproven",
+    "level": "held",
+    "expected": {
+      "name": "anorha-test.pdf",
+      "size": 653
+    },
+    "files": [
+      {
+        "name": "anorha-test.pdf",
+        "size": 653
+      }
+    ],
+    "inputRetained": true,
+    "replaced": false,
+    "dropZone": false
+  },
+  "verification": "local file selection",
+  "guard": {
+    "safetyVerified": true,
+    "writesReleased": 0,
+    "blockedClicks": 0,
+    "blockedFormSubmits": 0,
+    "blockedRequests": {}
+  }
+}

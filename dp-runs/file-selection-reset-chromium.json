@@ -1,0 +1,32 @@
+{
+  "fixture": "offline Chromium dropzone",
+  "proof": {
+    "state": "unproven",
+    "expected": {
+      "name": "practice.jpg",
+      "size": 17882
+    },
+    "files": [
+      {
+        "name": "practice.jpg",
+        "size": 17882
+      }
+    ],
+    "inputRetained": false,
+    "selectionObserved": true,
+    "replaced": false,
+    "events": [
+      "input",
+      "change"
+    ],
+    "dropZone": true
+  },
+  "caption": "Upload failed",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/pictures",
+      "outcome": "blocked"
+    }
+  ]
+}
