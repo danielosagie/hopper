@@ -78,7 +78,7 @@ export function isolateDocument({ shared = false, loaded = false } = {}, optionR
         return false;
       } });
       const fetch = win.fetch;
-      const readOption = loaded && optionReader?.(win);
+      const readOption = loaded ? optionReader?.(win) : undefined;
       const hasAttribute = win.Element.prototype.hasAttribute;
       Object.defineProperty(win, 'fetch', { value(input, options) {
         const sealed = doc.documentElement && hasAttribute.call(doc.documentElement, 'data-fc-network-sealed');
