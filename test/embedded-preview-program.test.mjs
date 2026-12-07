@@ -29,10 +29,14 @@ test('the frame policy admits a configured document and asset while the page is 
     });
     return result;
   }
+  let currentUrl = 'about:blank';
   const page = {
     mainFrame: () => main,
-    url: () => source,
-    goto: async () => { assert.equal(await request(main, source, 'document'), true); },
+    url: () => currentUrl,
+    goto: async url => {
+      assert.equal(await request(main, url, 'document'), true);
+      currentUrl = url;
+    },
   };
   const context = { route: async (_pattern, callback) => { intercept = callback; } };
   const fence = await navigationFence(context, page, undefined, {
