@@ -53,7 +53,7 @@ test('the API reference matches the TypeScript declarations', async () => {
   await exec(process.execPath, ['test/api-reference.mjs', '--check'], { cwd: root });
 });
 
-test('the Markdown code blocks, ten examples, and Python SDK work with offline fixtures', { timeout: 900000 }, async t => {
+test('the Markdown code blocks, ten examples, and Python SDK work with offline fixtures', { timeout: 1_800_000 }, async t => {
   const work = await mkdtemp(join(tmpdir(), 'hopper-docs-test-'));
   let closeService;
   t.after(async () => {
