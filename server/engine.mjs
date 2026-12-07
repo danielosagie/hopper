@@ -112,11 +112,12 @@ async function gateFor(session, target) {
       !visible.some(field => field.kind === 'file' || /first name|last name|cover letter|phone/i.test(field.question))) {
     return 'account gate';
   }
+  if (!target && visible.length) return null;
   if (frames.some(frame => frame.challenge || /verify (?:that )?you are human|checking your browser|just a moment/i.test(text(frame)))) {
     return 'human verification gate';
   }
   if (session.navigation?.status >= 400) return 'HTTP ' + session.navigation.status;
-  return target || visible.length ? null : 'form unavailable';
+  return target ? null : 'form unavailable';
 }
 
 // An adapter supplies a fenced browser target. None of the HTTP handlers use Playwright directly.
