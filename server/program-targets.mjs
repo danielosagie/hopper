@@ -83,14 +83,24 @@ function fieldContext(node) {
   }
 }
 
+function definitionTerm(node) {
+  if (node.tag !== 'dd' || !node.parent) return '';
+  const group = node.parent;
+  if (group.tag !== 'dl' && !(group.tag === 'div' && group.parent?.tag === 'dl')) return '';
+  const term = group.children.findLast(child => child.type === 1 && child.index < node.index &&
+    child.tag !== 'dd' && !child.tag.startsWith('::'));
+  return term?.tag === 'dt' && term.visible ? clip(textOf(term)) : '';
+}
+
 export function describeTarget(view, node) {
   const entry = view.entries.get(refOf(node));
   const { attrs, tag } = node;
   const role = roleOf(node, entry);
   const label = clip(entry?.label);
+  const term = definitionTerm(node);
   const name = clip(node.programAccessibility?.name ?? (attrs['aria-label'] || label ||
     (['textbox', 'combobox', 'searchbox', 'spinbutton'].includes(role) ? attrs.placeholder :
-      entry?.text || textOf(node, 6) || attrs.title)));
+      (!term && (entry?.text || textOf(node, 6))) || attrs.title)));
   const position = node.parent?.children.filter(child => child.type === 1 && child.tag === tag && child.index < node.index).length;
   const identity = Object.fromEntries(['id', 'name', 'type', 'data-testid', 'placeholder'].filter(key =>
     attrs[key] && (key !== 'id' || /^[a-z][\w-]*$/i.test(attrs.id) && !/^(?:mui-|radix-|headlessui-|react-select-|r\d+$)/i.test(attrs.id)))
@@ -111,7 +121,7 @@ export function describeTarget(view, node) {
   const field = accessibleRole === 'generic' && fieldContext(node);
   return { role: accessibleRole, name, label, headings: headingsNear(node), position, tag, context,
     frame: node.frameSlot ?? '0:0', path: observedPath(node), identity,
-    ...(visibleText && { visibleText }), ...(field && { field }) };
+    ...(visibleText && { visibleText }), ...(field && { field }), ...(term && { term }) };
 }
 
 function withVisibleText(target, query) {
@@ -155,10 +165,13 @@ function score(saved, candidate) {
   const unnamed = !saved.name && !saved.label && !saved.visibleText && !candidate.name && !candidate.label;
   const sameField = saved.field && candidate.field?.depth === saved.field.depth &&
     normalize(saved.field.name) === normalize(candidate.field.name);
-  const supported = sameField && sameTag || semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
+  const term = normalize(saved.term);
+  const sameTerm = term && term === normalize(candidate.term);
+  const supported = sameTerm || sameField && sameTag || semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
     sameTag && samePath && (unnamed || nearby && (sameContext || semantic >= 0.2));
   return { anchored: anchors > 0, supported: supported && (!saved.field || sameField || anchors > 0),
-    score: Math.round(semantic * 48) + anchors * 30 + (sameField ? 24 : 0) +
+    termMatches: !term || sameTerm || anchors > 0,
+    score: Math.round(semantic * 48) + anchors * 30 + (sameField || sameTerm ? 24 : 0) +
     Math.min(nearby, 2) * 9 + (samePath ? 8 : 0) + (position ? 3 : 0) +
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
 }
@@ -185,13 +198,13 @@ export function replayTarget(view, saved, patch, frame, inScope, query) {
     const headingStillVisible = nearbyHeading && (rows.some(sharesHeading) ||
       [...view.nodes.values()].some(node => node.visible && withinScope(node) &&
         normalize(clip(heading(node) ? textOf(node) : section(node) ? sectionName(node) : '')) === nearbyHeading));
-    const ranked = headingStillVisible ? rows.filter(row => row.anchored || sharesHeading(row)) : rows;
+    const ranked = rows.filter(row => row.termMatches && (!headingStillVisible || row.anchored || sharesHeading(row)));
     const [best, runnerUp] = ranked;
     if (best?.supported && (!runnerUp || best.score - runnerUp.score >= 12)) return best;
   }
   const labels = candidates.map(item => item.ref + ' ' + item.role + ' ' +
-    (item.name || item.label || item.visibleText || '(unnamed)')).join(', ');
+    (item.name || item.label || item.visibleText || item.term || '(unnamed)')).join(', ');
   const available = labels || 'none with role ' + saved.role + (inScope ? ' in the locator scope' : '');
-  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.visibleText || saved.role) +
+  throw Object.assign(Error('Saved target "' + (saved.name || saved.label || saved.visibleText || saved.term || saved.role) +
     '" has no clear match. Candidates: ' + available), { candidates, saw: candidates, savedTarget: saved });
 }

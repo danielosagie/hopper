@@ -27,6 +27,41 @@ test('position alone cannot distinguish equivalent targets', () => {
   });
 });
 
+test('saved definition reads follow the visible term when values and order change', () => {
+  function definitions(pairs) {
+    const view = buttons(...pairs.map(() => ''));
+    const list = view.nodes.get('n10').parent;
+    list.tag = 'dl';
+    const values = [...view.nodes.values()];
+    list.children = pairs.flatMap(([label, value], index) => {
+      const term = { type: 1, tag: 'dt', attrs: {}, parent: list, index: index * 2 + 2, visible: true,
+        children: [{ type: 3, text: label, visible: true }] };
+      const definition = values[index];
+      definition.tag = 'dd';
+      definition.index = term.index + 1;
+      definition.programAccessibility.role = 'definition';
+      definition.children = [{ type: 3, text: value, visible: true }];
+      return [term, definition];
+    });
+    return view;
+  }
+
+  const original = definitions([['Destination', 'Central'], ['Route', 'W-101']]);
+  const saved = describeTarget(original, original.nodes.get('n11'));
+  assert.equal(saved.term, 'Route');
+  assert.doesNotMatch(JSON.stringify(saved), /W-101/);
+
+  const revised = definitions([['Route', 'E-203'], ['Zone', 'North'], ['Destination', 'Harbor']]);
+  assert.equal(replayTarget(revised, saved).node, revised.nodes.get('n10'));
+  const absent = definitions([['Destination', 'Harbor'], ['Zone', 'North']]);
+  assert.throws(() => replayTarget(absent, saved), error => {
+    assert.deepEqual(error.candidates.map(({ term }) => term).sort(), ['Destination', 'Zone']);
+    return true;
+  });
+  const ambiguous = definitions([['Route', 'E-203'], ['Route', 'E-204']]);
+  assert.throws(() => replayTarget(ambiguous, saved), /no clear match/);
+});
+
 test('pattern-based text reads use the current page matches on replay', () => {
   const selector = { by: 'text', value: { contains: '^BN-', flags: '' } };
   const first = { by: 'nth', value: 0 };
