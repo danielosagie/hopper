@@ -1,6 +1,6 @@
 # Depop attach lane
 
-December 6, 2026. Two consecutive runs opened fresh sell tabs in Daniel's signed-in Windows Chrome. Each verified seven of eight requested fields. The fence blocked two size data requests and Depop displayed no item-size control. The live completion and merge criteria are unmet. The attach fence stayed on.
+December 6 to 7, 2026. The two completed live runs verified seven of eight fields. Item size remained unavailable after the fence blocked two option requests. The restart added an iframe intent regression and an audited option lookup path. The serial suite and two complete live runs are still required.
 
 | Field | Run 1 | Run 2 |
 | --- | --- | --- |
@@ -40,4 +40,12 @@ The brief named `docs/USAGE.md` and `THREAT-MODEL.md`. Those paths were absent i
 
 `node --test --test-concurrency=1 test/*.test.mjs` finished on `4fa12ff` with 185 passes, five failures, and two cancellations. Among the failures were service errors, test timeouts, and a managed program upload that lost its prior file-input proof. The follow-up restores that managed program proof. An isolated program verified the retained native file with zero released writes. [Managed program proof](dp-runs/managed-program-file-proof.json) The listing fixture passed on the follow-up. The broader retry again timed out in the adapter test and stopped the execute scenario on a hover assertion before reaching its file selection.
 
-The full-suite result and the missing live Size control keep the lane below its merge criteria.
+## December 7 restart
+
+Typed intents now resolve the field from the current page and check the gate before dispatch. Automatic binding considers visible form controls in each frame. The new iframe fixture opens a request by clicking inside the frame, sends a typed intent through the SDK, and reads back both that value and a programmed select action. The top frame has a separate search form.
+
+The attach extension opens a three-second window for picker Fetch GETs. The service checks the URL, rejects private network destinations on public pages, checks robots.txt, and fetches JSON without forwarding browser credentials. Chrome's network block stays active. The new loopback test covers protected destinations, robots denial, redirected and non-JSON responses, and release auditing. The scratch Chromium fixture also exercises a dependent size picker and keeps the upload POST blocked.
+
+The earlier audit names `webapi.depop.com` as an option host. A direct request for that host's robots.txt returned HTTP 403. Hopper's current robots admission denies the option lookup when it receives that response. No new live fields or browser interactions were counted during the restart.
+
+WSL swap stayed at about 100% during the restart. The benchmark rules require waiting above 90%, so the prior serial result remains the latest completed suite. The last confirmed filled tab remains detached in Chrome window `5900196`.
