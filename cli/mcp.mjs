@@ -88,10 +88,11 @@ function clip(text, limit) {
   return text.length <= limit ? text : text.slice(0, limit) + '\n[More in the run trace]';
 }
 
-const withoutTiming = ({ timing, ...receipt }) => receipt;
+const withoutTiming = ({ timing, timings, ...receipt }) => receipt;
 
 function render(verb, result) {
-  const { ok, data, proof, needs, run, error, visited } = result;
+  const { ok, data, needs, run, error, visited } = result;
+  const proof = result.proof.map(withoutTiming);
   const info = { ok, run, error: error ?? undefined };
   if (needs.length) {
     info.needs = needs.slice(0, 12).map(need => need.kind === 'action_approval' ? need :
@@ -112,7 +113,7 @@ function render(verb, result) {
   if (verb === 'execute') {
     const statements = data?.statements?.map(row => ({ ...row, operations: row.operations.map(withoutTiming) }));
     return JSON.stringify({ ...data, view: data?.view || undefined, statements,
-      failure: data?.failure && withoutTiming(data.failure), proof: proof.map(withoutTiming), visited, needs: info.needs, error: info.error });
+      failure: data?.failure && withoutTiming(data.failure), proof, visited, needs: info.needs, error: info.error });
   }
   if (verb === 'finish' || verb === 'done') return JSON.stringify({ sessionId: data?.sessionId, ...data?.result, error: info.error });
   if (verb === 'code' || verb === 'point') {
@@ -218,9 +219,6 @@ export function hopperToolCall(connectClient, endpoint, onResult) {
         return { ...content(JSON.stringify({ answer, visited, sessionId })), structuredContent: result };
       }
       if (verb === 'extract') return { ...content(JSON.stringify({ error: result.error, missing: result.needs }), true), structuredContent: result };
-      if (verb === 'see' && result.timings?.deep) {
-        return { ...content(render(verb, result), !result.ok), structuredContent: { timings: { deep: result.timings.deep } } };
-      }
       return content(render(verb, result), !result.ok);
     } catch (error) { return toolError(error); }
   };

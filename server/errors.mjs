@@ -60,7 +60,7 @@ const fixes = {
   page_gated: 'Open an accessible page or use an already paired dedicated browser if a sign-in is required.',
   browser_unverified: 'Check the browser audit in the dashboard and retry after resolving the failed check.',
   page_read_failed: 'Check that the URL opens in Chromium and try again.',
-  browser_action_failed: 'Inspect the proof or take a fresh snapshot before retrying the failed action.',
+  browser_action_failed: 'Use the recovery call or choose a candidate from the proof. Take a fresh snapshot if the page changed.',
   intent_failed: 'Run see again and check the current field ID, operation, and allowed values.',
   extraction_incomplete: 'Check the schema against the visible fields. Configure a local model for fields that rules cannot map.',
   goal_incomplete: 'Open the run trace and try a more specific goal or provide the missing data.',
@@ -73,15 +73,16 @@ const fixes = {
   service_unreachable: 'Start hopper serve and check HOPPER_URL and the token file.',
   invalid_response: 'Check that HOPPER_URL points to Hopper and that the service is up to date.',
   model_download: 'Check disk space and network access to Hugging Face, then retry hopper model pull.',
-  internal_error: 'Check the Hopper service log and retry.',
+  internal_error: 'Open a fresh session and repeat the last request.',
 };
 
-export function issue(code, message, fix) {
+export function issue(code, message, fix, candidates) {
   const line = value => String(value).replace(/\s+/g, ' ').trim();
-  return { code, message: line(message), fix: line(fix ?? fixes[code] ?? fixes.internal_error) };
+  return { code, message: line(message), fix: typeof fix === 'string' ? fix : line(fixes[code] ?? fixes.internal_error),
+    ...(Array.isArray(candidates) && candidates.length && { candidates }) };
 }
 
 export function publicError(error) {
-  return error instanceof HttpError ? issue(error.code, error.message, error.details.fix) :
-    issue('internal_error', 'Hopper could not finish this request.');
+  return error instanceof HttpError ? issue(error.code, error.message, error.details.fix, error.details.candidates) :
+    issue('internal_error', 'The browser service failed while handling this request.');
 }

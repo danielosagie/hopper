@@ -52,6 +52,18 @@ export function clock() {
   return () => ({ ms: +(performance.now() - now).toFixed(2), start, end: load() });
 }
 
+export function compactTimings(value) {
+  if (!value || typeof value !== 'object') return value;
+  if (typeof value.ms === 'number' && value.start?.loadavg !== undefined && value.end?.loadavg !== undefined) {
+    const { start, end, ...timing } = value;
+    return timing;
+  }
+  if (Array.isArray(value)) return value.map(compactTimings);
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, compactTimings(item)]));
+}
+
 export async function measured(operation) {
   const stop = clock();
   try { return { value: await operation(), timing: stop() }; }

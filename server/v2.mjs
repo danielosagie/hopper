@@ -1,16 +1,18 @@
 import { performance } from 'node:perf_hooks';
 import { badRequest, HttpError, issue, protectedDestination, publicError } from './errors.mjs';
 import { checkVisits, requiredVisits } from './required-visits.mjs';
+import { compactTimings } from '../src/timing.mjs';
+import { snapshotCall } from '../src/mcp-targets.mjs';
 
 const verbs = new Set(['snapshot', 'execute', 'done', 'see', 'act', 'run', 'extract', 'screenshot', 'point', 'code', 'finish']);
 export const isV2 = path => path === '/v2' || path?.startsWith('/v2/');
 export const isVerb = path => verbs.has(path.slice(4));
 
 export function envelope({ data = null, proof = [], needs = [], id, task, timings = {}, error = null, answer, visits } = {}, base, start) {
-  return { ok: !error, data, ...(answer !== undefined && !error && { answer }),
+  return compactTimings({ ok: !error, data, ...(answer !== undefined && !error && { answer }),
     ...(visits && { visited: visits.map(({ url, title }) => ({ url, title })) }),
     proof, needs, run: id ? { id, url: base + (task ? '/#tasks/' : '/#runs/') + encodeURIComponent(id) } : null,
-    timings: { ...timings, requestMs: +(performance.now() - start).toFixed(2) }, error };
+    timings: { ...timings, requestMs: +(performance.now() - start).toFixed(2) }, error });
 }
 
 function pageError(result, fallback, message) {
@@ -18,6 +20,16 @@ function pageError(result, fallback, message) {
   if (result.gate) return issue('page_gated', 'Hopper stopped at ' + result.gate + '.');
   if (result.errorCode === 'protected_destination') return publicError(protectedDestination());
   return issue(result.errorCode ?? fallback, message);
+}
+
+const isTargetIntentError = message => /^(?:Error:\s*)?(?:Intent does not match an available field|form unavailable)/i.test(message ?? '');
+
+async function intentError(service, sessionId, message) {
+  const snapshot = await service.view(sessionId, { interactive: true, detail: 'full' }).catch(() => undefined);
+  const fixes = { text: 'fill', textarea: 'fill', dropdown: 'choose', choice: 'choose', toggle: 'check', file: 'upload' };
+  const fields = (snapshot?.view?.json ?? []).filter(field => field.visible && !field.commit && fixes[field.kind]);
+  const candidates = fields.slice(0, 6).map(field => ({ id: field.id, op: fixes[field.kind], hint: field.label }));
+  return issue('intent_failed', message, snapshotCall(false, sessionId), candidates);
 }
 
 function validProgramRepair(repair) {
@@ -90,7 +102,14 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
         !Array.isArray(actions) || !actions.length || actions.length > 24)) {
       throw badRequest('Provide 1 to 24 browser actions.');
     }
-    const result = await service.interact(sessionId, verb, { ...input, actions });
+    let result;
+    try {
+      result = await service.interact(sessionId, verb, { ...input, actions });
+    } catch (error) {
+      if (!/^The page submit guard could not be verified\.?$/.test(error?.message ?? '')) throw error;
+      return { id: sessionId, error: issue('browser_unverified', error.message, snapshotCall(false, sessionId)) };
+    }
+    const failed = result.receipts.find(row => row.error);
     return { id: sessionId, data: { sessionId, url: result.url, diff: result.diff, view: result.view, result: result.result, guard: result.guard,
       ...(verb === 'execute' && { statements: result.statements, failure: result.failure, planId: result.planId, planVersion: result.planVersion, inputNames: result.inputNames,
         rebindings: result.rebindings, repair: result.repair, repairRequested: result.repairRequested, requests: result.requests }) },
@@ -98,15 +117,25 @@ export async function callVerb(verb, input, { service, tasks, source, admit }) {
       needs: result.needs,
       proof: result.receipts, timings: { action: result.timing },
       error: result.failed ? issue(result.needs[0]?.kind === 'action_approval' ? 'action_approval' : 'browser_action_failed', result.needs[0]?.question ??
-        result.receipts.find(r => r.error)?.error ?? 'Hopper could not verify the action.') : null };
+        failed?.error ?? 'Hopper could not verify the action.', failed?.saw?.next,
+        failed?.saw?.candidates) : null };
   }
   if (verb === 'act') {
     const { sessionId, intents } = input;
     if (typeof sessionId !== 'string' || !sessionId) throw badRequest('Provide the sessionId returned by see.');
-    const { diff, receipts, safety, timings, url, view } = await service.act(sessionId, intents, true);
-    const failed = receipts.some(action => action.verified !== true || action.error);
+    let acted;
+    try {
+      acted = await service.act(sessionId, intents, true);
+    } catch (error) {
+      if (!isTargetIntentError(error?.message)) throw error;
+      return { id: sessionId, error: await intentError(service, sessionId, error.message) };
+    }
+    const { diff, receipts, safety, timings, url, view } = acted;
+    const failed = receipts.find(action => action.verified !== true || action.error);
+    const error = safety.verified && isTargetIntentError(failed?.error) ? await intentError(service, sessionId, failed.error) :
+      failed || !safety.verified ? pageError({ safety }, 'intent_failed', failed?.error ?? 'Hopper could not prove every action.') : null;
     return { id: sessionId, data: { diff, url, view }, proof: receipts.map(({ diff, timing, ...receipt }) => receipt), timings,
-      error: failed || !safety.verified ? pageError({ safety }, 'intent_failed', 'Hopper could not prove every action.') : null };
+      error };
   }
   if (verb === 'extract') {
     const result = await service.extract(input, source);
