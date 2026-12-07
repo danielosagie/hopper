@@ -297,7 +297,7 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
     }
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
     if (cdp === root && fetchOption) cdp.on('FC.optionLookup', ({ key, url }) => {
-      if (!frozen || !entry || closingTarget) return;
+      if (!frozen || !entry || tearingDown || closingTarget) return;
       track(fetchOption(url, row => requests.push(row)).then(result =>
         root.send('FC.optionResponse', { key, ...result }).catch(() => {})));
     });

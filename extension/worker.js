@@ -469,6 +469,7 @@ async function command(tab, method, params = {}, sessionId, lease) {
         if (tab.lease !== lease || !tab.optionContext) throw Error('The attachment changed during dispatch.');
         const window = await deliverOption(tab, tab.optionContext, 0, optionWindowMs);
         if (window.exceptionDetails) return window;
+        if (tab.lease !== lease || tab.detached) throw Error('The attachment changed during dispatch.');
         tab.optionWindow = { until: performance.now() + optionWindowMs, urls: new Set() };
       }
     } else if (!readFunctions.has(fn)) throw Error('Unsupported browser function.');
