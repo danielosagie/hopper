@@ -9,6 +9,7 @@ import { connect } from '../cli/runtime.mjs';
 import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { startServer } from '../server/index.mjs';
 import { executeProgram } from '../server/mcp-execute.mjs';
+import { bindLiteralInputs } from '../server/mcp-program.mjs';
 import { callVerb } from '../server/v2.mjs';
 
 test('deep inspection requires an explicit request on a first view', async () => {
@@ -35,6 +36,67 @@ test('statement receipts count loop executions without exhausting the receipt bu
   assert.equal(result.failed, undefined);
   assert.equal(result.result, 4096);
   assert.equal(result.statements.find(row => row.statement === 'pixels++;').executions, 4096);
+});
+
+test('saved literals and returned values can follow a disclosure sampled after a browser action', async () => {
+  function fixture(value, initiallyOpen = false) {
+    const root = { type: 9, tag: '#document', attrs: {}, children: [] };
+    const visible = { nodes: new Map(), entries: new Map(), text: '' };
+    function add(tag, parent, attrs = {}, text) {
+      const index = parent.children.length;
+      const node = { tag, parent, attrs, index, type: 1, visible: true, children: [] };
+      parent.children.push(node);
+      if (text) node.children.push({ type: 3, text, visible: true });
+      return node;
+    }
+    const roster = add('section', root, { 'aria-label': 'Personnel' });
+    const list = add('dl', roster);
+    const label = add('dt', list, {}, 'Badge');
+    const definition = add('dd', list, {}, value);
+    definition.backend = 20;
+    const field = add('input', root, { 'aria-label': 'Badge' });
+    const open = { ...visible, nodes: new Map([['n19', label], ['n20', definition]]),
+      text: 'n19 Badge\nn20 ' + value };
+    let current = initiallyOpen ? open : visible;
+    let filled;
+    return {
+      current: () => current,
+      browser: { url: () => 'http://fixture.invalid/', viewport: () => undefined },
+      audit: async () => {},
+      scriptCall: async (command, spec, method, ...args) => {
+        const step = args.pop();
+        if (method === 'click') current = open;
+        if (method === 'fill') {
+          await step.observe(current, field, spec);
+          filled = args[0];
+        }
+        if (command === 'assertLocator') assert.deepEqual(args[1], [filled]);
+        return { verified: true };
+      },
+    };
+  }
+  const bound = bindLiteralInputs([
+    'await page.getByRole("button", {name:"Open roster"}).click();',
+    'const badge = page.getByLabel("Badge");',
+    'await badge.fill("AB-12");',
+    'await expect(badge).toHaveValue("AB-12");',
+    'return {badge:"AB-12", status:"draft"};',
+  ].join('\n'));
+  const first = await executeProgram({ ...fixture('AB-12'), ...bound });
+  assert.equal(first.failed, undefined);
+  assert.deepEqual(first.result, { badge: 'AB-12', status: 'draft' });
+  const [name] = Object.keys(first.pageInputs);
+  assert.equal(first.pageInputs[name]?.after, true);
+  const code = bound.codeWithPageInputs(first.pageInputs);
+  assert.doesNotMatch(code, /AB-12/);
+
+  const replay = { code, inputs: {}, savedPageInputs: first.pageInputs };
+  const revised = await executeProgram({ ...fixture('CD-34'), ...replay });
+  assert.equal(revised.failed, undefined);
+  assert.deepEqual(revised.result, { badge: 'CD-34', status: 'draft' });
+
+  const coincidence = await executeProgram({ ...fixture('AB-12', true), ...bound });
+  assert.deepEqual(coincidence.pageInputs, {});
 });
 
 test('execute reads after acting, proves edits, returns failures, and replays through the fence', { timeout: 180000 }, async t => {

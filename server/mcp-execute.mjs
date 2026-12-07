@@ -106,6 +106,22 @@ export async function executeProgram({ code, browser, current, refresh, controls
   const inferred = new Map();
   const pageInputs = Object.create(null);
   let lastPageRead;
+  let lastOperation;
+
+  const readsPageInput = (key, after = false) => Object.entries(savedPageInputs ?? {}).filter(([name, binding]) =>
+    binding.read === key && Boolean(binding.after) === after && !Object.hasOwn(inputs, name));
+
+  function loadPageInputs(values, bindings) {
+    for (const [name, binding] of bindings) {
+      const matches = values.filter(item => item.frame === binding.frame && item.label === binding.label &&
+        matchesPageValueSource(binding.source, item.source));
+      if (matches.length !== 1 || !matches[0].value) {
+        throw Object.assign(Error('Saved page input "' + binding.label + '" has no unique visible value.'),
+          { expected: binding, saw: matches, candidates: [] });
+      }
+      pageInputs[name] = matches[0].value;
+    }
+  }
 
   async function observeTarget(key, view, node, query, value) {
     if (!key || !node?.visible) return;
@@ -116,9 +132,17 @@ export async function executeProgram({ code, browser, current, refresh, controls
     if (!name) return;
     const label = text(target.label || target.name);
     const frame = target.frame;
-    const matches = lastPageRead?.values.filter(item => item.frame === frame && item.label === label);
-    const match = matches?.length === 1 && matches[0];
-    const binding = match && match.value === value ? { read: lastPageRead.key, label, frame, source: match.source } : null;
+    const bindingFrom = ({ key: read, values, before, view }) => {
+      if (before && before === view) return null;
+      values ??= visiblePageValues(view);
+      const matches = values.filter(item => item.frame === frame && item.label === label);
+      const [match] = matches;
+      if (matches.length !== 1 || match.value !== value) return null;
+      if (before && visiblePageValues(before).some(item => isDeepStrictEqual(item, match))) return null;
+      return { read, label, frame, source: match.source, ...(before && { after: true }) };
+    };
+    const explicit = lastPageRead && bindingFrom(lastPageRead);
+    const binding = explicit ?? (lastOperation && bindingFrom(lastOperation));
     if (!inferred.has(name) || !isDeepStrictEqual(inferred.get(name), binding)) {
       inferred.set(name, inferred.has(name) ? null : binding);
     }
@@ -189,20 +213,11 @@ export async function executeProgram({ code, browser, current, refresh, controls
     if (name === 'goTo') return call('act', { op: 'goto', url: args[0] });
     if (name === 'see') {
       const view = current(args[0] === 'full');
-      const bindings = Object.entries(savedPageInputs ?? {}).filter(([name, binding]) =>
-        binding.read === step.key && !Object.hasOwn(inputs, name));
+      const bindings = readsPageInput(step.key);
       if (step.key && (bindings.length || literals.size)) {
         const values = visiblePageValues(view);
         if (literals.size) lastPageRead = { key: step.key, values };
-        for (const [name, binding] of bindings) {
-          const matches = values.filter(item => item.frame === binding.frame && item.label === binding.label &&
-            matchesPageValueSource(binding.source, item.source));
-          if (matches.length !== 1 || !matches[0].value) {
-            throw Object.assign(Error('Saved page input "' + binding.label + '" has no unique visible value.'),
-              { expected: binding, saw: matches, candidates: [] });
-          }
-          pageInputs[name] = matches[0].value;
-        }
+        loadPageInputs(values, bindings);
       }
       return { text: view.text, url: browser.url() };
     }
@@ -258,11 +273,17 @@ export async function executeProgram({ code, browser, current, refresh, controls
     };
     statement?.row.operations.push(operation);
     try {
+      const before = key && literals.size && current();
       let result;
       try {
         result = await operate(name, args, step);
       } finally {
         if (edit) await audit();
+      }
+      if (key) {
+        const bindings = readsPageInput(key, true);
+        if (bindings.length) loadPageInputs(visiblePageValues(current()), bindings);
+        if (before) lastOperation = { key, before, view: current() };
       }
       if (name === 'assertLocator' && result?.verified || name === 'done' && result?.status === 'done') assertions++;
       Object.assign(operation, { status: 'returned', ...(result?.verified === true && { verified: true }),
@@ -270,6 +291,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
         ...(name === 'done' && { verdict: result.status }) });
       return result;
     } catch (error) {
+      lastOperation = undefined;
       Object.assign(operation, { status: 'failed', error: String(error.message ?? error).split('\n', 1)[0].slice(0, 300),
         expected: Object.hasOwn(error, 'expected') ? error.expected :
           name === 'expect' ? args[1] : { operation: action, arguments: args },

@@ -89,6 +89,7 @@ export function bindLiteralInputs(code, inputs = {}) {
   const replacements = new Map();
   const mutations = [];
   const expectations = [];
+  const returnedValues = [];
   let unsafeInputReference = false;
   function bind(node, existing = false) {
     if (node?.type !== 'Literal' || !['string', 'number', 'boolean'].includes(typeof node.value)) return;
@@ -104,8 +105,20 @@ export function bindLiteralInputs(code, inputs = {}) {
     if (!existing) uses.set(name, (uses.get(name) ?? 0) + 1);
     replacements.set(node.start, { end: node.end, value: 'input(' + JSON.stringify(name) + ')' });
   }
-  function walk(node, parent) {
+  function collectReturn(node) {
+    if (node?.type === 'ObjectExpression') {
+      for (const property of node.properties) {
+        if (property.type === 'Property' && property.kind === 'init') collectReturn(property.value);
+      }
+    } else if (node?.type === 'ArrayExpression') {
+      for (const element of node.elements) collectReturn(element);
+    } else if (node?.type === 'Literal') {
+      returnedValues.push(node);
+    }
+  }
+  function walk(node, parent, inProgram) {
     if (typeof node?.type !== 'string') return;
+    if (inProgram && node.type === 'ReturnStatement') collectReturn(node.argument);
     if (node.type === 'Identifier' && node.name === 'input') {
       const arg = parent?.type === 'CallExpression' && parent.callee === node && parent.arguments[0];
       if (arg?.type === 'Literal' && typeof arg.value === 'string') reserved.add(arg.value);
@@ -118,24 +131,36 @@ export function bindLiteralInputs(code, inputs = {}) {
         expectations.push(node.arguments[0]);
       }
     }
+    const inBody = inProgram && !['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'].includes(node.type);
     for (const value of Object.values(node)) {
-      if (Array.isArray(value)) value.forEach(child => walk(child, node));
-      else walk(value, node);
+      if (Array.isArray(value)) value.forEach(child => walk(child, node, inBody));
+      else walk(value, node, inBody);
     }
   }
-  walk(tree);
+  const program = tree.body[0];
+  walk(program.body, program, true);
   if (unsafeInputReference) return { code, inputs };
   // A literal shared with a named default does not uniquely identify an input.
   const namedValues = new Set(Object.values(inputs));
   for (const value of mutations) bind(value);
   for (const value of expectations) if (!namedValues.has(value?.value)) bind(value, true);
   if (!replacements.size) return { code, inputs };
-  let updated = code;
-  for (const [start, { end, value }] of [...replacements].sort(([a], [b]) => b - a)) {
-    updated = updated.slice(0, start - prefix.length) + value + updated.slice(end - prefix.length);
+  function applyReplacements() {
+    let updated = code;
+    for (const [start, { end, value }] of [...replacements].sort(([a], [b]) => b - a)) {
+      updated = updated.slice(0, start - prefix.length) + value + updated.slice(end - prefix.length);
+    }
+    return updated;
   }
-  return updated.length <= 12000 && JSON.stringify(defaults).length <= 12000 ?
-    { code: updated, inputs: defaults, literalInputs: [...uses]
-      .filter(([name, count]) => count === 1 && !namedValues.has(defaults[name])).map(([name]) => name) } :
-    { code, inputs };
+  const updated = applyReplacements();
+  if (updated.length > 12000 || JSON.stringify(defaults).length > 12000) return { code, inputs };
+  const literalInputs = [...uses].filter(([name, count]) => count === 1 && !namedValues.has(defaults[name])).map(([name]) => name);
+  return { code: updated, inputs: defaults, literalInputs, codeWithPageInputs(pageInputs) {
+    if (!Object.keys(pageInputs).length) return updated;
+    for (const node of returnedValues) {
+      if (Object.hasOwn(pageInputs, names.get(node.value))) bind(node, true);
+    }
+    const stored = applyReplacements();
+    return stored.length <= 12000 ? stored : updated;
+  } };
 }

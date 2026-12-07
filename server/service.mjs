@@ -636,6 +636,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
     }),
     interact: (id, verb, input) => withSession(id, async run => {
       let plan;
+      let codeWithPageInputs;
       if (verb === 'execute' && input.planId) {
         const path = join(replayDirectory, input.planId + '.json');
         plan = await readFile(path, 'utf8').then(JSON.parse, error => {
@@ -648,7 +649,9 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
           repairAsk: input.repair === true ? failure => requestTargetRepair(ask, failure) : undefined };
       } else if (verb === 'execute') {
         const { bindLiteralInputs } = await import('./mcp-program.mjs');
-        const { code, inputs, literalInputs } = bindLiteralInputs(input.code, input.inputs);
+        const bound = bindLiteralInputs(input.code, input.inputs);
+        const { code, inputs, literalInputs } = bound;
+        codeWithPageInputs = bound.codeWithPageInputs;
         input = { ...input, code, inputs, literalInputs, savedPageInputs: undefined };
       }
       const { safety, ...result } = await interact(run.session, engine, verb, input, entry => step(run, entry));
@@ -664,7 +667,7 @@ export function createService({ directory, pool, store, traces, ask, bindingAsk,
           await mkdir(replayDirectory, { recursive: true, mode: 0o700 });
           const saved = repair ? { ...plan, version: result.planVersion, previousPlanId: input.planId, repair,
             targets: { ...plan.targets, [repair.step]: result.targets[repair.step] } } :
-            { version: 1, url: result.startUrl, code: input.code, inputs: defaults, targets: result.targets,
+            { version: 1, url: result.startUrl, code: codeWithPageInputs?.(pageInputs) ?? input.code, inputs: defaults, targets: result.targets,
               ...(Object.keys(pageInputs).length && { pageInputs }) };
           await writeFile(join(replayDirectory, result.planId + '.json'), JSON.stringify(saved), { mode: 0o600, flag: 'wx' });
         }
