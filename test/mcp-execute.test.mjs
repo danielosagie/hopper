@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -383,12 +383,18 @@ test('saved locator chains keep replay and repair within the selected section', 
 test('saved literal fields can follow values from a previous visible page read', { timeout: 180000 }, async t => {
   const origin = createServer((request, response) => {
     const original = request.url === '/original';
-    const value = original ? 'AB-12' : 'CD-34';
+    const moved = request.url === '/moved';
+    const missing = request.url === '/source-missing';
+    const title = missing ? 'Archive' : 'Personnel';
+    const value = original ? 'AB-12' : missing ? 'ZZ-99' : 'CD-34';
     const disclosure = original ? 'Open roster' : 'Open personnel roster';
-    const second = request.url === '/ambiguous' ? '<dt>Badge</dt><dd>EF-56</dd>' : '';
+    const second = request.url === '/ambiguous' ? '<dl><dt>Badge</dt><dd>EF-56</dd></dl>' : '';
+    const roster = `<section><h2>${title}</h2><details><summary>${disclosure}</summary>` +
+      `<dl><dt>Badge</dt><dd>${value}</dd></dl>${second}</details></section>`;
+    const archive = '<section><h2>Archive</h2><dl><dt>Badge</dt><dd>ZZ-99</dd></dl></section>';
+    const sections = moved ? archive + roster : roster;
     response.setHeader('Content-Type', 'text/html');
-    response.end(`<!doctype html><title>Badge draft</title><main><details><summary>${disclosure}</summary>` +
-      `<dl><dt>Badge</dt><dd>${value}</dd>${second}</dl></details><label>Badge <input></label>` +
+    response.end('<!doctype html><title>Badge draft</title><main>' + sections + '<label>Badge <input></label>' +
       '<label>Person <input></label></main>');
   });
   await new Promise(resolve => origin.listen(0, '127.0.0.1', resolve));
@@ -405,7 +411,9 @@ test('saved literal fields can follow values from a previous visible page read',
   const call = hopperToolCall(() => client, () => service.url);
   const execute = async (path, args) => {
     const result = await call({ name: 'hopper_execute', arguments: { ...args, url: url + path } });
-    return { ...JSON.parse(result.content[0].text), isError: result.isError };
+    const body = JSON.parse(result.content[0].text);
+    if (body.sessionId) await client.api.close(body.sessionId);
+    return { ...body, isError: result.isError };
   };
   const original = await execute('/original', { inputs: { value1: 'Taylor' }, code: [
     'const [roster] = await find({text:"Open roster", role:"button"});',
@@ -421,19 +429,31 @@ test('saved literal fields can follow values from a previous visible page read',
   ].join('\n') });
   assert.ok(original.planId, JSON.stringify(original));
   assert.deepEqual(original.result, { badge: 'AB-12', person: 'Taylor' });
-  const saved = JSON.parse(await readFile(join(directory, 'programs', original.planId + '.json'), 'utf8'));
+  const file = join(directory, 'programs', original.planId + '.json');
+  const saved = JSON.parse(await readFile(file, 'utf8'));
   assert.doesNotMatch(JSON.stringify(saved), /AB-12/);
   const [name] = Object.keys(saved.pageInputs);
   assert.notEqual(name, 'value1');
   assert.equal(saved.pageInputs[name].label, 'badge');
+  assert.equal(saved.pageInputs[name].source.section, 'personnel');
   const options = { planId: original.planId, rebase: true, inputs: { value1: 'Morgan' } };
   const replay = await execute('/revised', options);
   assert.deepEqual(replay.result, { badge: 'CD-34', person: 'Morgan' }, JSON.stringify(replay));
   assert.ok(replay.rebindings.some(({ from, to }) => from.name === 'Open roster' && to.name === 'Open personnel roster'));
+  const moved = await execute('/moved', options);
+  assert.deepEqual(moved.result, { badge: 'CD-34', person: 'Morgan' }, JSON.stringify(moved));
+  const missing = await execute('/source-missing', options);
+  assert.equal(missing.isError, true, JSON.stringify(missing));
+  assert.match(missing.failure?.error ?? '', /Saved page input.*no unique visible value/, JSON.stringify(missing));
   const ambiguous = await execute('/ambiguous', options);
   assert.equal(ambiguous.isError, true, JSON.stringify(ambiguous));
-  assert.match(ambiguous.failure.error, /Saved page input.*no unique visible value/);
+  assert.match(ambiguous.failure?.error ?? '', /Saved page input.*no unique visible value/, JSON.stringify(ambiguous));
   const override = await execute('/ambiguous', { ...options, inputs: { ...options.inputs, [name]: 'GH-78' } });
   assert.deepEqual(override.result, { badge: 'GH-78', person: 'Morgan' }, JSON.stringify(override));
-  assert.equal(override.guard.writesReleased, 0);
+  for (const attempt of [moved, missing, ambiguous, override]) assert.equal(attempt.guard.writesReleased, 0);
+
+  delete saved.pageInputs[name].source.section;
+  await writeFile(file, JSON.stringify(saved));
+  const legacy = await execute('/revised', options);
+  assert.deepEqual(legacy.result, replay.result, JSON.stringify(legacy));
 });

@@ -9,6 +9,22 @@ const clip = value => clean(value).slice(0, 180);
 const refOf = node => node.mcpRef ?? 'n' + node.backend;
 const usesVisibleText = role => role === 'LabelText' || role === 'generic';
 
+function sectionName(node) {
+  const title = node.children.find(child => child.visible && (heading(child) || child.tag === 'legend'));
+  return node.attrs['aria-label'] || textOf(title);
+}
+
+export function describePageValueSource(list) {
+  if (list.attrs.id) return { id: list.attrs.id };
+  const path = observedPath(list);
+  for (const ancestor of parents(list.parent)) {
+    if (!section(ancestor)) continue;
+    const name = normalize(clip(sectionName(ancestor)));
+    if (name) return { path, section: name };
+  }
+  return { path };
+}
+
 function roleOf(node, entry) {
   const { tag, attrs } = node;
   if (attrs.role) return attrs.role.split(/\s+/)[0];
@@ -37,8 +53,7 @@ function headingsNear(node) {
   for (const ancestor of parents(node)) {
     if (headings.length >= 4) break;
     if (section(ancestor)) {
-      const title = ancestor.children.find(child => child.visible && (heading(child) || child.tag === 'legend'));
-      add(ancestor.attrs['aria-label'] || textOf(title));
+      add(sectionName(ancestor));
     } else {
       const preceding = ancestor.parent?.children.findLast(sibling => sibling.index < ancestor.index &&
         sibling.visible && heading(sibling));

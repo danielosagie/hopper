@@ -2,9 +2,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { clock } from '../src/timing.mjs';
 import { clean, parents, textOf } from '../src/observe.mjs';
 import { codeError, runBrowserCode } from './mcp-code.mjs';
-import { locatorEdits, observedPath } from './mcp-locator.mjs';
+import { locatorEdits } from './mcp-locator.mjs';
 import { labelError, refOf, roleOf, unavailable } from '../src/mcp-targets.mjs';
-import { describeTarget, replayTarget } from './program-targets.mjs';
+import { describePageValueSource, describeTarget, replayTarget } from './program-targets.mjs';
 
 const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
 const reads = new Set(['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'settle']);
@@ -17,7 +17,7 @@ function visiblePageValues(view) {
     if (node.tag !== 'dt' || !visibleRefs.has(ref)) continue;
     const list = [...parents(node.parent)].find(parent => parent.tag === 'dl');
     if (!list) continue;
-    const source = list.attrs.id ? { id: list.attrs.id } : { path: observedPath(list) };
+    const source = describePageValueSource(list);
     const labels = { label: text(textOf(node)), frame: node.frameSlot ?? '0:0', source };
     const following = node.parent.children.filter(item => item.type === 1 && item.index > node.index);
     for (const definition of following) {
@@ -26,6 +26,12 @@ function visiblePageValues(view) {
     }
   }
   return values;
+}
+
+function matchesPageValueSource(saved, candidate) {
+  if (saved.id) return saved.id === candidate.id;
+  if (saved.section) return saved.section === candidate.section;
+  return saved.path === candidate.path;
 }
 
 function mutationValue(name, args) {
@@ -190,7 +196,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
         if (literals.size) lastPageRead = { key: step.key, values };
         for (const [name, binding] of bindings) {
           const matches = values.filter(item => item.frame === binding.frame && item.label === binding.label &&
-            isDeepStrictEqual(item.source, binding.source));
+            matchesPageValueSource(binding.source, item.source));
           if (matches.length !== 1 || !matches[0].value) {
             throw Object.assign(Error('Saved page input "' + binding.label + '" has no unique visible value.'),
               { expected: binding, saw: matches, candidates: [] });
