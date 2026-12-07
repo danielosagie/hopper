@@ -35,3 +35,9 @@ The scratch attachment rehearsal passed before the upload-reset case was added. 
 Depop's help describes dependent listing attributes and a downloadable CSV template in Bulk Listing. [Listing on web](https://depophelp.zendesk.com/hc/en-gb/articles/8608273715217-Listing-on-web) · [How to list an item](https://depophelp.zendesk.com/hc/en-gb/articles/360032716413-How-to-list-an-item)
 
 The brief named `docs/USAGE.md` and `THREAT-MODEL.md`. Those paths were absent in this checkout. I read the usage guide in `docs/quickstart.md` and the threat model in `docs/safety.md`.
+
+## Serial suite
+
+`node --test --test-concurrency=1 test/*.test.mjs` finished on `4fa12ff` with 185 passes, five failures, and two cancellations. Among the failures were service errors, test timeouts, and a managed program upload that lost its prior file-input proof. The follow-up restores that managed program proof. The listing fixture passed on the follow-up. The broader retry again timed out in the adapter test and stopped the execute scenario on a hover assertion before reaching its file selection.
+
+The full-suite result and the missing live Size control keep the lane below its merge criteria.
