@@ -1,0 +1,150 @@
+{
+  "attempt": 1,
+  "window": 62851794,
+  "tab": "https://www.depop.com/products/create/first/",
+  "calls": [
+    {
+      "api": "/v2/snapshot",
+      "status": 200,
+      "ms": 5025,
+      "ok": true
+    },
+    {
+      "api": "/v2/execute",
+      "status": 200,
+      "ms": 4026,
+      "ok": true
+    },
+    {
+      "api": "/v2/execute",
+      "status": 200,
+      "ms": 1212,
+      "ok": true
+    },
+    {
+      "api": "/v2/execute",
+      "status": 200,
+      "ms": 2058,
+      "ok": true
+    },
+    {
+      "api": "/v1/runs",
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "api": "/v1/sessions",
+      "status": 204,
+      "ms": 140,
+      "ok": true
+    }
+  ],
+  "prohibitedClicks": 0,
+  "startedAt": "2026-12-07T02:46:22.339Z",
+  "attachMs": 1492,
+  "fillAndReadMs": 13812,
+  "hopperCallsThroughReadback": 4,
+  "guards": [
+    {
+      "safetyVerified": true,
+      "writesReleased": 0,
+      "blockedClicks": 0,
+      "blockedFormSubmits": 0,
+      "blockedRequests": {
+        "POST": 1
+      }
+    },
+    {
+      "safetyVerified": true,
+      "writesReleased": 0,
+      "blockedClicks": 0,
+      "blockedFormSubmits": 0,
+      "blockedRequests": {
+        "POST": 1,
+        "GET": 3
+      }
+    },
+    {
+      "safetyVerified": true,
+      "writesReleased": 0,
+      "blockedClicks": 0,
+      "blockedFormSubmits": 0,
+      "blockedRequests": {
+        "POST": 7,
+        "GET": 5
+      }
+    }
+  ],
+  "fields": [
+    {
+      "field": "Add a photo",
+      "verified": true,
+      "value": [
+        "hopper-practice-jeans.jpg"
+      ],
+      "files": [
+        {
+          "name": "hopper-practice-jeans.jpg",
+          "size": 17882
+        }
+      ],
+      "inputRetained": false,
+      "selectionObserved": true,
+      "verification": "local file selection",
+      "events": [
+        "input",
+        "change"
+      ]
+    },
+    {
+      "field": "Description",
+      "verified": true,
+      "value": "Hopper practice listing. Blue jeans."
+    },
+    {
+      "field": "Category",
+      "verified": true,
+      "value": "Men > Jeans"
+    },
+    {
+      "field": "Brand",
+      "verified": true,
+      "value": "Levi's"
+    },
+    {
+      "field": "Condition",
+      "verified": true,
+      "value": "Used - Good"
+    },
+    {
+      "field": "Item price",
+      "verified": true,
+      "value": "40"
+    },
+    {
+      "field": "Color",
+      "verified": true,
+      "value": "Blue"
+    },
+    {
+      "field": "Size",
+      "verified": false,
+      "value": null
+    }
+  ],
+  "photoUi": "Upload failed",
+  "blockedRequests": [
+    "POST /presentation/api/v1/pictures/",
+    "GET /presentation/api/v1/search/filters/size/",
+    "GET /presentation/api/v1/attributes/categories/size-mapping/"
+  ],
+  "audit": {
+    "verified": true,
+    "writesReleased": 0,
+    "blockedClicks": 0,
+    "blockedFormSubmits": 0,
+    "submits": 0
+  },
+  "detached": true,
+  "hopperCallsTotal": 6
+}

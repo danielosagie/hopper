@@ -1,0 +1,54 @@
+{
+  "attempt": 1,
+  "window": 128846310,
+  "tab": "https://www.depop.com/products/create/first/",
+  "calls": [
+    {
+      "api": "/v2/snapshot",
+      "status": 200,
+      "ms": 3716,
+      "ok": true
+    },
+    {
+      "api": "/v2/execute",
+      "status": 409,
+      "ms": 20886,
+      "ok": false,
+      "error": "extension_attach_missing"
+    },
+    {
+      "api": "/v1/runs",
+      "status": 200,
+      "ms": 414
+    },
+    {
+      "api": "/v1/sessions",
+      "status": 204,
+      "ms": 3,
+      "ok": true
+    }
+  ],
+  "prohibitedClicks": 0,
+  "startedAt": "2026-12-07T02:43:24.850Z",
+  "attachMs": 1329,
+  "fillAndReadMs": 25931,
+  "hopperCallsThroughReadback": 2,
+  "fields": [
+    {
+      "field": "Size",
+      "verified": false,
+      "value": null
+    }
+  ],
+  "photoUi": null,
+  "blockedRequests": [],
+  "audit": {
+    "verified": true,
+    "writesReleased": 0,
+    "blockedClicks": 0,
+    "blockedFormSubmits": 0,
+    "submits": 0
+  },
+  "detached": true,
+  "hopperCallsTotal": 4
+}

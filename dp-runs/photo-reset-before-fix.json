@@ -1,0 +1,86 @@
+{
+  "attempt": 1,
+  "window": 53608862,
+  "tab": "https://www.depop.com/products/create/first/",
+  "calls": [
+    {
+      "api": "/v2/snapshot",
+      "status": 200,
+      "ms": 4102,
+      "ok": true
+    },
+    {
+      "api": "/v2/execute",
+      "status": 200,
+      "ms": 1608,
+      "ok": false,
+      "error": "browser_action_failed"
+    },
+    {
+      "api": "/v1/runs",
+      "status": 200,
+      "ms": 1007
+    },
+    {
+      "api": "/v1/sessions",
+      "status": 204,
+      "ms": 136,
+      "ok": true
+    }
+  ],
+  "prohibitedClicks": 0,
+  "startedAt": "2026-12-07T01:54:41.222Z",
+  "attachMs": 1312,
+  "fillAndReadMs": 7022,
+  "hopperCallsThroughReadback": 2,
+  "guard": {
+    "safetyVerified": true,
+    "writesReleased": 0,
+    "blockedClicks": 0,
+    "blockedFormSubmits": 0,
+    "blockedRequests": {
+      "POST": 1
+    }
+  },
+  "fields": [
+    {
+      "field": "Add a photo",
+      "verified": false,
+      "value": [
+        "hopper-practice-jeans.jpg"
+      ],
+      "files": [
+        {
+          "name": "hopper-practice-jeans.jpg",
+          "size": 17882
+        }
+      ],
+      "inputRetained": false,
+      "events": [
+        "input",
+        "change"
+      ]
+    },
+    {
+      "field": "Size",
+      "verified": false,
+      "value": null
+    }
+  ],
+  "photoUi": null,
+  "failure": {
+    "operation": "upload",
+    "line": 2
+  },
+  "blockedRequests": [
+    "POST /presentation/api/v1/pictures/"
+  ],
+  "audit": {
+    "verified": true,
+    "writesReleased": 0,
+    "blockedClicks": 0,
+    "blockedFormSubmits": 0
+  },
+  "detached": true,
+  "hopperCallsTotal": 4
+}
