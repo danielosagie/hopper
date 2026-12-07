@@ -48,4 +48,4 @@ The attach extension opens a three-second window for picker Fetch GETs. The serv
 
 The earlier audit names `webapi.depop.com` as an option host. A direct request for that host's robots.txt returned HTTP 403. Hopper's current robots admission denies the option lookup when it receives that response. No new live fields or browser interactions were counted during the restart.
 
-WSL swap stayed at about 100% during the restart. The benchmark rules require waiting above 90%, so the prior serial result remains the latest completed suite. The last confirmed filled tab remains detached in Chrome window `5900196`.
+Syntax checks passed for the changed JavaScript files. WSL swap stayed at about 100% during the restart. The benchmark rules require waiting above 90%, so the prior serial result remains the latest completed suite. There is no verified master merge for this lane. The last confirmed filled tab remains detached in Chrome window `5900196`. [Restart receipt](dp-runs/restart-status.json)
