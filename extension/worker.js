@@ -1,9 +1,10 @@
 import { attachment, channelSource, fencedHeaders, protectedRead, speculative } from './browser-policy.js';
+import { attachedOptionReader, maxOptionBody, optionLookupBinding, optionResultBinding, optionWindowMs } from './attached-options.js';
 import { clickFenceSource, clickOptions } from './click-policy.js';
 import { locationReplaySource } from './offline-location.js';
 import { fixtureEndpoint, fixtureExpression } from './fixture-policy.js';
 import { installFileProof, maxUploadBytes, validUploadName } from './file-policy.js';
-import { guardedAttachment, mutate } from './dispatch.js';
+import { guardedAttachment, guardedFill, guardedMutation, mutate, validateMutation } from './dispatch.js';
 import { allowBrowsing, attachedRuleIds, clearAllowances, clearAttachedRule, hasProfileFence, installProfileFence, sealDocument, setTabRules } from './network-policy.js';
 import { readExpressions, readFunctions, writeFunctions } from './protocol-commands.js';
 import { frameCodec, nonce, protocol, reconnectDelay, sign, validNonce, verify } from './pairing.js';
@@ -133,7 +134,8 @@ self.addEventListener('activate', event => event.waitUntil(restored));
 
 const policySource = '(' + installFileProof + ')();' + channelSource(true);
 const initSource = clickFenceSource() + policySource;
-const attachSource = clickFenceSource() + '(' + installFileProof + ')();' + channelSource(true, true);
+const attachSource = clickFenceSource() + '(' + installFileProof + ')();' + channelSource(true, true,
+  `win => (${attachedOptionReader})(win, ${JSON.stringify(optionLookupBinding)}, ${JSON.stringify(optionResultBinding)})`);
 const debuggerCommand = (target, method, params) => chrome.debugger.sendCommand(target, method, params);
 const attachParams = { autoAttach: true, waitForDebuggerOnStart: true, flatten: true, filter: [{ type: 'iframe' }, { exclude: true }] };
 const targetKey = source => source.sessionId ?? '';
@@ -153,7 +155,9 @@ async function fence(target, fixtureKey, profile, loaded = false) {
     send('Network.setBypassServiceWorker', { bypass: true }),
     send('Network.setCacheDisabled', { cacheDisabled: true }),
     ...(!target.sessionId ? [send('Page.setPrerenderingAllowed', { isAllowed: false })] : []),
-    send('Runtime.addBinding', { name: '__fcTeardownAttempt' }).then(() =>
+    Promise.all([send('Runtime.addBinding', { name: '__fcTeardownAttempt' }),
+      ...(loaded ? [send('Runtime.addBinding', { name: optionLookupBinding })] : []),
+    ]).then(() =>
       send('Page.addScriptToEvaluateOnNewDocument', {
         source: fixtureKey ? clickFenceSource({ ...clickOptions, fixtureKey }) + policySource : loaded ? attachSource : initSource,
         runImmediately: true,
@@ -194,6 +198,8 @@ function revokeLease(tab, notify = true) {
   tab.lease = undefined;
   tab.leaseAdmitted = false;
   tab.pageEnabled.clear();
+  tab.optionWindow = undefined;
+  tab.optionPending.clear();
   if (notify && previous) socket?.relay({ slot: 0, lease: previous, method: 'FC.attachmentLost' });
 }
 
@@ -221,7 +227,7 @@ async function toggleAttachment({ id, url, pendingUrl }) {
 
   const target = { tabId: id };
   const tab = { id, url, slot: 0, attached: true, frozen: true, targets: new Set(['']),
-    children: new Map(), pageEnabled: new Set(), network: new Map(), fixtureRoot: pairing.fixtureRoot };
+    children: new Map(), pageEnabled: new Set(), network: new Map(), optionPending: new Map(), fixtureRoot: pairing.fixtureRoot };
   attached = tab;
   try {
     await chrome.storage.session.set({ [attachedKey]: id });
@@ -231,6 +237,7 @@ async function toggleAttachment({ id, url, pendingUrl }) {
     await debuggerCommand(target, 'Page.enable');
     const { frameTree } = await debuggerCommand(target, 'Page.getFrameTree');
     tab.loaderId = frameTree.frame.loaderId;
+    tab.frameId = frameTree.frame.id;
     const current = await chrome.tabs.get(id);
     if (current.url !== url || current.pendingUrl || tab.detached) throw Error('The page changed during attachment.');
     await updateBanner(id, 'attached');
@@ -267,7 +274,41 @@ async function openAttached(slot, url, peer) {
   if (socket !== peer) throw Error('Extension disconnected');
   if (tab.detached || attached !== tab) throw attachmentError('extension_attach_missing', 'The tab was detached.');
   tab.lease = nonce();
+  tab.optionCount = 0;
   return { lease: tab.lease };
+}
+
+function deliverOption(tab, contextId, id, result) {
+  return debuggerCommand({ tabId: tab.id }, 'Runtime.evaluate', {
+    contextId, expression: `globalThis.${optionResultBinding}?.(${id}, ${JSON.stringify(result ?? null)})`,
+  });
+}
+
+async function optionLookup(tab, { payload, executionContextId }, relay) {
+  if (executionContextId !== tab.optionContext || !tab.leaseAdmitted || payload.length > 4096) return;
+  let id, url;
+  try {
+    const input = JSON.parse(payload);
+    id = input.id;
+    url = new URL(input.url);
+  } catch { return; }
+  if (!Number.isSafeInteger(id) || id < 1) return;
+  const window = tab.optionWindow;
+  if (window && performance.now() < window.until && window.urls.size < 4 && tab.optionCount < 32 &&
+      url.href.length <= 2048 && !url.hash && !protectedRead(url.href) && !window.urls.has(url.href)) {
+    window.urls.add(url.href);
+    tab.optionCount++;
+    const key = nonce();
+    const request = { id, contextId: executionContextId };
+    tab.optionPending.set(key, request);
+    setTimeout(() => tab.optionPending.delete(key), 8000);
+    relay('FC.optionLookup', { key, url: url.href });
+    return;
+  }
+  await deliverOption(tab, executionContextId, id).catch(() => {});
+  if (/^https?:$/.test(url.protocol)) relay('FC.networkBlocked', {
+    method: 'GET', url: url.origin + url.pathname, resource: 'Fetch', frozen: true, source: 'attach-option',
+  });
 }
 
 async function openTab(settings, slot, profile) {
@@ -383,7 +424,9 @@ async function command(tab, method, params = {}, sessionId, lease) {
     if (tab.removing || tab.frozen) throw Error('The working tab is closing.');
     return debuggerCommand(target, method, { url: url.href });
   }
-  if (!cdpMethods.has(method)) throw Error('Unsupported debugger command.');
+  if (!cdpMethods.has(method) && !(tab.attached && !sessionId && method === 'FC.optionResponse')) {
+    throw Error('Unsupported debugger command.');
+  }
   if (tab.attached && method === 'Page.enable') {
     const result = await send(method);
     const key = targetKey(target);
@@ -399,6 +442,15 @@ async function command(tab, method, params = {}, sessionId, lease) {
     if (!readExpressions.has(params.expression)) throw Error('Unsupported browser expression.');
     return send(method, { expression: params.expression, contextId: params.contextId, returnByValue: true });
   }
+  if (method === 'FC.optionResponse' && tab.attached && !sessionId) {
+    const request = tab.optionPending.get(params.key);
+    if (!request) return;
+    tab.optionPending.delete(params.key);
+    const { status, type, body } = params;
+    const result = Number.isInteger(status) && status >= 200 && status < 300 && ![204, 205].includes(status) &&
+      typeof type === 'string' && typeof body === 'string' && body.length <= maxOptionBody ? { status, type, body } : null;
+    return deliverOption(tab, request.contextId, request.id, result).then(() => undefined);
+  }
   if (method === 'Runtime.callFunctionOn') {
     const fn = params.functionDeclaration;
     if (writeFunctions.has(fn)) {
@@ -409,6 +461,16 @@ async function command(tab, method, params = {}, sessionId, lease) {
       }
       if (fn === mutate.toString() && params.arguments?.[0]?.value !== 'date') throw Error('Unsupported main-world write.');
       await freezeTab(tab);
+      if (tab.attached && tab.optionContext && !sessionId && [guardedMutation, guardedFill].includes(fn) &&
+          ['choose', 'search', 'mouseChoose'].includes(params.arguments?.[0]?.value)) {
+        const check = await send(method, { functionDeclaration: validateMutation, objectId: params.objectId,
+          arguments: params.arguments.slice(0, 2).map(arg => ({ value: arg.value })), returnByValue: true });
+        if (check.exceptionDetails) return check;
+        if (tab.lease !== lease || !tab.optionContext) throw Error('The attachment changed during dispatch.');
+        const window = await deliverOption(tab, tab.optionContext, 0, optionWindowMs);
+        if (window.exceptionDetails) return window;
+        tab.optionWindow = { until: performance.now() + optionWindowMs, urls: new Set() };
+      }
     } else if (!readFunctions.has(fn)) throw Error('Unsupported browser function.');
     return send(method, { functionDeclaration: fn, objectId: params.objectId,
       arguments: params.arguments?.map(arg => ({ value: arg.value })), returnByValue: true, awaitPromise: true });
@@ -653,6 +715,16 @@ chrome.debugger.onEvent.addListener(async (source, method, params) => {
   }
   if (tab.attached && method === 'Page.frameNavigated' && !source.sessionId && !params.frame.parentId &&
       tab.loaderId && params.frame.loaderId !== tab.loaderId) return void cutOff(tab).catch(() => {});
+  if (tab.attached && !source.sessionId) {
+    if (method === 'Runtime.executionContextCreated' && params.context.auxData?.isDefault &&
+        params.context.auxData.frameId === tab.frameId) tab.optionContext = params.context.id;
+    if (method === 'Runtime.executionContextsCleared' || method === 'Runtime.executionContextDestroyed' &&
+        params.executionContextId === tab.optionContext) tab.optionContext = undefined;
+    if (method === 'Runtime.bindingCalled' && params.name === optionLookupBinding) {
+      await optionLookup(tab, params, relay);
+      return;
+    }
+  }
   if (method.startsWith('Network.')) {
     const key = targetKey(source) + ':' + params.requestId;
     if (method === 'Network.requestWillBeSent' && /^https?:/.test(params.request.url)) {

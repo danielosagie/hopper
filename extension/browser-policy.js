@@ -47,7 +47,7 @@ export function speculative(headers) {
 }
 
 // This runs at document start, and again when a parent creates an initial empty child document.
-export function isolateDocument({ shared = false, loaded = false } = {}) {
+export function isolateDocument({ shared = false, loaded = false } = {}, optionReader) {
   const seen = new WeakSet();
   function isolate(win) {
     let doc;
@@ -78,9 +78,15 @@ export function isolateDocument({ shared = false, loaded = false } = {}) {
         return false;
       } });
       const fetch = win.fetch;
+      const readOption = loaded && optionReader?.(win);
       const hasAttribute = win.Element.prototype.hasAttribute;
       Object.defineProperty(win, 'fetch', { value(input, options) {
-        if (leaving || doc.documentElement && hasAttribute.call(doc.documentElement, 'data-fc-network-sealed')) {
+        const sealed = doc.documentElement && hasAttribute.call(doc.documentElement, 'data-fc-network-sealed');
+        if (!leaving && sealed) {
+          const response = readOption?.(input, options);
+          if (response) return response;
+        }
+        if (leaving || sealed) {
           recordAttempt(input?.url ?? input, options?.method ?? input?.method ?? 'GET', 'Fetch');
         }
         if (!leaving) return Reflect.apply(fetch, this, [input, options]);
@@ -229,7 +235,8 @@ export function isolateDocument({ shared = false, loaded = false } = {}) {
   isolate(window);
 }
 
-export const channelSource = (shared, loaded) => '(' + isolateDocument.toString() + ')(' + JSON.stringify({ shared, loaded }) + ');';
+export const channelSource = (shared, loaded, optionReader) => '(' + isolateDocument.toString() + ')(' +
+  JSON.stringify({ shared, loaded }) + (optionReader ? ', ' + optionReader : '') + ');';
 
 const uuid = '[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}';
 const leverPosting = new RegExp('^/[^/]+/' + uuid + '/apply/?$', 'i');

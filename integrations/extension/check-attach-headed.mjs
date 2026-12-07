@@ -42,11 +42,22 @@ const now = () => Number(process.hrtime.bigint()) / 1_000_000;
 const relative = (time, origin) => time === undefined ? null : Math.round((time - origin) * 10) / 10;
 const canaries = [];
 const loads = [];
+const optionRequests = [];
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVJcAAAAASUVORK5CYII=', 'base64');
 const site = createServer((request, response) => {
   const [, type, test] = request.url.split('?')[0].split('/');
   response.setHeader('Cache-Control', 'no-store');
-  if (type === 'canary') {
+  if (type === 'options') {
+    optionRequests.push({ method: request.method, path: request.url.split('?')[0],
+      hasCredentials: Boolean(request.headers.cookie || request.headers.authorization) });
+    if (test === 'redirect') {
+      response.writeHead(302, { Location: '/options/redirect-target' });
+      response.end();
+    } else {
+      response.setHeader('Content-Type', 'application/json');
+      response.end(JSON.stringify(['W30', 'W32']));
+    }
+  } else if (type === 'canary') {
     canaries.push({ test, time: now(), method: request.method, url: request.url });
     response.setHeader('Content-Type', 'image/png');
     response.end(png);
@@ -70,6 +81,7 @@ const site = createServer((request, response) => {
       <form><div id="draft" tabindex="-1"><label>Title <input name="title"></label>
       ${type === 'create' ? `<input id="category" role="combobox" aria-label="Category" aria-expanded="false" aria-controls="choices">
         <div id="choices" role="listbox" hidden><div role="option">Clothing</div></div>
+        <label id="sizes" hidden>Size <select></select></label>
         <div class="dropzone"><label>Photo <input type="file" accept="image/*"></label><output id="photo-status"></output></div>
         <div class="dropzone"><label>Second photo <input id="second-photo" type="file" accept="image/*"></label>
           <output id="second-photo-status"></output></div>
@@ -82,10 +94,20 @@ const site = createServer((request, response) => {
       if (category) {
         const choices = document.querySelector('#choices');
         category.onclick = () => { category.setAttribute('aria-expanded', 'true'); choices.hidden = false; };
-        choices.firstElementChild.onclick = () => {
+        choices.firstElementChild.onclick = async () => {
           category.value = 'Clothing';
           category.setAttribute('aria-expanded', 'false');
           choices.hidden = true;
+          fetch('/options/size', { method: 'POST', body: 'forbidden' }).catch(() => {});
+          fetch('/options/save').catch(() => {});
+          fetch('/options/redirect').catch(() => {});
+          fetch(location.origin.replace('127.0.0.1', 'localhost') + '/options/other-host').catch(() => {});
+          try {
+            const response = await fetch('/options/size?category=clothing', { headers: { Authorization: 'fixture-only' } });
+            const sizes = document.querySelector('#sizes');
+            for (const label of await response.json()) sizes.querySelector('select').add(new Option(label));
+            sizes.hidden = false;
+          } catch {}
         };
       }
       const preview = document.querySelector('#preview');
@@ -459,6 +481,20 @@ async function demonstrate(fc, api, control) {
     const choice = await session.act([{ id: category.id, op: 'choose', value: 'Clothing' }]);
     assert.equal(choice.receipts[0].verified, true, JSON.stringify(choice.receipts[0]));
     assert.equal(await page.getByRole('combobox', { name: 'Category' }).inputValue(), 'Clothing');
+    await page.getByRole('combobox', { name: 'Size' }).waitFor();
+    const { view: sizeView } = await session.view();
+    const size = sizeView.json.find(field => field.label === 'Size' && field.visible);
+    const selectedSize = await session.act([{ id: size.id, op: 'choose', value: 'W32' }]);
+    assert.equal(selectedSize.receipts[0].verified, true, JSON.stringify(selectedSize.receipts[0]));
+    assert.equal(await page.getByRole('combobox', { name: 'Size' }).inputValue(), 'W32');
+    assert.deepEqual(optionRequests.toSorted((a, b) => a.path.localeCompare(b.path)), [
+      { method: 'GET', path: '/options/redirect', hasCredentials: false },
+      { method: 'GET', path: '/options/size', hasCredentials: false },
+    ]);
+    const optionAudit = (await fc.runs.get(session.id)).safety;
+    assert.equal(optionAudit.optionReadsReleased, 2);
+    assert.ok(optionAudit.requests.some(row => row.optionRead && row.status === 200 && row.url.endsWith('/options/size')));
+    assert.equal(optionAudit.writesReleased, 0);
     const photo = seen.json.find(field => field.label === 'Photo');
     assert.ok(photo);
     const upload = await session.act([{ id: photo.id, op: 'upload', key: 'photo', value: 'draft-photo.png' }]);

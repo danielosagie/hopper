@@ -37,7 +37,7 @@ function possibleSubmit(url, method) {
     !reads.has(method) && /\/apply(?:\/|$)|candidate\/|application|graphql/i.test(url.pathname);
 }
 
-export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, offlineLocations, fixtureKey, fixtureAction, postingKey, profile = browserProfile() }) {
+export async function cdpTarget(root, { close, freeze, teardown, clear, egress, shared = false, offlineLocations, fixtureKey, fixtureAction, postingKey, fetchOption, profile = browserProfile() }) {
   let entry;
   let closing;
   let tearingDown = false;
@@ -296,6 +296,11 @@ export async function cdpTarget(root, { close, freeze, teardown, clear, egress, 
       cdp.on('Page.loadEventFired', changed);
     }
     cdp.on('Fetch.requestPaused', event => track(intercept(cdp, event)));
+    if (cdp === root && fetchOption) cdp.on('FC.optionLookup', ({ key, url }) => {
+      if (!frozen || !entry || closingTarget) return;
+      track(fetchOption(url, row => requests.push(row)).then(result =>
+        root.send('FC.optionResponse', { key, ...result }).catch(() => {})));
+    });
     if (shared) cdp.on('FC.networkBlocked', ({ method, url, resource, teardown, frozen, source }) => {
       requests.push({ method, url, resource, teardown, frozen: frozen ?? true, outcome: 'blocked', source: source ?? 'dnr',
         possibleSubmit: possibleSubmit(new URL(url), method) });

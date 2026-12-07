@@ -7,6 +7,7 @@ import { HttpError } from './errors.mjs';
 import { browserProfile } from './browser-profile.mjs';
 import { enrollmentProtocol } from '../extension/enrollment.js';
 import { extensionEnrollment } from './extension-enrollment.mjs';
+import { attachedOptionFetcher } from './attached-options.mjs';
 
 const errorStatuses = new Map([
   ['extension_browsing', 409], ['extension_attach_missing', 409], ['extension_attach_url', 409],
@@ -103,6 +104,7 @@ export function extensionBrowser(server, token, offlineLocations) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 32 * 1024 * 1024 });
   const fixtureRoot = realpathSync(new URL('../fixtures', import.meta.url));
   const enrollment = extensionEnrollment(token, fixtureRoot);
+  const fetchOption = attachedOptionFetcher();
   let connection;
   const occupied = new Map();
   server.on('upgrade', (request, socket, head) => {
@@ -167,7 +169,9 @@ export function extensionBrowser(server, token, offlineLocations) {
       const profile = browserProfile();
       let root;
       let lease;
+      const attachment = new AbortController();
       const release = () => {
+        attachment.abort();
         peer.socket.off('close', release);
         root?.dispose();
         if (occupied.get(slot) === reservation) occupied.delete(slot);
@@ -189,6 +193,7 @@ export function extensionBrowser(server, token, offlineLocations) {
         if (profile && opened?.profile) Object.assign(profile.rows, opened.profile);
         const target = await cdpTarget(root, { close, profile, freeze: () => call('freeze'), teardown: () => call('teardown'),
           clear: () => call('clear'), shared: true, offlineLocations,
+          ...(lease && { fetchOption: (raw, record) => fetchOption(url, raw, { record, signal: attachment.signal }) }),
           fixtureAction: fixture && (params => call('fixture', { params })) });
         return Object.assign(target, { attached: Boolean(lease) });
       } catch (error) {
