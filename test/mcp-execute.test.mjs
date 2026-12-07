@@ -43,7 +43,7 @@ test('a legacy browser action with a nested error is unverified and stops its ba
     calls++;
     return { error: 'Value did not survive read-back' };
   } };
-  const session = { target: { browser }, observed: { nodes: [] }, controls: [] };
+  const session = { runId: 'session', target: { browser }, observed: { nodes: [] }, controls: [] };
   const engine = { observe: async () => {}, audit: async () => ({ verified: true, writesReleased: 0,
     blockedClicks: 0, blockedFormSubmits: 0, requests: [] }) };
   const result = await interact(session, engine, 'act', { actions: [{ op: 'click' }, { op: 'click' }] }, async () => {});
@@ -51,6 +51,10 @@ test('a legacy browser action with a nested error is unverified and stops its ba
   assert.equal(result.failed, true);
   assert.equal(result.receipts[0].verified, false);
   assert.match(result.receipts[0].error, /Value did not survive read-back/);
+  const gated = await interact({ ...session, gate: 'account gate' }, engine, 'act', { actions: [{ op: 'click' }] }, async () => {});
+  assert.equal(calls, 1);
+  assert.match(gated.receipts[0].error, /Page is gated: account gate/);
+  assert.match(gated.receipts[0].saw.next, /^hopper_snapshot\(\{"sessionId":"session"/);
 });
 
 test('deep inspection requires an explicit request on a first view', async () => {
@@ -323,11 +327,15 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   const bareError = JSON.parse(bare.content[0].text);
   assert.equal(bare.isError, true);
   assert.match(bareError.error.message, /A ref starts with n/);
-  assert.match(bareError.error.candidates[0].call, /^hopper_act\(/);
+  assert.ok(bareError.error.candidates[0].call.startsWith('hopper_act({"sessionId":' + JSON.stringify(first.sessionId)));
   assert.match(bareError.error.fix, /^hopper_snapshot\(/);
   const invalid = await call({ name: 'hopper_act', arguments: { sessionId: first.sessionId, op: 'fill', ref: contact, label: 'Contact', value: 'Taylor' } });
   assert.equal(invalid.isError, true);
   assert.match(JSON.parse(invalid.content[0].text).error.message, /Supply a single visible label/);
+  const mismatch = await execute({ sessionId: first.sessionId, code: 'await act({op:"fill", label:"Size", value:"Avery"});' });
+  assert.equal(mismatch.isError, true);
+  assert.match(mismatch.error.message, /n\d+ accepts choose/);
+  assert.match(mismatch.error.candidates[0].call, /^await page\.act\(/);
   const typo = await execute({ sessionId: first.sessionId, code: 'await page.getByLabl("Name").fill("Avery");' });
   assert.match(typo.error.message, /Unsupported page.getByLabl.*page.getByLabel/);
 

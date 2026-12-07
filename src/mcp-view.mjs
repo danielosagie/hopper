@@ -147,13 +147,13 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const all = rows.get(ref) ?? [];
       const header = row => parent(nodes.get(row.ref), node => node.tag === 'thead') || row.cells.every(({ ref }) => {
         const node = nodes.get(ref);
-        return node.attrs.role === 'columnheader' || node.tag === 'th' && node.attrs.scope !== 'row';
+        return node.attrs.role === 'columnheader' || node.tag === 'th' && node.attrs.scope !== 'row' && node.attrs.role !== 'rowheader';
       });
       const data = all.filter(row => !header(row));
       const more = data.length - limits.rows;
       const shown = new Set(data.slice(0, limits.rows));
       return [ref + ' table ' + data.length + ' rows' + (entry.text ? ' ' + clip(entry.text, limits.text) : '') +
-        (more > 0 ? ' [' + more + (more === 1 ? ' more row.' : ' more rows.') + ' Use read("' + ref + '") or detail full.]' : ''),
+        (more > 0 ? ' [' + more + (more === 1 ? ' more row.' : ' more rows.') + ' Use read(ref) or detail full.]' : ''),
         ...all.filter(row => header(row) || shown.has(row)).map(row =>
           row.ref + ' ' + row.cells.map(cell => clip(cell.text, limits.text)).join(' | '))];
     }
