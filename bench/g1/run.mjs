@@ -111,8 +111,9 @@ for (const scenario of scenarios) {
       };
       if (scenario.name === 'dispatch') {
         const initial = (await call({ name: 'hopper_see', arguments: { detail: 'full' } })).content[0].text;
-        const [, runner, id] = initial.match(/^(n\d+) (\d+) text Runner$/m);
-        const contacts = [...initial.matchAll(/^(n\d+) \d+ text Contact$/gm)];
+        const [, runner] = initial.match(/^(n\d+) text Runner$/m);
+        const { result: [{ id }] } = await execute('return await find({role:"textbox",text:"Runner",exact:true});');
+        const contacts = [...initial.matchAll(/^(n\d+) text Contact$/gm)];
         assert.equal(contacts.length, 2, initial);
         const ambiguous = await act({ op: 'fill', label: 'Contact', value: 'X' }, false);
         assert.match(ambiguous.error.message, /Work bay.*Storage bay/);
@@ -141,8 +142,8 @@ for (const scenario of scenarios) {
         assert.equal(JSON.parse(unknown.content[0].text).status, 'unknown');
         const done = await call({ name: 'hopper_done', arguments: { step: 'Ready', fields: [{ id: +id, value: 'Avery' }] } });
         assert.equal(JSON.parse(done.content[0].text).status, 'done', done.content[0].text);
-        const codeError = await call({ name: 'hopper_code', arguments: { code: "return await page.evaluate(() => 1);" } });
-        assert.match(codeError.content[0].text, /Unsupported page.evaluate.*Try/);
+        const codeError = await call({ name: 'hopper_code', arguments: { code: "return await page.evaluat(() => 1);" } });
+        assert.match(codeError.content[0].text, /Unsupported page.evaluat.*Try.*page.evaluate/);
       } else if (scenario.name === 'bulletin') {
         await execute([
           'await page.getByLabel("Bulletin text").fillRichText("Check windows", " before locking.");',

@@ -6,9 +6,10 @@ export function inspectElements(nodes) {
   if (nodes.length > 80) throw Error('Narrow evaluateAll to 80 visible elements or fewer.');
   let budget = 600;
   function inspect(node, depth) {
-    if (budget <= 0 || depth > 12 || !node.visible || node.type !== 1 || node.tag.startsWith('::') ||
+    if (!node.visible || node.type !== 1 || node.tag.startsWith('::') ||
         ['script', 'style', 'template', 'iframe'].includes(node.tag) ||
         node.tag === 'input' && ['password', 'file', 'hidden'].includes(node.attrs.type)) return;
+    if (budget <= 0 || depth > 12) throw Error('Narrow the locator before evaluating a large subtree.');
     budget--;
     const attrs = Object.fromEntries(Object.entries(node.attrs).filter(([name]) => readableAttribute.test(name))
       .map(([name, value]) => [name, value.slice(0, 500)]));

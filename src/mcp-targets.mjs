@@ -200,8 +200,7 @@ export function unavailable(view, past, ref, id, locator) {
     return targetProblem('Target ' + (ref ?? id) + ' is unavailable.', hints, snapshotCall(program, sessionId));
   }
   const { method = 'read', arg } = locator ?? {};
-  const next = hints.length ? method === 'read' ? 'return await read(' + JSON.stringify(hints[0].ref) + ')' :
-    locatorCall(hints[0].ref, method, arg) : 'return await see("full")';
-  return Object.assign(Error('Target ' + (ref ?? id) + ' is unavailable. ' + (hints.length ?
-    hints.map(candidate => candidate.hint).join(' | ') + '. ' : '') + 'Next call: ' + next), { saw: { candidates: hints, next } });
+  for (const hint of hints) hint.call = method === 'read' ? 'return await read(' + JSON.stringify(hint.ref) + ')' :
+    locatorCall(hint.ref, method === 'evaluate' ? 'innerText' : method, arg);
+  return targetProblem('Target ' + (ref ?? id) + ' is unavailable.', hints, snapshotCall(true));
 }

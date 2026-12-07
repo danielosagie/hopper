@@ -527,7 +527,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return { found, raw, frame, node: nodes[0] };
     }
     if (!needsNode) return { found, raw, frame };
-    if (paths.length > 1 || nodes.length > 1) throw locatorError(view, spec, method, nodes, arg);
+    if (paths.length > 1 || nodes.length > 1) throw locatorError(view, spec, method, nodes, arg, true);
     const query = spec.at(-1);
     const name = query.by === 'role' ? query.name : query.value;
     if (!context.legacy && ['label', 'role'].includes(query.by) && typeof name === 'string' &&
@@ -565,7 +565,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       const view = context.current();
       const [paths, nodes] = node ? [['ref'], [node]] : await snapshotMatches(found, frame, view, 81);
       if (paths.length > 80) throw Error('Narrow evaluateAll to 80 visible elements or fewer.');
-      if (method === 'evaluate' && (paths.length !== 1 || nodes.length !== 1)) throw locatorError(view, spec, method, nodes);
+      if (method === 'evaluate' && (paths.length !== 1 || nodes.length !== 1)) {
+        throw locatorError(view, spec, method, nodes, undefined, paths.length > 1 || nodes.length > 1);
+      }
       const projected = inspectElements(nodes);
       if (method === 'evaluate' && !projected.length) throw Error('Select a visible, readable element to evaluate.');
       return projected;
@@ -602,7 +604,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     if (count !== 1) {
       const view = context.current();
       const [, nodes] = await snapshotMatches(found, frame ?? page.mainFrame(), view);
-      throw locatorError(view, spec, method, nodes, arg);
+      throw locatorError(view, spec, method, nodes, arg, count > 1);
     }
     if (method === 'field') return found.evaluate(fieldDetails, undefined, { timeout });
     if (method === 'innerText' || method === 'textContent') return (await found.innerText({ timeout })).slice(0, 11000);

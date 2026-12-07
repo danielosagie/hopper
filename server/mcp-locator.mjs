@@ -35,7 +35,7 @@ export function observedPath(node) {
   }).join('/');
 }
 
-export function locatorError(view, spec, method, matches = [], arg) {
+export function locatorError(view, spec, method, matches = [], arg, ambiguous = matches.length > 1) {
   const query = [...spec].reverse().find(part => ['label', 'text', 'role', 'placeholder'].includes(part.by));
   const term = query?.name ?? query?.value;
   const wanted = targetName(term?.contains?.replace(/^\^|\$$/g, '') ?? term);
@@ -60,10 +60,10 @@ export function locatorError(view, spec, method, matches = [], arg) {
   };
   const candidates = related.slice(0, 6).map(next);
   const exact = ranked.filter(([, entry]) => actionable(entry) && isExact(entry));
-  const command = matches.length > 1 ? 'return await see("full")' : candidates.length && (matches.length || exact.length === 1) ? candidates[0].call :
+  const command = ambiguous ? 'return await see("full")' : candidates.length && (matches.length || exact.length === 1) ? candidates[0].call :
     ranked.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
-  const reason = matches.length > 1 ? 'Ambiguous locator.' : 'Locator has no visible match.';
+  const reason = ambiguous ? 'Ambiguous locator.' : 'Locator has no visible match.';
   return Object.assign(Error(reason + ' Next call: ' + command +
     (candidates.length ? '. Candidates: ' + candidates.slice(0, 3).map(candidate => candidate.hint).join(' | ') : '')),
-    { saw: { candidates, next: command }, retryLocator: matches.length === 0 });
+    { saw: { candidates, next: command }, retryLocator: !ambiguous && matches.length === 0 });
 }

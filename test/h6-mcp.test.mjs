@@ -262,8 +262,9 @@ test('MCP reads, navigates and acts while the guard blocks browser writes', { ti
   const fill = await script('return await page.getByLabel("Full name").fill("Taylor Fixture");');
   assert.equal(fill.isError, undefined, text(fill));
   assert.equal(JSON.parse(text(fill)).result.onPage, 'Taylor Fixture');
-  const latest = text(await call('see', { sessionId }));
-  const nameId = Number(latest.match(/n\d+ (\d+) text Full name/)[1]);
+  const found = await call('execute', { sessionId, code: 'return await find({role:"textbox", text:"Full name", exact:true});' });
+  const nameId = JSON.parse(text(found)).result[0].id;
+  assert.ok(Number.isSafeInteger(nameId));
   const update = JSON.parse(text(await call('act', { sessionId, intents: [{ op: 'fill', id: nameId, value: 'Fictional Taylor' }] })));
   assert.match(update.view, /Full name = Fictional Taylor/);
   assert.equal(update.proof[0].label, 'Full name');
