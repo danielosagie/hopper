@@ -2,7 +2,7 @@ import { mcpDiff, mcpView } from '../src/mcp-view.mjs';
 import { actionOps } from '../src/mcp-ops.mjs';
 import { search } from '../src/page-view.mjs';
 import { accessibility, clean, parents } from '../src/observe.mjs';
-import { actionCandidates, labelError, locatorCall, refOf, snapshotCall, targetHint, targetName, targetProblem, unavailable } from '../src/mcp-targets.mjs';
+import { actionCall, actionCandidates, labelError, locatorCall, refOf, snapshotCall, targetHint, targetName, targetProblem, unavailable } from '../src/mcp-targets.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl, operation } from './engine.mjs';
 import { declaredStep, plainStep } from './perform.mjs';
@@ -116,21 +116,26 @@ export async function interact(session, engine, verb, input, trace) {
     if (session.target.benchmark) await browser.recordVisit(landing);
   }
 
-  function explainCover(backend, label) {
+  function explainCover(backend, label, action, program, node) {
     const view = current();
     const covering = session.observed.nodes.find(node => node.backend === backend);
     const explicit = covering && view.entries.get(refOf(covering));
     const ancestors = covering && [...parents(covering)];
     const dialog = ancestors?.find(node => node.attrs.role === 'dialog' || node.tag === 'dialog' || node.attrs['aria-modal'] === 'true');
     const controls = [...view.entries].filter(([, entry]) => ['button', 'control'].includes(entry.kind));
-    const close = controls.find(([, entry]) => /^(?:close|dismiss|cancel|hide)(?:\b|$)/i.test(clean(entry.label ?? entry.text)) &&
+    const close = controls.find(([, entry]) => !entry.guarded && /^(?:close|dismiss|cancel|hide)(?:\b|$)/i.test(clean(entry.label ?? entry.text)) &&
       [...parents(entry.node)].some(parent => parent === (dialog ?? covering)));
-    const name = explicit ? targetHint(refOf(covering), explicit) :
-      (covering ? refOf(covering) + ' ' : '') + label;
-    const remedy = close ? 'Click ' + targetHint(...close) + '. Next call: await page.getByRef("' + close[0] + '").click().' : dialog ?
-      'Press Escape to close the dialog or use hopper_see to find its dismissal control.' :
-      'Dismiss the overlay or scroll the target away from it, then retry.';
-    return 'Covered by ' + name + '. ' + remedy;
+    const name = explicit ? targetHint(refOf(covering), explicit) : [covering && refOf(covering), label].filter(Boolean).join(' ');
+    const ref = node && refOf(node);
+    const entry = ref && view.entries.get(ref);
+    const candidates = actionCandidates(entry ? [[ref, entry]] : [], action, program, session.runId);
+    const [dismissal] = actionCandidates(close ? [close] : [], { op: 'click' }, program, session.runId);
+    if (dismissal) candidates.unshift(dismissal);
+    const next = dismissal?.call ?? (dialog || !ref ? snapshotCall(program, session.runId) :
+      actionCall({ op: 'scroll' }, ref, program, session.runId));
+    const remedy = dismissal ? 'Click ' + dismissal.hint + ' before retrying.' : dialog ?
+      'Find the dialog dismissal control before retrying.' : 'Move the target clear of the overlay before retrying.';
+    return targetProblem('Covered by ' + name + '. ' + remedy, candidates, next);
   }
 
   async function act(action, scripted = false, step) {
@@ -208,6 +213,7 @@ export async function interact(session, engine, verb, input, trace) {
     if ((ref !== undefined || id !== undefined) && !node) throw unavailable(view, session.mcpTargets, ref, id,
       { action, program: scripted, sessionId: session.runId });
     if (singular && !rebound) await step?.observe(view, node, query);
+    const cover = (backend, label) => explainCover(backend, label, action, scripted, node);
     const reResolved = node?.mcpRebound && (action.ref !== undefined || action.id !== undefined) ?
       { reResolved: { ref: refOf(node), id: node.mcpId, label: control?.label } } : {};
     if (op === 'read' && ref === undefined && !control) {
@@ -222,11 +228,11 @@ export async function interact(session, engine, verb, input, trace) {
       return { ...await browser.richText(node, value, action.suffix), ...reResolved };
     }
     if (op === 'reorder') {
-      return { ...await reorder({ action, node, browser, refresh, current, explainCover }), ...reResolved };
+      return { ...await reorder({ action, node, browser, refresh, current, explainCover: cover }), ...reResolved };
     }
     if (!attached && op === 'choose' && control && !control.commit && customPicker(control, session.entry.family)) {
       const proof = await choosePicker({ browser, field: control, value, controls: () => session.controls,
-        observed: () => session.observed, refresh, explainCover });
+        observed: () => session.observed, refresh, explainCover: cover });
       return actionNeed({ ...proof, ...reResolved }, control.label);
     }
     if (typed.has(op) || op === 'type' && control && ['text', 'textarea', 'textbox'].includes(control.kind)) {
@@ -271,7 +277,7 @@ export async function interact(session, engine, verb, input, trace) {
       throw Error('Select a read-only search control');
     }
     const previous = browser.url();
-    const { landing = benchmarkLanding(previous), ...proof } = await browser.primitive(action, node, explainCover);
+    const { landing = benchmarkLanding(previous), ...proof } = await browser.primitive(action, node, cover);
     await landed(landing);
     return actionNeed({ ...(landing && { url: landing.url, status: landing.status,
       ...(['goto', 'follow', 'back', 'forward'].includes(op) && { verified: true }) }), ...proof, ...reResolved }, label);

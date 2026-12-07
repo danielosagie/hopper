@@ -186,7 +186,8 @@ test('execute reads after acting, proves edits, returns failures, and replays th
     }
     response.end(`<!doctype html><title>Program fixture</title>
       <style>#menu ul {display:none} #menu:hover ul {display:block}
-        #cover {position:relative;width:160px} #cover span {position:absolute;inset:0;z-index:2}</style>
+        #cover, #picker-cover {position:relative;width:160px}
+        #cover span, #picker-cover span {position:absolute;inset:0;z-index:2}</style>
       <main>
       <label>Name <input name="name"></label>
       <label>Date <input type="date"></label>
@@ -199,6 +200,10 @@ test('execute reads after acting, proves edits, returns failures, and replays th
       <button id="socket" onclick="new WebSocket(location.origin.replace('http:', 'ws:') + '/socket')">Connect preview</button>
       <nav id="menu"><span>Reports</span><ul><li><a href="/daily">Daily report</a></li></ul></nav>
       <div id="cover"><button>Covered action</button><span>Overlay</span></div>
+      <div id="picker-cover">
+        <button type="button" role="combobox" aria-label="Covered picker" aria-expanded="false">Choose a value</button>
+        <span>Picker overlay</span>
+      </div>
       <section aria-label="Dispatch"><label>Contact <input></label></section>
       <section aria-label="Intake"><label>Contact <input></label></section>
       <button type="button" onclick="const input = document.querySelector('[name=name]'); input.replaceWith(input.cloneNode())">Refresh roster</button>
@@ -259,6 +264,25 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.match(deep.data.text, /Delegated action.*\[navigate\]/);
   assert.match(deep.data.text, /Color.*\[Blue, Red\]/);
   assert.doesNotMatch(deep.data.text, /\n[^\n]*→ \/daily/);
+  const coveredPicker = await execute({ sessionId: first.sessionId,
+    code: 'await page.act({op:"choose",label:"Covered picker",value:"Ready"})' });
+  assert.equal(coveredPicker.isError, true);
+  assert.match(coveredPicker.error.message, /Covered by.*Picker overlay/);
+  const recovery = coveredPicker.failure.saw;
+  const [picker] = recovery.candidates;
+  assert.match(picker.ref, /^n\d+$/);
+  assert.ok(Number.isSafeInteger(picker.id));
+  assert.deepEqual(recovery.next, 'await page.act(' + JSON.stringify({ op: 'scroll', ref: picker.ref }) + ')');
+  assert.deepEqual(picker.call, 'await page.act(' + JSON.stringify({ op: 'choose', value: 'Ready', ref: picker.ref }) + ')');
+  const scrolled = await execute({ sessionId: first.sessionId, code: recovery.next });
+  assert.equal(scrolled.isError, undefined);
+  assert.equal(scrolled.guard.writesReleased, 0);
+  const coveredLegacy = await call({ name: 'hopper_act', arguments: {
+    sessionId: first.sessionId, op: 'click', label: 'Covered action',
+  } });
+  const coveredLegacyResult = JSON.parse(coveredLegacy.content[0].text);
+  assert.equal(coveredLegacy.isError, true);
+  assert.match(coveredLegacyResult.proof[0].saw.next, /^hopper_act\(\{.*"op":"scroll","ref":"n\d+"/);
   const geometry = await execute({ sessionId: first.sessionId, code:
     'const [canvas] = await find({role:"canvas"}); const bounds = await box(canvas); const pixels = await canvasPixels(canvas, {width:2,height:2}); const className = await page.locator("canvas").getAttribute("class"); return {width:bounds.width, rgba:pixels.rgba.slice(0,4), className};' });
   assert.deepEqual(geometry.result, { width: 2, rgba: [0, 255, 0, 255], className: 'paint' });

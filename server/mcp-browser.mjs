@@ -192,9 +192,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       const covering = await root.send('DOM.getNodeForLocation', {
         x: Math.round(point.x), y: Math.round(point.y), includeUserAgentShadowDOM: true,
       }).catch(() => null);
-      const hint = explainCover?.(covering?.backendNodeId, state.label) ??
-        'Covered by ' + state.label + '. Dismiss the overlay or scroll the target into view.';
-      throw Error(hint);
+      throw explainCover?.(covering?.backendNodeId, state.label) ??
+        Error('Covered by ' + state.label + '. Dismiss the overlay or scroll the target into view.');
     }
   }
 
