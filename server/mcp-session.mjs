@@ -252,9 +252,6 @@ export async function interact(session, engine, verb, input, trace) {
         ...(resolved === 'upload' && { key: uploadKey }) }], undefined, { interactive: true });
       const { diff, timing, ...proof } = receipt;
       if (proof.error) return { ...proof, ...reResolved, verified: false };
-      if (op === 'upload' && proof.file?.inputRetained && proof.file.files?.length === 1 && proof.file.files[0].name === asked) {
-        return { ...proof, ...reResolved, verified: true, verification: 'local file selection' };
-      }
       return { ...proof, ...reResolved };
     }
     if (op === 'click' && node && !session.target.benchmark && !attached) {

@@ -88,9 +88,9 @@ The worker installs its own scripts, target attachments and Fetch settings befor
 | DOMSnapshot.captureSnapshot, DOM.resolveNode, DOMDebugger.getEventListeners | Describe form controls, resolve the observed nodes and distinguish native controls from controls with handlers. The worker batches node resolution with listener inspection or one allowlisted read or dispatch. |
 | Page.createIsolatedWorld | Use browser-native DOM operations when checking and dispatching a field action. The worker pins the world name. |
 | Runtime.evaluate | Run fixed read-only expressions for page readiness, the account and challenge gate, the current URL and the final audit. |
-| Runtime.callFunctionOn | Run fixed functions for field dispatch, read-back, picker state and file proof. The worker installs the tab block before any write-capable function. |
+| Runtime.callFunctionOn | Run fixed functions for field dispatch, read-back, picker state and file proof. Attached uploads use this path to set an approved file from bytes. The worker installs the tab block before any write-capable function. |
 | Input.dispatchKeyEvent | Open or close a picker with Arrow Down or Escape after the tab has been blocked. |
-| DOM.setFileInputFiles | Select one of two fixture paths under the pinned folder after the tab has been blocked. Pair with a fixture directory whose files you control. |
+| DOM.setFileInputFiles | Select one of two fixture paths in a dedicated profile after the tab has been blocked. Pair with a fixture directory whose files you control. |
 | Runtime.releaseObject, Runtime.releaseObjectGroup | Release temporary handles used for snapshots and dispatch. |
 | Page.getLayoutMetrics, Page.captureScreenshot | Record the viewport as local proof. For an approval fixture, use the document dimensions to capture the full page. |
 | Fetch.continueRequest, Fetch.continueResponse, Fetch.fulfillRequest, Fetch.failRequest | Resolve requests that the worker has actually paused. The worker reconstructs allowed commands, strips response headers and only accepts fixture bodies for the entry document. A tab-wide DNR block prevents requests from reaching CDP. |

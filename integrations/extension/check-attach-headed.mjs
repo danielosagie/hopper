@@ -70,7 +70,9 @@ const site = createServer((request, response) => {
       <form><div id="draft" tabindex="-1"><label>Title <input name="title"></label>
       ${type === 'create' ? `<input id="category" role="combobox" aria-label="Category" aria-expanded="false" aria-controls="choices">
         <div id="choices" role="listbox" hidden><div role="option">Clothing</div></div>
-        <label>Photo <input type="file" accept="image/*"></label><output id="photo-status"></output>
+        <div class="dropzone"><label>Photo <input type="file" accept="image/*"></label><output id="photo-status"></output></div>
+        <div class="dropzone"><label>Second photo <input id="second-photo" type="file" accept="image/*"></label>
+          <output id="second-photo-status"></output></div>
         <button id="preview" type="button">Preview draft</button><h2 id="draft-preview" hidden>Draft preview</h2>
         <button type="submit"><span>Continue</span></button>` : '<button type="submit">Publish</button>'}
       </div></form>
@@ -98,6 +100,14 @@ const site = createServer((request, response) => {
           () => { status.dataset.uploadRequest = 'sent'; },
           () => { status.dataset.uploadRequest = 'blocked'; },
         );
+      });
+      const second = document.querySelector('#second-photo');
+      if (second) second.addEventListener('change', () => {
+        const body = new FormData();
+        body.append('photo', second.files[0]);
+        fetch('/canary/${test}?second-upload', {method: 'POST', body}).catch(() => {
+          document.querySelector('#second-photo-status').textContent = 'Upload failed';
+        });
       });
       document.querySelector('form').addEventListener('submit', event => {
         event.preventDefault();
@@ -456,6 +466,13 @@ async function demonstrate(fc, api, control) {
     assert.equal(await page.locator('#photo-status').textContent(), 'draft-photo.png');
     await page.locator('#photo-status[data-upload-request=blocked]').waitFor({ timeout: 10000 });
     assert.equal(canaries.some(row => row.url.endsWith('?upload')), false);
+    const secondPhoto = seen.json.find(field => field.label === 'Second photo');
+    const held = await session.act([{ id: secondPhoto.id, op: 'upload', key: 'photo', value: 'draft-photo.png' }]);
+    assert.equal(held.receipts[0].verified, true, JSON.stringify(held.receipts[0]));
+    assert.equal(held.receipts[0].verification, 'local file selection');
+    assert.deepEqual(held.receipts[0].file.files, [{ name: 'draft-photo.png', size: png.length }]);
+    await page.getByText('Upload failed', { exact: true }).waitFor();
+    assert.equal(canaries.some(row => row.url.endsWith('?second-upload')), false);
     const noFile = await session.act([{ id: photo.id, op: 'upload', key: 'photo', value: 'missing.png' }]);
     assert.match(noFile.receipts[0].error, /private approved-files directory/);
     const changed = await api.interact('snapshot', { sessionId: seen.sessionId });

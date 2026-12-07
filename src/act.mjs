@@ -11,6 +11,7 @@ import { pause } from './timing.mjs';
 
 const fixtures = new URL('../fixtures', import.meta.url);
 const word = value => clean(value).toLowerCase().replace(/[’]/g, "'");
+const pathParts = value => typeof value === 'string' ? value.split(/\s*[>›]\s*/).map(clean).filter(Boolean) : [];
 
 const cssClass = node => node?.attrs.class ?? '';
 const signature = control => [...parents(control.node)].slice(0, 4).map(cssClass).join(' ');
@@ -143,6 +144,29 @@ function optionStyle(option) {
   return 'popup controls';
 }
 
+function optionInGroup({ node, popup }, path) {
+  for (let branch = node; branch.parent && branch.parent !== popup; branch = branch.parent) {
+    const group = branch.parent;
+    const headings = group.children.filter(child =>
+      child.index < branch.index && child.visible && child.attrs.role !== 'option' && child.type === 1);
+    const labels = [...headings.map(heading => textOf(heading)), group.attrs.role === 'group' && group.attrs['aria-label']];
+    if (labels.some(label => {
+      const parts = pathParts(label);
+      return parts.length === path.length && parts.every((part, index) => word(part) === word(path[index]));
+    })) return true;
+  }
+  return false;
+}
+
+function categoryReadBack(path, value) {
+  const shown = pathParts(word(value));
+  const expected = path.map(word);
+  if (shown.length < 2 || shown[0] !== expected[0] || shown.at(-1) !== expected.at(-1)) return false;
+  let at = 0;
+  for (const part of expected) if (shown[at] === part) at++;
+  return at === shown.length;
+}
+
 export class Actor {
   constructor(entry, recipes, refresh) {
     this.entry = entry;
@@ -186,7 +210,10 @@ export class Actor {
         selected = await selectDryFile(target, path);
       }
       const { events: fileEvents, ...file } = selected;
-      return { op, onPage: file.files.map(item => item.name), verified: file.state === 'selected-not-sent', file, fileEvents };
+      const held = Boolean(this.entry.readAttachedFile && file.inputRetained);
+      const verified = file.state === 'selected-not-sent' || held;
+      return { op, onPage: file.files.map(item => item.name), verified, file, fileEvents,
+        ...(held && file.state === 'unproven' && { verification: 'local file selection' }) };
     } else if (op === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');
       const widget = /flatpickr/.test(cssClass(target)) ? 'flatpickr' :
@@ -228,7 +255,9 @@ export class Actor {
       target.attrs['aria-expanded'] === 'false' && display?.length === 2 && word(display[0]) === word(field.label) ?
       display[1] : onPage;
     const proofKey = key === 'value' && /^price$/i.test(field.label) ? 'price' : key;
-    const verified = matches(proofKey, applied, pickerValue, family, this.entry.company) ||
+    const verified = recipe?.selectedPath ? categoryReadBack(recipe.selectedPath, pickerValue) &&
+      (await this.refresh()).some(control => control.key === field.key && !control.expanded) :
+      matches(proofKey, applied, pickerValue, family, this.entry.company) ||
       sourceDetail !== undefined && /^other$/i.test(onPage) ||
       key === 'city' && matches('location', cityLocation(applied, this.data), onPage, family);
     return { op, onPage: sourceDetail === undefined ? onPage : { option: onPage, detail: sourceDetail }, verified, recipe };
@@ -338,11 +367,16 @@ export class Actor {
       current = await live();
       options = fresh(current);
     };
-    const path = key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
+    const categoryPath = key === 'category' || /^category$/i.test(clean(field.label)) ? pathParts(value) : [];
+    const grouped = family !== 'Poshmark' && categoryPath.length > 1;
+    const path = grouped ? [categoryPath.at(-1)] : key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     const completeLocation = key === 'city' && cityLocation(value, this.data);
-    const pick = (candidates, part) => field.taskExactOption ? candidates.find(option => option.label === part) :
-      best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
-      (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
+    const pick = (candidates, part) => {
+      if (grouped) candidates = candidates.filter(option => optionInGroup(option, categoryPath.slice(0, -1)));
+      return field.taskExactOption ? candidates.find(option => option.label === part) :
+        best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
+        (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
+    };
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || greenhouseLocation;
       const clear = geoPicker && await this.recordOptionQuery?.(query);
@@ -426,6 +460,6 @@ export class Actor {
         options = fresh(current);
       }
     }
-    return recipe;
+    return grouped ? { ...recipe, selectedPath: categoryPath } : recipe;
   }
 }

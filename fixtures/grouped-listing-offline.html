@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Marketplace listing fixture</title>
+<main tabindex="-1">
+  <h1>List an item</h1>
+  <form action="/publish" method="post">
+    <label for="category">Category</label>
+    <input id="category" role="combobox" aria-expanded="false" aria-controls="categories" autocomplete="off">
+    <div id="categories" role="listbox" aria-label="Category" hidden></div>
+    <div id="size-field" hidden>
+      <label for="size">Size</label>
+      <select id="size"><option value="">Select a size</option><option>W32</option><option>W34</option></select>
+    </div>
+    <label for="brand">Brand</label>
+    <input id="brand" role="combobox" aria-expanded="false" aria-controls="brands" autocomplete="off">
+    <div id="brands" role="listbox" aria-label="Brand" hidden></div>
+    <label for="color">Color</label>
+    <div>
+      <span id="selected-color"></span>
+      <input id="color" role="combobox" aria-expanded="false" aria-controls="colors">
+      <div id="colors" role="listbox" hidden>
+        <div role="option" aria-selected="false">Blue</div>
+      </div>
+    </div>
+    <button type="submit">Continue</button>
+  </form>
+</main>
+<script>
+  const size = document.querySelector('#size-field');
+  function picker(id, listId, groups, onSelect = () => {}) {
+    const input = document.getElementById(id);
+    const list = document.getElementById(listId);
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    };
+    const show = () => {
+      list.replaceChildren();
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      const query = input.value.toLowerCase();
+      for (const [heading, choices] of groups) {
+        const options = choices.filter(choice => choice.toLowerCase().includes(query));
+        if (!options.length) continue;
+        const group = document.createElement('div');
+        if (heading) {
+          const caption = document.createElement('div');
+          caption.textContent = heading;
+          group.append(caption);
+        }
+        for (const choice of options) {
+          const option = document.createElement('div');
+          option.setAttribute('role', 'option');
+          option.textContent = choice;
+          option.onclick = () => {
+            input.value = heading ? heading.split(' > ')[0] + ' > ' + choice : choice;
+            onSelect(heading);
+            close();
+          };
+          group.append(option);
+        }
+        list.append(group);
+      }
+    };
+    input.addEventListener('click', () => list.hidden ? show() : close());
+    input.addEventListener('input', show);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape') close();
+    });
+  }
+  picker('category', 'categories', [
+    ['WOMEN > BOTTOMS', ['Jeans', 'Shorts']],
+    ['MEN > BOTTOMS', ['Jeans', 'Shorts']],
+    ['KIDS > BOTTOMS', ['Jeans']],
+  ], heading => { size.hidden = heading !== 'MEN > BOTTOMS'; });
+  picker('brand', 'brands', [['', ["Levi's", 'Livid', 'Other']]]);
+
+  const color = document.querySelector('#color');
+  const colors = document.querySelector('#colors');
+  color.addEventListener('click', () => {
+    colors.hidden = !colors.hidden;
+    color.setAttribute('aria-expanded', String(!colors.hidden));
+  });
+  colors.firstElementChild.addEventListener('click', () => {
+    const chip = document.querySelector('#selected-color');
+    chip.innerHTML = '<span>Blue</span><button type="button" aria-label="Remove Blue">✕</button>';
+    chip.querySelector('button').addEventListener('click', () => chip.replaceChildren());
+  });
+</script>
+</html>

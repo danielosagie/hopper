@@ -177,6 +177,16 @@ export function readControl() {
     const country = /^Select country calling code:\s*(.+)$/i.exec(el.getAttribute('aria-label') ?? '')?.[1];
     if (country) return country;
   }
+  if (el.matches('input[role=combobox]') && el.parentElement?.querySelectorAll('[role=combobox]').length === 1) {
+    const selected = [...el.parentElement.querySelectorAll('button[aria-label]')].flatMap(button => {
+      const label = /^Remove\s+(.+)$/i.exec(button.getAttribute('aria-label'))?.[1].trim();
+      if (!label || !button.getClientRects().length || button.closest('[role=listbox],[role=menu]')) return [];
+      const text = [...button.parentElement.childNodes].filter(node => node !== button)
+        .map(node => node.nodeType === 1 ? node.innerText : node.textContent).join(' ').replace(/\s+/g, ' ').trim();
+      return text === label ? [text] : [];
+    });
+    if (selected.length) return selected.join(' | ');
+  }
   if (typeof el.value === 'string') return el.value;
   if (el.isContentEditable) return el.innerText;
   const child = [...el.children].map(node => node.innerText?.trim()).filter(Boolean);
