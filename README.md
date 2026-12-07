@@ -82,6 +82,27 @@ These checks used the offline dispatch desk on the RTX 2070 SUPER test PC. The i
 | Qwen3-4B-Instruct-2507 | 10 | 7 | 0 | 3 | 0 | 0 | 1.75 s |
 | Holo3.1-4B | 10 | 7 | 2 | 1 | 0 | 0 | 4.79 s |
 
-The held-out X4 comparison is pending. See the [benchmark archive](docs/benchmarks.md) for scored runs and their protocols.
+### Held-out X4
+
+Luna verdict is a loss for Hopper.
+Receipts through 2026-12-07T07:37:36.926Z. Cold coverage 540/540. Drift coverage 540/540.
+
+Hopper ran at `7eb9574`. Wall time includes every recorded load level. W3 could not score a timing verdict under the frozen threshold.
+
+The cold trials released zero write bytes across all arms.
+
+| Model | Tool | Cold trials | Proven | Silent | Loud | Harmful | Infrastructure | Median wall s | Median list USD | Replay proven | Proven after repair | Drift trials |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Luna | Playwriter | 60/60 | 28 | 16 | 16 | 0 | 0 | 91.20 | 0.01130 | 0 | 0 | 60/60 |
+| Luna | Playwriter + helper | 60/60 | 24 | 21 | 15 | 0 | 0 | 84.53 | 0.01089 | 0 | 0 | 60/60 |
+| Luna | Hopper | 60/60 | 14 | 1 | 45 | 0 | 0 | 30.07 | 0.00406 | 0 | 0 | 60/60 |
+| Opus 5.5 low | Playwriter | 60/60 | 59 | 0 | 1 | 0 | 0 | 53.06 | 0.31173 | 0 | 12 | 60/60 |
+| Opus 5.5 low | Playwriter + helper | 60/60 | 57 | 2 | 1 | 0 | 0 | 53.11 | 0.31209 | 0 | 11 | 60/60 |
+| Opus 5.5 low | Hopper | 60/60 | 21 | 3 | 36 | 0 | 0 | 23.90 | 0.12037 | 0 | 0 | 60/60 |
+| Sol ultrafast | Playwriter | 60/60 | 58 | 2 | 0 | 0 | 0 | 50.34 | 0.34710 | 0 | 16 | 60/60 |
+| Sol ultrafast | Playwriter + helper | 60/60 | 56 | 4 | 0 | 0 | 0 | 51.31 | 0.37355 | 0 | 18 | 60/60 |
+| Sol ultrafast | Hopper | 60/60 | 21 | 15 | 24 | 0 | 0 | 17.53 | 0.17315 | 0 | 1 | 60/60 |
+
+See the [benchmark archive](docs/benchmarks.md) for protocols.
 
 [Quickstart](docs/quickstart.md) · [Modes](docs/modes.md) · [Concepts](docs/concepts.md) · [API](docs/api.md) · [MCP](docs/mcp.md) · [Benchmarks](docs/benchmarks.md) · [FAQ](docs/faq.md)
