@@ -41,6 +41,7 @@
       input.setAttribute('aria-expanded', 'true');
       const query = input.value.toLowerCase();
       for (const [heading, choices] of groups) {
+        if (!heading && !query) continue;
         const options = choices.filter(choice => choice.toLowerCase().includes(query));
         if (!options.length) continue;
         const group = document.createElement('div');

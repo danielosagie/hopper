@@ -11,12 +11,15 @@ test('a grouped listing picker verifies the chosen path, dependent size and colo
   const directory = await mkdtemp(join(tmpdir(), 'hopper-listing-'));
   const url = 'https://fixture.invalid/marketplace-listing';
   const html = await readFile(new URL('../fixtures/grouped-listing-offline.html', import.meta.url), 'utf8');
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  const server = await startServer({ directory, port: 0, migrate: false,
+  let server;
+  t.after(async () => {
+    await server?.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  server = await startServer({ directory, port: 0, migrate: false,
     browser: () => playwrightBrowser({ startupTimeout: 90000 }),
     resolveEntry: url => ({ url, html, family: 'public' }),
   });
-  t.after(() => server.close());
   const api = createClient({ baseUrl: server.url, token: (await readFile(server.tokenPath, 'utf8')).trim() });
   const session = await api.session(url);
   const find = (view, label) => view.json.find(field => field.label === label && field.visible && field.kind === 'dropdown');
@@ -35,7 +38,9 @@ test('a grouped listing picker verifies the chosen path, dependent size and colo
   assert.equal(selected.verified, true, JSON.stringify(selected));
   assert.equal(selected.onPage, 'MEN > Jeans');
   const size = find((await session.view()).view, 'Size');
-  assert.equal((await choose(size, 'W32')).verified, true);
+  const selectedSize = await choose(size, 'W32');
+  assert.equal(selectedSize.verified, true);
+  assert.equal(selectedSize.onPage, 'W32');
   const brand = find((await session.view()).view, 'Brand');
   const selectedBrand = await choose(brand, "Levi's");
   assert.equal(selectedBrand.verified, true);
