@@ -49,6 +49,9 @@ test('a grouped listing picker verifies the chosen path, dependent size and colo
   const selectedColor = await choose(color, 'Blue');
   assert.equal(selectedColor.verified, true);
   assert.equal(selectedColor.onPage, 'Blue');
+  const flatCategory = await choose(category, 'Accessories > Hats');
+  assert.equal(flatCategory.verified, true);
+  assert.equal(flatCategory.onPage, 'Accessories > Hats');
 
   await session.close();
   assert.equal((await api.runs.get(session.id)).safety.writesReleased, 0);

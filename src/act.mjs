@@ -371,12 +371,11 @@ export class Actor {
     const grouped = family !== 'Poshmark' && categoryPath.length > 1;
     const path = grouped ? [categoryPath.at(-1)] : key === 'category' && family === 'Poshmark' ? value.split(' > ') : [value];
     const completeLocation = key === 'city' && cityLocation(value, this.data);
-    const pick = (candidates, part) => {
-      if (grouped) candidates = candidates.filter(option => optionInGroup(option, categoryPath.slice(0, -1)));
-      return field.taskExactOption ? candidates.find(option => option.label === part) :
-        best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
-        (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
-    };
+    const match = (candidates, part) => field.taskExactOption ? candidates.find(option => option.label === part) :
+      best(candidates, categoryDialog && candidates.some(c => dropdownMenu(c.popup)) ? 'category' : key, part, this.entry) ??
+      (completeLocation ? best(candidates, 'location', completeLocation, this.entry) : undefined);
+    const pick = (candidates, part) => grouped ? match(candidates, value) ??
+      match(candidates.filter(option => optionInGroup(option, categoryPath.slice(0, -1))), part) : match(candidates, part);
     const searchFor = async (node, query) => {
       const geoPicker = leverLocation && ['city', 'location'].includes(key) || greenhouseLocation;
       const clear = geoPicker && await this.recordOptionQuery?.(query);
@@ -406,6 +405,15 @@ export class Actor {
       } else if (!option && !options.length && (flyout || current.find(c => c.key === field.key)?.expanded)) {
         await wait(field.node, options);
         option = pick(options, part);
+      }
+      if (!option && grouped && search) {
+        for (const query of new Set([value.slice(0, 8).trimEnd(), value])) {
+          if (trace.searches.includes(query)) continue;
+          trace.searches.push(query);
+          await searchFor(search.node, query);
+          option = pick(options, part);
+          if (option) break;
+        }
       }
       if (!option && this.nativePickerClicks && key === 'country' &&
           /^country-select-input-/.test(field.node.attrs.id ?? '') && options.length) {
