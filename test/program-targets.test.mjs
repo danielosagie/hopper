@@ -26,6 +26,28 @@ test('position alone cannot distinguish equivalent targets', () => {
   });
 });
 
+test('saved labels match nested visible label text after the view deduplicates controls', () => {
+  function labels() {
+    const view = buttons('', '');
+    for (const [index, node] of [...view.nodes.values()].entries()) {
+      node.tag = 'label';
+      node.programAccessibility.role = 'LabelText';
+      node.children.push({ type: 1, tag: 'span', children: [
+        { type: 3, text: index === 0 ? 'Safety briefing' : 'Escort', visible: true },
+      ] });
+    }
+    return view;
+  }
+
+  const original = labels();
+  original.entries.set('n10', { label: 'Safety briefing' });
+  const expected = describeTarget(original, original.nodes.get('n10'));
+  assert.equal(expected.label, 'Safety briefing');
+  const revised = labels();
+  assert.equal(replayTarget(revised, expected).node, revised.nodes.get('n10'));
+  assert.equal(replayTarget(original, describeTarget(revised, revised.nodes.get('n10'))).node, original.nodes.get('n10'));
+});
+
 test('a button in another section cannot take over a saved action by keeping its old name', () => {
   function sections(intake, archive, archiveFirst = false) {
     const view = buttons(intake, archive);

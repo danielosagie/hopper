@@ -104,9 +104,10 @@ export function describeTarget(view, node) {
     if (context.length >= 4) break;
   }
   const accessibleRole = node.programAccessibility?.role || role;
-  // Direct text identifies labels and read panels with an empty AX name.
-  // Descendant text can include the record value the program will read later.
-  const visibleText = !name && !label && usesVisibleText(accessibleRole) && clip(textOf(node, 1));
+  // Labels can wrap their text in spans. For generic read panels, descendant
+  // text can include the record value the program will read later.
+  const visibleText = !name && !label && usesVisibleText(accessibleRole) &&
+    clip(textOf(node, accessibleRole === 'LabelText' ? 5 : 1));
   const field = accessibleRole === 'generic' && fieldContext(node);
   return { role: accessibleRole, name, label, headings: headingsNear(node), position, tag, context,
     frame: node.frameSlot ?? '0:0', path: observedPath(node), identity,
@@ -139,8 +140,10 @@ function similarity(left, right) {
 function score(saved, candidate) {
   const name = similarity(normalize(saved.name), normalize(candidate.name));
   const label = similarity(normalize(saved.label), normalize(candidate.label));
-  const visibleText = similarity(normalize(saved.visibleText),
-    normalize(candidate.visibleText || candidate.name || candidate.label));
+  const visibleText = Math.max(
+    similarity(normalize(saved.visibleText), normalize(candidate.visibleText || candidate.name || candidate.label)),
+    similarity(normalize(saved.name || saved.label), normalize(candidate.visibleText)),
+  );
   const nearby = saved.headings.filter(heading => candidate.headings.some(other => normalize(heading) === normalize(other))).length;
   const anchors = ['id', 'name', 'data-testid'].filter(key =>
     saved.identity[key] && saved.identity[key] === candidate.identity[key]).length;
