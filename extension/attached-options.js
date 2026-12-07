@@ -16,7 +16,8 @@ export function attachedOptionReader(win, requestName, resultName) {
     else pending.get(id)?.(result);
   } });
   return (input, init) => {
-    if (win.performance.now() >= until || pending.size >= 8) return;
+    if (win.performance.now() >= until || pending.size >= 8 || init?.body != null || input?.body != null ||
+        String(init?.method ?? input?.method ?? 'GET').toUpperCase() !== 'GET') return;
     let request;
     try { request = new Request(input, init); }
     catch { return; }
