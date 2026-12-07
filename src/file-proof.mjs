@@ -9,8 +9,9 @@ export { installFileProof } from '../extension/file-policy.js';
 
 export async function selectDryFile(node, path) {
   const { size } = await stat(path);
-  return proveFileSelection(node, basename(path), size, () =>
+  const { selectionObserved, ...proof } = await proveFileSelection(node, basename(path), size, () =>
     node.session.send('DOM.setFileInputFiles', { backendNodeId: node.backend, files: [path] }));
+  return proof;
 }
 
 export function selectAttachedFile(node, name, bytes) {

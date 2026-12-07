@@ -28,9 +28,9 @@ Each run used one snapshot and three execute calls. Total calls include reading 
 
 The base already had fixes for reading the exact attached draft URL, running execute on that lease, ignoring unrelated wrapper text in the commit check, and transferring approved files to Windows Chrome as bytes. I verified those paths in the attachment rehearsal and on Depop. The lane adds grouped category matching, visible selection-chip read-back, and event-time file proof for inputs the page clears. Hopper uses the same proof for typed intents and execute.
 
-The offline listing fixture covers ambiguous category results, a shortened selected breadcrumb, a brand typeahead, dependent W32 sizing, and a color chip. The attachment regression includes a photo dropzone that clears its input after a blocked upload. [File reset proof](dp-runs/file-selection-reset.json)
+The offline listing fixture covers ambiguous category results, a shortened selected breadcrumb, a literal full category label, a brand typeahead, dependent W32 sizing, and a color chip. The attachment regression includes a photo dropzone that clears its input after a blocked upload. [File reset proof](dp-runs/file-selection-reset.json)
 
-The scratch attachment rehearsal passed before the upload-reset case was added. Later full rehearsal attempts timed out during Chromium startup or setup. The focused file reset check passed against the final code, and both live runs confirmed the same reset behavior.
+The scratch attachment rehearsal passed before the upload-reset case was added. Later full rehearsal attempts timed out during Chromium startup or setup. The focused file reset check passed, and both live runs confirmed the same reset behavior. The live receipts precede the fallback for full category labels and the dry-file proof parity fix. The focused listing and adapter tests pass with both follow-ups.
 
 Depop's help describes dependent listing attributes and a downloadable CSV template in Bulk Listing. [Listing on web](https://depophelp.zendesk.com/hc/en-gb/articles/8608273715217-Listing-on-web) · [How to list an item](https://depophelp.zendesk.com/hc/en-gb/articles/360032716413-How-to-list-an-item)
 
