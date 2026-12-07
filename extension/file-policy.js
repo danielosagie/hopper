@@ -30,12 +30,16 @@ export function installFileProof() {
   const byToken = new Map();
   let next = 0;
   const readFiles = input => [...input.files].map(({ name, size }) => ({ name, size }));
+  const exact = (files, name, size) => files?.length === 1 && files[0].name === name && files[0].size === size;
   const capture = event => {
     const input = event.composedPath()[0];
     const seen = byInput.get(input);
     if (!seen) return;
     const files = readFiles(input);
-    if (files.length) seen.files ??= files;
+    if (exact(files, seen.name, seen.size)) {
+      seen.files = files;
+      seen.selectionObserved = true;
+    } else if (files.length) seen.files ??= files;
     seen.events.add(event.type);
     seen.sample?.();
   };
@@ -77,11 +81,11 @@ export function installFileProof() {
         });
       };
       const baseline = new Map(scopes.map(node => [node, new Set(evidence(node).map(row => JSON.stringify(row)))]));
-      const exact = files => files?.length === 1 && files[0].name === name && files[0].size === size;
+      const matches = files => exact(files, name, size);
       const sample = () => {
         const current = readFiles(input);
         if (current.length) seen.files ??= current;
-        if (!exact(seen.files)) return;
+        if (!matches(seen.files)) return;
         const after = scopes.filter(node => node.isConnected &&
           [...node.querySelectorAll('input[type=file]')].length <= 1)
           .flatMap(node => evidence(node).filter(row => !baseline.get(node).has(JSON.stringify(row))))
@@ -96,23 +100,24 @@ export function installFileProof() {
       input.addEventListener('input', capture, true);
       input.addEventListener('change', capture, true);
       byInput.set(input, seen);
-      byToken.set(token, { seen, sample, observer, exact });
+      byToken.set(token, { seen, sample, observer, matches });
       return token;
     },
     async finish(token) {
-      const { seen, sample, observer, exact } = byToken.get(token);
+      const { seen, sample, observer, matches } = byToken.get(token);
       try {
         sample();
         if (!seen.ui) await new Promise(resolve => {
           const timeout = setTimeout(resolve, 240);
           seen.done = () => { clearTimeout(timeout); resolve(); };
         });
-        const verified = exact(seen.files) && Boolean(seen.ui);
-        const held = seen.input.isConnected && exact(readFiles(seen.input));
+        const verified = matches(seen.files) && Boolean(seen.ui);
+        const held = seen.input.isConnected && matches(readFiles(seen.input));
         return { state: verified ? 'selected-not-sent' : 'unproven',
           level: verified ? 'site-shown' : held ? 'held' : undefined,
           expected: { name: seen.name, size: seen.size }, files: seen.files ?? [], ui: seen.ui,
-          inputRetained: held, replaced: !seen.input.isConnected, events: [...seen.events], dropZone: seen.dropZone };
+          inputRetained: held, selectionObserved: Boolean(seen.selectionObserved),
+          replaced: !seen.input.isConnected, events: [...seen.events], dropZone: seen.dropZone };
       } finally {
         observer.disconnect();
         seen.input.removeEventListener('input', capture, true);

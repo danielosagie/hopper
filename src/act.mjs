@@ -210,10 +210,10 @@ export class Actor {
         selected = await selectDryFile(target, path);
       }
       const { events: fileEvents, ...file } = selected;
-      const held = Boolean(this.entry.readAttachedFile && file.inputRetained);
-      const verified = file.state === 'selected-not-sent' || held;
+      const localSelection = Boolean(this.entry.readAttachedFile && (file.inputRetained || file.selectionObserved));
+      const verified = file.state === 'selected-not-sent' || localSelection;
       return { op, onPage: file.files.map(item => item.name), verified, file, fileEvents,
-        ...(held && file.state === 'unproven' && { verification: 'local file selection' }) };
+        ...(localSelection && file.state === 'unproven' && { verification: 'local file selection' }) };
     } else if (op === 'date') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('Expected a calendar date in YYYY-MM-DD');
       const widget = /flatpickr/.test(cssClass(target)) ? 'flatpickr' :

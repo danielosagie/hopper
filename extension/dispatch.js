@@ -180,7 +180,8 @@ export function readControl() {
   if (el.matches('input[role=combobox]') && el.parentElement?.querySelectorAll('[role=combobox]').length === 1) {
     const selected = [...el.parentElement.querySelectorAll('button[aria-label]')].flatMap(button => {
       const label = /^Remove\s+(.+)$/i.exec(button.getAttribute('aria-label'))?.[1].trim();
-      if (!label || !button.getClientRects().length || button.closest('[role=listbox],[role=menu]')) return [];
+      if (!label || !button.getClientRects().length || !button.checkVisibility({ visibilityProperty: true }) ||
+          button.closest('[role=listbox],[role=menu]')) return [];
       const text = [...button.parentElement.childNodes].filter(node => node !== button)
         .map(node => node.nodeType === 1 ? node.innerText : node.textContent).join(' ').replace(/\s+/g, ' ').trim();
       return text === label ? [text] : [];

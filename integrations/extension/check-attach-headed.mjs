@@ -106,6 +106,7 @@ const site = createServer((request, response) => {
         const body = new FormData();
         body.append('photo', second.files[0]);
         fetch('/canary/${test}?second-upload', {method: 'POST', body}).catch(() => {
+          second.value = '';
           document.querySelector('#second-photo-status').textContent = 'Upload failed';
         });
       });
@@ -467,10 +468,14 @@ async function demonstrate(fc, api, control) {
     await page.locator('#photo-status[data-upload-request=blocked]').waitFor({ timeout: 10000 });
     assert.equal(canaries.some(row => row.url.endsWith('?upload')), false);
     const secondPhoto = seen.json.find(field => field.label === 'Second photo');
-    const held = await session.act([{ id: secondPhoto.id, op: 'upload', key: 'photo', value: 'draft-photo.png' }]);
-    assert.equal(held.receipts[0].verified, true, JSON.stringify(held.receipts[0]));
-    assert.equal(held.receipts[0].verification, 'local file selection');
-    assert.deepEqual(held.receipts[0].file.files, [{ name: 'draft-photo.png', size: png.length }]);
+    const selected = await session.act([{ id: secondPhoto.id, op: 'upload', key: 'photo', value: 'draft-photo.png' }]);
+    const localPhoto = selected.receipts[0];
+    assert.equal(localPhoto.verified, true, JSON.stringify(localPhoto));
+    assert.equal(localPhoto.verification, 'local file selection');
+    assert.deepEqual(localPhoto.file.files, [{ name: 'draft-photo.png', size: png.length }]);
+    assert.equal(localPhoto.file.inputRetained, false);
+    assert.equal(localPhoto.file.selectionObserved, true);
+    assert.deepEqual(localPhoto.fileEvents, ['input', 'change']);
     await page.getByText('Upload failed', { exact: true }).waitFor();
     assert.equal(canaries.some(row => row.url.endsWith('?second-upload')), false);
     const noFile = await session.act([{ id: photo.id, op: 'upload', key: 'photo', value: 'missing.png' }]);
