@@ -266,9 +266,13 @@ export async function executeProgram({ code, browser, current, refresh, controls
       statement.row.operations.filter(operation => operation.run === statement.run).length].join('.');
     const targetKey = part => key && (part ? key + '.' + part : key);
     const operation = { op: action, ...(statement && { run: statement.run }) };
+    // In a text visibility assertion, the text match is part of the proof.
+    const textAssertion = name === 'assertLocator' && ['toBeVisible', 'toBeHidden'].includes(action) &&
+      args[0].findLast(part => !['nth', 'filter'].includes(part.by))?.by === 'text';
     const step = {
       key,
-      resolve: (view, query, part, frame, scope) => resolveTarget(targetKey(part), view, query, statement, frame, scope),
+      resolve: (view, query, part, frame, scope) => textAssertion ? undefined :
+        resolveTarget(targetKey(part), view, query, statement, frame, scope),
       observe: (view, node, query, part) => observeTarget(targetKey(part), view, node, query, mutationValue(name, args)),
     };
     statement?.row.operations.push(operation);

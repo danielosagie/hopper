@@ -88,6 +88,31 @@ test('an unresolved replay step cannot be ignored by catching its error', async 
   assert.deepEqual(failed.failed.candidates.map(item => item.name), ['Inspect', 'Continue']);
 });
 
+test('replay still checks the literal text of a visibility assertion', async () => {
+  function run(name, savedTargets) {
+    const view = buttons(name);
+    const node = view.nodes.get('n10');
+    node.tag = 'p';
+    node.programAccessibility.role = 'generic';
+    const code = 'await expect(page.getByText("9 matching items").filter({hasText:"matching"}).first()).toBeVisible(); return true;';
+    const browser = { url: () => 'http://fixture.invalid/', viewport: () => undefined };
+    return executeProgram({ code, browser, current: () => view, savedTargets, audit: async () => {},
+      scriptCall: async (_command, spec, _method, _negated, _values, step) => {
+        const target = await step.resolve(view, spec);
+        if (!target && name !== spec[0].value) throw Error('Expected text is absent.');
+        if (!target) await step.observe(view, node, spec);
+        return { verified: true };
+      } });
+  }
+
+  const original = await run('9 matching items');
+  assert.equal(original.result, true);
+  assert.equal(Object.keys(original.targets).length, 1);
+  const replay = await run('11 matching items', original.targets);
+  assert.match(replay.failed?.error ?? '', /Expected text is absent/);
+  assert.equal(replay.rebindings.length, 0);
+});
+
 test('attached replay uses the current match of the parent locator', async () => {
   function snapshot(label) {
     const view = buttons(label, 'Read memo');
