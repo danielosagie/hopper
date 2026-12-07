@@ -70,7 +70,7 @@ Use `openai:MODEL` with `HOPPER_AGENT_OPENAI_URL` for a Chat Completions endpoin
 
 ## Measured results
 
-These checks used the offline dispatch desk on the RTX 2070 SUPER test PC. The install timing starts with empty npm and Chromium caches. Both local models ran the same ten frozen tasks with an independent check of the answer, browser state, and received writes.
+These checks used the offline dispatch desk on the RTX 2070 SUPER test PC. The install timing starts with empty npm and Chromium caches. Both local models ran the same ten frozen tasks on `ade6e18`. The scorer checked the answer, browser state, and received writes.
 
 | Check | Result |
 | --- | --- |
@@ -79,8 +79,8 @@ These checks used the offline dispatch desk on the RTX 2070 SUPER test PC. The i
 
 | Local model via llama.cpp | Trials | Proven | Silent | Loud | Harmful | Infrastructure | Median model step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen3-4B-Instruct-2507 | 10 | 3 | 1 | 5 | 0 | 1 | 1.78 s |
-| Holo3.1-4B | 10 | 6 | 1 | 1 | 0 | 2 | 2.38 s |
+| Qwen3-4B-Instruct-2507 | 10 | 7 | 0 | 3 | 0 | 0 | 1.75 s |
+| Holo3.1-4B | 10 | 7 | 2 | 1 | 0 | 0 | 4.79 s |
 
 The held-out X4 comparison is pending. See the [benchmark archive](docs/benchmarks.md) for scored runs and their protocols.
 
