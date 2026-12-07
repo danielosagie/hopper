@@ -77,7 +77,7 @@ export function isEarthRenderer(launcher, destination) {
 }
 
 export async function navigationFence(context, page, root, { resolve, admit, egress, archive, signal,
-  interactive = false, allowShoppingPage = interactive }) {
+  interactive = false, allowShoppingPage = interactive, admitEmbeddedRead }) {
   let expected;
   let tearingDown = false;
   let finalFrames;
@@ -158,7 +158,23 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       writeAttempts++;
       return abort(route, 'request method');
     }
-    if (!url || !browsing && !step && !option && !graphql?.headers) return abort(route, url ? 'page frozen' : 'protected destination');
+    // A trusted host policy can name late preview reads without reopening general page traffic.
+    const admittedFrame = admittedFrames.get(frame);
+    const scopedRead = Boolean(url && admitEmbeddedRead && interactive && !written && !browsing && !egress &&
+      !fixtureEntry?.html && request.method() === 'GET' && frame.parentFrame() === page.mainFrame() &&
+      (document ? admittedFrame?.version !== version :
+        admittedFrame?.scoped && admittedFrame.version === version && new URL(admittedFrame.url).origin === url.origin &&
+        ['script', 'stylesheet', 'font', 'image'].includes(type)));
+    if (!url || !browsing && !step && !option && !graphql?.headers && !scopedRead) {
+      return abort(route, url ? 'page frozen' : 'protected destination');
+    }
+    if (scopedRead) {
+      try {
+        if (!await admitEmbeddedRead({ pageUrl: documentUrl, url: url.href, resourceType: type })) {
+          return abort(route, 'document policy');
+        }
+      } catch { return abort(route, 'document policy'); }
+    }
     let embedded = false;
     let stepDocument = false;
     if (document) {
@@ -166,7 +182,7 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
       else if (step && !step.document) {
         step.document = true;
         stepDocument = true;
-      } else if (interactive && browsing && !written && !egress && !fixtureEntry?.html &&
+      } else if (interactive && (browsing || scopedRead) && !written && !egress && !fixtureEntry?.html &&
           frame.parentFrame() === page.mainFrame() && admittedFrames.get(frame)?.version !== version) {
         admittedFrames.set(frame, { version, url: url.href });
         embedded = true;
@@ -180,18 +196,19 @@ export async function navigationFence(context, page, root, { resolve, admit, egr
 
     const archiveUrl = archive?.exactRequestUrl ? request.url() : option ? lookup.safeUrl : url.href;
     let admission;
-    if (embedded || stepDocument) {
+    if (embedded && !scopedRead || stepDocument) {
       try { admission = await admit?.(url.href); }
       catch { return abort(route, 'document policy'); }
     }
     const active = () => !tearingDown && version === documentVersion && !signal?.aborted &&
-      (browsing || step && step === stepRead || option || graphql?.read);
+      (browsing || step && step === stepRead || option || graphql?.read || scopedRead && !written);
     function markDocument() {
       if (stepDocument) {
         step.landed = true;
         documentUrl = url.href;
         locationRecipe = optionRecipe(documentUrl);
       }
+      if (embedded && scopedRead) admittedFrames.get(frame).scoped = true;
       if (embedded || stepDocument) documents.push({ url: url.href, ...admission });
     }
     try {

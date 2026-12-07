@@ -104,7 +104,7 @@ function playwrightCdp(port) {
 }
 
 export async function playwrightBrowser({ preparePage, network, args, headed = false, recordVideo, startupTimeout, archive, replayReady,
-  benchmark } = {}) {
+  benchmark, admitEmbeddedRead } = {}) {
   const benchmarkPolicy = benchmark && benchmarkCommitAllowlist(benchmark.origins);
   if (benchmarkPolicy) {
     if (!Number.isInteger(benchmark.proxyPort) || benchmark.proxyPort < 1 || benchmark.proxyPort > 65535 || network || archive) {
@@ -221,7 +221,7 @@ export async function playwrightBrowser({ preparePage, network, args, headed = f
           async startNavigation(options) {
             allowShoppingPage = options.allowShoppingPage ?? interactive;
             navigation = benchmarkPolicy ? await benchmarkNavigation(context, page, benchmarkPolicy, closeSocket) :
-              await navigationFence(context, page, root, { archive, ...options, egress, interactive });
+              await navigationFence(context, page, root, { archive, ...options, egress, interactive, admitEmbeddedRead });
             if (benchmarkPolicy && benchmark.fastAnimations === true) {
               await root.send('Animation.enable');
               await root.send('Animation.setPlaybackRate', { playbackRate: 20 });
