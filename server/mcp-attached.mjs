@@ -4,7 +4,7 @@ import { blockedControl } from '../src/navigation-guard.mjs';
 import { clean, parents, textOf } from '../src/observe.mjs';
 import { onNode, readControl } from '../src/prove.mjs';
 import { refOf, roleOf, targetName } from '../src/mcp-targets.mjs';
-import { locatorEdits, locatorError, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
+import { locatorEdits, locatorError, locatorPattern, locatorScope, observedPath, usesCurrentTextMatch } from './mcp-locator.mjs';
 
 const protectedField = node => node.tag === 'input' && ['file', 'password', 'hidden'].includes(node.attrs.type);
 const read = (node, fn, args = []) => onNode(node, fn, args, { isolated: true });
@@ -110,7 +110,7 @@ export function attachedBrowser(session, { refresh, describe }) {
       const containers = new Set(scopes);
       return node => [...parents(node.parent)].some(parent => containers.has(parent));
     });
-    const rebound = !positionalTextRead(spec, method) && await step?.resolve(view, spec, part, frame, scope);
+    const rebound = !usesCurrentTextMatch(spec, method) && await step?.resolve(view, spec, part, frame, scope);
     if (rebound) return [rebound];
     const visible = scopes.filter(node => node.visible);
     if (!multiple && method !== 'isVisible' && (visible.length > 1 || method !== 'waitFor' && !visible.length)) {

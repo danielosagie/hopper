@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { attachedBrowser } from '../server/mcp-attached.mjs';
 import { executeProgram } from '../server/mcp-execute.mjs';
+import { usesCurrentTextMatch } from '../server/mcp-locator.mjs';
 import { describeTarget, replayTarget } from '../server/program-targets.mjs';
 
 function buttons(...names) {
@@ -24,6 +25,15 @@ test('position alone cannot distinguish equivalent targets', () => {
     assert.deepEqual(error.candidates.map(candidate => candidate.name), ['Read memo', 'Read memo']);
     return true;
   });
+});
+
+test('pattern-based text reads use the current page matches on replay', () => {
+  const selector = { by: 'text', value: { contains: '^BN-', flags: '' } };
+  const first = { by: 'nth', value: 0 };
+  assert.equal(usesCurrentTextMatch([selector, first], 'innerText'), true);
+  assert.equal(usesCurrentTextMatch([selector, { by: 'filter', hasText: 'BN' }, first], 'textContent'), true);
+  assert.equal(usesCurrentTextMatch([selector, first], 'click'), false);
+  assert.equal(usesCurrentTextMatch([{ by: 'text', value: 'BN-OLD' }, first], 'innerText'), false);
 });
 
 test('saved labels match nested visible label text after the view deduplicates controls', () => {

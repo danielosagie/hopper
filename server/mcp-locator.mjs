@@ -12,8 +12,12 @@ export function locatorScope(spec) {
   if (end > frame + 1) return spec.slice(0, end);
 }
 
-export const positionalTextRead = (spec, method) => ['innerText', 'textContent'].includes(method) &&
-  spec.some(part => part.by === 'nth') && spec.every(part => ['css', 'nth', 'frame'].includes(part.by));
+export function usesCurrentTextMatch(spec, method) {
+  if (!['innerText', 'textContent'].includes(method)) return false;
+  const selector = spec.findLast(part => !['nth', 'filter'].includes(part.by));
+  if (selector?.by === 'text' && typeof selector.value?.contains === 'string') return true;
+  return spec.some(part => part.by === 'nth') && spec.every(part => ['css', 'nth', 'frame'].includes(part.by));
+}
 
 export function locatorPattern(value) {
   if (typeof value === 'string' && value.trim() && value.length <= 250) return value;

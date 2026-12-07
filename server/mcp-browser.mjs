@@ -5,7 +5,7 @@ import { parents } from '../src/observe.mjs';
 import { screenshotOcr, visionSession } from '../src/vision.mjs';
 import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
-import { locatorEdits, locatorError, locatorPaths, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
+import { locatorEdits, locatorError, locatorPaths, locatorPattern, locatorScope, observedPath, usesCurrentTextMatch } from './mcp-locator.mjs';
 import { refOf, roleOf, targetName } from '../src/mcp-targets.mjs';
 import { inspectElements } from './mcp-read.mjs';
 
@@ -505,8 +505,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       return { node };
     }
     const { found, raw, frame } = await locator(spec, context.legacy);
-    // A position in a CSS collection refers to today's record at that position.
-    if (step && !positionalTextRead(spec, method)) {
+    // A regular expression or collection position selects today's text.
+    if (step && !usesCurrentTextMatch(spec, method)) {
       const frameId = await observedFrame(frame, [...view.nodes.values()]);
       const prefix = locatorScope(spec);
       const scope = prefix && (async () => {
