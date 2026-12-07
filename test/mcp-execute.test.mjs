@@ -56,7 +56,7 @@ test('saved literals and returned values can follow a disclosure sampled after a
     definition.backend = 20;
     const field = add('input', root, { 'aria-label': 'Badge' });
     const open = { ...visible, nodes: new Map([['n19', label], ['n20', definition]]),
-      text: 'n19 Badge\nn20 ' + value };
+      entries: new Map([['n19', { text: 'Badge' }], ['n20', { text: value }]]) };
     let current = initiallyOpen ? open : visible;
     let filled;
     return {

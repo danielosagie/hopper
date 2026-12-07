@@ -10,9 +10,9 @@ const edits = new Set(['fill', 'choose', 'check', 'date', 'upload']);
 const reads = new Set(['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'settle']);
 const text = value => clean(value).toLowerCase().replace(/[\s:*]+$/, '');
 
-function visiblePageValues(view) {
+function visiblePageValues(view, includeAllVisible = false) {
   const values = [];
-  const visibleRefs = new Set(view.text.split('\n').map(line => line.split(' ', 1)[0]));
+  const visibleRefs = includeAllVisible ? view.entries : new Set(view.text.split('\n').map(line => line.split(' ', 1)[0]));
   for (const [ref, node] of view.nodes) {
     if (node.tag !== 'dt' || !visibleRefs.has(ref)) continue;
     const list = [...parents(node.parent)].find(parent => parent.tag === 'dl');
@@ -134,11 +134,11 @@ export async function executeProgram({ code, browser, current, refresh, controls
     const frame = target.frame;
     const bindingFrom = ({ key: read, values, before, view }) => {
       if (before && before === view) return null;
-      values ??= visiblePageValues(view);
+      values ??= visiblePageValues(view, true);
       const matches = values.filter(item => item.frame === frame && item.label === label);
       const [match] = matches;
       if (matches.length !== 1 || match.value !== value) return null;
-      if (before && visiblePageValues(before).some(item => isDeepStrictEqual(item, match))) return null;
+      if (before && visiblePageValues(before, true).some(item => isDeepStrictEqual(item, match))) return null;
       return { read, label, frame, source: match.source, ...(before && { after: true }) };
     };
     const explicit = lastPageRead && bindingFrom(lastPageRead);
@@ -282,7 +282,7 @@ export async function executeProgram({ code, browser, current, refresh, controls
       }
       if (key) {
         const bindings = readsPageInput(key, true);
-        if (bindings.length) loadPageInputs(visiblePageValues(current()), bindings);
+        if (bindings.length) loadPageInputs(visiblePageValues(current(), true), bindings);
         if (before) lastOperation = { key, before, view: current() };
       }
       if (name === 'assertLocator' && result?.verified || name === 'done' && result?.status === 'done') assertions++;
