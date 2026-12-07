@@ -17,7 +17,7 @@ export function popupNode(node) {
     const { attrs } = parent;
     const classes = (attrs.class ?? '').split(/\s+/).filter(name =>
       !['react-datepicker-wrapper', 'react-datepicker__input-container'].includes(name)).join(' ');
-    return attrs.role === 'dialog' || popupNames.test([attrs.role, classes, attrs['data-test'], attrs.id, attrs['aria-label']].join(' '));
+    return popupNames.test([attrs.role, classes, attrs['data-test'], attrs.id, attrs['aria-label']].join(' '));
   });
 }
 

@@ -24,7 +24,7 @@ export function describeClick(el, matches = Element.prototype.matches, attribute
     !el.closest('form');
   // A focus container can wrap unrelated controls, including a commit button.
   const focusContainer = ancestor && matches.call(el, '[tabindex]:not([onclick],button,a,input,select,textarea,summary,label)') &&
-    /^(?:|none|presentation|main|region|form|application)$/.test(attr('role') ?? '');
+    /^(?:|none|presentation|main|region|form|application|dialog|alertdialog)$/.test(attr('role') ?? '');
   const container = tabPanel || focusContainer && !ownCanvasText;
   const text = ownCanvasText ? Array.from(el.childNodes).filter(node => node.nodeType === 3).map(node => node.textContent).join(' ') : el.innerText;
   const labels = [attr('aria-label'), attr('value'), attr('title'), container ? undefined : text?.trim(),
