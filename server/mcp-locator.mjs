@@ -56,11 +56,11 @@ export function locatorError(view, spec, method, matches = [], arg) {
     const ref = refOf(node);
     const entry = view.entries.get(ref);
     const hint = entry ? targetHint(ref, entry) : [ref, node.attrs.role ?? node.tag, clean(textOf(node)).slice(0, 58)].filter(Boolean).join(' ');
-    return { ref, id: node.mcpId, hint, call: locatorCall(ref, method, arg) };
+    return { ref, id: node.mcpId, hint, call: locatorCall(ref, method === 'evaluate' ? 'innerText' : method, arg) };
   };
   const candidates = related.slice(0, 6).map(next);
   const exact = ranked.filter(([, entry]) => actionable(entry) && isExact(entry));
-  const command = candidates.length && (matches.length || exact.length === 1) ? candidates[0].call :
+  const command = matches.length > 1 ? 'return await see("full")' : candidates.length && (matches.length || exact.length === 1) ? candidates[0].call :
     ranked.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
   const reason = matches.length > 1 ? 'Ambiguous locator.' : 'Locator has no visible match.';
   return Object.assign(Error(reason + ' Next call: ' + command +

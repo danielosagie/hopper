@@ -2,7 +2,7 @@ import { clean, textOf } from './observe.mjs';
 import { blockedControl, paginationLink, readUrl } from './navigation-guard.mjs';
 import { continuationLabel } from '../extension/click-policy.js';
 import { search } from './page-view.mjs';
-import { refOf } from './mcp-targets.mjs';
+import { refOf, targetName } from './mcp-targets.mjs';
 
 const headings = /^h[1-6]$/;
 const landmarks = new Set(['main', 'nav', 'article', 'aside', 'header', 'footer', 'section']);
@@ -23,6 +23,9 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   }[detail];
   const nodes = new Map(observed.nodes.filter(n => n.visible && n.type === 1).map(n => [refOf(n), n]));
   const fields = new Map(controls.filter(c => c.visible && c.kind !== 'link').map(c => [c.node, c]));
+  const fieldIds = new Set([...fields.keys()].map(node => node.attrs.id).filter(Boolean));
+  const fieldLabels = new Set([...fields.keys()].map(node => parent(node, part => part.tag === 'label')));
+  const visibleOptions = new Set([...fields.values()].filter(field => field.node.attrs.role === 'option').map(field => targetName(field.label)));
   const entries = new Map();
   const rows = new Map();
   const lists = new Map();
@@ -33,6 +36,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
 
   for (const [ref, node] of nodes) {
     const { tag, attrs } = node;
+    if (entries.get(ref)?.kind === 'cell') continue;
+    if (tag === 'label' && (fieldLabels.has(node) || fieldIds.has(attrs.for))) continue;
     const role = attrs.role;
     const field = fields.get(node);
     const text = () => label(node);
@@ -41,13 +46,13 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
       const value = field.kind === 'password' ? undefined : field.value;
       const required = 'required' in attrs || attrs['aria-required'] === 'true';
       const options = (field.options?.length ? field.options : node.deepOptions)?.map(option =>
-        typeof option === 'string' ? option : option.label ?? option.value).filter(Boolean);
+        typeof option === 'string' ? option : option.label ?? option.value).filter(option =>
+        option && (!field.expanded || !visibleOptions.has(targetName(option))));
       const continuation = field.kind === 'button' && continuationLabel.test(field.own || field.label);
       const adjustment = ['button', 'input'].includes(tag) && attrs.type === 'button' &&
         !blockedControl(field.own || field.label, attrs, true);
       entry = { kind: 'control', controlKind: field.kind, label: field.label, group: field.group,
-        nearby: field.nearbyText, required, text: [field.id + ' ' +
-        (continuation ? 'step ' : field.commit && !adjustment ? 'guarded ' : '') + field.kind, field.label,
+        nearby: field.nearbyText, required, text: [(continuation ? 'step ' : field.commit && !adjustment ? 'guarded ' : '') + field.kind, field.label,
         search(node, pageUrl) ? '[GET search]' : '',
         field.kind === 'file' && required ? '(required)' : '',
         value !== undefined && value !== '' ? '= ' + String(value) : '', options?.length ? '[' + options.slice(0, 12).join(', ') + ']' : ''].filter(Boolean).join(' ') };
@@ -131,7 +136,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   };
 
   function line(ref, entry) {
-    return ref + ' ' + (entry.prefix ? entry.prefix + ' ' : '') + clip(entry.text, limits.text) +
+    const frame = entry.node.frameSlot && entry.node.frameSlot !== '0:0' ? '[iframe] ' : '';
+    return ref + ' ' + frame + (entry.prefix ? entry.prefix + ' ' : '') + clip(entry.text, limits.text) +
       (entry.href ? ' → ' + clip(entry.href.startsWith(pageUrl.origin + '/') ?
         entry.href.slice(pageUrl.origin.length) : entry.href, limits.text) : '') + (entry.guarded ? ' [guarded]' : '') +
       (entry.annotations ? ' ' + clip(entry.annotations, limits.text) : '');
@@ -139,8 +145,17 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
   function render(ref, entry) {
     if (entry.kind === 'table') {
       const all = rows.get(ref) ?? [];
-      return [ref + ' table ' + all.length + ' rows' + (entry.text ? ' ' + clip(entry.text, limits.text) : ''),
-        ...all.slice(0, limits.rows).map(row => row.ref + ' ' + row.cells.map(cell => cell.ref + ' ' + clip(cell.text, limits.text)).join(' | '))];
+      const header = row => parent(nodes.get(row.ref), node => node.tag === 'thead') || row.cells.every(({ ref }) => {
+        const node = nodes.get(ref);
+        return node.attrs.role === 'columnheader' || node.tag === 'th' && node.attrs.scope !== 'row';
+      });
+      const data = all.filter(row => !header(row));
+      const more = data.length - limits.rows;
+      const shown = new Set(data.slice(0, limits.rows));
+      return [ref + ' table ' + data.length + ' rows' + (entry.text ? ' ' + clip(entry.text, limits.text) : '') +
+        (more > 0 ? ' [' + more + (more === 1 ? ' more row.' : ' more rows.') + ' Use read("' + ref + '") or detail full.]' : ''),
+        ...all.filter(row => header(row) || shown.has(row)).map(row =>
+          row.ref + ' ' + row.cells.map(cell => clip(cell.text, limits.text)).join(' | '))];
     }
     if (entry.kind === 'list') {
       const all = lists.get(ref) ?? [];
@@ -150,8 +165,8 @@ export function mcpView(observed, controls, url, title, { detail = 'normal', foc
         (sortable ? ' [sortable]' : ''),
         ...all.slice(0, limits.list).map(({ ref: itemRef, node }) => {
           const links = (itemLinks.get(node) ?? []).map(id => [id, entries.get(id)]);
-          return itemRef + ' ' + (links.length ? links.map(([id, item]) => line(id, item)).join(' | ') : clip(label(node), limits.text));
-        })];
+          return links.length ? links.map(([id, item]) => line(id, item)) : [itemRef + ' ' + clip(label(node), limits.text)];
+        }).flat()];
     }
     return [line(ref, entry)];
   }

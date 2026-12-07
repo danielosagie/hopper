@@ -115,20 +115,46 @@ export function trackTargets(session) {
 
 export function targetHint(ref, entry) {
   const nearby = clean(entry.node.mcpGroup || entry.group || entry.nearby).slice(0, 54);
-  return ref + (entry.node.mcpId ? ' (id ' + entry.node.mcpId + ')' : '') + ' ' + roleOf(entry) + ' ' +
+  return ref + ' ' + roleOf(entry) + ' ' +
     clean(entry.label ?? entry.text).slice(0, 58) + (nearby ? ' near ' + nearby : '');
+}
+
+export const snapshotCall = (program, sessionId) => program ? 'return await see("full")' :
+  'hopper_snapshot(' + JSON.stringify({ sessionId, detail: 'full', reset: true }) + ')';
+
+export function actionCall(action, ref, program, sessionId) {
+  const { id, label, sessionId: previousSession, ...args } = action;
+  return program ? 'await page.act(' + JSON.stringify({ ...args, ref }) + ')' :
+    'hopper_act(' + JSON.stringify({ sessionId, ...args, ref }) + ')';
+}
+
+export function targetProblem(message, candidates, next) {
+  return Object.assign(Error(message + (next ? ' Next call: ' + next + '.' : '') +
+    (candidates.length ? ' Candidates: ' + candidates.map(candidate => candidate.hint).join(' | ') : '')),
+  { saw: { candidates, next } });
+}
+
+export function actionCandidates(entries, action, program, sessionId, limit = 6) {
+  return entries.slice(0, limit).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry),
+    call: action && actionCall(action, ref, program, sessionId) }));
 }
 
 const locatorBuilders = {
   css: 'locator', frame: 'frameLocator', role: 'getByRole', label: 'getByLabel', text: 'getByText',
-  placeholder: 'getByPlaceholder', ref: 'getByRef', nth: 'nth',
+  placeholder: 'getByPlaceholder', ref: 'getByRef', nth: 'nth', testId: 'getByTestId',
 };
 const locatorValue = value => typeof value?.contains === 'string' ?
   'new RegExp(' + JSON.stringify(value.contains) + ', ' + JSON.stringify(value.flags ?? '') + ')' : JSON.stringify(value);
 const byRef = ref => 'page.getByRef(' + JSON.stringify(ref) + ')';
 
 function locatorExpression(spec) {
-  return 'page' + spec.map(({ by, value, name, exact }) => {
+  return 'page' + spec.map(({ by, value, name, exact, has, hasNot, hasText, hasNotText }) => {
+    if (by === 'filter') {
+      const options = [has && 'has: ' + locatorExpression(has), hasNot && 'hasNot: ' + locatorExpression(hasNot),
+        hasText !== undefined && 'hasText: ' + locatorValue(hasText),
+        hasNotText !== undefined && 'hasNotText: ' + locatorValue(hasNotText)].filter(Boolean);
+      return '.filter({' + options.join(', ') + '})';
+    }
     const options = [name !== undefined && 'name: ' + locatorValue(name),
       exact !== undefined && 'exact: ' + JSON.stringify(exact)].filter(Boolean);
     return '.' + locatorBuilders[by] + '(' + locatorValue(value) + (options.length ? ', {' + options.join(', ') + '}' : '') + ')';
@@ -146,20 +172,16 @@ export function locatorCall(ref, method, arg) {
   return 'await ' + byRef(ref) + '.' + method + '(' + (arg == null ? '' : JSON.stringify(arg)) + ')';
 }
 
-export function labelError(view, matches, label, action) {
+export function labelError(view, matches, label, action, program = true, sessionId) {
   if (matches.length) {
-    const candidates = matches.slice(0, 6).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
-    const next = action ? 'await page.act(' + JSON.stringify({ ...action, label: undefined, sessionId: undefined, ref: candidates[0].ref }) + ')' :
-      'return await read(' + JSON.stringify(candidates[0].ref) + ')';
-    return Object.assign(Error('Ambiguous label. Next call: ' + next + '. Candidates: ' +
-      candidates.map(candidate => candidate.hint).join(' | ')), { saw: { candidates, next } });
+    const candidates = actionCandidates(matches, action, program, sessionId).map(candidate => ({ ...candidate,
+      call: candidate.call ?? 'return await read(' + JSON.stringify(candidate.ref) + ')' }));
+    return targetProblem('Ambiguous label. Choose a candidate by its nearby text.', candidates, snapshotCall(program, sessionId));
   }
   const query = targetName(label);
   const related = [...view.entries].filter(([, entry]) => targetName(entry.label ?? entry.text).includes(query));
-  const candidates = related.slice(0, 3).map(([ref, entry]) => ({ ref, id: entry.node.mcpId, hint: targetHint(ref, entry) }));
-  const next = candidates.length ? 'return await read(' + JSON.stringify(candidates[0].ref) + ')' : 'return await see("full")';
-  return Object.assign(Error('No action matches "' + label + '". Next call: ' + next +
-    (candidates.length ? '. Candidates: ' + candidates.map(candidate => candidate.hint).join(' | ') : '')), { saw: { candidates, next } });
+  const candidates = actionCandidates(related, action, program, sessionId, 3);
+  return targetProblem('No action matches "' + label + '".', candidates, snapshotCall(program, sessionId));
 }
 
 export function unavailable(view, past, ref, id, locator) {
@@ -172,6 +194,11 @@ export function unavailable(view, past, ref, id, locator) {
         (targetName(entry.group) === prior?.group ? 1 : 0) };
     }).sort((a, b) => b.score - a.score).slice(0, 3);
   const hints = candidates.map(({ key, entry }) => ({ ref: key, id: entry.node.mcpId, hint: targetHint(key, entry) }));
+  if (locator?.action) {
+    const { action, program, sessionId } = locator;
+    for (const hint of hints) hint.call = actionCall(action, hint.ref, program, sessionId);
+    return targetProblem('Target ' + (ref ?? id) + ' is unavailable.', hints, snapshotCall(program, sessionId));
+  }
   const { method = 'read', arg } = locator ?? {};
   const next = hints.length ? method === 'read' ? 'return await read(' + JSON.stringify(hints[0].ref) + ')' :
     locatorCall(hints[0].ref, method, arg) : 'return await see("full")';
