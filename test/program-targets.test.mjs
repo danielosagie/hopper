@@ -26,6 +26,41 @@ test('position alone cannot distinguish equivalent targets', () => {
   });
 });
 
+test('a button in another section cannot take over a saved action by keeping its old name', () => {
+  function sections(intake, archive, archiveFirst = false) {
+    const view = buttons(intake, archive);
+    const main = view.nodes.get('n10').parent;
+    main.children = [...view.nodes.values()].map((node, index) => {
+      const name = index === 0 ? 'Intake' : 'Archive';
+      const region = { parent: main, type: 1, tag: 'section', attrs: { 'aria-label': name },
+        visible: true, index: node.index, backend: 20 + index, children: node.programAccessibility.name ? [node] : [] };
+      node.parent = region;
+      if (!region.children.length) view.nodes.delete('n' + node.backend);
+      view.nodes.set('n' + region.backend, region);
+      return region;
+    });
+    if (archiveFirst) main.children.reverse();
+    main.children.forEach((region, index) => { region.index = index + 2; });
+    return view;
+  }
+
+  const original = sections('Read memo', 'Review history');
+  const saved = describeTarget(original, original.nodes.get('n10'));
+  const revised = sections('Read note', 'Read memo', true);
+  assert.equal(replayTarget(revised, saved).node, revised.nodes.get('n10'));
+
+  const missing = sections('', 'Read memo', true);
+  assert.throws(() => replayTarget(missing, saved), error => {
+    assert.deepEqual(error.candidates.map(candidate => candidate.name), ['Read memo']);
+    return true;
+  });
+
+  original.nodes.get('n10').attrs.id = 'read-memo';
+  const moved = sections('', 'Read memo', true);
+  moved.nodes.get('n11').attrs.id = 'read-memo';
+  assert.equal(replayTarget(moved, describeTarget(original, original.nodes.get('n10'))).node, moved.nodes.get('n11'));
+});
+
 test('an unresolved replay step cannot be ignored by catching its error', async () => {
   const code = [
     "try { await page.getByRole('button', {name:'Read memo'}).click(); } catch {}",

@@ -154,7 +154,7 @@ function score(saved, candidate) {
     normalize(saved.field.name) === normalize(candidate.field.name);
   const supported = sameField && sameTag || semantic === 1 || anchors > 0 || semantic >= 0.45 && (nearby || samePath) ||
     sameTag && samePath && (unnamed || nearby && (sameContext || semantic >= 0.2));
-  return { supported: supported && (!saved.field || sameField || anchors > 0),
+  return { anchored: anchors > 0, supported: supported && (!saved.field || sameField || anchors > 0),
     score: Math.round(semantic * 48) + anchors * 30 + (sameField ? 24 : 0) +
     Math.min(nearby, 2) * 9 + (samePath ? 8 : 0) + (position ? 3 : 0) +
     (sameContext ? 18 : 0) + (sameTag ? 3 : 0) };
@@ -162,21 +162,29 @@ function score(saved, candidate) {
 
 export function replayTarget(view, saved, patch, frame, inScope, query) {
   saved = withVisibleText(saved, query);
-  const rows = [...view.nodes].filter(([ref, node]) => (frame ? node.frame === frame : (node.frameSlot ?? '0:0') === saved.frame) &&
+  const withinScope = node => (frame ? node.frame === frame : (node.frameSlot ?? '0:0') === saved.frame) &&
+    (!inScope || inScope(node));
+  const rows = [...view.nodes].filter(([ref, node]) => withinScope(node) &&
     (node.programAccessibility?.role || roleOf(node, view.entries.get(ref))) === saved.role &&
-    (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type) &&
-    (!inScope || inScope(node)))
+    (!saved.identity.type || !node.attrs.type || saved.identity.type === node.attrs.type))
     .map(([, node]) => ({ node, target: describeTarget(view, node) }))
     .map(row => ({ ...row, ...score(saved, row.target) })).sort((a, b) => b.score - a.score);
-  const [best, runnerUp] = rows;
   const candidates = rows.slice(0, 12).map(({ node, target, score }) => ({ ref: refOf(node), ...target, score }));
   if (patch) {
     // A repair selects a current candidate by its complete descriptor. Refs are
     // session-local, so they are evidence rather than patch input.
     const matches = rows.filter(row => row.target.name === patch.name && row.target.path === patch.path);
     if (matches.length === 1 && matches[0].target.path) return { ...matches[0], repaired: true };
-  } else if (best?.supported && (!runnerUp || best.score - runnerUp.score >= 12)) {
-    return best;
+  } else {
+    const nearbyHeading = normalize(saved.headings[0]);
+    const sharesHeading = row => row.target.headings.some(title => normalize(title) === nearbyHeading);
+    // If the saved section is still visible, an exact name elsewhere is not enough.
+    const headingStillVisible = nearbyHeading && (rows.some(sharesHeading) ||
+      [...view.nodes.values()].some(node => node.visible && withinScope(node) &&
+        normalize(clip(heading(node) ? textOf(node) : section(node) ? sectionName(node) : '')) === nearbyHeading));
+    const ranked = headingStillVisible ? rows.filter(row => row.anchored || sharesHeading(row)) : rows;
+    const [best, runnerUp] = ranked;
+    if (best?.supported && (!runnerUp || best.score - runnerUp.score >= 12)) return best;
   }
   const labels = candidates.map(item => item.ref + ' ' + item.role + ' ' +
     (item.name || item.label || item.visibleText || '(unnamed)')).join(', ');
