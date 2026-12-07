@@ -50,7 +50,7 @@ await expect(size).toHaveValue('L');
 return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 ```
 
-- Use `click`, `fill`, `check`, `uncheck`, `selectOption`, `press`, `hover` and `waitFor` on locators. Use `setInputFiles` with one approved fixture filename and `fillRichText(bold, suffix)` on an editor.
+- Use `click`, `fill`, `check`, `uncheck`, `selectOption`, `press`, `hover` and `waitFor` on locators. Use `setInputFiles` with one basename from the private `$HOPPER_HOME/approved-files` directory and `fillRichText(bold, suffix)` on an editor. The approved directory and file need modes `0700` and `0600`.
 - Programs in a launched browser also support `getByTestId`, `text=` selectors, `locator.all()`, `locator.filter({hasText, has})`, `page.waitForSelector()` and `page.waitForURL()`. Use `act(action)` and `click(labelOrRef)` as shortcuts for guarded actions.
 - `page.evaluate()` and locator `evaluate()` and `evaluateAll()` read a bounded copy of visible page content inside the program sandbox. Callbacks can inspect text, basic attributes and descendants with simple CSS selectors. Use locator actions outside the callback to edit the page.
 - Use `source.dragTo(destination, { placement: 'before' })` or `'after'` for two drag handles in the same sortable list. Check the resulting order in the action proof or read it with `allInnerTexts()` on the list items before leaving the step.

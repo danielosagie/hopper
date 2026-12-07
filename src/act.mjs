@@ -5,7 +5,7 @@ import { realpath } from 'node:fs/promises';
 import { cityLocation, matches, onNode, readControl, variants } from './prove.mjs';
 import { clean, parents, textOf } from './observe.mjs';
 import { looksCommit } from './infer.mjs';
-import { selectDryFile, selectAttachedFile } from './file-proof.mjs';
+import { selectDryFile, selectBrowserFile } from './file-proof.mjs';
 import { performance } from 'node:perf_hooks';
 import { pause } from './timing.mjs';
 
@@ -151,7 +151,7 @@ export class Actor {
     this.pickers = new Map();
   }
 
-  async execute(field, key, value, controls) {
+  async execute(field, key, value, controls, readApprovedFile) {
     if (field.commit || field.popup) throw Error('Commit or popup target refused');
     const target = field.backing ?? field.node;
     const { kind } = field;
@@ -174,10 +174,11 @@ export class Actor {
       if (!['photo', 'resume'].includes(key) || basename(value) !== value) throw Error('Invalid upload');
       await call(target, 'validateUpload', value);
       let selected;
-      if (this.entry.readAttachedFile) {
-        const bytes = await this.entry.readAttachedFile(value).catch(() => undefined);
+      const readUpload = this.entry.readAttachedFile ?? readApprovedFile;
+      if (readUpload) {
+        const bytes = await readUpload(value).catch(() => undefined);
         if (!bytes?.length) throw Error('Select a nonempty file from the private approved-files directory.');
-        selected = await selectAttachedFile(target, value, bytes);
+        selected = await selectBrowserFile(target, value, bytes);
       } else {
         const staged = this.entry.postingFiles?.get(value);
         const root = staged ? undefined : await realpath(fixtures);

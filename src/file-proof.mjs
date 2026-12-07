@@ -13,7 +13,7 @@ export async function selectDryFile(node, path) {
     node.session.send('DOM.setFileInputFiles', { backendNodeId: node.backend, files: [path] }));
 }
 
-export function selectAttachedFile(node, name, bytes) {
+export function selectBrowserFile(node, name, bytes) {
   return proveFileSelection(node, name, bytes.length, () =>
     onNode(node, guardedAttachment, [name, bytes.toString('base64')], { isolated: true }));
 }

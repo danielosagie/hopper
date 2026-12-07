@@ -294,7 +294,7 @@ export async function interact(session, engine, verb, input, trace) {
     if (method === 'setInputFiles') {
       if (!executing) throw Error('Use hopper_execute to select an approved local file.');
       const value = Array.isArray(arg) && arg.length === 1 ? arg[0] : arg;
-      if (typeof value !== 'string' || !(attached ? validPostingFile(value) : /^[\w.-]{1,120}$/.test(value))) throw Error('Supply one approved fixture filename.');
+      if (!validPostingFile(value)) throw Error('Supply one filename from the private approved-files directory.');
       return act({ ...action, op: 'upload', value }, true);
     }
     if (method === 'selectOption') {

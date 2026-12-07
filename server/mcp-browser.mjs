@@ -504,7 +504,9 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       await step?.observe(view, node, spec, part);
       return { node };
     }
-    const { found, raw, frame } = await locator(spec, context.legacy);
+    const { found: matches, raw, frame } = await locator(spec, context.legacy);
+    const fileInput = method === 'setInputFiles';
+    const found = fileInput ? matches.and(frame.locator('input[type="file"]')) : matches;
     // A regular expression or collection position selects today's text.
     if (step && !usesCurrentTextMatch(spec, method)) {
       const frameId = await observedFrame(frame, [...view.nodes.values()]);
@@ -533,6 +535,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
         spec.slice(0, -1).every(part => part.by === 'frame')) {
       const id = await observedFrame(frame, [...view.nodes.values()]);
       const candidates = [...view.entries.values()].filter(entry => entry.node.frame === id &&
+        (!fileInput || entry.controlKind === 'file') &&
         (query.by === 'role' ? roleOf(entry) === query.value : entry.kind === 'control') &&
         targetName(entry.label ?? entry.text) === targetName(name));
       if (candidates.length > 1) throw locatorError(view, spec, method, candidates.map(entry => entry.node), arg);

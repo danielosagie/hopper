@@ -39,11 +39,11 @@ export function validateData(data, mode, posting = false) {
   }
 }
 
-export function validateIntents(intents, attached = false) {
+export function validateIntents(intents, allowApprovedFiles = false) {
   if (!Array.isArray(intents) || !intents.length || intents.length > 100 || intents.some(intent =>
     !intent || !inputs.has(intent.op) || !Number.isSafeInteger(intent.id) || intent.id < 1 ||
     (intent.op === 'check' ? typeof intent.value !== 'boolean' : !scalar(intent.value)) ||
-    (intent.op === 'upload' && (!(attached ? validPostingFile(intent.value) : fixtureUploads.has(intent.value)) ||
+    (intent.op === 'upload' && (!(allowApprovedFiles ? validPostingFile(intent.value) : fixtureUploads.has(intent.value)) ||
       !['resume', 'photo'].includes(intent.key))))) {
     throw badRequest('Provide 1 to 100 typed intents with op, id and value. Uploads also need a resume or photo key.');
   }
@@ -158,6 +158,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       return lease.target.browser.goto(entry.url);
     });
     const session = await prepare(entry, lease.target, runId, navigation.value, { pageLoad: navigation.timing }, navigation.error);
+    if (adapter === 'interactive' && !lease.target.attached) session.readProgramFile = readAttachedFile;
     session.release = lease.release;
     return session;
   }
@@ -212,7 +213,8 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
     },
     gate: gateFor,
     async act(session, intents, onStep, { changedView = false, interactive = false } = {}) {
-      validateIntents(intents, Boolean(session.entry.readAttachedFile));
+      const readApprovedFile = interactive ? session.readProgramFile : undefined;
+      validateIntents(intents, Boolean(session.entry.readAttachedFile ?? readApprovedFile));
       const start = clock();
       if (!session.error) await refresh(session);
       const before = session.controls;
@@ -230,7 +232,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
           const field = fields.find(field => field.id === intent.id || field.choices.some(choice => choice.id === intent.id));
           if (!field || operation(field) !== intent.op) throw Error('Intent does not match an available field');
           const key = intent.op === 'date' ? 'date' : intent.op === 'upload' ? intent.key : field.reference?.key ?? 'value';
-          return session.actor.execute(field, key, intent.value, prior);
+          return session.actor.execute(field, key, intent.value, prior, readApprovedFile);
         });
         if (!session.error) await refresh(session);
         const control = prior.find(control => control.id === intent.id);
