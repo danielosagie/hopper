@@ -47,7 +47,8 @@ const autoKeys = {
   'address-level2': 'city', 'address-level1': 'state', country: 'country', 'country-name': 'country',
   'postal-code': 'postal', organization: 'company',
 };
-const accountField = /^search$|^search (?:jobs|site)|verification code|captcha|password|passcode|honeypot|\btrap\b/i;
+const accountField = /verification code|captcha|password|passcode|honeypot|\btrap\b/i;
+const searchField = /^search$|^search (?:jobs|site)/i;
 const unansweredQuestion = /^(?:if (?:yes|no)\b|why (?:do you|are you|would you)|explain (?:in a paragraph|how)|highest education|what (?:experience do you|makes you|is your (?:current or previous|current|previous|preferred) (?:job |position )?title|university did you)|have you ever (?:been employed|worked) (?:for|at|by)|school|degree|graduation date|university|do you opt.in)\b/i;
 const personalDisclosure = /\b(?:gender|ethnicity|ethnicities|ethnic group|veteran|disability|latino|transgender|sexual orientation|race|pronouns?|demographic data|military status|lgbtq)\b/i;
 const separateAnswer = /\b(?:you selected in (?:in )?your previous response)\b|^(?:do you require work authorization|in what cities are you available to work|from where do you intend to work|how many years of relevant, post college work experience|what is your expected compensation range|please review and acknowledge|please provide your full legal name as it appears|if other, please specify)\b|^(?:i acknowledge|acknowledge\/confirm|i confirm i have read the above\.)$/i;
@@ -308,11 +309,12 @@ function nearbyQuestion(node, { attribute, nearbyText, label }) {
   return nearbyText && !unclearQuestion.test(words(nearbyText)) ? nearbyText : label;
 }
 
-export function bindingFields(entry, controls, nodes, data, explicitAnswer) {
+export function bindingFields(entry, controls, nodes, data, explicitAnswer, { targeted = false } = {}) {
   const expected = inventory(entry, nodes);
   const references = new Map(expected.flatMap(field => field.nodes.map(node => [node, field])));
   const fixture = Boolean(entry.fixture && entry.family === 'offline' || entry.family === 'custom');
-  const inForm = controls.some(c => c.form && ['file', 'text', 'dropdown'].includes(c.kind));
+  const formFrames = new Set(controls.filter(c => c.visible && c.form && ['file', 'text', 'dropdown'].includes(c.kind))
+    .map(c => c.node.frame));
   const byRadio = new Map();
   const dropdowns = new Set(controls.filter(c => c.kind === 'dropdown' && !c.popup).map(c => c.node));
   const result = [];
@@ -326,8 +328,8 @@ export function bindingFields(entry, controls, nodes, data, explicitAnswer) {
     const { node, backing, label, group, kind } = control;
     const a = node.attrs;
     const reference = references.get(backing ?? node);
-    if (fixture && !reference || inForm && !control.form && !reference) continue;
-    if (accountField.test(label) || accountField.test(a.name ?? '')) continue;
+    if (!targeted && !reference && (fixture || formFrames.has(node.frame) && !control.form)) continue;
+    if (a.type === 'password' || [label, a.name ?? ''].some(value => accountField.test(value) || !targeted && searchField.test(value))) continue;
     if ('disabled' in a || a['aria-disabled'] === 'true' || !control.visible && control.visible !== undefined &&
         kind !== 'file' && !(node.tag === 'select' && reference?.required)) continue;
     if (kind === 'text' && a.contenteditable === 'false') continue;

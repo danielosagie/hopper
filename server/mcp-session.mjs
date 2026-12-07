@@ -249,7 +249,7 @@ export async function interact(session, engine, verb, input, trace) {
       if (op === 'type' && typeof value !== 'string') throw Error('Provide text to type');
       const asked = op === 'type' ? String(control.value ?? '') + value : value;
       const { receipts: [receipt] } = await engine.act(session, [{ op: resolved, id: control.id, value: asked,
-        ...(resolved === 'upload' && { key: uploadKey }) }], undefined, { interactive: true });
+        ...(resolved === 'upload' && { key: uploadKey }) }]);
       const { diff, timing, ...proof } = receipt;
       if (proof.error) return { ...proof, ...reResolved, verified: false };
       if (!attached && op === 'upload' && proof.file?.inputRetained &&

@@ -99,21 +99,24 @@ export function operation(field) {
   return field.node.attrs.type === 'date' || /flatpickr|hasDatepicker/.test(field.node.attrs.class ?? '') ? 'date' : 'fill';
 }
 
-async function gateFor(session) {
+async function gateFor(session, target) {
   const frames = await session.target.inspectGate();
-  const fields = bindingFields(session.entry, session.controls, session.observed.nodes, {}).fields;
-  const text = String(frames[0]?.title ?? '') + ' ' + (frames[0]?.text ?? '');
-  const visible = fields.filter(field => field.visible);
-  if (frames.some(frame => frame.password) ||
-    /sign in to (?:apply|continue)|create an account to apply|candidate home/i.test(text) &&
+  const { nodes } = session.observed;
+  const visible = bindingFields(session.entry, session.controls, nodes, {}).fields.filter(field => field.visible);
+  const text = frame => [frame.title, frame.text].filter(Boolean).join(' ');
+  const password = target && target.node.frame
+    ? nodes.some(node => node.frame === target.node.frame && node.visible && node.attrs.type === 'password')
+    : frames.some(frame => frame.password);
+  if (password ||
+    frames.some(frame => /sign in to (?:apply|continue)|create an account to apply|candidate home/i.test(text(frame))) &&
       !visible.some(field => field.kind === 'file' || /first name|last name|cover letter|phone/i.test(field.question))) {
     return 'account gate';
   }
-  if (visible.length) return null;
-  if (frames[0]?.challenge || /verify (?:that )?you are human|checking your browser|just a moment/i.test(text)) {
+  if (frames.some(frame => frame.challenge || /verify (?:that )?you are human|checking your browser|just a moment/i.test(text(frame)))) {
     return 'human verification gate';
   }
-  return session.navigation?.status >= 400 ? 'HTTP ' + session.navigation.status : 'form unavailable';
+  if (session.navigation?.status >= 400) return 'HTTP ' + session.navigation.status;
+  return target || visible.length ? null : 'form unavailable';
 }
 
 // An adapter supplies a fenced browser target. None of the HTTP handlers use Playwright directly.
@@ -211,7 +214,7 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       return { view, diff: changed, snapshotDiff };
     },
     gate: gateFor,
-    async act(session, intents, onStep, { changedView = false, interactive = false } = {}) {
+    async act(session, intents, onStep, { changedView = false } = {}) {
       validateIntents(intents, Boolean(session.entry.readAttachedFile));
       const start = clock();
       if (!session.error) await refresh(session);
@@ -223,18 +226,19 @@ export function createEngine({ pool, cache = emptyCache(), recipes = new Map(), 
       for (const intent of intents) {
         const prior = session.controls;
         const action = await measured(async () => {
-          const savedGate = interactive && session.gate === 'form unavailable' ? null : session.gate;
-          const gate = savedGate ?? await gateFor(session);
-          if (gate) throw Error(gate);
-          const fields = bindingFields(session.entry, prior, session.observed.nodes, {}).fields;
+          if (session.error) throw Error(session.gate ?? session.error);
+          const { fields } = bindingFields(session.entry, prior, session.observed.nodes, {}, undefined, { targeted: true });
           const field = fields.find(field => field.id === intent.id || field.choices.some(choice => choice.id === intent.id));
           if (!field || operation(field) !== intent.op) throw Error('Intent does not match an available field');
+          const gate = await gateFor(session, field);
+          if (gate) throw Error(gate);
           const key = intent.op === 'date' ? 'date' : intent.op === 'upload' ? intent.key : field.reference?.key ?? 'value';
           return session.actor.execute(field, key, intent.value, prior);
         });
         if (!session.error) await refresh(session);
         const control = prior.find(control => control.id === intent.id);
         const receipt = { ...intent, ...action.value, label: control?.label, name: control?.node.attrs.name, error: action.error, timing: action.timing,
+          ...(action.error && { verified: false }),
           diff: diff(prior, session.controls) };
         receipts.push(receipt);
         await onStep?.({ phase: 'act', view: jsonView(session), actions: [receipt], diff: receipt.diff, timing: receipt.timing });
