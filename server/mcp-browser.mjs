@@ -7,6 +7,7 @@ import { localVision, opusVision } from '../src/vision-model.mjs';
 import { browserSettle, captureBrowserRequests } from './mcp-motion.mjs';
 import { locatorEdits, locatorError, locatorPaths, locatorPattern, locatorScope, observedPath, positionalTextRead } from './mcp-locator.mjs';
 import { refOf, roleOf, targetName } from '../src/mcp-targets.mjs';
+import { inspectElements } from './mcp-read.mjs';
 
 const timeout = 4500;
 const fillable = new Set([undefined, 'text', 'email', 'tel', 'url', 'number', 'date', 'search', 'time',
@@ -421,11 +422,15 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     return { pixels: result.check.change, verified: result.check.pass, unchanged: result.unchanged };
   }
 
-  async function locator(spec, legacy) {
-    let current = page;
-    let frame = page.mainFrame();
-    for (const { by, value, name, exact = legacy } of spec) {
-      if (by === 'css') current = current.locator('css=' + text(value, 350));
+  async function locator(spec, legacy, startFrame, depth = 0) {
+    if (!Array.isArray(spec) || !spec.length || spec.length > 8 || depth > 3) throw Error('Narrow the locator chain.');
+    let current = startFrame ?? page;
+    let frame = startFrame ?? page.mainFrame();
+    for (const { by, value, name, exact = legacy, has, hasNot, hasText, hasNotText } of spec) {
+      if (by === 'css') {
+        const selector = text(value, 350);
+        current = current.locator(/^(?:text|css)=/.test(selector) ? selector : 'css=' + selector);
+      }
       else if (by === 'frame') {
         const target = current.locator('css=' + text(value, 350)).filter({ visible: true });
         if (await target.count() !== 1) throw Error('Select one visible and admitted iframe with frameLocator.');
@@ -445,6 +450,17 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
       else if (by === 'label') current = current.getByLabel(locatorPattern(value), { exact });
       else if (by === 'text') current = current.getByText(locatorPattern(value), { exact });
       else if (by === 'placeholder') current = current.getByPlaceholder(locatorPattern(value), { exact });
+      else if (by === 'testId') current = current.getByTestId(locatorPattern(value));
+      else if (by === 'filter' && 'filter' in current) {
+        const contained = async query => {
+          if (!query) return;
+          if (query.some(part => part.by === 'frame')) throw Error('Keep filter locators in their containing frame.');
+          return (await locator(query, legacy, frame, depth + 1)).raw;
+        };
+        current = current.filter({ has: await contained(has), hasNot: await contained(hasNot),
+          hasText: hasText === undefined ? undefined : locatorPattern(hasText),
+          hasNotText: hasNotText === undefined ? undefined : locatorPattern(hasNotText) });
+      }
       else if (by === 'nth' && Number.isInteger(value) && Math.abs(value) < 1000 && 'nth' in current) current = current.nth(value);
       else throw Error('Use locator, getByRole, getByLabel, getByText, getByPlaceholder or frameLocator.');
     }
@@ -464,8 +480,8 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
     } finally { await handle.dispose(); }
   }
 
-  async function snapshotMatches(found, frame, view) {
-    const paths = await found.evaluateAll(locatorPaths);
+  async function snapshotMatches(found, frame, view, limit = 8) {
+    const paths = await found.evaluateAll(locatorPaths, limit);
     if (!paths.length) return [paths, []];
     const observed = [...view.nodes.values()];
     const top = observed.find(node => node.frameSlot === '0:0')?.frame;
@@ -477,7 +493,7 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
   async function locate(spec, method, arg, context, part) {
     if (!Array.isArray(spec) || !spec.length || spec.length > 8) throw Error('Invalid locator');
     const view = context.current();
-    const singular = !['count', 'allTextContents', 'allInnerTexts'].includes(method) &&
+    const singular = !['count', 'allTextContents', 'allInnerTexts', 'evaluate', 'evaluateAll'].includes(method) &&
       (method !== 'isVisible' || context.captureVisible) &&
       (method !== 'waitFor' || !arg?.state || arg.state === 'visible');
     const step = singular ? context.step : undefined;
@@ -545,6 +561,15 @@ export function interactiveBrowser({ page, root, load, navigation, benchmark, vi
 
   async function locatorOperation(spec, method, arg, context) {
     const { found, raw, frame, node, resolvedByLabel } = await locate(spec, method, arg, context);
+    if (method === 'evaluate' || method === 'evaluateAll') {
+      const view = context.current();
+      const [paths, nodes] = node ? [['ref'], [node]] : await snapshotMatches(found, frame, view, 81);
+      if (paths.length > 80) throw Error('Narrow evaluateAll to 80 visible elements or fewer.');
+      if (method === 'evaluate' && (paths.length !== 1 || nodes.length !== 1)) throw locatorError(view, spec, method, nodes);
+      const projected = inspectElements(nodes);
+      if (method === 'evaluate' && !projected.length) throw Error('Select a visible, readable element to evaluate.');
+      return projected;
+    }
     if (node && context.action && locatorEdits.has(method)) {
       const proof = await context.action(node, method, arg,
         async dest => (await locate(dest, 'dragTo', { sourceRef: refOf(node), placement: arg?.placement }, context, 'to')).node);

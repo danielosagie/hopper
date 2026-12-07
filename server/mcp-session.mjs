@@ -2,7 +2,7 @@ import { mcpDiff, mcpView } from '../src/mcp-view.mjs';
 import { actionOps } from '../src/mcp-ops.mjs';
 import { search } from '../src/page-view.mjs';
 import { accessibility, clean, parents } from '../src/observe.mjs';
-import { labelError, refOf, targetHint, targetName, unavailable } from '../src/mcp-targets.mjs';
+import { actionCandidates, labelError, locatorCall, refOf, snapshotCall, targetHint, targetName, targetProblem, unavailable } from '../src/mcp-targets.mjs';
 import { clock, measured } from '../src/timing.mjs';
 import { describeUrl, operation } from './engine.mjs';
 import { declaredStep, plainStep } from './perform.mjs';
@@ -12,12 +12,43 @@ import { verifyCompletion } from './mcp-finish.mjs';
 import { choosePicker, customPicker } from './mcp-picker.mjs';
 import { reorder } from './mcp-widgets.mjs';
 import { attachedBrowser } from './mcp-attached.mjs';
-import { locatorEdits } from './mcp-locator.mjs';
+import { locatorEdits, locatorPattern } from './mcp-locator.mjs';
+import { inspectElements } from './mcp-read.mjs';
 import { validPostingFile } from './posting-files.mjs';
 import { badRequest } from './errors.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const typed = new Set(['fill', 'choose', 'check', 'upload', 'date']);
+function waitUrlMatcher(value, base) {
+  if (typeof value !== 'string') {
+    const pattern = locatorPattern(value);
+    return url => pattern.test(url);
+  }
+  if (!value || value.length > 2048) throw Error('Supply a URL, path, or URL glob.');
+  if (value.includes('*')) {
+    if (value.length > 350) throw Error('Supply a URL glob of up to 350 characters.');
+    const tokens = value.match(/\*\*|\*|./gs);
+    return url => {
+      if (url.length > 8192) return false;
+      let prefixes = new Uint8Array(url.length + 1);
+      prefixes[0] = 1;
+      for (const token of tokens) {
+        const wildcard = token === '*' || token === '**';
+        const next = new Uint8Array(url.length + 1);
+        if (wildcard) next[0] = prefixes[0];
+        for (let index = 1; index <= url.length; index++) {
+          const character = url[index - 1];
+          next[index] = wildcard ? prefixes[index] || (token === '**' || character !== '/') && next[index - 1] :
+            prefixes[index - 1] && character === token;
+        }
+        prefixes = next;
+      }
+      return prefixes[url.length] === 1;
+    };
+  }
+  const expected = new URL(value, base).href;
+  return url => url === expected;
+}
 
 export async function interact(session, engine, verb, input, trace) {
   const attached = session.target.attached && ['execute', 'finish'].includes(verb);
@@ -68,6 +99,13 @@ export async function interact(session, engine, verb, input, trace) {
     return proof;
   }
 
+  function pageGate(program) {
+    if (session.gate && session.gate !== 'form unavailable') {
+      throw targetProblem('Page is gated: ' + session.gate + '. Resolve the gate in the browser, then take a new snapshot.',
+        [], snapshotCall(program, session.runId));
+    }
+  }
+
   async function landed(landing) {
     if (!landing) return;
     session.navigation = landing;
@@ -99,9 +137,22 @@ export async function interact(session, engine, verb, input, trace) {
     if (!action || typeof action !== 'object' || !actionOps.includes(action.op) || (scripted && !executing && action.op === 'upload')) {
       throw Error('Use a supported operation: ' + actionOps.join(', ') + '.');
     }
-    if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
+    pageGate(scripted);
     const view = current();
     const query = Object.fromEntries(['id', 'ref', 'label'].filter(key => action[key] !== undefined).map(key => [key, action[key]]));
+    const choices = [...view.entries].filter(([, entry]) => ['control', 'button', 'link'].includes(entry.kind));
+    if (Object.keys(query).length > 1 || query.label !== undefined &&
+        (typeof query.label !== 'string' || !query.label.trim() || query.label.length > 200)) {
+      const matching = choices.filter(([ref, entry]) => ref === query.ref || entry.node.mcpId === query.id && query.id !== undefined ||
+        query.label && targetName(entry.label ?? entry.text) === targetName(query.label));
+      const candidates = actionCandidates(matching.length ? matching : choices, action, scripted, session.runId);
+      throw targetProblem('Supply a single visible label, ref, or explicit legacy id.', candidates, snapshotCall(scripted, session.runId));
+    }
+    if (typeof query.ref === 'string' && /^\d+$/.test(query.ref)) {
+      const matching = choices.filter(([ref, entry]) => ref === 'n' + query.ref || entry.node.mcpId === Number(query.ref));
+      const candidates = actionCandidates(matching, action, scripted, session.runId);
+      throw targetProblem('A ref starts with n. A bare number can refer to a different field.', candidates, snapshotCall(scripted, session.runId));
+    }
     const singular = Object.keys(query).length === 1;
     const rebound = singular && await step?.resolve(view, query);
     if (rebound) {
@@ -115,17 +166,9 @@ export async function interact(session, engine, verb, input, trace) {
       else await step.observe(view, view.nodes.get(action.toRef), destination, 'to');
     }
     const { op, value, key, label } = action;
-    let { id, ref } = action;
-    if (id === undefined && typeof ref === 'string' && /^\d+$/.test(ref)) {
-      if (session.controls.some(field => field.visible && field.id === Number(ref))) {
-        id = Number(ref);
-        ref = undefined;
-      } else ref = 'n' + ref;
-    }
+    const { id } = action;
+    let { ref } = action;
     if (label !== undefined) {
-      if (ref !== undefined || id !== undefined || typeof label !== 'string' || !label.trim() || label.length > 200) {
-        throw Error('Provide one visible label or reference');
-      }
       const wanted = targetName(label);
       const canTarget = entry => {
         if (op === 'follow') return entry.kind === (value === undefined ? 'link' : 'control');
@@ -157,12 +200,13 @@ export async function interact(session, engine, verb, input, trace) {
         const href = named[0][1].href;
         if (href && named.every(([, entry]) => !entry.guarded && entry.href === href)) named.length = 1;
       }
-      if (named.length !== 1) throw labelError(view, named, label, action);
+      if (named.length !== 1) throw labelError(view, named, label, action, scripted, session.runId);
       ref = named[0][0];
     }
     const control = session.controls.find(c => c.visible && (id === c.id || ref === refOf(c.node)));
     const node = ref === undefined ? control?.node : view.nodes.get(ref);
-    if ((ref !== undefined || id !== undefined) && !node) throw unavailable(view, session.mcpTargets, ref, id);
+    if ((ref !== undefined || id !== undefined) && !node) throw unavailable(view, session.mcpTargets, ref, id,
+      { action, program: scripted, sessionId: session.runId });
     if (singular && !rebound) await step?.observe(view, node, query);
     const reResolved = node?.mcpRebound && (action.ref !== undefined || action.id !== undefined) ?
       { reResolved: { ref: refOf(node), id: node.mcpId, label: control?.label } } : {};
@@ -186,8 +230,15 @@ export async function interact(session, engine, verb, input, trace) {
       return actionNeed({ ...proof, ...reResolved }, control.label);
     }
     if (typed.has(op) || op === 'type' && control && ['text', 'textarea', 'textbox'].includes(control.kind)) {
-      if (!control || control.commit || control.node !== node) throw Error('Use the ref of a visible editable field with ' + op + '.');
-      const resolved = ['fill', 'type'].includes(op) && operation(control) === 'date' ? 'date' : op === 'type' ? 'fill' : op;
+      const editable = field => field?.visible && !field.commit && ['text', 'textarea', 'textbox', 'dropdown', 'choice', 'toggle', 'file'].includes(field.kind);
+      const resolved = ['fill', 'type'].includes(op) && control && operation(control) === 'date' ? 'date' : op === 'type' ? 'fill' : op;
+      if (!editable(control) || control.node !== node || operation(control) !== resolved) {
+        const controls = session.controls.filter(field => editable(field) && operation(field) === resolved);
+        const matches = controls.map(field => [refOf(field.node), view.entries.get(refOf(field.node))]).filter(([, entry]) => entry);
+        const candidates = actionCandidates(matches, action, scripted, session.runId);
+        const replacement = editable(control) ? ' ' + refOf(control.node) + ' accepts ' + operation(control) + '.' : '';
+        throw targetProblem('Use the ref of a visible editable field with ' + op + '.' + replacement, candidates, snapshotCall(scripted, session.runId));
+      }
       const uploadKey = key ?? (String(value).endsWith('.pdf') ? 'resume' : 'photo');
       if (op === 'type' && typeof value !== 'string') throw Error('Provide text to type');
       const asked = op === 'type' ? String(control.value ?? '') + value : value;
@@ -285,7 +336,16 @@ export async function interact(session, engine, verb, input, trace) {
   const locatorContext = {
     current,
     legacy: !executing,
-    unavailable: (ref, method, arg) => unavailable(current(), session.mcpTargets, ref, undefined, { method, arg }),
+    unavailable: (ref, method, arg) => {
+      if (typeof ref === 'string' && /^\d+$/.test(ref)) {
+        const canonical = 'n' + ref;
+        const entry = current().entries.get(canonical);
+        const candidates = entry ? [{ ref: canonical, id: entry.node.mcpId,
+          hint: targetHint(canonical, entry), call: locatorCall(canonical, method, arg) }] : [];
+        return targetProblem('A ref starts with n. Copy a ref from the snapshot.', candidates, snapshotCall(true));
+      }
+      return unavailable(current(), session.mcpTargets, ref, undefined, { method, arg });
+    },
     ...(executing && { action: locatorAction }),
     fieldValue: node => browser.inputValue(node),
   };
@@ -301,8 +361,24 @@ export async function interact(session, engine, verb, input, trace) {
     if (needs.length) throw Error(needs[0].question);
     if (command === 'title') return browser.title();
     if (command === 'load') return browser.waitForLoad(args[0]);
+    if (command === 'document') {
+      const root = session.observed.nodes.find(node => node.frameSlot === '0:0' && node.tag === 'html');
+      return { title: await browser.title(), elements: inspectElements(root ? [root] : []) };
+    }
+    if (command === 'waitForURL') {
+      const matches = waitUrlMatcher(args[0], browser.url());
+      const budget = Math.min(4500, Math.max(1, Number(args[1]?.timeout) || 800));
+      const deadline = performance.now() + budget;
+      while (!matches(browser.url()) && performance.now() < deadline) {
+        if (browser.settle) await browser.settle(Math.min(400, deadline - performance.now()));
+        await delay(24);
+      }
+      if (!matches(browser.url())) throw Object.assign(Error('The expected URL did not open. Read page.url() and check the navigation result.'),
+        { saw: browser.url(), expected: args[0] });
+      return true;
+    }
     if (command === 'pause' && Number.isInteger(args[0]) && args[0] >= 0 && args[0] <= 2000) return delay(args[0]);
-    if (session.gate && session.gate !== 'form unavailable') throw Error('Page is gated');
+    pageGate(true);
     if (executing && command === 'done') {
       const result = await verifyCompletion(session, args[0] ?? {}, await engine.audit(session), browser);
       receipts.push({ op: 'done', verified: result.status === 'done', ...result,
@@ -316,7 +392,7 @@ export async function interact(session, engine, verb, input, trace) {
         await browser.settle();
       }
       await refresh();
-      if (proof.verified === false) throw Object.assign(Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.'),
+      if (proof.verified === false || proof.error) throw Object.assign(Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.'),
         { saw: proof.onPage ?? proof, expected: args[0].value ?? { verified: true } });
       return proof;
     }
@@ -336,7 +412,7 @@ export async function interact(session, engine, verb, input, trace) {
         return landing.url;
       }
       if (locatorEdits.has(args[1])) {
-        const proof = { op: args[1], verified: result?.verified !== false, ...actionNeed(result) };
+        const proof = { op: args[1], ...actionNeed(result), verified: result?.verified !== false && !result?.error };
         receipts.push(proof);
         if (!proof.verified) throw Object.assign(Error(proof.need ?? proof.error ?? 'Hopper could not verify the action.'),
           { saw: proof.onPage ?? proof });
@@ -386,10 +462,14 @@ export async function interact(session, engine, verb, input, trace) {
   let guardStop;
   if (verb === 'act') {
     for (const action of input.actions) {
-      const result = await measured(() => act(action));
+      let saw;
+      const result = await measured(() => act(action).catch(error => {
+        saw = error.saw;
+        throw error;
+      }));
       const observed = await measured(refresh);
       receipts.push({ op: action?.op, ref: action?.ref, id: action?.id,
-        ...result.value, verified: !result.error && !observed.error && result.value?.verified !== false,
+        ...result.value, ...(saw && { saw }), verified: !result.error && !observed.error && !result.value?.error && result.value?.verified !== false,
         error: result.error ?? observed.error ?? result.value?.error,
         timing: { dispatch: result.timing, observe: observed.timing } });
       if (receipts.at(-1).verified === false) break;

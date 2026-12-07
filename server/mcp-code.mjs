@@ -1,10 +1,12 @@
+import { readOnlyElement } from './mcp-read.mjs';
+
 const locatorMethods = ['click', 'hover', 'count', 'innerText', 'textContent', 'allTextContents', 'allInnerTexts',
   'getAttribute', 'field', 'inputValue', 'isVisible', 'isChecked', 'boundingBox', 'waitFor', 'fill', 'selectOption',
   'check', 'uncheck', 'press', 'setInputFiles', 'dragTo', 'fillRichText'];
-const locatorBuilders = ['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText', 'getByPlaceholder', 'getByRef'];
+const locatorBuilders = ['locator', 'frameLocator', 'getByRole', 'getByLabel', 'getByText', 'getByPlaceholder', 'getByRef', 'getByTestId'];
 const pageMethods = ['act', 'click', 'fill', 'selectOption', 'check', 'uncheck', 'press', 'hover', 'setInputFiles',
   'goto', 'goBack', 'goForward', 'url', 'viewportSize',
-  'title', 'waitForLoadState', 'waitForTimeout', 'keyboard.press/type/insertText', 'mouse.click/move/wheel'];
+  'title', 'evaluate', 'waitForSelector', 'waitForURL', 'waitForLoadState', 'waitForTimeout', 'keyboard.press/type/insertText', 'mouse.click/move/wheel'];
 export const locatorAssertions = {
   toBeVisible: 'isVisible', toBeHidden: 'isVisible', toBeChecked: 'isChecked', toHaveCount: 'count',
   toHaveText: 'innerText', toContainText: 'innerText', toHaveValue: 'inputValue', toHaveAttribute: 'getAttribute',
@@ -14,7 +16,7 @@ export function codeError(message) {
   if (message.startsWith('Unsupported ')) return message;
   if (!/not a function|is not defined|unsupported locator operation|unknown script browser call/i.test(message)) return message;
   return message + '. Use page.' + [...locatorBuilders, ...pageMethods].join('/') +
-    '. Locator methods: ' + [...locatorMethods, 'first', 'nth'].join('/') + '.';
+    '. Locator methods: ' + [...locatorMethods, 'first', 'nth', 'all', 'filter', 'evaluate', 'evaluateAll'].join('/') + '.';
 }
 
 const setup = execute => `
@@ -50,6 +52,7 @@ const { page, hopper, input: programInput } = (() => {
     },
   });
   let state = decode(__hopperState);
+  let reading = false;
   const inputs = ${execute ? 'decode(__hopperInputs)' : '{}'};
   const has = Object.hasOwn;
   const input = name => {
@@ -59,11 +62,35 @@ const { page, hopper, input: programInput } = (() => {
     throw Error('Missing program input: ' + name);
   };
   const call = async (...args) => {
+    if (reading) throw Error('Call browser actions outside the read-only evaluate callback.');
     const reply = decode(await send(encode(args)));
     state = reply.state;
     return reply.value;
   };
   const pattern = value => value instanceof RegExp ? { contains: value.source, flags: value.flags } : value;
+  const projected = (${readOnlyElement});
+  const inspect = async (callback, arg, spec, multiple = false) => {
+    if (typeof callback !== 'function') throw Error('Pass a function to evaluate.');
+    const data = spec ? await call('locator', spec, multiple ? 'evaluateAll' : 'evaluate') : await call('document');
+    const elements = (spec ? data : data.elements).map(projected);
+    reading = true;
+    try {
+      if (spec) return await callback(multiple ? Object.freeze(elements) : elements[0], arg);
+      const root = elements[0];
+      const document = Object.freeze({ title: data.title, documentElement: root,
+        body: root?.querySelector('body') ?? null,
+        querySelector: selector => root?.querySelector(selector) ?? null,
+        querySelectorAll: selector => root?.querySelectorAll(selector) ?? [],
+        getElementById: id => root?.querySelectorAll('*').find(element => element.id === id) ?? null });
+      Object.defineProperty(globalThis, 'document', { value: document, configurable: true });
+      Object.defineProperty(globalThis, 'window', { value: Object.freeze({ document,
+        location: Object.freeze({ href: state.url }) }), configurable: true });
+      return await callback(arg);
+    } finally {
+      reading = false;
+      if (!spec) { delete globalThis.document; delete globalThis.window; }
+    }
+  };
   const locator = (spec = []) => {
     const result = surface('locator', {
       locator: value => locator([...spec, { by: 'css', value }]),
@@ -73,9 +100,23 @@ const { page, hopper, input: programInput } = (() => {
       getByText: (value, options) => locator([...spec, { by: 'text', value: pattern(value), exact: options?.exact }]),
       getByPlaceholder: (value, options) => locator([...spec, { by: 'placeholder', value: pattern(value), exact: options?.exact }]),
       getByRef: value => locator([...spec, { by: 'ref', value }]),
+      getByTestId: value => typeof value === 'string' ? locator([...spec, { by: 'css', value: '[data-testid=' + encode(value) + ']' }]) :
+        locator([...spec, { by: 'testId', value: pattern(value) }]),
       first: () => locator([...spec, { by: 'nth', value: 0 }]),
       last: () => locator([...spec, { by: 'nth', value: -1 }]),
       nth: value => locator([...spec, { by: 'nth', value }]),
+      all: async () => {
+        const length = await call('locator', spec, 'count');
+        if (length > 80) throw Error('Narrow locator.all() to 80 visible elements or fewer.');
+        return Array.from({ length }, (_, index) => locator([...spec, { by: 'nth', value: index }]));
+      },
+      filter: ({ hasText, hasNotText, has, hasNot } = {}) => {
+        if (has !== undefined && !specs.has(has) || hasNot !== undefined && !specs.has(hasNot)) throw Error('Pass a locator to filter has or hasNot.');
+        return locator([...spec, { by: 'filter', hasText: pattern(hasText), hasNotText: pattern(hasNotText),
+          has: specs.get(has), hasNot: specs.get(hasNot) }]);
+      },
+      evaluate: (callback, arg) => inspect(callback, arg, spec),
+      evaluateAll: (callback, arg) => inspect(callback, arg, spec, true),
       ...Object.fromEntries(${JSON.stringify(locatorMethods)}.map(method => [method, arg => call('locator', spec, method, arg)])),
       dragTo: (destination, options) => call('locator', spec, 'dragTo', { to: specs.get(destination), placement: options?.placement }),
       fillRichText: (bold, suffix = '') => call('locator', spec, 'fillRichText', typeof bold === 'string' ? { bold, suffix } : bold),
@@ -99,6 +140,13 @@ const { page, hopper, input: programInput } = (() => {
     url: () => state.url,
     viewportSize: () => state.viewport && { ...state.viewport },
     title: () => call('title'),
+    evaluate: (callback, arg) => inspect(callback, arg),
+    waitForSelector: async (selector, options) => {
+      const target = locator().locator(selector);
+      await target.waitFor(options);
+      return ['hidden', 'detached'].includes(options?.state) ? null : target;
+    },
+    waitForURL: (url, options) => call('waitForURL', pattern(url), options),
     waitForLoadState: state => call('load', state),
     waitForTimeout: ms => call(${execute ? "'settle'" : "'pause'"}, ms),
     act: action => call('act', action),
@@ -116,7 +164,10 @@ const { page, hopper, input: programInput } = (() => {
   const hopper = surface('hopper', Object.fromEntries(
     ['see', 'find', 'read', 'options', 'box', 'canvasPixels', 'fill', 'choose', 'check', 'date', 'upload',
       'goTo', 'settle', 'done'].map(name => [name, (...args) => call(name, ...args)])
-      .concat([['expect', (actual, ...args) => {
+      .concat([['act', page.act], ['click', target => specs.has(target) ? target.click() :
+        typeof target === 'string' && /^n\\d+$/.test(target) ? page.getByRef(target).click() :
+          typeof target === 'string' && /^(?:text=|css=|[#.\\[])/.test(target) ? page.click(target) :
+            page.act({ op: 'click', ...(typeof target === 'string' ? { label: target } : target) })], ['expect', (actual, ...args) => {
         const spec = specs.get(actual);
         if (!spec) return call('expect', actual, ...args);
         const matchers = ${JSON.stringify(Object.keys(locatorAssertions))};
@@ -129,6 +180,7 @@ const { page, hopper, input: programInput } = (() => {
   ));
   return { page, hopper, input };
 })();
+const { act, click } = hopper;
 ${execute ? 'const { see, find, read, options, box, canvasPixels, fill, choose, check, date, upload, goTo, settle, expect, done } = hopper;' : ''}
 delete globalThis.__hopper;
 delete globalThis.__hopperState;

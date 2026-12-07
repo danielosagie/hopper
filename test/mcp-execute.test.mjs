@@ -10,7 +10,48 @@ import { playwrightBrowser } from '../server/browser-adapter.mjs';
 import { startServer } from '../server/index.mjs';
 import { executeProgram } from '../server/mcp-execute.mjs';
 import { bindLiteralInputs } from '../server/mcp-program.mjs';
-import { callVerb } from '../server/v2.mjs';
+import { callVerb, envelope } from '../server/v2.mjs';
+import { interact } from '../server/mcp-session.mjs';
+import { badRequest } from '../server/errors.mjs';
+
+test('model replies omit host telemetry and preserve recovery details', async () => {
+  const sample = { loadavg: '1 2 3', ioAvg10: { full: 1 }, memory: { freeBytes: 42 } };
+  const timing = { ms: 8, start: sample, end: sample };
+  const proof = [{ timing: { dispatch: timing }, saw: { field: 'Draft' } }];
+  const reply = envelope({ data: { sessionId: 'session' }, proof, timings: { action: timing } }, 'http://127.0.0.1', performance.now());
+  assert.deepEqual(reply.proof[0].timing.dispatch, { ms: 8 });
+  assert.deepEqual(reply.timings.action, { ms: 8 });
+  assert.equal(proof[0].timing.dispatch.start.memory.freeBytes, 42);
+  const call = hopperToolCall(async () => ({ api: { interact: async () => reply } }));
+  const result = await call({ name: 'hopper_act', arguments: { sessionId: 'session', op: 'click', ref: 'n7' } });
+  assert.doesNotMatch(result.content[0].text, /"timing"|loadavg|ioAvg10|freeBytes/);
+
+  const intent = await callVerb('act', { sessionId: 'session', intents: [{ id: 7, op: 'fill', value: 'Avery' }] }, {
+    service: {
+      act: async () => { throw badRequest('Intent does not match an available field'); },
+      view: async () => ({ view: { json: [{ id: 7, visible: true, kind: 'dropdown', label: 'Team' }] } }),
+    },
+  });
+  assert.match(intent.error.message, /Intent does not match an available field/);
+  assert.match(intent.error.fix, /hopper_snapshot/);
+  assert.deepEqual(intent.error.candidates, [{ id: 7, op: 'choose', hint: 'Team' }]);
+});
+
+test('a legacy browser action with a nested error is unverified and stops its batch', async () => {
+  let calls = 0;
+  const browser = { url: () => 'https://fixture.invalid/', visits: () => [], primitive: async () => {
+    calls++;
+    return { error: 'Value did not survive read-back' };
+  } };
+  const session = { target: { browser }, observed: { nodes: [] }, controls: [] };
+  const engine = { observe: async () => {}, audit: async () => ({ verified: true, writesReleased: 0,
+    blockedClicks: 0, blockedFormSubmits: 0, requests: [] }) };
+  const result = await interact(session, engine, 'act', { actions: [{ op: 'click' }, { op: 'click' }] }, async () => {});
+  assert.equal(calls, 1);
+  assert.equal(result.failed, true);
+  assert.equal(result.receipts[0].verified, false);
+  assert.match(result.receipts[0].error, /Value did not survive read-back/);
+});
 
 test('deep inspection requires an explicit request on a first view', async () => {
   const requests = [];
@@ -114,6 +155,11 @@ test('execute reads after acting, proves edits, returns failures, and replays th
         'Open draft</button><section hidden><label>Draft note <input></label>' +
         '<button type="button" onclick="this.parentElement.remove(); document.querySelector(\'h2\').hidden = false">' +
         'Open review</button></section><h2 hidden>Review</h2></main>');
+    }
+    if (request.url === '/table') {
+      return response.end('<table aria-label="Queue" data-testid="queue"><thead><tr><th>Item</th><th>Bin</th></tr></thead><tbody>' +
+        ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo'].map(item => `<tr><td>${item}</td><td>A</td></tr>`).join('') +
+        '</tbody></table><input type="hidden" value="private-state"><button type="button" onclick="this.textContent=\'Queue open\'">Open queue</button>');
     }
     if (request.url === '/sortable') {
       return response.end(`<!doctype html><main><h1>Checklist</h1><ol>${['Inspect', 'Notify', 'Archive'].map(item =>
@@ -267,9 +313,21 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.equal(completion.data.result.claim, 'done');
   const ambiguous = await execute({ sessionId: first.sessionId, code: 'await page.getByLabel("Contact").fill("Taylor");' });
   assert.match(ambiguous.error.message, /Ambiguous locator.*Contact/);
-  assert.match(ambiguous.failure.saw.next, /page.getByRef\("n\d+"\).fill\("Taylor"\)/);
-  assert.match(ambiguous.error.fix, /Inspect the proof/);
+  assert.match(ambiguous.failure.saw.candidates[0].call, /page.getByRef\("n\d+"\).fill\("Taylor"\)/);
+  assert.equal(ambiguous.error.fix, 'return await see("full")');
+  assert.equal(ambiguous.error.candidates.length, 2);
   assert.equal(Object.hasOwn(ambiguous.failure, 'timing'), false);
+  assert.doesNotMatch(ambiguous.view, /^n\d+ \d+ /m);
+  const contact = ambiguous.error.candidates[0].ref;
+  const bare = await call({ name: 'hopper_act', arguments: { sessionId: first.sessionId, op: 'fill', ref: contact.slice(1), value: 'Taylor' } });
+  const bareError = JSON.parse(bare.content[0].text);
+  assert.equal(bare.isError, true);
+  assert.match(bareError.error.message, /A ref starts with n/);
+  assert.match(bareError.error.candidates[0].call, /^hopper_act\(/);
+  assert.match(bareError.error.fix, /^hopper_snapshot\(/);
+  const invalid = await call({ name: 'hopper_act', arguments: { sessionId: first.sessionId, op: 'fill', ref: contact, label: 'Contact', value: 'Taylor' } });
+  assert.equal(invalid.isError, true);
+  assert.match(JSON.parse(invalid.content[0].text).error.message, /Supply a single visible label/);
   const typo = await execute({ sessionId: first.sessionId, code: 'await page.getByLabl("Name").fill("Avery");' });
   assert.match(typo.error.message, /Unsupported page.getByLabl.*page.getByLabel/);
 
@@ -300,6 +358,35 @@ test('execute reads after acting, proves edits, returns failures, and replays th
   assert.deepEqual(up.result, ['Inspect', 'Notify', 'Archive']);
   assert.equal(up.guard.writesReleased, 0);
   await client.api.close(sortSession);
+
+  const table = await client.api.interact('snapshot', { url: new URL('table', url).href });
+  assert.match(table.data.text, /table 5 rows Queue \[1 more row\./);
+  assert.match(table.data.text, /^n\d+ Item \| Bin$/m);
+  assert.doesNotMatch(table.data.text, /Echo/);
+  const tableRef = table.data.text.match(/^(n\d+) table/m)[1];
+  const remainder = await execute({ sessionId: table.data.sessionId, code: 'return await read(' + JSON.stringify(tableRef) + ');' });
+  assert.ok(remainder.result.rows.some(row => row.cells[0].text === 'Echo'));
+  const compatibility = await execute({ sessionId: table.data.sessionId, code: [
+    'const rows = page.locator("tbody tr").filter({hasText:/Bravo|Delta/, has:page.locator("td")});',
+    'const cells = await rows.evaluateAll(items => items.map(row => row.querySelector("td").innerText));',
+    'const matches = await rows.all();',
+    'const tag = await page.getByTestId("queue").evaluate(table => table.tagName);',
+    'const echo = await page.waitForSelector("text=Echo");',
+    'await page.waitForURL("**/table");',
+    'await click("Open queue");',
+    'const view = await act({op:"read"});',
+    'const doc = await page.evaluate(() => ({key:document.querySelector("table").getAttribute("aria-label"), hidden:document.querySelector("input")}));',
+    'return {cells, length:matches.length, tag, echo:await echo.innerText(), open:view.text.includes("Queue open"), doc};',
+  ].join('\n') });
+  assert.equal(compatibility.isError, undefined, JSON.stringify(compatibility));
+  assert.deepEqual(compatibility.result, { cells: ['Bravo', 'Delta'], length: 2, tag: 'TABLE', echo: 'Echo',
+    open: true, doc: { key: 'Queue', hidden: null } });
+  const readOnly = await execute({ sessionId: table.data.sessionId,
+    code: 'return await page.evaluate(() => page.locator("button").click());' });
+  assert.equal(readOnly.isError, true, JSON.stringify(readOnly));
+  assert.match(readOnly.error.message, /browser actions outside the read-only evaluate callback/);
+  assert.equal(readOnly.guard.writesReleased, 0);
+  await client.api.close(table.data.sessionId);
 
   const draft = await execute({ url: new URL('wizard', url).href, code: [
     'await page.getByRole("button", { name: "Open draft" }).click();',

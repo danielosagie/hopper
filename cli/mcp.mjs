@@ -36,6 +36,7 @@ const tools = [
     { ...source, adapter: { enum: ['extension', 'playwright'] }, detail: { enum: ['brief', 'normal', 'full'] }, focus: string, reset: { type: 'boolean' }, deep: { type: 'boolean' } }),
   tool('execute', 'Run guarded async JavaScript. ' + sessionSource + ' Use page.getByLabel, getByRole, getByText, getByPlaceholder, locator, frameLocator, or getByRef("n42") with a ref from the snapshot. ' +
     'Locators support click, fill, check, selectOption({label}), setInputFiles(approved filename), press, hover, dragTo, fillRichText(bold, suffix), waitFor and inputValue. ' +
+    'Use getByTestId, locator.all(), filter({hasText}), waitForSelector or waitForURL as needed. evaluate and evaluateAll read bounded, read-only copies of visible elements. ' +
     'For a dropdown, use page.getByRole("combobox", {name:"Country"}).selectOption({label:"Canada"}). ' +
     'Use return await see("full") to inspect a newly opened step, find({text, role}) to locate visible items, and read(ref) or locator.innerText() to read them. ' +
     'Use dragTo(destination, {placement:"before"}) or placement:"after" on handles in the same sortable list. Verify item order in the action proof or with locator.allInnerTexts() before leaving the step. ' +

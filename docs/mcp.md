@@ -51,6 +51,8 @@ return await done({ fields: [{ label: 'Size', value: 'Large' }] });
 ```
 
 - Use `click`, `fill`, `check`, `uncheck`, `selectOption`, `press`, `hover` and `waitFor` on locators. Use `setInputFiles` with one approved fixture filename and `fillRichText(bold, suffix)` on an editor.
+- Programs in a launched browser also support `getByTestId`, `text=` selectors, `locator.all()`, `locator.filter({hasText, has})`, `page.waitForSelector()` and `page.waitForURL()`. Use `act(action)` and `click(labelOrRef)` as shortcuts for guarded actions.
+- `page.evaluate()` and locator `evaluate()` and `evaluateAll()` read a bounded copy of visible page content inside the program sandbox. Callbacks can inspect text, basic attributes and descendants with simple CSS selectors. Use locator actions outside the callback to edit the page.
 - Use `source.dragTo(destination, { placement: 'before' })` or `'after'` for two drag handles in the same sortable list. Check the resulting order in the action proof or read it with `allInnerTexts()` on the list items before leaving the step.
 - `expect(locator)` supports visibility, checked state, count, text, input value and attribute assertions. Use `await expect(locator).not.toBeVisible()` for a negated assertion.
 - `see()` returns the compiled view and URL. Pass `'full'` to expand the view. `find()` returns matching rows with a ref, role and label. When one result matches both the supplied role and the full label, a saved program can resolve that result again after a rename.
